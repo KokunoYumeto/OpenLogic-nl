@@ -59,5 +59,4 @@ bronproject.
 Vertaling en eerdere controles: OpenAI Codex. De huidige eigenaar gebruikt GPT-5.6 Sol, Ultra-inspanning; de exacte historische model- en inspanningsinstelling van ieder ouder tekstgedeelte is niet afzonderlijk bewezen en wordt daarom niet achteraf aan elk vertaalbyte toegeschreven. Samenstelling van deze reader, EPUB-conversie, redactionele correcties, deterministische bouwcontroles, verpakking, publicatie en downloadcontrole: OpenAI Codex — GPT-5.6 Sol, Ultra-inspanning. Geen menselijke redactie, beoordeling of goedkeuring wordt geclaimd.
 
 [Alle talen](https://kokunoyumeto.github.io/OpenLogic-translations/) ·
-[Blijvende Zenodo-reeks](https://doi.org/10.5281/zenodo.22969983) ·
 [Vorige leesuitgave](https://github.com/KokunoYumeto/OpenLogic-nl/releases/tag/v0.4.0-paired-160-of-722-readers).
