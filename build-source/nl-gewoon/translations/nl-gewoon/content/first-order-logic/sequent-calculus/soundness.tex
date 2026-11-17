@@ -166,10 +166,10 @@ We beginnen met de regels met maar één premisse.
   \Delta$ waarvoor $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$, en geldt
   $!C \in \Xi$, want $\Xi = \Delta$. In elk geval vervult
   \iftag{FOL}{$\Struct M$}{$\pAssign{v}$} dus $!A \land !B, \Gamma
-  \Sequent \Delta$. Omdat \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}
-  willekeurig was, is $\Gamma \Sequent \Delta$ geldig. Het geval
+  \Sequent \Delta$, oftewel $\Theta \Sequent \Xi$. Omdat \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}
+  willekeurig was, is $\Theta \Sequent \Xi$ geldig. Het geval
   waarin $!A \land !B$ uit $!B$ wordt afgeleid, verloopt hetzelfde,
-  met $!B$ in plaats van $!A$.
+  met~$!B$ in plaats van $!A$.
 \item De laatste afleidingsstap is \RightR{\lor}. Er zijn twee
   varianten: $!A \lor !B$ kan rechts worden afgeleid uit $!A$ of uit
   $!B$ aan de rechterkant van de premisse. In het eerste geval eindigt
@@ -196,7 +196,7 @@ We beginnen met de regels met maar één premisse.
   \Delta, !A \lor !B$, oftewel $\Theta \Sequent \Xi$. Omdat
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} willekeurig was, is $\Theta
   \Sequent \Xi$ geldig. Het geval waarin $!A \lor !B$ uit $!B$ wordt
-  afgeleid, verloopt hetzelfde, met $!B$ in plaats van $!A$.
+  afgeleid, verloopt hetzelfde, met~$!B$ in plaats van $!A$.
 \item De laatste afleidingsstap is \RightR{\lif}. Dan eindigt $\pi$ in
   \begin{prooftree}
     \AxiomC{}
@@ -208,22 +208,19 @@ We beginnen met de regels met maar één premisse.
   na waarom daaruit de geldigheid van de conclusie volgt. Laat
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} willekeurig zijn. Omdat
   $!A, \Gamma \Sequent \Delta, !B$ geldig is, doet zich ten minste een
-  van de volgende gevallen voor: (a)
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$, (b)
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$, (c)
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ voor een~$~!C \in \Gamma$,
-  of (d) $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ voor een $!C \in
-  \Delta$. In de gevallen (a) en (b) is de implicatie waar, want dan
+  van de volgende gevallen voor: (a)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$, (b)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$, (c)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ voor een~$~!C \in \Gamma$,
+  of (d)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ voor een $!C \in
+  \Delta$. In de gevallen (a) en~(b) is de implicatie waar, want dan
   is de voorzin onwaar of de nazin waar. Er geldt dus
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$, zodat er een $!C \in
   \Delta, !A \lif !B$ is waarvoor
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$. In geval (c) geldt voor een
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$. In geval~(c) geldt voor een
   $!C \in \Gamma$ dat $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$. In
-  geval (d) geldt voor een $!C \in \Delta$ dat
+  geval~(d) geldt voor een $!C \in \Delta$ dat
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$. In elk geval vervult
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} de sequent $\Gamma \Sequent
-  \Delta, !A \lif !B$. Omdat \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}
-  willekeurig was, is $\Gamma \Sequent \Delta, !A \lif !B$ geldig.
+  \Delta, !A \lif !B$, oftewel $\Theta \Sequent \Xi$. Omdat \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}
+  willekeurig was, is $\Theta \Sequent \Xi$ geldig.
   \iftag{FOL}{%
 \item De laatste afleidingsstap is \LeftR{\lforall}. Dan zijn er
   !!a{formula}~$!A(x)$ en een gesloten term~$t$ zodanig dat $\pi$
@@ -237,15 +234,14 @@ We beginnen met de regels met maar één premisse.
   We willen aantonen dat de conclusie $\lforall[x][!A(x)], \Gamma
   \Sequent \Delta$ geldig is. Beschouw !!a{structure}~$\Struct M$.
   Omdat de premisse $!A(t), \Gamma \Sequent \Delta$ geldig is, zijn er
-  drie mogelijkheden. Er geldt ofwel (a) $\Sat/{M}{!A(t)}$, ofwel (b)
-  $\Sat/{M}{!C}$ voor een $!C
+  drie mogelijkheden. Er geldt ofwel (a)~$\Sat/{M}{!A(t)}$, ofwel (b)~$\Sat/{M}{!C}$ voor een $!C
   \in \Gamma$, ofwel (c)~$\Sat{M}{!C}$ voor een $!C \in \Delta$. In
-  geval (a) geldt volgens \olref[syn][sem]{prop:quant-terms}: als
+  geval~(a) geldt volgens \olref[syn][sem]{prop:quant-terms}: als
   $\Sat{M}{\lforall[x][!A(x)]}$, dan $\Sat{M}{!A(t)}$. Omdat
   $\Sat/{M}{!A(t)}$, geldt $\Sat/{M}{\lforall[x][!A(x)]}$. In de
-  gevallen (b) en (c) vervult $\Struct{M}$ eveneens $\lforall[x][!A(x)],
+  gevallen (b) en~(c) vervult $\Struct{M}$ eveneens $\lforall[x][!A(x)],
   \Gamma \Sequent \Delta$. Omdat $\Struct M$ willekeurig was, is
-  $\lforall[x][!A(x)], \Gamma \Sequent \Delta$ geldig.
+  $\lforall[x][!A(x)], \Gamma \Sequent \Delta$, oftewel $\Theta \Sequent \Xi$, geldig.
 \item De laatste afleidingsstap is \RightR{\lexists}. Werk dit geval
   zelf uit.
 \item De laatste afleidingsstap is \RightR{\lforall}. Dan zijn er
@@ -261,14 +257,13 @@ We beginnen met de regels met maar één premisse.
   $\Delta$. Volgens de inductiehypothese
   is de premisse van de laatste afleidingsstap geldig. We moeten
   aantonen dat ook de conclusie geldig is, dus dat voor elke
-  !!{structure}~$\Struct M$ ofwel (a)
-  $\Sat{M}{\lforall[x][!A(x)]}$, ofwel (b) $\Sat/{M}{!C}$ voor een $!C
+  !!{structure}~$\Struct M$ ofwel (a)~$\Sat{M}{\lforall[x][!A(x)]}$, ofwel (b)~$\Sat/{M}{!C}$ voor een $!C
   \in \Gamma$, ofwel (c)~$\Sat{M}{!C}$ voor een $!C \in \Delta$.
 
-  Zij $\Struct{M}$ een willekeurige !!{structure}. Als (b) of (c)
+  Zij $\Struct{M}$ een willekeurige !!{structure}. Als (b) of~(c)
   geldt, zijn we klaar. Neem dus aan dat geen van beide geldt: voor
   alle $!C \in \Gamma$ geldt $\Sat{M}{!C}$, en voor alle $!C \in
-  \Delta$ geldt $\Sat/{M}{!C}$. We moeten aantonen dat (a) geldt, dus
+  \Delta$ geldt $\Sat/{M}{!C}$. We moeten aantonen dat (a)~geldt, dus
   $\Sat{M}{\lforall[x][!A(x)]}$. Volgens
   \olref[syn][ass]{prop:sat-quant} hoeven we daarvoor alleen aan te
   tonen dat $\Sat{M}{!A(x)}[s]$ voor elke toekenning van objecten aan
@@ -307,14 +302,12 @@ Nu behandelen we de regels met twee premissen.
   Laat \iftag{FOL}{$\Struct{M}$ !!a{structure} zijn}{$\pAssign{v}$
     !!a{valuation} zijn}. Volgens de inductiehypothese zijn de
   premissen geldig, zodat \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}
-  beide premissen vervult. Er zijn twee gevallen: (a)
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ en (b)
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. In geval (a) kan
+  beide premissen vervult. Er zijn twee gevallen: (a)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ en (b)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. In geval~(a) kan
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} de linkerpremisse alleen
   vervullen als hij $\Gamma \Sequent \Delta$ vervult. Dan vervult hij
-  ook de conclusie. In geval (b) kan
+  ook de conclusie. In geval~(b) kan
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} de rechterpremisse alleen
-  vervullen als hij $\Pi \setminus \Lambda$ vervult. Ook dan vervult
+  vervullen als hij $\Pi \Sequent \Lambda$ vervult. Ook dan vervult
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} de conclusie.
 \item De laatste afleidingsstap is \RightR{\land}. Dan eindigt $\pi$ in
   \begin{prooftree}
@@ -329,7 +322,7 @@ Nu behandelen we de regels met twee premissen.
     M$}{!!a{valuation}~$\pAssign{v}$}. Als
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} de sequent $\Gamma \Sequent
   \Delta$ vervult, zijn we klaar. Neem dus aan dat dit niet zo is.
-  Volgens de inductiehypothese is $\Gamma \fCenter \Delta, !A$ geldig,
+  Volgens de inductiehypothese is $\Gamma \Sequent \Delta, !A$ geldig,
   zodat
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Op dezelfde manier volgt uit
   de geldigheid van $\Gamma \Sequent \Delta, !B$ dat
