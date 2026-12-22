@@ -4,7 +4,7 @@ Nederlandse vertaling van het [Open Logic Text](https://openlogicproject.org/), 
 
 **[De tekst als PDF](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl.pdf)**, [als EPUB voor een e-reader](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl.epub) of [als webpagina’s](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-html-nl.zip) (pak het ZIP-bestand uit en begin bij `index.html`).
 
-Dezelfde inhoud is er ook [in gewone mensentaal](https://github.com/KokunoYumeto/OpenLogic-nl), met kortere zinnen en gewonere woorden.
+Dezelfde inhoud is er ook [in gewone mensentaal](https://github.com/KokunoYumeto/OpenLogic-nl), voor wie de academische taal niet kent.
 
 ## Wat staat erin
 
