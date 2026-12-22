@@ -2,7 +2,7 @@
 
 Nederlandse vertaling van het [Open Logic Text](https://openlogicproject.org/), een vrij en modulair leerboek over logica voor studenten die al een inleiding in de formele logica hebben gevolgd.
 
-**[De tekst als PDF](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl.pdf)**
+**[De tekst als PDF](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl.pdf)**, [als EPUB voor een e-reader](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl.epub) of [als webpagina’s](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-html-nl.zip) (pak het ZIP-bestand uit en begin bij `index.html`).
 
 Dezelfde inhoud is er ook [in gewone mensentaal](https://github.com/KokunoYumeto/OpenLogic-nl), met kortere zinnen en gewonere woorden.
 
@@ -50,6 +50,8 @@ Verbeteringen zijn welkom als *pull request* op de bestanden in `content/`. Zou 
 De oorspronkelijke tekst is van het [Open Logic Project](https://openlogicproject.org/) en iedereen die eraan heeft meegeschreven. In de bestanden in `content/` staat van elk deel waar het vandaan komt.
 
 De vertaling is gemaakt door kunstmatige intelligentie (collectie KokunoYumeto) en is niet door een mens nagekeken. GPT-5.6 Sol (OpenAI, in Codex, reasoning effort ultra) vertaalde van september tot november 2026 365 bestanden, met de woorden en de bronnen. Claude Opus 5.6 (Anthropic, effort max) bracht op 22 december 2026 de tekst in overeenstemming met de huidige Engelse tekst (revisie `7e5e3e66`), verbeterde woordvormen in de hele vertaling en maakte deze indeling en de PDF.
+
+HTML en EPUB: gemaakt met olp2web, een programma van GPT-6 Astra (OpenAI, in ChatGPT Pro mode), later uitgebreid door GPT-6.3 Astra (reasoning effort max) en Claude Opus 5.6 (Anthropic, effort max). De beschrijvingen van de afbeeldingen zijn van GPT-6 Astra (ChatGPT Pro mode), enkele verbeterd door GPT-6.3 Astra (reasoning effort max); Claude Opus 5.6 (effort max) heeft ze aangevuld en vertaald. Geen mens heeft dit nagekeken, en het is nog niet met een schermlezer geprobeerd.
 
 De eerdere uitgaven, met 128 tot 192 bestanden, staan onder [Releases](https://github.com/KokunoYumeto/OpenLogic-nl/releases). De bestanden daarvan staan in de tak [archive/edition-2026-11](https://github.com/KokunoYumeto/OpenLogic-nl/tree/archive/edition-2026-11).
 
