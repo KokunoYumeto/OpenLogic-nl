@@ -12,15 +12,15 @@
 Wat hebben $\lambd[x][x]$ en $\lambd[y][y]$ met elkaar te maken?
 Beide geven hun invoer onveranderd terug. Ze beschrijven dus dezelfde
 functie, ook al zijn het niet letterlijk dezelfde termen. Alleen de
-naam van de gebonden variabele verschilt. Zo'n nieuwe naam voor een
-gebonden variabele heet \emph{$\alpha$-conversie}.
+naam van de gebonden variabele verschilt. Een gebonden variabele zo'n nieuwe naam geven
+heet \emph{$\alpha$-conversie}.
 
 \begin{defn}[Eén gebonden variabele hernoemen, $\aconvone$]
   Stel dat in term $M$ ergens $\lambd[x][N]$ staat. Kies voor die
   gebonden variabele een andere naam. In de formules heet die nieuwe
-  naam y. We eisen
-  $x \neq y \text{ en } y \notin \FV{N}$ en de
-  vervanging $\Subst{N}{y}{x}$ moet gedefinieerd zijn. Vervang dat ene
+  naam~$y$. We eisen dat
+  $x \neq y$ en $y \notin \FV{N}$, en dat de
+  vervanging $\Subst{N}{y}{x}$ gedefinieerd is. Vervang dat ene
   stuk dan door
   \begin{equation*}
     \lambd[y][\Subst{N}{y}{x}]
@@ -180,8 +180,6 @@ volgende regels:
     $Q \aconvone P$ staat dus al in die regel:
     $Q = \lambd[y][\Subst{N}{y}{x}]$ en $P = \lambd[x][N]$. Dus
     $\lambd[y][\Subst{N}{y}{x}] \aconvone \lambd[x][N]$.
-    Voor deze stap hoeven we \olref[sub]{thm:clr} en
-    \olref[sub]{thm:inv} dus niet te gebruiken.
   \end{enumerate}
 \end{proof}
 
@@ -202,14 +200,14 @@ volgende regels:
     hernoemingen in $Q$ verandert. Begin dan bij $Q$ en voer dezelfde
     stappen in omgekeerde volgorde uit.
     Volgens \olref{lem:inv} komen we zo terug bij~$P$.
-  \item Stel dat $P$ door $\alpha$-conversie en een eerste reeks in
+  \item Stel dat een eerste reeks hernoemingen $P$ in
     $Q$ verandert en een tweede reeks $Q$ in $R$. Voer eerst de eerste
     en daarna de tweede reeks uit. Zo verandert $P$ in~$R$.
   \end{enumerate}
 \end{proof}
 
-We noemen $M$ en $N$ voortaan \emph{$\alpha$-equivalent}. We schrijven
-$M \aeq N$ wanneer $M$ door $\alpha$-conversie in $N$ kan veranderen.
+We noemen $M$ en $N$ voortaan \emph{$\alpha$-equivalent}, en schrijven
+$M \aeq N$, wanneer $M$ door $\alpha$-conversie in $N$ kan veranderen.
 Omdat de relatie symmetrisch is, kan $N$ dan ook door
 $\alpha$-conversie in $M$ veranderen.
 
@@ -267,18 +265,18 @@ verschillen. Dat zegt de volgende stelling:
     $\lambd[x][N'] \aeq \lambd[z][\Subst{N'}{z}{x}]$. Dat mag omdat
     $z \ne x$, $z \notin \FV{N'}$ en $\Subst{N'}{z}{x}$
     gedefinieerd is.
-    We moeten ook zorgen dat de vervanging in de nieuwe body zelf
+    We moeten ook zorgen dat de vervanging in het nieuwe lichaam zelf
     gedefinieerd is. Pas de inductiehypothese daarom nog een keer op
-    die body toe, nu voor de andere vervanging. Kies een term zo dat
+    dat lichaam toe, nu voor de andere vervanging. Kies een term~$K$ zo dat
     $K \aeq \Subst{N'}{z}{x},\quad \Subst{K}{R}{y}\text{ gedefinieerd},
     \quad \Subst{\lambd[z][K]}{R}{y}\text{ gedefinieerd}$.
     Regel \olref{defn:aconvone1} laat dezelfde
     hernoemingen binnen de buitenste lambda toe. Gebruik die lambda als
     de gevraagde term. De laatste bewering volgt omdat de vervanging
-    in de body werkt, $z \neq y$ en $z \notin \FV{R}$.
+    in het lichaam werkt, $z \neq y$ en $z \notin \FV{R}$.
 
     Kijk voor het tweede deel eerst naar het geval waarin de andere
-    term dezelfde buitenste variabelenaam heeft. Neem een andere body
+    term dezelfde buitenste variabelenaam heeft. Neem een ander lichaam~$N''$
     waarvoor $N'' \aeq K$ geldt, en neem $R'' \aeq R$. Als de betrokken
     substituties gedefinieerd zijn, dan:
     \begin{multline*}

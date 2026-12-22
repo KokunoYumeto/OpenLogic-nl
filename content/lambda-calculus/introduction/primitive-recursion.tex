@@ -7,12 +7,12 @@
 \begin{document}
 
 \olfileid[nl-gewoon]{lam}{int}{pr}
-\olsection{Functies die \usetoken{S}{lambda definable} zijn, blijven dat na primitieve recursie}
+\olsection{Functies die \printtoken{s}{lambda definable} zijn, blijven dat na primitieve recursie}
 
 Bij primitieve recursie is er meer werk nodig. Daarom gaan we stap voor
 stap te werk. Neem aan dat we al de termen $G'$ en $H'$
-hebben. De twee termen !!{lambda define} respectievelijk de functies
-$g$ en~$h$.
+hebben. De eerste !!{lambda define}s de functie~$g$ en de tweede de
+functie~$h$.
 We zoeken een term $F$ die de nieuwe functie~$f$ !!{lambda define}s.
 De nieuwe functie wordt door de volgende twee regels vastgelegd:
 \begin{align*}
@@ -21,8 +21,8 @@ f(x+1, \vec z) & = h(x, f(x,\vec z), \vec z).
 \end{align*}
 De eerste regel geeft de beginwaarde. De tweede regel maakt de volgende
 waarde uit het huidige getal, de vorige waarde en dezelfde extra
-invoeren. Algemeen gebruiken we de lambda-termen $G'$ en~$H'$. De
-vereiste term is~$F$.
+invoeren. In het algemeen hebben we lambda-termen $G'$ en~$H'$ en zoeken we een
+term~$F$ waarvoor geldt:
 \begin{align*}
 F(\num{0}, \vec z) & \equiv G'(\vec z) \\
 F(\overline{n+1}, \vec z) & \equiv H'(\num{n}, F(\num{n}, \vec z), \vec z)
@@ -37,7 +37,7 @@ zoeken nu alleen een term~$F$.
 \begin{align*}
 F(\num 0) & \equiv G \\
 F(\overline {n+1}) & \equiv H(\num{n},F(\num{n}))
-\intertext{voor ieder $n$:}
+\intertext{voor ieder natuurlijk getal~$n$. Daarbij is}
 G & = \lambd[\vec z][G'(\vec z)] \text{ en}\\
 H(u,v) & = \lambd[\vec z][H'(u,v(\vec z),\vec z)].
 \end{align*}
@@ -100,7 +100,7 @@ uitkomst te maken. Tijdens de berekening bewaren we beide gegevens in
 een reeks \emph{paren}. De Church-getallen herhalen één stap het juiste
 aantal keren.
 \[
-\tuple{\num 0, F(\num 0)}, \tuple{\num 1, F(\num 1)}, \dots,
+\tuple{\num 0, F(\num 0)}, \tuple{\num 1, F(\num 1)}, \dots.
 \]
 Het eerste paar is $\tuple{\num 0, G}$. Uit een paar
 $\tuple{\num{n}, F(\num{n})}$ willen we het volgende paar

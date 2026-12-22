@@ -47,13 +47,13 @@ achteraan toevoegen en twee rijen achter elkaar zetten.
 \begin{proof}
   Definieer de relatie $R(i, s)$ door
   \[
-  R(i, s) \text{ dan en slechts dan als }
+  R(i, s) \text{ precies als }
   p_i \mid s \land p_{i+1} \nmid s.
   \]
   $R$ is duidelijk primitief recursief. Neem nu aan dat $s$ de code van
   een niet-lege rij is, dus
   \[
-  s = p_0^{a_0+1} \cdot \dots \cdot p_{k}^{a_{k}+1},
+  s = p_0^{a_0+1} \cdot \dots \cdot p_{k}^{a_{k}+1}.
   \]
   Dan geldt $R(i,s)$ wanneer $p_i$ het grootste priemgetal is waarvoor
   $p_i \mid s$, dus wanneer $i = k$. Bij alle eerdere plaatsen deelt
@@ -152,8 +152,8 @@ aflezen aan haar lengte en grootste element. Neem eerst een rij $s$ met
 positieve lengte~$k$, waarvan elk element kleiner dan of gelijk aan een
 getal~$x$ is. De code $s$ heeft dan hoogstens $k$ priemfactoren. Elke
 priemfactor is hoogstens~$p_{k-1}$ en heeft een exponent van ten hoogste
-$x+1$ in de priemfactorisatie van~$s$. Als we elke factor door de
-grootst mogelijke waarde vervangen, krijgen we dus de grens
+$x+1$ in de priemfactorisatie van~$s$. We vervangen elke factor door de
+grootst mogelijke waarde. Als we dus definiëren
 \[
 \fn{sequenceBound}(x,k) = p_{k-1}^{k \cdot (x+1)},
 \]
@@ -174,14 +174,10 @@ kopieert de tweede rij.
   \fn{concat}(s,t) = {} & \bmin{v < \fn{sequenceBound}(s+t,\len{s} +
     \len{t})}{} \\
   & \quad(\len{v} = \len{s} + \len{t} \land {}\\
-    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i) \land {} \\
-      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})}
+    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i)} \land {} \\
+      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})
 \end{align*}
-De twee kopieereisen moeten onafhankelijk naast elkaar staan. In de
-weergegeven formule staat de tweede eis binnen de eerste. Als de eerste
-rij leeg is, wordt die buitenste eis vanzelf waar en zou de tweede eis
-verdwijnen. Voor de bedoelde definitie blijft de tweede eis ook dan
-zelfstandig gelden.
+
 
 \begin{prob}
 Laat zien dat er een primitief recursieve functie~$\fn{sconcat}(s)$

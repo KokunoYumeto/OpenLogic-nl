@@ -6,9 +6,15 @@ In de delen die er al zijn, is niets weggelaten: alle definities, stellingen, be
 
 **[Download het boek als PDF](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl-gewoon.pdf)**
 
+**Studieboeken** (elk een keuze uit de tekst, met een voorwoord en samenvattingen):
+
+- _[Verzamelingen, logica, berekening](textbooks/sets-logic-computation)_, de vertaling van _Sets, Logic, Computation_ van Richard Zach: [voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/slc-screen-nl-gewoon.pdf), [om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/slc-print-nl-gewoon.pdf).
+- _[Onvolledigheid en berekenbaarheid](textbooks/incompleteness-computability)_, de vertaling van _Incompleteness and Computability_ van Richard Zach: [voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/ic-screen-nl-gewoon.pdf), [om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/ic-print-nl-gewoon.pdf).
+- _[Logica voor gevorderden](textbooks/intermediate-logic)_, de vertaling van _Intermediate Logic_ van Michael Hallett en Richard Zach: [voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/il-screen-nl-gewoon.pdf), [om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/il-print-nl-gewoon.pdf).
+
 ## Wat staat erin
 
-366 paragrafen, 806 bladzijden: verzamelingen, functies en relaties, propositielogica, logica van de eerste orde, modeltheorie, berekenbaarheid, turingmachines, onvolledigheid, logica van de tweede orde, de lambda-calculus, bewijzen en inductie, geschiedenis en alfabetten om op te zoeken.
+366 paragrafen, 804 bladzijden: verzamelingen, functies en relaties, propositielogica, logica van de eerste orde, modeltheorie, berekenbaarheid, turingmachines, onvolledigheid, logica van de tweede orde, de lambda-calculus, bewijzen en inductie, geschiedenis en alfabetten om op te zoeken.
 
 Nog niet vertaald: meerwaardige logica, modale logica, toepassingen van modale logica, intuïtionistische logica, als-danzinnen over wat niet zo is (counterfactuals), verzamelingenleer met axioma’s en bewijstheorie. Die delen staan wel in het [Engels](https://builds.openlogicproject.org/) en in [zeventien andere vertalingen](https://kokunoyumeto.github.io/OpenLogic-translations/).
 
@@ -60,7 +66,7 @@ Verbeteringen zijn welkom als *pull request* op de bestanden in `content/`. Zou 
 
 De oorspronkelijke tekst is van het [Open Logic Project](https://openlogicproject.org/) en iedereen die eraan heeft meegeschreven. In de bestanden in `content/` staat van elk deel waar het vandaan komt.
 
-De vertaling is gemaakt door kunstmatige intelligentie (collectie KokunoYumeto) en is niet door een mens nagekeken. GPT-5.6 Sol (OpenAI, in Codex, reasoning effort ultra) vertaalde van september tot november 2026 365 bestanden, met de woorden, de regels voor gewone taal en de bronnen. Claude Opus 5.6 (Anthropic, effort max) bracht op 22 december 2026 de tekst in overeenstemming met de huidige Engelse tekst (revisie `7e5e3e66`), verbeterde woordvormen in de hele vertaling en schreef de delen over de lambda-calculus (de laatste twee hoofdstukken), bewijzen en inductie, de geschiedenis en de alfabetten en maakte deze indeling en de PDF.
+De vertaling is gemaakt door kunstmatige intelligentie (collectie KokunoYumeto) en is niet door een mens nagekeken. GPT-5.6 Sol (OpenAI, in Codex, reasoning effort ultra) vertaalde van september tot november 2026 365 bestanden, met de woorden, de regels voor gewone taal en de bronnen. Claude Opus 5.6 (Anthropic, effort max) bracht op 22 december 2026 de tekst in overeenstemming met de huidige Engelse tekst (revisie `7e5e3e66`), verbeterde woordvormen in de hele vertaling, schreef de delen over de lambda-calculus (de laatste twee hoofdstukken), bewijzen en inductie, de geschiedenis en de alfabetten, en de voorwoorden, samenvattingen en woordenlijsten van de studieboeken en maakte deze indeling en de PDF. Daarna is de hele tekst nagelezen door Claude Opus 5.6 (effort high); dat gaf ruim driehonderd verbeteringen.
 
 De eerdere uitgaven, met 128 tot 192 bestanden, staan onder [Releases](https://github.com/KokunoYumeto/OpenLogic-nl/releases). De bestanden daarvan staan in de tak [archive/edition-2026-11](https://github.com/KokunoYumeto/OpenLogic-nl/tree/archive/edition-2026-11).
 

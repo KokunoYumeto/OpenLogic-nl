@@ -1,0 +1,122 @@
+% Part: incompleteness
+% Chapter: computability-incompleteness
+% Section: g1-halting-problem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{inc}{cpi}{hal}
+\olsection{Onvolledigheid bewijzen met het stopprobleem}
+
+\begin{thm}\ollabel{thm:undecidable}
+Is $\Th{T}$ een $\omega$-consistente theorie die alle primitief recursieve relaties
+representeert, dan is $\Th{T}$~onbeslisbaar.
+\end{thm}
+
+\begin{proof}
+  $\Th{T}$ representeert alle primitief recursieve relaties, dus ook het $T$-predicaat van
+  Kleene. Er is dus een !!{formula}~$!T(e, x, s)$ waarvoor het volgende geldt:
+  \begin{enumerate}
+    \item\ollabel{case:def} als $\cfind{e}(n) \fdefined$, dan is er een~$k \in \Nat$ waarvoor
+    $\Th{T} \Proves !T(\num{e}, \num{n}, \num{k})$, en
+    \item\ollabel{case:undef} als $\cfind{e}(n) \fundefined$, dan geldt voor alle $k \in \Nat$
+    dat $\Th{T} \Proves \lnot !T(\num{e}, \num{n}, \num{k})$.
+  \end{enumerate}
+  Stel dat $\Th{T}$ $\omega$-consistent is, alle primitief recursieve relaties representeert,
+  én beslisbaar is. Dan laten we zien dat we ook de verzameling $K = \Setabs{e}{\cfind{e}(e)
+  \fdefined}$ zouden kunnen beslissen, het ``zelfstopprobleem''.
+
+  $\Th{T}$ is een theorie, dus alles wat logisch uit $\Th{T}$ volgt, zit er al in. Als $\Th{T}
+  \Proves !T(\num{e}, \num{e}, \num{k})$, dan geldt dus ook $\Th{T} \Proves
+  \lexists[z][!T(\num{e}, \num{e}, z)]$. Samen met~\olref{case:def} betekent dit: als
+  $\cfind{e}(e) \fdefined$, dan $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$. Nu de
+  andere kant op. $\Th{T}$ is $\omega$-consistent. Het kan dus niet dat $\Th{T} \Proves \lnot
+  !T(\num{e}, \num{e}, \num{k})$ voor alle $k \in \Nat$ en dat ook $\Th{T} \Proves
+  \lexists[z][!T(\num{e}, \num{e}, z)]$. Volgens \olref{case:undef} geldt dus: als $\cfind{e}(e)
+  \fundefined$, dan $\Th{T} \Proves/ \lexists[z][!T(\num{e}, \num{e}, z)]$. Bij elkaar:
+  $\cfind{e}(e) \fdefined$ precies als $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$.
+
+  Was $\Th{T}$ beslisbaar, dan konden we dus bepalen of $\cfind{e}(e)$ gedefinieerd is, dus of
+  $e \in K$. We hoefden alleen te beslissen of $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e},
+  z)]$. Maar $K$ is onbeslisbaar (\olref[cmp][thy][ncp]{thm:K}).
+\end{proof}
+
+\begin{thm}
+  \ollabel{thm:complete-decidable}
+  Is\/ $\Th{T}$ een !!{complete}s en consistente !!{c.e.} theorie, dan is $\Th{T}$ beslisbaar.
+\end{thm}
+
+\begin{proof}
+  In gewone woorden: we kunnen met een berekening alle stellingen van een !!{c.e.} theorie
+  opsommen. Willen we voor een bepaalde $!A$ beslissen of $\Th{T} \Proves !A$, dan gaan we al die
+  stellingen langs tot we $!A$ of~$\lnot !A$ vinden. Dat moet een keer gebeuren, want $\Th{T}$ is
+  !!{complete}. Komt $!A$ in de opsomming voor, dan weten we dat $\Th{T} \Proves !A$. $\Th{T}$ is
+  consistent, dus maar één van $!A$ en $\lnot !A$ is een stelling. Komt $\lnot !A$ in de
+  opsomming voor, dan weten we dus dat $\Th{T} \Proves/ !A$.
+
+  Preciezer gaat het zo. $\Th{T}$ is volledig en consistent, en een berekenbare functie~$f$ somt
+  haar op. Bekijk de getallen die niet het G\"odelgetal van een stelling van $\Th{T}$ zijn. Dat
+  zijn
+  \[\Complement{\Gn{\Th{T}}} = \Setabs{n}{\lexists[k][(\lnot
+  \fn{Sent}(n) \lor (\Gn{\lnot} \concat n) = f(k))]}.\] Want $\Gn{!A} \in \Nat \setminus
+  \Gn{\Th{T}}$ precies als $!A$ helemaal geen zin is, of als haar ontkenning een stelling
+  van~$\Th{T}$ is. Volgens \olref[cmp][thy][eqc]{thm:exists-char} is
+  $\Complement{\Gn{\Th{T}}}$ !!{c.e.}, en dan is $\Th{T}$ beslisbaar volgens
+  \olref[cmp][thy][cmp]{thm:ce-comp}.
+\end{proof}
+
+\begin{cor}
+  Is\/ $\Th{T}$ $\omega$-consistent en !!{c.e.}, en representeert $\Th{T}$ alle primitief
+  recursieve relaties, dan is $\Th{T}$ onvolledig.
+\end{cor}
+
+\begin{proof}
+  Stel dat $\Th{T}$ volledig is. Een $\omega$-consistente theorie is consistent. Dus is $\Th{T}$
+  consistent, en dan ook beslisbaar volgens \olref{thm:complete-decidable}. Dat is in
+  tegenspraak met \olref{thm:undecidable}.
+\end{proof}
+
+Dit bewijs van de eerste onvolledigheidsstelling van G\"odel geeft je geen voorbeeld van een
+onbeslisbare zin. Een bewijs met het diagonalisatielemma doet dat wel (zie
+\olref[inc][inp][1in]{sec}).
+
+\begin{thm}\ollabel{thm:g1} Stel dat $\Th{T}$ een $\omega$-consistente !!{c.e.} theorie is die
+  alle primitief recursieve relaties representeert. Dan is er een !!{sentence}~$G$ waarvoor
+  $\Th{T} \Proves/ G$ en $\Th{T} \Proves/ \lnot G$. Je kunt $G$~echt opschrijven als je de
+  berekenbare opsomming van\/~$\Th{T}$ hebt.
+\end{thm}
+
+\begin{proof}
+  Laat $f$ een berekenbare opsomming van~$\Th{T}$ zijn. Bekijk de functie~$g(e)$ die met~$f$ naar
+  een bewijs van $\lnot\lexists[z][!T(\num{e}, \num{e}, z)]$ zoekt. Vindt ze er een, dan geeft ze
+  $0$. Vindt ze er geen, dan is ze ongedefinieerd. Laat $k$ de index van~$g$ zijn, dus $g =
+  \cfind{k}$. Door de definitie van $g$ geldt dan: $g(e) \fdefined$ precies als $\Th{T} \Proves
+  \lnot\lexists[z][!T(\num{e}, \num{e}, z)]$. Er is dus een $m$ waarvoor $T(k, e, m)$ precies als
+  $\Th{T} \Proves \lnot\lexists[z][!T(\num{e}, \num{e}, z)]$. Neem nu $e = k$. Dan is er een $m$
+  waarvoor $T(k, k, m)$ precies als $\Th{T} \Proves \lnot\lexists[z][!T(\num{k}, \num{k}, z)]$.
+
+  Stel dat $g(k) \fdefined$, dus $\cfind{k}(k) \fdefined$. Dan geldt $T(k, k, m)$ voor een $m$.
+  Door wat we net zagen, geldt dan $\Th{T} \Proves \lnot\lexists[z][!T(\num{k}, \num{k}, z)]$.
+  Maar $\Th{T}$ representeert~$T$, dus ook $\Th{T} \Proves !T(\num{k}, \num{k}, \num{m})$, en
+  daarom $\Th{T} \Proves \lexists[z][!T(\num{k}, \num{k}, z)]$. Dat kan niet, want $\Th{T}$ is
+  consistent. Dus $g(k) \fundefined$, en dat betekent $\Th{T} \Proves/
+  \lnot\lexists[z][!T(\num{k}, \num{k}, z)]$.
+
+  Omdat $g(k) \fundefined$, geldt $T(k, k, m)$ voor geen enkele~$m$. $\Th{T}$ representeert~$T$,
+  dus $\Th{T} \Proves \lnot !T(\num{k}, \num{k}, \num{m})$ voor alle~$m$. En omdat $\Th{T}$
+  $\omega$-consistent is, geldt $\Th{T} \Proves/ \lexists[z][!T(\num{k}, \num{k}, z)]$.
+
+  We kunnen voor $G$ dus de zin $\lnot\lexists[z][!T(\num{k}, \num{k}, z)]$ nemen. Weten we precies
+  hoe~$g$ wordt berekend, dan kunnen we de index~$k$ van~$g$ bepalen. Weten we ook precies wat~$T$
+  is, en hebben we een constructief bewijs dat de !!{formula}~$!T$ in~$\Th{T}$ de relatie~$T$
+  representeert, dan kunnen we $G$ echt vinden uit de berekenbare opsomming van~$\Th{T}$.
+\end{proof}
+
+Je weet nog dat $\lexists[z][!T(\num{e}, \num{k}, z)]$ ``zegt'' dat $\cfind{e}(k)\fdefined$. Dus
+``zegt'' $\lexists[z][!T(\num{k}, \num{k}, z)]$ dat $g(k) = \cfind{k}(k)\fdefined$, dus dat $g$
+stopt als ze zichzelf als invoer krijgt. Met andere woorden: $g$ zoekt in~$\Th{T}$ naar een bewijs
+van een formule die zegt ``$g$ stopt niet bij zichzelf''. Is er zo'n bewijs, dan stopt ze. Is het er
+niet, dan stopt ze niet.
+
+\end{document}

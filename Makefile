@@ -20,7 +20,7 @@ all: open-logic-debug-nl-gewoon.pdf open-logic-complete-nl-gewoon.pdf index.html
 
 everything: $(ALLPDFFILES) index.html
 
-TEXTBOOKS = 
+TEXTBOOKS = sets-logic-computation incompleteness-computability intermediate-logic
 
 textbooks: FORCE_MAKE
 	for text in $(TEXTBOOKS) ; do \
