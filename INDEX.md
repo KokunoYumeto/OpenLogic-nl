@@ -4,6 +4,8 @@ Deze site bevat de PDF's die gemaakt zijn van de [LaTeX-bronnen](https://github.
 
 Het Open Logic Text bestaat in [verschillende talen](https://builds.openlogicproject.org/locale/).
 
+Deze vertaling is geschreven in de taal waarin mensen praten. Alle definities, stellingen, bewijzen en formules staan erin; alleen zijn de zinnen korter en de woorden gewoner. Twaalf van de negentien delen zijn klaar.
+
 ## Volledige tekst
 
 - [Open Logic Text, volledige tekst](open-logic-complete-nl-gewoon.pdf): alles wat vertaald is, in een leesbare volgorde en met de opmerkingen van de auteurs.
