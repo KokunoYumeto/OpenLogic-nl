@@ -2,7 +2,7 @@
 
 Een vrij leerboek over logica en over wat computers wel en niet kunnen uitrekenen, in Nederlands dat je gewoon kunt lezen. Het is de vertaling van het [Open Logic Text](https://openlogicproject.org/), dat aan universiteiten wordt gebruikt.
 
-In de delen die er al zijn, is niets weggelaten: alle definities, stellingen, bewijzen en opgaven staan erin, met dezelfde formules. Alleen de zinnen zijn korter en de woorden gewoner. Vaktermen die je nodig hebt, blijven staan en worden uitgelegd.
+In de delen die er al zijn, is niets weggelaten: alle definities, stellingen, bewijzen en opgaven staan erin, met dezelfde formules. Je hoeft alleen geen academische taal te kennen om eraan te beginnen: de tekst gebruikt gewone woorden, en de vaktermen die je nodig hebt, blijven staan en worden uitgelegd.
 
 **[Download het boek als PDF](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl-gewoon.pdf)**, [als EPUB voor een e-reader](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl-gewoon.epub) of [als webpagina’s](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-html-nl-gewoon.zip) (pak het ZIP-bestand uit en begin bij `index.html`).
 
@@ -23,14 +23,12 @@ Nog niet vertaald: meerwaardige logica, modale logica, toepassingen van modale l
 | | gewone mensentaal | wetenschappelijk Nederlands |
 |---|---|---|
 | voor wie | wie de inhoud wil begrijpen zonder door academische taal heen te moeten | wie de gebruikelijke taal van Nederlandse logicadictaten wil |
-| woorden per zin, gemiddeld | 12 | 16 |
-| zinnen van meer dan 30 woorden | 2% | 8% |
 | bronnen | deze pagina (`main`) | [tak `nl`](https://github.com/KokunoYumeto/OpenLogic-nl/tree/nl) |
 | PDF | [downloaden](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl-gewoon.pdf) | [downloaden](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl.pdf) |
 | EPUB | [downloaden](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl-gewoon.epub) | [downloaden](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl.epub) |
 | webpagina’s (ZIP) | [downloaden](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-html-nl-gewoon.zip) | [downloaden](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-html-nl.zip) |
 
-De getallen zijn gemeten over de 342 paragrafen die in beide versies staan. Voor de gewone versie is gekeken naar hoe mensen echt praten, met opgenomen gesprekken (het [IFADV-corpus](https://www.fon.hum.uva.nl/IFA-SpokenLanguageCorpora/IFADVcorpus/)) en met de woorden uit filmondertitels (SUBTLEX-NL, van Keuleers, Brysbaert en New, 2010).
+Voor de gewone versie is gekeken naar hoe mensen echt praten, met opgenomen gesprekken (het [IFADV-corpus](https://www.fon.hum.uva.nl/IFA-SpokenLanguageCorpora/IFADVcorpus/)) en met de woorden uit filmondertitels (SUBTLEX-NL, van Keuleers, Brysbaert en New, 2010).
 
 ## Woorden en bronnen
 
@@ -58,7 +56,7 @@ cd content/first-order-logic/completeness
 latexmk -r ../../../latexmkrc completeness
 ```
 
-*In English:* Open Logic Text in everyday Dutch: the complete content with the same formulas, in shorter sentences and more common words; the branch `nl` holds the version in academic Dutch. This repository has the layout of an OpenLogic localization: clone it as `locale/nl-gewoon` of an OpenLogic checkout and run `latexmk` (pdfLaTeX) on the complete text or on any section, chapter or part.
+*In English:* Open Logic Text in everyday Dutch: the complete content with the same formulas, for readers who do not know the academic register; the branch `nl` holds the version in academic Dutch. This repository has the layout of an OpenLogic localization: clone it as `locale/nl-gewoon` of an OpenLogic checkout and run `latexmk` (pdfLaTeX) on the complete text or on any section, chapter or part.
 
 ## Verbeteren
 
