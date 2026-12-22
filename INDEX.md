@@ -4,13 +4,15 @@ Deze site bevat de PDF's die gemaakt zijn van de [LaTeX-bronnen](https://github.
 
 Het Open Logic Text bestaat in [verschillende talen](https://builds.openlogicproject.org/locale/).
 
-Deze vertaling is geschreven in de taal waarin mensen praten. Alle definities, stellingen, bewijzen en formules staan erin; alleen zijn de zinnen korter en de woorden gewoner. Twaalf van de negentien delen zijn klaar.
+Je hoeft geen academische taal te kennen om aan deze vertaling te beginnen: ze is geschreven in de taal waarin mensen praten, en de vaktermen die je nodig hebt, worden uitgelegd. Alle definities, stellingen, bewijzen en formules staan erin. Twaalf van de negentien delen zijn klaar.
 
 ## Volledige tekst
 
 - [Open Logic Text, volledige tekst](open-logic-complete-nl-gewoon.pdf): alles wat vertaald is, in een leesbare volgorde en met de opmerkingen van de auteurs.
+- [Dezelfde tekst als webpagina’s (ZIP)](open-logic-complete-html-nl-gewoon.zip): pak het bestand uit en begin bij `index.html`.
+- [Dezelfde tekst voor een e-reader (EPUB)](open-logic-complete-nl-gewoon.epub)
 - [Open Logic Text, testversie](open-logic-debug-nl-gewoon.pdf): dezelfde tekst, met de namen van de bestanden en van de eigen opdrachten van het Open Logic Text erbij.
-- [Open Logic Text in wetenschappelijk Nederlands](open-logic-complete-nl.pdf): acht delen van dezelfde tekst, in de taal van Nederlandse logicadictaten.
+- [Open Logic Text in wetenschappelijk Nederlands](open-logic-complete-nl.pdf): acht delen van dezelfde tekst, in de taal van Nederlandse logicadictaten. Ook [als webpagina’s (ZIP)](open-logic-complete-html-nl.zip) en [als EPUB](open-logic-complete-nl.epub).
 
 ## Studieboeken
 
