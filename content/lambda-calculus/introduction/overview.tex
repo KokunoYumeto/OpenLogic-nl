@@ -1,0 +1,76 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: overview
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{lam}{int}{ovr}
+\olsection{Overzicht}
+
+Alonzo Church ontwierp de lambda-calculus in het begin van de jaren dertig.
+Hij wilde er constructieve logica op bouwen. Hij bedoelde de calculus
+\emph{niet} als model van de berekenbare functies. Toch bleek al snel
+dat de calculus dezelfde klasse functies geeft als andere definities
+van berekenbaarheid. Voorbeelden zijn functies die een turingmachine
+kan berekenen en partieel recursieve functies. Die laatste mogen bij
+sommige invoer zonder uitkomst blijven. Dat was eerst enigszins
+verrassend. Juist daarom is deze beschrijving van berekenbaarheid zo
+interessant.
+
+Met lambdanotatie schrijf je meteen wat een functie doet. Je hoeft de
+functie niet eerst een aparte naam te geven. Je kunt zeggen: “laat $f$
+de functie zijn waarvoor $f(x) = x + 3$”. In plaats daarvan kun je
+rechtstreeks zeggen: “laat $f$ de functie $\lambd[x][(x + 3)]$ zijn”.
+$\lambd[x][(x+3)]$ is dus een \emph{naam} voor de functie die drie bij
+de invoer optelt. De letter $x$ houdt hier alleen een plaats open.
+Je kunt de hele uitdrukking net zo goed schrijven als
+$\lambd[y][(y + 3)]$; dat geeft dezelfde functie. Ook andere vaste
+waarden kunnen in de uitdrukking blijven staan. Stel dat $g(x, y)$ een
+functie met twee invoeren is en dat $k$ een natuurlijk getal is. Dan
+is $\lambd[x][g(x,k)]$ de functie die bij iedere invoer~$x$ de uitkomst
+~$g(x, k)$ geeft.
+
+Vanuit een uitdrukking een functie maken heet
+\emph{lambda-abstractie}. De andere handeling heet
+\emph{applicatie}: je kunt een functie op een invoer
+\emph{toepassen}. Neem een functie $f$ op de natuurlijke getallen.
+Geef de functie de invoer 2. In de gewone notatie schrijven we de
+uitkomst als~$f(2)$.
+
+Zet je lambda-abstractie en applicatie achter elkaar, dan kun je de
+uitkomst vereenvoudigen. Je vervangt in de functie de letter die de
+invoerplek aangeeft door de gegeven invoer. Zo wordt
+\[
+(\lambd[x][(x + 3)])(2)
+\]
+vereenvoudigd tot~$2 + 3$.
+
+Tot nu toe gebruikten we alleen een nieuwe schrijfwijze voor bekende
+ideeën. Maar de lambda-calculus gaat verder en kijkt anders naar functies
+dan de verzamelingenleer. Hier gelden drie afspraken:
+\begin{enumerate}
+\item Alles staat voor een functie.
+\item Je kunt functies maken met lambda-abstractie.
+\item Je mag alles op al het andere toepassen.
+\end{enumerate}
+Is $F$ bijvoorbeeld een term in de lambda-calculus, dan geldt $F(F)$ altijd
+als een betekenisvolle uitdrukking. Dit ruime systeem heet de
+\emph{ongetypeerde} lambda-calculus, oftewel de lambda-calculus zonder typen.
+Zonder typen mag je elke uitdrukking op elke andere toepassen.
+
+\begin{digress}
+Er is ook een lambda-calculus met typen: de \emph{getypeerde} lambda-calculus.
+De versie met typen is een belangrijke variant van de versie zonder
+typen. Beide versies lijken in veel opzichten op elkaar. De versie met typen is
+echter veel gemakkelijker te verbinden met de klassieke
+verzamelingenleer. Sommige eigenschappen verschillen bovendien sterk.
+
+Onderzoek naar de lambda-calculus speelt een centrale rol in de
+theoretische informatica en bij het ontwerpen van programmeertalen.
+LISP is een vroeg voorbeeld van een taal waarop deze ideeën invloed
+hadden. John McCarthy ontwierp LISP in de jaren vijftig.
+\end{digress}
+
+\end{document}

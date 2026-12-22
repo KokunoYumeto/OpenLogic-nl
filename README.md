@@ -1,62 +1,69 @@
-# Open Logic in twee Nederlandse registers
+# Open Logic in gewone mensentaal
 
-**Gedeeltelijke leesuitgave: 192 van 722 broneenheden per register.**
+Een vrij leerboek over logica en over wat computers wel en niet kunnen uitrekenen, in Nederlands dat je gewoon kunt lezen. Het is de vertaling van het [Open Logic Text](https://openlogicproject.org/), dat aan universiteiten wordt gebruikt.
 
-Lees dezelfde volledige inhoud van OLP-0001 tot en met OLP-0192 in
-wetenschappelijk Nederlands of in gewone mensentaal voor volwassenen. De
-gewone versie is geen samenvatting, laat geen vakinhoud weg en verlaagt het
-wiskundige niveau niet. De vertaling blijft in uitvoering; 530 broneenheden
-vallen buiten deze uitgave.
+In de delen die er al zijn, is niets weggelaten: alle definities, stellingen, bewijzen en opgaven staan erin, met dezelfde formules. Alleen de zinnen zijn korter en de woorden gewoner. Vaktermen die je nodig hebt, blijven staan en worden uitgelegd.
 
-## Online lezen
+**[Download het boek als PDF](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl-gewoon.pdf)**
 
-- [Wetenschappelijk Nederlands](https://kokunoyumeto.github.io/OpenLogic-nl/readers/192-r1/nl-standard/OEBPS/generated/book.html)
-- [Gewone mensentaal](https://kokunoyumeto.github.io/OpenLogic-nl/readers/192-r1/nl-gewoon/OEBPS/generated/book.html)
-- [Een register kiezen](https://kokunoyumeto.github.io/OpenLogic-nl/readers/192-r1/)
+## Wat staat erin
 
-## Downloaden
+366 paragrafen, 806 bladzijden: verzamelingen, functies en relaties, propositielogica, logica van de eerste orde, modeltheorie, berekenbaarheid, turingmachines, onvolledigheid, logica van de tweede orde, de lambda-calculus, bewijzen en inductie, geschiedenis en alfabetten om op te zoeken.
 
-- [Wetenschappelijk Nederlands — volledige cumulatieve LaTeX](https://github.com/KokunoYumeto/OpenLogic-nl/releases/download/v0.5.0-paired-192-of-722-readers/0-00-openlogic-nl-standaard-192-r1.tex)
-- [Wetenschappelijk Nederlands — complete bewerkbare bronboom (ZIP)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/download/v0.5.0-paired-192-of-722-readers/0-01-openlogic-nl-standaard-192-r1-bronnen.zip)
-- [Wetenschappelijk Nederlands — EPUB](https://github.com/KokunoYumeto/OpenLogic-nl/releases/download/v0.5.0-paired-192-of-722-readers/0-02-openlogic-nl-standaard-192-r1.epub)
-- [Gewone mensentaal — volledige cumulatieve LaTeX](https://github.com/KokunoYumeto/OpenLogic-nl/releases/download/v0.5.0-paired-192-of-722-readers/0-03-openlogic-nl-gewone-mensentaal-192-r1.tex)
-- [Gewone mensentaal — complete bewerkbare bronboom (ZIP)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/download/v0.5.0-paired-192-of-722-readers/0-04-openlogic-nl-gewone-mensentaal-192-r1-bronnen.zip)
-- [Gewone mensentaal — EPUB](https://github.com/KokunoYumeto/OpenLogic-nl/releases/download/v0.5.0-paired-192-of-722-readers/0-05-openlogic-nl-gewone-mensentaal-192-r1.epub)
+Nog niet vertaald: meerwaardige logica, modale logica, toepassingen van modale logica, intuïtionistische logica, als-danzinnen over wat niet zo is (counterfactuals), verzamelingenleer met axioma’s en bewijstheorie. Die delen staan wel in het [Engels](https://builds.openlogicproject.org/) en in [zeventien andere vertalingen](https://kokunoyumeto.github.io/OpenLogic-translations/).
 
-- [Controlesamenvatting](https://github.com/KokunoYumeto/OpenLogic-nl/releases/download/v0.5.0-paired-192-of-722-readers/06-controles-192-r1.json)
-- [Nederlandstalig keuze- en beoordelingsregister](https://github.com/KokunoYumeto/OpenLogic-nl/releases/download/v0.5.0-paired-192-of-722-readers/08-keuzeregister-192-r1.jsonl)
-- [Volledige bronnen van de browser-HTML](https://github.com/KokunoYumeto/OpenLogic-nl/releases/download/v0.5.0-paired-192-of-722-readers/09-HTML-bronnen-192-r1.zip)
+## Twee versies
 
-## Wat is gecontroleerd?
+| | gewone mensentaal | wetenschappelijk Nederlands |
+|---|---|---|
+| voor wie | wie de inhoud wil begrijpen zonder door academische taal heen te moeten | wie de gebruikelijke taal van Nederlandse logicadictaten wil |
+| woorden per zin, gemiddeld | 12 | 16 |
+| zinnen van meer dan 30 woorden | 2% | 8% |
+| bronnen | deze pagina (`main`) | [tak `nl`](https://github.com/KokunoYumeto/OpenLogic-nl/tree/nl) |
+| PDF | [downloaden](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl-gewoon.pdf) | [downloaden](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl.pdf) |
 
-Beide EPUBs bevatten precies dezelfde 192 geaccepteerde broneenheden en native
-MathML. EPUBCheck 5.3.0 meldt geen fouten of waarschuwingen. De directe
-conversie is per register tweemaal bytegelijk herhaald; ieder bericht van
-Pandoc geldt in de bouwer als fout. Achttien representatieve brede en smalle
-browserweergaven zijn gecontroleerd. De bronarchieven, EPUB-extractie,
-1.602 lokale koppelingen en 643 openbare keuzeregels zijn opnieuw gebonden en
-gecontroleerd. Dit is geen menselijke beoordeling of nieuwe volledige
-taalkundige certificering.
+De getallen zijn gemeten over de 342 paragrafen die in beide versies staan. Voor de gewone versie is gekeken naar hoe mensen echt praten, met opgenomen gesprekken (het [IFADV-corpus](https://www.fon.hum.uva.nl/IFA-SpokenLanguageCorpora/IFADVcorpus/)) en met de woorden uit filmondertitels (SUBTLEX-NL, van Keuleers, Brysbaert en New, 2010).
 
-## Bronnen, herbouw en beoordelingsmateriaal
+## Woorden en bronnen
 
-Iedere EPUB heeft een rechtstreeks downloadbare cumulatieve LaTeX en een
-complete bron-ZIP met 192 doelbestanden, stijlen, figuren, bibliografie en
-bouwinstructies. LaTeX is de bewerkbare hoofdbron. Er is geen PDF in deze
-tussentijdse uitgave; de EPUB en online lezer zijn de leesversies. Het
-Nederlandstalige keuzeregister vermeldt bron- en doellocaties, gekozen
-weergaven, canonbewijs, alternatieven, zekerheid en een niet-blokkerende
-beoordelingsvraag. Engelse tekst daarin is uitsluitend een letterlijk behouden
-bronfragment, vakterm of historisch overwogen alternatief.
+[WOORDENLIJST.md](WOORDENLIJST.md) geeft van ruim 500 Engelse vaktermen de Nederlandse term en de Nederlandse leerboeken en dictaten waar die term vandaan komt. Op enkele plaatsen verbetert de vertaling een verschrijving in het Engels; die staan in [CORRECTIONS.md](CORRECTIONS.md).
 
-## Herkomst en AI-verantwoording
+## Zelf een PDF maken
 
-Gebaseerd op het [Open Logic Project](https://openlogicproject.org/), onder CC
-BY 4.0 met behoud van de oorspronkelijke componentlicenties. Dit is een
-onafhankelijke AI-vertaling, geen officiële uitgave of aanbeveling van het
-bronproject.
+Deze repository heeft de indeling van de vertalingen van OpenLogic ([LOCALIZATION.md](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/LOCALIZATION.md)). Je zet haar als `locale/nl-gewoon` in een kopie van OpenLogic. Je hebt een recente TeX-installatie met latexmk nodig.
 
-Vertaling en eerdere controles: OpenAI Codex. De huidige eigenaar gebruikt GPT-5.6 Sol, Ultra-inspanning; de exacte historische model- en inspanningsinstelling van ieder ouder tekstgedeelte is niet afzonderlijk bewezen en wordt daarom niet achteraf aan elk vertaalbyte toegeschreven. Samenstelling van deze reader, EPUB-conversie, redactionele correcties, deterministische bouwcontroles, verpakking, publicatie en downloadcontrole: OpenAI Codex — GPT-5.6 Sol, Ultra-inspanning. Geen menselijke redactie, beoordeling of goedkeuring wordt geclaimd.
+```sh
+git clone https://github.com/OpenLogicProject/OpenLogic
+cd OpenLogic/assets
+git clone https://github.com/OpenLogicProject/photos
+git clone https://github.com/OpenLogicProject/portraits
+cd ../locale
+git clone https://github.com/KokunoYumeto/OpenLogic-nl nl-gewoon
+cd nl-gewoon
+latexmk open-logic-complete
+```
 
-[Alle talen](https://kokunoyumeto.github.io/OpenLogic-translations/) ·
-[Vorige leesuitgave](https://github.com/KokunoYumeto/OpenLogic-nl/releases/tag/v0.4.0-paired-160-of-722-readers).
+Eén hoofdstuk maken gaat ook:
+
+```sh
+cd content/first-order-logic/completeness
+latexmk -r ../../../latexmkrc completeness
+```
+
+*In English:* Open Logic Text in everyday Dutch: the complete content with the same formulas, in shorter sentences and more common words; the branch `nl` holds the version in academic Dutch. This repository has the layout of an OpenLogic localization: clone it as `locale/nl-gewoon` of an OpenLogic checkout and run `latexmk` (pdfLaTeX) on the complete text or on any section, chapter or part.
+
+## Verbeteren
+
+Verbeteringen zijn welkom als *pull request* op de bestanden in `content/`. Zou een vakterm anders vertaald moeten worden, open dan een *issue*: "X kan beter als Y worden vertaald".
+
+## Wie dit gemaakt heeft
+
+De oorspronkelijke tekst is van het [Open Logic Project](https://openlogicproject.org/) en iedereen die eraan heeft meegeschreven. In de bestanden in `content/` staat van elk deel waar het vandaan komt.
+
+De vertaling is gemaakt door kunstmatige intelligentie (collectie KokunoYumeto) en is niet door een mens nagekeken. GPT-5.6 Sol (OpenAI, in Codex, reasoning effort ultra) vertaalde van september tot november 2026 365 bestanden, met de woorden, de regels voor gewone taal en de bronnen. Claude Opus 5.6 (Anthropic, effort max) bracht op 22 december 2026 de tekst in overeenstemming met de huidige Engelse tekst (revisie `7e5e3e66`), verbeterde woordvormen in de hele vertaling en schreef de delen over de lambda-calculus (de laatste twee hoofdstukken), bewijzen en inductie, de geschiedenis en de alfabetten en maakte deze indeling en de PDF.
+
+De eerdere uitgaven, met 128 tot 192 bestanden, staan onder [Releases](https://github.com/KokunoYumeto/OpenLogic-nl/releases). De bestanden daarvan staan in de tak [archive/edition-2026-11](https://github.com/KokunoYumeto/OpenLogic-nl/tree/archive/edition-2026-11).
+
+De tekst valt onder de licentie [Creative Commons Naamsvermelding 4.0 Internationaal](https://creativecommons.org/licenses/by/4.0/deed.nl). Voor de [foto's](https://github.com/OpenLogicProject/photos) gelden eigen voorwaarden; die staan achter in het boek.
+
+[Alle vertalingen](https://kokunoyumeto.github.io/OpenLogic-translations/)

@@ -1,0 +1,133 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: rice-theorem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{cmp}{thy}{rce}
+\olsection{De stelling van Rice}
+
+Wat er precies in $\fn{Tot}$ zit, bleek niet belangrijk in het bewijs
+van \olref[tot]{prop:total}. Bekijk dat bewijs nog eens. We lieten
+$h(x,y)$ precies hetzelfde doen als de constante functie $j(y) = 0$
+wanneer $x$ in $K$ zit. In dat geval hadden we die functie net zo goed
+iedere andere partieel berekenbare functie kunnen laten volgen. Dit
+idee geeft een algemenere stelling. Die zegt ongeveer dat je geen
+enkele niet-triviale eigenschap van berekenbare functies kunt
+beslissen.
+
+De rij $\cfind{0}$, $\cfind{1}$, $\cfind{2}$,~\dots is de vaste
+opsomming van partieel berekenbare functies die we hier gebruiken.
+
+\begin{thm}[Stelling van Rice]
+  Neem een willekeurige verzameling $C$ van partieel berekenbare
+  functies, en laat $A = \Setabs{n}{\cfind{n} \in C}$. Deze laatste
+  verzameling bevat dus precies de programmacodes van functies uit die
+  eerste verzameling. Als $A$ berekenbaar is, zijn er maar twee
+  mogelijkheden: $C$ is leeg, of $C$ bevat alle partieel berekenbare
+  functies.
+\end{thm}
+
+Een verzameling $A$ heet een {\em indexverzameling} als de gebruikte
+programmacode niet uitmaakt. Stel dat de indices $n$ en $m$ dezelfde
+functie ``berekenen''. Dan zitten $n$ en $m$ óf allebei in $A$, óf geen
+van beide. Je kunt gemakkelijk nagaan dat de verzameling~$A$ uit de
+stelling zo werkt. Ook andersom geldt dit. Als $A$~een indexverzameling
+is en $C$~bestaat uit de functies die deze indices berekenen, dan is
+$A = \Setabs{n}{\cfind{n} \in C}$.
+
+\begin{explain}
+Zo kun je de stelling van Rice ook lezen: geen enkele niet-triviale
+indexverzameling is beslisbaar. Het verschil tussen een \emph{programma}
+en de functie die het berekent is hier belangrijk. Een programma is
+tekst in je favoriete programmeertaal. Over die tekst kun
+je sommige vragen wel met een algoritme beantwoorden. Heeft dit
+programma meer dan 150 tekens? Heeft het meer dan 22 regels? Staat er
+een ``while''-opdracht in? Komt de tekst ``hello world'' ooit als
+argument van een ``print''-opdracht voor? De stelling van Rice gaat
+niet over zulke vragen. Zij zegt dat je geen niet-triviale vraag kunt
+beslissen over wat het programma \emph{doet}. Stopt het programma bij
+invoer $0$? Stopt het ooit? Geeft het ooit een even
+getal als uitkomst?
+\end{explain}
+
+\begin{proof}[Bewijs van de stelling van Rice]
+Neem aan dat $C$ niet leeg is en ook niet alle partieel berekenbare
+functies bevat. Laat $A$ bestaan uit de indices van functies in~$C$.
+We laten zien dat we het stopprobleem konden oplossen als $A$
+berekenbaar was. Daaruit volgt dat $A$~niet berekenbaar is.
+
+We mogen aannemen dat de nergens gedefinieerde functie $f$ niet in $C$
+zit. Als dat niet zo is, wisselen we hieronder $C$ en het complement
+ervan om. Kies een willekeurige functie $g$ in~$C$. Stel even dat we
+over~$A$ konden beslissen. Dan konden we indices die~$f$ berekenen
+onderscheiden van indices die~$g$ berekenen. Met dat onderscheid konden
+we vervolgens het stopprobleem oplossen.
+
+Zo doen we dat. Met de universele partieel berekenbare functie maken we
+de volgende functie:
+\[
+h(x,y) \simeq
+\begin{cases}
+\text{ongedefinieerd} & \text{als $\cfind{x}(x) \fundefined$} \\
+g(y) & \text{anders.}
+\end{cases}
+\]
+Om $h$ uit te rekenen, proberen we eerst $\cfind{x}(x)$ uit te rekenen.
+Als die berekening stopt, rekenen we daarna~$g(y)$ uit. Als ook {\em die}
+berekening stopt, geven we de uitkomst terug. In formulevorm is dat:
+\[
+h(x,y) \simeq \Proj{2}{0}(g(y),\fn{Un}(x,x)).
+\]
+Hier is $\Proj{2}{0}(z_0, z_1) = z_0$ de berekenbare $2$-plaatsige
+projectiefunctie die alleen het $0$-de argument teruggeeft.
+
+De functie $h$ ontstaat dus door partieel berekenbare functies na
+elkaar toe te passen. Het rechterlid is precies dan gedefinieerd en
+gelijk aan~$g(y)$ als $\fn{Un}(x,x)$ en $g(y)$ allebei gedefinieerd
+zijn.
+
+Zet~$x$ vast. Als $\cfind{x}(x)$ ongedefinieerd is, is $h(x,y)$ voor
+iedere~$y$ ongedefinieerd. Als $\cfind{x}(x)$ wel gedefinieerd is, dan
+geldt $h(x,y) \simeq g(y)$. Voor zo'n vaste waarde van~$x$ doet
+$h(x,y)$ dus precies hetzelfde als $f$ of als $g$. Om te weten of
+$\cfind{x}(x)$ gedefinieerd is, hoeven we alleen te bepalen welk van
+deze twee gevallen geldt. Dat is hetzelfde als beslissen of de door
+$h_x(y) \simeq h(x,y)$ gegeven functie in~$C$ zit. Als $A$ berekenbaar
+was, konden we dat beslissen.
+
+Nu schrijven we de omzetting precies op. Omdat $h$~partieel berekenbaar
+is, is zij de functie $\cfind{e}$ voor een zekere index~$e$. De
+$s$-$m$-$n$-stelling geeft een primitief recursieve functie~$s$. Voor
+iedere~$x$ geldt daarmee $\cfind{s(e,x)}(y) = h_x(y)$. Neem nu een
+willekeurige $x$. Als $\cfind{x}(x) \fdefined$, is
+$\cfind{s(e,x)}$ dezelfde functie als~$g$. Daarom zit $s(e,x)$ in $A$.
+Als daarentegen $\cfind{x}(x) \uparrow$, is $\cfind{s(e,x)}$ dezelfde
+functie als~$f$. Daarom zit $s(e,x)$ niet in~$A$. Voor iedere~$x$ geldt
+dus: $x \in K$ dan en slechts dan als $s(e,x) \in A$. Als $A$
+berekenbaar was, zou $K$ dat ook zijn. Dat is een tegenspraak. Dus is
+$A$ niet berekenbaar.
+\end{proof}
+
+Met de stelling van Rice kun je veel bewijzen. Het volgende directe
+gevolg laat enkele voorbeelden zien.
+\begin{cor}
+Over de volgende verzamelingen kun je niet beslissen.
+\begin{enumerate}
+\item $\Setabs{x}{\text{$17$ een mogelijke uitkomst van $\cfind{x}$ is.}}$
+\item $\Setabs{x}{\text{$\cfind{x}$ altijd dezelfde uitkomst geeft.}}$
+\item $\Setabs{x}{\text{$\cfind{x}$ bij iedere invoer een uitkomst geeft.}}$
+\item $\Setabs{x}{\text{Voor $y < y'$ geldt dit. Als $\cfind{x}(y) \fdefined$ en
+    $\cfind{x}(y') \fdefined$, dan $\cfind{x}(y) < \cfind{x}(y')$.}}$
+\end{enumerate}
+\end{cor}
+
+\begin{proof}
+  In elk geval hangt de eigenschap alleen af van de berekende functie.
+  Zij geldt voor sommige functies, maar niet voor alle. Het gaat dus
+  telkens om een niet-triviale indexverzameling.
+\end{proof}
+
+\end{document}

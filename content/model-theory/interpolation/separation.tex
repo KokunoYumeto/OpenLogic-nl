@@ -1,0 +1,120 @@
+% Part: model-theory
+% Chapter: interpolation
+% Section: separation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{mod}{int}{sep}
+
+\olsection{Het scheiden van \printtoken{p}{sentence}}
+
+Voor het bewijs van de interpolatiestelling hebben we eerst wat voorbereiding
+nodig. Een interpolant voor $!A$ en $!B$ is !!a{sentence}~$!C$ waarvoor
+$!A \Entails !C$ en $!C \Entails !B$. Met contrapositie kun je de tweede eis
+ook schrijven als $\lnot !B \Entails \lnot !C$. Een !!{sentence}~$!C$ met
+deze eigenschap \emph{scheidt} $!A$ en $\lnot !B$. Een interpolant voor $!A$
+en $!B$ zoeken is dus hetzelfde als !!a{sentence} zoeken die $!A$ en
+$\lnot !B$ scheidt. We gebruiken dadelijk een ruimere versie van dit idee:
+een zin die twee \emph{verzamelingen} !!{sentence}s scheidt.
+
+\begin{defn}
+Een zin $!C$ \emph{scheidt} de verzamelingen zinnen $\Gamma$ en $\Delta$
+precies als $\Gamma \Entails !C$ en $\Delta \Entails \lnot !C$. Bestaat zo'n
+!!{sentence} niet, dan zijn $\Gamma$ en $\Delta$ \emph{onscheidbaar}.
+\end{defn}
+
+Hieronder zie je hoe de verzamelingen modellen van $\Gamma$, $\Delta$ en
+$!C$ in elkaar liggen:
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[node distance=2cm, auto, thick]
+    \draw [rounded corners] (0,0) -- (6,0) -- (6,3) -- (0,3) --  cycle;
+    \draw (1.5,1.5) circle (0.9cm);
+    \draw (4.5,1.5) circle (0.9cm);
+    \path node at (1.5,1.5) {\Large $\Gamma$}; 
+    \path node at (4.5,1.5) {\Large $\Delta$}; 
+    \path node at (0.4,2.6) {\Large $\formula{C}$};
+    \path node at (3.4,0.4) {\Large $\lnot \formula{C}$};
+    \draw (2.5,0) .. controls (2.5,1.5) and (3.5,1.5) .. (3.5,3);
+  \end{tikzpicture}
+  \caption{$!C$ scheidt $\Gamma$ en $\Delta$}
+  \ollabel{fig:sep}
+\end{figure}
+
+
+\begin{lem}\ollabel{lem:sep1}
+Laat $\Lang{L}_0$ de taal zijn met alle !!{constant}s, !!{function}s en
+!!{predicate}s (behalve $\doteq$) die \emph{zowel} in $\Gamma$ als in $\Delta$
+voorkomen. Maak daaruit $\Lang{L}'_0$ door oneindig veel nieuwe
+!!{constant}s $\Obj c_n$ voor $n \ge 0$ toe te voegen. Als $\Gamma$ en
+$\Delta$ in $\Lang{L}_0$ onscheidbaar zijn, blijven ze dat ook in
+$\Lang{L}'_0$.
+\end{lem}
+
+\begin{proof}
+We bewijzen dit uit het ongerijmde. Neem dus aan dat $\Gamma$ en $\Delta$ in
+$\Lang{L}'_0$ toch worden gescheiden. Dan geldt $\Gamma \Entails
+\Subst{!C}{c}{x}$ en $\Delta \Entails \lnot \Subst{!C}{c}{x}$ voor een $!C \in
+\Lang{L}_0$. Hier is $c$ een nieuwe !!{constant}. Als $!C$ meer dan één
+zo'n nieuwe !!{constant} bevat, werkt hetzelfde argument. Door de
+compactheidsstelling zijn al \emph{eindige} deelverzamelingen $\Gamma_0$ van
+$\Gamma$ en $\Delta_0$ van $\Delta$ genoeg: $\Gamma_0 \Entails
+\Subst{!C}{c}{x}$ en $\Delta_0 \Entails \lnot \Subst{!C}{c}{x}$. Laat $!G$
+de conjunctie van alle !!{formula}s in $\Gamma_0$ zijn, dus die formules
+samengevoegd met `en'. Laat $!H$ op dezelfde manier de conjunctie van alle
+!!{formula}s in $\Delta_0$ zijn. Dan geldt
+\begin{align*}
+  !G & \Entails \Subst{!C}{c}{x}, & !H  \Entails \lnot \Subst{!C}{c}{x}.
+\end{align*}
+Kijk eerst naar de gevolgtrekking links. Met de generalisatieregel krijgen we
+$!G \Entails \lforall[x][!C]$. Draai de gevolgtrekking rechts met
+contrapositie om. Dat geeft $\Subst{!C}{c}{x} \Entails \lnot !H$, en daaruit
+volgt ook $\lforall[x][!C] \Entails \lnot \delta$. Nogmaals contrapositie
+geeft $!H \Entails \lnot \lforall[x][!C]$. Ten slotte gebruiken we
+monotoniciteit: een gevolgtrekking blijft geldig als er premissen bijkomen.
+Daarom geldt
+\begin{align*}
+  \Gamma &\Entails \lforall[x][!C], & 
+  \Delta & \Entails \lnot \lforall[x][!C],
+\end{align*}
+en dus scheidt $\lforall[x][!C]$ de verzamelingen $\Gamma$ en $\Delta$ in
+$\Lang{L}_0$.
+\end{proof}
+
+\begin{lem}\ollabel{lem:sep2}
+Neem aan dat $\Gamma \cup \{ \lexists[x][!S] \}$ en $\Delta$
+onscheidbaar zijn. Laat $c$ een nieuwe !!{constant} zijn die niet voorkomt in
+$\Gamma$, $\Delta$ of $!S$. Dan zijn ook $\Gamma \cup \{
+\lexists[x][!S], \Subst{!S}{c}{x} \}$ en $\Delta$ onscheidbaar.
+\end{lem}
+
+\begin{proof}
+Neem voor een tegenspraak aan dat $!C$ de verzamelingen $\Gamma \cup \{
+\lexists[x][!S], \Subst{!S}{c}{x}\}$ en $\Delta$ scheidt. Neem tegelijk aan
+dat $\Gamma \cup \{\lexists[x][!S] \}$ en $\Delta$ onscheidbaar zijn. Er
+zijn twee gevallen:
+\begin{enumerate}
+\item $c$ komt niet voor in $!C$. Dan is $\Gamma \cup
+  \{\lexists[x][!S], \lnot!C \}$ vervulbaar. Anders zou $!C$ de
+  verzamelingen $\Gamma \cup \{\lexists[x][!S] \}$ en $\Delta$ namelijk
+  scheiden. De verzameling blijft vervulbaar als $\Subst{!S}{c}{x}$ wordt
+  toegevoegd. Daarom scheidt $!C$ de verzamelingen $\Gamma \cup \{
+  \lexists[x][!S], \Subst{!S}{c}{x} \}$ en $\Delta$ toch niet.
+\item $c$ komt wel voor in $!C$. Dan heeft $!C$ de vorm
+  $\Subst{!C}{c}{x}$. We hebben dus
+  \[
+  \Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x}\} \Entails \Subst{!C}{c}{x},
+  \]
+  en daaruit volgt met de deductiestelling en generalisatie $\Gamma,
+  \lexists[x][!S] \Entails \lforall[x][(!S \lif !C)]$. Uiteindelijk krijgen
+  we $\Gamma \cup \{ \lexists[x][!S] \} \Entails \lexists[x][!C]$.
+  Anderzijds geldt $\Delta \Entails \lnot \Subst{!C}{c}{x}$. Generalisatie
+  geeft dus $\Delta \Entails \lnot \lexists[x][!C]$. De verzamelingen
+  $\Gamma \cup \{\lexists[x][!S] \}$ en $\Delta$ zijn daarmee scheidbaar.
+  Dat is de gezochte tegenspraak.
+\end{enumerate}
+\end{proof}
+
+\end{document}

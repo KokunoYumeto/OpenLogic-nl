@@ -1,0 +1,154 @@
+% Part: lambda-calculus
+% Chapter: church-rosser
+% Section: parallel-beta-reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{lam}{cr}{pb}
+
+\olsection{Meer stappen tegelijk: parallelle $\beta$-reductie}
+
+We voeren nu \emph{parallelle $\beta$-reductie} in, en
+bewijzen dat die de Church--Rosser-eigenschap heeft.
+
+\begin{defn}[parallelle $\beta$-reductie, $\bredpar$] \ollabel{defn:bredpar}
+  Parallelle reductie ($\bredpar$) van termen is als volgt inductief gedefinieerd:
+  \begin{enumerate}
+    \item \ollabel{defn:bredpar1} $x \bredpar x$.
+    \item \ollabel{defn:bredpar2} Als $N \xrightarrow{\beta} N'$, dan $\lambd[x][N] \bredpar
+      \lambd[x][N']$.
+    \item \ollabel{defn:bredpar3} Als $P \bredpar P'$ en $Q \bredpar Q'$, dan $PQ \bredpar
+      P'Q'$.
+    \item \ollabel{defn:bredpar4} Als $N \bredpar N'$ en $Q \bredpar Q'$, dan
+      $(\lambd[x][N])Q \bredpar \Subst{N'}{Q'}{x}$.
+  \end{enumerate}
+\end{defn}
+
+Met parallelle $\beta$-reductie kunnen we in één stap zoveel redexen in een term herschrijven als we
+willen. Er is wel een verschil met $\beta$-reductie. We kunnen alleen redexen herschrijven die al in
+de term stonden, en geen redexen die pas door deze parallelle stap ontstaan. Neem bijvoorbeeld de
+term $(\lambd[f][fx])(\lambd[y][y])$. Met één parallelle stap kun je die alleen reduceren tot
+zichzelf of tot $(\lambd[y][y])x$, en niet meteen verder tot~$x$. Met gewone $\beta$-reductie kom je
+wel bij~$x$. Maar de redex die je daarvoor nodig hebt, is er pas na één parallelle stap. Met een
+tweede parallelle stap kom je er dus wel, bij~$x$.
+
+\begin{thm}\ollabel{thm:refl}
+  $M \bredpar M$.
+\end{thm}
+
+\begin{proof}
+  Oefening.
+\end{proof}
+
+\begin{prob}
+  Bewijs \olref[lam][cr][pb]{thm:refl}.
+\end{prob}
+
+\begin{defn}[volledige $\beta$-ontwikkeling]\ollabel{defn:bcd}
+  De \emph{volledige $\beta$-ontwikkeling}~$\bcd{M}$ van $M$ is als volgt
+  inductief gedefinieerd:
+  \begin{align}
+    \bcd{x} &= x \ollabel{defn:bcd1} \\
+    \bcd{(\lambd[x][N])} &= \lambd[x][\bcd{N}] \ollabel{defn:bcd2}\\
+    \bcd{(PQ)} &= \bcd{P}\bcd{Q} && \text{als $P$ niet met een $\lambd$ begint} 
+    \ollabel{defn:bcd3} \\
+    \bcd{((\lambd[x][N])Q)} &= \Subst{\bcd{N}}{\bcd{Q}}{x} \ollabel{defn:bcd4}
+  \end{align}
+\end{defn}
+
+De volledige $\beta$-ontwikkeling van een term is, zoals de naam al zegt, een
+``volledige parallelle reductie''. Bij een parallelle $\beta$-reductie mogen we een redex ook laten
+staan. Bij de volledige ontwikkeling mag dat niet: we moeten ze allemaal herschrijven. Daarom is de
+volledige ontwikkeling van $(\lambd[f][fx])(\lambd[y][y])$ de term $(\lambd[y][y])x$, en niet de
+term zelf.
+
+\begin{editorial}
+  Er is een probleem met deze definitie. We hebben nog niet uitgelegd hoe je functies op
+  ($\lambd$-)termen recursief definieert. Dat moet nog gebeuren.
+\end{editorial}
+
+\begin{lem}\ollabel{lem:comp}
+  Als $M \bredpar M'$ en $R \bredpar R'$, dan $\Subst{M}{R}{y}
+  \bredpar \Subst{M'}{R'}{y}$.
+\end{lem}
+
+\begin{proof}
+  Met inductie over de !!{derivation} van $M \bredpar M'$.
+  \begin{enumerate}
+    \item De laatste stap is \olref{defn:bredpar1}: oefening.
+    \item De laatste stap is \olref{defn:bredpar2}. Dan is $M$ gelijk aan
+      $\lambd[x][N]$ en $M'$ aan $\lambd[x][N']$,
+      met $N \bredpar N'$. We willen bewijzen dat
+      $\Subst{(\lambd[x][N])}{R}{y} \bredpar
+      \Subst{(\lambd[x][N'])}{R'}{y}$, dus dat
+      $\lambd[x][\Subst{N}{R}{y}] \bredpar
+      \lambd[x][\Subst{N'}{R}{y}]$. Dat volgt meteen uit
+      \olref{defn:bredpar2} en de inductiehypothese.
+    \item De laatste stap is \olref{defn:bredpar3}: oefening.
+    \item De laatste stap is \olref{defn:bredpar4}. Dan is $M$ gelijk aan
+      $(\lambd[x][N])Q$ en $M'$ aan $\Subst{N'}{Q'}{x}$. We willen
+      bewijzen dat $\Subst{((\lambd[x][N])Q)}{R}{y} \bredpar
+      \Subst{\Subst{N'}{Q'}{x}}{R'}{y}$, dus dat
+      $(\lambd[x][\Subst{N}{R}{y}])\Subst{Q}{R}{y} \bredpar
+      \Subst{\Subst{N'}{R'}{y}}{\Subst{Q'}{R'}{y}}{x}$. Dat volgt uit
+      \olref{defn:bredpar4} en de inductiehypothese.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Maak het bewijs van \olref[lam][cr][pb]{lem:comp} af.
+\end{prob}
+
+\begin{lem}\ollabel{lem:cont}
+  Als $M \bredpar M'$, dan $M' \bredpar \bcd{M}$.
+\end{lem}
+\begin{proof}
+  Met inductie over de !!{derivation} van $M \bredpar M'$.
+  \begin{enumerate}
+    \item De laatste regel is \olref{defn:bredpar1}: oefening.
+    \item De laatste regel is \olref{defn:bredpar2}. Dan is $M$ gelijk aan
+      $\lambd[x][N]$ en $M'$ aan $\lambd[x][N']$, met
+      $N \bredpar N'$. We willen laten zien dat $\lambd[x][N'] \bredpar
+      \bcd{(\lambd[x][N])}$. Volgens \olref{defn:bcd2} is dat $\lambd[x][N'] \bredpar
+      \lambd[x][\bcd{N}]$. Dat volgt uit
+      \olref{defn:bredpar2} en de inductiehypothese.
+    \item De laatste regel is \olref{defn:bredpar3}. Dan is $M$ gelijk aan $PQ$ en $M'$
+      aan $P'Q'$ voor bepaalde $P$, $Q$, $P'$ en $Q'$, met $P \bredpar P'$
+      en $Q \bredpar Q'$. Volgens de inductiehypothese geldt $P'
+      \bredpar \bcd{P}$ en $Q' \bredpar \bcd{Q}$.
+      \begin{enumerate}
+        \item Stel dat $P$ gelijk is aan $\lambd[x][N]$ voor een $x$ en een $N$. Dan
+          moet $P'$ gelijk zijn aan $\lambd[x][N']$ voor een $N'$ met
+          $N \bredpar N'$. Volgens de inductiehypothese geldt $N' \bredpar \bcd{N}$ en
+          $Q' \bredpar \bcd{Q}$. Volgens \olref{defn:bredpar4} geldt dan $(\lambd[x][N'])Q' \bredpar
+          \Subst{\bcd{N}}{\bcd{Q}}{x}$.
+        \item Stel dat $P$ niet met een $\lambd$ begint. Dan geldt volgens \olref{defn:bredpar3}
+          $P'Q' \bredpar
+          \bcd{P}\bcd{Q}$. En volgens \olref{defn:bcd3} is de rechterkant
+          daarvan $\bcd{PQ}$.
+      \end{enumerate}
+    \item De laatste regel is \olref{defn:bredpar4}. Dan is $M$ gelijk aan
+      $(\lambd[x][N])Q$ en $M'$ aan $\Subst{N'}{Q'}{x}$ voor bepaalde $x$,
+      $N$, $Q$, $N'$ en~$Q'$, met $N \bredpar N'$ en $Q \bredpar
+      Q'$. Volgens de inductiehypothese geldt $N' \bredpar \bcd{N}$ en
+      $Q' \bredpar \bcd{Q}$. Met \olref{lem:comp} krijgen we
+      $\Subst{N'}{Q'}{x} \bredpar \Subst{\bcd{N}}{\bcd{Q}}{x}$. De
+      rechterkant daarvan is precies $\bcd{((\lambd[x][N])Q)}$.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Maak het bewijs van \olref[lam][cr][pb]{lem:cont} af.
+\end{prob}
+
+\begin{thm}\ollabel{thm:cr}
+  $\bredpar$ heeft de Church--Rosser-eigenschap.
+\end{thm}
+
+\begin{proof}
+  Dit volgt meteen uit \olref{lem:cont}.
+\end{proof}
+
+\end{document}

@@ -1,0 +1,123 @@
+% Part: model-theory
+% Chapter: models-of-arithmetic
+% Section: non-standard-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{mod}{mar}{nst}
+\section{Niet-standaard modellen}
+
+\begin{explain}
+We noemen !!a{structure} voor $\Lang{L_A}$ standaard als zij isomorf
+is met~$\Struct{N}$. Dat betekent dat zij dezelfde structuur heeft,
+ook als haar concrete objecten anders zijn. Een !!{structure} die niet
+isomorf is met~$\Struct{N}$ noemen we niet-standaard.
+\end{explain}
+
+\begin{defn}
+Een !!{structure}~$\Struct{M}$ voor $\Lang{L_A}$ heet
+\emph{niet-standaard} als zij niet isomorf is met~$\Struct{N}$. Neem
+een van haar !!{element}s $x \in \Domain{M}$. Als dit element gelijk is
+aan $\Value{\num{n}}{M}$ voor een zekere $n \in \Nat$, noemen we het
+een \emph{standaardgetal} (van $\Struct{M}$). Een element waarvoor dat
+niet geldt, heet een \emph{niet-standaard getal}.
+\end{defn}
+
+\begin{explain}
+Uit \olref[stm]{prop:standard-domain} weten we dat iedere standaard
+!!{structure} voor~$\Lang{L_A}$ alleen standaard-!!{element}s bevat.
+Een niet-standaard !!{structure} moet dus minstens één niet-standaard
+element bevatten. Het omgekeerde geldt ook: zodra er een niet-standaard
+!!{element} is, weten we zeker dat de !!{structure} niet-standaard is.
+\end{explain}
+
+\begin{prop}
+Als !!a{structure}~$\Struct{M}$ voor $\Lang{L_A}$ een niet-standaard
+getal bevat, dan is $\Struct{M}$ niet-standaard.
+\end{prop}
+
+\begin{proof}
+Stel dat dit niet klopt. Dan zou $\Struct{M}$ standaard zijn en toch
+een niet-standaard getal~$x$ bevatten. Neem een isomorfisme
+$g\colon \Nat \to \Domain{M}$. Met inductie naar~$n$ zie je gemakkelijk
+dat $g(\Value{\num{n}}{N}) = \Value{\num{n}}{M}$. De functie $g$ stuurt
+dus ieder standaardgetal van~$\Struct{N}$ naar een standaardgetal
+van~$\Struct{M}$. Als $\Struct{M}$ ook een niet-standaard getal bevat,
+kan $g$ niet !!{surjective} zijn: het extra getal wordt niet bereikt.
+Dat is in tegenspraak met de aanname.
+\end{proof}
+
+\begin{prob}
+Denk eraan dat $\Th{Q}$ de volgende axioma's bevat:
+\begin{align*}
+& \lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]] \tag{$!Q_1$}\\
+& \lforall[x][\eq/[\Obj 0][x']] \tag{$!Q_2$}\\
+& \lforall[x][(\eq[x][\Obj 0] \lor \lexists[y][\eq[x][y']])] \tag{$!Q_3$}
+\end{align*}
+Geef !!{structure}s~$\Struct{M_1}$, $\Struct{M_2}$, $\Struct{M_3}$ waarvoor
+\begin{enumerate}
+\item $\Sat{M_1}{!Q_1}$, $\Sat{M_1}{!Q_2}$, $\Sat/{M_1}{!Q_3}$;
+\item $\Sat{M_2}{!Q_1}$, $\Sat/{M_2}{!Q_2}$, $\Sat{M_2}{!Q_3}$; en
+\item $\Sat/{M_3}{!Q_1}$, $\Sat{M_3}{!Q_2}$, $\Sat{M_3}{!Q_3}$;
+\end{enumerate}
+Je hoeft daarvoor alleen bij elke structuur vast te leggen wat
+$\Assign{\Obj{0}}{M_i}$ en $\Assign{\prime}{M_i}$ zijn.
+\end{prob}
+
+\begin{explain}
+Een niet-standaard !!{structure} voor $\Lang{L_A}$ is gemakkelijk te
+geven. Neem bijvoorbeeld een structuur met !!{domain}~$\Int$ en geef
+alle niet-logische symbolen hun gewone betekenis. Een negatief getal is
+geen waarde van $\num{n}$, voor geen enkele~$n$. Deze structuur is dus
+niet-standaard. Maar zij is geen \emph{model} van de rekenkunde in de
+bedoelde zin: zij maakt niet precies dezelfde zinnen waar
+als~$\Struct{N}$. Zo is $\lforall[x][\eq/[x'][\Obj{0}]]$ er onwaar.
+Toch kunnen we met de compactheidsstelling gemakkelijk bewijzen dat er
+niet-standaard modellen van de rekenkunde bestaan.
+\end{explain}
+
+\begin{prop}
+Neem $\Th{TA} = \Setabs{!A}{\Sat{N}{!A}}$, de theorie
+van~$\Struct{N}$. Dan heeft $\Th{TA}$ !!a{enumerable} niet-standaard
+model.
+\end{prop}
+
+\begin{proof}
+Voeg aan $\Lang{L_A}$ een nieuwe !!{constant}~$c$ toe en bekijk de
+volgende verzameling !!{sentence}s:
+\[
+\Gamma = \Th{TA} \cup \{\eq/[c][\num{0}], \eq/[c][\num{1}],
+\eq/[c][\num{2}], \dots\}
+\]
+Ieder model~$\Struct{M^c}$ van~$\Gamma$ zou !!a{element}~$x =
+\Assign{c}{M}$ bevatten dat niet-standaard is. Er geldt namelijk
+$x \neq \Value{\num{n}}{M}$ voor alle $n \in \Nat$. Ook geldt
+duidelijk $\Sat{M^c}{\Th{TA}}$, want $\Th{TA} \subseteq \Gamma$.
+Maak nu van $\Struct{M^c}$ !!a{structure}~$\Struct{M}$ voor
+$\Lang{L_A}$ door het extra teken~$c$ en zijn betekenis gewoon weg te
+laten. Het domein bevat dan nog steeds het niet-standaard getal~$x$ en
+ook~$\Sat{M}{\Th{TA}}$. Dat laatste blijft gelden omdat $c$ niet
+voorkomt in~$\Th{TA}$. We hoeven dus alleen nog te bewijzen dat
+$\Gamma$ een model heeft.
+
+Daarvoor gebruiken we de compactheidsstelling. We willen laten zien
+dat~$\Gamma$ een model heeft. Als iedere eindige deelverzameling
+van~$\Gamma$ waar te maken is, dan is~$\Gamma$ dat ook. Neem een
+willekeurige eindige deelverzameling $\Gamma_0 \subseteq \Gamma$.
+De verzameling $\Gamma_0$ bevat enkele !!{sentence}s uit~$\Th{TA}$ en enkele zinnen van de
+vorm~$\eq/[c][\num{n}]$, maar van die laatste vorm zijn er maar eindig
+veel. Stel dat $k$ het grootste getal is waarvoor
+$\eq/[c][\num{k}] \in \Gamma_0$. Definieer $\Struct{N_k}$ door
+$\Struct{N}$ uit te breiden en ook de betekenis
+$\Assign{c}{N_k} = k+1$ vast te leggen. Dan
+$\Sat{N_k}{\Gamma_0}$. Neem namelijk eerst een $!A \in \Th{TA}$. Dan
+$\Sat{N_k}{!A}$, omdat $\Struct{N_k}$ helemaal gelijk is
+aan~$\Struct{N}$ behalve voor~$c$, en $c$ niet voorkomt in~$!A$. Ook geldt
+$\Sat{N_k}{\eq/[c][\num{n}]}$, want $n \le k$ en
+$\Value{c}{N_k} = k+1$. Iedere eindige deelverzameling van~$\Gamma$ is
+dus waar te maken.
+\end{proof}
+
+\end{document}

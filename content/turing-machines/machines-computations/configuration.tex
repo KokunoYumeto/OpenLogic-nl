@@ -1,0 +1,110 @@
+% Part: computability
+% Chapter: machines-computations
+% Section: configuration
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{cmp}{tur}{con}
+\olsection{Hoe een turingmachine stap voor stap rekent}
+
+\begin{explain}
+Bij de evenmachine volgden we eerder na elke stap wat er op de band
+stond, waar de lees-schrijfkop stond en in welke toestand de machine
+was. De band, de kop en het programma helpen ons om ons voor te stellen
+wat de machine doet. Voor een precieze definitie beschrijven we de hele
+berekening als een rij \emph{configuraties}. Zo'n configuratie is een
+momentopname: de symbolen die op dat ogenblik op de band staan, het
+nummer van het vakje onder de lees-schrijfkop en de toestand van de
+machine. Met die momentopnamen kunnen we precies vastleggen wat de
+turingmachine~$M$ voor een gegeven invoer berekent.
+\end{explain}
+
+\begin{defn}[Configuratie]
+Een \emph{configuratie} van de turingmachine $M = \tuple{Q, \Sigma, q_0,
+\delta}$ is een drietal $\tuple{C, m, q}$ waarin
+\begin{enumerate}
+\item $C \in \Sigma^*$ een eindige rij symbolen uit $\Sigma$ is,
+\item $m \in \Nat$ een getal $< \len{C}$ is, en
+\item $q \in Q$
+\end{enumerate}
+Daarin vertelt~$C$ wat er op de band staat: we noteren alle vakjes vanaf
+het meest linkse vakje tot en met het laatste vakje dat niet leeg is of
+dat de kop eerder heeft bezocht. Het getal $m$~vertelt welk vakje de
+lees-schrijfkop nu leest. Het meest linkse vakje heeft nummer $0$. De
+waarde $q$ vertelt in welke toestand de machine nu is.
+\end{defn}
+
+\begin{explain}
+Een turingmachine kan een rij symbolen als invoer krijgen. Vaak stelt
+zo'n rij op een bepaalde manier een getal voor. Vóór de eerste stap
+staat links op de band het eindsymbool. Meteen rechts daarvan staat de
+invoer. De lees-schrijfkop staat boven het eerste vakje van die invoer,
+dus boven het vakje rechts van het linker eindsymbool. De machine
+bevindt zich dan in de aangewezen begintoestand~$q_0$. Deze volledige
+momentopname heet de beginconfiguratie.
+\end{explain}
+
+\begin{defn}[Beginconfiguratie]
+De \emph{beginconfiguratie} van $M$ voor invoer $I \in \Sigma^*$ is
+\[
+\tuple{\TMendtape \frown I, 1, q_0}.
+\]
+\end{defn}
+
+\begin{explain}
+Het teken~$\frown$ betekent \emph{achter elkaar zetten}: de invoerrij
+begint direct rechts van het linker eindsymbool. De technische naam
+voor dit achter elkaar zetten is concatenatie.
+\end{explain}
+
+\begin{defn}
+Wanneer levert een configuratie $\tuple{C, m, q}$ volgens~$M$ \emph{in
+één stap de configuratie $\tuple{C', m', q'}$ op}? Precies wanneer aan
+de volgende voorwaarden is voldaan:
+\begin{enumerate}
+\item op plaats $m$ in $C$ staat het symbool $\sigma$;
+\item de instructies van $M$ zeggen dat $\delta(q, \sigma) =
+  \tuple{q', \sigma', D}$,
+\item op plaats $m$ in $C'$ staat het nieuwe symbool $\sigma'$; en
+\item
+\begin{enumerate}
+\item als $D = L$, dan is $m' = m - 1$ wanneer $m>0$, en anders $m'=0$; of
+\item als $D = R$, dan is $m' = m + 1$; of
+\item als $D = N$, dan is $m' = m$;
+\end{enumerate}
+\item als $m' = \len{C}$, komt de kop precies op het eerste nog niet
+  genoteerde vakje. Dan is $\len{C'} = \len{C} + 1$ en staat op plaats
+  $m'$ in $C'$ het lege symbool~$\TMblank$. Anders geldt
+  $\len{C'}=\len{C}$;
+\item voor elke plaats $i$ waarvoor $i < \len{C}$ en $i \neq m$, blijft
+  het symbool hetzelfde: $C'(i) = C(i)$.
+\end{enumerate}
+\end{defn}
+
+\begin{defn}\ollabel{defn:run-output}
+Een \emph{berekening van $M$ op invoer~$I$} is de hele rij $C_i$ van
+configuraties van $M$ die de machine doorloopt. De eerste daarvan,
+$C_0$, is de beginconfiguratie van $M$ voor invoer~$I$. Daarna levert elke
+configuratie $C_i$ in één stap de volgende configuratie $C_{i+1}$ op.
+
+We zeggen dat $M$ \emph{na $k$ stappen stopt bij invoer $I$} wanneer
+$C_k = \tuple{C, m, q}$, op plaats $m$ in~$C$ het symbool~$\sigma$
+staat en voor die combinatie geen instructie bestaat: $\delta(q,
+\sigma)$ is niet gedefinieerd. De \emph{uitvoer} van~$M$ voor invoer~$I$
+is dan de symboolrij~$O$ die na het linker eindsymbool op de band staat,
+zonder lege symbolen aan het einde. Precies gezegd: $O$ eindigt niet
+op~$\TMblank$ en $C = \TMendtape \concat O \concat \TMblank^j$ geldt
+voor een zekere~$j \in \Nat$.
+($\TMblank^j$ is een rij van $j$ symbolen~$\TMblank$.)
+\end{defn}
+
+\begin{explain}
+Lege symbolen aan het einde tellen dus niet mee als uitvoer. De
+uitvoer~$O$ van~$M$ eindigt op een ander symbool dan~$\TMblank$. Als op
+tijdstip~$k$ de hele band met~$\TMblank$ is gevuld (afgezien van het
+meest linkse~$\TMendtape$), is $O$~de lege symboolrij.
+\end{explain}
+
+\end{document}

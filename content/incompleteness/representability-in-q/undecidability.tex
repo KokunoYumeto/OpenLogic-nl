@@ -1,0 +1,91 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: undecidability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{inc}{req}{und}
+\olsection{Onbeslisbaarheid}
+
+Een theorie $\Th{T}$ noemen we \emph{onbeslisbaar} als er geen
+algoritme bestaat dat de volgende taak altijd goed uitvoert. Voor elke
+zin moet het algoritme na eindig veel stappen stoppen en juist antwoorden
+op de vraag ``bewijst $\Th{T}$ de zin~$!A$?'' Het moet dit kunnen voor
+iedere zin~$!A$ in de taal van~$\Th{T}$. Voor $\Th{Q}$ zou zo'n
+algoritme een rekenkundige zin~$!A$ als invoer krijgen. Het zou dan
+moeten beslissen of $\Th{Q} \Proves !A$ geldt. We kunnen die vraag
+precies formuleren met de relatie~$\Prov[\Th{Q}](y)$. Ze geldt
+voor~$y$ precies wanneer $y$ het G\"odelgetal is van een zin waarvoor
+in~$\Th{Q}$ een bewijs bestaat. Is deze relatie recursief, en is er dus
+zo'n algoritme? Nee.
+
+\begin{thm}
+$\Th{Q}$ is onbeslisbaar. Anders gezegd: de relatie
+\[
+\Prov[\Th{Q}](y) \defiff \fn{Sent}(y) \land
+\lexists[x][\Prf[\Th{Q}](x, y)]
+\]
+is niet recursief.
+\end{thm}
+
+\begin{proof}
+Neem even aan dat deze relatie wel recursief is. Dan kunnen we daarmee
+het stopprobleem oplossen. We krijgen twee getallen, $e$ en $n$. Voor
+deze getallen geldt $\cfind{e}(n) \fdefined$ precies wanneer er een~$s$
+bestaat waarvoor $T(e, n, s)$ geldt. Hier is $T$ het Kleene-T-predikaat
+uit \olref[cmp][rec][nft]{thm:kleene-nf}. Dat predikaat controleert of
+de derde invoer een volledige berekening voor de eerste twee invoeren
+codeert. De relatie $T$ is primitief recursief. Daarom kan een formule
+haar in~$\Th{Q}$ representeren; noem
+die formule $!B_T$. Voor deze representatie geldt:
+$\Th{Q} \Proves !B_T(\num{e}, \num{n}, \num{s})$ dan en slechts dan
+als $T(e, n, s)$ waar is. Uit $\Th{Q}
+\Proves !B_T(\num{e}, \num{n}, \num{s})$ volgt ook $ \Th{Q} \Proves
+\lexists[y][!B_T(\num{e}, \num{n}, y)]$.
+Stel nu dat zo'n $s$ niet bestaat. Dan bewijst de theorie voor
+iedere concrete waarde de ontkenning: $\Th{Q} \Proves \lnot
+!B_T(\num{e}, \num{n}, \num{s})$ voor iedere~$s$. De theorie
+$\Th{Q}$ is $\omega$-consistent. Dat betekent hier het volgende. Als
+$\Th{Q} \Proves \lnot !A(\num{n})$ voor elke~$n \in \Nat$, dan kan
+de theorie niet tegelijk bewijzen dat zo'n waarde bestaat:
+$\Th{Q} \Proves/ \lexists[y][!A(y)]$. Waarom mogen we dit voor
+$\Th{Q}$ gebruiken? Omdat haar axioma's waar zijn in het
+standaardmodel~$\Struct{N}$. Er volgt dus $\Th{Q}
+\Proves/ \lexists[y][!B_T(\num{e}, \num{n}, y)]$.
+We hebben nu beide gevallen. De uitspraak
+$\Th{Q} \Proves \lexists[y][!B_T(\num{e}, \num{n}, y)]$ geldt precies
+wanneer er een $s$ bestaat waarvoor $T(e, n, s)$ geldt. Dat is precies
+wanneer $\cfind{e}(n) \fdefined$. Uit $e$ en~$n$ kunnen we het
+Gödelgetal $\Gn{\lexists[y][!B_T(\num{e},
+    \num{n}, y)]}$ berekenen. Noem de primitief recursieve functie die
+dit getal oplevert $g(e, n)$. Definieer nu
+\[
+h(e, n) =
+\begin{cases}
+1 & \text{als $\Prov[\Th{Q}](g(e, n))$}\\
+0 & \text{anders}.
+\end{cases}
+\]
+Deze werkwijze zou $h$ recursief maken als $\Prov[\Th{Q}]$ recursief
+was. We zouden eerst het Gödelgetal berekenen en daarna testen of de
+theorie de gecodeerde zin bewijst. Maar volgens
+\olref[cmp][rec][hlt]{thm:halting-problem} is~$h$ niet recursief. Onze
+aanname was dus fout: $\Prov[\Th{Q}]$ is niet recursief.
+\end{proof}
+
+\begin{cor}
+Logica van de eerste orde is onbeslisbaar.
+\end{cor}
+
+\begin{proof}
+Stel dat logica van de eerste orde wel beslisbaar was. Dan konden we ook
+beslissen wat in~$\Th{Q}$ bewijsbaar is. Er geldt namelijk
+$\Th{Q} \Proves !A$ precies wanneer $\Proves !T \lif !A$, waarbij
+$!T$ de conjunctie van de axioma's van~$\Th{Q}$ is. Een algoritme voor
+de logica van de eerste orde zou daarmee ook bewijsbaarheid in deze
+theorie beslissen. De vorige stelling laat zien dat dit niet kan.
+\end{proof}
+
+\end{document}

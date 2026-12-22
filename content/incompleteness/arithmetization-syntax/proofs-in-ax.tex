@@ -1,0 +1,254 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: proofs-in-ax
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{inc}{art}{pax}
+\olsection{Axiomatische \usetoken{P}{derivation}}
+
+\begin{explain}
+Om met axiomatische !!{derivation}s te kunnen rekenen, geven we elke
+!!{derivation} één getal als code. Zo'n !!{derivation} is gewoon een
+rij !!{formula}s. Eerst krijgt elke !!{formula} in de rij een code.
+Daarna geven we de hele rij van die codes zelf weer één code. Dat
+laatste getal gebruiken we als de code van de !!{derivation}.
+\end{explain}
+
+\begin{defn}
+Neem een axiomatische !!{derivation}~$\delta$ die achtereenvolgens uit
+de !!{formula}s $!A_1$, \dots,~$!A_n$ bestaat. De code
+$\Gn{\delta}$ van die !!{derivation} is dan
+\[
+\tuple{\Gn{!A_1}, \dots, \Gn{!A_n}}.
+\]
+\end{defn}
+
+\begin{ex}
+  Kijk naar deze zeer eenvoudige !!{derivation}:
+  \begin{derivation}
+  1. & $!B \lif (!B \lor !A)$ \\
+  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\
+  3. & $!A  \lif (!B \lif (!B \lor !A))$
+  \end{derivation}
+  Deze !!{derivation} krijgt het volgende G\"odelgetal:
+  \begin{align*}
+  \openTuple\,
+    & \Gn{!B \lif (!B \lor !A)}, \\
+    &\Gn{(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))},\\
+    & \Gn{!A  \lif (!B \lif (!B \lor !A))} \,\closeTuple.
+  \end{align*}
+\end{ex}
+
+\begin{explain}
+We hebben nu afgesproken welk getal bij een !!{derivation} hoort. Met
+die codes moeten we ook primitief recursief kunnen werken. We willen
+dus met primitief-recursieve rekentests kunnen vaststellen welke
+eigenschappen de gecodeerde !!{derivation}s hebben en hoe ze met
+elkaar samenhangen. Sommige tests zijn eenvoudig. Is $d$ bijvoorbeeld
+het G\"odelgetal van !!a{derivation}, dan is
+$(d)_{\len{d}-1}$ het G\"odelgetal van haar laatste !!{formula}.
+Andere tests zijn veel lastiger. We geven hier in elk geval de
+hoofdlijnen. Neem de verzameling aannamen als een vaste verzameling
+!!{sentence}s waarvan het lidmaatschap primitief recursief te testen
+is. We willen
+laten zien dat de uitspraak ‘$\delta$ is !!a{derivation} van~$!A$
+uit~$\Gamma$’ een primitief-recursieve relatie geeft tussen de
+G\"odelgetallen van $\delta$ en~$!A$.
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:followsby}
+De volgende vier dingen kunnen we primitief recursief testen:
+\begin{enumerate}
+\item $!A$ is een axioma.
+\item De formule op regel~$i$ van $\delta$ mag daar volgens modus
+  ponens staan.
+\item De formule op regel~$i$ van $\delta$ mag daar volgens \QR{}
+  staan.
+\item $\delta$ is een correcte !!{derivation}.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+We moeten voor elk geval een primitief-recursieve test maken die alleen
+de G\"odelgetallen van de !!{formula}s en de G\"odelgetallen van de
+!!{derivation} gebruikt.
+\begin{enumerate}
+\item We beginnen met een vaste, eindige lijst axiomaschema's. Een
+  axiomaschema is een patroon voor axioma's. De !!{formula}~$!A$ is
+  een axioma als zij in een van die patronen past. Zo'n $!A$ moet dus
+  de vorm van een van de schema's hebben. Omdat de lijst
+  eindig is, kunnen we de patronen één voor één testen. Neem
+  bijvoorbeeld het schema
+  \[
+  !B \lif (!C \lif !B).
+  \]
+  De !!{formula}~$!A$ past in dit schema als er !!{formula}s $!B$ en
+  $!C$ zijn waarmee we $!A$ als volgt kunnen opbouwen. We zetten
+  achtereenvolgens $($, $!B$, $\lif$, $($, $!C$, $\lif$, $!B$ en
+  $))$ achter elkaar. Deze opbouw kunnen we ook aan het G\"odelgetal~$n$
+  van~$!A$ herkennen. Rijen achter elkaar zetten is namelijk
+  primitief recursief. Bovendien zijn de G\"odelgetallen van $!B$ en
+  $!C$ kleiner dan dat van~$!A$: zodra het patroon past, zijn $!B$ en
+  $!C$ sub-!!{formula}s van~$!A$. De test voor dit schema is daarom
+  \begin{multline*}
+  \fn{IsAx}_{!B \lif (!C \lif !B)}(n) \defiff \bexists{b<n}{
+    \bexists{c<n}{(\fn{Sent}(b) \land \fn{Sent}(c) \land {}\\
+  n = \Gn{(} \concat b \concat \Gn{\lif} \concat \Gn{(} \concat c \concat
+  \Gn{\lif} \concat b \concat \Gn{))})}}.
+  \end{multline*}
+  Voor elk ander axiomaschema maken we op dezelfde manier een test.
+  De eigenschap $\fn{IsAx}(n)$ betekent vervolgens: minstens één van
+  die tests slaagt, dus $n$ is het G\"odelgetal van een axioma.
+\item De regel met nummer~$i$ in~$\delta$ mag precies dan volgens
+  modus ponens worden gebruikt als er eerdere regels $j$ en $k<i$
+  zijn. Op regel~$j$ staat een !!{formula}~$!A$, op regel~$k$ staat
+  $!A\lif !B$, en op regel~$i$ staat~$!B$. In codes wordt deze test
+  \begin{multline*}
+    \fn{MP}(d,i) \defiff \bexists{j<i}{\bexists{k<i}{(\\
+    (d)_k = \Gn{(} \concat (d)_j
+      \concat \Gn{\lif} \concat (d)_i \concat \Gn{)})}}.
+  \end{multline*}
+  Begrensd zoeken, rijen achter elkaar zetten en $=$ zijn allemaal
+  primitief recursief. De hele test is dat dus ook.
+\item Bij de regel \QR{} in~$\delta$ vergelijken we de huidige regel met één
+  eerdere regel. De huidige regel moet de vorm
+  $!B\lif\lforall[x][!A(x)]$ hebben. Op een eerdere regel moet
+  $!B\lif !A(c)$ staan voor een !!{constant}~$c$, en $c$ mag niet
+  in~$!B$ voorkomen. Volledig uitgeschreven zoeken we dus naar
+  \begin{enumerate}
+  \item !!a{sentence}~$!B$;
+  \item !!a{formula}~$!A(x)$ waarvan $x$ de enige vrije variabele is;
+  \item op regel~$i$ de !!{formula}~$!B\lif\lforall[x][!A(x)]$;
+  \item een regel $j<i$ met
+    $!B\lif\Subst{!A}{c}{x}$ voor een constante~$c$; en
+  \item de extra voorwaarde dat deze constante niet in~$!B$ voorkomt.
+  \end{enumerate}
+  Ook dit is een begrensde rekentest. De G\"odelgetallen van $!B$, $!A(x)$ en
+  de variabele term~$x$ zijn kleiner dan de code van de !!{formula}
+  op regel~$i$. Het G\"odelgetal van de constante term~$c$ is kleiner
+  dan het G\"odelgetal van de !!{formula} op de eerdere regel~$j$.
+  De volledige test
+  is
+  \begin{multline*}
+    \fn{QR}_1(d,i) \defiff
+    \bexists{j<i}{\bexists{b<(d)_i}{\bexists{x<(d)_i}{
+      \bexists{a<(d)_i}{\bexists{c<(d)_j}{(\\
+    \fn{Var}(x) \land \fn{Const}(c) \land {} \\
+    (d)_i = \Gn{(} \concat
+    b \concat \Gn{\lif} \concat \Gn{\lforall} \concat x \concat a
+    \concat \Gn{)} \land {}\\
+    (d)_j = \Gn{(} \concat b \concat
+    \Gn{\lif} \concat \fn{Subst}(a,c,x) \concat \Gn{)} \land {}\\
+    \fn{Sent}(b) \land \fn{Sent}(\fn{Subst}(a,c,x)) \land {}
+    \bforall{k<\len{b}}{(b)_k\neq(c)_0})}}}}}
+  \end{multline*}
+  Let op de twee verschillende soorten codes. Het getal~$c$ is het
+  G\"odelgetal van de constante als term. Het getal~$x$ is het
+  G\"odelgetal van de variabele als term. Het zijn dus niet meteen de
+  codes van de losse symbolen. We controleren dat $x$ de enige vrije
+  variabele van~$!A(x)$ is door te kijken of
+  $\Subst{!A(x)}{c}{x}$ !!a{sentence} is. Om te controleren dat $c$
+  niet in~$!B$ voorkomt, vergelijken we elk symbool van
+  $!B$ met~$(c)_0$. Dat laatste getal is de code van het ene symbool
+  waaruit de constante term bestaat.
+
+  De andere versie van \QR{} blijft als opgave over.
+\item Ten slotte bekijken we de hele rij. Het getal~$d$ is het
+  G\"odelgetal van een correcte !!{derivation} als de rij niet leeg
+  is en elke regel een
+  axioma is of volgens modus ponens of~\QR{} mag worden gebruikt. Dat
+  geeft
+  \[
+  \fn{Deriv}(d) \defiff 0<\len{d} \land
+    \bforall{i<\len{d}}{(\fn{IsAx}((d)_i) \lor
+    \fn{MP}(d,i) \lor \fn{QR}(d,i))}
+  \]
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+Maak de volgende drie relaties op dezelfde manier als in
+\olref[inc][art][pax]{prop:followsby}:
+\begin{enumerate}
+\item $\fn{IsAx}_{!A \lif (!B \lif (!A \land !B))}(n)$,
+\item $\fn{IsAx}_{\lforall[x][!A(x)] \lif !A(t)}(n)$,
+\item $\fn{QR}_{2}(d,i)$ (voor de andere versie van \QR).
+\end{enumerate}
+\end{prob}
+
+\begin{prop}
+Neem een primitief recursieve verzameling !!{sentence}s~$\Gamma$.
+Dan is ook $\Prf[\Gamma](x,y)$ een primitief-recursieve relatie. Die
+relatie zegt dat $x$ volgens onze vaste codering de code is van
+!!a{derivation}~$\delta$ van~$!A$ uit~$\Gamma$. Dat betekent hier
+niet dat het om de code van zomaar een oorspronkelijke afleiding
+gaat. Het is de code van een afleiding zonder aannamen van een geneste
+implicatie, opgebouwd uit een eindige rij zinnen uit die verzameling
+en de genoemde conclusie. Het getal~$y$ is het G\"odelgetal van~$!A$.
+\end{prop}
+
+\begin{proof}
+Neem aan dat ‘$y\in\Gamma$’ wordt getest door het primitief
+recursieve predicaat~$R_\Gamma(y)$. We moeten nu laten zien dat
+$\Prf[\Gamma](x,y)$ primitief recursief is. Daarbij geldt
+$\Prf[\Gamma](x,y)$ precies wanneer $y$ het G\"odelgetal van
+!!a{sentence}~$!A$ is en $x$ volgens onze vaste codering een
+!!{derivation} van~$!A$ uit~$\Gamma$ voorstelt. Dat bewijsgetal is
+concreet de code van een afleiding zonder aannamen van de geneste
+implicatie die hoort bij een eindige lijst premissen en deze conclusie.
+
+Uit de vorige propositie weten we dat $\fn{Deriv}(x)$ primitief
+recursief is. Deze test slaagt precies wanneer $x$ een correcte
+!!{derivation}~$\delta$ codeert. Maar in die test mocht een regel nog
+niet alleen worden gebruikt omdat hij in~$\Gamma$ staat. Ook
+controleerde onze test voor de regel \QR{} nog niet of de
+constante~$c$ buiten heel~$\Gamma$ blijft. We zouden de test
+rechtstreeks kunnen uitbreiden met~$\Gamma$, maar met de test
+$\fn{Deriv}$ en de deductiestelling gaat het eenvoudiger. Er geldt
+$\Gamma\Proves !A$ precies dan wanneer er een eindige lijst
+!!{sentence}s $!B_1$, \dots, $!B_n\in\Gamma$ is waarvoor
+$\{!B_1,\dots,!B_n\}\Proves !A$. De deductiestelling zegt vervolgens
+dat dit precies dan geldt wanneer
+$\Proves (!B_1 \lif (!B_2 \lif \cdots (!B_n \lif !A)\cdots))$.
+Ook aan een G\"odelgetal~$z$ kunnen we primitief recursief testen of
+het de code is van !!a{sentence} met precies deze geneste vorm.
+Daarom gebruiken we $x$ hier niet als het G\"odelgetal van een
+willekeurige !!{derivation} van de !!{sentence} met
+G\"odelgetal~$y$ \emph{uit $\Gamma$}. We gebruiken $x$ als het
+G\"odelgetal van !!a{derivation} van de bijbehorende geneste
+implicatie uit~$\emptyset$.
+
+We hebben nog een functie nodig die zo'n geneste implicatie bouwt.
+De eerste invoer codeert een rij !!{sentence}s; de tweede invoer
+codeert de laatste !!{sentence}. Bij nul stappen beginnen we met die
+laatste zin. Daarna nemen we de leden van de gecodeerde rij van rechts
+naar links. Elk volgend lid zetten we links van de implicatie die al
+is opgebouwd. Daardoor
+komen de leden in de uiteindelijke formule weer in hun oorspronkelijke
+volgorde te staan:
+\begin{align*}
+  \fn{hCond}(s,y,0) & = y \\
+  \fn{hCond}(s,y,n+1) & = \Gn{(} \concat
+  (s)_{\len{s}\tsub(n+1)} \concat \Gn{\lif}
+  \concat \fn{hCond}(s,y,n) \concat \Gn{)}\\
+  \fn{Cond}(s,y) & = \fn{hCond}(s,y,\len{s})\\
+  \intertext{Daarmee kunnen we $\Prf[\Gamma](x,y)$ volledig definiëren:}
+  \Prf[\Gamma](x,y) &\defiff \fn{Sent}(y) \land
+    \bexists{s<\fn{sequenceBound}(x,x)}{(\\
+  &\qquad (x)_{\len{x}-1} = \fn{Cond}(s,y) \land {}\\
+  &\qquad \bforall{i<\len{s}}{R_\Gamma((s)_i)} \land {}\\
+  &\qquad \fn{Deriv}(x))}.
+\end{align*}
+Waarom hoeven we maar tot de aangegeven grens naar~$s$ te zoeken?
+Elk getal $(s)_i$ is het G\"odelgetal van een sub-!!{formula} van de
+laatste regel van de !!{derivation}. Daarom is het kleiner dan
+$(x)_{\len{x}-1}$. Ook is het aantal antecedenten
+$!B\in\Gamma$, dus de lengte van~$s$, kleiner dan de lengte van de
+laatste regel van~$x$.
+\end{proof}
+
+\end{document}

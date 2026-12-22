@@ -1,0 +1,161 @@
+% Part: incompleteness
+% Chapter: introduction
+% Section: decidability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{inc}{int}{dec}
+
+\olsection{Onbeslisbaarheid en onvolledigheid: grenzen aan algoritmen en bewijzen}
+
+Voor G\"odels bewijs van de onvolledigheidsstellingen moet je de
+syntaxis rekenkundig coderen. Je geeft symbolen en formules dan
+getalcodes. Ook zonder die codering kunnen we al nuttige resultaten
+bewijzen. We hoeven alleen aan te nemen dat een theorie alle relaties
+!!{represents} die !!{decidable} zijn. Zo'n relatie heeft een
+algoritme dat voor elke invoer het juiste ja-of-neeantwoord geeft. Het
+bewijs gebruikt een diagonaalargument: het vergelijkt elk item in een
+lijst met het itemnummer zelf. Het bewijs dat het stopprobleem
+onbeslisbaar is, werkt op een vergelijkbare manier.
+
+\begin{thm}
+Neem een consistente theorie~$\Gamma$ die elke relatie !!{represents}
+die !!{decidable} is. Dan is $\Gamma$ niet !!{decidable}: er is geen
+algoritme dat voor elke zin beslist of die tot de theorie behoort.
+\end{thm}
+
+\begin{proof}
+Neem voorlopig aan dat $\Gamma$ !!{decidable} is. We laten zien wat er
+dan misgaat. Als $\Gamma$ elke relatie !!{represents} die
+!!{decidable} is, moet de theorie een tegenspraak bevatten.
+
+Voor een !!{decidable}s eigenschap van één getal (een eenplaatsige
+relatie) gebruiken we een !!{formula} met één vrije variabele. Zet al
+zulke !!{formula}s in een lijst die een algoritme kan uitrekenen:
+$!A_0(x)$, $!A_1(x)$, \dots. Kijk nu naar deze verzameling
+$D \subseteq \Nat$:
+\[
+D = \Setabs{n}{\Gamma \Proves \lnot !A_n(\num{n})}
+\]
+De verzameling $D$ is !!{decidable}. Om te testen of $n \in D$, rekenen
+we eerst $!A_n(x)$ uit en daarna $\lnot !A_n(\num{n})$. Daar zijn
+alleen vaste, mechanische stappen voor nodig. Zet de term $\num{n}$ op
+elke vrije plaats van $x$ in $!A_n(x)$. Laat daarna
+$!A_n(\num{n})$ voorafgaan door $\lnot$. Volgens onze voorlopige
+aanname is $\Gamma$
+!!{decidable}. We kunnen dus testen of
+$\lnot !A_n(\num{n}) \in \Gamma$. Is dat zo, dan is $n \in D$. Is dat
+niet zo, dan is $n \notin D$. Er is dus ook een algoritme dat beslist
+of een getal in de verzameling zit: $D$ is !!{decidable}.
+
+Nu komt de diagonale stap. Omdat $\Gamma$ alle eigenschappen
+!!{represents} die !!{decidable} zijn, !!{represents} de theorie ook
+~$D$. Elke !!{formula} die $D$ in~$\Gamma$ !!{represents}, staat
+ergens in de lijst $!A_0(x)$, $!A_1(x)$, \dots. Kies een nummer $d$
+waarvoor $!A_d(x)$ de verzameling $D$ in~$\Gamma$ !!{represents}.
+Neem even aan dat $d \notin D$. Omdat $!A_d(x)$ de verzameling~$D$
+!!{represents}, volgt dan $\Gamma \Proves \lnot !A_d(\num{d})$.
+Maar precies dát is de voorwaarde waardoor $d$ wel in~$D$ zit. We
+krijgen dus $d \in D$, in tegenspraak met $d \notin D$. Een bewijs via
+tegenspraak geeft daarom $d \in D$.
+
+Nu weten we dat $d \in D$. Uit de definitie van~$D$ volgt dan
+$\Gamma \Proves \lnot !A_d(\num{d})$. Maar $!A_d(x)$ !!{represents}
+de verzameling~$D$ in $\Gamma$. Daarom geldt ook
+$\Gamma \Proves !A_d(\num{d})$. De theorie bewijst dus een zin én de
+ontkenning ervan. Dat betekent dat $\Gamma$ inconsistent is.
+\end{proof}
+
+\begin{explain}
+De vorige stelling zegt het volgende. Een consistente theorie die alle
+relaties !!{represents} die !!{decidable} zijn, kan zelf niet
+!!{decidable} zijn. Later laten we zien dat $\Th{Q}$ inderdaad alle
+relaties !!{represents} die !!{decidable} zijn. Elke theorie die
+$\Th{Q}$ bevat, representeert daarom ook al die relaties. Zo'n theorie
+hoeft niet consistent te zijn. Is ze wel consistent, dan is ze niet
+!!{decidable}. $\Th{PA}$ en $\Th{TA}$ zijn consistent: het
+standaardmodel getuigt dat voor deze twee genoemde theorieën. Daarom
+zijn deze twee theorieën niet !!{decidable}.
+
+Dit resultaat geeft ook een zwakkere versie van de eerste
+onvolledigheidsstelling. Als een theorie zowel !!{axiomatizable} als
+!!{complete} is, dan is zij !!{decidable}. Neem nu een consistente
+theorie die !!{axiomatizable} is en alle eigenschappen !!{represents}
+die !!{decidable} zijn. Zo'n theorie kan dus niet !!{complete} zijn.
+\end{explain}
+
+\begin{thm}
+Als $\Gamma$ !!{axiomatizable} en !!{complete} is, dan is de theorie
+!!{decidable}.
+\end{thm}
+
+\begin{proof}
+Een inconsistente theorie is altijd !!{decidable}. Zo'n theorie bevat
+namelijk alle !!{sentence}s. Op de vraag ``is $!A \in \Gamma$?'' is
+het antwoord dan altijd ``ja''. Dat antwoord is dus met een algoritme
+te geven.
+
+Neem nu aan dat $\Gamma$ consistent, !!{axiomatizable} en !!{complete}
+is. Omdat $\Gamma$ !!{axiomatizable} is, is de theorie
+!!{computably enumerable}. Dat werkt als volgt. Een berekenbare functie
+kan alle correcte !!{derivation}s uit de axioma's van~$\Gamma$
+opsommen. Uit elke correcte !!{derivation} kunnen we berekenen welke
+!!{sentence} zij !!{derive}. Samen geven deze stappen een berekenbare
+functie die alle stellingen van~$\Gamma$ op een lijst zet.
+Een !!{sentence} is een stelling van~$\Gamma$ dan en slechts dan als
+haar ontkenning $\lnot !A$ geen stelling is. Dat volgt doordat
+$\Gamma$ zowel consistent als !!{complete} is. We kunnen nu beslissen
+of $!A \in \Gamma$. Begin alle stellingen van $\Gamma$ op te sommen.
+Verschijnt $!A$ in de lijst, dan weten we dat $\Gamma \Proves !A$.
+Verschijnt $\lnot !A$ in de lijst, dan weten we dat
+$\Gamma \Proves/ !A$. Omdat $\Gamma$ !!{complete} is, verschijnt een
+van beide uiteindelijk. De procedure komt dus altijd met een antwoord.
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:incompleteness}
+Neem een consistente en !!{axiomatizable}s theorie~$\Gamma$ die elke
+eigenschap !!{represents} die !!{decidable} is. Dan is de theorie niet
+!!{complete}.
+\end{cor}
+
+\begin{proof}
+Stel dat $\Gamma$ wel !!{complete} was. Dan zou de vorige stelling
+zeggen dat zij !!{decidable} is, want de theorie is
+!!{axiomatizable} en consistent. Maar de eerste stelling zegt juist
+dat $\Gamma$ niet !!{decidable} is, omdat zij elke eigenschap
+!!{represents} die !!{decidable} is. Dat is een tegenspraak.
+\end{proof}
+
+\begin{prob}
+Laat zien dat $\Th{TA} = \Setabs{!A}{\Sat{N}{!A}}$ niet
+!!{axiomatizable} is. Je mag aannemen dat $\Th{TA}$ alle beslisbare
+eigenschappen representeert.
+\end{prob}
+
+Stel dat we hebben bewezen dat bijvoorbeeld $\Th{Q}$ alle
+eigenschappen !!{represents} die !!{decidable} zijn. Uit het
+gevolg hierboven volgt dan dat $\Th{Q}$ onvolledig is. Het bewijs geeft
+alleen nog geen voorbeeld van een onafhankelijke !!{sentence}. Het
+laat zien dat zo'n !!{sentence} moet bestaan, maar vertelt niet welke
+zin het is. Voor een concreet voorbeeld moeten we de syntaxis
+rekenkundig coderen en G\"odels oorspronkelijke bewijsidee volgen. We
+moeten natuurlijk ook nog bewijzen wat we hierboven aannamen: dat
+$\Th{Q}$ werkelijk alle eigenschappen !!{represents} die
+!!{decidable} zijn.
+
+Niet elke \emph{interessante} theorie is onvolledig of onbeslisbaar.
+Sommige theorieën kunnen interessante wiskundige feiten beschrijven,
+maar voldoen toch niet aan de voorwaarden van G\"odels resultaat. Een
+voorbeeld is
+$\Th{Pres} = \Setabs{!A \in \Lang{L_{A^+}}}{\Sat{N}{!A}}$. Dit is de
+verzameling van alle !!{sentence}s die in het standaardmodel waar zijn
+en die je kunt schrijven in de rekenkundetaal zonder~$\times$. Deze
+theorie is compleet én beslisbaar. Zij heet Presburger-rekenkunde en
+bewijst alle waarheden over natuurlijke getallen die je alleen met
+$\Obj{0}$, $\prime$ en~$+$ kunt formuleren. De taal heeft dus nul,
+opvolger en optelling, maar geen vermenigvuldiging.
+
+\end{document}

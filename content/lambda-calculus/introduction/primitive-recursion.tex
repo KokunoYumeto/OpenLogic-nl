@@ -1,0 +1,164 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: primitive-recursion
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{lam}{int}{pr}
+\olsection{Functies die \usetoken{S}{lambda definable} zijn, blijven dat na primitieve recursie}
+
+Bij primitieve recursie is er meer werk nodig. Daarom gaan we stap voor
+stap te werk. Neem aan dat we al de termen $G'$ en $H'$
+hebben. De twee termen !!{lambda define} respectievelijk de functies
+$g$ en~$h$.
+We zoeken een term $F$ die de nieuwe functie~$f$ !!{lambda define}s.
+De nieuwe functie wordt door de volgende twee regels vastgelegd:
+\begin{align*}
+f(0, \vec z) & = g(\vec z) \\
+f(x+1, \vec z) & = h(x, f(x,\vec z), \vec z).
+\end{align*}
+De eerste regel geeft de beginwaarde. De tweede regel maakt de volgende
+waarde uit het huidige getal, de vorige waarde en dezelfde extra
+invoeren. Algemeen gebruiken we de lambda-termen $G'$ en~$H'$. De
+vereiste term is~$F$.
+\begin{align*}
+F(\num{0}, \vec z) & \equiv G'(\vec z) \\
+F(\overline{n+1}, \vec z) & \equiv H'(\num{n}, F(\num{n}, \vec z), \vec z)
+\end{align*}
+De twee regels gelden voor ieder natuurlijk getal~$n$. De termen $G'$ en~$H'$
+!!{lambda define} de functies $g$ en~$h$. Vullen we daarom de
+Church-getallen $\num{\vec m}$ in voor de extra invoeren $\vec z$, dan
+normaliseert $F(\num{n+1}, \num{\vec m})$ tot het juiste antwoord.
+
+We kunnen de extra invoeren uit de eigenlijke recursiestap halen. We
+zoeken nu alleen een term~$F$.
+\begin{align*}
+F(\num 0) & \equiv G \\
+F(\overline {n+1}) & \equiv H(\num{n},F(\num{n}))
+\intertext{voor ieder $n$:}
+G & = \lambd[\vec z][G'(\vec z)] \text{ en}\\
+H(u,v) & = \lambd[\vec z][H'(u,v(\vec z),\vec z)].
+\end{align*}
+De eerste nieuwe term bewaart de extra invoeren. De tweede maakt van de
+vorige uitkomstfunctie de volgende. Zo worden de extra parameters
+$\vec z$ in de lambda-notatie opgenomen. We hoeven de extra invoeren
+dan niet bij iedere recursiestap apart mee te dragen.
+
+Voordat we de term $F$ maken, moeten we twee termen als één geordend paar
+kunnen bewaren en daarna de linker- of rechterterm terughalen. Het
+volgende lemma geeft zo'n mechanisme.
+
+\begin{lem}
+Er is een lambda-term $D$ met het volgende gedrag. Neem twee lambda-termen
+$M$ en~$N$. Dan geldt $D(M,N)(\num{0}) \red M$ en
+$D(M,N)(\num{1}) \red N$.
+\end{lem}
+
+\begin{proof}
+Maak eerst de lambda-term $K$:
+\[
+K(y) = \lambd[x][y].
+\]
+Volledig uitgeschreven is $K$ de term
+$\lambd[y][\lambd[x][y]]$. Voor iedere $M$ is $K(M)$ dus een constante
+functie: welke invoer je ook geeft, de functie geeft~$M$ terug.
+
+Definieer nu $D(x,y,z)$ door $D(x,y,z) = z (K(y))x$. Dan krijgen we
+\begin{align*}
+D(M,N,\num 0) & \red \num 0 (K(N)) M \red M \text{ en}\\
+D(M,N,\num 1) & \red \num 1 (K(N)) M \red K(N) M \red N,
+\end{align*}
+precies zoals gevraagd. Het Church-getal nul past de constante functie
+geen enkele keer toe en laat de linkerterm staan. Het Church-getal één
+past de constante functie eenmaal toe en geeft daardoor de rechterterm
+terug.
+\end{proof}
+
+De term $D(M,N)$ verpakt dus het geordende paar $\tuple{M, N}$. Stel dat
+$P$ zo'n verpakt paar is. Dan haalt
+$P(\num 0)$ de linkercomponent op en haalt $P(\num 1)$ de
+rechtercomponent op. We schrijven de linker- en rechterprojectie als
+$(P)_0$ en $(P)_1$.
+
+\begin{lem}
+Neem functies die !!{lambda definable} zijn als begin- en stapfuncties
+van een primitieve recursie. De zo opgebouwde functie is ook
+lambda-definieerbaar.
+\end{lem}
+
+\begin{proof}
+Neem willekeurige termen $G$ en $H$. We zoeken een term $F$.
+\begin{align*}
+F(\num{0}) & \equiv G \\
+F(\num{n+1}) & \equiv H(\num{n}, F(\num{n}))
+\end{align*}
+De twee regels gelden voor ieder natuurlijk getal~$n$. De eerste regel geeft de beginwaarde.
+De tweede gebruikt het huidige getal en de vorige uitkomst om de volgende
+uitkomst te maken. Tijdens de berekening bewaren we beide gegevens in
+een reeks \emph{paren}. De Church-getallen herhalen één stap het juiste
+aantal keren.
+\[
+\tuple{\num 0, F(\num 0)}, \tuple{\num 1, F(\num 1)}, \dots,
+\]
+Het eerste paar is $\tuple{\num 0, G}$. Uit een paar
+$\tuple{\num{n}, F(\num{n})}$ willen we het volgende paar
+$\tuple{\num{n+1}, F(\num{n+1})}$ maken. Volgens de recursieregel moet
+het volgende paar equivalent zijn aan
+$\tuple{\num{n+1}, H(\num{n}, F(\num{n}))}$. We maken daarom een
+lambda-term~$T$ die precies één stap uitvoert.
+
+Nu volgt de precieze constructie. De definitie van $T(u)$ is de volgende.
+\[
+T(u) = \tuple{S((u)_0), H((u)_0,(u)_1)}.
+\]
+De opvolgerterm verhoogt de linkercomponent met één. De stapfunctie
+berekent de rechtercomponent uit beide oude componenten. Voor ieder
+getal~$n$ geldt de volgende reductie.
+\[
+T(\tuple{\num{n}, M}) \red \tuple{\num{n+1}, H(\num{n}, M)}.
+\]
+De reductie volgt rechtstreeks.
+Gegeven $G$ en $H$ definiëren we nu~$F(u)$.
+\[
+F(u) = (u(T,\tuple{\num 0, G}))_1.
+\]
+Nu bekijken we de werking.
+Bij invoer~$\num{n}$ past $F$ de stap $T$ precies $n$ keer toe, te
+beginnen met het paar $\tuple{\num 0, G}$, en geeft dan de tweede
+component terug. Eerst controleren we twee basisfeiten.
+\begin{enumerate}
+\item $\num{0} (T, \tuple{\num 0, G}) \equiv \tuple{\num{0}, G}$.
+\item $F(\num{0}) \equiv G$.
+\end{enumerate}
+Met inductie naar~$n$ bewijzen we tegelijk de volgende twee uitspraken:
+\begin{enumerate}
+\item $\num{n+1}(T, \tuple{\num{0}, G}) \equiv \tuple{\num{n+1}, F(\num{n+1})}$.
+\item $F(\num{n+1}) \equiv H(\num{n}, F(\num{n}))$.
+\end{enumerate}
+De volgende afleiding bewijst de tweede uitspraak.
+\begin{align*}
+F(\num{n+1}) & \red (\num{n+1}(T, \tuple{\num 0, G}))_1 \\
+& \equiv (T(\num{n} (T, \tuple{\num 0, G})))_1 \\
+& \equiv (T(\tuple{\num{n}, F(\num{n})}))_1 \\
+& \equiv (\tuple{\num{n+1}, H(\num{n}, F(\num{n}))})_1 \\
+& \equiv H(\num{n}, F(\num{n})).
+\end{align*}
+Van de tweede naar de derde regel gebruiken we de inductieaanname: na de
+eerdere stappen staat daar het bijbehorende paar. Nu volgt de eerste
+afleiding.
+\begin{align*}
+\num{n+1} (T, \tuple{\num 0, G}) &
+\equiv T(\num{n} (T, \tuple{\num 0, G})) \\
+& \equiv T( \tuple{\num{n}, F(\num{n})}) \\
+& \equiv \tuple{\num{n+1}, H(\num{n}, F(\num{n}))} \\
+& \equiv \tuple{\num{n+1}, F(\num{n+1})}.
+\end{align*}
+In de laatste regel gebruiken we de tweede uitspraak. We hebben nu
+$F(\num 0) \equiv G$ en voor iedere $n$ ook
+$F(\num {n+1}) \equiv H(\num n, F(\num{n}))$ bewezen. Zo hebben we de
+twee vereiste regels bewezen.
+\end{proof}
+
+\end{document}

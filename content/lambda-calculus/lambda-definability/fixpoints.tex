@@ -1,0 +1,162 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: fixpoints
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{lam}{ldf}{fp}
+
+\olsection{Dekpunten}
+
+Stel dat we de faculteitsfunctie met recursie willen definiëren, als een
+term $\fn{Fac}$ met deze eigenschap:
+\[
+\fn{Fac} \ident \lambd[n][\fn{IsZero}\, n\, \num 1 (\fn{Mult}\, n (\fn{Fac}(\fn{Pred} \, n)))]
+\]
+Daar staat: de faculteit van $n$ is $1$ als $n = 0$, en anders $n$ keer de
+faculteit van $n-1$. Zo kunnen we de term $\fn{Fac}$ natuurlijk niet definiëren, want rechts komt
+$\fn{Fac}$ zelf weer voor. Zulke recursieve definities, die naar zichzelf verwijzen, horen niet bij
+de lambda-calculus. Neem ter vergelijking deze definitie:
+\[
+\fn{Mult} \ident \lambd[ab][a (\fn{Add}\, b) 0]
+\]
+Daar staan rechts alleen termen die we al hadden gedefinieerd, zoals
+$\fn{Add}$. We kunnen $\fn{Add}$ altijd wegwerken door er de term voor in te vullen waarmee we het
+hebben gedefinieerd. Dan wordt $\fn{Mult}$ een zuivere lambda-term. Komen er in $\fn{Add}$ zelf ook
+weer gedefinieerde termen voor (zoals in $\fn{Add}'$), dan gaan we zo door. Uiteindelijk houden we
+een zuivere lambda-term over.
+
+Maar bij recursieve definities zoals die van $\fn{Fac}$ hierboven gaat dat niet. Vullen we rechts
+voor $\fn{Fac}$ de definitie van $\fn{Fac}$ zelf in, dan krijgen we:
+\begin{align*}
+  \fn{Fac} & \ident \lambd[n][\fn{IsZero}\, n\, \num{1}] \\
+    & \qquad (\fn{Mult}\, n
+  ((\lambd[n][\fn{IsZero} \, n \, \num 1\, (\fn{Mult}\, n\, (\fn{Fac}
+    (\fn{Pred}\, n)))]) (\fn{Pred}\, n)))
+\end{align*}
+en dan staat $\fn{Fac}$ rechts nog steeds. Het is duidelijk dat de definitie steeds langer wordt als
+we dit herhalen, en dat we nooit een zuivere lambda-term krijgen. Op deze manier kunnen we de
+faculteit (of een andere recursieve functie) dus niet definiëren.
+
+Toch hebben we iets aan die recursieve definitie. Stel dat $f$ een term was die de
+faculteitsfunctie voorstelt. Neem dan de term
+\[
+\fn{Fac}' \ident \lambd[g][\lambd[n][\fn{IsZero} \, n \, \num 1\, (\fn{Mult} \, n\, (g (\fn{Pred} n)))]]
+\]
+Passen we die toe op de term $f$, dan stelt $\fn{Fac}'\,f$ ook de
+faculteitsfunctie voor. We kunnen $\fn{Fac}'$ zien als een functie die een functie krijgt en een
+functie teruggeeft. Is $f$ de faculteit, dan is de waarde van
+$\fn{Fac'}\, f$ gewoon weer~$f$. Een functie~$f$ met de eigenschap dat $\fn{Fac}' \, f \equal[\beta]
+f$ heet een \emph{dekpunt} van $\fn{Fac}'$. De faculteit is dus een dekpunt van
+$\fn{Fac}'$.
+
+In de lambda-calculus zijn er termen die van een gegeven term het dekpunt uitrekenen. Met zo'n term
+kunnen we van een term als $\fn{Fac}'$ de definitie van de faculteit maken.
+
+\begin{defn}
+  \ollabel{defn:Turing-Y}
+  De \emph{Y-combinator} is de term:
+  \[
+  Y \ident (\lambd[ux][x(uux)])(\lambd[ux][x(uux)]).
+  \]
+\end{defn}
+
+\begin{thm}
+  $Y$ heeft de eigenschap dat $Yg \red g(Yg)$ voor elke term $g$. Dus is
+  $Yg$ altijd een dekpunt van~$g$.
+\end{thm}
+
+\begin{proof}
+  We korten $(\lambd[ux][x(uux)])$ af tot~$U$. Dan is $Y \ident UU$, en
+  \begin{align*}
+    Y g &\ident (\lambd[ux][x(uux)])U\,g \\
+    &\red (\lambd[x][x(UUx)])g\\
+    & \red g(UUg) \ident g(Yg).
+  \end{align*}
+  $g(Yg)$ en $Yg$ reduceren allebei tot $g(Yg)$. Dus $g(Yg) \equal[\beta]
+  Yg$, en daarom is $Yg$ een dekpunt van~$g$.
+\end{proof}
+
+Omdat $Yg$ een redex is, kun je natuurlijk eindeloos doorgaan met reduceren:
+\begin{align*}
+  Y g &\red g (Y g) \\
+    &\red g (g (Y g)) \\
+    &\red g(g (g (Y g)))\\
+    &\ldots
+\end{align*}
+Je kunt $Yg$ dus zien als $g$ die oneindig vaak op zichzelf is toegepast. Passen we er~$g$ nog één
+keer op toe, dan verandert er als het ware niets: $g$~toegepast op~$g$ die al oneindig vaak
+op~$Yg$ is toegepast, is nog steeds $g$~die oneindig vaak op~$Yg$ is toegepast.
+
+Let op: de rij van $\beta$-reductiestappen hierboven, die begint met~$Yg$, is oneindig. Passen we
+$Yg$ toe op een term, kijken we dus naar $(Yg)N$, dan reduceert die ook tot oneindig veel
+verschillende termen, namelijk $(g(Yg))N$, $(g(g(Yg)))N$, \dots. Toch kan het zijn dat een
+\emph{andere} rij reductiestappen wel ophoudt bij een normaalvorm.
+
+Neem bijvoorbeeld de faculteit. Definieer $\fn{Fac}$ als $Y\, \fn{Fac}'$
+(dus als een dekpunt van $\fn{Fac'}$). Dan geldt:
+\begin{align*}
+  \fn{Fac}\,\num 3
+  &\red Y\, \fn{Fac}' \, \num 3 \\
+  &\red \fn{Fac}' (Y \,\fn{Fac}') \, \num 3 \\
+  &\ident (\lambd[x][\lambd[n][\fn{IsZero} \, n\, \num 1\,
+      (\fn{Mult}\, n\, (x (\fn{Pred}\, n)))]]) \, \fn{Fac} \, \num 3\\
+  & \red \fn{IsZero} \, \num 3\, \num 1\,
+      (\fn{Mult}\, \num 3\, (\fn{Fac} (\fn{Pred}\, \num 3))) \\
+  &\red  \fn{Mult}\, \num 3 \, (\fn{Fac} \, \num 2).
+  \intertext{Op dezelfde manier geldt}
+  \fn{Fac}\,\num 2
+  &\red  \fn{Mult}\, \num 2 \, (\fn{Fac} \, \num 1) \\
+  \fn{Fac}\,\num 1
+  &\red  \fn{Mult}\, \num 1 \, (\fn{Fac} \, \num 0)
+  \intertext{maar}
+  \fn{Fac}\,\num 0
+  &\red \fn{Fac}' (Y \,\fn{Fac}') \, \num 0 \\
+  &\ident (\lambd[x][\lambd[n][\fn{IsZero} \, n\, \num 1\,
+      (\fn{Mult}\, n\, (x (\fn{Pred}\, n)))]]) \, \fn{Fac} \, \num 0\\
+  & \red \fn{IsZero} \, \num 0\, \num 1\,
+      (\fn{Mult}\, \num 0\, (\fn{Fac} (\fn{Pred}\, \num 0))).\\
+  &\red \num 1.
+  \intertext{Samen geeft dat}
+  \fn{Fac}\,\num 3
+  &\red  \fn{Mult}\, \num 3 \,
+  (\fn{Mult} \, \num 2\, (\fn{Mult} \, \num 1\, \num 1)).
+\end{align*}
+
+Wat voor $\fn{Fac'}$ geldt, geldt voor elke recursieve definitie. Stel dat we
+een recursieve vergelijking hebben,
+\begin{align*}
+g\,x_1\dots x_n & \equal[\beta] N
+\intertext{waarbij in $N$ de letters~$g$ en $x_1$, \dots,~$x_n$ mogen voorkomen. Dan is er
+altijd een term~$G \ident (Y \lambd[g][\lambd[x_1\dots x_n][N]])$ waarvoor}
+G\,x_1 \dots x_n & \equal[\beta] \Subst{N}{G}{g}.
+\intertext{Want volgens de dekpuntsstelling geldt}
+G \ident (Y \lambd[g][\lambd[x_1\dots x_n][N]]) & \red \lambd[g][\lambd[x_1\dots x_n][N]](Y \lambd[g][\lambd[x_1\dots x_n][N]])\\
+& \ident (\lambd[g][\lambd[x_1\dots x_n][N]])\,G
+\intertext{en dus}
+G\,x_1 \dots x_n 
+& \red (\lambd[g][\lambd[x_1\dots x_n][N]])\,G\,x_1\dots x_n\\
+& \red (\lambd[x_1\dots x_n][\Subst{N}{G}{g}])\,x_1\dots x_n\\
+  & \red \Subst{N}{G}{g}.
+\end{align*}
+
+De $Y$-combinator van \olref{defn:Turing-Y} is van Alan
+Turing. Alonzo Church had een andere versie bedacht. Die noemen we~$Y_C$:
+\[
+Y_C \ident \lambd[g][(\lambd[x][g(xx)])(\lambd[x][g(xx)])].
+\]
+De combinator van Church is iets zwakker dan die van Turing. Er geldt wel $Y_C g
+\equal[\beta] g(Y_C g)$, maar niet $Y_C g \bred g(Y_C g)$. Laat $V$ de term
+$\lambd[x][g(xx)]$ zijn. Dan is $Y_C \ident \lambd[g][VV]$, en er geldt
+\begin{align*}
+  VV & \ident (\lambd[x][g(xx)])V \red g(VV)
+  \text{ en dus}\\
+  Y_C g & \ident (\lambd[g][VV])g \red VV \red g(VV), \text{ maar ook}\\
+  g(Y_C g) & \ident g((\lambd[g][VV])g) \red g(VV).
+\end{align*}
+Anders gezegd: $Y_C g$ en $g(Y_C g)$ reduceren tot dezelfde term
+$g(VV)$. Dus $Y_C g \equal[\beta] g(Y_C g)$. Vaak heb je daar al genoeg aan.
+
+\end{document}

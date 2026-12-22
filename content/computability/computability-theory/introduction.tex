@@ -1,0 +1,71 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{cmp}{thy}{int}
+\olsection{Inleiding}
+
+Binnen de logica onderzoekt de \emph{berekenbaarheidstheorie} welke
+functies en verzamelingen berekenbaar zijn. Ze onderzoekt ook wat je
+kunt berekenen met hulp van andere functies of verzamelingen: de
+relatieve berekenbaarheid. Door de invloed van Kleene heette dit vak
+vroeger \emph{recursietheorie}. Tegenwoordig worden beide namen vaak
+gebruikt.
+
+We noemen een functie~$f\colon \Nat \pto \Nat$ \emph{partieel
+  berekenbaar} als een rekenmodel haar kan uitrekenen, maar zij niet bij
+elke invoer een uitkomst hoeft te geven. Geeft $f$ wel bij elke invoer
+een uitkomst, dan noemen we $f$ kortweg \emph{berekenbaar}. Een
+relatie~$R$ heet ook berekenbaar als haar karakteristieke
+functie~$\Char{R}$ berekenbaar is. Die functie geeft voor elke invoer
+aan of de relatie daar geldt. Bij partiële functies $f$ en~$g$ betekent
+$f(x) \fdefined$ dat $f$ bij~$x$ wel een uitkomst heeft: $x$ ligt in
+het domein van~$f$. $f(x) \fundefined$ betekent dat $f$ bij $x$ geen
+uitkomst heeft. Met $f(x) \simeq g(x)$ zeggen we dat $f(x)$ en $g(x)$
+tegelijk geen uitkomst hebben, of dat ze allebei een uitkomst hebben en
+die uitkomsten gelijk zijn.
+
+We kunnen de theorie van berekenbaarheid onderzoeken zonder steeds één
+bepaald rekenmodel te kiezen. We laten daarvoor zien dat er een
+universele partieel berekenbare functie~$\fn{Un}(k, x)$ bestaat. De
+extra invoer k werkt als een programmanummer. Zo kunnen we alle
+partieel berekenbare functies in een lijst zetten. We schrijven
+$\cfind{k}$ voor de $k$-de functie in die lijst die precies één invoer
+heeft; per definitie geldt
+$\cfind{k}(x) \simeq \fn{Un}(k, x)$. (Kleene gebruikte hiervoor
+$\{ k \}$, maar die notatie wordt tegenwoordig minder gebruikt.) Dit
+werkt ook op één vaste manier voor partieel berekenbare functies met
+elk aantal invoeren. We schrijven $\cfind{k}[n]$ voor de $k$-de
+$n$-plaatsige partieel recursieve functie.
+
+Laat $f(\vec x, y)$ een totale of partiële functie zijn. Dan is
+$\umin{y}{f (\vec x, y)}$ de functie van~$\vec x$ die vanaf 0 naar het
+eerste getal~$y$ zoekt waarvoor
+$f(\vec x, y) = 0$. De zoekfunctie geeft die waarde alleen terug als
+$f(\vec x, 0)$, \dots, $f(\vec x, y-1)$ allemaal een uitkomst hebben.
+Bestaat er geen $y$ die werkt, dan heeft
+$\umin{y}{f (\vec x, y)}$ geen uitkomst. Bij een relatie
+$R(\vec x, y)$ is $\umin{y}{R(\vec x, y)}$ het eerste getal~$y$
+waarvoor $R(\vec x, y)$ waar is. Dat is hetzelfde als het eerste~$y$
+waarvoor $1 \tsub \Char{R}(\vec x, y) = 0$.
+
+Je kunt op twee manieren laten zien dat een functie berekenbaar is:
+\begin{enumerate}
+\item Helemaal precies: beschrijf een turingmachine of partieel
+  recursieve functie en bewijs dat die de bedoelde functie berekent.
+\item Minder formeel: beschrijf een algoritme dat de functie berekent en
+  beroep je op de these van Church.
+\end{enumerate}
+Er is geen scherpe grens tussen die twee manieren. Als je een algoritme
+met genoeg details beschrijft, moet redelijk duidelijk zijn hoe je in
+beginsel de juiste turingmachine of reeks partieel recursieve definities
+kunt maken. Een volledig formele definitie geeft meestal weinig
+inzicht. Daarom zoeken we een middenweg: bewijzen die je intuïtief kunt
+volgen, maar die toch streng genoeg zijn om de precieze definities
+eruit te kunnen halen.
+
+\end{document}

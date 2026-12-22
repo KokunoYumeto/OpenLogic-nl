@@ -1,0 +1,129 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: representable-comp
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{inc}{req}{rpc}
+\olsection{Elke functie die in $\Th{Q}$ te representeren is, is berekenbaar}
+
+We gaan bewijzen dat elke functie die in~$\Th{Q}$ te representeren is,
+ook berekenbaar is. Eerst hebben we een lemma nodig. Dat lemma zegt
+precies wat~$\Th{Q}$ over de uitkomst van zo'n functie kan bewijzen.
+
+\begin{lem}\ollabel{lem:rep-q}
+  Als $f(x_0,
+  \dots, x_k)$ in~$\Th{Q}$ te representeren is, bestaat er
+  !!a{formula}~$!A_f(x_0, \dots, x_k, y)$ waarvoor
+  \[
+  \Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{m})
+  \quad\text{dan en slechts dan als}\quad m = f(n_0, \dots, n_k).
+  \]
+  Q bewijst de ingevulde formule dus precies wanneer het laatste
+  nummer de echte uitkomst van de functie weergeeft.
+\end{lem}
+
+\begin{proof}
+  De kant ``als'' volgt meteen uit
+\olref[int]{defn:representable-fn}\olref[int]{defn:rep:a}. Voor de
+andere kant nemen we even aan dat $\Th{Q} \Proves
+!A_f(\num{n_0}, \dots, \num{n_k}, \num{m})$, terwijl $m \neq f(n_0,
+\dots, n_k)$. Noem de echte uitkomst $l = f(n_0, \dots, n_k)$. De
+eerste voorwaarde uit
+\olref[int]{defn:representable-fn}\olref[int]{defn:rep:a} zegt dat
+$\Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{l})$. De tweede
+voorwaarde uit
+\olref[int]{defn:representable-fn}\olref[int]{defn:rep:b} zegt dat Q de
+volgende formule bewijst:
+$\lforall[y][(!A_f(\num{n_0}, \dots, \num{n_k}, y) \lif \num{l} =
+y)]$. Combineer die formule met onze aanname dat $\Th{Q} \Proves
+!A_f(\num{n_0}, \dots, \num{n_k}, \num{m})$. Dan volgt dat $\Th{Q}
+\Proves \eq[\num{l}][\num{m}]$. Maar volgens
+\olref[bre]{lem:q-proves-neq} geldt ook $\Th{Q} \Proves
+\eq/[\num{l}][\num{m}]$. $\Th{Q}$ zou dus zowel de gelijkheid als de
+ongelijkheid bewijzen en daarmee inconsistent zijn. Dat kan niet. Het
+standaardmodel voldoet aan~$\Th{Q}$ (zie
+\olref[int][def]{def:standard-model}), dus $\Sat{N}{\Th{Q}}$. De
+axioma's van Q kunnen daarmee allemaal tegelijk waar zijn. Volgens de
+correctheidsstelling kan een vervulbare theorie geen tegenspraak bewijzen
+(\tagrefs{prfAX/{fol:axd:sou:cor:consistency-soundness},
+prfSC/{fol:seq:sou:cor:consistency-soundness},
+prfND/{fol:ntd:sou:cor:consistency-soundness},
+prfTab/{fol:tab:sou:cor:consistency-soundness}}).
+\end{proof}
+
+\begin{lem}
+Elke functie die in $\Th{Q}$ te representeren is, is berekenbaar.
+\end{lem}
+
+\begin{proof}
+Eerst het idee. Om~$f$ te berekenen, lopen we de mogelijke formele
+!!{derivation}s~$\delta$ in de taal van de rekenkunde één voor één af.
+Dat kan met een vaste mechanische procedure. Bij elke afleiding kijken
+we of zij !!a{derivation} is van !!a{formula} van de vorm
+$!A_f(\num{n_0}, \dots, \num{n_k}, \num{m})$. Dit is de !!{formula}
+uit \olref{lem:rep-q} die $f$ in~$\Th{Q}$ representeert. Als we zo'n
+afleiding vinden, weten we door \olref{lem:rep-q} dat $m = f(n_0,
+\dots, n_k)$. Daarmee hebben we de waarde van~$f$. Deze zoekprocedure
+stopt altijd, want $\Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k},
+\num{f(n_0, \dots, n_k)})$. De juiste afleiding~$\delta$ komt dus
+uiteindelijk aan de beurt.
+
+Dit idee is nog niet precies genoeg. Onze rekenprocedure moet met
+getallen werken, maar we spraken tot nu toe over !!{derivation}s en
+!!{formula}s. Ook moeten we nog uitleggen hoe een mechanische procedure
+alle mogelijke !!{derivation}s kan aflopen. Daarvoor gebruiken we de
+G\"odelgetallen die we eerder hebben ingevoerd: zij coderen termen,
+!!{formula}s en !!{derivation}s als getallen. Ons precieze
+berekeningsmodel bestaat uit de algemeen recursieve functies. Binnen
+dat model kunnen we de relatie $\Prf[\Th{Q}](d,y)$ mechanisch testen.
+Deze relatie geldt precies wanneer $d$ het G\"odelgetal is van
+!!a{derivation} van de !!{formula} met G\"odelgetal~$y$ uit de axioma's
+van~$\Th{Q}$. De test is zelfs primitief
+recursief. Verder gebruiken we de primitief recursieve functies
+$\fn{num}$ (\olref[art][trm]{prop:num-primrec}) en $\fn{Subst}$
+(\olref[art][sub]{prop:subst-primrec}). De eerste levert de code van
+een nummer; de tweede vervangt een gecodeerde variabele door een
+gecodeerde term. Daarmee kunnen we~$f$ door onbegrensd zoeken
+definiëren. De functie~$f$ is dus recursief.
+
+Definieer eerst
+\begin{multline*}
+  A(n_0, \dots, n_k, m) = \\
+  \fn{Subst}(\fn{Subst}(\dots\fn{Subst}(\Gn{!A_f}, \fn{num}(n_0), \Gn{x_0}),\\ \dots),
+  \fn{num}(n_k),  \Gn{x_k}), \fn{num}(m), \Gn{y})
+\end{multline*}
+De lange regel vervangt achtereenvolgens alle invoervariabelen en de
+uitvoervariabele door hun nummers. Daardoor is deze ingewikkeld ogende
+functie gewoon
+$A(n_0, \dots, n_k, m) =
+\Gn{!A_f(\num{n_0}, \dots, \num{n_k}, \num{m})}$.
+
+Bekijk nu de relatie~$R(n_0, \dots, n_k, s)$. Zij geldt wanneer
+$(s)_0$ het G\"odelgetal is van !!a{derivation} uit~$\Th{Q}$ van
+$!A_f(\num{n_0}, \dots, \num{n_k}, \num{(s)_1})$:
+\[
+R(n_0, \dots, n_k, s) \quad\text{dan en slechts dan als}\quad \Prf[\Th{Q}]((s)_0, A(n_0,
+\dots, n_k, (s)_1))
+\]
+Vinden we een~$s$ waarvoor $R(n_0, \dots, n_k, s)$ geldt, dan hebben
+we twee getallen gevonden: $(s)_0$ en~$(s)_1$. Het eerste getal,
+$(s)_0$, is het G\"odelgetal van !!a{derivation} van~$!A_f(\num{n_0}, \dots,
+\num{n_k}, \num{(s)_1})$. Zoeken naar~$s$ is dus hetzelfde als zoeken
+naar het paar $d$ en $m$ uit het informele bewijs. Een berekenbare
+functie kan zo'n~$s$ zoeken door vanaf nul de getallen één voor één te
+testen. Dat is onbegrensd zoeken in de reguliere relatie~$R$. Waarom
+stopt die zoekactie? De relatie is regulier: voor elke invoer
+$n_0$, \dots, $n_k$ bestaat er !!a{derivation}~$\delta$ waarvoor
+$\Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k},
+\num{f(n_0, \dots, n_k)})$. Daardoor geldt $R(n_0, \dots, n_k, s)$
+voor $s = \tuple{\Gn{\delta}, f(n_0, \dots, n_k)}$. We kunnen~$f$ dus
+schrijven als
+\[
+f(n_0,\dots,n_{k}) = (\umin{s}{R(n_0, \dots, n_k, s)})_1.
+\]
+\end{proof}
+
+\end{document}

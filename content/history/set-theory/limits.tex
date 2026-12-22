@@ -1,0 +1,81 @@
+% Part: history
+% Chapter: set-theory
+% Section: limits
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+	
+\olfileid[nl-gewoon]{his}{set}{limits}	
+
+\olsection{Een precieze definitie van limieten}
+	
+Tegenwoordig lossen we dit probleem meestal op door de oneindig kleine getallen weg te doen. Dat
+gaat zo.
+
+We zagen dat de helling steeds beter wordt benaderd als $\beta$ kleiner wordt. En komt $\beta$
+willekeurig dicht bij $0$, dan komt de waarde van $f'(c)$ ook willekeurig dicht bij de helling die
+we zoeken. We hoeven dus niet te kijken wat er \emph{bij} $\beta = 0$ gebeurt. We hoeven alleen te
+kijken waar $f'(c)$ \emph{naartoe gaat} als $\beta$ steeds dichter bij $0$ komt.
+
+Zo gezegd moeten we duidelijk maken wat zinnen van deze vorm betekenen:
+\begin{center}
+Als $x$ naar $c$ gaat, komt $g(x)$ willekeurig dicht bij $\ell$.
+\end{center}
+Korter opgeschreven:
+\[
+\lim_{x \rightarrow c}g(x) = \ell.
+\]
+In de negentiende eeuw gaf Weierstrass hier een volkomen precieze definitie van. Hij bouwde daarbij
+voort op eerder werk van Cauchy. Het idee is inderdaad dat we $g(x)$ zo dicht bij~$\ell$ kunnen
+krijgen als we willen, door $x$ dicht genoeg bij~$c$ te kiezen. Preciezer: we spreken af dat
+$\lim_{x \rightarrow c} g(x) = \ell$ het volgende betekent:
+\[
+(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(|x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
+\]
+De rechte strepen staan voor de absolute waarde. Dus $|x| = x$ als $x \geq 0$, en $|x| =-x$ als $x <
+0$. \emph{Die} functie ziet er zo uit:
+\begin{center}
+	\begin{tikzpicture}[scale=1]
+	\draw[->, gray] (-2.5,0) -- (2.5,0) node[right] {$x$};
+	\draw[->, gray] (0,-.2) -- (0,2.5) node[above] {$|x|$};
+	
+	\foreach \x/\xtext in {-2/-2, -1,1, 1/1, 2/2}
+	\draw[shift={(\x,0)}] (0pt,2pt) -- (0pt,-2pt) node[below] {{$\xtext$}};
+	
+	\foreach \y/\ytext in {1/1, 2/2}
+	\draw[shift={(0,\y)}] (2pt,0pt) -- (-2pt,0pt) node[left] {{$\ytext$}};
+	
+	\draw[thick] (-2.5, 2.5)--(0,0)--(2.5, 2.5);
+	\end{tikzpicture}
+\end{center}
+Ruw gezegd zegt de definitie dus: je kunt zorgen dat je er minder dan $\epsilon$ naast zit (dus dat
+$|g(x) - \ell| < \epsilon$). Daarvoor kies je invoeren die minder dan $\delta$ van~$c$ af liggen (dus
+$|x -
+c| < \delta$).
+
+Nu we weten wat een limiet is, hebben we oneindig kleine getallen helemaal niet meer nodig. We
+spreken af dat de helling van $f$ bij $c$ gelijk is aan:
+\[
+	{f}'(c) = \lim_{x \rightarrow 0}\left(\frac{f(c +x) - f(c)}{x}\right) \text{ als er een limiet is}.
+\]
+Het is wel belangrijk dat je ziet waarom er ``als er een limiet is'' bij moet staan. Neem als
+eenvoudig voorbeeld $f(x) = |x|$. De grafiek zagen we net. Het is duidelijk dat $f'(0)$ niet goed
+gedefinieerd is. Kom je ``van rechts'' naar $0$, dan is de helling altijd $1$. Kom je ``van links''
+naar $0$, dan is de helling altijd $-1$. Er is dus geen limiet. Daarom kunnen we nog afspreken: een
+functie~$f$ is \emph{differentieerbaar} in~$x$ precies als er zo'n limiet is.
+
+We hebben gezien hoe je met \emph{limieten} kunt differentiëren. Je kunt er ook mee zeggen wat een
+\emph{continue} functie is. (Bolzano had dat in 1817 eigenlijk al door.) Cauchy en Weierstrass
+pakten het zo aan. Ruw gezegd: een functie~$f$ is continu (in een punt) als het volgende kan. Jij
+zegt hoe precies je de uitvoer van de functie wilt hebben. Dan kun je dat altijd voor elkaar krijgen
+door de invoer precies genoeg te kiezen. Preciezer gezegd: $f$ is continu in $c$ als het verschil
+tussen $f(c + x)$ en $f(c)$ naar $0$ gaat wanneer $x$ naar nul gaat. Of, met andere woorden: $f$
+is \emph{continu} in $c$ precies als $f(c) = \lim_{x \rightarrow c} f(x)$.
+
+Gaan we nog verder, dan komen we terecht in de reële analyse, en ons onderwerp is verzamelingenleer.
+Dus stoppen we hier even, en zeggen we wat we hiervan leren. In de negentiende eeuw leerden
+wiskundigen hoe ze zonder oneindig kleine getallen konden. Dat deden ze met een precieze definitie
+van wat een \emph{limiet} is.
+
+\end{document}

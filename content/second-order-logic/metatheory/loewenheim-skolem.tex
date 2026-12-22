@@ -1,0 +1,69 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: loewenheim-skolem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{sol}{met}{lst}
+
+\olsection{Waarom L\"owenheim--Skolem faalt: tweede-ordezinnen kunnen modelgroottes beperken}
+
+\begin{explain}
+De neerwaartse stelling van L\"owenheim--Skolem zegt het volgende.
+Neem een verzameling !!{sentence}s die minstens één oneindig model
+heeft. Dan heeft die verzameling ook !!a{enumerable} model: je kunt de
+elementen van dat model in een eindige of oneindig doorlopende lijst
+zetten. Dit volgt ook uit de volledigheidsstelling. Het
+bewijs daarvan bouwt voor elke consistente verzameling !!{sentence}s
+een model. Consistent betekent hier dat de zinnen geen formele
+tegenspraak opleveren. Het gebouwde model is !!{enumerable}. Er is ook
+een opwaartse stelling van L\"owenheim--Skolem. Neem een verzameling
+!!{sentence}s met !!a{denumerable} model. Dat model is oneindig maar
+past nog wel in een rij. De stelling garandeert ook het bestaan van
+!!a{nonenumerable} model. Zo'n groter model past niet in een lijst.
+Geen van beide stellingen geldt voor de tweede-ordelogica.
+\end{explain}
+
+
+\begin{thm}
+\ollabel{thm:sol-no-ls} De stelling van L\"owenheim--Skolem faalt voor
+de tweede-ordelogica. Er zijn !!{sentence}s met oneindige modellen,
+maar zonder !!{enumerable}s modellen.
+\end{thm}
+
+\begin{proof}
+Bekijk de formule
+\[
+\fn{Count} \ident \lexists[z][\lexists[u][\lforall[X][((X(z) \land
+      \lforall[x][(X(x) \lif X(u(x)))]) \lif \lforall[x][X(x)])]]]
+\]
+Deze formule zegt dat er een beginpunt en een functie bestaan met de
+volgende eigenschap. Elke deelverzameling die het beginpunt bevat en
+gesloten blijft wanneer we de functie toepassen, moet het hele domein
+zijn. Vanaf het beginpunt bereiken we dus door de functie steeds
+opnieuw toe te passen elk domeinelement. Daarom is de formule in
+!!a{structure}~$\Struct{M}$ precies waar als $\Domain{M}$
+!!{enumerable} is. De ontkenning $\lnot\fn{Count}$ is dus precies waar
+in~$\Struct{M}$ als $\Domain{M}$ !!{nonenumerable} is. Zulke
+!!{structure}s bestaan. Neem als !!{domain} bijvoorbeeld de
+!!{nonenumerable}s verzameling $\Pow{\Nat}$ of de verzameling
+$\Real$. De zin $\lnot \fn{Count}$ heeft daardoor wel oneindige
+modellen, maar geen !!{enumerable}s modellen.
+\end{proof}
+
+\begin{thm}
+Er zijn ook !!{sentence}s die een !!{denumerable} model hebben, maar
+geen !!{nonenumerable} model.
+\end{thm}
+
+\begin{proof}
+De zin $\fn{Count} \land \fn{Inf}$ eist tegelijk dat het domein in een
+lijst past en dat het oneindig is. De zin is waar in $\Nat$. Hij is
+niet waar in een !!{structure}~$\Struct{M}$ met een
+!!{nonenumerable} domein~$\Domain{M}$.
+\end{proof}
+
+
+\end{document}

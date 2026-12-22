@@ -1,0 +1,122 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: free-variables
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{lam}{syn}{fv}
+\olsection{Vrije variabelen: welke lambda bindt welke letter?}
+
+De lambda-calculus gaat over functies. Met een lambda-abstractie maak je
+zo'n functie. Denk bij $\lambd[x][M]$ aan een functie. De term~$M$
+bepaalt de uitkomst zodra we de invoer~$x$ noemen. Toch heeft
+niet elke~$x$ in~$M$ met de buitenste lambda te maken. Stel dat $M$
+nog een abstractie $\lambd[x][N]$ bevat. De voorkomens van $x$ in~$N$
+horen bij die binnenste $\lambd[x][N]$, niet bij de buitenste
+$\lambd[x][M]$. De binnenste lambda $\lambd[x]$ in $\lambd[x][M]$
+\emph{bindt} daarom de voorkomens van $x$ in~$M$ die nog bij geen andere
+lambda horen. Juist die voorkomens van
+$x$ heten in~$M$ \emph{vrij}.
+
+\begin{defn}[Waar een lambda werkt (bereik)]
+Staat $\lambd[x][M]$ binnen een grotere term~$N$, dan is het
+bijbehorende stuk~$M$ het \emph{bereik} van de~$\lambd[x]$. Binnen dat
+stuk kan deze lambda de gelijknamige variabele binden.
+\end{defn}
+
+
+\begin{defn}[Wanneer één plek vrij of gebonden is]
+  Bekijk één bepaalde plek waar $x$ in term~$M$ staat. Dat voorkomen is
+  \emph{vrij} als het niet in het bereik van een $\lambd[x]$ ligt.
+  In het andere geval noemen we het \emph{gebonden}. Kijk nu naar één bepaalde~$x$ in
+  $\lambd[x][M]$. De eerste $\lambd[x]$ bindt die plek precies wanneer
+  dezelfde plek van $x$ in~$M$ daar nog vrij was.
+\end{defn}
+
+\begin{ex}
+  In $\lambd[x][x y]$ staan $x$ en $y$ allebei in het bereik van
+  $\lambd[x]$. De~$x$ hoort dus bij $\lambd[x]$; die lambda bindt dit voorkomen. De~$y$ staat niet in het
+  bereik van een $\lambd[y]$ en is dus vrij. In $\lambd[x][x x]$ zijn
+  beide voorkomens van $x$ door~$\lambd[x]$ gebonden, want in $xx$ waren ze allebei
+  vrij. In $((\lambd[x][xx])x)$ is het laatste voorkomen van~$x$ vrij.
+  Het staat namelijk buiten het bereik van de $\lambd[x]$. Bekijk nu
+  $\lambd[x][(\lambd[x][x])x]$. Het bereik van de eerste $\lambd[x]$ is
+  $(\lambd[x][x])x$. Het bereik van de tweede $\lambd[x]$ is alleen het
+  op één na laatste voorkomen van~$x$. In $(\lambd[x][x])x$ is het
+  laatste voorkomen van $x$ vrij en de op één na laatste $x$ gebonden. In
+  de hele term $\lambd[x][(\lambd[x][x])x]$ bindt de tweede
+  $\lambd[x]$ daarom het op één na laatste voorkomen. De eerste
+  $\lambd[x]$ bindt het laatste voorkomen.
+\end{ex}
+
+Neem een term $P$ en bekijk elke plek waar een variabele staat. Houd
+alleen de vrije voorkomens over. Zo krijg je de verzameling vrije
+variabelen, die we schrijven als $\FV{P}$. Met de volgende regels
+bereken je die verzameling:
+
+\begin{defn}[Vrije variabelen van een term] \ollabel{def:fv}
+  Je berekent de verzameling \emph{vrije variabelen} van een term met
+  deze drie regels:
+  \begin{enumerate}
+    \item $\FV{x} = \{x\}$ \ollabel{def:fv1} 
+    \item $\FV{\lambd[x][N]} = \FV{N} \setminus \{x\}$    \ollabel{def:fv2}
+    \item $\FV{PQ} = \FV{P} \cup \FV{Q}$ \ollabel{def:fv3}
+  \end{enumerate}
+\end{defn}
+
+\begin{prob}
+  \begin{enumerate}
+  \item Wijs het bereik aan van $\lambd[g]$ en van de twee
+    $\lambd[x]$-tekens in deze term:
+    $\lambd[g][(\lambd[x][g (x x)]) \lambd[x][g (x x)]]$.
+  \item Bekijk $\lambd[g][(\lambd[x][g (x x)]) \lambd[x][g (x x)]]$.
+    Zijn alle plekken waar een variabele staat gebonden? Schrijf bij
+    elke plek welke abstractie haar bindt.
+    \item Bereken $\FV{\lambd[x][(\lambd[y][(\lambd[z][x y]) z]) y]}$.
+  \end{enumerate}
+\end{prob}
+
+\begin{explain}
+Een vrije variabele haalt een waarde van buiten de term. Die buitenwereld
+noemen we de \emph{omgeving}: een afspraak die aan elke nog vrije
+variabele een waarde geeft. Een term met vrije variabelen ligt daarom
+nog niet helemaal vast. Zijn gedrag hangt af van de omgeving. Kijk
+bijvoorbeeld naar $\lambd[x][f x]$. Deze functie krijgt een invoer~$x$
+en geeft die invoer aan~$f$. De variabele~$f$ is vrij. De uitkomst hangt
+daarom af van de omgeving, vooral van de waarde die de omgeving aan $f$
+geeft.
+
+Voegen we ook voor deze vrije variabele een lambda toe, dan krijgen we
+$\lambd[f][\lambd[x][f x]]$. De term haalt nu geen waarde voor $f$ meer
+uit de omgeving. Het eerste doorgegeven argument krijgt die naam.
+Daarna neemt de functie een tweede argument aan en past het eerste op
+het tweede toe. Verander je de waarde van $f$ in de omgeving, dan
+verandert deze term dus niet. Hij gebruikt het doorgegeven argument en
+niet de waarde van $f$ buiten de term.
+\end{explain}
+
+\begin{defn}[Term zonder vrije variabelen]
+  Een term zonder vrije variabelen heet een \emph{gesloten term}, of een
+  \emph{combinator}.
+\end{defn}
+
+\begin{lem}\ollabel{lem:fv}
+  \begin{enumerate}
+    \item \ollabel{lem:fv-abs} Als $y \neq x$, dan geldt $y \in
+      \FV{\lambd[x][N]}$ precies wanneer $y \in \FV{N}$.
+    \item \ollabel{lem:fv-app} $y \in \FV{PQ}$ geldt precies wanneer
+      $y \in \FV{P}$ of $y \in \FV{Q}$.
+    \end{enumerate}
+\end{lem}
+
+\begin{proof}
+  Oefening.
+\end{proof}
+
+\begin{prob}
+  Bewijs \olref[lam][syn][fv]{lem:fv}.
+\end{prob}
+
+\end{document}

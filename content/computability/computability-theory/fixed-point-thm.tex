@@ -1,0 +1,256 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: fixed-point-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{cmp}{thy}{fix}
+\olsection{De recursiestelling: een programma dat zijn eigen code gebruikt}
+
+We kijken opnieuw naar het stopprobleem. Schrijf voorlopig
+$\gn{\cfind{x}(y)}$ in plaats van $\tuple{x, y}$. Dit paar dient dan als
+een ``naam'' voor de waarde $\cfind{x}(y)$. Met die schrijfwijze kunnen
+we een van de bewijzen dat het stopprobleem onbeslisbaar is opnieuw
+vertellen.
+
+De vraag is of er een berekenbare functie $h$ bestaat met de volgende
+eigenschap. Voor alle $x$ en $y$ geldt:
+\[
+h(\gn{\cfind{x}(y)}) =
+\begin{cases}
+1 & \text{als $\cfind{x}(y) \fdefined$} \\
+0 & \text{anders.}
+\end{cases}
+\]
+
+Het antwoord is nee. Stel dat zo'n h wel bestaat. Dan kunnen we de
+volgende partiële functie berekenen; een partiële functie hoeft niet
+voor elke invoer een uitkomst te geven:
+\[
+g(x) \simeq
+\begin{cases}
+0 & \text{als $h(\gn{\cfind{x}(x)}) = 0$} \\
+\text{ongedefinieerd} & \text{anders}
+\end{cases}
+\]
+Daarom heeft deze functie een index~$e$. Vullen we haar eigen index in,
+dan krijgen we
+\[
+\cfind{e}(e) \simeq
+\begin{cases}
+0 & \text{als $h(\gn{\cfind{e}(e)}) = 0$} \\
+\text{ongedefinieerd} & \text{anders,}
+\end{cases}
+\]
+Volgens deze formule is $\cfind{e}(e)$ gedefinieerd als h nul
+teruggeeft. Maar volgens de vereiste eigenschap van h geeft zij juist
+nul terug als diezelfde berekening niet gedefinieerd is. De berekening
+is dus precies dan gedefinieerd als zij niet gedefinieerd is. Dat kan
+niet.
+
+Kijk nu naar de vergelijking met $\cfind{e}$. Daar verwijst het
+programma in zekere zin naar zichzelf: we hebben de waarde van
+$\cfind{e}(e)$ laten afhangen van de naam $\gn{\cfind{e}(e)}$. De
+recursiestelling, ook wel de dekpuntsstelling genoemd, zegt dat we zo'n
+zelfverwijzing altijd {\em kunnen} maken. Zij is dus niet alleen bruikbaar
+om tegenspraken te bewijzen.
+
+\Olref{lem:fixed-equiv} geeft twee manieren om de recursiestelling te
+formuleren. Omdat beide uitspraken waar zijn, zijn ze logisch
+equivalent. Hier bedoelen we nog iets sterkers en nuttigers: elke
+uitspraak volgt rechtstreeks uit de andere. We mogen ze daarom zien als
+twee versies van dezelfde stelling.
+
+\begin{lem}
+\ollabel{lem:fixed-equiv}
+De volgende uitspraken zeggen hetzelfde:
+\begin{enumerate}
+\item Neem welke partiële berekenbare functie $g(x,y)$ dan ook. Er is
+  een index~$e$ waarvoor bij elke~$y$ geldt:
+\[
+\cfind{e}(y) \simeq g(e,y).
+\]
+\item Neem welke berekenbare functie~$f(x)$ dan ook. Er is een index~$e$
+  waarvoor bij elke~$y$ geldt:
+\[
+\cfind{e}(y) \simeq \cfind{f(e)}(y).
+\]
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+$(1) \Rightarrow (2)$: begin met $f$ en definieer $g$ door
+$g(x,y) \simeq \fn{Un}(f(x),y)$. Volgens (1) bestaat er een index~$e$
+waarvoor bij elke~$y$ geldt:
+\begin{align*}
+\cfind{e}(y) & \simeq \fn{Un}(f(e),y) \\
+& \simeq \cfind{f(e)}(y).
+\end{align*}
+
+$(2) \Rightarrow (1)$: begin met $g$. Met de $s$-$m$-$n$-stelling maken
+we een $f$ waarvoor bij alle $x$ en~$y$ geldt:
+$\cfind{f(x)}(y) \simeq g(x,y)$. Volgens (2) bestaat er daarna een
+index~$e$ waarvoor
+\begin{align*}
+\cfind{e}(y) & \simeq \cfind{f(e)}(y) \\
+& \simeq g(e,y).
+\end{align*}
+Daarmee zijn beide richtingen bewezen.
+\end{proof}
+
+\begin{explain}
+Voordat we uitspraak (1) bewijzen, is het goed om te zien hoe vreemd zij
+is. Zie $e$ als een computerprogramma. Uitspraak (1) zegt dat we bij
+elke partiële berekenbare $g(x,y)$ een programma $e$ kunnen vinden dat
+$g_e(y) \simeq g(e,y)$ berekent. Bij invoer y geeft dit programma dus
+zijn eigen index e en die invoer door aan g. De functie die het
+programma berekent, gebruikt zo de code van het programma zelf.
+\end{explain}
+
+\begin{thm}
+De twee uitspraken in \olref{lem:fixed-equiv} zijn waar. Preciezer: bij
+elke partiële berekenbare functie $g(x,y)$ bestaat er een index~$e$
+waarvoor bij elke~$y$ geldt:
+\[
+\cfind{e}(y) \simeq g(e,y).
+\]
+\end{thm}
+
+\begin{proof}
+Alles wat we nodig hebben, zat al in de uitleg over het stopprobleem.
+Laat $\fn{diag}(x)$ een berekenbare functie zijn die bij elke $x$ een
+index teruggeeft voor de functie
+$f_x(y) \simeq \cfind{x}(x,y)$. Dat betekent:
+\[
+\cfind{\fn{diag}(x)}(y) \simeq \cfind{x}(x,y).
+\]
+Zo kun je $\fn{diag}$ lezen. De invoer is de code van een programma met
+twee invoeren. De uitvoer is de code van een programma met nog maar één
+invoer. Dat nieuwe programma voert het oorspronkelijke programma uit,
+maar zet diens eigen code vooraf vast als de eerste invoer. De functie
+$\fn{diag}$ definiëren we formeel als volgt. Eerst definiëren we $s$ door
+\[
+s(x,y) \simeq \fn{Un}^2(x,x,y),
+\]
+waarbij $\fn{Un}^2$ de universele functie is voor partieel berekenbare
+functies met twee invoeren. Zij heeft zelf drie invoeren: de code van
+zo'n functie en de twee invoeren voor die functie. Met de
+$s$-$m$-$n$-stelling vinden we daarna een primitief recursieve functie
+$\fn{diag}$ waarvoor
+\[
+\cfind{\fn{diag}(x)}(y) \simeq s(x,y).
+\]
+
+Definieer nu de functie $l$ door
+\[
+l(x,y) \simeq g(\fn{diag}(x),y).
+\]
+Laat $\gn{l}$ een index voor $l$ zijn. Kies ten slotte
+$e = \fn{diag}(\gn{l})$. Dan geldt bij elke $y$:
+\begin{align*}
+\cfind{e}(y) & \simeq \cfind{\fn{diag}(\gn{l})}(y) \\
+& \simeq \cfind{\gn{l}}(\gn{l}, y) \\
+& \simeq l(\gn{l}, y) \\
+& \simeq g(\fn{diag}(\gn{l}),y) \\
+& \simeq g(e, y),
+\end{align*}
+en dat moesten we bewijzen.
+\end{proof}
+
+\begin{explain}
+Wat gebeurt hier nu precies? Je moet een computerprogramma schrijven
+dat zijn eigen tekst afdrukt. Stel dat je programmeertaal een vreemde
+maar handige verzameling functies voor tekenreeksen heeft. Er is in het
+bijzonder een functie $\fn{diag}$ die het volgende doet. Geef haar een
+tekenreeks~$s$. Dan zoekt $\fn{diag}$ in~$s$ elke `x' op en zet op
+die plek de hele oorspronkelijke tekenreeks tussen aanhalingstekens.
+Geef je bijvoorbeeld deze tekenreeks als invoer:
+\begin{quote}
+\begin{verbatim}
+hello x world
+\end{verbatim}
+\end{quote}
+dan krijg je als uitvoer:
+\begin{quote}
+\begin{verbatim}
+hello 'hello x world' world
+\end{verbatim}
+\end{quote}
+Met zo'n functie is het gewenste programma gemakkelijk te schrijven.
+Controleer maar dat
+\begin{quote}
+\begin{verbatim}
+print(diag('print(diag(x))'))
+\end{verbatim}
+\end{quote}
+zichzelf afdrukt. In gewone programmeertalen zoals C++ en Java werkt
+hetzelfde idee ook, al kost de uitwerking meer regels code.
+
+Nu zijn we nog maar een paar stappen van het bewijs van de
+recursiestelling verwijderd. Neem een versie van de afdrukfunctie
+$\fn{print}(x,y)$. Zij krijgt een tekenreeks $x$ en een getal $y$, en
+drukt de tekenreeks $x$ precies $y$ keer af. Het volgende ``programma''
+\begin{quote}
+\begin{verbatim}
+getinput(y);
+print(diag('getinput(y); print(diag(x), y)'), y)
+\end{verbatim}
+\end{quote}
+drukt zichzelf $y$ keer af als de invoer $y$ is.
+Vervang nu het geraamte met $\fn{getinput}$, $\fn{print}$ en
+$\fn{diag}$ door welke functie $g(x,y)$ dan ook. Dan krijg je
+\begin{quote}
+\begin{verbatim}
+g(diag('g(diag(x), y)'), y)
+\end{verbatim}
+\end{quote}
+Dit programma krijgt $y$ als invoer en voert $g$ uit op zijn eigen
+programmacode en op $y$. In het formele bewijs betekent ``tussen
+aanhalingstekens zetten'' hetzelfde als ``een index gebruiken voor''.
+Daarmee hebben we precies de bouw uit het bewijs hierboven teruggevonden.
+
+Voorlopig mag je\ dit bewijs best zien als een formele truc of als zwarte
+magie. Je moet de stappen hierboven wel weer kunnen opbouwen. Wanneer we
+de onvolledigheidsstellingen en de bijbehorende ``dekpuntsstelling''
+bewijzen, bekijken we nog andere manieren om te begrijpen waarom dit
+werkt.
+\end{explain}
+
+\begin{tagblock}{lambda}
+\begin{digress}
+Met hetzelfde idee kunnen we een ``dekpuntscombinator'' maken. Begin met
+een lambdaterm $g$. We zoeken een term $k$ waarvoor $k$
+$\beta$-equivalent is met $gk$: beide gelden na bètareductie dus als
+dezelfde term. Definieer
+\[
+\fn{diag}(x) = xx
+\]
+and
+\[
+l(x) = g(\fn{diag}(x))
+\]
+volgens de notatie die we steeds gebruiken. De term $l$ is dus
+$\lambd[x][g(xx)]$. Neem voor $k$ de term $ll$. Dan geldt:
+\begin{align*}
+k & = (\lambd[x][g(xx)])(\lambd[x][g(xx)]) \\
+& \red  g((\lambd[x][g(xx)])(\lambd[x][g(xx)])) \\
+& = gk.
+\end{align*}
+Neem nu
+\[
+Y = \lambd[g][((\lambd[x][g(xx)])(\lambd[x][g(xx)]))]
+\]
+Dan reduceren $Yg$ en $g(Yg)$ tot dezelfde term. Daarom geldt
+$Yg \equiv_\beta g(Yg)$. Dit is de combinator van Curry. Neem je in
+plaats daarvan
+\[
+Y = (\lambd[xg][g(xxg)])(\lambd[xg][g(xxg)])
+\]
+dan reduceert $Yg$ zelfs rechtstreeks tot $g(Yg)$. Dat is sterker. Deze
+laatste versie van $Y$ heet de combinator van Turing.
+\end{digress}
+\end{tagblock}
+
+\end{document}

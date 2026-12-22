@@ -1,0 +1,71 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: other-recursions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{cmp}{rec}{ore}
+\olsection{Andere vormen van recursie}
+
+Met een paringsfunctie kunnen we twee getallen als één getal coderen.
+Met rijcodering kunnen we op dezelfde manier een hele eindige rij
+bewaren. Daardoor kunnen we ook minder gewone, maar nuttige vormen van
+primitieve recursie bouwen. We kunnen bijvoorbeeld twee functies
+tegelijk definiëren:
+\begin{align*}
+h_0(\vec x, 0) & = f_0(\vec x) \\
+h_1(\vec x, 0) & = f_1(\vec x) \\
+h_0(\vec x, y+1) & = g_0(\vec x, y, h_0(\vec x, y), h_1(\vec x, y)) \\
+h_1(\vec x, y+1) & = g_1(\vec x, y, h_0(\vec x, y), h_1(\vec x, y))
+\end{align*}
+Dit heet \emph{simultane recursie}: de twee functies worden in dezelfde
+stappen vastgelegd, en elke volgende waarde mag de vorige waarde van
+beide functies gebruiken. We kunnen een volgende waarde ook laten
+afhangen van \emph{alle} eerdere waarden. Zo mogen we $h(\vec x, y+1)$
+berekenen met de hele rij $h(\vec x, 0)$, \dots,~$h(\vec x, y)$:
+\begin{align*}
+h(\vec x, 0) & = f(\vec x) \\
+h(\vec x, y+1) & = g(\vec x, y, \tuple{h(\vec x, 0), \dots, h(\vec x, y)}).
+\end{align*}
+We kunnen hetzelfde korter in één schema schrijven:
+\[
+h(\vec x, y) = g(\vec x, y, \tuple{h(\vec x, 0), \dots, h(\vec x, y-1)})
+\]
+Het laatste argument van $g$ is de lege rij wanneer $y$ gelijk is aan
+$0$. Bij elke nieuwe stap mag de functie $h$ dus de hele rij met
+uitkomsten gebruiken die tot dan toe is berekend. De technische naam
+hiervoor is \emph{recursie naar waardenverloop}. Daarmee kunnen we
+bijvoorbeeld de volgende definitie bouwen:
+\begin{align*}
+h(\vec x, y) & = \begin{cases}
+  g(\vec x, y, h(\vec x, k(\vec x, y))) & \text{als $k(\vec x, y) < y$} \\
+  f(\vec x) & \text{anders}
+\end{cases}
+\end{align*}
+De waarde van $h$ bij $y$ mag hier dus afhangen van de waarde van $h$
+bij \emph{elke} eerdere plaats die~$k$ aanwijst.
+
+
+\begin{prob}
+  Definieer met recursie naar waardenverloop de restfunctie $r(x,y)$.
+  (Neem natuurlijke getallen $x$, $y$ met $y > 0$. Dan is $r(x,y)$ het
+  getal onder~$y$ waarvoor $x = z\times y + r(x,y)$ geldt voor een
+  bepaald getal~$z$. We spreken daarnaast af dat als $y=0$, dan
+  $r(x,0) = 0$.)
+\end{prob}
+
+Bedenk hoe je deze functies toch met gewone primitieve recursie kunt
+bouwen. Er is nog één flexibele variant. Bij gewone primitieve recursie
+blijven de extra invoerwaarden tijdens alle stappen hetzelfde. In deze
+variant mogen zulke \emph{parameters} onderweg veranderen:
+\begin{align*}
+h(\vec x, 0) & = f(\vec x) \\
+h(\vec x, y+1) & = g(\vec x, y, h(k(\vec x), y))
+\end{align*}
+Ook deze variant kun je met gewone primitieve recursie nabouwen. Dat is
+niet eenvoudig. Een aanwijzing: schrijf de opeenvolgende stappen eens
+met de hand uit.
+
+\end{document}

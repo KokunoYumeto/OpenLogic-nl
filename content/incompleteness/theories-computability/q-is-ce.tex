@@ -1,0 +1,67 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: q-is-ce
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{inc}{tcp}{qce}
+
+\olsection{$\Th{Q}$ is opsombaar en iedere \printtoken{s}{c.e.}-verzameling
+is ertoe te herleiden}
+
+
+\begin{thm}
+$\Th{Q}$ is !!{c.e.}: een algoritme kan dus alle stellingen van deze theorie
+  opsommen. De verzameling is niet beslisbaar. Zij is zelfs !!{c.e.}-compleet:
+  iedere andere berekenbaar opsombare verzameling kan er met een
+  many-one-reductie toe worden herleid.
+\end{thm}
+
+\begin{proof}
+Waarom kan een algoritme de stellingen van $\Th{Q}$ opsommen? Een getal $y$
+hoort bij deze verzameling als het een zin codeert en er een bewijs met code
+$x$ van die zin bestaat. In dat geval is de door $y$ gecodeerde zin een
+stelling van $\Th{Q}$:
+\[
+Q = \Setabs{y}{\lexists[x][\Prf[\Th{Q}](x,y)]}.
+\]
+We kunnen voor gegeven getallen uitrekenen of $\Prf[\Th{Q}](x,y)$ geldt. Dit
+predicaat is zelfs primitief recursief. We kunnen dus alle mogelijke paren
+doorlopen en iedere gevonden conclusie op de lijst zetten. Dit patroon werkt
+algemeen. Kunnen we voor ieder getal en iedere mogelijke getuige uitrekenen of
+de voorwaarde geldt? Dan kunnen we alle getallen met zo'n getuige opsommen, en
+is de verzameling c.e.
+
+Met compleet c.e.\ bedoelen we hier precies dat $K
+\leq_m Q$, waarbij $K = \Setabs{x}{!A_x(x) \downarrow}$. De verzameling
+$K$ bevat dus de codes van programma's die stoppen wanneer zij hun eigen code
+als invoer krijgen. We gaan laten zien hoe deze vraag tot een vraag over
+$\Th{Q}$ kan worden herleid. Het Kleene-predicaat $T(e,x,s)$ is primitief
+recursief. Het is daarom in $\Th{Q}$ representeerbaar door een formule
+$!A_T$. Voor iedere $x$ geldt
+\begin{align*}
+x \in K & \lif \lexists[s][T(x,x,s)] \\
+& \lif \lexists[s][(\Th{Q} \Proves !A_T(\num x,\num x, \num s))]
+  \\
+& \lif \Th{Q} \Proves \lexists[s][!A_T(\num x, \num x, s)].
+\end{align*}
+Nu de omgekeerde richting. Stel dat $\Th{Q} \Proves
+\lexists[s][!A_T(\num x, \num x, s)]$. De axioma's van Q zijn waar in de
+natuurlijke getallen, dus Q kan geen onware formule bewijzen. Er moet daarom
+een natuurlijk getal $n$ zijn waarvoor $!A_T(\num x,
+\num x, \num n)$ waar is. Stel dat $T(x,x,n)$ toch onwaar was. Omdat
+$\Th{Q}$ dan $\lnot !A_T(\num x, \num x, \num n)$ bewijzen, omdat
+$!A_T$ het predicaat $T$ representeert. Dan zou $\Th{Q}$ een onware formule
+bewijzen, en dat kan niet. Dus is $T(x,x,n)$ waar en volgt
+$!A_x(x) \downarrow$: het programma stopt.
+
+We hebben dus voor iedere $x$ bewezen: $x$ behoort tot $K$ dan en slechts dan
+als $\Th{Q}$ de zin $\lexists[s][!A_T(\num x,\num x,s)]$ bewijst. De functie
+$f$ maakt uit $x$ de code van de zin $\lexists[s][!A_T(\num x,
+  \num x, s)]$. Daarmee zet zij het stopvraagstuk om in een vraag naar
+bewijsbaarheid. Zij is dus een reductie van $K$ tot $\Th{Q}$.
+\end{proof}
+
+\end{document}

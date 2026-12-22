@@ -1,0 +1,70 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: minimization
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{lam}{ldf}{min}
+
+\olsection{Het kleinste getal zoeken (minimalisatie)}
+
+De algemeen recursieve functies zijn de functies die je uit
+de basisfuncties $\Zero$, $\Succ$, $\Proj{n}{i}$ kunt maken met compositie,
+primitieve recursie en reguliere minimalisatie. We willen laten zien dat alle
+algemeen recursieve functies !!{lambda definable} zijn. Daarvoor moeten we nog dit laten zien: maak
+je met reguliere minimalisatie een nieuwe functie uit !!a{lambda
+  definable}s functie, dan is die nieuwe functie ook !!{lambda definable}.
+
+\begin{lem}
+  \ollabel{lem:min} Als $f(x_1, \dots, x_k, y)$ regulier en
+  !!{lambda definable} is, dan is de functie~$h$ met
+  \[
+  h(x_1, \dots, x_k) = \umin{y}{f(x_1,\dots,x_k, y) = 0}
+  \]
+  ook !!{lambda definable}.
+\end{lem}
+
+\begin{proof}
+  Stel dat de lambda-term~$F$ de reguliere functie $f(\vec x, y)$ $\lambda$-definieert. Om~$h$ te
+  !!{lambda define}, gebruiken we een zoekfunctie en een dekpuntscombinator:
+  \begin{align*}
+    \fn{Search} & \ident \lambd[g][\lambd[f\,\vec{x}\,y][
+        \fn{IsZero} (f\, \vec{x}\, y)\, y\, (g\, f\, \vec{x} (\fn{Succ}\, y))]]\\
+    H & \ident \lambd[\vec x][(Y \, \fn{Search}) F\, \vec{x}\, \num{0}],
+  \end{align*}
+  Hier is $Y$ een dekpuntscombinator, het maakt niet uit welke. Ruw gezegd is
+  $\fn{Search}$ een functie die zichzelf gebruikt. Ze begint bij~$y$ en
+  kijkt of $f\, \vec x\, y$ nul is. Is dat zo, dan geeft ze~$y$ terug. Zo niet, dan begint ze
+  opnieuw met $\fn{Succ}\, y$. Dus $(Y \, \fn{Search}) F
+  \num{n_1}\dots\num{n_k}\,\num{0}$ geeft de kleinste~$m$ terug waarvoor $f(n_1,
+  \dots, n_k, m) = 0$.
+  
+  Preciezer gezegd geldt
+  \begin{align*}
+    (Y \, \fn{Search}) F \num{n_1}
+    \dots\num{n_k}\, \num{m} & \red \num{m}
+    \intertext{als $f(n_1, \dots,
+      n_k, m) = 0$, en anders}
+    & \red (Y \, \fn{Search}) F\, \num{n_1} \dots\num{n_k}\, \num{m+1}
+    \intertext{Omdat $f$ regulier is, is er een $y$ waarvoor $f(n_1, \dots, n_k, y)
+      = 0$, en dus}
+    (Y \, \fn{Search}) F \num{n_1} \dots\num{n_k}\,\num{0}
+    & \red \num{h(n_1, \dots, n_k)}.
+    \end{align*}
+\end{proof}
+
+
+\begin{prop}
+  Elke algemeen recursieve functie is !!{lambda definable}.
+\end{prop}
+
+\begin{proof}
+ Volgens \olref[prf]{lem:basic} zijn alle basisfuncties
+ !!{lambda definable}. En volgens \olref[prf]{lem:comp},
+ \olref[prf]{lem:prim} en \olref{lem:min} blijf je met compositie, primitieve recursie en
+ reguliere minimalisatie altijd bij !!{lambda definable}s functies.
+\end{proof}
+
+\end{document}

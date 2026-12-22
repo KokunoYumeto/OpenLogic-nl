@@ -1,0 +1,83 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: halting-states
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{tur}{mac}{hal}
+\olsection{Stoppen met een speciale toestand}
+
+\begin{explain}
+Volgens onze definitie stopt een machine tot nu toe alleen als er geen
+instructie meer is die ze kan uitvoeren. Turingmachines worden ook
+vaak anders beschreven: met een speciale \emph{stoptoestand}~$h$.
+Deze toestand behoort tot de verzameling toestanden, dus $h \in Q$.
+
+Een stoptoestand werkt eenvoudig. Zodra de machine klaar is met
+rekenen, gaat ze naar toestand~$h$ en stopt ze. Klaar kan hier twee
+dingen betekenen: de machine heeft besloten dat ze de gegeven invoer
+accepteert, of ze heeft de uitvoer helemaal geschreven. Sommige
+machines gebruiken twee stoptoestanden: één voor accepteren en één
+voor verwerpen.
+\end{explain}
+
+\begin{ex}\emph{Stoptoestanden}.
+Om dit concreet te maken, passen we de evenmachine aan. Nu stopt die
+machine in toestand~$q_0$ als de invoer even is. We voegen in plaats
+daarvan een instructie toe die de machine naar een stoptoestand
+stuurt.
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial, state]         (A)                     {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [below of=A] {$h$};
+
+  \path (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (B)
+  	    edge node {\TMtrans{\TMblank}{\TMblank}{N}} (C)
+        (B) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{R}} (B)
+            edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (A);
+\end{tikzpicture}
+\]
+
+We passen het voorbeeld nog verder aan. Bij een oneven invoer blijft
+de machine nu eindeloos doorgaan. We willen dat ze die invoer juist
+verwerpt en daarna stopt. Daarom vervangen we de instructie die haar
+in een lus laat doorgaan door een instructie die haar naar
+toestand~$r$ stuurt. Die toestand noemen we de
+\emph{verwerptoestand}.
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)                     {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [below of=A] {$h$};
+  \node[state]         (D) [below of=B] {$r$};
+
+  \path (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (B)
+  	    edge node {\TMtrans{\TMblank}{\TMblank}{N}} (C)
+        (B) edge node {\TMtrans{\TMblank}{\TMblank}{N}} (D)
+            edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (A);
+\end{tikzpicture}
+\]
+\end{ex}
+
+\begin{explain}
+In dit voorbeeld heeft zo'n aparte stoptoestand een duidelijk
+voordeel: je ziet precies wanneer de machine een bepaalde invoer
+accepteert of verwerpt. Maar zo'n toestand verandert niet wat de
+machine in beginsel kan berekenen. Ze maakt de beschrijving alleen
+explicieter. De minder formele manier van stoppen die we tot nu toe
+gebruiken heeft ook voordelen. Daarmee is het bewijs van het
+\emph{Stopprobleem} goed te volgen en eenvoudig uit te leggen.
+Daarom blijven we in dit hoofdstuk bij onze oorspronkelijke
+definitie.
+\end{explain}
+
+\end{document}

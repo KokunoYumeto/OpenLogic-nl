@@ -1,0 +1,110 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: prop-reduce
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{cmp}{thy}{ppr}
+\olsection{Wat een reductie ons oplevert}
+
+We schrijven $A \leq_m B$ als we $A$ tot~$B$ kunnen herleiden. Als
+$A \leq_m B$, is het oplossen van $A$ dus niet moeilijker dan het
+oplossen van~$B$. Omgekeerd is $B$ minstens even moeilijk als~$A$. De
+notatie $\le_m$ doet denken aan de gewone relatie $\le$ tussen
+getallen. Op dezelfde manier zet $\le_m$ verzamelingen, of de
+bijbehorende beslissingsproblemen, in een volgorde van moeilijkheid.
+De volgende twee proposities maken dit idee precies. De eerste zegt
+dat achtereenvolgens herleiden ook in één stap kan: de relatie is
+transitief.
+
+\begin{prop}
+\ollabel{prop:trans-red}
+Als $A \leq_m B$ en $B \leq_m C$, dan $A \leq_m C$.
+\end{prop}
+
+\begin{proof}
+Neem eerst een reductie van $A$ naar~$B$ en daarna een reductie van
+$B$ naar~$C$. Hun samenstelling is een reductie van $A$ naar~$C$.
+\end{proof}
+
+\begin{prob}
+Bewijs \olref{prop:trans-red} als volgt. Neem aan dat $f$ en~$g$
+many-one-reducties zijn van respectievelijk $A$ naar~$B$ en $B$
+naar~$C$. Laat zien dat $\comp{f}{g}$ dan een many-one-reductie van
+$A$ naar~$C$ is.
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:reduce}
+Neem willekeurige verzamelingen $A$ en $B$. Stel dat $A \leq_m B$.
+\begin{enumerate}
+\item Als $B$ berekenbaar opsombaar is, dan is~$A$ dat ook.
+\item Als $B$ berekenbaar is, dan is~$A$ dat ook.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Laat $f$ een many-one-reductie van $A$ naar~$B$ zijn. We bewijzen eerst
+het eerste punt. Stel dat $B$ het domein van een partiële functie~$g$
+is. Dat betekent dat die functie precies voor de getallen in die
+verzameling een uitkomst geeft. Dan is $A$ het domein
+van~$\comp{f}{g}$:
+\begin{align*}
+x \in A & \text{ precies dan als } f(x) \in B \\
+& \text{ precies dan als }  g(f(x)) \fdefined.
+\end{align*}
+
+Nu het tweede punt. Als $B$~berekenbaar is, zijn $B$
+en~$\Complement{B}$ allebei berekenbaar opsombaar
+(\olref[cmp]{thm:ce-comp}). Dezelfde functie $f$~is ook een
+many-one-reductie van $\Complement{A}$ naar $\Complement{B}$. Het
+eerste punt geeft dan dat $A$ en~$\Complement{A}$ allebei
+!!{computably enumerable} zijn. Volgens \olref[cmp]{thm:ce-comp} is
+$A$ daarom berekenbaar. Er is ook een korter bewijs met karakteristieke
+functies: $\Char{A} = \comp{f}{\Char{B}}$. Als $\Char{B}$ berekenbaar
+is, dan is~$\Char{A}$ dat dus ook.
+\end{proof}
+
+\begin{prob}
+Stel dat $f$ een many-one-reductie van $A$ naar~$B$ is. Laat zien dat
+$f$ ook een many-one-reductie van $\Complement{A}$ naar
+$\Complement{B}$ is.
+\end{prob}
+
+\begin{prob}
+Laat zien dat, als $f\colon A \to B$ een many-one-reductie is, dan
+$\Char{A} = \comp{f}{\Char{B}}$. De bron laat de functie hier van de
+ene verzameling naar de andere lopen. Volgens de definitie moet zij
+echter voor alle natuurlijke getallen zijn gedefinieerd.
+\end{prob}
+
+\begin{digress}
+Er bestaat ook een ruimere vorm van herleiden:
+\emph{Turing-reduceerbaarheid}. Die vorm is vooral nuttig bij bewijzen
+dat een probleem niet beslisbaar is. Volgens
+\olref[cmp]{cor:comp-k} is het complement van~$K_0$ niet
+many-one-reduceerbaar tot~$K_0$, want het is niet berekenbaar
+opsombaar. Toch is het volgende duidelijk. Als we alle
+lidmaatschapsvragen over $K_0$ konden beantwoorden, konden we ook
+vragen over zijn complement beantwoorden. Een verzameling $A$ heet
+Turing-reduceerbaar tot~$B$ als een berekenbare procedure vragen over
+lidmaatschap van~$A$ mag oplossen door vragen over~$B$ te stellen. Bij
+een many-one-reductie mag zij maar één vraag over $B$ stellen.
+Bovendien moet een ``ja'' dan een ``ja'' op de vraag over $A$
+opleveren, en een ``nee'' een ``nee''. Een Turing-reductie mag de
+antwoorden vrijer gebruiken. Als $A$~Turing-reduceerbaar is tot~$B$ en
+$B$~berekenbaar is, dan is $A$~ook berekenbaar. Dit werkt niet op
+dezelfde manier voor berekenbaar opsombare verzamelingen.
+
+Vergelijk de verschillende soorten reducties goed met elkaar. In dit
+hoofdstuk gebruiken we verder alleen many-one-reducties. Beide soorten
+uit de vorige alinea hebben ook een versie in de complexiteitstheorie.
+Daar geldt één extra eis: de Turingmachines moeten in polynomiale tijd
+werken. De versie van een many-one-reductie heet
+\emph{Karp-reduceerbaarheid}. De versie van een Turing-reductie heet
+\emph{Cook-reduceerbaarheid}.
+\end{digress}
+
+\end{document}

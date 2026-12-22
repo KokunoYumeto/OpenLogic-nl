@@ -1,0 +1,315 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: alpha
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{lam}{syn}{alp}
+\olsection{Gebonden variabelen hernoemen ($\alpha$-conversie)}
+
+Wat hebben $\lambd[x][x]$ en $\lambd[y][y]$ met elkaar te maken?
+Beide geven hun invoer onveranderd terug. Ze beschrijven dus dezelfde
+functie, ook al zijn het niet letterlijk dezelfde termen. Alleen de
+naam van de gebonden variabele verschilt. Zo'n nieuwe naam voor een
+gebonden variabele heet \emph{$\alpha$-conversie}.
+
+\begin{defn}[Eén gebonden variabele hernoemen, $\aconvone$]
+  Stel dat in term $M$ ergens $\lambd[x][N]$ staat. Kies voor die
+  gebonden variabele een andere naam. In de formules heet die nieuwe
+  naam y. We eisen
+  $x \neq y \text{ en } y \notin \FV{N}$ en de
+  vervanging $\Subst{N}{y}{x}$ moet gedefinieerd zijn. Vervang dat ene
+  stuk dan door
+  \begin{equation*}
+    \lambd[y][\Subst{N}{y}{x}]
+  \end{equation*}
+  Noem de nieuwe hele term $M'$. Deze stap heet \emph{een gebonden
+  variabele hernoemen}. We schrijven hem als $M \redone[\alpha] M'$.
+  Dezelfde hernoeming mag ook in de omgekeerde richting.
+\end{defn}
+
+\begin{defn}[Een relatie die binnen termen blijft werken]
+  Een relatie $R$ op termen heet \emph{compatibel} wanneer een
+  toegestane stap binnen een grotere term ook toegestaan blijft. Dit
+  zijn de drie precieze regels:
+  \begin{enumerate}
+  \item Als $R N N'$, dan $R \lambd[x][N] \lambd[x][N']$.
+  \item Als $R P P'$, dan $R (PQ) (P'Q)$.
+  \item Als $R Q Q'$, dan $R (PQ) (PQ')$.
+  \end{enumerate}
+\end{defn}
+
+Daarmee kunnen we de eerste definitie korter opschrijven:
+\begin{defn}[Eén gebonden variabele hernoemen, $\aconvone$]
+  \emph{Een gebonden variabele hernoemen} ($\redone[\alpha]$) is de
+  kleinste symmetrische, compatibele relatie op termen waarvoor de
+  volgende stap geldt:
+  \begin{align*}
+    &\lambd[x][N] \redone[\alpha] \lambd[y][\Subst{N}{y}{x}] && \text{als
+      $x \neq y$, $y \notin \FV{N}$} \\
+    & &&\text{en $\Subst{N}{y}{x}$ gedefinieerd is.}
+  \end{align*}
+\end{defn}
+
+‘Kleinste’ zegt dat we alleen paren opnemen die echt nodig zijn: de
+basisstap, de omgekeerde stap en dezelfde stap binnen een grotere
+term. Er komen geen andere paren bij. We kunnen die regels ook één
+voor één geven:
+
+\begin{defn}[Eén gebonden variabele hernoemen, $\aconvone$] \ollabel{defn:aconvone}
+  \emph{Een gebonden variabele hernoemen} ($\aconvone$) werkt volgens
+  deze vier regels:
+  \begin{enumerate}
+  \item Als $N \aconvone N'$, dan $\lambd[x][N] \aconvone
+    \lambd[x][N']$. \ollabel{defn:aconvone1}
+  \item Als $P \aconvone P'$, dan $(PQ) \aconvone (P'Q)$.
+    \ollabel{defn:aconvone2}
+  \item Als $Q \aconvone Q'$, dan $(PQ) \aconvone (PQ')$.
+    \ollabel{defn:aconvone3}
+  \item Als $x \neq y$, $y \notin \FV{N}$ en $\Subst{N}{y}{x}$
+    gedefinieerd is, dan
+    $\lambd[x][N] \redone[\alpha] \lambd[y][\Subst{N}{y}{x}]
+    \text{ en }
+    \lambd[y][\Subst{N}{y}{x}] \redone[\alpha] \lambd[x][N]$.
+    \ollabel{defn:aconvone4}
+  \end{enumerate}
+\end{defn}
+
+De twee definities zeggen hetzelfde. Het bewijs daarvan blijft een
+oefening. Vanaf nu gebruiken we de vier regels.
+
+\begin{defn}[$\alpha$-conversie, $\aconv$]
+  \emph{$\alpha$-conversie} ($\aconv$) is de kleinste reflexieve en
+  transitieve relatie op termen die $\aconvone$ bevat.
+\end{defn}
+
+‘Kleinste’ betekent nu: begin met één hernoeming, sta ook nul stappen
+toe en plak opeenvolgende stappen aan elkaar. Dat zijn precies
+reflexiviteit, transitiviteit en $\aconvone$. Zo krijgen we de
+volgende regels:
+
+\begin{defn}[$\alpha$-conversie, $\aconv$] \ollabel{defn:aconv}
+  \emph{$\alpha$-conversie} ($\aconv$) werkt volgens deze regels:
+  \begin{enumerate}
+  \item Als $P \aconv Q$ en $Q \aconv R$, dan $P \aconv R$.
+    \ollabel{defn:aconv1}
+  \item Als $P \aconvone Q$, dan $P \aconv Q$.
+    \ollabel{defn:aconv2}
+  \item $P \aconv P$. \ollabel{defn:aconv3}
+  \end{enumerate}
+\end{defn}
+
+\begin{ex}
+  $\lambd[x][f x]$ kan door $\alpha$-conversie veranderen in
+  $\lambd[y][f y]$, en ook weer terug. Beide functies krijgen een invoer
+  en passen daar $f$ op toe. Die letter verwijst naar de
+  omgevingsvariabele~$f$.
+
+  $\lambd[x][f x]$ kan niet door $\alpha$-conversie veranderen in
+  $\lambd[x][g x]$. De eerste term gebruikt omgevingsvariabele $f$ en
+  de tweede omgevingsvariabele~$g$. Als $f$ en $g$ verschillende
+  waarden hebben, gedragen de functies zich dus anders.
+\end{ex}
+
+\begin{prob}
+  Kun je in elk van de volgende paren de ene term door
+  $\alpha$-conversie in de andere veranderen?
+  \begin{enumerate}
+  \item $\lambd[x][\lambd[y][x]]$ en $\lambd[y][\lambd[x][y]]$
+  \item $\lambd[x][\lambd[y][x]]$ en $\lambd[c][\lambd[b][a]]$
+  \item $\lambd[x][\lambd[y][x]]$ en $\lambd[c][\lambd[b][a]]$
+  \end{enumerate}
+\end{prob}
+
+\begin{lem}\ollabel{lem:fv-one}
+  Als $P \aconvone Q$, dan $\FV{P} = \FV{Q}$.
+\end{lem}
+
+\begin{proof}
+  We gebruiken inductie over de !!{derivation} van $P \aconvone Q$.
+  \begin{enumerate}
+  \item Neem eerst het geval waarin de laatste regel
+    \olref{defn:aconvone4} is. Dan is $P$ van de vorm
+    $\lambd[x][N]$ en $Q$ van de vorm
+    $\lambd[y][\Subst{N}{y}{x}]$. Hierbij geldt $x \neq y$,
+    $y \notin \FV{N}$ en is $\Subst{N}{y}{x}$ gedefinieerd. Is de
+    regel andersom gebruikt, dan werkt dezelfde berekening achterstevoren.
+    We rekenen dus in de getoonde richting. Nu zijn er twee gevallen:
+    $x \in \FV{N}$ of niet.
+    \begin{enumerate}
+    \item Als $x \in \FV{N}$, dan rekenen we:
+      \begin{align*}
+        \FV{\lambd[y][\Subst{N}{y}{x}]} &=
+        \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
+        & = ((\FV{N} \setminus \{x\}) \cup \{y\}) \setminus \{y\}
+         && \text{volgens \olref[sub]{thm:infv}} \\
+        & = \FV{N} \setminus \{x\} \\
+        & = \FV{\lambd[x][N]}
+      \end{align*}
+    \item Als $x \notin \FV{N}$, dan rekenen we:
+      \begin{align*}
+        \FV{\lambd[y][\Subst{N}{y}{x}]}
+        & = \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
+        & = \FV{N} \setminus \{x\}
+         && \text{volgens \olref[sub]{thm:notinfv}} \\
+        & = \FV{\lambd[x][N]}.
+      \end{align*}
+    \end{enumerate}
+  \item Werk de andere drie regels zelf uit.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Maak het bewijs van \olref[lam][syn][alp]{lem:fv-one} af.
+\end{prob}
+
+\begin{lem}\ollabel{lem:inv}
+  Als $P \aconvone Q$, dan $Q \aconvone P$.
+\end{lem}
+
+\begin{proof}
+  We gebruiken inductie over de !!{derivation} van $P \aconvone Q$.
+  \begin{enumerate}
+  \item Neem weer regel \olref{defn:aconvone4} als laatste regel. Dan
+    is $P$ van de vorm $\lambd[x][N]$ en $Q$ van de vorm
+    $\lambd[y][\Subst{N}{y}{x}]$. Hierbij geldt $x \neq y$,
+    $y \notin \FV{N}$ en is $\Subst{N}{y}{x}$ gedefinieerd. Regel~4
+    staat beide richtingen toe. De omgekeerde basisstap
+    $Q \aconvone P$ staat dus al in die regel:
+    $Q = \lambd[y][\Subst{N}{y}{x}]$ en $P = \lambd[x][N]$. Dus
+    $\lambd[y][\Subst{N}{y}{x}] \aconvone \lambd[x][N]$.
+    Voor deze stap hoeven we \olref[sub]{thm:clr} en
+    \olref[sub]{thm:inv} dus niet te gebruiken.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Maak het bewijs van \olref[lam][syn][alp]{lem:inv} af.
+\end{prob}
+
+\begin{thm}
+  $\alpha$-conversie is een relatie van gelijkwaardigheid op termen.
+  Zij is dus reflexief, symmetrisch en transitief.
+\end{thm}
+
+\begin{proof}
+  \begin{enumerate}
+  \item Voor elke term $M$ geldt: met \emph{nul} hernoemingen blijft
+    $M$ gelijk aan $M$ zelf.
+  \item Stel dat $P$ door $\alpha$-conversie en dus door een reeks
+    hernoemingen in $Q$ verandert. Begin dan bij $Q$ en voer dezelfde
+    stappen in omgekeerde volgorde uit.
+    Volgens \olref{lem:inv} komen we zo terug bij~$P$.
+  \item Stel dat $P$ door $\alpha$-conversie en een eerste reeks in
+    $Q$ verandert en een tweede reeks $Q$ in $R$. Voer eerst de eerste
+    en daarna de tweede reeks uit. Zo verandert $P$ in~$R$.
+  \end{enumerate}
+\end{proof}
+
+We noemen $M$ en $N$ voortaan \emph{$\alpha$-equivalent}. We schrijven
+$M \aeq N$ wanneer $M$ door $\alpha$-conversie in $N$ kan veranderen.
+Omdat de relatie symmetrisch is, kan $N$ dan ook door
+$\alpha$-conversie in $M$ veranderen.
+
+\begin{thm}\ollabel{thm:fv}
+  Als $M \aeq N$, dan $\FV{M} = \FV{N}$.
+\end{thm}
+
+\begin{proof}
+  Dit volgt meteen uit \olref{lem:fv-one}.
+\end{proof}
+
+\begin{lem}\ollabel{lem:sub:R}
+  Stel dat $R \aeq R'$ en dat $\Subst{M}{R}{y}$ gedefinieerd is. Dan
+  is $\Subst{M}{R'}{y}$ ook gedefinieerd. De uitkomst is
+  $\alpha$-equivalent met $\Subst{M}{R}{y}$.
+\end{lem}
+
+\begin{proof}
+  Werk dit zelf uit.
+\end{proof}
+
+\begin{prob}
+  Bewijs \olref[lam][syn][alp]{lem:sub:R}.
+\end{prob}
+
+In \olref[sub]{sec} was substitutie soms ongedefinieerd. We kunnen
+dan eerst gebonden variabelen een andere naam geven. Met zo'n
+$\alpha$-conversie kunnen we altijd een term vinden waarin de
+substitutie wel gedefinieerd is. De uitkomst blijft
+$\alpha$-equivalent: alleen namen van gebonden variabelen kunnen
+verschillen. Dat zegt de volgende stelling:
+
+\begin{thm}\ollabel{thm:sub}
+  Neem willekeurige $M$, $R$ en~$y$. Er bestaat een $M'$ waarvoor
+  $M \aeq M'$ en $\Subst{M'}{R}{y}$ gedefinieerd is. Neem daarnaast
+  een ander paar. Voor de eerste term geldt $M'' \aeq M$; noem de
+  tweede $R''$. Als $\Subst{M''}{R''}{y}$ gedefinieerd is en
+  $R'' \aeq R$, dan geldt
+  $\Subst{M'}{R}{y} \aeq \Subst{M''}{R''}{y}$.
+\end{thm}
+
+\begin{proof}
+  We gebruiken inductie over de opbouw van $M$.
+  \begin{enumerate}
+  \item Is $M$ één variabele~$z$? Werk dit geval zelf uit.
+  \item Stel dat $M$ de vorm $\lambd[x][N]$ heeft. Kies een variabele
+    $z$ die niet $x$ of $y$ is. Kies haar ook zo dat
+    $z \notin \FV{N}$ en $z \notin \FV{R}$. De inductiehypothese
+    geeft een term $N'$ met $N' \aeq N$ waarvoor
+    $\Subst{N'}{z}{x}$ gedefinieerd is. Dan geldt ook
+    $\lambd[x][N] \aeq \lambd[x][N']$: voer elke hernoemingsstap
+    binnen dezelfde buitenste lambda uit met
+    \olref{defn:aconvone}\olref{defn:aconvone1}. Met regel
+    \olref{defn:aconvone}\olref{defn:aconvone4} krijgen we daarna
+    $\lambd[x][N'] \aeq \lambd[z][\Subst{N'}{z}{x}]$. Dat mag omdat
+    $z \ne x$, $z \notin \FV{N'}$ en $\Subst{N'}{z}{x}$
+    gedefinieerd is.
+    We moeten ook zorgen dat de vervanging in de nieuwe body zelf
+    gedefinieerd is. Pas de inductiehypothese daarom nog een keer op
+    die body toe, nu voor de andere vervanging. Kies een term zo dat
+    $K \aeq \Subst{N'}{z}{x},\quad \Subst{K}{R}{y}\text{ gedefinieerd},
+    \quad \Subst{\lambd[z][K]}{R}{y}\text{ gedefinieerd}$.
+    Regel \olref{defn:aconvone1} laat dezelfde
+    hernoemingen binnen de buitenste lambda toe. Gebruik die lambda als
+    de gevraagde term. De laatste bewering volgt omdat de vervanging
+    in de body werkt, $z \neq y$ en $z \notin \FV{R}$.
+
+    Kijk voor het tweede deel eerst naar het geval waarin de andere
+    term dezelfde buitenste variabelenaam heeft. Neem een andere body
+    waarvoor $N'' \aeq K$ geldt, en neem $R'' \aeq R$. Als de betrokken
+    substituties gedefinieerd zijn, dan:
+    \begin{multline*}
+      \Subst{(\lambd[z][N''])}{R''}{y}\\
+    \begin{aligned}
+      &= \lambd[z][\Subst{N''}{R''}{y}] \\
+      &\aeq \lambd[z][\Subst{N''}{R}{y}] && \text{volgens
+        \olref{lem:sub:R}}\\
+      &\aeq \lambd[z][\Subst{K}{R}{y}]
+      && \text{volgens de inductiehypothese}\\
+      &=\Subst{(\lambd[z][K])}{R}{y}.
+    \end{aligned}
+    \end{multline*}
+  \item Heeft $M$ de vorm $(PQ)$? Werk dit geval zelf uit.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Maak het bewijs van \olref[lam][syn][alp]{thm:sub} af.
+\end{prob}
+
+\begin{cor}\ollabel{cor:sub}
+  Neem willekeurige $M$, $R$ en~$y$. Er bestaat een paar $M'$ en $R'$
+  waarvoor $M' \aeq M$, $R \aeq R'$ en $\Subst{M'}{R'}{y}$
+  gedefinieerd is. Neem daarnaast een ander paar met $M'' \aeq M$ en
+  $R'' \aeq R$. Als $\Subst{M''}{R''}{y}$ gedefinieerd is, dan geldt
+  $\Subst{M'}{R'}{y} \aeq \Subst{M''}{R''}{y}$.
+\end{cor}
+
+\begin{proof}
+  Dit volgt meteen uit \olref{thm:sub}.
+\end{proof}
+
+\end{document}

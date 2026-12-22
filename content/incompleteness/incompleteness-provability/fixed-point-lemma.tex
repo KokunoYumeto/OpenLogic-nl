@@ -1,0 +1,151 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: fixed-point-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{inc}{inp}{fix}
+
+\olsection{Het diagonalisatielemma: een zin over haar eigen code maken}
+
+\begin{explain}
+Het diagonalisatielemma werkt als volgt. Neem welke !!{formula}~$!B(x)$
+dan ook. Dan bestaat er !!a{sentence}~$!A$ waarvoor
+$\Th{T} \Proves !A \liff !B(\gn{!A})$, zolang~$\Th{T}$ de
+theorie~$\Th{Q}$ uitbreidt. Voor de leugenaarszin willen we
+dat~$!A$ binnen~$\Th{T}$ aantoonbaar op hetzelfde neerkomt als
+``$\gn{!A}$ is onwaar''. Anders gezegd:~$\Gn{!A}$ is dan het
+G\"odelgetal van een onware !!{sentence}. Quine omschreef~$!A$
+informeel zo: ``{}`levert onwaarheid op als de
+aangehaalde versie ervan ervoor staat' levert onwaarheid op als de
+aangehaalde versie ervan ervoor staat.'' Hier gebeurt een vaste
+bewerking. Neem eerst een zinsnede. Zet de aangehaalde versie van
+precies die zinsnede ervoor. Dat heet de zinsnede
+\emph{diagonaliseren}; de nieuwe zin heet haar diagonalisatie. De
+diagonalisatie van `levert onwaarheid op als de aangehaalde versie
+ervan ervoor staat' is dus ``{}`levert onwaarheid op als de aangehaalde
+versie ervan ervoor staat' levert onwaarheid op als de aangehaalde
+versie ervan ervoor staat.'' Quines leugenaarszin is niet de
+diagonalisatie van alleen `levert onwaarheid op'. Hij is de
+diagonalisatie van de langere zinsnede `levert onwaarheid op als de
+aangehaalde versie ervan ervoor staat'. In de eigenschap waarmee we de
+leugenaarszin maken, komt de diagonalisatie zelf dus al voor!{}
+
+In de taal van de rekenkunde doen we hetzelfde met getalcodes. Begin
+met !!a{formula} met één vrije variabele. Bereken haar G\"odelgetal en
+vul op de vrije plaats het standaardnummer voor dat G\"odelgetal in. De
+diagonalisatie van~$!E(x)$ is~$!E(\num{n})$, waarbij
+$n = \Gn{!E(x)}$. (Vanaf nu schrijven we~$\num{\Gn{!E(x)}}$ korter
+als~$\gn{!E(x)}$.) Stel dat~$!B(x)$ betekent: ``is onwaar''.
+Kijk nu naar de langere zinsnede `levert onwaarheid op als de
+aangehaalde versie ervan ervoor staat'. In getalvorm wordt dat:
+`levert onwaarheid op wanneer je de eigenschap toepast op het
+G\"odelgetal van haar diagonalisatie'. Stel
+even dat we een symbool~$\Obj{diag}$ hebben voor de functie
+$\fn{diag}(n)$. Deze functie neemt het G\"odelgetal~$n$ van een
+!!{formula} en berekent het G\"odelgetal van de diagonalisatie daarvan.
+Dan kunnen we~$!E(x)$ schrijven als~$!B(\Obj{diag}(x))$. Quines versie
+van de leugenaarszin is de diagonalisatie van die formule. Dat is
+$!E(\gn{!E(x)})$, oftewel
+$!B(\Obj{diag}(\gn{!B(\Obj{diag}(x))}))$. Voor~$!B(x)$ kunnen we ook
+elke andere eigenschap nemen. Dezelfde bouw werkt dan nog steeds. Voor
+de onvolledigheidsstelling nemen we als~$!B(x)$ de eigenschap: ``$x$~is niet
+!!{derivable} in~$\Th{T}$.'' De formule~$!E(x)$ zegt dan: `als je haar
+toepast op het G\"odelgetal van haar diagonalisatie, krijg je
+!!a{sentence} die niet !!{derivable} is in~$\Th{T}$'.
+
+Nu moeten we deze bouw binnen~$\Th{T}$ vastleggen. Daarvoor moeten we
+de functie~$\fn{diag}$ binnen de theorie weergeven. De functie
+$\fn{diag}(n)$ is berekenbaar. Ze is zelfs primitief recursief. Als~$n$
+het G\"odelgetal van een formule~$!E(x)$ is, geeft~$\fn{diag}(n)$ het
+G\"odelgetal van~$!E(\gn{!E(x)})$. Bedenk hierbij dat~$\gn{!E(x)}$ het
+standaardnummer is voor het G\"odelgetal van~$!E(x)$, dus
+$\num{\Gn{!E(x)}}$. Stel opnieuw even dat~$\Obj{diag}$ in~$\Th{T}$ een
+functiesymbool is dat de functie~$\fn{diag}$ weergeeft. Dan kunnen we
+voor~$!A$ de formule~$!B(\Obj{diag}(\gn{!B(\Obj{diag}(x))}))$ nemen. Nu
+geldt
+\begin{align*}
+\fn{diag}(\Gn{!B(\Obj{diag}(x))}) & = 
+\Gn{!B(\Obj{diag}(\gn{!B(\Obj{diag}(x))}))} \\
+& = \Gn{!A}.
+\end{align*}
+Stel dat~$\Th{T}$
+\[
+\Obj{diag}(\gn{!B(\Obj{diag}(x))}) = \gn{!A},
+\]
+kan !!{derive}. Dan kan de theorie ook
+$!B(\Obj{diag}(\gn{!B(\Obj{diag}(x))})) \liff !B(\gn{!A})$
+!!{derive}. De linkerkant daarvan is volgens onze definitie~$!A$.
+
+In werkelijkheid is~$\Obj{diag}$ meestal geen functiesymbool van
+$\Th{T}$. Het is zeker geen functiesymbool van~$\Th{Q}$. Toch kunnen
+we de functie binnen de theorie vastleggen, omdat~$\fn{diag}$
+berekenbaar is. Er bestaat namelijk in~$\Th{Q}$ een formule
+$!D_{\fn{diag}}(x,y)$ die de functie \emph{representeert}: de formule legt binnen de
+theorie vast welk uitvoergetal bij een invoergetal hoort. In plaats van
+$!B(\Obj{diag}(x))$ schrijven we daarom
+$\lexists[y][(!D_{\fn{diag}}(x,y) \land !B(y))]$. Met die vervanging
+werkt het hierboven geschetste bewijs verder hetzelfde. Het hele bewijs
+kan zelfs al binnen~$\Th{Q}$ worden uitgevoerd.
+\end{explain}
+
+\begin{lem}
+\ollabel{lem:fixed-point} Neem welke formule~$!B(x)$ dan ook waarin
+alleen de variabele~$x$ vrij voorkomt. Dan bestaat er een zin~$!A$
+waarvoor $\Th{Q} \Proves !A \liff !B(\gn{!A})$.
+\end{lem}
+
+
+\begin{proof}
+Begin met~$!B(x)$. Neem als~$!E(x)$ de formule
+$\lexists[y][(!D_{\fn{diag}}(x,y) \land !B(y))]$. Neem als~$!A$ de
+diagonalisatie daarvan, dus de formule~$!E(\gn{!E(x)})$.
+
+De formule~$!D_{\fn{diag}}$ representeert~$\fn{diag}$ en
+$\fn{diag}(\Gn{!E(x)}) = \Gn{!A}$. Daarom kan~$\Th{Q}$ het volgende
+!!{derive}:
+\begin{align}
+  & !D_{\fn{diag}}(\gn{!E(x)}, \gn{!A}) \ollabel{repdiag1} \\
+  & \lforall[y][(!D_{\fn{diag}}(\gn{!E(x)},y) \lif
+  \eq[y][\gn{!A}])]. \ollabel{repdiag2}
+\end{align}
+Nu bewijzen we dat~$\Th{Q} \Proves !A \liff !B(\gn{!A})$. We schrijven
+het bewijs in gewone woorden. We gebruiken daarbij alleen de logica en
+feiten die in~$\Th{Q}$ !!{derivable} zijn.
+
+Neem eerst~$!A$ aan. Dit is~$!E(\gn{!E(x)})$. Volgens de definitie van
+$!E(x)$ is~$!E(\gn{!E(x)})$ precies
+\[
+\lexists[y][(!D_{\fn{diag}}(\gn{!E(x)},y) \land !B(y))].
+\]
+Neem een~$y$ waarvoor dit geldt. Dan geldt
+$!D_{\fn{diag}}(\gn{!E(x)},y)$. Volgens~\olref{repdiag2} geldt dan
+$y = \gn{!A}$. Uit~$!B(y)$ volgt daarom~$!B(\gn{!A})$.
+
+Neem omgekeerd~$!B(\gn{!A})$ aan. Volgens~\olref{repdiag1} geldt
+\begin{align*}
+& !D_{\fn{diag}}(\gn{!E(x)}, \gn{!A}) \land !B(\gn{!A}).
+\intertext{Daaruit volgt}
+& \lexists[y][(!D_{\fn{diag}}(\gn{!E(x)},y) \land !B(y))].
+\end{align*}
+Dit is precies~$!E(\gn{!E(x)})$, en dat is~$!A$.
+\end{proof}
+
+\begin{digress}
+Vergelijk dit met het bewijs van het dekpuntslemma uit de
+berekenbaarheidstheorie. Hier definiëren we een \emph{bewering} met
+behulp van diezelfde bewering. Daar definieerden we een \emph{functie}
+met behulp van diezelfde functie. Dat verschil is belangrijk, maar de
+achterliggende bouw is dezelfde.
+\end{digress}
+
+\begin{prob} 
+  !!^a{formula}~$!A(x)$ heet een \emph{waarheidsdefinitie} als
+  $\Th{Q} \Proves !B \liff !A(\gn{!B})$ voor alle !!{sentence}s~$!B$.
+  Laat met het diagonalisatielemma zien dat geen enkele !!{formula}
+  een waarheidsdefinitie is.
+\end{prob}
+
+\end{document}

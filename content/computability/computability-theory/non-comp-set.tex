@@ -1,0 +1,71 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: non-comp-set
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{cmp}{thy}{ncp}
+\olsection{Sommige verzamelingen zijn niet berekenbaar}
+
+
+Elke berekenbare verzameling is berekenbaar opsombaar. Geldt dit ook
+andersom? Nee: een algoritme kan alle elementen soms wel opsommen,
+zonder voor elk getal te kunnen beslissen of het in de verzameling zit.
+
+\begin{thm}\ollabel{thm:K-0}
+Laat $K_0$ de verzameling
+$\Setabs{\tuple{e, x}}{\cfind{e}(x) \fdefined}$ zijn. Dan is $K_0$
+berekenbaar opsombaar, maar niet berekenbaar.
+\end{thm}
+
+\begin{proof}
+We bewijzen eerst dat $K_0$ berekenbaar opsombaar is. Ze is het domein
+van de volgende functie~$f$:
+\[
+f(z) = \umin{y}{(\len{z} = 2 \land T((z)_0, (z)_1, y))}.
+\]
+Heeft $\cfind{e}(x)$ een uitkomst, dan vindt $f(\tuple{e, x})$ een
+code van een stoppende berekening. Heeft $\cfind{e}(x)$ geen uitkomst,
+dan heeft ook $f(\tuple{e, x})$ geen uitkomst. Codeert $z$ niet eens
+een paar, dan heeft $f(z)$ evenmin een uitkomst.
+
+Dat $K_0$ niet berekenbaar is, is precies de onbeslisbaarheid van het
+stopprobleem uit \olref[hlt]{thm:halting-problem}.
+\end{proof}
+
+De verzameling $K_0$ bevat precies de paren $\tuple{e,x}$ waarvoor
+$\cfind{e}(x) \fdefined$. Anders gezegd: $\tuple{e,x} \in K_0$
+precies als het programma $\cfind{e}$ bij invoer~$x$ stopt. Daarom
+heet dit de ``stopverzameling''. De verzameling
+$K = \Setabs{e}{\cfind{e}(e) \fdefined}$ bevat de codes van programma's
+die op hun eigen code stoppen. Dit is de ``zelfstopverzameling''. Ze
+wordt vaak gebruikt als standaardvoorbeeld van een onbeslisbare
+verzameling.
+
+\begin{thm}\ollabel{thm:K}
+De zelfstopverzameling $K = \Setabs{e}{\cfind{e}(e) \fdefined}$ is
+!!{c.e.}, maar niet beslisbaar.
+\end{thm}
+
+\begin{proof}
+  Stel dat $K$ beslisbaar is. Dan is haar karakteristieke functie
+  $\Char{K}$ berekenbaar. Definieer
+  \[d(e) = \begin{cases}
+  1 & \text{als\/ $\Char{K}(e) = 0$}\\
+  \fundefined & \text{anders.}
+  \end{cases}
+  \] 
+  Laat $k$ de programmacode van~$d$ zijn, dus $d \simeq \cfind{k}$.
+  Dan geldt $d(k) \simeq \cfind{k}(k)$. Maar volgens de definitie geldt
+  $d(k) \fdefined$ precies dan als
+  $\cfind{k}(k) \fundefined$. Dezelfde berekening zou dus precies dan
+  een uitkomst hebben als ze geen uitkomst heeft. Dat is een
+  tegenspraak. Dit volgt uit de definitie van~$d$.
+
+  De verzameling $K$ is het domein van
+  $f(x) = \umin{y}{T(x,x,y)}$ en is daarom !!{c.e.}
+\end{proof}
+
+\end{document}

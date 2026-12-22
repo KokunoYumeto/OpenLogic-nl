@@ -1,0 +1,126 @@
+% Part: model-theory
+% Chapter: models-of-arithmetic
+% Section: computable-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{mod}{mar}{cmp}
+\section{Berekenbare modellen van de rekenkunde}
+
+\begin{explain}
+Het standaardmodel~$\Struct{N}$ heeft twee handige eigenschappen. Ten eerste
+is zijn domein de verzameling natuurlijke getallen~$\Nat$. Dat zijn precies
+de objecten waarover we met de taal van de rekenkunde willen spreken. Het
+standaardnummer~$\num{n}$ verwijst bovendien echt naar~$n$. Ten tweede zijn
+alle betekenissen van de niet-logische tekens van~$\Lang{L_A}$
+\emph{berekenbaar}. De functies voor opvolger, optelling en vermenigvuldiging
+zijn hier $\Assign{\prime}{N}$, $\Assign{+}{N}$ en
+$\Assign{\times}{N}$. Het zijn berekenbare functies van getallen. Een
+turingmachine kan ze berekenen. Je kunt ze ook met primitieve
+recursie definiëren. De kleiner-danrelatie op~$\Struct{N}$, dus
+$\Assign{<}{N}$, is beslisbaar: een algoritme kan altijd uitmaken of zij
+geldt.
+
+Een niet-standaard model van een rekenkundige theorie zoals $\Th{Q}$ of
+$\Th{PA}$ moet niet-standaard elementen bevatten. Zo'n domein bevat daarom
+meestal naast~$\Nat$ nog andere !!{element}s. Toch kun je iedere aftelbare
+!!{structure} op iedere !!{denumerable}s verzameling neerzetten, ook
+op~$\Nat$. Er bestaan dus niet-standaard modellen waarvan het domein gewoon
+$\Nat$ is. In zo'n model~$\Struct{M}$ kunnen sommige getallen alleen niet
+hun gebruikelijke rol spelen. Er moet namelijk een~$k$ zijn dat verschilt
+van~$\Value{\num{n}}{M}$ voor iedere~$n \in \Nat$.
+\end{explain}
+
+\begin{defn}
+Een !!{structure}~$\Struct{M}$ voor $\Lang{L_A}$ heet
+\emph{berekenbaar} als precies aan de volgende voorwaarden is voldaan:
+$\Domain{M} = \Nat$; de functies $\Assign{\prime}{M}$,
+$\Assign{+}{M}$ en $\Assign{\times}{M}$ zijn berekenbaar; en
+$\Assign{<}{M}$ is een beslisbare relatie.
+\end{defn}
+
+\begin{ex}\ollabel{ex:comp-model-q}
+Denk terug aan de structuur $
+\Struct{K}$ uit \olref[mdq]{ex:model-K-of-Q}. Haar objectenverzameling was
+$\Domain{K} = \Nat \cup \{a\}$. De tekens hadden de volgende betekenis:
+\begin{align*}
+  \Assign{\Obj{0}}{K} & = 0\\
+  \Assign{\prime}{K}(x) & =
+  \begin{cases}
+    x+1 & \text{if $x\in \Nat$}\\
+    a & \text{if $x = a$}
+  \end{cases}\\
+  \Assign{+}{K}(x, y) & =
+  \begin{cases}
+    x+y & \text{if $x$, $y \in\Nat$}\\
+    a & \text{otherwise}
+  \end{cases}\\
+  \Assign{\times}{K}(x, y) & =
+  \begin{cases}
+    xy & \text{if $x$, $y \in\Nat$}\\
+    0 & \text{if $x=0$ or $y=0$}\\
+    a & \text{otherwise}\\
+  \end{cases}\\
+  \Assign{<}{K} & =
+  \Setabs{\tuple{x,y}}{x, y \in \Nat \text{ and } x<y} \cup
+  \Setabs{\tuple{x,a}}{n \in \Domain{K}}
+\end{align*}
+De verzameling $\Domain{K}$ is !!{denumerable}. Zij is dus gelijkmachtig
+met~$\Nat$: beide verzamelingen hebben evenveel elementen. Neem bijvoorbeeld
+$g\colon \Nat \to \Domain{K}$ met $g(0) = a$ en $g(n) = n+1$ voor $n>0$.
+Dit is !!a{bijection}. Met deze koppeling kunnen we een isomorfisme maken
+tussen een nieuw model~$\Struct{K'}$ van~$\Th{Q}$ en $\Struct{K}$. In
+$\Struct{K'}$ moeten de tekens van~$\Lang{L_A}$ andere functies en relaties
+krijgen. De reden is dat nu andere !!{element}s van~$\Nat$ de rol van
+standaard- en niet-standaard getal spelen.
+
+Om precies te zijn: $0$ speelt nu de rol van~$a$, niet de rol van het
+kleinste standaardgetal. Het kleinste standaardgetal is nu~$1$. Daarom nemen
+we $\Assign{\Obj{0}}{K'} = 1$. Ook de opvolgerfunctie verandert. Krijgt zij
+een standaardgetal, dus een $n > 0$, dan levert zij nog steeds $n+1$. Maar
+$0$ speelt nu de rol van~$a$, en dat is zijn eigen opvolger. Daarom nemen we
+$\Assign{\prime}{K'}(0) = 0$. Voor optelling en vermenigvuldiging krijgen we
+op dezelfde manier
+\begin{align*}
+\Assign{+}{K'}(x, y) & =
+  \begin{cases}
+    x+y-1 & \text{if $x$, $y >0$}\\
+    0 & \text{otherwise}
+  \end{cases}\\
+  \Assign{\times}{K'}(x, y) & =
+  \begin{cases}
+    1 & \text{if $x = 1$ or $y = 1$}\\
+    xy - x - y + 2 & \text{if $x$, $y > 1$}\\
+    0 & \text{otherwise}\\
+  \end{cases}
+\end{align*}
+Verder geldt $
+\tuple{x, y} \in \Assign{<}{K'}$ precies als $x < y$, $x > 0$ en
+$y > 0$, of als $y = 0$.
+
+Al deze functies op natuurlijke getallen zijn berekenbaar. Ook is
+$\Assign{<}{K'}$ een beslisbare relatie op~$\Nat$. Het zijn alleen niet de
+gebruikelijke functies voor opvolger, optelling en vermenigvuldiging
+op~$\Nat$. En $\Assign{<}{K'}$ is niet de gebruikelijke relatie~$<$
+op~$\Nat$.
+\end{ex}
+
+\begin{prob}
+Geef een !!{structure}~$\Struct{L'}$ met $\Domain{L'} = \Nat$ die isomorf
+is met~$\Struct{L}$ uit \olref[mod][mar][mdq]{ex:model-L-of-Q}.
+\end{prob}
+
+\begin{explain}
+Uit \Olref{ex:comp-model-q} blijkt dat $\Th{Q}$ berekenbare niet-standaard
+modellen kan hebben met domein~$\Nat$. Voor modellen van~$\Th{PA}$ kan dat
+niet. Dat laat de volgende stelling zien. Het kan dan dus ook niet voor
+modellen van~$\Th{TA}$.
+\end{explain}
+
+\begin{thm}[Stelling van Tennenbaum]
+$\Struct{N}$ is het enige berekenbare model van~$\Th{PA}$.
+\end{thm}
+  
+\end{document}

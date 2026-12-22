@@ -1,0 +1,43 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: lambda-definable-recursive
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{lam}{dfl}{ldr}
+
+\olsection{\usetoken{P}{lambda definable} functies zijn recursief}
+
+Alle partieel recursieve functies zijn !!{lambda definable}. Het omgekeerde is ook waar: alle
+!!{lambda definable}s functies zijn partieel recursief.
+
+\begin{thm}
+  \ollabel{thm:lambda-computable} Als een partiële functie $f$
+  !!{lambda definable} is, dan is ze partieel recursief.
+\end{thm}
+
+\begin{proof}
+  We geven alleen het idee van het bewijs. Eerst geven we elke $\lambd$-term op een vaste manier een
+  getal, zijn G\"odelgetal. Dat doen we met de gebruikelijke code voor rijen, met machten van
+  priemgetallen. Daarna definiëren we een partieel recursieve functie $\fn{normalize}(t)$. Die
+  krijgt het G\"odelgetal~$t$ van een lambda-term als invoer. Heeft die term een normaalvorm, dan
+  geeft ze het G\"odelgetal van die normaalvorm terug. Anders is ze niet gedefinieerd. Dan
+  definiëren we nog twee partieel recursieve functies, $\fn{toChurch}$ en $\fn{fromChurch}$. De
+  eerste maakt van een natuurlijk getal het G\"odelgetal van het bijbehorende Church-getal. De
+  tweede doet het omgekeerde.
+
+  Met deze recursieve functies kunnen we de functie~$f$ als partieel recursieve functie
+  definiëren. Er is een $\lambd$-term~$F$ die~$f$ !!{lambda define}s. Zo rekenen we
+  $f(n_1, \dots, n_k)$ uit. Eerst bepalen we met $\fn{toChurch}(n_i)$ de G\"odelgetallen van de
+  Church-getallen van de invoeren. Die plakken we achter $\Gn{F}$. Zo krijgen we het G\"odelgetal
+  van de term $F \num{n_1}\dots\num{n_k}$. Op dat G\"odelgetal passen we $\fn{normalize}$ toe. Is
+  $f(n_1, \dots, n_k)$ gedefinieerd, dan heeft $F \num{n_1}\dots\num{n_k}$ een normaalvorm, en die
+  moet een Church-getal zijn. Is ze niet gedefinieerd, dan heeft de term geen normaalvorm, en dan is
+  \[\fn{normalize}(\Gn{F\num{n_1}\dots\num{n_k}})\] ook niet gedefinieerd.
+  Ten slotte passen we $\fn{fromChurch}$ toe op het G\"odelgetal van de
+  normaalvorm.
+\end{proof}
+
+\end{document}

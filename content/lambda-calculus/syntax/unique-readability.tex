@@ -1,0 +1,101 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: unique-readability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{lam}{syn}{unq}
+\olsection{Unieke leesbaarheid: elke term heeft precies één opbouw}
+
+Kun je een term op meer dan één manier opbouwen? Nee. Elke lambda-term
+heeft precies één opbouw. Daardoor kun je hem ook maar op één manier
+ontleden. In wat volgt bedoelen we met een \emph{opbouw} de stappen
+waarmee je een term maakt. Zo'n opbouw gebruikt de bouwregels uit
+\olref[trm]{defn:term} één of meer keren.
+
+\begin{lem}\ollabel{lem:term-start}
+Het eerste teken van een term is altijd een variabele of een
+openingshaakje.
+\end{lem}
+
+\begin{proof}
+Alleen wat je met de regels uit \olref[trm]{defn:term} maakt, telt als
+term. Na regel \olref[trm]{defn:term-var} staat er alleen een variabele.
+Na regel \olref[trm]{defn:term-abs} of \olref[trm]{defn:term-app} staat
+vooraan een openingshaakje.
+\end{proof}
+
+\begin{lem}\ollabel{lem:app-start}
+Maak je een term met de applicatieregel, dan zijn de eerste twee tekens
+óf twee openingshaakjes, óf een openingshaakje en een variabele.
+\end{lem}
+
+\begin{proof}
+Stel dat we met de applicatieregel $M$ maken. Dan heeft de term de vorm $(PQ)$
+en begint hij dus met een openingshaakje. De eerste deelterm $P$ is zelf
+een term. Volgens \olref{lem:term-start} begint die deelterm met een
+openingshaakje of een variabele.
+\end{proof}
+
+\begin{lem}\ollabel{lem:initial}
+Neem een term en knip aan het einde minstens één teken weg. Wat
+overblijft, is nooit zelf een term.
+\end{lem}
+
+\begin{prob}
+Bewijs \olref[lam][syn][unq]{lem:initial}. Gebruik daarbij inductie over
+de lengte van de termen.
+\end{prob}
+
+\begin{prop}[Unieke leesbaarheid] \ollabel{prop:unq}
+Elke term heeft precies één opbouw. Anders gezegd: stel dat je met een
+bepaalde reeks bouwstappen de term $M$ maakt. Dan bestaat er geen andere
+reeks bouwstappen die precies deze term maakt.
+\end{prop}
+
+\begin{proof}
+  We gebruiken inductie over de opbouw van termen. Daarbij nemen we aan
+  dat de kleinere termen in een bouwstap al elk maar één opbouw hebben.
+  \begin{enumerate}
+    \item In het eerste geval heeft $M$ de vorm
+      $x$, waarbij $x$ een variabele is. Abstracties en applicaties
+      beginnen altijd met haakjes. Die twee bouwregels kunnen $M$ dus
+      niet hebben gemaakt. Voor de opbouw van $M$ blijft maar één stap
+      over: \olref[trm]{defn:term}\olref[trm]{defn:term-var}.
+    \item In het tweede geval heeft $M$ de vorm $(\lambd[x][N])$. Hier is $x$ een variabele
+      en $N$ een term. Regel
+      \olref[trm]{defn:term}\olref[trm]{defn:term-var} kan de term niet
+      hebben gemaakt, want dit is niet één losse variabele. Volgens
+      \olref{lem:app-start} is de term ook geen applicatie. De enige
+      mogelijkheid is dus dat $M$ een abstractie met lichaam~$N$ is.
+      Volgens de inductieaanname heeft $N$ zelf maar één opbouw.
+    \item In het derde geval heeft $M$ de vorm $(PQ)$, waarbij $P$ en $Q$ termen zijn.
+      Voor de term staat een openingshaakje. Regel
+      \olref[trm]{defn:term}\olref[trm]{defn:term-var} kan hem dus niet
+      hebben gemaakt. Volgens \olref{lem:term-start} kan $P$ niet met
+      $\lambd$ beginnen. Daarom kan $(PQ)$ geen abstractie zijn. Stel nu
+      dat er nog een applicatie-opbouw voor $M$ was, bijvoorbeeld met
+      de vorm $(P'Q')$. Dan zou $P$ een echt beginstuk van $P'$ zijn,
+      of andersom. Dat is volgens \olref{lem:initial} onmogelijk. De
+      termen $P$ en $Q$ liggen dus vast. Volgens de inductieaanname
+      hebben ook $P$ en $Q$ elk precies één opbouw.
+  \end{enumerate}
+\end{proof}
+
+De propositie hierboven zegt in gewonere woorden het volgende:
+\begin{prop}
+  Een term $M$ heeft precies een van de volgende vormen. Dit zijn de
+  drie mogelijkheden:
+  \begin{enumerate}
+    \item De eerste vorm is $x$. Hier is $x$ de enige variabele die
+      $M$ vastlegt.
+    \item De tweede vorm is $(\lambd[x][N])$. Hier is $x$ een variabele
+      en $N$ een andere term. Beide liggen door $M$ vast.
+    \item De derde vorm is $(PQ)$. Hier zijn $P$ en $Q$ twee termen die
+      door $M$ vastliggen.
+  \end{enumerate}
+\end{prop}
+
+\end{document}

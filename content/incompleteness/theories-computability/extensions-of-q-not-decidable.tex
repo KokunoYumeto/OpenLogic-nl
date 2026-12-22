@@ -1,0 +1,95 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: extensions-of-q-not-decidable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{inc}{tcp}{cqn}
+
+\olsection{Een consistente theorie die $\Th{Q}$ bevat, is niet beslisbaar}
+
+\begin{explain}
+Een theorie heet \emph{consistent} als zij niet zowel $!A$ als
+$\lnot !A$ bewijst, voor welke formule~$!A$ dan ook. Uit een tegenspraak
+kun je elke zin afleiden. Een inconsistente theorie bewijst daarom elke zin.
+Als een theorie $\omega$-consistent is, is zij ook consistent. Andersom hoeft
+dat niet: sommige consistente theorieën zijn niet $\omega$-consistent. In
+\olref[oqn]{thm:oconsis-q} kunnen we de aanname afzwakken tot gewone
+consistentie. De nieuwe stelling geldt daardoor voor meer theorieën en is dus
+sterker.
+\end{explain}
+
+\begin{lem}
+Er bestaat geen ``universele berekenbare relatie''. Daarmee wordt een
+berekenbare relatie $R(x,y)$ met twee invoerplaatsen bedoeld die het volgende
+kan. Neem welke berekenbare relatie $S(y)$ met één invoerplaats dan ook. Dan
+zou er een getal $k$ zijn waarvoor bij iedere $y$ geldt: $S(y)$ is waar
+precies als $R(k,y)$ waar is.
+\end{lem}
+
+\begin{proof}
+Stel dat $R(x,y)$ toch zo'n universele berekenbare relatie is. Definieer
+$S(y)$ als de relatie $\lnot R(y,y)$. Omdat $S(y)$ berekenbaar is, zou er
+een $k$ zijn waarvoor $S(y)$ hetzelfde zegt als $R(k,y)$. Vul nu dat getal
+voor de invoer in. Dan zou $S(k)$ hetzelfde zeggen als $R(k,k)$. Volgens de
+definitie van die relatie zegt zij echter juist $\lnot R(k,k)$. Dat is een
+tegenspraak.
+\end{proof}
+
+
+\begin{thm}
+Neem een consistente theorie $\Th{T}$ die $\Th{Q}$ bevat. Dan is $\Th{T}$
+niet beslisbaar.
+\end{thm}
+
+
+\begin{proof}
+Stel juist dat $\Th{T}$ een consistente, beslisbare uitbreiding van
+$\Th{Q}$ is. We gebruiken $\Th{T}$ om een universele berekenbare relatie te
+maken. Dat levert een tegenspraak op.
+
+Laat $R(x,y)$ precies dan gelden als
+\begin{quote}
+$x$ een formule $!D(u)$ codeert en $\Th{T}$ de formule $!D(\num y)$
+bewijst.
+\end{quote}
+Omdat we aannemen dat $\Th{T}$ beslisbaar is, kunnen we met een algoritme
+bepalen of $R$ geldt. Nu laten we zien dat $R$ universeel is. Neem een
+willekeurige berekenbare relatie $S(y)$. Er is dan een formule die deze
+relatie in $\Th{Q}$ representeert, en dus ook in $\Th{T}$. Noem die formule
+$!D_S(u)$. Representeren legt zowel de ja-gevallen als de nee-gevallen vast.
+Samen met de aangenomen consistentie geeft dat voor iedere $n$:
+\begin{eqnarray*}
+S(\num n) & \lif & T \vdash !D_S(\num n) \\
+& \lif & R(\Gn{!D_S(u)}, n)
+\end{eqnarray*}
+en
+\begin{eqnarray*}
+\lnot S(\num n) & \lif & T \vdash \lnot !D_S(\num n) \\
+& \lif & T \not\vdash !D_S(\num n) \quad \text{(omdat $\Th{T}$
+  consistent is)} \\
+& \lif & \lnot R(\Gn{!D_S(u)}, n).
+\end{eqnarray*}
+De eerste reeks behandelt de gevallen waarin de relatie geldt. De tweede
+behandelt de gevallen waarin zij niet geldt. Voor iedere $y$ is $S(y)$ dus
+waar precies als $R(\Gn{!D_S(u)}, y)$ waar is. Daarmee is $R$ universeel.
+Dat is de tegenspraak die we zochten.
+\end{proof}
+
+We noemen de theorie $\Setabs{!A}{ \Sat{\Nat}{!A}}$ de ``ware rekenkunde''.
+In die theorie staan alle zinnen in de taal van de rekenkunde die waar zijn
+voor de gewone natuurlijke getallen. De variabelen lopen daarbij over die
+getallen. De rekenkundige tekens hebben hun gebruikelijke betekenis.
+
+\begin{cor}
+Ware rekenkunde is niet beslisbaar. Er bestaat dus geen algoritme dat van
+iedere rekenkundige zin beslist of zij waar is voor de gewone natuurlijke
+getallen.
+\end{cor}
+
+%In Paragraaf~\olref{undefinability:truth:section} formuleren we een sterker
+%resultaat van Tarski.
+
+\end{document}

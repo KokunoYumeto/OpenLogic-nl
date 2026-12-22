@@ -1,0 +1,152 @@
+% Part: first-order-logic
+% Chapter: lindstrom
+% Section: abstract-logics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{mod}{lin}{alg}
+\olsection{Abstracte logica's}
+
+\begin{defn}
+Een \emph{abstracte logica} is een paar $\tuple{L, \models_L}$ met twee
+onderdelen. Het eerste onderdeel, $L$, is een functie. Deze functie
+koppelt aan elke !!{language}~$\Lang{L}$ een verzameling
+$L(\Lang{L})$ van !!{sentence}s. Het tweede onderdeel, $\models_L$, is
+een relatie. Die relatie verbindt !!{structure}s voor de
+!!{language}~$\Lang{L}$ met !!{element}s van $L(\Lang{L})$. Het gewone
+geval van de eerste-ordelogica is $\tuple{F, \models}$. Daarbij is $F$
+de functie die aan de !!{language}~$\Lang{L}$ alle
+eerste-orde-!!{sentence}s koppelt die uit de constanten in $\Lang{L}$
+zijn opgebouwd. De relatie $\models$ zegt welke zinnen in welke
+structuren waar zijn.
+\end{defn}
+
+Het begrip !!{structure} verandert hier niet. Voor een gegeven
+!!{language} bedoelen we daarmee hetzelfde als in de eerste-ordelogica.
+Wat wel verandert, is wat een zin mag zijn en hoe waarheid wordt bepaald.
+We nemen niet aan dat !!{sentence}s op de gewone manier uit de
+basistekens van $\Lang{L}$ worden opgebouwd. We nemen ook niet aan dat de
+relatie $\models_L$ met dezelfde recursieve regels wordt gedefinieerd als
+in de eerste-ordelogica. De definitie is juist zo algemeen dat zij ook
+andere gevallen omvat. De !!{sentence}s van $\tuple{L,\models_L}$ mogen
+bijvoorbeeld oneindig lange conjuncties of disjuncties bevatten. Ze mogen
+ook andere kwantoren hebben dan $\lexists$ en $\lforall$, zoals ``er zijn
+oneindig veel~$x$ waarvoor \dots''. Zelfs een oneindig lange rij
+kwantoren is toegestaan. De ``!!{sentence}s'' in $L(\Lang{L})$ zijn dus
+niet noodzakelijk gewone eerste-orde-!!{sentence}s. Daarom gebruiken we
+in dit hoofdstuk de !!{variable}s $!E$, $!F$,~\dots voor zulke zinnen.
+De tekens $!A$, $!B$,~\dots blijven gereserveerd voor gewone
+eerste-orde-!!{formula}s.
+
+\begin{defn}
+Met $\Mod(L){!E}$ bedoelen we de klasse
+$\Setabs{\Struct{M}}{\Struct{M} \models_L !E}$. Als ook de
+!!{language} in de notatie moet staan, schrijven we $\Mod[L](L){!E}$.
+Neem nu twee !!{structure}s $\Struct{M}$ en $\Struct{N}$ voor
+$\Lang{L}$. Zij zijn \emph{elementair equivalent in} $\tuple{L,
+\models_L}$, genoteerd als $\Struct{M} \elemequiv[L] \Struct{N}$, als
+precies dezelfde !!{sentence}s uit $L(\Lang{L})$ in beide waar zijn.
+\end{defn}
+
+\begin{defn}
+Een abstracte logica $\tuple{L,\models_L}$ voor de !!{language}
+$\Lang{L}$ heet \emph{normaal} als zij aan alle volgende eigenschappen
+voldoet:
+\begin{enumerate}
+\item (\emph{$L$-monotonie}) Neem twee !!{language}s $\Lang{L}$ en
+  $\Lang{L'}$. Als $\Lang{L} \subseteq \Lang{L'}$, dan
+  $L(\Lang{L}) \subseteq L(\Lang{L'})$.
+\item (\emph{expansie-eigenschap}) Voor elke $!E \in L(\Lang{L})$ is
+  maar een \emph{eindig} deel van de taal van belang. Preciezer: er
+  bestaat een deelverzameling $\Lang{L'}$ van $\Lang{L}$ waarvoor de
+  relatie $\Struct{M} \models_L !E$ alleen afhangt van het reduct van
+  $\Struct{M}$ tot $\Lang{L'}$. Hebben $\Struct{M}$ en $\Struct{N}$
+  hetzelfde reduct tot $\Lang{L'}$, dan geldt dus $\Struct{M}
+  \models_L !E$ dan en slechts dan als $\Struct{N} \models_L !E$.
+\item (\emph{isomorfie-eigenschap}) Als $\Struct{M} \models_L !E$ en
+  $\Struct{M} \simeq \Struct{N}$, dan geldt ook $\Struct{N} \models_L
+  !E$. Een isomorfe kopie verandert de waarheid van de zin dus niet.
+\item (\emph{hernoemingseigenschap}) De relatie $\models_L$ blijft
+  hetzelfde als we alleen de tekens hernoemen. Stel dat de !!{language}
+  $\Lang{L}'$ uit $\Lang{L}$ ontstaat door elk symbool $P$ te vervangen
+  door een symbool $P'$ met hetzelfde aantal plaatsen, en elke constante
+  $c$ door een andere constante $c'$. Neem dan om het even welke
+  !!{structure}~$\Struct{M}$ en !!{sentence}~$!E$. Er geldt
+  $\Struct{M} \models_L !E$ dan en slechts dan als $\Struct{M}'
+  \models_L !E'$. Hier is $\Struct{M}'$ de
+  $\Lang{L}'$-!!{structure} die bij $\Lang{L}$ hoort, en geldt
+  $!E' \in L(\Lang{L}')$.
+\item (\emph{booleaanse eigenschap}) De abstracte logica $\tuple{L,
+  \models_L}$ kan haar zinnen met de booleaanse connectieven combineren.
+  Voor elke $!E \in L(\Lang{L})$ bestaat een~$!F \in
+  L(\Lang{L})$ die precies de ontkenning uitdrukt: $\Struct{M}
+  \models_L !F$ dan en slechts dan als $\Struct{M} \not\models_L !E$.
+  Voor elke $!E$ en $!F$ bestaat ook een $!G$ die hun conjunctie
+  uitdrukt, zodat $\Mod(L){!G} = \Mod(L){!E} \cap \Mod(L){!F}$.
+  Hetzelfde geldt voor atomaire !!{formula}s en voor de andere
+  connectieven.
+\item (\emph{kwantoreigenschap}) Neem een constante $c$ in $\Lang{L}$
+  en een zin $!E \in L(\Lang{L})$. Dan bestaat er een zin $!F \in
+  L(\Lang{L})$ waarvoor
+  \[
+  \Mod[L'](L){!F} = \Setabs{\Struct{M}}{\Expan{M}{a} \in
+  \Mod[L](L){!E} \text{ for some } a \in \Domain{M}},
+  \]
+  Hier is $\Lang{L'} = \Lang{L} \setminus \{c\}$. Verder is
+  $\Expan{M}{a}$ de expansie van $\Struct{M}$ tot $\Lang{L}$ waarin
+  het object $a$ aan~$c$ wordt toegekend. De zin drukt dus uit dat er
+  een mogelijke waarde voor de weggelaten constante bestaat.
+\item (\emph{relativeringseigenschap}) Neem !!a{sentence} $!E \in
+  L(\Lang{L})$ en nieuwe symbolen $R$, $c_1$, \dots, $c_n$ die niet in
+  $\Lang{L}$ voorkomen. Dan bestaat er !!a{sentence} $!F \in L(\Lang{L}
+  \cup \{R,c_1,\ldots,c_n\})$. Deze zin heet de \emph{relativering} van
+  $!E$ tot $\Atom{R}{x, c_1, \dots c_n}$. Voor elke
+  !!{structure}~$\Struct{M}$ geldt:
+  \[
+  \Expan{M}{X, b_1, \ldots, b_n} \models_L !F \text{ if and
+    only if } \Struct{N} \models_L !E,
+  \]
+  De !!{domain} van de bedoelde substructuur $\Struct{N}$ van
+  $\Struct{M}$ is $\Domain{N} = \Setabs{a\in
+  \Domain{M}}{\Assign{R}{M}(a, b_1, \dots, b_n)}$ (zie
+  \olref[bas][sub]{rem:substructure}). De notatie $\Expan{M}{X, b_1,
+  \ldots, b_n}$ staat voor de expansie van $\Struct{M}$. Daarin krijgen
+  $R$, $c_1$, \dots, $c_n$ respectievelijk de interpretaties $X$, $b_1,$
+  \dots, $b_n$, waarbij $X \subseteq M^{n+1}$.
+\end{enumerate}
+\end{defn}
+ 
+\begin{defn}
+Neem twee abstracte logica's $\tuple{L_1, \models_{L_1}}$ en
+$\tuple{L_2, \models_{L_2}}$. De tweede kan \emph{ten minste evenveel
+  uitdrukken} als de eerste, genoteerd als $\tuple{L_1, \models_{L_1}}
+\leq \tuple{L_2, \models_{L_2}}$, als het volgende geldt. Kies om het
+even welke !!{language} $\Lang{L}$ en !!{sentence} $!E \in
+L_1(\Lang{L})$. Dan bestaat er !!a{sentence} $!F \in L_2(\Lang{L})$
+die in precies dezelfde structuren waar is, dus waarvoor
+$\Mod[L](L_1){!E} = \Mod[L](L_2){!F}$. De logica's $\tuple{L_1,
+\models_{L_1}}$ en $\tuple{L_2, \models_{L_2}}$ zijn \emph{equivalent}
+als $\tuple{L_1, \models_{L_1}} \leq \tuple{L_2, \models_{L_2}}$ en
+$\tuple{L_2, \models_{L_2}} \leq \tuple{L_1, \models_{L_1}}$. Dan kan
+elk van beide dus alles uitdrukken wat de andere kan uitdrukken.
+\end{defn}
+
+\begin{rem}
+  De eerste-ordelogica, dus de abstracte logica $\tuple{F, \models}$,
+  is normaal. De meeste eigenschappen hierboven zijn in dit geval
+  meteen duidelijk. De expansie-eigenschap komt neer op extensionaliteit.
+  Voor de relativering van !!a{sentence} $!E$ tot $\Atom{R}{x, c_1,
+  \dots, c_n}$ vervangen we elke !!{subformula} $\lforall[x][!F]$ door
+  $\lforall[x][(\Atom{R}{x, c_1, \dots, c_n} \lif \ !F)]$. Neem nu een
+  normale logica $\tuple{L, \models_L}$. Met inductie over
+  eerste-orde-!!{formula}s volgt dan $\tuple{F, \models} \leq \tuple{L,
+  \models_{L}}$. Elke normale logica kan dus ten minste alles uitdrukken
+  wat de eerste-ordelogica kan uitdrukken. We mogen daarom zonder verlies
+  van algemeenheid aannemen dat elke eerste-orde-!!{sentence} tot elke
+  normale logica behoort.
+\end{rem}
+
+\end{document}
+

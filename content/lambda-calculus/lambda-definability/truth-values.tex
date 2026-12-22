@@ -1,0 +1,70 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: truth-values
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{lam}{ldf}{tvr}
+
+\olsection{Waar en onwaar, en relaties}
+
+In de zuivere lambda-calculus kunnen we de waarheidswaarden zo opschrijven:
+\begin{align*}
+  \fn{true} & \ident \lambd[x][\lambd[y][x]]\\
+  \fn{false} & \ident \lambd[x][\lambd[y][y]]
+\end{align*}
+
+De waarheidswaarden zijn hier \emph{kiezers}: functies die twee invoeren krijgen en één ervan
+teruggeven. De waarheidswaarde $\fn{true}$ (waar) kiest de eerste, en $\fn{false}$ (onwaar) kiest
+de tweede. Zo reduceert $\fn{true}\, M N$ altijd tot $M$, en $\fn{false}\, M N$ altijd tot~$N$.
+
+\begin{defn}
+We noemen een relatie $R \subseteq \Nat^k$ !!{lambda definable} als er een
+term~$R$ is waarvoor
+\begin{align*}
+  R\, \num{n_1} \dots \num{n_k} & \bred \fn{true}
+  \intertext{als $R(n_1, \dots, n_k)$, en}
+  R\, \num{n_1} \dots \num{n_k} & \bred \fn{false}
+\end{align*}
+als dat niet zo is.
+\end{defn}
+
+Neem bijvoorbeeld de relatie $\fn{IsZero} = \{0\}$. Die geldt voor $0$, en alleen voor $0$. Ze is
+!!{lambda definable} met
+\[
+  \fn{IsZero} \ident \lambd[n][n (\lambd[x][\fn{false}])\, \fn{true}].
+\]
+Hoe werkt dat? Church-getallen zijn herhaalopdrachten: functies die hun eerste invoer $n$~keer
+toepassen op de tweede. We beginnen met de waarde $\fn{true}$. Bij elke herhaling geven we
+$\fn{false}$ terug, wat er de vorige keer ook uitkwam. Die stap wordt $n$ keer op de beginwaarde
+toegepast. De uitkomst is dus $\fn{true}$ precies als de stap helemaal niet wordt gezet, dus als $n
+= 0$.
+
+Nu we waar en onwaar op deze manier opschrijven, kunnen we ook waarheidsfuncties definiëren. Hier
+zijn er twee, voor ``niet'' en voor ``en'':
+\begin{align*}
+  \fn{Not} & \ident \lambd[x][x\, \fn{false}\, \fn{true}]\\
+  \fn{And} & \ident \lambd[x][\lambd[y][xy \,\fn{false}]]
+\end{align*}
+De functie ``$\fn{Not}$'' krijgt één invoer. Ze geeft $\fn{true}$ terug als die invoer $\fn{false}$
+is, en $\fn{false}$ als de invoer $\fn{true}$ is. De functie ``$\fn{And}$'' krijgt twee
+waarheidswaarden, en moet $\fn{true}$ teruggeven precies als ze allebei $\fn{true}$ zijn.
+Waarheidswaarden zijn kiezers, zoals we hierboven zagen. Is $x$ een waarheidswaarde en geef je $x$
+twee invoeren, dan krijg je dus de eerste als $x$ $\fn{true}$ is, en anders de tweede. $\fn{And}$
+krijgt $x$ en $y$, en geeft $y$ en $\fn{false}$ door aan de eerste invoer~$x$. Als $x$ een
+waarheidswaarde is, dan is de uitkomst~$y$ als $x$ $\fn{true}$ is, en $\fn{false}$ als $x$
+$\fn{false}$ is. Dat is precies wat we willen.
+
+Let op: we gaan er hier van uit dat je $\fn{And}$ alleen waarheidswaarden geeft. Geef je andere
+termen, dan is de uitkomst (dus de normaalvorm, als die er is) misschien helemaal geen
+waarheidswaarde.
+
+\begin{prob}
+  Schrijf de waarheidswaarden weer op deze manier als $\lambd$-termen. Definieer dan de functies
+  $\fn{Or}$ en $\fn{Xor}$. $\fn{Or}$ is de ``of'' waarbij ook allebei waar mag zijn, en $\fn{Xor}$
+  is de ``of'' waarbij er precies één waar is.
+\end{prob}
+
+\end{document}

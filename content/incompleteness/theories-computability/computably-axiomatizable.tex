@@ -1,0 +1,45 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: computably-axiomatizable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{inc}{tcp}{cax}
+
+\olsection{\printtoken{S}{axiomatizable}: theorieën met berekenbare axioma's}
+
+We noemen een theorie $\Th{T}$ \emph{!!{axiomatizable}} als er een algoritme
+bestaat dat voor iedere zin kan beslissen of die in haar verzameling
+axioma's~$A$ staat. Dat $A$ de axioma's voor
+$\Th{T}$ geeft, betekent precies
+$T = \Setabs{!A}{A \Proves !A}$: de theorie bestaat uit alle zinnen die uit
+die axioma's zijn af te leiden. Iedere ``redelijke'' keuze van axioma's voor
+de natuurlijke getallen heeft deze eigenschap. Bij een eindige verzameling
+axioma's kun je altijd beslissen of een zin erin staat. Daarom is iedere
+theorie met eindig veel axioma's !!{axiomatizable}.
+
+\begin{lem}
+Als $\Th{T}$ !!{axiomatizable} is, is $\Th{T}$ !!{computably enumerable}.
+Er bestaat dan dus een algoritme dat de zinnen van de theorie één voor één
+kan opsommen.
+\end{lem}
+
+\begin{proof}
+Neem een berekenbare verzameling axioma's $A$ voor $\Th{T}$. Om na te gaan
+of $!A \in T$, zoeken we naar !!a{derivation} van $!A$ uit de axioma's.
+Als zo'n afleiding bestaat, vinden we
+haar uiteindelijk. Als zij niet bestaat, hoeft het zoeken nooit te stoppen.
+
+Anders gezegd, $!A$ staat precies dan in $\Th{T}$ als er twee dingen bestaan.
+Het eerste is een eindige lijst axioma's $!B_1$, \dots, $!B_k$ uit $A$.
+Het tweede is !!a{derivation} in de eerste-ordelogica van
+$(!B_1 \land \dots \land !B_k) \lif !A$. Zo krijg je een zin van de vorm
+``er bestaat \dots zodat \dots''. We kunnen met een algoritme controleren
+of een voorgestelde lijst en afleiding kloppen. De tweede ``\dots'' staat
+voor precies die controle. We weten al dat iedere verzameling die je zo
+kunt beschrijven !!{c.e.} is.
+\end{proof}
+
+\end{document}

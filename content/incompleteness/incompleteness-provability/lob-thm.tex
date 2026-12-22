@@ -1,0 +1,170 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: lob-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{inc}{inp}{lob}
+
+\olsection{De stelling van L\"ob: wanneer ``bewijsbaar'' ook de uitspraak zelf oplevert}
+
+De G\"odelzin voor een theorie~$\Th{T}$ is een dekpunt van $\lnot
+\OProv[\Th{T}](y)$. Dat betekent dat er !!a{sentence}~$!G$ is waarvoor
+\[
+\Th{T} \Proves \lnot \OProv[\Th{T}](\gn{!G}) \liff !G.
+\]
+Binnen de theorie komt de zin dus op hetzelfde neer als de uitspraak
+dat die zin niet bewijsbaar is.
+Als deze theorie consistent is, kan zij deze zin niet !!{derive}. Stel
+namelijk dat~$\Th{T} \Proves !G$. Dan geeft !!{derivability}{}svoorwaarde
+P1 ons (a)~$\Th{T} \Proves \OProv[\Th{T}](\gn{!G})$. Tegelijk geven
+$\Th{T} \Proves !G$ en $\Th{T} \Proves \lnot
+\OProv[\Th{T}](\gn{!G}) \liff !G$ ons (b)~$\Th{T} \Proves \lnot
+\OProv[\Th{T}](\gn{!G})$. De theorie~$\Th{T}$ zou dan zowel een
+uitspraak als haar ontkenning bewijzen en dus niet consistent zijn. Nu
+nemen we juist een dekpunt van $\OProv[\Th{T}](y)$ zonder de ontkenning.
+Dit is !!a{sentence}~$!H$ waarvoor
+\[
+\Th{T} \Proves \OProv[\Th{T}](\gn{!H}) \liff !H.
+\]
+Deze keer komt de zin juist op hetzelfde neer als de uitspraak dat zij
+bewijsbaar is.
+Stel dat deze zin !!{derivable} is. Dan geeft P1 ons
+$\Th{T} \Proves \OProv[\Th{T}](\gn{!H})$. Maar nu geeft de
+bovenstaande equivalentie met modus ponens precies dezelfde conclusie.
+We krijgen dus geen tegenspraak zoals bij de G\"odelzin. Dit argument
+laat niet zien dat~$\Th{T}$ inconsistent is. Het laat natuurlijk ook
+niet zien dat~$\Th{T}$ $!H$ \emph{wel} afleidt.
+
+Om verder te komen, bekijken we een algemener geval. De bovenstaande
+equivalentie heeft twee richtingen. De richting
+$\OProv[\Th{T}](\gn{!H}) \lif !H$ is een geval van het
+\emph{reflectieprincipe}: $\OProv[\Th{T}](\gn{!A}) \lif !A$. Het heet
+zo omdat~$\Th{T}$ daarmee als het ware over haar eigen afleidingen
+nadenkt. In gewone woorden zegt het: ``Als~$\Th{T}$ $!A$ kan
+!!{derive}, dan is~$!A$ waar'', voor elke~$!A$. Dit kan alleen kloppen voor een
+correcte theorie: alles wat zij afleidt, moet werkelijk waar zijn. Een
+theorie zal daarom meestal niet elk geval van het reflectieprincipe
+!!{derive}. Welke gevallen kan een theorie wel !!{derive}, als zij
+sterk genoeg is en aan de !!{derivability}{}svoorwaarden voldoet? In elk
+geval de gevallen waarin~$!A$ zelf al !!{derivable} is. De volgende
+stelling zegt dat er geen andere gevallen zijn.
+
+\begin{thm}\ollabel{thm:lob}
+Neem een theorie~$\Th{T}$ die !!{axiomatizable} is en~$\Th{Q}$
+uitbreidt. Neem voor~$\OProv[\Th{T}](y)$ een formule die aan de
+voorwaarden P1--P3 uit~\olref[prc]{sec} voldoet. Stel dat~$\Th{T}$
+$\OProv[\Th{T}](\gn{!A}) \lif !A$ afleidt. Dan leidt $\Th{T}$ ook~$!A$ af.
+\end{thm}
+
+We kunnen hetzelfde omgekeerd formuleren. Als~$\Th{T} \Proves/ !A$,
+dan~$\Th{T} \Proves/ \OProv[\Th{T}](\gn{!A}) \lif !A$. Dit heet de
+stelling van L\"ob.
+
+\begin{explain}
+Het idee achter het bewijs van de stelling van L\"ob lijkt eerst op een
+slimme grap waarmee we bewijzen dat de kerstman bestaat. Wie liever een andere conclusie
+heeft, mag ``de kerstman bestaat'' overal door die conclusie vervangen.
+Het argument gaat zo:
+\begin{enumerate}
+\item Laat~$X$ de zin zijn: ``Als~$X$ waar is, dan bestaat de
+  kerstman.''
+\item Stel dat~$X$ waar is.
+\item Wat die zin zegt, moet dan kloppen: als~$X$ waar is, dan bestaat de
+  kerstman.
+\item We hebben in (2) aangenomen dat~$X$ waar is. Uit (2) en~(3)
+  volgt met modus ponens dat de kerstman bestaat.
+\item Onder de tijdelijke aanname~(2), ``$X$ is waar'', hebben we dus
+  (4), ``de kerstman bestaat'', afgeleid. Met een voorwaardelijk bewijs
+  mogen we daarom zeggen: ``Als~$X$ waar is, dan bestaat de
+  kerstman.''
+\item Maar die laatste zin is precies~$X$. We hebben dus laten zien dat
+  $X$ waar is.
+\item Nu geldt de redenering uit (2)--(4), en daaruit volgt dat de
+  kerstman bestaat.
+\end{enumerate}
+Voor het echte bewijs vervangen we ``is waar'' door ``is
+!!{derivable}'' en ``de kerstman bestaat'' door~$!A$. Dan blijft
+dezelfde vorm van redeneren over. We passen het diagonalisatielemma toe
+op de !!{formula}~$\OProv[\Th{T}](y) \lif !A$. Het dekpunt van die
+formule speelt de rol van de zin~$X$ in het voorbeeld.
+\end{explain}
+
+\begin{proof}[Bewijs van \olref{thm:lob}]
+Neem !!a{sentence}~$!A$ waarvoor~$\Th{T}$ de formule
+$\OProv[\Th{T}](\gn{!A}) \lif !A$ afleidt. Laat~$!B(y)$ de
+!!{formula}~$\OProv[\Th{T}](y) \lif !A$ zijn. Het diagonalisatielemma
+geeft ons !!a{sentence}~$!D$ waarvoor~$\Th{T}$
+$!D \liff !B(\gn{!D})$ afleidt. Nu laten we regel voor regel zien
+wat~$\Th{T}$ kan !!{derive}:
+\begin{align}
+  & !D \liff (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-1}\\
+  & \qquad \text{$!D$ is een dekpunt van~$!B(y)$.}\notag \\
+  & !D \lif (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-2}\\
+  & \qquad\text{Neem uit \olref{L-1} de richting van links naar rechts.}\notag\\
+  & \OProv[\Th{T}](\gn{!D \lif (\OProv[\Th{T}](\gn{!D}) \lif !A)}) \ollabel{L-3}\\
+  & \qquad \text{Pas voorwaarde P1 toe op \olref{L-2}.}\notag \\
+  & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D}) \lif !A})
+  \ollabel{L-4}\\
+  &\qquad \text{Pas voorwaarde P2 toe op \olref{L-3}.}\notag \\
+  & \OProv[\Th{T}](\gn{!D}) \lif (\OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \lif \OProv[\Th{T}](\gn{!A})) \ollabel{L-5}\\
+  &\qquad \text{Pas P2 nogmaals toe, nu binnen \olref{L-4}.} \notag\\
+& \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \ollabel{L-6}\\
+  & \qquad\text{Dit is precies !!{derivability}{}svoorwaarde P3.} \notag\\
+  & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{!A}) \ollabel{L-7} \\
+  &\qquad\text{Combineer \olref{L-5} en \olref{L-6}.}\notag\\
+  & \OProv[\Th{T}](\gn{!A}) \lif !A \ollabel{L-8}\\
+  &\qquad\text{Dit is de aanname van de stelling.} \notag\\
+  & \OProv[\Th{T}](\gn{!D}) \lif !A \ollabel{L-9}\\
+  &\qquad\text{Combineer \olref{L-7} en \olref{L-8}.}\notag\\
+  & (\OProv[\Th{T}](\gn{!D}) \lif !A) \lif !D \ollabel{L-10}\\
+  & \qquad \text{Neem uit \olref{L-1} de richting van rechts naar links.}\notag \\
+  & !D \ollabel{L-11}\\
+  & \qquad\text{Pas \olref{L-10} toe op \olref{L-9}.}\notag \\
+  & \OProv[\Th{T}](\gn{!D}) \ollabel{L-12}\\
+  & \qquad\text{Pas voorwaarde~P1 toe op \olref{L-11}.}\notag \\
+  & !A \qquad\qquad\text{Pas \olref{L-8} toe op \olref{L-12}.}\notag
+\end{align}
+\end{proof}
+
+Met de stelling van L\"ob wordt het bewijs van de tweede
+onvolledigheidsstelling kort. We nemen hierbij een theorie met
+!!a{derivability} predicaat dat aan P1--P3 voldoet. Als~$\Th{T} \Proves
+\OProv[\Th{T}](\gn{\lfalse}) \lif \lfalse$, dan zegt L\"ob dat
+$\Th{T} \Proves \lfalse$. Maar als~$\Th{T}$ consistent is, dan
+$\Th{T} \Proves/ \lfalse$. Dus kan zo'n theorie de eerste formule niet
+afleiden:~$\Th{T} \Proves/ \OProv[\Th{T}](\gn{\lfalse}) \lif
+\lfalse$. Die formule is haar consistentiezin, dus~$\Th{T} \Proves/
+\OCon[\Th{T}]$. De stelling vertelt ons ook wat er met~$!H$ gebeurt,
+het dekpunt van~$\OProv[\Th{T}](x)$. Die zin is wel !!{derivable}. We
+hebben namelijk
+\begin{align*}
+  \Th{T} & \Proves \OProv[\Th{T}](\gn{!H}) \liff !H\\
+  \intertext{en dus in het bijzonder}
+    \Th{T} & \Proves \OProv[\Th{T}](\gn{!H}) \lif !H
+\end{align*}
+Daarom geeft de stelling van L\"ob~$\Th{T} \Proves !H$.
+
+% Going in the other direction, for homework I
+% may ask you to work through a short proof of L\"ob's theorem, using
+% the second incompleteness theorem instead of the fixed-point lemma.
+
+\begin{prob}
+Neem een berekenbaar geaxiomatiseerde theorie~$\Th{T}$. Laat
+$\OProv[\Th{T}]$ !!a{derivability} predicaat voor~$\Th{T}$ zijn. De
+volgende vier uitspraken lijken op elkaar, maar zeggen niet hetzelfde:
+\begin{enumerate}
+\item Als~$\Th{T} \Proves !A$, dan~$\Th{T} \Proves \OProv[\Th{T}](\gn{!A})$.
+\item $\Th{T} \Proves !A \lif \OProv[\Th{T}](\gn{!A})$.
+\item Als~$\Th{T} \Proves \OProv[\Th{T}](\gn{!A})$, dan~$\Th{T} \Proves !A$.
+\item $\Th{T} \Proves \OProv[\Th{T}](\gn{!A}) \lif !A$
+\end{enumerate}
+Let vooral op waar het als--dan-verband staat. In 1 en~3 verbindt het
+twee beweringen over wat de theorie bewijst. In 2 en~4 staat de
+als--dan-pijl juist binnen de formule die de theorie bewijst.
+Onder welke voorwaarden is elk van deze vier uitspraken waar?
+\end{prob}
+
+\end{document}

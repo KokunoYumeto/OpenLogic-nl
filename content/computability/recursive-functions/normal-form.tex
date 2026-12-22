@@ -1,0 +1,48 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: normal-form
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{cmp}{rec}{nft}
+\olsection{Eén normaalvorm voor alle partieel recursieve functies}
+
+\begin{thm}[De normaalvormstelling van Kleene]
+\ollabel{thm:kleene-nf}
+Er bestaan een primitief recursieve relatie $T(e, x, s)$ en een
+primitief recursieve functie $U(s)$ die samen het volgende doen. Neem
+een willekeurige partieel recursieve functie $f$. Dan bestaat er een
+getal~$e$ waarvoor
+\[
+f(x) \simeq U(\umin{s}{T(e, x, s)})
+\]
+geldt voor elke $x$.
+\end{thm}
+
+\begin{explain}
+Het bewijs van deze stelling is lang, maar het idee is eenvoudig. Elke
+partieel recursieve functie heeft een \emph{index}~$e$. Dat is een getal
+dat één programma of definitie van de functie codeert. Als $f(x)
+\fdefined$, dus als de berekening een uitkomst heeft, kunnen we alle
+stappen van die berekening vastleggen en samen door een getal~$s$
+coderen. Dat $s$ de berekening van~$f$ bij invoer~$x$ codeert, kunnen we
+primitief recursief controleren met alleen $x$ en de definitiecode~$e$.
+De relatie~$T$ betekent daarom: ``de functie met
+index~$e$ heeft een berekening voor invoer~$x$, en $s$ is de code van
+die berekening.'' Deze relatie is primitief recursief. Het volledige
+berekeningsverslag~$s$ bevat ook de uitkomst. De uitkomst van~$s$ is de
+waarde van~$f(x)$, en de primitief recursieve uitkomstfunctie haalt die
+waarde uit~$s$.
+
+De stelling zegt dus dat we voor elke partieel recursieve functie maar
+één keer onbegrensd hoeven te zoeken. We proberen opeenvolgende getallen
+totdat we een getal vinden dat een berekening codeert van de functie met
+index~$e$ bij invoer~$x$. De getallen~$e$ kunnen we gebruiken als
+``namen'' van partieel recursieve functies. We schrijven $\cfind{e}$
+voor de functie~$f$ die door de vergelijking in de stelling is
+vastgelegd. Eén functie kan verschillende indices hebben. Elke partieel
+recursieve functie heeft er zelfs oneindig veel.
+\end{explain}
+\end{document}

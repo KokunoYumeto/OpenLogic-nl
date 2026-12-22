@@ -1,0 +1,65 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: total
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{cmp}{thy}{tot}
+\olsection{Of een functie totaal is, kun je niet beslissen}
+
+We bekijken nog een voorbeeld waarin de $s$-$m$-$n$-stelling laat zien
+dat iets niet berekenbaar is. Laat $\fn{Tot}$ bestaan uit de indices
+van totale berekenbare functies. Zo'n functie geeft bij iedere invoer
+een uitkomst. Een index is hier een getal dat een programma codeert. Dus
+\[
+\fn{Tot} = \Setabs{x}{\text{voor iedere $y$ is $\cfind{x}(y)\fdefined$}}.
+\]
+
+\begin{prop}
+\ollabel{prop:total}
+$\fn{Tot}$ is niet berekenbaar.
+\end{prop}
+
+\begin{proof}
+Om te bewijzen dat $\fn{Tot}$ niet berekenbaar is, zetten we iedere
+vraag over $K$ om in een vraag over die eerste verzameling. Neem de
+volgende functie $h(x,y)$:
+\[
+h(x,y) \simeq
+\begin{cases}
+0 & \text{als $x \in K$} \\
+\fundefined & \text{anders}
+\end{cases}
+\]
+Let op: $h(x,y)$ hangt helemaal niet af van $y$. Toch is $h$ partieel
+berekenbaar. Bij invoer $x, y$ berekenen we $h$ zo: simuleer eerst de
+functie~$\cfind{x}$ bij invoer~$x$. Stopt die berekening, dan geeft
+$h(x,y)$ de uitkomst $0$ en stopt ook. Anders komt er nooit een
+uitkomst. Daarom is $h(x,y)$ precies
+$\Zero(\umin{s}{T(x,x,s)})$. Hier is $\Zero$ de constante nulfunctie.
+
+Nu gebruiken we de $s$-$m$-$n$-stelling. Er is een primitief recursieve
+functie~$k(x)$ waarvoor bij iedere $x$ en~$y$ geldt:
+\[
+\cfind{k(x)}(y) =
+\begin{cases}
+0 & \text{als $x \in K$} \\
+\fundefined & \text{anders}
+\end{cases}
+\]
+Dus $\cfind{k(x)}$ geeft bij iedere invoer een uitkomst als $x \in K$.
+Dan is zij totaal. In het andere geval is zij nergens gedefinieerd.
+Zo zet $k$ iedere vraag over $K$ om in een vraag over $\fn{Tot}$.
+\end{proof}
+
+\begin{digress}
+Er geldt zelfs meer: $\fn{Tot}$ is niet eens berekenbaar opsombaar.
+In de ``arithmetische hiërarchie'' staat deze verzameling daarom hoger.
+Die hiërarchie deelt getallenverzamelingen in naar de logische
+complexiteit van hun definitie. De sterkere uitspraak gebruiken we
+hier niet.
+\end{digress}
+
+\end{document}

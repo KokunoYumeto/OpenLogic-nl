@@ -1,0 +1,54 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: lambda-computable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{lam}{int}{cmp}
+\olsection{Functies die \usetoken{S}{lambda definable} zijn, zijn berekenbaar}
+
+\begin{thm}
+\ollabel{thm:lambda-computable}
+Voor elke partiële functie $f$ die door een lambda-term !!{lambda defined}
+is, is er een algoritme dat de functie berekent.
+\end{thm}
+
+\begin{proof}
+Stel dat de functie~$f$ door de lambda-term~$X$ !!{lambda defined} is.
+Zo kun je~$f$ berekenen. Neem de invoer $m_0$, \dots,~$m_{n-1}$ en
+schrijf de term $X \num{m_0} \ldots \num{m_{n-1}}$ op. Maak nu een boom
+van alle mogelijke reductiestappen. Zet op de eerste rij alle termen die
+je in één stap uit de beginterm kunt krijgen. Zet op de volgende rij
+alle termen die je vanuit die eerste rij in nog één stap kunt krijgen.
+Die tweede rij bevat dus alle termen die je in twee stappen uit de
+beginterm kunt krijgen. Ga op dezelfde manier rij voor rij verder.
+Verschijnt er ergens een Church-getal, geef dan het bijbehorende
+natuurlijke getal terug. Verschijnt er nooit een Church-getal, dan blijft
+de waarde van de functie voor deze invoer ongedefinieerd.
+
+De these van Church zegt nu dat de functie berekenbaar is. We hebben de
+werkwijze hierboven nog alleen in gewone woorden beschreven.
+Volgens de these is zo'n vaste, uitvoerbare werkwijze genoeg om de
+functie berekenbaar te noemen. Voor een volledig formeel bewijs moeten
+we de zoekmethode zelf met recursieve regels beschrijven. Daarvoor kun
+je een reeks primitief recursieve functies en relaties definiëren. De
+functies en relaties krijgen bijvoorbeeld de namen
+``$\fn{IsASubterm}$,'' ``$\fn{Substitute}$,''
+``$\fn{ReducesToInOneStep}$,'' ``$\fn{ReductionSequence}$,''
+``$\fn{Numeral}$,'' enzovoort. De vijf bouwstenen leggen vast wat een
+subterm is en hoe vervanging werkt. De vijf bouwstenen controleren ook
+één reductiestap, een hele reductierij en een Church-getal. De partieel
+recursieve methode voor $f(m_0, \dots, m_{n-1})$ zoekt dan stap voor
+stap. De methode zoekt
+een rij waarin iedere term in één reductiestap
+uit de vorige ontstaat. De rij begint met $X \num{m_0} \dots
+\num{m_{n-1}}$ en eindigt met een Church-getal. Daarna geeft de methode
+het bijbehorende natuurlijke getal terug. Vindt de zoekmethode geen
+Church-getal, dan kan de methode eindeloos blijven zoeken. Daarom is de
+methode partieel. Alles precies uitschrijven kost veel tijd en is saai,
+maar is verder niet moeilijk.
+\end{proof}
+
+\end{document}

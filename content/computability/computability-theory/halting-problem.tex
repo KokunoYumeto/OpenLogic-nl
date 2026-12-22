@@ -1,0 +1,102 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: halting-problem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{cmp}{thy}{hlt}
+\olsection{Het stopprobleem: je kunt niet altijd bepalen of een programma stopt}
+
+De universele partieel berekenbare functie~$\fn{Un}(e,x)$ voert het
+programma met code~$e$ uit op invoer~$x$. Deze functie heeft precies
+dan een uitkomst als dat programma een uitkomst geeft. Kunnen we met
+een algoritme bepalen of dit zal gebeuren? Nee. Bij turingmachines
+betekent dit dat geen algoritme altijd kan beslissen of een gegeven
+turingmachine op een gegeven invoer stopt. Dit heet de
+``onbeslisbaarheid van het stopprobleem''. Hieronder staan twee
+bewijzen. Het eerste bouwt voort op de vorige uitleg. Het tweede gaat
+rechtstreeks naar de tegenspraak.
+
+\begin{thm}
+\ollabel{thm:halting-problem}
+Let
+\[
+h(e, x)  =
+\begin{cases}
+1 & \text{als\/ $\fn{Un}(e, x)$ een uitkomst heeft} \\
+0 & \text{anders.}
+\end{cases}
+\]
+Dan is $h$ niet berekenbaar.
+\end{thm}
+
+\begin{proof}
+Stel dat $h$ wel berekenbaar is. Dan kunnen we daarmee een universele
+berekenbare functie maken. Definieer
+\[
+\fn{Un'}(e,x) =
+\begin{cases}
+\fn{Un}(e,x) & \text{als $h(e,x) = 1$} \\
+0 & \text{anders.}
+\end{cases}
+\]
+De functie $\fn{Un'}(e, x)$ geeft nu bij elke invoer een uitkomst. Ze
+is bovendien berekenbaar als $h$ berekenbaar is. Voor $g$ geldt:
+\begin{align*}
+g(0, e, x) & \simeq 0 \\
+g(y+1, e, x) & \simeq \fn{Un}(e,x);
+\end{align*}
+De regels hierboven geven een primitief-recursieve definitie. Daaruit
+volgt:
+\[
+\fn{Un'}(e,x) \simeq g(h(e,x),e,x).
+\]
+De functie $\fn{Un'}(e,x)$ geeft overal waar $\fn{Un}(e,x)$ een
+uitkomst heeft dezelfde uitkomst. De functie $\fn{Un'}$ kan dus alle partieel berekenbare
+functies uitvoeren die overal een uitkomst geven. Maar
+\olref[nou]{thm:no-univ} bewijst dat zo'n totale berekenbare functie
+niet bestaat. We hebben een tegenspraak.
+\end{proof}
+
+\begin{proof}
+Stel opnieuw dat $h(e,x)$ berekenbaar is. Definieer $g$ als volgt:
+\[
+g(x) =
+\begin{cases}
+  0                & \text{als $h(x,x) = 0$} \\
+  \fundefined & \text{anders.}
+\end{cases}
+\]
+De functie $g$ is partieel berekenbaar. We kunnen haar bijvoorbeeld
+schrijven als $\umin{y}{h(x,x) = 0}$. Daarom bestaat er een~$e$ waarvoor
+$g(x) \simeq \fn{Un}(e,x)$ geldt voor elke~$x$. Heeft $g$ een uitkomst
+bij $e$? Stel eerst van wel. Uit de definitie van~$g$ volgt dan
+$h(e,e) = 0$ ($h$ heeft dan de waarde~$0$). De definitie van~$h$ zegt
+dat $\fn{Un}(e,e)$ geen uitkomst heeft. Maar de gelijkheid
+$g(x) \simeq \fn{Un}(e,x)$ geldt voor elke~$x$. Daarom zou $g(e)$ ook geen uitkomst
+hebben. Dat is een tegenspraak. Stel nu dat $g(e)$ geen uitkomst heeft.
+Dan is $h(e,e) \neq 0$, dus is $h(e,e) = 1$. Volgens de definitie
+heeft $\fn{Un}(e,e)$ dan wel een uitkomst. Maar omdat
+$g(x) \simeq \fn{Un}(e,x)$, zou ook $g(e)$ een uitkomst hebben. Dat is
+opnieuw een tegenspraak.
+\end{proof}
+
+\begin{tagblock}{TMs}
+\begin{explain}
+We kunnen hetzelfde argument met turingmachines vertellen. Stel dat
+er een turingmachine~$H$ bestaat. Als invoer krijgt zij een beschrijving
+van een turingmachine~$E$ en een invoer~$x$. De machine beslist of $E$
+bij invoer~$x$ stopt. Dan kunnen we een turingmachine~$G$ bouwen. Deze
+krijgt één invoer~$x$. Ze laat $H$ beslissen of de machine $M_x$ met
+index~$x$ bij invoer~$x$ stopt en doet daarna het tegenovergestelde.
+Meldt $H$ dat $M_x$ bij invoer~$x$ stopt, dan komt $G$ in een
+oneindige lus. Meldt $H$ dat $M_x$ bij invoer~$x$ niet stopt, dan stopt
+$G$ wel. Stopt $G$ op haar eigen index? Ze stopt precies als ze niet
+stopt. Dat is onmogelijk. De veronderstelde machine~$H$ kan dus niet
+bestaan.
+\end{explain}
+\end{tagblock}
+
+\end{document}

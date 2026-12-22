@@ -1,0 +1,50 @@
+% Part: turing-machines
+% Chapter: undecidability
+% Section: unsolvability-decision-problem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{tur}{und}{dec}
+\olsection{Het beslissingsprobleem: kunnen we geldigheid altijd bepalen?}
+
+De logica van de eerste orde heet \emph{beslisbaar} als er een vaste
+uitvoerbare methode bestaat die bij iedere gegeven !!{sentence} bepaalt of
+die geldig is. Zo'n methode bestaat niet. Het probleem om de geldigheid
+van eerste-ordezinnen te bepalen heeft dus geen oplossing.
+
+We bewijzen eerst een precieze versie van dit negatieve resultaat voor
+turingmachines. Stel dat we een eerste-orde-!!{sentence} op de band zetten.
+De bedoelde machine zou altijd moeten stoppen. Zij zou $1$ moeten
+uitvoeren als de !!{sentence} geldig is en~$0$ als die niet geldig is. We
+bewijzen dat zo'n turingmachine niet bestaat. Waarom is dat genoeg?
+Volgens de Church--Turing-these kan een turingmachine iedere functie
+berekenen waarvoor überhaupt een vaste uitvoerbare methode bestaat.
+Als deze ``geldigheidsfunctie'' effectief te berekenen was, kon een
+turingmachine haar dus berekenen. We bewijzen dat dit niet kan. Daarom
+bestaat er ook geen andere effectieve methode voor deze functie.
+
+We leiden het stopprobleem nu tot het beslissingsprobleem terug. Dat
+heet een reductie. We hebben al bewezen dat geen turingmachine de
+functie~$h(e,w)$ kan berekenen. Deze functie heeft de waarde~$1$ als de
+door~$e$ beschreven turingmachine bij invoer~$w$ stopt. Anders heeft zij
+de waarde~$0$. Stel nu dat een turingmachine de geldigheid van
+eerste-ordezinnen kan beslissen. We laten zien hoe we daarmee ook~$h$
+kunnen berekenen. Maar geen turingmachine kan $h$ berekenen. Er kan dus ook geen
+turingmachine bestaan die geldigheid beslist.
+
+De eerste stap werkt voor iedere invoer~$w$ en iedere turingmachine~$M$.
+We kunnen op een vaste uitvoerbare manier !!a{sentence} $!T(M, w)$
+beschrijven. Die zin legt de instructies van~$M$ en de invoer~$w$ vast.
+We kunnen ook !!a{sentence}~$!E(M, w)$ beschrijven. Die tweede zin zegt dat
+``$M$ uiteindelijk stopt''. De twee zinnen voldoen aan:
+\begin{quote}
+  $\Entails !T(M, w) \lif !E(M,w)$ iff $M$ halts for input~$w$.
+\end{quote}
+Het grootste deel van het bewijs beschrijft de zinnen $!T(M, w)$
+en~$!E(M, w)$. Daarna controleren we de beslissende eigenschap. De zin
+$!T(M, w) \lif !E(M, w)$ is precies dan geldig als $M$~bij invoer~$w$
+stopt.
+
+\end{document}

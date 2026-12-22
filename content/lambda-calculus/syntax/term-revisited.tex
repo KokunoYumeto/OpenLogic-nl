@@ -1,0 +1,109 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: term-revisited
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{lam}{syn}{tr}
+\olsection{Termen waarbij gebonden namen niet meetellen
+  ($\alpha$-equivalentieklassen)}
+
+Vanaf nu bekijken we termen tot op $\alpha$-equivalentie. Als twee termen
+alleen verschillen in de namen van gebonden variabelen, behandelen we ze
+dus als één object. Schrijven we een term op, dan bedoelen we zijn hele
+$\alpha$-equivalentieklasse. Zo staat
+$\lambd[a][\lambd[b][a c]]$ voor de verzameling van alle termen die
+hiermee $\alpha$-equivalent zijn. In die verzameling zitten onder meer
+$\lambd[a][\lambd[b][a c]]$ zelf en
+$\lambd[b][\lambd[a][b c]]$.
+
+Eerder stonden letters zoals $N, Q$ voor één letterlijk opgeschreven
+term. Vanaf nu staan ze voor zo'n hele klasse. Die klassen zijn voortaan
+de objecten waarover we redeneren. Kleine letters zoals $x, y$ blijven
+variabelen betekenen.
+
+Met $\rep{M}$ bedoelen we één willekeurig gekozen representant uit
+klasse~$M$: één gewone lambda-term uit die klasse. Hebben we tegelijk
+meer termen uit dezelfde klasse nodig, dan nummeren we ze als
+$\rep{M}[0], \rep{M}[1], \ldots$.
+
+We gebruiken voor de klassen dezelfde schrijfwijze als voor gewone
+termen. Dit bedoelen we daarmee:
+\begin{defn}
+  \begin{enumerate}
+  \item $\lambd[x][N]$ is de klasse waarin
+    $\lambd[x][\rep{N}]$ zit.
+  \item $PQ$ is de klasse waarin $\rep{P}\rep{Q}$ zit.
+  \end{enumerate}
+\end{defn}
+
+Het maakt niet uit welke representanten we kiezen. Een stap van
+$\alpha$-conversie binnen een term blijft ook toegestaan wanneer die term
+in een lambda of applicatie staat. Andere representanten leveren daarom
+weer termen uit dezelfde klasse op.
+
+\begin{defn} \ollabel{def:fv}
+  Neem een $\alpha$-equivalentieklasse~$M$. Alle termen in die klasse
+  hebben dezelfde \emph{vrije variabelen}. Die verzameling noemen we
+  $\FV{M}$. We mogen haar dus bepalen met een willekeurig gekozen term:
+  $\FV{\rep{M}}$.
+\end{defn}
+
+De eerdere \olref[alp]{thm:fv} bewijst precies dat de keuze niet
+uitmaakt: $\FV{\rep{M}[0]} = \FV{\rep{M}[1]}$.
+
+Ook bij \emph{substitutie} gebruiken we de schrijfwijze voor gewone termen:
+\begin{defn} \ollabel{def:sub}
+  De term $R$ komt in de plaats van de vrije voorkomens van $y$ in $M$.
+  We schrijven het resultaat als $\Subst{M}{R}{y}$. Dit is de klasse waarin
+  $\Subst{\rep{M}}{\rep{R}}{y}$ zit. We kiezen daarbij een term
+  $\rep{M}$ uit de eerste klasse en een term $\rep{R}$ uit de tweede
+  klasse waarvoor deze gewone substitutie is toegestaan.
+\end{defn}
+
+Andere toegestane keuzes geven een alpha-equivalente uitkomst en dus
+dezelfde klasse. Dat is de inhoud van \olref[alp]{cor:sub}.
+
+Soms moeten we eerst andere namen voor gebonden variabelen kiezen. Dan
+wordt een berekening veel directer. Bijvoorbeeld:
+\begin{align}
+  \Subst{\lambd[x][y]}{x}{y} &\ollabel{eq:1}\\
+  &= \Subst{\lambd[z][y]}{x}{y} \ollabel{eq:2}\\
+  &= \lambd[z][\Subst{y}{x}{y}] \\
+  &= \lambd[z][x]
+\end{align}
+
+Lees de uitdrukking in \olref{eq:1} eerst als een substitutie op één
+letterlijk opgeschreven term. Dan is zij niet toegestaan: de lambda zou
+de ingevoegde vrije variabele per ongeluk binden. Voor een hele klasse
+mogen we eerst een andere representant kiezen. De termen
+$\lambd[x][y]$ en $\lambd[z][y]$ verschillen alleen in een gebonden naam
+en zitten dus in dezelfde klasse. De tweede gebruikt daarvoor de nieuwe
+gebonden naam z. Daarom mogen we in \olref{eq:2} met die term verder
+rekenen.
+
+Voortaan kiezen we zo nodig eerst namen waarmee de gewone substitutie wel
+is toegestaan. Zien we $\Subst{\lambd[x][N]}{R}{y}$, dan kiezen we als
+representant $\lambd[x][N]$ zo dat $x \neq y$ en
+$x \notin \FV{R}$.
+
+Het klinkt vreemd om een hele klasse, zoals $\lambd[x][x]$, steeds een
+‘klasse’ te noemen. Daarom noemen we zulke klassen voortaan
+$\Lambda$-termen, of in de rest van dit deel gewoon ‘termen’. Met
+$\lambda$-termen bedoelen we nog wel de afzonderlijk opgeschreven
+uitdrukkingen.
+
+\begin{editorial}
+  We hebben de afzonderlijke termen nog steeds nodig. De definitie van
+  $\Lambda$-termen gebruikt namelijk $\lambda$-termen. Ook hebben we nog
+  geen algemene regel gegeven waarmee we een functie meteen op
+  $\Lambda$-termen kunnen definiëren. We doen daarom wat we hierboven
+  bij substitutie deden. Definieer de bewerking eerst op
+  $\lambda$-termen. Bewijs daarna dat een andere representant altijd een
+  uitkomst uit dezelfde klasse geeft. Pas dan geeft de bewerking een
+  eenduidige bewerking op $\Lambda$-termen. In het vervolg gebruiken we
+  deze aanpak voor functies op $\Lambda$-termen.
+\end{editorial}
+\end{document}

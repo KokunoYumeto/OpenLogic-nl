@@ -1,0 +1,47 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: abbreviated-syntax
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{lam}{syn}{abb}
+\olsection{Termen korter opschrijven}
+
+De termen uit \olref[trm]{defn:term} zijn soms lastig helemaal uit te
+schrijven. Daarom gebruiken we ook een kortere schrijfwijze. Daarbij
+moet je uit de tekens nog steeds precies één opbouw kunnen terugvinden.
+De kort geschreven termen heten \emph{afgekorte termen}. We gebruiken
+de volgende afspraken.
+
+\begin{enumerate}
+\item Laat je haakjes weg bij applicaties, begin dan links. Neem eerst
+  de twee meest linkse termen samen en ga daarna telkens één term naar
+  rechts verder. Zijn $M$, $N$, $P$ en~$Q$ termen, dan is $MNPQ$ kort
+  voor $(((MN)P)Q)$.
+\item Een lambda-abstractie loopt zo ver mogelijk naar rechts door. Je
+  leest bijvoorbeeld $\lambd[x][MNP]$ als $(\lambd[x][MNP])$. De hele
+  uitdrukking na de lambda hoort dus bij dezelfde abstractie.
+\item Na één lambda mogen meerdere variabelen staan. Daarmee schrijf je
+  meerdere lambda-abstracties achter elkaar korter. Zo is
+  $\lambd[xyz][M]$ kort voor
+  $\lambd[x][\lambd[y][\lambd[z][M]]]$.
+\end{enumerate}
+
+Pas je deze afspraken toe, dan is
+\[
+\lambd[xy][xxyx \lambd[z][xz]]
+\]
+kort voor
+\[
+(\lambd[x][(\lambd[y][((((xx)y)x)(\lambd[z][(xz)]))])]).
+\]
+
+\begin{prob}
+Schrijf de afgekorte term $\lambd[g][(\lambd[x][g (x x)])
+  \lambd[x][g (x x)]]$ helemaal uit. Zet dus alle weggelaten haakjes
+en afzonderlijke lambda's terug.
+\end{prob}
+
+\end{document}

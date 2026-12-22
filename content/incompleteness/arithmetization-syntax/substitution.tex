@@ -1,0 +1,63 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{inc}{art}{sub}
+\olsection{Een term invullen (substitutie)}
+
+Bij substitutie vervangen we alle vrije voorkomens van
+!!a{variable}~$u$ in !!a{formula}~$!A$ door een term~$t$. Het
+resultaat schrijven we als $\Subst{!A}{t}{u}$. Dezelfde bewerking kan
+met de G\"odelgetallen van !!{variable}s, !!{formula}s en termen
+worden uitgevoerd. Op die codes is zij primitief recursief.
+
+\begin{prop}\ollabel{prop:subst-primrec}
+Er is een primitief recursieve functie $\fn{Subst}(x, y, z)$. Zij
+krijgt achtereenvolgens de code van de formule, de term en de
+variabele, en geeft de code van de formule na het invullen:
+\[
+\fn{Subst}(\Gn{!A}, \Gn{t}, \Gn{u}) = \Gn{\Subst{!A}{t}{u}}.
+\]
+\end{prop}
+
+\begin{proof}
+De hulpfunctie $\fn{hSubst}$ bouwt de nieuwe rij symbolen van links
+naar rechts op. Na een aantal plaatsen bevat zij het resultaat tot
+daar. We definiëren haar met primitieve recursie:
+\begin{multline*}
+\begin{aligned}
+\fn{hSubst}(x, y, z, 0) & = \emptyseq \\
+\fn{hSubst}(x, y, z, i+1) & =
+\end{aligned}\\
+\begin{cases}
+\fn{hSubst}(x, y, z, i) \concat y & \text{als $\fn{FreeOcc}(x, z, i)$} \\
+\fn{append}(\fn{hSubst}(x, y, z, i), (x)_{i}) & \text{anders.}
+\end{cases}
+\end{multline*}
+Bij een vrij voorkomen voegen we dus de code van de hele term toe. Op
+iedere andere plaats nemen we het oorspronkelijke symbool over. Zodra
+alle plaatsen zijn behandeld, is de vervanging klaar. Daarom
+definiëren we $\fn{Subst}(x, y, z)$ als
+$\fn{hSubst}(x, y, z, \len{x})$.
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:free-for}
+De relatie $\fn{FreeFor}(x, y, z)$ is primitief recursief. Zij geldt
+precies als de term met G\"odelgetal~$y$ !!{free for} de variabele met
+G\"odelgetal~$z$ in de formule met G\"odelgetal~$x$ is. Dat wil zeggen
+dat we de term kunnen invullen zonder dat een variabele uit die term
+daardoor gebonden raakt.
+\end{prop}
+
+\begin{proof} Opgave. \end{proof}
+
+\begin{prob}
+Bewijs \olref[inc][art][sub]{prop:free-for}.
+\end{prob}
+
+\end{document}

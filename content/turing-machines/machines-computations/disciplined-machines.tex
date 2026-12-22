@@ -1,0 +1,103 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: well-behaved-machines
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{tur}{mac}{dis}
+\olsection{Machines die zich aan vaste regels houden}
+
+\begin{explain}
+In \olref[hal]{sec} bekeken we turingmachines met één
+speciale stoptoestand~$h$. Als zo'n machine überhaupt stopt, staat zij
+op dat moment in toestand~$h$. Haar manier van stoppen ligt dus
+strakker vast dan bij een turingmachine in het algemeen. Daarom noemt
+de bron zulke machines ``gedisciplineerder''. We kunnen hun gedrag nog
+meer vaste regels geven. Tot nu toe hebben we een machine bijvoorbeeld
+niet verboden om het eindsymbool op vakje~$0$ uit te wissen. Ook mag
+zij proberen om vanaf vakje~$0$ naar links te bewegen. Volgens onze
+definitie blijft de kop dan gewoon op vakje~$0$ staan; in andere
+definities stopt de machine. Soms is het bovendien handig om te mogen
+aannemen dat de kop op vakje~$1$ staat als de machine stopt.
+\end{explain}
+
+\begin{defn}\ollabel{defn:disciplined}
+We noemen een turingmachine~$M$ \emph{gedisciplineerd} precies als zij
+zich aan alle vier volgende regels houdt:
+\begin{enumerate}
+    \item er is één aangewezen stoptoestand~$h$;
+    \item als de machine stopt, staat haar kop op vakje~$1$;
+    \item het eindsymbool $\TMendtape$ op vakje~$0$ blijft altijd staan;
+    \item vanaf vakje~$0$ probeert de kop nooit naar links te bewegen.
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+We weten al hoe we een aangewezen stoptoestand kunnen toevoegen zonder
+te veranderen op welke invoeren een turingmachine stopt of welke
+uitvoer zij geeft. We voegen een nieuwe toestand~$h$ toe. Ook voegen we
+de instructie $\delta(q, \sigma) = \tuple{h, \sigma, N}$ toe voor ieder
+paar $\tuple{q,\sigma}$ waarbij de oorspronkelijke $\delta$ geen
+waarde heeft. Die instructie laat het gelezen symbool staan, laat de
+kop op haar plaats en brengt de machine naar de nieuwe stoptoestand.
+Het bewijs kost veel werk. Toch kan iedere turingmachine~$M$ worden
+omgebouwd tot een gedisciplineerde turingmachine~$M'$. Die nieuwe
+machine stopt op precies dezelfde invoeren en geeft dan dezelfde
+uitvoer. Stel
+bijvoorbeeld dat de machine stopt terwijl haar kop niet op vakje~$1$
+staat. We kunnen de kop dan eerst naar links laten gaan totdat zij het
+eindsymbool vindt. Daarna gaat de kop één vakje naar rechts en stopt de
+machine. Bedenk zelf hoe we ervoor kunnen zorgen dat ook aan de andere
+regels wordt voldaan.
+\end{explain}
+
+\begin{ex}
+    In \olref{fig:adder-disc} passen we de machine voor optellen uit
+    \olref[una]{ex:adder} zo aan dat zij zich aan alle vier regels houdt.
+    \begin{figure}\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [below right of=B] {$q_2$};
+  \node[state]         (D) [below left of=C] {$q_3$};
+  \node[state]         (H) [left of=D] {$h$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+           edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
+        (D) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
+        edge node {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (H);
+\end{tikzpicture}
+\]\caption{Een gedisciplineerde machine voor optellen}
+\ollabel{fig:adder-disc}
+\end{figure}
+\end{ex}
+
+\begin{prop}\ollabel{prop:disciplined} Neem een willekeurige
+turingmachine~$M$. Er bestaat dan een gedisciplineerde
+turingmachine~$M'$. Deze stopt met uitvoer~$O$ als $M$ met uitvoer~$O$
+stopt. Stopt $M$ niet, dan stopt de nieuwe machine evenmin. Hieruit
+volgt in het bijzonder: als een
+turingmachine een functie $f\colon\Nat^n \to \Nat$ kan berekenen, dan
+kan een gedisciplineerde turingmachine dat ook.
+\end{prop}
+
+\begin{prob}\label{tur:mac:dis:prob:disc-succ}
+Bouw een gedisciplineerde machine die $f(x) = x+1$ berekent.
+\end{prob}
+
+
+\begin{prob}\label{tur:mac:dis:prob:copier}
+Bouw een gedisciplineerde machine. Zij begint met invoer
+$\TMstroke^n$ en moet uitvoer
+$\TMstroke^n \concat \TMblank \concat \TMstroke^n$ produceren.
+\end{prob}
+
+\end{document}

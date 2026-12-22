@@ -1,0 +1,100 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: expressive-power
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{sol}{syn}{exp}
+\olsection{Wat de taal kan zeggen}
+
+\begin{explain}
+Met tweede-ordevariabelen kan de taal veel meer zeggen dan met alleen
+eerste-ordelogica. Een existentiële tweede-ordekwantor laat ons zeggen:
+er bestaat een functie of relatie met de gevraagde eigenschap. In de
+eerste-ordelogica kan dat alleen als de taal daarvoor al een apart,
+niet-logisch symbool heeft, dus !!a{function} of !!{predicate}. Een
+universele tweede-ordekwantor laat ons juist over alle mogelijkheden
+spreken. We kunnen dan een uitspraak doen over elke deelverzameling
+van en elke relatie op het !!{domain}. We kunnen ook spreken over elke
+functie die een vast aantal invoeren uit het !!{domain} neemt en een
+uitkomst in dat domein geeft. In de eerste-ordelogica kunnen we alleen
+spreken over de deelverzamelingen, relaties of functies die de
+niet-logische symbolen van de taal al aanwijzen. Er is nog een extra
+verschil. Ook in de beschrijving van de gevraagde eigenschap mogen we
+weer tweede-ordekwantoren gebruiken. Zo kunnen we relaties vastleggen
+die geen eerste-ordeformule kan vastleggen. We kunnen ook eigenschappen
+van het domein zeggen die de eerste-ordelogica niet kan zeggen.
+\end{explain}
+
+\begin{defn}
+Neem !!a{structure}~$\Struct{M}$ voor een taal~$\Lang{L}$. Een
+relatie~$R \subseteq \Domain{M}^2$ is met~$\Lang{L}$
+\emph{definieerbaar}, oftewel met een formule vast te leggen, als er
+!!a{formula}~$!A_R(x, y)$ bestaat. Alleen de variabelen $x$ en~$y$
+mogen daarin vrij zijn. De formule moet precies de paren van de relatie
+aanwijzen: $R(a, b)$ geldt (dus $\tuple{a,b} \in R$) precies als
+$\Sat{M}{!A_R(x, y)}[s]$ bij $s(x) = a$ en $s(y) = b$.
+\end{defn}
+
+\begin{ex}
+In de eerste-ordelogica kunnen we de relatie ``gelijk zijn''
+$\Id{\Domain{M}}$ (dus $\Setabs{\tuple{a,a}}{a \in \Domain{M}}$)
+vastleggen met de formule $\eq[x][y]$. In de tweede-ordelogica kan het
+\emph{zonder~$\eq$}. Stel eerst dat $a$ en $b$ hetzelfde !!{element}
+van~$\Domain{M}$ zijn. Dan horen zij bij precies dezelfde
+deelverzamelingen van~$\Domain{M}$, want de !!{element}s bepalen een
+verzameling. Stel nu dat $a$ en $b$ verschillend zijn. Dan is er een
+deelverzameling die ze uit elkaar houdt: $a \in \{a\}$, maar
+$b \notin \{a\}$ als $a \neq b$. De woorden ``bij dezelfde
+deelverzamelingen van~$\Domain{M}$ horen'' geven dus een relatie die
+voor de !!{element}s $a$ en $b$ precies geldt als $a = b$. In de
+tweede-ordelogica kunnen we over alle deelverzamelingen van~$\Domain{M}$
+kwantificeren. Daarom legt de volgende !!{formula} de relatie
+$\Id{\Domain{M}}$ vast:
+\[
+\lforall[X][(X(x) \liff X(y))]
+\]
+\end{ex}
+
+\begin{prob}
+Laat zien dat $\lforall[X][(X(x) \lif X(y))]$ hetzelfde doet. Let op:
+hier staat $\lif$ en niet~$\liff$. De formule definieert dus
+$\Id{\Domain{M}}$.
+\end{prob}
+
+\begin{ex}
+Neem een tweeplaatsig !!{predicate}~$R$. Dan is $\Assign{R}{M}$ een
+tweeplaatsige relatie op~$\Domain{M}$. We gebruiken de letter $R$ hier
+voor twee dingen: voor het !!{predicate}~$R$ en voor de relatie
+$\Assign{R}{M}$ die erbij hoort. De \emph{transitieve afsluiting}
+$R^+$ van~$R$ bevat alle paren die via één of meer R-stappen verbonden
+zijn. Precies gezegd: zij geldt tussen $a$ en $b$ als er tussenschakels
+$c_1$, \dots, $c_k$ bestaan. Dan moeten $R(a,c_1)$, $R(c_1, c_2)$,
+\dots, $R(c_k,b)$ gelden. Ook $k = 0$ mag. Dan zijn er geen
+tussenschakels: als $R(a,b)$ geldt, dan geldt ook $R^+(a,b)$. Daarom
+is $R \subseteq R^+$. De relatie $R^+$ is precies de kleinste
+transitieve relatie die~$R$ bevat. Met tweede-ordelogica kunnen we
+zeggen dat $X$ transitief is en~$R$ bevat:
+\begin{multline*}
+  !B_R(X) \ident \lforall[x][\lforall[y][(R(x,y) \lif X(x, y))]] \land {}\\
+\lforall[x][\lforall[y][\lforall[z][((X(x,y) \land X(y,z)) \lif X(x,
+      z))]]].
+\end{multline*}
+Het eerste deel zegt $R \subseteq X$. Het tweede deel zegt dat $X$
+transitief is.
+
+Nu moet $X$ ook de kleinste van zulke relaties zijn. Dat betekent: deze
+relatie zit in elke transitieve relatie die $R$ bevat. Daarmee kunnen we de
+transitieve afsluiting van~$R$ vastleggen met de !!{formula}
+\[
+R^+(X) \ident !B_R(X) \land \lforall[Y][(!B_R(Y) \lif
+  \lforall[x][\lforall[y][(X(x, y) \lif Y(x,y))]])].
+\]
+De uitspraak $\Sat{M}{R^+(X)}[s]$ geldt precies als $s(X) = R^+$.
+De transitieve afsluiting van~$R$ is niet met eerste-ordelogica uit te
+drukken.
+\end{ex}
+
+\end{document}

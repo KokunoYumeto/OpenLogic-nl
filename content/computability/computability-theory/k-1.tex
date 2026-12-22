@@ -1,0 +1,84 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: k-1
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{cmp}{thy}{k1}
+\olsection{Een voorbeeld van een reductie}
+
+We bekijken hoe we \olref[ppr]{prop:reduce} kunnen gebruiken.
+
+\begin{prop}
+\ollabel{prop:k1}
+Neem
+\[
+K_1 = \Setabs{e}{\cfind{e}(0) \fdefined}.
+\]
+De verzameling $K_1$ is berekenbaar opsombaar, maar niet
+berekenbaar.
+\end{prop}
+
+\begin{proof}
+We hebben
+$K_1 = \Setabs{e}{\lexists[s][T(e,0,s)]}$. Volgens
+\olref[eqc]{thm:exists-char} is $K_1$ daarom berekenbaar opsombaar.
+
+Om te laten zien dat $K_1$ niet berekenbaar is, brengen we iedere
+vraag over $K_0$ ertoe terug.
+
+\begin{explain}
+Daarvoor is één extra stap nodig. Met $K_1$ kunnen we alleen vragen
+stellen over berekeningen die met invoer $0$ beginnen. Stel dat je een
+slimme vriend hebt die zulke vragen kan beantwoorden. Zo iemand speelt
+hier de rol van een ‘orakel’. Nu vraagt iemand of $\tuple{e, x}$ in
+$K_0$ zit. Die persoon vraagt dus of machine $e$ stopt bij invoer $x$.
+Bouw een nieuwe machine $e_x$. Deze machine negeert \emph{iedere}
+invoer die zij krijgt en voert in plaats daarvan machine $e$ met
+invoer $x$ uit. Machine $e$ stopt bij invoer $x$ precies als machine
+$e_x$ stopt bij invoer $0$. Hetzelfde zou gelden voor iedere andere
+invoer. Vraag je vriend nu of $e_x$ stopt bij invoer $0$.
+Het antwoord op die nieuwe vraag geeft ook het antwoord op de eerste
+vraag. Zo hebben we $K_0$ tot~$K_1$ gereduceerd.
+\end{explain}
+
+Nu schrijven we dit idee als formule op. We gebruiken daarvoor de
+universele partieel berekenbare functie. Daarmee maken we de
+drieplaatsige functie $f$:
+\[
+f(x,y,z) \simeq \cfind{x}(y).
+\]
+De uitkomst hangt niet van de derde invoer af: $f$ kijkt helemaal niet naar haar
+derde invoer. Kies een index $e$ waarvoor $f = \cfind{e}[3]$. Dan geldt
+\[
+\cfind{e}[3](x,y,z) \simeq \cfind{x}(y).
+\]
+De $s$-$m$-$n$-stelling geeft nu een functie $s(e,x,y)$. Voor iedere
+$z$ geldt
+\begin{align*}
+\cfind{s(e,x,y)}(z) & \simeq \cfind{e}[3](x,y,z) \\
+& \simeq \cfind{x}(y).
+\end{align*}
+
+\begin{explain}
+De code $s(e,x,y)$ hoort dus bij de machine uit het verhaal hierboven.
+Die machine negeert iedere invoer $z$ en berekent
+$\cfind{x}(y)$.
+\end{explain}
+
+Vul nu in het bijzonder nul in. Dan geldt
+\[
+\cfind{s(e,x,y)}(0) \fdefined \quad \text{if and only if} \quad
+\cfind{x}(y) \fdefined.
+\]
+Dus $\tuple{x, y} \in K_0$ precies dan als $s(e,x,y) \in K_1$. Definieer
+nu $g$ door
+\[
+g(w) = s(e,(w)_0,(w)_1)
+\]
+Dit is een reductie van $K_0$ tot~$K_1$.
+\end{proof}
+
+\end{document}

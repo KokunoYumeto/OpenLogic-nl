@@ -1,0 +1,69 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: prim-rec
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{inc}{req}{pri}
+\olsection{Primitieve recursie nabootsen}
+
+Met de bètafunctie kunnen we nu laten zien dat onbegrensd zoeken bij
+reguliere functies het werk van een definitie door primitieve recursie
+kan nabootsen. Neem $f(\vec x)$ en $g(\vec x, y, z)$. Primitieve
+recursie maakt daar een nieuwe functie~$h(\vec x,y)$ van. Die functie
+wordt uit $f$ en~$g$ opgebouwd met twee regels:
+\begin{align*}
+h(\vec x, 0) & =  f(\vec x) \\
+h(\vec x, y+1) & =  g(\vec x, y, h(\vec x, y)).
+\end{align*}
+De eerste regel geeft de beginwaarde. De tweede maakt telkens de
+volgende waarde met de invoer, het nummer van de huidige stap en de
+vorige waarde. We moeten laten zien dat we $h$ ook uit $f$ en~$g$ kunnen
+maken. Daarvoor mogen we alleen functies na elkaar toepassen en
+onbegrensd zoeken bij reguliere functies. We mogen de basisfuncties
+gebruiken en alle functies die we al met deze twee bewerkingen hebben
+gemaakt (zoals~$\beta$).
+
+\begin{lem}
+\ollabel{lem:prim-rec}
+Stel dat we $h$ door primitieve recursie uit $f$ en $g$ kunnen maken. Dat
+lukt ook met $f$, $g$ en de functies $\Zero$, $\Succ$, $\Proj{n}{i}$,
+$\Add$, $\Mult$, $\Char{=}$. Daarvoor hoeven we alleen functies na
+elkaar toe te passen en onbegrensd te zoeken bij reguliere functies.
+\end{lem}
+
+\begin{proof}
+Definieer eerst een hulpfunctie $\hat h(\vec x, y)$. Deze functie zoekt
+het kleinste getal~$d$ waarvoor $d$ een rij codeert. Die rij moet aan
+twee voorwaarden voldoen:
+\begin{enumerate}
+\item $(d)_0 = f(\vec x)$, en
+\item voor elke $i < y$ geldt $(d)_{i+1} = g(\vec x, i, (d)_i)$,
+\end{enumerate}
+waarbij $(d)_i$ een korte schrijfwijze is voor $\beta(d,i)$. De
+hulpfunctie $\hat h$ geeft dus een code terug. Die code staat voor de
+hele rij $\tuple{h(\vec x, 0), h(\vec x, 1), \dots, h(\vec x, y)}$. We
+kunnen $\hat h$ zo schrijven:
+\[
+\hat h(\vec x, y) = \umin{d}{(\beta(d,0) = f(\vec x) \land \bforall{i <
+  y}{\beta(d,i+1) = g(\vec x, i,\beta(d,i))})}.
+\]
+Hier gebruiken we geen primitieve recursie. We passen alleen
+minimalisatie toe: we zoeken het kleinste getal dat werkt. Het
+bètafunctielema \olref[bet]{lem:beta} garandeert dat voor de
+vereiste eindige rij zo'n code bestaat. De zoekactie vindt dus altijd
+een uitkomst. Daarom is de functie waarop we minimaliseren regulier.
+
+Nu hoeven we uit die code alleen de waarde op de gevraagde plaats te
+halen. Dat geeft
+\[
+h(\vec x, y) = \beta(\hat h(\vec x, y), y),
+\]
+Daarmee kunnen we $h$ uit de basisfuncties maken. We hoeven alleen
+functies na elkaar toe te passen en onbegrensd te zoeken bij reguliere
+functies.
+\end{proof}
+
+\end{document}

@@ -1,0 +1,118 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: partial-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{cmp}{rec}{par}
+\olsection{Partieel recursieve functies}
+
+
+Ons vorige bewijs laat meer zien dan alleen dat sommige berekenbare
+functies niet primitief recursief zijn. Voor dat bewijs hadden we alleen
+een lijst functies $f_0,f_1,\dots$ nodig waarbij we uit $x$ en $y$ de
+waarde $f_x(y)$ kunnen berekenen. Hetzelfde argument werkt dus voor
+\emph{elke klasse functies die we op zo'n manier in een lijst kunnen
+  zetten}. Daardoor lijken we vast te lopen. We willen alle berekenbare
+functies precies beschrijven. Maar zodra zo'n beschrijving een lijst
+oplevert waarvan we de waarden kunnen berekenen, maakt het
+diagonaalargument een berekenbare functie die niet op die lijst staat.
+
+De oplossing is dat we \emph{partiële} functies toelaten: functies die
+voor sommige invoer geen uitkomst hebben. Alle berekenbare partiële
+functies kunnen we \emph{wel} in een lijst zetten.\iftag{TMs}{ Dat is
+  eigenlijk al bijna duidelijk, want ook alle turingmachines kunnen we
+  systematisch in een lijst zetten.}{} Later bekijken we opnieuw het
+diagonaalargument. Dan zien we waarom het niet meer werkt als de lijst
+ook partiële functies bevat.
+
+Wat moeten we aan de primitief recursieve functies toevoegen om precies
+alle partieel recursieve functies te krijgen? Daarvoor zijn twee stappen
+nodig:
+\begin{enumerate}
+\item We passen de definitie van primitief recursieve functies zo aan dat
+  zij ook over partiële functies kan gaan.
+\item We \emph{voegen} een nieuwe bewerking aan de definitie toe. Daardoor
+  krijgen we ook partiële functies die nog niet primitief recursief waren.
+\end{enumerate}
+
+De eerste stap is eenvoudig. We beginnen nog steeds met de nulfunctie,
+de opvolgerfunctie en de projectiefuncties. Daarna mogen we nog steeds
+functies samenstellen en primitieve recursie gebruiken. We moeten alleen
+rekening houden met termen die voor een bepaalde invoer geen uitkomst
+hebben. Zijn $f$ en $g$ partiële functies, dan betekent $f(x)
+\fdefined$ dat $f$ bij invoer $x$ wel een uitkomst heeft. Het getal $x$
+ligt dan in het domein van $f$. De notatie $f(x) \fundefined$ betekent
+juist dat $f$ bij~$x$ geen uitkomst heeft. Met $f(x) \simeq g(x)$ zeggen
+we iets sterkers dan gewone gelijkheid: $f(x)$ en $g(x)$ hebben beide
+geen uitkomst, of ze hebben allebei een uitkomst en die uitkomsten zijn
+gelijk.
+Dezelfde notatie gebruiken we ook voor ingewikkeldere termen. Als $h$ en
+$g_0$, \dots,~$g_k$ partiële functies zijn, spreken we daarom het
+volgende af. De term
+\[
+h(g_0(\vec x),\dots,g_k(\vec x))
+\]
+heeft precies dan een uitkomst als elke $g_i$ bij $\vec x$ een uitkomst
+heeft en $h$ een uitkomst heeft bij $g_0(\vec x)$, \dots,~$g_k(\vec x)$.
+Zo blijven de eerdere definities van samenstelling en primitieve recursie
+gelden. We vervangen daarin alleen ``$=$'' door ``$\simeq$''.
+
+De nieuwe bewerking heet de \emph{operator voor onbegrensd zoeken}. Er is
+vooraf geen bovengrens aan hoe ver we mogen zoeken. Neem een partiële
+functie $f(x,\vec z)$ op de natuurlijke getallen. Dan betekent $\mu x \;
+f(x,\vec z)$:
+\begin{quote}
+  de kleinste $x$ waarvoor $f(0,\vec z), f(1,\vec z), \dots, f(x,\vec
+  z)$ allemaal een uitkomst hebben en $f(x,\vec z) = 0$, als zo'n $x$
+  bestaat.
+\end{quote}
+Bestaat zo'n getal niet, dan is $\mu x \; f(x,\vec z)$ ongedefinieerd.
+Daarmee is $\mu x \; f(x,\vec z)$ eenduidig vastgelegd.
+
+\begin{explain}
+In deze definitie noemen we nergens\iftag{TMs}{ turingmachines,}{}
+algoritmen of een bepaald rekenmodel. Toch kunnen we ons, net als bij
+samenstelling en primitieve recursie, concreet voorstellen hoe het zoeken
+werkt. Als een partiële functie bij een invoer geen uitkomst heeft, stopt
+de bijbehorende berekening niet. Om $\mu x \; f(x,\vec z)$ te berekenen,
+berekenen we achtereenvolgens $f(0,\vec z), f(1,\vec z), f(2,\vec z)$
+totdat een berekening 0 teruggeeft. Stopt een eerdere berekening onderweg
+niet, dan komen we niet bij de volgende waarde. De hele berekening van
+$\mu x \; f(x,\vec z)$ stopt dan ook niet.
+\end{explain}
+
+Voor een relatie $R(x,\vec z)$ definiëren we $\mu x \; R(x,\vec z)$ als
+$\mu x \; (1 \tsub \Char{R}(x,\vec z))$. De uitdrukking $\mu x \;
+R(x,\vec z)$ geeft dus de kleinste waarde van $x$ terug waarvoor
+$R(x,\vec z)$ geldt. Is
+$f(x,\vec z)$ een totale functie, dus heeft zij bij elke invoer een
+uitkomst, dan is $\mu x \; f(x,\vec z)$ hetzelfde als $\mu x \;
+(f(x,\vec z) = 0)$. De eerste definitie kan meer aan: daarin hoeft
+$f(x,\vec z)$ niet overal gedefinieerd te zijn. De karakteristieke
+functie van een relatie is daarentegen altijd totaal.
+
+\begin{defn}
+De \emph{partieel recursieve functies} vormen de kleinste verzameling
+partiële functies op natuurlijke getallen die aan de volgende eisen
+voldoet. De verzameling bevat de nulfunctie, de opvolgerfunctie en de
+projectiefuncties, voor elk mogelijk aantal invoerwaarden. Ook blijft een
+functie in de verzameling wanneer we haar krijgen door samenstelling,
+primitieve recursie of onbegrensd zoeken.
+\end{defn}
+
+Sommige partieel recursieve functies blijken totaal te zijn: zij hebben
+bij elke invoer een uitkomst.
+
+\begin{defn}
+\ollabel{defn:recursive-fn}
+De \emph{recursieve functies} zijn precies de partieel recursieve functies
+die totaal zijn.
+\end{defn}
+
+Om te benadrukken dat zo'n functie overal gedefinieerd is, noemen we een
+recursieve functie soms ook ``totaal recursief''.
+
+\end{document}

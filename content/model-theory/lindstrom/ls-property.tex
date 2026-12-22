@@ -1,0 +1,136 @@
+% Part: first-order-logic
+% Chapter: lindstrom
+% Section: ls-property
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{mod}{lin}{lsp}
+
+\olsection{Compactheids- en L\"owenheim--Skolem-eigenschappen}
+
+We breiden nu compactheid en L\"owenheim--Skolem uit van de
+eerste-ordelogica naar abstracte logica's.
+
+\begin{defn}
+Een abstracte logica $\tuple{L, \models_L}$ heeft de
+\emph{compactheidseigenschap} als het volgende geldt. Neem een
+verzameling $\Gamma$ van $L(\Lang{L})$-!!{sentence}s. Als elke eindige
+$\Gamma_0 \subseteq \Gamma$ vervulbaar is, dan is de hele verzameling
+vervulbaar.
+\end{defn}
+
+\begin{defn}
+$\tuple{L, \models_L}$ heeft de \emph{neerwaartse
+  L\"owenheim--Skolem-eigenschap} als elke vervulbare $\Gamma$
+!!a{enumerable} model heeft.
+\end{defn}
+
+
+Het begrip partieel isomorfisme uit
+\olref[bas][pis]{defn:partialisom} is zuiver ``algebraïsch''. De
+definitie kijkt niet naar de !!{sentence}s van de taal. Zij gebruikt
+alleen de constanten die voorkomen in de !!{language}~$\Lang{L}$ van de
+!!{structure}s. Daarom kunnen we het begrip ook voor abstracte logica's
+gebruiken. Voor de eerste-ordelogica zegt
+\olref[bas][pis]{thm:p-isom2} dat twee partieel isomorfe !!{structure}s
+elementair equivalent zijn. Het bewijs daarvan gebruikt inductie over
+!!{formula}s. Voor een willekeurige $!E \in L(\Lang{L})$ hoeft zo'n
+inductie niet beschikbaar te zijn, zodat hetzelfde bewijs niet werkt.
+De stelling zelf blijft wel waar als de
+L\"owenheim--Skolem-eigenschap geldt.
+
+\begin{thm}
+\ollabel{thm:abstract-p-isom}
+Stel dat $\tuple{L, \models_L}$ een normale logica met de
+L\"owenheim--Skolem-eigenschap is. Dan maken elke twee partieel isomorfe
+!!{structure}s precies dezelfde zinnen waar. Ze zijn dus elementair
+equivalent in $\tuple{L, \models_L}$.
+\end{thm}
+
+\begin{proof}
+Neem aan dat $\Struct{M} \simeq_p \Struct{N}$, maar dat de conclusie
+niet geldt. Dan is er een $!E$ waarvoor $\Struct{M} \models_L !E$ en
+$\Struct{N} \not\models_L !E$. Volgens de isomorfie-eigenschap mogen we
+de twee structuren door isomorfe kopieën vervangen. We kunnen daardoor
+aannemen dat $\Domain{M}$ en $\Domain{N}$ geen elementen delen. Volgens
+de expansie-eigenschap mogen we ook aannemen dat $!E \in L(\Lang{L})$
+voor een eindige !!{language}~$\Lang{L}$. Laat $\mathcal{I}$ een
+verzameling partiële isomorfismen tussen $\Struct{M}$ en $\Struct{N}$
+zijn. We mogen bovendien aannemen dat de verzameling gesloten is onder
+beperking: als $p \in \mathcal{I}$ en $q \subseteq p$, dan ook
+$q \in \mathcal{I}$.
+
+$\Domain{M}^{<\omega}$ is de verzameling van alle eindige rijen
+!!{element}s uit~$\Domain{M}$. We leggen het aan elkaar zetten van zulke
+rijen met twee relaties vast. Laat $S$ eerst de ternaire relatie op
+$\Domain{M}^{<\omega}$ zijn die concatenatie voorstelt. Als
+$\mathbf{a}, \mathbf{b}, \mathbf{c} \in \Domain{M}^{<\omega}$, dan
+geldt $S(\mathbf{a}, \mathbf{b}, \mathbf{c})$ precies wanneer
+$\mathbf{c}$ de concatenatie van $\mathbf{a}$ en $\mathbf{b}$ is: de
+tweede rij wordt dan achter de eerste gezet. Laat $T$ vervolgens de
+ternaire relatie zijn
+waarvoor $T(\mathbf{a}, b, \mathbf{c})$ geldt als $b \in M$ en
+$\mathbf{a}, \mathbf{c} \in \Domain{M}^{<\omega}$, precies wanneer
+$\mathbf{a} = a_1, \dots a_n$ en $\mathbf{c} = a_1, \dots a_n, b$.
+Kies nu nieuwe 3-plaatsige !!{predicate}s $P$ en $Q$. Vorm daarmee de
+!!{structure} $\Struct{M}^*$. Haar universum is $\Domain{M} \cup
+\Domain{M}^{<\omega}$, en zij bevat $\Struct{M}$ als substructuur. Zij
+interpreteert $P$ en $Q$ als de concatenatierelaties $S$ en $T$. De
+!!{language} van $\Struct{M}^*$ is dus $\Lang{L} \cup \{ P, Q\}$.
+
+Definieer $\Domain{N}^{<\omega}$, $S'$, $T'$, $P'$, $Q'$ en
+$\Struct{N}^*$ op dezelfde manier. Volgens onze aanname geldt
+$\Struct{M} \simeq_p \Struct{N}$. Daarom is er een relatie $I$ tussen
+$\Domain{M}^{<\omega}$ en $\Domain{N}^{<\omega}$. De uitspraak
+$I(\mathbf{a}, \mathbf{b})$ geldt precies wanneer $\mathbf{a}$ en
+$\mathbf{b}$ isomorf zijn en voldoen aan de heen-en-weervoorwaarde uit
+\olref[bas][pis]{defn:partialisom}. Bouw nu één grote !!{structure}
+$\Struct{M}$. Haar !!{domain} is de vereniging van de !!{domain}s van
+$\Struct{M}^*$ en $\Struct{N}^*$. Zij bevat $\Struct{M}^*$ en
+$\Struct{N}^*$ als sub!!{structure}s. Haar !!{language} heeft één extra
+binair !!{predicate}~$R$, dat wordt geïnterpreteerd als de relatie~$I$.
+Daarnaast heeft de taal !!{predicate}s die de twee !!{domain}s
+$\Domain{M}^*$ en~$\Domain{N}*$ aanduiden.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[node distance=2cm, auto, thick, >=stealth']
+    \draw [rounded corners] (0,0) -- (8,0) -- (8,4) -- (0,4) --  cycle;
+    \draw (2,2) circle (0.5cm);
+    \draw (2,2) circle (1.25cm);
+    \draw (6,2) circle (0.5cm);
+    \draw (6,2) circle (1.25cm);
+    \path node at (0.75,3.5) {\large $\Struct{M}$};
+    \path node at (2,2) {\large $\Struct{M}$};
+    \path node at (6,2) {\large $\Struct{N}$};
+    \path node at (3.5,1) {\large $\Struct{M}^*$};
+    \path node at (7.5,1) {\large $\Struct{N}^*$};
+    \node (Idom) at (2.8,2) {};
+    \node (Irng) at (5.2,2) {};
+    \draw[<->, bend left] (Idom) to node {\large $I$} (Irng) ;
+  \end{tikzpicture} 
+  \caption{De !!{structure}~$\Struct{M}$ waarin het partiële
+    isomorfisme zelf is opgenomen.}
+\end{figure}
+
+Nu komt de beslissende stap. In de !!{language} van de
+!!{structure}~$\Struct{M}$ bestaat een
+\emph{eerste-orde}-!!{sentence} $!D_1$ die in $\Struct{M}$ waar is. Die
+zin zegt dat $\Struct{M} \models_L !E$ en $\Struct{N} \not\models_L
+!E$. Om dat binnen de grote structuur te kunnen zeggen, gebruiken we de
+relativeringseigenschap. Er bestaat bovendien een
+\emph{eerste-orde}-!!{sentence} $!D_2$ die in $\Struct{M}$ waar is. Deze
+tweede zin zegt dat $\Struct{M} \simeq_p \Struct{N}$ via het partiële
+isomorfisme~$I$. Volgens de L\"owenheim--Skolem-eigenschap zijn $!D_1$
+en $!D_2$ samen waar in !!a{enumerable} model $\Struct{M}_0$. Dat model
+bevat partieel isomorfe substructuren $\Struct{M}_0$ en $\Struct{N}_0$
+waarvoor $\Struct{M}_0 \models_L !E$ en $\Struct{N}_0 \not\models_L
+!E$. Maar !!{enumerable}s partieel isomorfe !!{structure}s zijn volgens
+\olref[bas][pis]{thm:p-isom1} werkelijk isomorf. Dat is onmogelijk,
+want de isomorfie-eigenschap van een normale abstracte logica zegt dat
+isomorfe structuren dezelfde zinnen waar maken.
+\end{proof}
+
+\end{document}

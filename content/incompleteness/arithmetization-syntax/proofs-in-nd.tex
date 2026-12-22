@@ -1,0 +1,382 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: proofs-in-nd
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{inc}{art}{pnd}
+\olsection{\usetoken{P}{derivation} in het systeem van natuurlijke deductie}
+
+\begin{explain}
+Om met !!{derivation}s te kunnen rekenen, geven we elke
+!!{derivation} één getal als code. Een !!{derivation} is een boom van
+!!{formula}s. Bij iedere stap staan een of twee labels. Daarom bouwen
+we de code van onder naar boven op. De code is een tupel waarin staat:
+hoeveel kleinere !!{derivation}s direct de premissen voor de laatste
+stap leveren, wat hun codes zijn, welke !!{formula} onderaan staat,
+welk label aangeeft welke aannamen bij de laatste stap worden
+opgeheven, en welk getal bij het type van die stap hoort.
+\end{explain}
+
+\begin{defn}
+  Is $\delta$ !!a{derivation} in natuurlijke deductie, dan maken we
+  de code $\Gn{\delta}$ van onder naar boven als volgt:
+  \begin{enumerate}
+  \item 
+    Bestaat $\delta$ alleen uit de aanname~$!A$, dan is
+    $\Gn{\delta}$ gelijk aan $\tuple{0, \Gn{!A}, n}$. Het getal~$n$
+    is~$0$ als die aanname nog niet is opgeheven. Anders staat daar het
+    label van de aanname.
+  \item 
+    Eindigt $\delta$ met een stap die nul, één, twee of drie premissen
+    heeft, dan is $\Gn{\delta}$ in die vier gevallen achtereenvolgens
+    \begin{align*}
+      & \tuple{0, \Gn{!A}, n, k}, \\
+      & \tuple{1, \Gn{\delta_1}, \Gn{!A}, n, k}, \\
+      & \tuple{2, \Gn{\delta_1}, \Gn{\delta_2}, \Gn{!A}, n, k}, \text{ of}\\
+      & \tuple{3, \Gn{\delta_1}, \Gn{\delta_2}, \Gn{\delta_3}, \Gn{!A}, n,
+        k},
+    \end{align*}
+    De !!{derivation}s $\delta_1$, $\delta_2$ en $\delta_3$ eindigen
+    bij de premissen direct boven de laatste stap in~$\delta$. De
+    !!{formula}~$!A$ is de conclusie onder die stap in~$\delta$. Het
+    getal~$n$ is het opheffingslabel: het is~$0$ als de stap geen
+    enkele aanname opheft. Het getal~$k$ zegt welke regel is gebruikt.
+    De volgende tabel legt de codes voor die regels vast.
+  
+    \begin{tabular}{lccccccc}
+      \text{Regel:} & \Intro{\land} & \Elim{\land} & \Intro{\lor} & \Elim{\lor} \\
+      $k$: & 1 & 2 & 3 & 4  \\[1.5ex]
+      \text{Regel:} &  \Intro{\lif} & \Elim{\lif} & \Intro{\lnot} & \Elim{\lnot} \\
+      $k$: & 5 & 6 & 7 & 8 \\[1.5ex]
+      \text{Regel:}  &  \FalseInt & \FalseCl & \Intro{\lforall} & \Elim{\lforall} \\
+      $k$: & 9 & 10 & 11 & 12 \\[1.5ex]
+      \text{Regel:} & \Intro{\lexists} & \Elim{\lexists} & \Intro{\eq} & \Elim{\eq} \\
+      $k$: & 13 & 14 & 15 & 16 
+    \end{tabular}
+  \end{enumerate}
+\end{defn}
+
+\begin{ex}
+  Kijk naar de volgende zeer eenvoudige !!{derivation}:
+  \begin{prooftree}
+    \AxiomC{$\Discharge{!A \land !B}{1}$}
+    \RightLabel{\Elim{\land}}
+    \UnaryInfC{$!A$}
+    \DischargeRule{\Intro{\lif}}{1}
+    \UnaryInfC{$(!A \land !B) \lif !A$}
+  \end{prooftree}
+  De aanname krijgt het G\"odelgetal $d_0 = \tuple{0,
+    \Gn{!A \land !B}, 1}$. Daarna komt de !!{derivation} die eindigt
+  bij de conclusie van~$\Elim{\land}$. Haar G\"odelgetal is
+  $d_1 = \tuple{1, d_0, \Gn{!A}, 0, 2}$. Het eerste getal is~$1$
+  omdat de regel~$\Elim{\land}$ één premisse heeft. Daarna staan de
+  code van de directe sub-!!{derivation}, het G\"odelgetal van de
+  conclusie~$!A$, het getal~$0$ omdat deze stap geen aanname opheft,
+  en ten slotte~$2$, de code van de regel~$\Elim{\land}$. Het
+  G\"odelgetal van de hele !!{derivation} is dan
+  $\tuple{1, d_1, \Gn{((!A \land !B) \lif
+      !A)}, 1, 5}$; helemaal uitgeschreven:
+  \[
+  \tuple{1, \tuple{1, \tuple{0, \Gn{(!A \land !B)}, 1}, \Gn{!A}, 0, 2},
+    \Gn{((!A \land !B) \lif !A)}, 1, 5}.
+  \]
+\end{ex}
+
+\begin{explain}
+We hebben nu vastgelegd welk G\"odelgetal bij een !!{derivation} hoort. De
+volgende stap is laten zien dat we de belangrijke onderdelen en
+eigenschappen met primitief recursieve berekeningen uit die code
+kunnen halen. Sommige dingen lezen we rechtstreeks uit het tupel. Als
+$d$ het G\"odelgetal van !!a{derivation} is, geeft
+$\fn{EndFmla}(d) = (d)_{(d)_0+1}$ het G\"odelgetal van de !!{formula} onderaan.
+De functie $\fn{DischargeLabel}(d) = (d)_{(d)_0 + 2}$ geeft het label
+dat zegt welke aannamen bij de laatste stap worden opgeheven. De
+functie $\fn{LastRule}(d) = (d)_{(d)_0 + 3}$ geeft het nummer van de
+regel bij die stap. Andere tests vragen meer werk; hieronder staat hoe
+ze kunnen worden opgebouwd. We willen voor de uitspraak ``$\delta$ is
+!!a{derivation} van~$!A$ uit~$\Gamma$'' laten zien dat zij primitief
+recursief uit de G\"odelgetallen van $\delta$ en~$!A$ kan worden getest. Daarbij
+houden we de hypotheseverzameling vast en nemen we aan dat die
+verzameling primitief recursief is.
+\end{explain}
+
+\begin{prop}
+  De volgende twee controles zijn primitief recursief:
+  \begin{enumerate}
+  \item De aanname~$!A$ komt in~$\delta$ voor met label~$n$.
+  \item Iedere aanname in~$\delta$ waarop label~$n$ staat, is~$!A$.
+    Als het label positief is, kunnen we dus de aanname~$!A$ met
+    label~$n$ in~$\delta$ !!{discharge}.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  We moeten deze twee uitspraken nu als primitief recursieve tests op
+  de G\"odelgetallen van !!{formula}s en de G\"odelgetallen van
+  !!{derivation}s schrijven.
+  \begin{enumerate}
+  \item De test $\fn{Assum}(x, d, n)$ zegt dat $x$ het G\"odelgetal is van een
+    aanname in de !!{derivation} met G\"odelgetal~$d$ die label~$n$ draagt. Zo'n
+    losse aanname heeft code $\tuple{0, x, n}$. We hoeven dus alleen te
+    testen of dat G\"odelgetal bij een
+    sub-!!{derivation} van~$d$ hoort. De
+    functie $\fn{SubtreeSeq}(d)$ uit \olref[cmp][rec][tre]{sec} zet de
+    G\"odelgetallen van alle sub-!!{derivation}s van~$d$ in een rij. Die rij heeft
+    lengte hoogstens~$d$. Daarom kunnen we schrijven:
+    \[
+    \fn{Assum}(x, d, n) \defiff \bexists{i<d}{(\fn{SubtreeSeq}(d))_i =
+      \tuple{0, x, n}}.
+    \]
+  \item De test $\fn{Discharge}(x, d, n)$ zegt dat elke aanname met
+    label~$n$ in de !!{derivation} met G\"odelgetal~$d$ het
+    G\"odelgetal~$x$
+    heeft. We lopen daarvoor alle mogelijke kleinere formulecodes langs.
+    Telkens wanneer zo'n code bij een aanname met dat label hoort, moet
+    het de gekozen formulecode zijn. Dus geldt deze test precies als
+    $\bforall{y<d}{(\fn{Assum}(y, d, n) \lif y = x)}$.
+  \end{enumerate}
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:followsby}
+  De eigenschap $\fn{Correct}(d)$ is primitief recursief. Zij geldt
+  precies als de laatste stap in de !!{derivation}~$\delta$ met
+  G\"odelgetal~$d$ correct is.
+\end{prop}
+
+\begin{proof}
+  Voor elke afleidingsregel~$R$ maken we een primitief recursieve test
+  $\fn{FollowsBy}_R(d)$. De test $\fn{FollowsBy}_R(d)$ zegt precies
+  dit: $d$ is het G\"odelgetal van !!{derivation}~$\delta$, en de !!{formula}
+  onderaan in~$\delta$ volgt door de regel~$R$ correct toe te passen op
+  de sub-!!{derivation}s van~$\delta$ die direct boven de laatste stap
+  staan.
+
+  De regel~\Intro{\land} geeft een eenvoudig voorbeeld. Eindigt
+  $\delta$ met een correcte toepassing van~$\Intro{\land}$, dan ziet
+  het onderste stuk van de boom er zo uit:
+  \begin{prooftree}
+    \AxiomC{}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A$}
+    
+    \AxiomC{}
+    \RightLabel{$\delta_2$}
+    \DeduceC{$!B$}
+
+    \RightLabel{\Intro\land}
+    \BinaryInfC{$!A \land !B$}
+  \end{prooftree}
+  Het G\"odelgetal~$d$ van~$\delta$ moet dan
+  $\tuple{2, d_1, d_2, \Gn{(!A \land !B)}, 0, k}$ zijn. De eerste
+  kleinere afleiding voldoet aan $\fn{EndFmla}(d_1) = \Gn{!A}$ en de
+  tweede aan $\fn{EndFmla}(d_2) = \Gn{!B}$. Verder is $n=0$, omdat deze regel
+  geen aanname opheft, en is $k=1$, de bijbehorende regelcode. Daarmee
+  wordt de test $\fn{FollowsBy}_{\Intro\land}(d)$:
+  \begin{multline*}
+    (d)_0 = 2 \land \fn{DischargeLabel}(d) = 0 \land \fn{LastRule}(d) = 1 \land {}\\
+    \fn{EndFmla}(d) = {}\\
+    \Gn{(} \concat \fn{EndFmla}((d)_1) \concat \Gn{\land}
+    \concat \fn{EndFmla}((d)_2) \concat \Gn{)}.
+  \end{multline*}
+
+  Ook de regel~$\Intro\eq$ is eenvoudig. Hij heeft geen premissen, dus
+  $(d)_0 = 0$, net als bij een losse aanname. Hij heft geen aanname op,
+  dus $n=0$. De !!{formula}~$!A$ onderaan moet wel $\eq[t][t]$ zijn
+  voor een gesloten term~$t$. De volgende primitief recursieve test
+  controleert al die punten, inclusief de juiste regelcode:
+  \begin{multline*}
+    (d)_0 = 0 \land \fn{DischargeLabel}(d) = 0 \land
+    \fn{LastRule}(d) = 15 \land {}\\
+    \bexists{t<d}{(\fn{ClTerm}(t) \land 
+      \fn{EndFmla}(d) = {}\\
+      \Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)})}.
+  \end{multline*}
+
+  Bij $\fn{FollowsBy}_{\Intro{\lif}}(d)$ zijn er meer dingen te
+  controleren. De !!{formula} onderaan in~$\delta$ moet
+  $(!A \lif !B)$ zijn en de enige afleiding direct erboven,
+  $\delta_1$, moet eindigen in~$!B$. In de !!{derivation}~$\delta$
+  geldt bovendien het volgende. Bij een positief label~$n$ moet
+  minstens één aanname van de vorm~$!A$ met dat label voorkomen en
+  moeten alle zo gelabelde aannamen die vorm hebben. Bij label nul
+  wordt geen aanname opgeheven. De primitief recursieve test wordt
+  daarom
+  \begin{multline*}
+    (d)_0 = 1 \land \fn{LastRule}(d) = 5 \land {}\\
+    \bexists{a<d}{(\fn{EndFmla}(d) =
+      (\Gn{(} \concat a \concat \Gn{\lif}
+      \concat \fn{EndFmla}((d)_1) \concat \Gn{)}) \land {}\\
+      [\fn{DischargeLabel}(d) = 0 \lor {}\\
+      (0 < \fn{DischargeLabel}(d) \land
+      \fn{Assum}(a, (d)_1, \fn{DischargeLabel}(d)) \land {}\\
+      \fn{Discharge}(a, (d)_1, \fn{DischargeLabel}(d)))])}
+  \end{multline*}
+  Hier is $a$ het G\"odelgetal van~$!A$.
+
+  Neem nu~\Intro{\lexists}. De laatste stap in~$\delta$ is precies dan
+  correct als er een !!{formula}~$!A$, een gesloten term~$t$ en
+  !!a{variable}~$x$ zijn met de volgende twee eigenschappen. De
+  !!{formula} $\Subst{!A}{t}{x}$ is de eind-!!{formula} van de
+  afleiding~$\delta_1$ direct boven de stap, en de conclusie is
+  $\lexists[x][!A]$. De test
+  $\fn{FollowsBy}_{\Intro{\lexists}}(d)$ luidt dus:
+  \begin{multline*}
+    (d)_0 = 1 \land \fn{DischargeLabel}(d) = 0 \land
+    \fn{LastRule}(d) = 13 \land {} \\
+    \bexists{a < d}{\bexists{x<d}{\bexists{t<d}{
+          (\fn{ClTerm}(t) \land \fn{Var}(x)  \land {}}}}\\
+    \fn{Subst}(a,t,x) = \fn{EndFmla}((d)_1) \land
+    \fn{EndFmla}(d) = (\Gn{\lexists} \concat x \concat a)).
+  \end{multline*}
+
+  We voegen de tests voor alle regels nu samen. We definiëren
+  $\fn{Correct}(d)$ door
+  \begin{multline*}
+    \fn{Sent}(\fn{EndFmla}(d)) \land {}\\
+    [(\fn{LastRule}(d) = 1 \land
+    \fn{FollowsBy}_{\Intro\land}(d)) \lor \dots \lor {}\\
+    (\fn{LastRule}(d) = 16 \land \fn{FollowsBy}_{\Elim\eq}(d)) \lor {}\\
+    \bexists{n<d}{\bexists{x<d}{(d = \tuple{0, x, n})}}].
+  \end{multline*}
+  De eerste regel controleert dat de formule onderaan in~$d$ een zin
+  is. De regels in het midden behandelen de zestien mogelijke
+  afleidingsregels. De laatste regel behandelt het geval waarin $d$
+  alleen uit één aanname bestaat. De blokhaken zorgen dat de zinnentest
+  voor elk van die gevallen geldt.
+\end{proof}
+
+\begin{prob}
+  Schrijf de volgende tests uit zoals in
+  \olref[inc][art][pnd]{prop:followsby}:
+  \begin{enumerate}
+  \item $\fn{FollowsBy}_{\Elim{\lif}}(d)$,
+  \item $\fn{FollowsBy}_{\Elim{\eq}}(d)$,
+  \item $\fn{FollowsBy}_{\Elim{\lor}}(d)$,
+  \item $\fn{FollowsBy}_{\Intro{\lforall}}(d)$.
+  \end{enumerate}
+  Bij de laatste test moet u ook de eigenvariabelevoorwaarde
+  controleren. Maak dus een primitief recursieve test die nagaat of de
+  laatste stap in de !!{derivation} met G\"odelgetal~$d$ voldoet: de
+  eigenvariabele~$a$ van de $\Intro{\lforall}$-stap komt nergens voor
+  waar zij niet mag voorkomen, dus niet in de formule onderaan~$d$ en
+  niet in een aanname van~$d$ die nog openstaat. U mag daarvoor
+  het primitief recursieve predicaat $\fn{OpenAssum}$ uit
+  \olref[inc][art][pnd]{prop:openassum} gebruiken.
+\end{prob}
+
+\begin{prop}
+  \ollabel{prop:deriv}
+  De relatie $\fn{Deriv}(d)$ is primitief recursief. Zij geldt precies
+  als $d$ het G\"odelgetal van een correcte !!{derivation}~$\delta$ is.
+\end{prop}
+
+\begin{proof}
+  !!^a{derivation}~$\delta$ is correct als elke stap daarin de regel
+  goed toepast. Anders gezegd: elke kleinere afleiding in de boom moet
+  onderaan een correcte stap hebben. Daarom geldt $\fn{Deriv}(d)$
+  precies als
+  \[
+  \bforall{i<\len{\fn{SubtreeSeq}(d)}}{\fn{Correct}((\fn{SubtreeSeq}(d))_i)}
+  \]
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:openassum} De relatie $\fn{OpenAssum}(z, d)$ is
+  primitief recursief. Zij geldt precies als $z$ het G\"odelgetal is
+  van een aanname~$!A$ in de !!{derivation}~$\delta$ met
+  G\"odelgetal~$d$, en
+  minstens één voorkomen van die aanname nog niet is opgeheven.
+\end{prop}
+
+\begin{proof}
+  Een bepaald voorkomen van een aanname wordt opgeheven als het
+  label~$n$ draagt en lager in dezelfde sub-!!{derivation} van
+  $\delta$ een regel met hetzelfde positieve opheffingslabel~$n$ komt.
+  Label nul betekent juist dat een voorkomen niet is opgeheven; een
+  regel met label nul heft niets op. De formule~$!A$ is dus een
+  aanname van~$\delta$ die nog openstaat zodra minstens één voorkomen
+  ervan in~$\delta$ niet is opgeheven. We moeten daarbij naar de
+  afzonderlijke voorkomens kijken: $\delta$ kan zowel opgeheven als
+  nog openstaande voorkomens van~$!A$ bevatten.
+
+  Volg één tak van de hele afleiding naar zo'n voorkomen. Schrijf de
+  afleidingen op die u onderweg tegenkomt als
+  $\delta_0$, \dots, $\delta_k$. Daarbij is $\delta_0=\delta$ en is
+  $\delta_k$ de aanname $\Discharge{!A}{n}$ voor een zekere~$n$.
+  Iedere volgende $\delta_{i+1}$ ligt direct boven $\delta_i$. Bij
+  label nul staat de aanname per definitie nog open. Bij een positief
+  label blijft zij open als nergens op dit pad een $\delta_i$ eindigt
+  met een stap met opheffingslabel~$n$. Dan is $!A$ een nog openstaande
+  aanname van~$\delta$.
+
+  De functie $\fn{SubtreeSeq}(d)$ zet de G\"odelgetallen van alle
+  sub-!!{derivation}s van~$\delta$ in één rij. Een rij G\"odelgetallen
+  langs een pad door~$\delta$ komt in die grote rij in dezelfde
+  volgorde terug. We
+  noemen zo'n kortere rij een deelrij en schrijven daarvoor
+  $\fn{Subseq}(s,s')$. De test kiest een even lange rij van geldige,
+  strikt stijgende indexen. Bij elke gekozen index moeten de elementen
+  van de twee rijen gelijk zijn:
+  $
+    \fn{Subseq}(s,s') \defiff
+    \bexists{u<\fn{sequenceBound}(\len{s'},\len{s}+1)+1}{(
+      \len{u}=\len{s} \land
+    \bforall{i<\len{s}}{((u)_i<\len{s'} \land
+      (s)_i=(s')_{(u)_i})} \land
+    \bforall{i<(\len{s}\tsub 1)}{(u)_i<(u)_{i+1}})}.
+  $
+  We hebben ook een test nodig voor één stap omhoog in de boom. De
+  eerste plaats van een afleidingscode bevat het aantal directe
+  subafleidingen; hun codes staan op de daaropvolgende plaatsen.
+  Daarom geldt $\fn{Subderiv}(d, d')$ precies als
+  $\bexists{j<(d')_0}{d = (d')_{j+1}}$. Een pad bevat nooit meer
+  elementen dan het getal dat de hele afleiding codeert; ook elke code
+  op het pad is hoogstens dat getal. De standaardgrens voor gecodeerde
+  rijen geeft dus een primitief recursieve grens voor de hele padrij.
+  Nu kunnen we
+  $\fn{OpenAssum}(z, d)$ schrijven als
+  \begin{multline*}
+    \bexists{s<\fn{sequenceBound}(d,d)+1}{(
+      \fn{Subseq}(s, \fn{SubtreeSeq}(d))
+      \land (s)_0 = d \land {} \\
+    \bexists{n<d}{((s)_{\len{s} \tsub 1} = \tuple{0, z, n} \land {}\\
+      \bforall{i<(\len{s} \tsub 1)}{
+        \fn{Subderiv}((s)_{i+1}, (s)_i)} \land {}\\
+      [n=0 \lor (0<n \land
+      \bforall{i<(\len{s} \tsub 1)}{
+        \fn{DischargeLabel}((s)_i) \neq n})])})}.
+  \end{multline*}
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:prf-prim-rec}
+  Stel dat $\Gamma$ een primitief recursieve verzameling zinnen is.
+  Dan is de volgende relatie primitief recursief:
+  $\Prf[\Gamma](x, y)$ zegt dat $x$ de code is van
+  !!a{derivation}~$\delta$ van~$!A$, dat alle nog openstaande aannamen
+  in~$\Gamma$ zitten, en dat $y$ het G\"odelgetal van~$!A$ is.
+\end{prop}
+
+\begin{proof}
+  Laat ``$y \in \Gamma$'' worden gegeven door het primitief recursieve
+  predicaat~$R_\Gamma(y)$. De test $\Prf[\Gamma](x, y)$ moet dan precies drie
+  dingen vastleggen: $y$ is het G\"odelgetal van een zin~$!A$; $x$ codeert een
+  natuurlijke-deductie-!!{derivation} met~$!A$ onderaan; en elke
+  aanname die daarin nog openstaat, hoort bij~$\Gamma$. We laten zien
+  dat dit één primitief recursieve test is.
+
+  Volgens \olref{prop:deriv} is de eigenschap $\fn{Deriv}(x)$
+  primitief recursief. Zij geldt precies als $x$ het G\"odelgetal is van een
+  correcte natuurlijke-deductie-!!{derivation}~$\delta$. Daarom kunnen
+  we $\Prf[\Gamma](x, y)$ definiëren door
+  \begin{align*}
+    & \fn{Deriv}(x) \land \fn{EndFmla}(x) = y \land {} \\
+    & \bforall{z < x}{(\fn{OpenAssum}(z, x) \lif R_\Gamma(z))}.
+  \end{align*}
+\end{proof}
+
+\end{document}

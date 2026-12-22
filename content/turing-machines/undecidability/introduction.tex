@@ -1,0 +1,103 @@
+% Part: turing-machines 
+% Chapter: undecidability
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{tur}{und}{int} 
+\olsection{Inleiding}
+
+Op het eerste gezicht lijkt het duidelijk dat we niet alle functies
+kunnen berekenen. Dat geldt zelfs als we alleen kijken naar functies
+met natuurlijke getallen als invoer en als uitkomst. Er zijn er gewoon
+te veel en hun gedrag kan veel te ingewikkeld zijn. Denk bijvoorbeeld
+aan functies die afhangen van het verval van radioactieve deeltjes of
+van ander chaotisch of toevallig gedrag. Kies een moment waarop we
+beginnen en tel vanaf dan stukken van één seconde. We noemen $f(n)$ het
+aantal deeltjes in het heelal dat vervalt in het $n$-de stuk van één
+seconde daarna. Dit lijkt een functie die we nooit zullen kunnen
+berekenen.
+
+Maar geen manier kunnen bedenken om zo'n functie te berekenen is nog
+geen bewijs dat de functie niet berekenbaar is. Zelfs een functie die
+hopeloos ingewikkeld lijkt, kan wiskundig gezien toch berekenbaar zijn.
+Stel bijvoorbeeld dat het heelal maar eindig lang bestaat. Volgens
+sommige kosmologische theorieën trekt het heelal ooit, in de zeer verre
+toekomst, samen tot één punt. Vanaf dat eerste moment zijn er dan maar
+eindig veel seconden---ook al zijn het er ongelooflijk veel---waarvoor
+$f(n)$ een waarde heeft. Een functie die maar bij eindig veel invoeren
+een uitkomst heeft, kun je altijd berekenen. Je kunt alle uitkomsten in
+één grote tabel zetten. Je kunt die tabel ook vastleggen in één enorm
+transitiediagram van een turingmachine.
+
+Vaak willen we met een functie een ja/nee-vraag beantwoorden. Een
+voorbeeld is de vraag: ``Is $n$ een priemgetal?'' De functie die bij
+deze vraag hoort, is
+\[
+\fn{isprime}(n) = \begin{cases}
+  1 & \text{als $n$ een priemgetal is}\\
+  0 & \text{anders.}
+  \end{cases}
+\]
+We noemen een ja/nee-vraag \emph{effectief beslisbaar} als de
+bijbehorende $1/0$-functie effectief berekenbaar is. Dat betekent dat er
+een vaste reeks stappen bestaat die je echt kunt uitvoeren. Bij iedere
+invoer geven die stappen de juiste van de twee waarden.
+
+Hoe bewijs je wiskundig dat sommige functies niet effectief te
+berekenen zijn of dat sommige problemen niet effectief te beslissen
+zijn? Daarvoor moet je eerst één precies rekenmodel kiezen. Vervolgens
+laat je zien dat dit model bepaalde functies niet kan berekenen of
+bepaalde problemen niet kan beslissen. Voor turingmachines kunnen we
+bijvoorbeeld bewijzen dat ze niet alle functies kunnen berekenen en
+niet alle problemen kunnen beslissen. Tot zover kennen we alleen de
+grenzen van dat ene model. De these van Church en Turing geeft de
+grotere conclusie. Als turingmachines niet alle functies kunnen
+berekenen, kan ook geen vaste reeks stappen die je echt kunt uitvoeren
+alle functies berekenen.
+
+Om te bewijzen dat zoiets niet kan, geven we iedere turingmachine een
+nummer. We kiezen daarvoor één vaste manier om turingmachines en hun
+programma's op te schrijven. Daarna zetten we ze systematisch in een
+lijst. Nu kunnen we de aantallen vergelijken. De verzameling functies
+van $\Nat$ naar~$\Nat$ is !!{nonenumerable}: je kunt al die functies
+niet in één lijst zetten. Dat geldt zelfs voor de functies van $\Nat$
+naar $\{0, 1\}$. Alle turingmachines kun je wel in zo'n lijst zetten.
+Daarom is de verzameling functies die een turingmachine kan berekenen
+slechts !!{denumerable}. Zij is oneindig, maar je kunt de functies wel
+één voor één in een rij zetten. Er bestaan dus functies die geen enkele
+turingmachine kan berekenen.
+
+We kunnen ook één \emph{concrete} functie of één concreet probleem aanwijzen
+en bewijzen dat die functie niet berekenbaar of dat probleem
+onbeslisbaar is. Eén zo'n probleem is het \emph{stopprobleem}. Je kunt een
+turingmachine volledig beschrijven met een eindige lijst instructies.
+Zo'n beschrijving heet een turingmachineprogramma. Een andere
+turingmachine kan dat programma als invoer krijgen. Een turingmachine
+kan dus vragen over een andere turingmachine beantwoorden. Eén vraag is
+bijzonder interessant: ``Stopt de gegeven turingmachine uiteindelijk
+als je haar met invoer~$n$ start?'' Het zou handig zijn als een
+turingmachine dit kon beslissen. Zie haar als een controleur die kijkt
+of andere turingmachines niet eindeloos dezelfde stappen blijven
+herhalen. Maar Turing bewees dat zo'n controleur niet kan bestaan.
+Precies gezegd: zo'n machine zou als invoer een beschrijving van een
+turingmachine~$M$ en een getal~$n$ krijgen. Die machine zou altijd
+stoppen. Met uitvoer $1$ of $0$ zou zij juist aangeven of $M$ op
+invoer~$n$ zou stoppen. Geen enkele turingmachine kan dat.
+
+Als we eenmaal één concreet onbeslisbaar probleem kennen, kunnen we
+daarmee bewijzen dat ook andere problemen onbeslisbaar zijn. Een
+beroemd voorbeeld is de vraag: ``Is de eerste-orde-!!{formula}~$!A$
+geldig?'' Een machine die deze vraag altijd beslist, zou een
+eerste-orde-!!{formula}~$!A$ als invoer krijgen. Zij zou altijd stoppen.
+Met uitvoer $1$ of $0$ zou zij juist aangeven of $!A$ geldig is. Geen
+enkele turingmachine kan dat. Vroeger zocht men naar een vaste werkwijze
+die dit probleem altijd juist zou oplossen. Dat noemde men gewoon
+``het'' beslissingsprobleem. Daarom zeggen we dat het
+beslissingsprobleem geen oplossing heeft. Turing en Church bewezen dit
+onafhankelijk van elkaar en ongeveer tegelijk. Het resultaat heet
+daarom ook de stelling van Church en Turing.
+
+\end{document}

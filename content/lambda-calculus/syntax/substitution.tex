@@ -1,0 +1,215 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{lam}{syn}{sub}
+\olsection{Een vrije variabele vervangen (substitutie)}
+
+\begin{explain}
+Een vrije variabele krijgt haar waarde via de omgeving. Soms willen we
+op die plek meteen een concrete lambda-term invullen. We kunnen de
+variabele $f$ in $\lambd[x][f x]$ vervangen door een bepaalde term,
+bijvoorbeeld de identiteitsfunctie $\lambd[y][y]$. Dan krijgen
+we $\lambd[x][(\lambd[y][y]) x]$. Zo'n vervanging van vrije
+variabelen door lambda-termen heet \emph{substitutie}.
+\end{explain}
+
+\begin{defn}[De regels voor substitutie] \ollabel{defn:substitution}
+  We willen term $N$ invullen voor variabele $x$ in term $M$. Dat
+  schrijven we als $\Subst{M}{N}{x}$. De volgende regels lopen door de
+  opbouw van de term heen:
+  \begin{enumerate}
+    \item Is de term precies de te vervangen variabele, dan gebruik je:
+      $\Subst{x}{N}{x} = N$. \ollabel{defn:substitution-1}
+    \item Een andere variabele blijft staan:
+      $\Subst{y}{N}{x}  = y$ als $x \neq y$.
+      \ollabel{defn:substitution-2}
+    \item Bij een applicatie doen we de vervanging in beide delen:
+      $\Subst{PQ}{N}{x}  = (\Subst{P}{N}{x}) (\Subst{Q}{N}{x})$.
+      \ollabel{def:substitution-3}
+    \item Bij een lambda zijn er twee gevallen waarin de uitkomst
+      vastligt:
+      $\Subst{(\lambd[y][P])}{N}{x} =
+      \lambd[y][\Subst{P}{N}{x}],\quad
+      \Subst{(\lambd[x][P])}{N}{x} = \lambd[x][P]$.
+      De eerste regel mag je gebruiken als $x \neq y$ en
+      $y \notin \FV{N}$. De tweede regel zegt: bindt de lambda zelf de
+      variabele die je wilt vervangen, dan laat je die hele
+      abstractie staan. In alle andere gevallen is deze substitutie
+      ongedefinieerd.
+      \ollabel{defn:substitution-4}
+  \end{enumerate}
+\end{defn}
+
+\begin{explain}
+In het eerste lambdageval van
+\olref{defn:substitution}\olref{defn:substitution-4} staat $x
+\neq y$. We vervangen namelijk alleen vrije voorkomens van $x$ in
+$M$ door $N$. Bindt de lambda zelf al die letter, dan stoppen we
+    daar: die voorkomens zijn \emph{gebonden}, niet vrij. Daarom mag
+$\Subst{\lambd[x][x]}{y}{x}$ niet $\lambd[x][y]$ worden. De uitkomst
+is gewoon $\lambd[x][x]$.
+
+Er is nog een tweede gevaar. Als we $N$ voor~$x$ invullen in
+$\lambd[y][P]$, moet $y \notin \FV{N}$ gelden. Anders kan een vrije
+variabele uit de ingevoegde term per ongeluk gebonden raken. Probeer
+bijvoorbeeld $y$ voor $x$ in $\lambd[y][x]$ in te vullen. De notatie
+daarvoor is $\Subst{\lambd[y][x]}{y}{x}$. Rechtstreeks invullen zou
+$\lambd[y][y]$ geven. Dat is de functie die haar invoer meteen
+teruggeeft. Maar $\lambd[y][x]$ is een functie die steeds de term~$x$
+teruggeeft, of de waarde waarnaar $x$ verwijst. Na de vervanging willen
+we dus een functie die haar invoer negeert en de waarde van
+omgevingsvariabele~$y$ teruggeeft. Daarvoor moeten we eerst de gebonden
+variabele~$y$ een andere, nog ongebruikte naam geven.
+\end{explain}
+
+\begin{prob}
+  Reken de volgende substituties uit:
+  \begin{enumerate}
+  \item $\Subst{\lambd[y][x(\lambd[w][vwx])]}{(uv)}{x}$
+  \item $\Subst{\lambd[y][x(\lambd[x][x])]}{(\lambd[y][xy])}{x}$
+  \item $\Subst{y(\lambd[v][xv])}{(\lambd[y][vy])}{x}$
+  \end{enumerate}
+\end{prob}
+
+\begin{thm} \ollabel{thm:notinfv}
+  Als $x \notin \FV{M}$, komt die variabele niet vrij voor in de term. Vervangen
+  verandert de verzameling vrije variabelen dan niet:
+  $\FV{\Subst{M}{N}{x}} = \FV{M}$, zolang de substitutie links
+  gedefinieerd is.
+\end{thm}
+
+\begin{proof}
+  We gebruiken structurele inductie: we kijken hoe $M$ is opgebouwd.
+  \begin{enumerate}
+  \item Is $M$ één variabele, dan blijft dit geval als oefening.
+  \item Heeft $M$ de vorm $(PQ)$, dan blijft ook dit geval als
+    oefening.
+  \item Heeft $M$ de vorm $\lambd[y][P]$? Bindt deze lambda dezelfde
+    variabele die we willen vervangen, dan laat de tweede lambdaregel
+    de term staan. De conclusie volgt dan meteen. Bekijk nu het andere
+    geval. Omdat $\Subst{\lambd[y][P]}{N}{x}$ gedefinieerd is, is de
+    uitkomst $\lambd[y][\Subst{P}{N}{x}]$. Ook
+    $\Subst{P}{N}{x}$ is dus gedefinieerd. Verder geldt $x \neq y$ en
+    $x \notin \FV{P}$. Nu rekenen we de vrije variabelen regel voor
+    regel uit:
+    \begin{multline*}
+      \FV{\Subst{\lambd[y][P]}{N}{x}} = \\
+    \begin{aligned}
+      & = \FV{\lambd[y][\Subst{P}{N}{x}]} &&
+      \text{volgens \olref{defn:substitution-4}}\\
+      & = \FV{\Subst{P}{N}{x}} \setminus \{y\} &&
+      \text{volgens \olref[fv]{def:fv}\olref[fv]{def:fv2}}\\
+      & = \FV{P} \setminus \{y\} && \text{volgens de inductiehypothese} \\
+      & = \FV{\lambd[y][P]} &&
+      \text{volgens \olref[fv]{def:fv}\olref[fv]{def:fv2}}
+    \end{aligned}
+    \end{multline*}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Maak het bewijs van \olref[lam][syn][sub]{thm:notinfv} af.
+\end{prob}
+
+\begin{thm} \ollabel{thm:infv}
+  Als $x \in \FV{M}$, komt die variabele wel vrij voor in de term. Na
+  de vervanging verdwijnt zij uit de oude verzameling en komen de vrije
+  variabelen van de ingevoegde term erbij:
+  $\FV{\Subst{M}{N}{x}} = (\FV{M} \setminus
+  \{x\}) \cup \FV{N}$, zolang de linkerkant gedefinieerd is.
+\end{thm}
+
+\begin{proof}
+  We gebruiken weer structurele inductie over de opbouw van $M$.
+  \begin{enumerate}
+  \item Is $M$ één variabele, dan blijft dit geval als oefening.
+  \item Heeft $M$ de vorm $PQ$? Omdat
+    $\Subst{(PQ)}{N}{x}$ gedefinieerd is, moet de uitkomst
+    $(\Subst{P}{N}{x})(\Subst{Q}{N}{x})$ zijn. De substitutie in elk
+    deel is dus gedefinieerd. Uit $x \in \FV{PQ}$ volgt dat
+    $x \in \FV{P}$ of $x \in \FV{Q}$, of allebei. Werk de rest zelf
+    uit.
+  \item Heeft $M$ de vorm $\lambd[y][P]$? Omdat
+    $\Subst{\lambd[y][P]}{N}{x}$ gedefinieerd is, is de uitkomst
+    $\lambd[y][\Subst{P}{N}{x}]$. Daarbij is
+    $\Subst{P}{N}{x}$ gedefinieerd, geldt $x \neq y$ en geldt
+    $y \notin \FV{N}$. Uit $x \in \FV{\lambd[y][P]}$ volgt bovendien
+    $x \in \FV{P}$. Daarom:
+    \begin{multline*}
+      \FV{\Subst{(\lambd[y][P])}{N}{x}} = \\
+      \begin{aligned}
+      & = \FV{\lambd[y][\Subst{P}{N}{x}]} \\
+      & = \FV{\Subst{P}{N}{x}} \setminus \{y\} \\
+      & = ((\FV{P} \setminus \{x\}) \cup \FV{N}) \setminus \{y\}
+       && \text{volgens de inductiehypothese} \\
+      & = (\FV{P} \setminus \{x, y\}) \cup \FV{N}
+       && y \notin \FV{N} \\
+      & = (\FV{\lambd[y][P]} \setminus \{x\}) \cup \FV{N}
+      \end{aligned}
+      \end{multline*}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Maak het bewijs van \olref[lam][syn][sub]{thm:infv} af.
+\end{prob}
+
+\begin{thm}\ollabel{thm:clr}
+  Na de vervanging geldt $x \notin \FV{\Subst{M}{N}{x}}$, zolang de
+  substitutie gedefinieerd is en $x \notin \FV{N}$.
+\end{thm}
+
+\begin{proof}
+  Oefening.
+\end{proof}
+
+\begin{prob}
+  Bewijs \olref[lam][syn][sub]{thm:clr}.
+\end{prob}
+
+
+\begin{thm}\ollabel{thm:inv}
+  Neem eerst de gedefinieerde substitutie $\Subst{M}{y}{x}$. Als ook
+  de terugsubstitutie gedefinieerd is en $y \notin \FV{M}$, krijgen we
+  de oorspronkelijke term terug:
+  $\Subst{\Subst{M}{y}{x}}{x}{y} = M$.
+\end{thm}
+
+\begin{proof}
+  We gebruiken structurele inductie over de manier waarop $M$ is
+  opgebouwd.
+  \begin{enumerate}
+  \item Is $M$ één variabele $z$, dan blijft dit geval als oefening.
+  \item Heeft $M$ de vorm $(PQ)$, dan:
+    \begin{align*}
+      \Subst{\Subst{(PQ)}{y}{x}}{x}{y}
+      &=\Subst{((\Subst{P}{y}{x})(\Subst{Q}{y}{x}))}{x}{y} \\
+      &= (\Subst{\Subst{P}{y}{x}}{x}{y})(\Subst{\Subst{Q}{y}{x}}{x}{y}) \\
+      &= (PQ) \text{ volgens de inductiehypothese}
+    \end{align*}
+  \item Heeft $M$ de vorm $\lambd[z][N]$? Omdat
+    $\Subst{\lambd[z][N]}{y}{x}$ en de daaropvolgende
+    terugsubstitutie beide gedefinieerd zijn, geldt
+    $z \neq x \text{ en } z \neq y$. De terug te vervangen variabele
+    komt ook niet vrij voor in het lichaam. We mogen de
+    inductiehypothese dus op dat lichaam toepassen. Nu passen we de
+    twee substitutieregels na elkaar toe:
+    \begin{align*}
+      \Subst{\Subst{(\lambd[z][N])}{y}{x}}{x}{y}\\
+      & = \Subst{(\lambd[z][\Subst{N}{y}{x}])}{x}{y} \\
+      & = \lambd[z][\Subst{\Subst{N}{y}{x}}{x}{y}] \\
+      &= \lambd[z][N] \text{ volgens de inductiehypothese}
+    \end{align*}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Maak het bewijs van \olref[lam][syn][sub]{thm:inv} af.
+\end{prob}
+
+\end{document}

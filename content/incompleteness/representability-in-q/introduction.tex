@@ -1,0 +1,142 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{inc}{req}{int}
+\olsection{Inleiding}
+
+De onvolledigheidsstellingen gelden voor theorieën waarin we
+eenvoudige feiten over berekenbare functies kunnen opschrijven en
+bewijzen. We bekijken een heel sobere theorie die ``$\Th{Q}$'' heet.
+Naar Raphael Robinson wordt zij soms ook ``Robinsons $Q$'' genoemd. We
+leggen uit wat het precies betekent om een functie in $\Th{Q}$ te
+\emph{representeren}. Daarna bewijzen we het volgende:
+\begin{quote}
+  Een functie is in $\Th{Q}$ representeerbaar precies dan als zij
+  berekenbaar is.
+\end{quote}
+Zo krijgen we een nieuwe precieze manier om vast te leggen welke
+functies berekenbaar zijn. We gebruiken het resultaat ook voor de
+verzameling $\Setabs{!A}{\Th{Q} \Proves !A}$. Er bestaat geen
+algoritme dat voor elke zin altijd kan beslissen of die zin in
+deze verzameling zit. Dat tonen we aan door elk geval van het
+stopprobleem om te zetten in zo'n vraag over~$\Th{Q}$. Aan het eind
+hebben we nog veel sterkere resultaten bewezen.
+
+$\Th{Q}$ gebruikt de taal van de rekenkunde. De volgende acht zinnen
+zijn haar axioma's. We gebruiken ze samen met de andere axioma's en
+regels van de eerste-ordelogica met !!{identity}:
+\begin{align*}
+& \lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]] \tag{$!Q_1$}\\
+& \lforall[x][\eq/[\Obj 0][x']] \tag{$!Q_2$}\\
+& \lforall[x][(\eq[x][\Obj 0] \lor \lexists[y][\eq[x][y']])] \tag{$!Q_3$}\\
+& \lforall[x][\eq[(x + \Obj 0)][x]] \tag{$!Q_4$}\\
+& \lforall[x][\lforall[y][\eq[(x + y')][(x + y)']]] \tag{$!Q_5$}\\
+& \lforall[x][\eq[(x \times \Obj 0)][\Obj 0]] \tag{$!Q_6$}\\
+& \lforall[x][\lforall[y][\eq[(x \times y')][((x \times y) + x)]]] \tag{$!Q_7$}\\
+& \lforall[x][\lforall[y][(x < y \liff \lexists[z][\eq[(z' + x)][y]])]] \tag{$!Q_8$}
+\end{align*}
+Bij elk natuurlijk getal $n$ kiezen we één vaste term, het nummer
+$\num{n}$. Dat is de term $\Obj{0}^{\prime\prime\ldots\prime}$ met in
+totaal $n$ accenttekens. Bij nul bestaat $\num{0}$ dus alleen uit de
+!!{constant}~$\Obj{0}$. Verder is $\num{1}$ de term $\Obj{0}'$, is
+$\num{2}$ de term $\Obj{0}''$, enzovoort.
+
+$\Th{Q}$ is een \emph{bijzonder} zwakke theorie van de rekenkunde. Je
+kunt er zelfs eenvoudige feiten als $\lforall[x][\eq/[x][x']]$ en
+$\lforall[x][\lforall[y][(x + y) = (y + x)]]$ niet mee bewijzen.
+\emph{Juist} die zwakte maakt $\Th{Q}$ zo interessant. De theorie is namelijk
+maar net sterk genoeg om de onvolledigheidsstelling te laten gelden.
+Ook heeft $\Th{Q}$ maar \emph{eindig veel} axioma's.
+
+$\Th{Q}$ heeft een sterkere variant, de
+\emph{Peano-rekenkunde}~$\Th{PA}$. Je krijgt haar door aan~$\Th{Q}$
+het volgende inductieschema toe te voegen:
+\[
+(!A(\Obj 0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif \lforall[x][!A(x)]
+\]
+Hier mag $!A(x)$ elke formule zijn. Het schema is een vast patroon dat
+voor elke ingevulde formule een axioma oplevert. Staan er in $!A(x)$
+behalve $x$ nog andere vrije !!{variable}s, dan zetten we vooraan voor
+elk daarvan een universele kwantor. Zo bindt het axioma alle
+variabelen en is het !!a{sentence}. Als in $!A(x,y)$ bijvoorbeeld ook
+de !!{variable}~$y$ vrij voorkomt, krijgen we dit exemplaar:
+\[
+\lforall[y][((!A(\Obj 0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif
+  \lforall[x][!A(x)])]
+\]
+Met de axioma's uit dit schema kan $\Th{PA}$ veel meer bewijzen dan
+$\Th{Q}$. Het kost zelfs behoorlijk veel werk om ``natuurlijke''
+uitspraken over de natuurlijke getallen te vinden die de
+Peano-rekenkunde niet kan bewijzen!{}
+
+\begin{defn}
+\ollabel{defn:representable-fn}
+  Neem een functie $f(x_0,\ldots,x_k)$ die natuurlijke getallen als
+  invoer krijgt en een natuurlijk getal als uitkomst geeft. Deze
+  functie heet {\em in $\Th{Q}$ representeerbaar} als er een formule
+  $!A_f(x_0,\dots,x_k,y)$ bestaat waarvoor het volgende geldt. Als
+  $f(n_0,\dots,n_k) = m$, dan kan $\Th{Q}$ beide onderstaande zinnen
+  bewijzen. De eerste zegt dat de formule de juiste uitkomst
+  accepteert. De tweede zegt dat zij geen andere uitkomst kan
+  accepteren:
+\begin{enumerate}
+\item\ollabel{defn:rep:a} $!A_f(\num{n_0}, \dots, \num{n_k}, \num{m})$
+\item\ollabel{defn:rep:b} $\lforall[y][(!A_f(\num{n_0}, \dots,
+\num{n_k}, y) \lif \num{m} = y)]$.
+\end{enumerate}
+\end{defn}
+
+We kunnen precies dezelfde eis in één formule opschrijven. De vorige
+definitie is gelijkwaardig met de eis dat $\Th{Q}$
+$\lforall[y][(!A_f(\num{n_0}, \dots, \num{n_k}, y) \liff
+\eq[y][\num{m}])]$ bewijst.
+
+\begin{thm}
+\ollabel{thm:representable-iff-comp}
+Een functie is in $\Th{Q}$ representeerbaar precies dan als zij
+berekenbaar is.
+\end{thm}
+
+Het bewijs moet twee kanten aantonen. Eerst gaan we van links naar
+rechts: een representeerbare functie is berekenbaar. Zodra we
+syntactische uitdrukkingen met getallen hebben gecodeerd, is die kant
+vrij eenvoudig. De andere kant kost meer werk: elke berekenbare functie
+moet in~$\Th{Q}$ representeerbaar zijn.
+Voor die tweede kant gebruiken we ``algemeen recursief'' als precieze
+betekenis van ``berekenbaar''. Een algemeen recursieve functie wordt
+stap voor stap opgebouwd. We beginnen met de nulfunctie~$\Zero$, de
+opvolgerfunctie~$\Succ$ en de projectiefuncties~$\Proj{n}{i}$, die uit
+een rij invoerwaarden één gekozen waarde teruggeven. Daarna mogen we
+drie bewerkingen gebruiken: samenstelling, primitieve recursie en
+onbegrensd zoeken bij reguliere functies. Bij zo'n reguliere functie
+vindt het zoeken altijd een nul en levert het dus een uitkomst op.
+Het bewijs kan daarom ook in stappen worden opgebouwd. Eerst tonen we
+aan dat de basisfuncties in~$\Th{Q}$ representeerbaar zijn. Daarna
+tonen we aan dat samenstelling, primitieve recursie en dit onbegrensde
+zoeken representeerbare functies weer in representeerbare functies
+omzetten. Dit heet ``gesloten zijn onder'' die bewerkingen. Elke
+algemeen recursieve functie is uit precies deze bouwstenen gemaakt en
+is dan dus representeerbaar.
+
+Eén van die stappen blijkt moeilijk: aantonen dat primitieve recursie
+de klasse van representeerbare functies niet verlaat. We omzeilen die
+stap door eerst te bewijzen dat we primitieve recursie kunnen missen.
+Elke algemeen recursieve functie kan namelijk uit basisfuncties worden
+opgebouwd met alleen samenstelling en onbegrensd zoeken bij reguliere
+functies. Eén specifieke zoekbewerking kan het werk van primitieve
+recursie overnemen.
+Daarvoor moeten we wel drie functies aan de lijst met basisfuncties
+toevoegen: optelling, vermenigvuldiging en de karakteristieke functie
+van de gelijkheidsrelatie~$\Char{=}$. Die laatste functie geeft aan of
+twee invoerwaarden gelijk zijn. Nu hoeven we nog maar twee dingen te
+bewijzen. Al \emph{deze} basisfuncties moeten in~$\Th{Q}$
+representeerbaar zijn, en samenstelling en onbegrensd zoeken bij
+reguliere functies moeten de representeerbaarheid bewaren. Daarmee
+volgt de stelling.
+
+\end{document}

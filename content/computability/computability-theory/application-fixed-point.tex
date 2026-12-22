@@ -1,0 +1,74 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: applications-fixed-point
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{cmp}{thy}{apf}
+\olsection{De recursiestelling gebruiken}
+
+Met de recursiestelling kunnen we een partiële berekenbare functie
+maken die haar eigen index gebruikt. We kunnen bijvoorbeeld een index
+$e$ vinden waarvoor bij elke $y$ geldt:
+\[
+\cfind{e}(y) = e + y.
+\]
+Met hetzelfde bewijs kun je ook een programma in Java of C++ ontwerpen
+dat zijn eigen tekst afdrukt.
+
+Voor elke $e$ noemen we het domein de verzameling $W_e$; dit is het
+domein van $\cfind{e}$. Dat domein bestaat uit alle invoeren waarop programma e een uitkomst
+geeft. De rij $W_0$, $W_1$, $W_2$,~\dots bevat elke berekenbaar
+opsombare verzameling. Sommige daarvan zijn zelfs berekenbaar. Nu kunnen
+we het volgende vragen. Kan een algoritme een getal $x$ aannemen en, als
+$W_x$ berekenbaar is, een index teruggeven van de karakteristieke
+functie van die verzameling? Zo'n functie vertelt bij elke invoer of die
+wel of niet tot de verzameling behoort. Het antwoord is nee.
+
+\begin{thm}
+Er bestaat geen partiële berekenbare functie $f$ met deze eigenschap:
+als $W_e$ berekenbaar is, heeft $f(e)$ een uitkomst en is
+$\cfind{f(e)}$ de karakteristieke functie van die verzameling.
+\end{thm}
+
+\begin{proof}
+Neem welke partiële berekenbare functie $f$ dan ook. We bouwen een
+$e$ waarvoor $W_e$ berekenbaar is, terwijl $\cfind{f(e)}$ niet de
+karakteristieke functie ervan is. Met de recursiestelling vinden we een
+index $e$ waarvoor
+\[
+\cfind{e}(y) \simeq
+\begin{cases}
+0 & \text{als $y=0$ en $\cfind{f(e)}(0) \fdefined = 0$} \\
+\text{ongedefinieerd} & \text{anders.}
+\end{cases}
+\]
+Deze index $e$ krijgen we door de recursiestelling toe te passen op de
+volgende functie:
+\[
+g(x,y) \simeq
+\begin{cases}
+0 & \text{als $y=0$ en $\cfind{f(x)}(0) \fdefined = 0$} \\
+\text{ongedefinieerd} & \text{anders.}
+\end{cases}
+\]
+Waarom is $g$ partieel berekenbaar? Op invoer $x$ en $y$ kijkt het
+algoritme eerst of $y$ gelijk is aan~$0$. Zo ja, dan probeert het
+$f(x)$ te berekenen. Daarna gebruikt het de universele machine om
+$\cfind{f(x)}(0)$ te berekenen. Stopt die laatste berekening met uitkomst
+$0$, dan geeft het algoritme~$0$ terug. In alle andere gevallen stopt
+het niet. Dat geldt dus ook als de poging om de partiële functie te
+berekenen zelf niet stopt.
+
+Er zijn nu twee gevallen. Als $\cfind{f(e)}(0)$ gedefinieerd en gelijk
+aan $0$ is, dan is $\cfind{e}(y)$ precies gedefinieerd wanneer $y$
+gelijk is aan $0$. Dus $W_e = \{ 0 \}$. Als $\cfind{f(e)}(0)$ geen
+uitkomst heeft, of wel een uitkomst heeft maar die niet gelijk is aan
+$0$, dan is $W_e = \emptyset$. In beide gevallen is $\cfind{f(e)}$
+niet de karakteristieke functie van~$W_e$: bij invoer $0$ geeft zij het
+verkeerde antwoord of helemaal geen antwoord.
+\end{proof}
+
+\end{document}

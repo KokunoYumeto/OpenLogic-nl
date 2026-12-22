@@ -1,0 +1,62 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: lambda-definability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{lam}{int}{rep}
+\olsection{Functies op natuurlijke getallen: \usetoken{S}{lambda definable}}
+
+Hoe kan de lambda-calculus als rekenmodel werken? Die vraag wordt pas
+duidelijk als we weten hoe natuurlijke getallen er in deze taal uitzien.
+We moeten ieder natuurlijk getal dus op een vaste manier weergeven. De
+volgende manier werkt verrassend goed.
+
+\begin{defn}
+Neem een natuurlijk getal~$n$. Het bijbehorende \emph{Church-getal}
+$\num{n}$ is de lambda-term $\lambd[x][\lambd[y][(x(x(x(\dots
+x(y)))))]]$. Daarin wordt precies $n$ keer de letter~$x$ gebruikt.
+\end{defn}
+
+De termen $\num{n}$ werken als herhaalopdrachten. Neem de invoer~$f$.
+De term $\num{n}$ geeft dan de functie terug die iedere invoer~$y$
+koppelt aan $f^n(y)$. Dezelfde handeling wordt dus zo vaak herhaald als
+het getal aangeeft. Elk Church-getal is al normaal: er is geen volgende
+reductiestap mogelijk. Nu kunnen we zeggen wanneer een lambda-term een
+functie met natuurlijke getallen als invoer en uitkomst ``berekent''.
+
+\begin{defn}
+Neem de partiële functie $f(x_0, \dots, x_{k-1})$ met $k$ invoeren. De
+invoeren komen uit $\Nat$ en iedere mogelijke uitkomst komt ook uit
+$\Nat$. Wanneer noemen we een $\lambd$-term~$F$ een term die de
+functie~$f$ \emph{!!{lambda define}s}? Dat is dan en slechts dan het
+geval als voor iedere rij natuurlijke getallen $n_0$, \dots,~$n_{k-1}$
+de twee voorwaarden hieronder gelden. De eerste voorwaarde is deze
+reductie:
+\[
+F\, \num{n_0}\, \num{n_1} \dots \num{n_{k-1}} \red \num{f(n_0, n_1, \dots,
+  n_{k-1})}
+\]
+Deze reductie geldt wanneer $f(n_0, \dots, n_{k-1})$ gedefinieerd is. De
+formule zegt dan het volgende. Geef de lambda-term achter elkaar de
+Church-getallen van de invoeren. De hele term reduceert tot het
+Church-getal van de uitkomst. Is de functiewaarde niet gedefinieerd, dan
+heeft $F \num{n_0}\, \num{n_1} \dots \num{n_{k-1}}$ geen normaalvorm.
+\end{defn}
+
+\begin{thm}
+\ollabel{thm:lambda-def}
+Een functie $f$ is dan en slechts dan partieel berekenbaar als zij door
+een lambda-term !!{lambda defined} is. De twee soorten functies zijn dus
+precies dezelfde.
+\end{thm}
+
+\begin{explain}
+Deze stelling is opvallend. De lambda-calculus heeft maar twee
+bewerkingen: lambda-abstractie en applicatie!{} Toch kun je met alleen
+die twee elk algoritme uitvoeren.
+\end{explain}
+
+\end{document}

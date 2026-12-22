@@ -1,0 +1,83 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: minimization
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{lam}{int}{min}
+\olsection{Functies die \usetoken{S}{lambda definable} zijn, blijven dat bij onbegrensd zoeken}
+
+\begin{lem}
+Neem een functie $f(x,y)$ die !!{lambda definable} is. Maak daaruit $g$
+door
+\[
+g(x) \simeq \umin{y}{f(x,y)}.
+\]
+De formule zoekt zonder vaste bovengrens naar het kleinste natuurlijke
+getal waarvoor de eerste functie nul oplevert. De functie $g$ is dan
+ook !!{lambda definable}.
+\end{lem}
+
+\begin{proof}
+Het plan is als volgt. Neem een invoer $x$. Gebruik de
+dekpuntscombinator $Y$ om een zoekfunctie $h_x(n)$ te maken. Die probeert
+waarden voor een~$y$, te beginnen bij~$n$. De gezochte uitkomst $g(x)$
+is dus $h_x(0)$. We leggen de functie~$h_x$ vast met de volgende
+dekpuntsvergelijking:
+\[
+h_x(n) \simeq
+\begin{cases}
+n & \text{als $f(x,n) = 0$} \\
+h_x(n+1) & \text{anders.}
+\end{cases}
+\]
+Levert de huidige proefwaarde nul op, dan geeft de zoekfunctie die
+proefwaarde terug. Anders verhoogt de zoekfunctie de proefwaarde met één
+en zoekt zij verder.
+
+Nu bouwen we de termen. De functie $f$ is lambda-definieerbaar. Daarom
+is de functie door een term $F$ !!{lambda defined}. We hebben ook de
+lambda-term~$D$. Deze term voldoet aan $D(M, N, \bar{0}) \red M$ en
+$D(M, N, \bar{1}) \red N$. De derde invoer nul kiest dus de eerste
+term; de derde invoer één kiest de tweede. Zet voorlopig de invoer $x$
+vast. We willen $h_x$ nu !!{lambda define}. Daarvoor zoeken we een
+term~$H$ die van~$x$ afhangt. Deze term moet voldoen aan
+\[
+H(\num{n}) \equiv D(\num{n}, H(S(\num{n})), F(x, \num{n})).
+\]
+De derde invoer van de selector beslist hier tussen stoppen bij de
+huidige proefwaarde en doorgaan met de volgende. We maken de term met
+de dekpuntscombinator~$Y$. Laat $U$ eerst de volgende term zijn:
+\[
+\lambd[h][\lambd[z][D(z,(h(Sz)),F(x,z))]],
+\]
+Laat $H$ daarna de term~$YU$ zijn. In~$H$ is alleen~$x$ een vrije
+variabele. We controleren nu dat $H$ inderdaad aan de vergelijking
+voldoet.
+
+Uit de definitie van $Y$ volgt
+\[
+H = YU \equiv U(YU) = U(H).
+\]
+Voor ieder natuurlijk getal~$n$ geldt het volgende.
+\begin{align*}
+H(\num{n}) & \equiv U(H, \num{n}) \\
+& \red D(\num{n}, H(S(\num{n})), F(x, \num{n})),
+\end{align*}
+zoals we wilden. Vul in de laatste regel het Church-getal $\num{m}$ in
+voor~$x$. In het nulgeval reduceert de uitdrukking tot $\num{n}$.
+Dat gebeurt als $F(\num{m}, \num{n})$ tot $\num{0}$ reduceert. In het
+andere geval reduceert de uitdrukking tot $H(S(\num{n}))$. Dat gebeurt
+als $F(\num{m}, \num{n})$ tot een ander Church-getal reduceert. Zo test
+elke stap één proefwaarde en gaat de zoektocht alleen na een niet-nul
+antwoord verder.
+
+Maak ten slotte $G$ gelijk aan $\lambd[x][H(\num 0)]$. Dan !!{lambda define}s
+$G$ de functie~$g$. Voor iedere~$m$ reduceert $G(\num m)$ tot
+$\overline {g(m)}$ als $g(m)$ een uitkomst heeft. Heeft de zoekfunctie
+geen uitkomst, dan heeft de term geen normaalvorm.
+\end{proof}
+
+\end{document}

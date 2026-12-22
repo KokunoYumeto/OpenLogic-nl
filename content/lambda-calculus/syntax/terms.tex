@@ -1,0 +1,54 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: terms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{lam}{syn}{trm}
+\olsection{Lambda-termen: de uitdrukkingen waarmee we werken}
+
+Een lambda-term bouw je stap voor stap op. Daarvoor hebben we oneindig
+veel variabelen $\Obj{v_0}$, $\Obj{v_1}$, \dots, het symbool~``$\lambd$''
+en haakjes. Met $x$, $y$, $z$, \dots{} duiden we variabelen aan. Met
+$M$, $N$, $P$, \dots{} duiden we hele termen aan.
+
+\begin{defn}[Termen] \ollabel{defn:term}
+De \emph{termen} van de lambda-calculus zijn precies de uitdrukkingen die je
+met bouwregels kunt maken. Gebruik daarvoor de volgende regels:
+\begin{enumerate}
+  \item \ollabel{defn:term-var} Elke variabele $x$ is zelf een term $x$.
+  \item \ollabel{defn:term-abs} Neem een variabele $x$ en een term $M$.
+    Dan is $(\lambd[x][M])$ ook een term.
+  \item \ollabel{defn:term-app} Neem twee termen $M$ en $N$. Dan is ook
+    $(MN)$ een term.
+\end{enumerate}
+\end{defn}
+
+Met regel \olref{defn:term-abs} maak je een term
+$(\lambd[x][M])$. Dit heet een \emph{lambda-abstractie}: je bindt de
+variabele $x$ als invoerplaats in $\lambd[x]$. Die invoerplaats heet de
+\emph{!!{parameter}}. Met regel \olref{defn:term-app} maak je een term
+$(MN)$. Dit heet een \emph{applicatie}: je geeft de eerste term de
+tweede term als invoer.
+
+Volgens deze definitie zet je overal haakjes. Dat levert al snel veel
+haakjes op. Kijk bijvoorbeeld naar de term
+$(\lambd[x][((\lambd[x][x])(\lambd[x][(xx)]))])$. Later spreken we af
+welke haakjes we mogen weglaten. De officiële definitie heeft wel een
+voordeel: met \olref{defn:term} kun je stap voor stap terugvinden hoe je
+een term maakt. Neem nogmaals de term
+$(\lambd[x][((\lambd[x][x])(\lambd[x][(xx)]))])$. De laatste bouwstap
+is een abstractie; de !!{parameter} is~$x$. Vóór die laatste stap stond
+de term $((\lambd[x][x])(\lambd[x][(xx)]))$. Dat is een applicatie van
+twee termen. Voor elk van die twee termen gebruik je op zijn beurt een
+abstractie. Zo kun je steeds verder teruggaan.
+
+\begin{prob}
+Beschrijf stap voor stap hoe je
+$(\lambd[g][((\lambd[x][(g (x x))])
+  (\lambd[x][(g (x x))]))])$ met de bouwregels maakt.
+\end{prob}
+
+\end{document}

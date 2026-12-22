@@ -1,0 +1,86 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{his}{set}{infinitesimals}
+
+\olsection{Oneindig kleine getallen en differentiëren}
+
+Newton en Leibniz ontdekten aan het eind van de zeventiende eeuw de differentiaal- en
+integraalrekening, los van elkaar. Je kunt er iets belangrijks mee doen: \emph{differentiëren}. Ruw
+gezegd wil je dan weten hoe snel een functie in een punt verandert, dus hoe steil de grafiek daar
+loopt.
+
+Met een plaatje kun je dat goed laten zien. Neem de functie
+$f(x) = \nicefrac{x^2}{4} + \nicefrac{1}{2}$. Hieronder staat haar grafiek in het zwart:
+\begin{center}
+	\begin{tikzpicture}[scale=1]
+	\draw[->, gray] (-1,0) -- (4.25,0) node[right] {$x$};
+	\draw[->, gray] (0,-0.25) -- (0,5.25) node[above] {$f(x)$};
+	
+	\foreach \x/\xtext in {1/1, 2/2, 3/3, 4/4}
+	\draw[shift={(\x,0)}, gray] (0pt,2pt) -- (0pt,-2pt) node[below] {$\xtext$};
+	
+	\foreach \y/\ytext in {1/1, 2/2, 3/3, 4/4, 5/5}
+	\draw[shift={(0,\y)}, gray] (2pt,0pt) -- (-2pt,0pt) node[left] {$\ytext$};
+	
+	\draw[oldiagcolorC] (0.5, 9/16) -- (3.5, 57/16) -- (3.5, 9/16)--cycle;
+	\draw[oldiagcolorD] (.5, 9/16) -- (2.5, 33/16) -- (2.5, 9/16) -- cycle;
+	\draw[oldiagcolorE] (.5, 9/16) -- (1.5, 17/16) -- (1.5, 9/16) -- cycle;
+	\draw[thick] (-1,.75) parabola bend (0,0.5) (4,4.5);
+	\end{tikzpicture}
+\end{center}
+Stel dat we willen weten hoe steil de grafiek loopt bij $c =
+\nicefrac{1}{2}$. Eerst tekenen we een driehoek waarvan de schuine zijde ongeveer even steil loopt
+als de grafiek in dat punt. Neem bijvoorbeeld de rode driehoek hierboven. Is $\beta$ de lengte van
+de onderkant, dan is de hoogte $f(\nicefrac{1}{2}+\beta) - f(\nicefrac{1}{2})$. De helling van de
+schuine zijde is dan:
+\[
+\frac{f(\nicefrac{1}{2}+\beta) - f(\nicefrac{1}{2})}{\beta}.
+\]
+De onderkant van onze !!{colorC}s driehoek is~$3$ lang, en de helling is precies~$1$. Een kleinere
+driehoek geeft een betere benadering. De onderkant van de !!{colorD}s driehoek is~$2$ lang, en de
+helling van de schuine zijde is $\nicefrac{3}{4}$. De !!{colorE}s driehoek is nog kleiner, met een
+onderkant van~$1$. De benadering is dan nog beter, en de helling is $\nicefrac{1}{2}$.
+
+Hoe kleiner de driehoek, hoe beter de benadering. We zouden dus zoiets kunnen zeggen: neem een
+driehoek met een \emph{oneindig kleine} onderkant. Dan geeft de schuine zijde precies de helling bij
+$c =
+\nicefrac{1}{2}$ zelf. Zo krijgen we een formule voor de (eerste) afgeleide van de functie $f$ in
+het punt $c$:
+\[
+{f'}(c) = \frac{f(c+\beta) - f(c)}{\beta} \text{ waarbij $\beta$ oneindig klein is.}
+\]
+En ruw gezegd is dat wat Newton en Leibniz zeiden.
+
+Maar dan moeten we ze wel vragen wat dat is, een \emph{oneindig klein getal}. En dan zitten ze
+klem. Is $\beta = 0$, dan is $f'$ niet goed gedefinieerd, want je deelt door $0$. Is $\beta >
+0$, dan krijgen we alleen een \emph{benadering} van de helling, en niet de helling zelf.
+
+Dat is geen bezwaar dat mensen pas later hebben bedacht. Berkeley schreef dit al, als kritiek op de
+volgelingen van Newton:
+\begin{quote}
+Ik geef toe dat je met een teken iets kunt aanduiden of niets, en dat $\beta$ in de
+oorspronkelijke notatie $c + \beta$ dus een aangroei kon betekenen of niets. Maar welke van die twee
+je ook kiest, je moet je aan die betekenis houden, en niet met een dubbele betekenis verder
+redeneren. Doe je dat wel, dan is dat duidelijk een drogreden. (\citealt[\S{}XIII]{Berkeley1734};
+de letters zijn aangepast aan de tekst hierboven)
+\end{quote}
+Je zou de differentiaalrekening tegen Berkeley kunnen verdedigen door te zeggen dat ``oneindig
+klein'' maar een manier van spreken is. Neem je een driehoek die \emph{echt klein} is, dan krijg je
+een benadering van de raaklijn die \emph{goed genoeg} is. Ook daar had Berkeley een antwoord op.
+Voor een ingenieur is dat misschien goed genoeg, maar het tast aan wat de wiskunde \emph{wil zijn},
+want
+\begin{quote}
+men zegt ons dat \emph{in rebus mathematicis errores qu\`{a}m minimi
+non sunt contemnendi}. [In de wiskunde mag je ook de kleinste fouten niet
+verwaarlozen.] \citep[\S{}IX]{Berkeley1734}
+\end{quote}
+Het schuingedrukte stuk staat bijna woord voor woord zo in \emph{Quadrature of Curves} (1704) van
+Newton zelf.
+
+De filosofische bezwaren van Berkeley raken echt de kern. Toch was de differentiaal- en
+integraalrekening een enorm succes. Wiskundigen bleven haar gebruiken, zonder dat er fouten uit
+kwamen.
+
+\end{document}
