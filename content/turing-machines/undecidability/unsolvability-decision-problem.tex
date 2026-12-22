@@ -6,100 +6,93 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{tur}{und}{uns} 
-\olsection{Waarom geen machine het beslissingsprobleem kan oplossen}
+\olfileid[nl]{tur}{und}{uns} 
+\olsection{Het beslissingsprobleem is onoplosbaar}
 
 \begin{thm}
 \ollabel{thm:decision-prob}
-Het beslissingsprobleem heeft geen oplossing. Er bestaat geen
-turingmachine~$D$ die voor elke invoer het volgende kan doen. Op haar
-band staat bij de start !!a{sentence}~$!B$ uit de eerste-ordelogica. De
-machine~$D$ moet altijd stoppen. Zij moet precies dan~$1$ uitvoeren
-als~$!B$ geldig is. In alle andere gevallen moet zij~$0$ uitvoeren.
+Het beslissingsprobleem is onoplosbaar. Er bestaat geen turingmachine~$D$
+met de volgende eigenschap: als haar band bij het starten
+!!a{sentence}~$!B$ uit de eerste-ordelogica als invoer bevat, dan stopt
+$D$~uiteindelijk en voert zij~$1$ uit dan en slechts dan als $!B$
+geldig is, en anders~$0$.
 \end{thm}
 
 \begin{proof}
-Neem aan dat zo'n machine~$D$ wel bestaat. Dan kunnen we daarmee ook
-het stopprobleem oplossen. We bouwen eerst een turingmachine~$E$. Haar
-invoer bestaat uit het nummer~$e$ van een turingmachine~$M_e$ en uit
-een invoer~$w$ voor die machine. Zij maakt daaruit de bijbehorende
-!!{sentence}~$!T(M_e, w) \lif !E(M_e, w)$. Daarna stopt zij met haar kop op
-het meest linkse vakje van de band.
-Nu voegen we de machines achter elkaar samen tot $E \concat D$. Bij
-invoer van $e$ en $w$ maakt deze samengestelde machine eerst de zin
-$!T(M_e, w) \lif !E(M_e, w)$. Daarna laat zij de machine~$D$ voor het
-beslissingsprobleem op die zin werken. De machine~$D$ stopt met
-uitvoer~$1$ precies als $!T(M_e, w) \lif !E(M_e, w)$ geldig is. Anders
-voert zij~$0$ uit. Volgens \olref[ver]{lem:halt-if-valid} en
-\olref[ver]{lem:valid-if-halt} is $!T(M_e, w) \lif !E(M_e, w)$ precies
-dan geldig als $M_e$ bij invoer~$w$ stopt. Daarom stopt $E\concat D$
-bij invoer van $e$ en $w$ met uitvoer~$1$ precies als $M_e$ bij
-invoer~$w$ stopt. Anders stopt de samengestelde machine met uitvoer~$0$.
-De machine $E \concat D$ zou dus het stopprobleem oplossen. Volgens
-\olref[hal]{thm:halting-problem} kan zo'n turingmachine niet bestaan.
+Stel dat het beslissingsprobleem oplosbaar was, dat wil zeggen: stel
+dat er zo'n turingmachine~$D$ bestond. Dan konden we het stopprobleem
+als volgt oplossen. We construeren een turingmachine~$E$ die, bij
+invoer van het nummer~$e$ van turingmachine~$M_e$ en de invoer~$w$,
+de bijbehorende !!{sentence}~$!T(M_e, w) \lif !E(M_e, w)$ berekent en stopt
+terwijl zij het meest linkse bandvakje leest. De machine $E \concat D$
+zou dan bij invoer van $e$ en $w$ eerst~$!T(M_e, w) \lif !E(M_e, w)$
+berekenen en vervolgens de machine~$D$ voor het beslissingsprobleem
+op die invoer uitvoeren. $D$ stopt met uitvoer~$1$ dan en slechts dan
+als $!T(M_e, w) \lif !E(M_e, w)$ geldig is, en voert anders~$0$ uit.
+Volgens \olref[ver]{lem:halt-if-valid} en
+\olref[ver]{lem:valid-if-halt} is $!T(M_e, w) \lif !E(M_e, w)$ geldig
+dan en slechts dan als $M_e$ bij invoer~$w$ stopt. Dus stopt
+$E\concat D$ bij invoer van $e$ en $w$ met uitvoer~$1$ dan en slechts
+dan als $M_e$ bij invoer~$w$ stopt, en anders met uitvoer~$0$. Met
+andere woorden: $E \concat D$ zou het stopprobleem oplossen. Volgens
+\olref[hal]{thm:halting-problem} weten we echter dat zo'n
+turingmachine niet kan bestaan.
 \end{proof}
 
 \begin{cor}\ollabel{cor:undecidable-sat}%
-Voor een willekeurige !!{sentence} uit de eerste-ordelogica kunnen we niet
-altijd beslissen of die zin waar te maken is.
+Het is onbeslisbaar of een willekeurige !!{sentence} uit de eerste-ordelogica
+vervulbaar is.
 \end{cor}
 
 \begin{proof}
-  Neem aan dat een turingmachine~$S$ altijd kan beslissen of een zin
-  waar te maken is. Daarmee zouden we het beslissingsprobleem als
-  volgt oplossen. De invoer is !!a{sentence}~$!B$. Schuif $!B$ één vakje
-  naar rechts. Ga terug naar vakje~$1$ en schrijf daar het
-  symbool~$\lnot$.
+  Stel dat vervulbaarheid beslisbaar was door een turingmachine~$S$.
+  Dan konden we het beslissingsprobleem als volgt oplossen. Verplaats
+  bij invoer van !!a{sentence}~$!B$ de zin~$!B$ één vakje naar rechts. Ga
+  terug naar vakje~$1$ en schrijf het symbool~$\lnot$.
 
-  Laat nu de turingmachine~$S$ werken. Zij stopt uiteindelijk. Op de
-  band staat dan uitvoer~$1$ als $\lnot !B$ waar te maken is, of
-  uitvoer~$0$ als $\lnot !B$ niet waar te maken is. Staat er een
-  $\TMstroke$ op vakje~$1$, wis dat streepje dan. Is vakje~$1$ leeg,
-  schrijf er dan een~$\TMstroke$. Stop daarna.
+  Voer nu de turingmachine~$S$ uit. Zij stopt uiteindelijk met op de
+  band ofwel uitvoer~$1$ (als $\lnot !B$ vervulbaar is), ofwel~$0$
+  (als $\lnot !B$ onvervulbaar is). Als er een~$\TMstroke$ op
+  vakje~$1$ staat, wis het dan; als vakje~$1$ leeg is, schrijf dan
+  een~$\TMstroke$ en stop.
 
-  Deze nieuwe machine stopt altijd. Haar uitvoer is~$1$ precies als
-  $\lnot !B$ niet waar te maken is. Anders is haar uitvoer~$0$. Een
-  zin~$!B$ is precies dan geldig als $\lnot !B$ niet waar te maken is.
-  De nieuwe machine voert dus~$1$ uit precies als $!B$ geldig is, en
-  anders~$0$. Zij zou daarmee het beslissingsprobleem oplossen.
+  Deze turingmachine stopt altijd en haar uitvoer is~$1$ dan en slechts
+  dan als $\lnot !B$ onvervulbaar is, en anders~$0$. Omdat $!B$ geldig
+  is dan en slechts dan als $\lnot !B$ onvervulbaar is, voert de
+  machine~$1$ uit dan en slechts dan als $!B$ geldig is, en anders~$0$.
+  Zij zou dus het beslissingsprobleem oplossen.
 \end{proof}
 
 \begin{explain}
-Er is dus geen turingmachine die altijd stopt en daarna het juiste
-antwoord ``ja'' of ``nee'' geeft op de vraag: ``Is $!B$ een geldige
-!!{sentence} uit de eerste-ordelogica?'' Toch \emph{bestaat} er wel een
-machine die altijd terecht ``ja'' antwoordt wanneer het antwoord ja
-is. Als het juiste antwoord nee is, stopt die machine gewoon niet.
-Dit werkt door twee eigenschappen van de eerste-ordelogica. De
-correctheidsstelling zegt dat een afleiding geen ongeldige zin
-oplevert. De volledigheidsstelling zegt dat voor iedere geldige zin een
-afleiding bestaat. Bovendien kunnen we alle !!{derivation}s één voor
-één met een algoritme maken.
+Er is dus geen turingmachine die altijd een correct antwoord ``ja'' of
+``nee'' geeft op de vraag: ``Is $!B$ een geldige !!{sentence} uit de
+eerste-ordelogica?'' Er \emph{bestaat} echter wel een turingmachine die
+steeds een correct antwoord ``ja'' geeft, maar eenvoudigweg niet stopt
+als het antwoord ``nee'' is. Dit volgt uit de correctheidsstelling en
+de volledigheidsstelling voor de eerste-ordelogica, en uit het feit dat
+!!{derivation}s effectief kunnen worden opgesomd.
 \end{explain}
 
 \begin{thm}
   \ollabel{thm:valid-ce}%
-  De geldigheid van eerste-orde-!!{sentence}s is semibeslisbaar. Dat
-  betekent hier dat een machine de geldige gevallen wel altijd kan
-  vinden, maar bij de andere gevallen mag blijven doorwerken. Er
-  bestaat een turingmachine~$E$. Als haar band bij de start
-  !!a{sentence}~$!B$ uit de eerste-ordelogica bevat, laat dan $E$ werken.
-  Zij stopt uiteindelijk en voert~$1$ uit precies als $!B$ geldig is.
-  Anders stopt zij niet.
+  Geldigheid van eerste-orde-!!{sentence}s is semibeslisbaar. Er bestaat
+  een turingmachine~$E$ met de volgende eigenschap: als haar band bij
+  het starten !!a{sentence}~$!B$ uit de eerste-ordelogica als invoer bevat,
+  dan stopt $E$~uiteindelijk en voert zij~$1$ uit dan en slechts dan
+  als $!B$ geldig is; anders stopt zij niet.
 \end{thm}
 
 \begin{proof}
-  Een algoritme kan alle mogelijke !!{derivation}s uit de
-  eerste-ordelogica één voor één maken. De machine~$E$ voert dit
-  algoritme uit. Zodra zij !!a{derivation} vindt waaruit blijkt dat
-  $\Proves !B$, stopt zij met uitvoer~$1$.
-  Stel dat $E$ met uitvoer~$1$ stopt. Volgens de correctheidsstelling
-  kan dat alleen doordat~$\Entails !B$. Neem nu omgekeerd aan dat
-  $\Entails !B$. Volgens de volledigheidsstelling bestaat er dan
-  !!a{derivation} waaruit blijkt dat~$\Proves !B$. De machine~$E$ maakt
-  systematisch alle mogelijke !!{derivation}s. Daarom vindt zij
-  uiteindelijk ook een afleiding waaruit~$\Proves !B$ blijkt. Zij
-  stopt dan uiteindelijk met uitvoer~$1$.
+  Alle mogelijke !!{derivation}s van de eerste-ordelogica kunnen door
+  een effectief algoritme een voor een worden gegenereerd. De
+  machine~$E$ doet dit; zodra zij !!a{derivation} vindt waaruit blijkt
+  dat $\Proves !B$, stopt zij met uitvoer~$1$. Volgens de
+  correctheidsstelling geldt, als $E$ met uitvoer~$1$ stopt,
+  noodzakelijk~$\Entails !B$. Volgens de volledigheidsstelling bestaat,
+  als $\Entails !B$, !!a{derivation} waaruit blijkt dat~$\Proves !B$.
+  Omdat $E$ systematisch alle mogelijke !!{derivation}s genereert, zal
+  zij uiteindelijk een afleiding vinden waaruit~$\Proves !B$ blijkt,
+  en dus uiteindelijk met uitvoer~$1$ stoppen.
 \end{proof}
 
 \end{document}

@@ -6,26 +6,25 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{inc}{req}{bre}
-\olsection{Laten zien hoe formules in~$\Th{Q}$ de basisfuncties representeren}
+\olfileid[nl]{inc}{req}{bre}
+\olsection{Basisfuncties zijn representeerbaar in~$\Th{Q}$}
 
-We beginnen met te bewijzen dat alle basisfuncties in~$\Th{Q}$
-representeerbaar zijn. Voor iedere $k$-plaatsige basisfunctie
-$f(x_0,\dots,x_{k-1})$ moeten we !!a{formula}
-$!A_f(x_0,\dots,x_{k-1},y)$ maken die haar representeert. Dat betekent:
-de formule koppelt iedere concrete invoer aan de juiste uitkomst, en de
-theorie kan bewijzen dat geen andere uitkomst mogelijk is.
+Eerst moeten we aantonen dat alle basisfuncties in~$\Th{Q}$
+representeerbaar zijn. Uiteindelijk moeten we laten zien hoe aan elke
+$k$-plaatsige basisfunctie $f(x_0,\dots,x_{k-1})$ !!a{formula}
+$!A_f(x_0,\dots,x_{k-1},y)$ kan worden toegekend die haar representeert.
 
-Zo kunnen we de functies voor nul, opvolger, optellen en vermenigvuldigen
-representeren. Hetzelfde geldt voor de functie die bij gelijke invoer
-één geeft en anders nul. Ook de functies die uit alle invoerwaarden één
-gekozen waarde teruggeven, kunnen we representeren. De bijbehorende
-formules zijn eenvoudig. Voor de nulfunctie is dat $y = \Obj 0$. Voor
-de opvolgerfunctie is het $x_0' = y$. Voor optellen is het
-$(x_0 + x_1) = y$. We moeten nog wel bewijzen dat
-$\Th{Q}$ de juiste !!{sentence}s kan afleiden. Voor alle natuurlijke
-getallen $m$ en $n$ bewijst $\Th{Q}$ bij optellen bijvoorbeeld beide
-volgende uitspraken:
+We zullen de nulfunctie, de opvolgerfunctie, de optelfunctie, de
+vermenigvuldigingsfunctie, de karakteristieke functie van de
+gelijkheidsrelatie en de projectiefuncties kunnen representeren. In elk
+geval ligt de bijbehorende representerende formule geheel voor de hand.
+Zo wordt de nulfunctie gerepresenteerd door de formule $y = \Obj 0$, de
+opvolgerfunctie door de !!{formula} $x_0' = y$ en de optelfunctie door
+de !!{formula} $(x_0 + x_1) = y$. Het eigenlijke werk bestaat erin aan
+te tonen dat $\Th{Q}$ de relevante !!{sentence}s kan bewijzen. Dat de
+optelfunctie door de bovenstaande !!{formula} wordt gerepresenteerd,
+houdt bijvoorbeeld in dat voor ieder paar natuurlijke getallen $m$ en
+$n$ de theorie $\Th{Q}$ het volgende bewijst:
 \begin{align*}
 & \eq[\num n + \num m][\num {n+m}] \text{ en}\\
 & \lforall[y][(\eq[(\num n + \num m)][y] \lif \eq[y][\num{n+m}])].
@@ -33,36 +32,30 @@ volgende uitspraken:
 
 \begin{prop}
 \ollabel{prop:rep-zero}
-De nulfunctie $\Zero(x) = 0$, die bij iedere invoer nul teruggeeft,
-wordt in~$\Th{Q}$ gerepresenteerd door
+De nulfunctie $\Zero(x) = 0$ wordt in~$\Th{Q}$ gerepresenteerd door
 $!A_{\Zero}(x,y) \ident \eq[y][\Obj 0]$.
 \end{prop}
 
 \begin{prop}
 \ollabel{prop:rep-succ}
-De opvolgerfunctie $\Succ(x) = x+1$, die steeds één bij de invoer
-optelt, wordt in~$\Th{Q}$ gerepresenteerd door
+De opvolgerfunctie $\Succ(x) = x+1$ wordt in~$\Th{Q}$ gerepresenteerd door
 $!A_{\Succ}(x,y) \ident \eq[y][x']$.  
 \end{prop}
 
 \begin{prop}
 \ollabel{prop:rep-proj}
-De projectiefunctie $\Proj{n}{i}(x_0, \dots, x_{n-1}) = x_i$ geeft uit
-alle invoerwaarden de waarde op de gekozen plaats terug. In~$\Th{Q}$
-wordt zij gerepresenteerd door
-\[!A_{\Proj{n}{i}}(x_0, \dots, x_{n-1}, y) \ident \eq[y][x_i].\]
+De projectiefunctie $\Proj{n}{i}(x_0, \dots, x_{n-1}) = x_i$ wordt
+in~$\Th{Q}$ gerepresenteerd door \[!A_{\Proj{n}{i}}(x_0, \dots, x_{n-1}, y) \ident \eq[y][x_i].\]
 \end{prop}
 
 \begin{prob}
-Bewijs dat $\eq[y][\Obj 0]$, $\eq[y][x']$ en $\eq[y][x_i]$ inderdaad
-de juiste uitkomst geven en geen andere uitkomst toelaten voor
-respectievelijk $\Zero$, $\Succ$ en $\Proj{n}{i}$.
+Bewijs dat $\eq[y][\Obj 0]$, $\eq[y][x']$ en $\eq[y][x_i]$
+respectievelijk $\Zero$, $\Succ$ en $\Proj{n}{i}$ representeren.
 \end{prob}
 
 \begin{prop}
 \ollabel{prop:rep-id}
-De karakteristieke functie van~$=$ geeft één als de twee invoerwaarden
-gelijk zijn en anders nul:
+De karakteristieke functie van~$=$,
 \[
 \Char{=}(x_0, x_1) =
 \begin{cases}
@@ -70,99 +63,93 @@ gelijk zijn en anders nul:
   0 & \text{anders}
 \end{cases}
 \]
-In~$\Th{Q}$ wordt deze functie gerepresenteerd door
+wordt in~$\Th{Q}$ gerepresenteerd door
 \[
   !A_{\Char{=}}(x_0, x_1, y) \ident (\eq[x_0][x_1] \land \eq[y][\num{1}]) \lor (\eq/[x_0][x_1] \land
 \eq[y][\num{0}]).
 \]
 \end{prop}
 
-Voor het bewijs hebben we eerst het volgende lemma nodig.
+Voor het bewijs hebben we het volgende lemma nodig.
 
 \begin{lem}
-\ollabel{lem:q-proves-neq} Neem natuurlijke getallen $n$ en $m$. Als
-$n \neq m$, dan geldt ook voor de vaste termen voor die getallen:
-$\Th{Q} \Proves \eq/[\num n][\num m]$.
+\ollabel{lem:q-proves-neq} Zij $n$ en $m$ natuurlijke getallen. Als
+$n \neq m$, dan $\Th{Q} \Proves \eq/[\num n][\num m]$.
 \end{lem}
 
 \begin{proof}
-We gebruiken inductie naar $n$. We bewijzen daarmee voor iedere $m$:
-als $n \neq m$, dan $Q \Proves \eq/[\num n][\num m]$.
+We bewijzen met inductie naar $n$ dat voor iedere $m$ geldt: als $n
+\neq m$, dan $Q \Proves \eq/[\num n][\num m]$.
 
-We beginnen met $n = 0$. Als $m$ niet gelijk is aan $0$, dan is
-$m = k + 1$ voor een natuurlijk getal $k$. Een axioma zegt
-$\lforall[x][\eq/[0][x']]$: nul is niet de opvolger van een getal. In
-dit axioma mogen we $x$ vervangen door de vaste term $\num k$ voor dat
-getal. Dan krijgen we $\eq/[0][\num k']$. De term $\num k'$ is precies
-de vaste term $\num m$ voor dat getal.
+In het basisgeval is $n = 0$. Als $m$ niet gelijk is aan $0$, dan is
+$m = k + 1$ voor een natuurlijk getal $k$. We hebben het axioma
+$\lforall[x][\eq/[0][x']]$. Met een kwantoraxioma mogen we $x$ door
+$\num k$ vervangen en concluderen we $\eq/[0][\num k']$. Maar $\num k'$
+is precies $\num m$.
 
-Neem nu als inductiehypothese aan dat de bewering voor $n$ klopt. We
-moeten haar voor $n+1$ bewijzen. Voor een willekeurige $m$ zijn er twee
-mogelijkheden. Als $m = 0$, volgt het resultaat zoals hierboven, met de
-symmetrie van gelijkheid. Anders is er een natuurlijk getal $k$ waarvoor
-$m = k+1$. Stel in dit tweede geval dat $n+1 \neq k+1$. Dan moet
-$n \neq k$. De inductiehypothese voor $n$ geeft
-$\Th{Q} \Proves \eq/[\num n][\num k]$. Verder hebben we het axioma
-$\lforall[x][\lforall[y][\eq[x'][y'] \lif \eq[x][y]]]$: als twee
-opvolgers gelijk zijn, zijn de getallen ervoor ook gelijk. Nadat we de
-bijbehorende vaste termen hebben ingevuld, krijgen we
-$\eq[\num n'][\num k'] \lif \eq[\num n][\num k]$. Door deze implicatie
-om te keren en beide kanten te ontkennen, volgt binnen $\Th{Q}$
+Voor de inductiestap mogen we aannemen dat de bewering voor $n$ geldt;
+we beschouwen $n+1$. Zij $m$ een willekeurig natuurlijk getal. Er zijn
+twee mogelijkheden: $m = 0$, of er geldt voor een zekere $k$ dat
+$m = k+1$. Het
+eerste geval wordt behandeld zoals hierboven. Veronderstel in het tweede
+geval dat $n+1 \neq k+1$. Dan is $n \neq k$. Volgens de
+inductiehypothese voor $n$ geldt
+$\Th{Q} \Proves \eq/[\num n][\num k]$. We hebben het axioma
+$\lforall[x][\lforall[y][\eq[x'][y'] \lif \eq[x][y]]]$. Met een
+kwantoraxioma verkrijgen we $\eq[\num n'][\num k'] \lif \eq[\num n][\num
+  k]$. Uit de propositielogica volgt in $\Th{Q}$ vervolgens
 $\eq/[\num n][\num k] \lif \eq/[\num n'][\num k']$. Met modus ponens
-volgt $\eq/[\num n'][\num k']$. Dat wilden we bewijzen, want $\num k'$
-is $\num m$.
+concluderen we $\eq/[\num n'][\num k']$. Dat is wat we wilden bewijzen,
+want $\num k'$ is $\num m$.
 \end{proof}
 
 \begin{explain}
-Het lemma zegt eigenlijk alleen dat $\Th{Q}$ kan bewijzen dat twee
-verschillende standaardnummers niet hetzelfde ding aanduiden. Zo
-bewijst $\Th{Q}$ bijvoorbeeld $0'' \neq 0'''$. Om dat voor alle
-getallen tegelijk aan te tonen, is toch enig werk nodig. Deze inductie
-staat \emph{buiten} $\Th{Q}$: ze hoort bij ons bewijs over de theorie;
-die theorie zelf gebruikt hier geen inductieaxioma.
+Merk op dat het lemma niet veel zegt: in wezen zegt het dat $\Th{Q}$ kan
+bewijzen dat verschillende standaardnummers verschillende objecten
+aanduiden. Zo bewijst $\Th{Q}$ bijvoorbeeld $0'' \neq 0'''$. Het vergt
+echter enige zorg om dit in het algemeen aan te tonen. Merk ook op dat we
+weliswaar inductie gebruiken, maar inductie \emph{buiten} $\Th{Q}$.
 \end{explain}
 
 \begin{proof}[Bewijs van \olref{prop:rep-id}]
-Eerst bewijzen we dat de formule steeds de juiste uitkomst geeft. Als
-$n = m$, zijn $\num{n}$ en $\num{m}$ letterlijk dezelfde term en is
-$\Char{=}(n, m) = 1$. Nu geldt
-$\Th{Q} \Proves (\eq[\num{n}][\num{m}] \land
-\eq[\num{1}][\num{1}])$. Daarom bewijst de theorie
-$!A_=(\num{n}, \num{m}, \num{1})$. Als $n \neq m$, dan is
+Als $n = m$, dan zijn $\num{n}$ en $\num{m}$ dezelfde term en is
+$\Char{=}(n, m) = 1$. Nu geldt $\Th{Q} \Proves
+(\eq[\num{n}][\num{m}] \land \eq[\num{1}][\num{1}])$, dus bewijst de
+theorie $!A_=(\num{n}, \num{m}, \num{1})$. Als $n \neq m$, dan is
 $\Char=(n, m) = 0$. Volgens \olref{lem:q-proves-neq} geldt
-$\Th{Q} \Proves \eq/[\num{n}][\num{m}]$. Omdat ook
-$(\eq/[\num{n}][\num{m}] \land \Obj 0 = \Obj 0)$ geldt, volgt
-$\Th{Q} \Proves !A_=(\num{n}, \num{m}, \num{0})$.
+$\Th{Q} \Proves \eq/[\num{n}][\num{m}]$ en dus ook
+$(\eq/[\num{n}][\num{m}] \land \Obj 0 = \Obj 0)$. Bijgevolg
+geldt $\Th{Q} \Proves !A_=(\num{n}, \num{m}, \num{0})$.
 
-Nu moeten we bewijzen dat de formule geen andere uitkomst toelaat. Ook
-hier zijn er twee gevallen. Als $n = m$, moeten we aantonen dat
-$\Th{Q} \Proves \lforall[y][(!A_=(\num{n}, \num{m}, y)
-  \lif \eq[y][\num{1}])]$. Neem informeel aan dat
-$!A_=(\num{n}, \num{m}, y)$ geldt. Voluit staat daar:
+Ook voor het tweede deel onderscheiden we twee gevallen. Als $n = m$,
+moeten we aantonen dat $\Th{Q} \Proves
+\lforall[y][(!A_=(\num{n}, \num{m}, y) \lif
+\eq[y][\num{1}])]$. Redeneren we informeel en veronderstellen we
+$!A_=(\num{n}, \num{m}, y)$, dat wil zeggen:
 \[
 (\eq[\num{n}][\num{n}] \land \eq[y][\num{1}]) \lor
 (\eq/[\num{n}][\num{n}] \land \eq[y][\num{0}])
 \]
-Uit het linkerdeel van deze of-formule volgt meteen
-$\eq[y][\num{1}]$. Het rechterdeel kan niet gelden, want het ontkent
-de gelijkheid $\eq[\num{n}][\num{n}]$, die de logica bewijst.
+De linkerdisjunct impliceert op grond van de logica
+$\eq[y][\num{1}]$; de rechterdisjunct is in tegenspraak met
+$\eq[\num{n}][\num{n}]$, dat logisch bewijsbaar is.
 
-Stel nu dat $n \neq m$. Dan betekent
-$!A_=(\num{n}, \num{m}, y)$ het volgende:
+Veronderstel daarentegen dat $n \neq m$. Dan luidt
+$!A_=(\num{n}, \num{m}, y)$:
 \[
 (\eq[\num{n}][\num{m}] \land \eq[y][\num{1}]) \lor
 (\eq/[\num{n}][\num{m}] \land \eq[y][\num{0}])
 \]
-Ditmaal kan het linkerdeel niet gelden: het botst met
+Hier is de linkerdisjunct in tegenspraak met
 $\eq/[\num{n}][\num{m}]$, dat volgens \olref{lem:q-proves-neq} in
-$\Th{Q}$ bewijsbaar is. Uit het rechterdeel volgt
-$\eq[y][\num{0}]$. De enige mogelijke uitkomst is dus nul.
+$\Th{Q}$ bewijsbaar is; de rechterdisjunct impliceert
+$\eq[y][\num{0}]$.
 \end{proof}
 
 \begin{prop}
 \ollabel{prop:rep-add}
 De optelfunctie $\Add(x_0, x_1) = x_0+x_1$ wordt in~$\Th{Q}$
-gerepresenteerd door de formule die zegt dat de uitvoer de som is:
+gerepresenteerd door
 \[
   !A_{\Add}(x_0, x_1, y) \ident \eq[y][(x_0 + x_1)].
 \]
@@ -174,54 +161,48 @@ $\Th{Q} \Proves \eq[(\num{n} + \num{m})][\num{n+m}]$
 \end{lem}
 
 \begin{proof}
-We gebruiken inductie naar~$m$. Voor $m = 0$ moeten we bewijzen dat
-$\Th{Q} \Proves \eq[(\num{n} + \Obj 0)][\num{n}]$. Dat is precies wat
-axioma~$!Q_4$ geeft. Neem nu aan dat de bewering voor $m$ klopt. Voor
-$m+1$ moeten we bewijzen dat $\Th{Q} \Proves \eq[(\num{n} +
-  \num{m+1})][\num{n+m+1}]$. De term $\num{m+1}$ is $\num{m}'$, en
-$\num{n+m+1}$ is $\num{n+m}'$. Axioma $!Q_5$ geeft
-$\Th{Q} \Proves \eq[(\num{n} + \num{m}')][(\num{n}+\num{m})']$.
-Volgens de inductiehypothese geldt bovendien
-$\Th{Q} \Proves \eq[(\num{n} + \num{m})][\num{n+m}]$. De opvolgers van
-die twee gelijke termen zijn ook gelijk. Daarom geldt
+We bewijzen dit met inductie naar~$m$. Als $m = 0$, luidt de bewering
+$\Th{Q} \Proves \eq[(\num{n} + \Obj 0)][\num{n}]$. Dit volgt uit
+axioma~$!Q_4$. Veronderstel nu de bewering voor $m$; we bewijzen haar
+voor $m+1$, dus $\Th{Q} \Proves \eq[(\num{n} +
+  \num{m+1})][\num{n+m+1}]$. Merk op dat $\num{m+1}$ precies
+$\num{m}'$ is en $\num{n+m+1}$ precies $\num{n+m}'$. Volgens axioma
+$!Q_5$ geldt $\Th{Q} \Proves
+\eq[(\num{n} + \num{m}')][(\num{n}+\num{m})']$. Volgens de
+inductiehypothese geldt $\Th{Q} \Proves
+\eq[(\num{n} + \num{m})][\num{n+m}]$. Dus
 $\Th{Q} \Proves \eq[(\num{n} + \num{m}')][\num{n+m}']$.
 \end{proof}
 
 \begin{proof}[Bewijs van \olref{prop:rep-add}]
-De !!{formula}~$!A_\Add(x_0, x_1, y)$ voor $\Add$ is
-$\eq[y][(x_0 + x_1)]$. We bewijzen eerst dat zij de juiste uitkomst
-geeft. Stel dus dat $\Add(n, m) = k$. Dan moeten we aantonen dat
-$\Th{Q} \Proves !A_\Add(\num{n}, \num{m}, \num{k})$, oftewel
-$\Th{Q} \Proves \eq[\num{k}][(\num{n} + \num{m})]$. Omdat $k = n+m$,
-zijn $\num{k}$ en $\num{n+m}$ dezelfde vaste term. In
-\olref{lem:q-proves-add} hebben we bewezen dat
-$\Th{Q} \Proves \eq[(\num{n} + \num{m})][\num{n+m}]$. Door de symmetrie
-van gelijkheid krijgen we de gewenste volgorde.
+De !!{formula}~$!A_\Add(x_0, x_1, y)$ die $\Add$ representeert, is
+$\eq[y][(x_0 + x_1)]$. Eerst tonen we aan dat uit $\Add(n, m) = k$
+volgt dat $\Th{Q} \Proves !A_\Add(\num{n}, \num{m}, \num{k})$, dus
+$\Th{Q} \Proves \eq[\num{k}][(\num{n} + \num{m})]$. Omdat $k = n + m$,
+is $\num{k}$ precies $\num{n+m}$. In \olref{lem:q-proves-add} hebben we
+aangetoond dat $\Th{Q} \Proves \eq[(\num{n} +
+  \num{m})][\num{n+m}]$.
 
-We moeten ook bewijzen dat de formule geen andere uitkomst geeft. Uit
-$\Add(n, m) = k$ moet daarom volgen dat
+We moeten bovendien aantonen dat uit $\Add(n, m) = k$ volgt dat
 \[
 \Th{Q} \Proves \lforall[y][(!A_\Add(\num{n}, \num{m}, y) \lif
   \eq[y][\num{k}])].
 \]
-Neem aan dat de formule in het antecedent geldt. Door de symmetrie van
-gelijkheid mogen we haar schrijven als
-$\eq[(\num{n} + \num{m})][y]$. Verder weten we al dat
+Uit de antecedentformule volgt door symmetrie
+$\eq[(\num{n} + \num{m})][y]$. Omdat
 \[
 \Th{Q} \Proves \eq[(\num{n}+\num{m})][\num{n+m}],
 \]
-dan mogen we in de eerste gelijkheid het linkerlid door
-$\num{n+m}$ vervangen en krijgen we $\eq[\num{n+m}][y]$, voor
-willekeurige~$y$. We draaien deze gelijkheid nogmaals om. Omdat de
-gegeven uitkomst de som van de twee invoergetallen is, krijgen we zo
-precies de vereiste uitspraak.
+kunnen we het linkerlid door $\num{n+m}$ vervangen en verkrijgen we
+$\eq[\num{n+m}][y]$, voor een willekeurige~$y$. Na nogmaals symmetrie
+toe te passen en te gebruiken dat de gegeven uitkomst de som is, volgt
+de vereiste uitspraak.
 \end{proof}
 
 \begin{prop}
 \ollabel{prop:rep-mult}
 De vermenigvuldigingsfunctie $\Mult(x_0, x_1) = x_0 \cdot x_1$ wordt
-in~$\Th{Q}$ gerepresenteerd door de formule die zegt dat de uitvoer het
-product is:
+in~$\Th{Q}$ gerepresenteerd door
 \[
   !A_{\Mult}(x_0, x_1, y) \ident y = (x_0 \times x_1).
 \]
@@ -241,25 +222,22 @@ Bewijs \olref[inc][req][bre]{lem:q-proves-mult}.
 \end{prob}
 
 \begin{prob}
-Gebruik daarna \olref[inc][req][bre]{lem:q-proves-mult} om
+Gebruik \olref[inc][req][bre]{lem:q-proves-mult} om
 \olref[inc][req][bre]{prop:rep-mult} te bewijzen.
 \end{prob}
 
 \begin{explain}
-  Het is belangrijk om de twee maaltekens uit elkaar te houden. In de
-  taal van de rekenkunde is $\times$ het functiesymbool voor
-  vermenigvuldigen. Voor de gewone vermenigvuldiging van getallen
-  gebruiken we $\cdot$. Daarom kan $\cdot$ tussen uitdrukkingen voor
-  getallen staan, zoals in $m \cdot n$, terwijl $\times$ alleen tussen
-  termen uit de rekenkundige taal staat, zoals in
-  $(\num{m} \times \num{n})$. Nog verwarrender is dat $+$ zowel voor
-  het functiesymbool als voor de gewone optelbewerking wordt gebruikt.
-  Tussen termen, zoals in $(\num{n} + \num{m})$, is het het
-  $2$-plaatsige functiesymbool uit de rekenkundige taal. Tussen getallen,
-  zoals in $n+m$, is het de gewone optelbewerking. Dat geldt ook binnen
-  $\num{n+m}$. De binnenste uitdrukking geeft eerst het getal~$n+m$.
-  De hele uitdrukking is het standaardnummer: de vaste term voor dat
-  getal.
+  Bedenk dat we $\times$ gebruiken voor het functiesymbool van de taal
+  van de rekenkunde en $\cdot$ voor de gewone vermenigvuldigingsbewerking
+  op getallen. $\cdot$ kan dus tussen uitdrukkingen voor getallen staan
+  (zoals in $m \cdot n$), terwijl $\times$ uitsluitend tussen termen
+  van de taal van de rekenkunde staat (zoals in $(\num{m} \times
+  \num{n})$). Nog verwarrender is dat $+$ zowel voor het functiesymbool
+  als voor de optelbewerking wordt gebruikt. Tussen termen---bijvoorbeeld
+  in $(\num{n} + \num{m})$---is het het $2$-plaatsige functiesymbool van
+  de taal van de rekenkunde; tussen getallen---bijvoorbeeld in
+  $n+m$---is het de optelbewerking. Dit omvat het geval $\num{n+m}$:
+  dit is het standaardnummer dat bij het getal~$n+m$ hoort.
 \end{explain}
 
 \end{document}

@@ -6,66 +6,64 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{cmp}{rec}{ore}
+\olfileid[nl]{cmp}{rec}{ore}
 \olsection{Andere vormen van recursie}
 
-Met een paringsfunctie kunnen we twee getallen als één getal coderen.
-Met rijcodering kunnen we op dezelfde manier een hele eindige rij
-bewaren. Daardoor kunnen we ook minder gewone, maar nuttige vormen van
-primitieve recursie bouwen. We kunnen bijvoorbeeld twee functies
-tegelijk definiëren:
+Met paringsfuncties en rijcodering kunnen we minder gebruikelijke (en
+nuttige) vormen van primitieve recursie verantwoorden. Zo is het vaak
+nuttig om twee functies simultaan te definiëren, zoals in de volgende
+definitie:
 \begin{align*}
 h_0(\vec x, 0) & = f_0(\vec x) \\
 h_1(\vec x, 0) & = f_1(\vec x) \\
 h_0(\vec x, y+1) & = g_0(\vec x, y, h_0(\vec x, y), h_1(\vec x, y)) \\
 h_1(\vec x, y+1) & = g_1(\vec x, y, h_0(\vec x, y), h_1(\vec x, y))
 \end{align*}
-Dit heet \emph{simultane recursie}: de twee functies worden in dezelfde
-stappen vastgelegd, en elke volgende waarde mag de vorige waarde van
-beide functies gebruiken. We kunnen een volgende waarde ook laten
-afhangen van \emph{alle} eerdere waarden. Zo mogen we $h(\vec x, y+1)$
-berekenen met de hele rij $h(\vec x, 0)$, \dots,~$h(\vec x, y)$:
+Dit is een geval van \emph{simultane recursie}. Een andere nuttige
+manier om functies te definiëren is de waarde van $h(\vec x, y+1)$ uit
+te drukken in \emph{alle} waarden $h(\vec x, 0)$, \dots,~$h(\vec x, y)$,
+zoals in de volgende definitie:
 \begin{align*}
 h(\vec x, 0) & = f(\vec x) \\
 h(\vec x, y+1) & = g(\vec x, y, \tuple{h(\vec x, 0), \dots, h(\vec x, y)}).
 \end{align*}
-We kunnen hetzelfde korter in één schema schrijven:
+Het volgende schema vat dit idee bondiger samen:
 \[
 h(\vec x, y) = g(\vec x, y, \tuple{h(\vec x, 0), \dots, h(\vec x, y-1)})
 \]
-Het laatste argument van $g$ is de lege rij wanneer $y$ gelijk is aan
-$0$. Bij elke nieuwe stap mag de functie $h$ dus de hele rij met
-uitkomsten gebruiken die tot dan toe is berekend. De technische naam
-hiervoor is \emph{recursie naar waardenverloop}. Daarmee kunnen we
-bijvoorbeeld de volgende definitie bouwen:
+waarbij wordt afgesproken dat het laatste argument van $g$ de lege rij
+is wanneer $y$ gelijk is aan $0$. In beide formuleringen is het idee
+dat de functie $h$ bij het berekenen van de ``opvolgerstap'' de hele
+tot dan toe berekende rij waarden mag gebruiken. Dit heet
+\emph{recursie naar waardenverloop}. Daarmee kan men bijvoorbeeld het
+volgende soort definitie verantwoorden:
 \begin{align*}
 h(\vec x, y) & = \begin{cases}
   g(\vec x, y, h(\vec x, k(\vec x, y))) & \text{als $k(\vec x, y) < y$} \\
   f(\vec x) & \text{anders}
 \end{cases}
 \end{align*}
-De waarde van $h$ bij $y$ mag hier dus afhangen van de waarde van $h$
-bij \emph{elke} eerdere plaats die~$k$ aanwijst.
+De waarde van $h$ bij $y$ kan dus worden berekend aan de hand van de
+waarde van $h$ bij een \emph{willekeurige} eerdere argumentwaarde, die
+door~$k$ wordt gegeven.
 
 
 \begin{prob}
-  Definieer met recursie naar waardenverloop de restfunctie $r(x,y)$.
-  (Neem natuurlijke getallen $x$, $y$ met $y > 0$. Dan is $r(x,y)$ het
-  getal onder~$y$ waarvoor $x = z\times y + r(x,y)$ geldt voor een
-  bepaald getal~$z$. We spreken daarnaast af dat als $y=0$, dan
+  Definieer de restfunctie $r(x,y)$ door recursie naar waardenverloop.
+  (Als $x$, $y$ natuurlijke getallen zijn en $y > 0$, dan is $r(x,y)$
+  het getal kleiner dan~$y$ waarvoor $x = z\times y + r(x,y)$ geldt voor
+  een zekere~$z$. Spreek voor de volledigheid af dat als $y=0$, dan
   $r(x,0) = 0$.)
 \end{prob}
 
-Bedenk hoe je deze functies toch met gewone primitieve recursie kunt
-bouwen. Er is nog één flexibele variant. Bij gewone primitieve recursie
-blijven de extra invoerwaarden tijdens alle stappen hetzelfde. In deze
-variant mogen zulke \emph{parameters} onderweg veranderen:
+Ga na hoe men deze functies met gewone primitieve recursie kan
+verkrijgen. Een laatste variant van primitieve recursie is flexibeler,
+omdat de \emph{parameters} (nevenwaarden) onderweg mogen veranderen:
 \begin{align*}
 h(\vec x, 0) & = f(\vec x) \\
 h(\vec x, y+1) & = g(\vec x, y, h(k(\vec x), y))
 \end{align*}
-Ook deze variant kun je met gewone primitieve recursie nabouwen. Dat is
-niet eenvoudig. Een aanwijzing: schrijf de opeenvolgende stappen eens
-met de hand uit.
+Ook dit kan met gewone primitieve recursie worden gesimuleerd. (Dat is
+lastig. Schrijf als aanwijzing de berekening eens met de hand uit.)
 
 \end{document}

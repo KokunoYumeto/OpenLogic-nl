@@ -6,23 +6,23 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{pl}{syn}{fml}
+\olfileid[nl]{pl}{syn}{fml}
 
 \olsection{Propositionele \usetoken{P}{formula}}
 
-We bouwen de !!{formula}s van de propositielogica op uit
+!!^{formula}s van de propositielogica worden uit
 \emph{!!{propositional
     variable}s}\iftag{prvFalse}{\iftag{prvTrue}{,}{ en} de
   propositionele constante~$\lfalse$}{}\iftag{prvTrue}{\iftag{prvFalse}{
-    en}{} de propositionele constante~$\ltrue$}{}. Daarvoor gebruiken
-we \emph{logische verbindingstekens}.
+    en}{} de propositionele constante~$\ltrue$}{} opgebouwd met
+\emph{logische connectieven}.
 
 \begin{enumerate}
 \item !!a{denumerable}s verzameling~$\PVar$ van !!{propositional variable}s
   $\Obj p_0$, $\Obj p_1$, \dots
 \tagitem{prvFalse}{De propositionele constante voor !!{falsity}~$\lfalse$.}{}
 \tagitem{prvTrue}{De propositionele constante voor !!{truth}~$\ltrue$.}{}
-\item De logische verbindingstekens:
+\item De logische connectieven:
   \startycommalist
   \iftag{prvNot}{\ycomma $\lnot$ (negatie)}{}%
   \iftag{prvAnd}{\ycomma $\land$ (conjunctie)}{}%
@@ -32,11 +32,11 @@ we \emph{logische verbindingstekens}.
 \item Leestekens: (, ) en de komma.
 \end{enumerate}
 
-We noemen deze taal van de propositielogica $\Lang L_0$.
+We duiden deze taal van de propositielogica aan met $\Lang L_0$.
 
 \iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{%
-Naast de primitieve verbindingstekens hierboven gebruiken we de
-volgende \emph{gedefinieerde} symbolen:
+Naast de hierboven ingevoerde primitieve connectieven gebruiken we ook
+de volgende \emph{gedefinieerde} symbolen:
 \startycommalist
   \iftag{defNot}{\ycomma $\lnot$ (negatie)}{}%
   \iftag{defAnd}{\ycomma $\land$ (conjunctie)}{}%
@@ -48,37 +48,39 @@ volgende \emph{gedefinieerde} symbolen:
 
 \begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse}
 \begin{explain}
-Een gedefinieerd symbool hoort officieel niet bij de taal. We voeren
-het in als informele afkorting. Zonder zo'n afkorting kunnen formules
-die alleen primitieve symbolen gebruiken behoorlijk lang worden. Een
-afkorting maakt die formules dus korter. Nog belangrijker is dat ook
-de bewijzen korter worden. Voor elk primitief symbool is namelijk een
-afzonderlijk geval in een bewijs nodig. Meer primitieve symbolen
-betekenen daarom langere bewijzen.
+Een gedefinieerd symbool behoort formeel niet tot de taal, maar wordt
+als informele afkorting ingevoerd. Daarmee kunnen we formules afkorten
+die bij uitsluitend gebruik van primitieve symbolen vrij lang zouden
+worden. Dat is een duidelijk voordeel. Een nog groter voordeel is dat
+bewijzen korter worden. Elk primitief symbool moet in bewijzen immers
+afzonderlijk worden behandeld. Hoe meer primitieve symbolen er zijn,
+des te langer onze bewijzen dus worden.
 \end{explain}
 \end{tagblock}
 
 % Alternate symbols
 
 \begin{intro}
-Misschien ken je andere termen en symbolen dan de termen en symbolen
-hierboven. Logicaboeken en docenten gebruiken voor ``negatie'' vaak
-$\sim$, $\neg$ of~!\ en voor ``conjunctie'' vaak $\wedge$, $\cdot$ of
-$\&$. Voor het ``conditioneel'' of de ``implicatie'' zie je vaak $\rightarrow$,
-$\Rightarrow$ of $\supset$.
-\iftag{prvIff,defIff}{Voor ``biconditioneel'', ``bi-implicatie'' of
-  ``(materiële) equivalentie'' worden $\leftrightarrow$, $\Leftrightarrow$ en
-  $\equiv$ gebruikt.}{}
-\iftag{prvFalse,defFalse}{Het symbool $\lfalse$ heet ook wel
-  ``onwaarheid'', ``falsum'', ``absurdum'' of ``bottom''.}{}
-\iftag{prvTrue,defTrue}{Het symbool $\ltrue$ heet ook wel ``waarheid'',
-  ``verum'' of ``top''.}{}
+Wellicht kent u andere termen en symbolen dan de hierboven gebruikte.
+In logicaboeken (en door docenten) worden $\sim$, $\neg$ en~!\ vaak
+gebruikt voor ``negatie'', en $\wedge$, $\cdot$ en $\&$ voor
+``conjunctie''. Veelgebruikte symbolen voor het ``conditioneel'' of de
+``implicatie'' zijn
+$\rightarrow$, $\Rightarrow$ en $\supset$.
+\iftag{prvIff,defIff}{Symbolen voor ``biconditioneel'',
+  ``bi-implicatie'' of ``(materiële) equivalentie'' zijn
+  $\leftrightarrow$, $\Leftrightarrow$ en
+  $\equiv$.}{}
+\iftag{prvFalse,defFalse}{Het symbool $\lfalse$ wordt onder meer
+  ``onwaarheid'', ``falsum'', ``absurdum'' en ``bottom'' genoemd.}{}
+\iftag{prvTrue,defTrue}{Het symbool $\ltrue$ wordt onder meer
+  ``waarheid'', ``verum'' en ``top'' genoemd.}{}
 \end{intro}
 
 \begin{defn}[Formule]
 \ollabel{defn:formulas}
-We definiëren de verzameling~$\Frm[L_0]$ van \emph{!!{formula}s} van
-de propositielogica stap voor stap als volgt:
+De verzameling~$\Frm[L_0]$ van \emph{!!{formula}s} van de
+propositielogica wordt als volgt inductief gedefinieerd:
 \begin{enumerate}
 \tagitem{prvFalse}{$\lfalse$ is een atomaire !!{formula}.}{}
 
@@ -107,40 +109,42 @@ de propositielogica stap voor stap als volgt:
 \end{defn}
 
 \begin{explain}
-Dit is een \emph{inductieve definitie} van !!{formula}s. Je kunt haar
-zien als een bouwproces met oneindig veel stappen. In de eerste stap
-verklaren we alle atomaire formules tot formules. Dat zijn de eerste
-gevallen van de definitie: de gevallen voor
+De definitie van !!{formula}s is een \emph{inductieve definitie}. In
+wezen construeren we de verzameling !!{formula}s in oneindig veel
+stadia. In het beginstadium verklaren we alle atomaire formules tot
+formules; dit komt overeen met de eerste gevallen van de definitie,
+namelijk die voor
 \iftag{prvTrue}{$\ltrue$, }{}%
 \iftag{prvFalse}{$\lfalse$, }{}%
-$\Obj p_i$. Een ``atomaire !!{formula}'' is hier dus een !!{formula}
-met een van deze vormen.
+$\Obj p_i$. Met ``atomaire !!{formula}'' wordt dus elke !!{formula} van
+een van deze vormen bedoeld.
 
-De andere gevallen zijn regels waarmee we nieuwe !!{formula}s bouwen
-uit !!{formula}s die al klaar zijn. In de tweede stap passen we die
-regels toe op atomaire !!{formula}s. In de derde stap gebruiken we de
-atomaire formules en de formules uit de tweede stap. Zo gaan we verder.
-Iets is precies dan !!a{formula} als het uiteindelijk in een van deze
-stappen wordt gebouwd.
+De overige gevallen van de definitie geven regels om uit reeds
+geconstrueerde !!{formula}s nieuwe !!{formula}s te construeren. In het
+tweede stadium kunnen we daarmee !!{formula}s uit atomaire
+!!{formula}s construeren. In het derde stadium construeren we nieuwe
+formules uit de atomaire formules en uit de formules die in het tweede
+stadium zijn verkregen, enzovoort. Een !!{formula} is precies datgene
+wat uiteindelijk in zo'n stadium wordt geconstrueerd.
 \end{explain}
 
-Stel dat we de formule $(!B \ast !C)$ uit $!B$ en $!C$ bouwen met een
-verbindingsteken~$\ast$ voor twee plaatsen. Dan laten we het buitenste
-paar haakjes vaak weg en schrijven we gewoon~$!B \ast !C$.
+Wanneer we een formule $(!B \ast !C)$ schrijven die uit $!B$, $!C$ met
+een tweeplaatsig connectief~$\ast$ is geconstrueerd, laten we het
+buitenste paar haakjes vaak weg en schrijven we eenvoudig~$!B \ast !C$.
 
 \begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse}
 \begin{defn}
-Voor formules met de gedefinieerde operatoren gelden de volgende
-afkortingen:
+Formules die met de gedefinieerde operatoren zijn geconstrueerd, worden
+als volgt opgevat:
 
 \begin{tagenumerate}{defTrue,defFalse,defNot,defOr,defAnd,defIf,defIff}
 
 \tagitem{defTrue}{$\ltrue$ is een afkorting voor
-  \iftag{prvFalse}{$\lnot\lfalse$}{$(!A \lor \lnot !A)$ voor één vaste
+  \iftag{prvFalse}{$\lnot\lfalse$}{$(!A \lor \lnot !A)$ voor een vaste
     atomaire !!{formula}~$!A$}.}{}
 
 \tagitem{defFalse}{$\lfalse$ is een afkorting voor
-  \iftag{prvTrue}{$\lnot\ltrue$}{$(!A \land \lnot !A)$ voor één vaste
+  \iftag{prvTrue}{$\lnot\ltrue$}{$(!A \land \lnot !A)$ voor een vaste
     atomaire !!{formula}~$!A$}.}{}
 
 \tagitem{defNot}{$\lnot !A$ is een afkorting voor $!A \lif \lfalse$.}{}
@@ -163,17 +167,19 @@ afkortingen:
 \end{tagblock}
 
 \begin{defn}[Syntactische identiteit]
-Het symbool $\ident$ zegt dat twee tekenreeksen syntactisch identiek
-zijn. Dus $!A \ident !B$ geldt precies als $!A$ en $!B$ evenveel
-symbolen hebben en op elke plaats hetzelfde symbool staat.
+Het symbool $\ident$ drukt syntactische identiteit tussen tekenreeksen
+uit. Dat wil zeggen: $!A \ident !B$ geldt dan en slechts dan als $!A$ en
+$!B$ even lange tekenreeksen zijn en op elke positie hetzelfde symbool
+bevatten.
 \end{defn}
 
-Links en rechts van $\ident$ mogen ook tekenreeksen staan die aan
-elkaar zijn gezet. Zo betekent $!A \ident (!B \lor !C)$ het volgende.
-De tekenreeks~$!A$ is, in deze volgorde, opgebouwd uit een openend
-haakje, de tekenreeks $!B$, het symbool $\lor$, de tekenreeks~$!C$ en
-een sluitend haakje. Als deze identiteit geldt, weten we dus dat het
-  eerste symbool van $!A$ een openend haakje is. We weten ook dat $!A$
-  vanaf de tweede plaats de tekenreeks $!B$ bevat, dat daarna $\lor$
-volgt, enzovoort.
+Aan weerszijden van het symbool $\ident$ mogen tekenreeksen staan die
+door aaneenschakeling zijn verkregen. Zo betekent $!A \ident (!B \lor
+!C)$ dat de tekenreeks~$!A$ dezelfde is als de tekenreeks die ontstaat
+door, in deze volgorde, een openend haakje, de tekenreeks $!B$, het
+symbool $\lor$, de tekenreeks~$!C$ en een sluitend haakje aaneen te
+schakelen. In dat geval weten we dat het eerste symbool van $!A$ een
+openend haakje is, dat $!A$ de tekenreeks $!B$ als deeltekenreeks bevat
+(beginnend bij het tweede symbool), dat die deeltekenreeks door $\lor$
+wordt gevolgd, enzovoort.
 \end{document}

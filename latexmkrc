@@ -1,8 +1,8 @@
 # Instellingen van latexmk voor de volledige tekst, de boeken en losse delen
 $pdf_mode = 1;
 
-# De taal komt in de naam van de PDF: open-logic-complete-nl-gewoon.pdf
-$jobname = '%A-nl-gewoon';
+# De taal komt in de naam van de PDF: open-logic-complete-nl.pdf
+$jobname = '%A-nl';
 
 # Woordenlijst van de boeken
 # Glossary: makeindex reads a copy of the .glo with the page numbers plain (right-to-left books write

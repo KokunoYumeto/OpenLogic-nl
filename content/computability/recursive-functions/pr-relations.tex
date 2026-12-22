@@ -6,13 +6,13 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{cmp}{rec}{prr}
+\olfileid[nl]{cmp}{rec}{prr}
 \olsection{Primitief recursieve relaties}
 
 
 \begin{defn}
-Een relatie $R(\vec x)$ noemen we primitief recursief wanneer haar
-karakteristieke functie primitief recursief is. Die functie is
+Een relatie $R(\vec x)$ heet primitief recursief als haar karakteristieke
+functie,
 \[
 \Char{R}(\vec x) = \left\{
   \begin{array}{ll}
@@ -21,57 +21,55 @@ karakteristieke functie primitief recursief is. Die functie is
   \end{array}
 \right.
 \]
-Zij geeft dus 1 als de relatie geldt en anders 0.
+primitief recursief is.
 \end{defn}
 
-Dit betekent dat de primitief recursieve relatie $R(\vec x)$ precies
-geldt wanneer $\Char{R}(\vec x) = 1$. De functie $\Char{R}$ is zelf
-primitief recursief en geeft bij elke invoer alleen 1 of 0 terug. Neem
-als voorbeeld de relatie $\fn{IsZero}(x)$. Die geldt precies wanneer
-$x = 0$. De bijbehorende functie $\Char{\fn{IsZero}}$ wordt met
-primitieve recursie als volgt vastgelegd:
+Met een primitief recursieve relatie $R(\vec x)$ bedoelen we dus een
+relatie van de vorm $\Char{R}(\vec x) = 1$, waarbij $\Char{R}$ een
+primitief recursieve functie is die voor elke invoer 1 of 0 teruggeeft.
+De relatie $\fn{IsZero}(x)$ bijvoorbeeld, die precies dan geldt als
+$x = 0$, komt overeen met de functie $\Char{\fn{IsZero}}$. Deze wordt
+door primitieve recursie gedefinieerd als
 \begin{align*}
 \Char{\fn{IsZero}}(0) & = 1,\\
 \Char{\fn{IsZero}}(x+1) & = 0.
 \end{align*}
 
-We mogen de invoer van een relatie eerst met andere primitief recursieve
-functies berekenen. Daardoor zijn ook deze relaties primitief recursief:
+Relaties kunnen met andere primitief recursieve functies worden
+samengesteld. De volgende relaties zijn dus ook primitief recursief:
 \begin{enumerate}
-\item De relatie gelijk aan, $x = y$. We testen haar met
+\item De gelijkheidsrelatie, $x = y$, gedefinieerd door
   $\fn{IsZero}(\left|x - y\right|)$.
-\item De relatie kleiner dan of gelijk aan, $x \leq y$. We testen
-  haar met $\fn{IsZero}(x \tsub y)$.
+\item De relatie kleiner dan of gelijk aan, $x \leq y$, gedefinieerd
+  door $\fn{IsZero}(x \tsub y)$.
 \end{enumerate}
 
 
 \begin{prop}
-  Primitief recursieve relaties blijven primitief recursief als we ze
-  combineren met de logische bewerkingen niet, en, of en als-dan. Dus:
-  als $P(\vec x)$ en $Q(\vec x)$ primitief recursief zijn, dan geldt
-  dat ook voor
+  De verzameling primitief recursieve relaties is gesloten onder
+  booleaanse bewerkingen. Dat wil zeggen: als $P(\vec x)$ en $Q(\vec x)$
+  primitief recursief zijn, dan zijn ook
   \begin{enumerate}
   \item $\lnot P(\vec x)$
   \item $P(\vec x) \land Q(\vec x)$
   \item $P(\vec x) \lor Q(\vec x)$
-  \item $P(\vec x) \lif Q(\vec x)$.
+  \item $P(\vec x) \lif Q(\vec x)$
   \end{enumerate}
+  primitief recursief.
 \end{prop}
 
 \begin{proof}
-  Neem aan dat $P(\vec x)$ en $Q(\vec x)$ primitief recursief zijn.
-  Dan zijn hun karakteristieke functies $\Char{P}$ en $\Char{Q}$ dat
-  ook. We laten nu zien dat de karakteristieke functies van
-  $\lnot P(\vec x)$ en de andere drie combinaties eveneens primitief
-  recursief zijn.
+  Stel dat $P(\vec x)$ en $Q(\vec x)$ primitief recursief zijn, dat wil
+  zeggen dat hun karakteristieke functies $\Char{P}$ en $\Char{Q}$
+  primitief recursief zijn. We moeten aantonen dat ook de karakteristieke
+  functies van $\lnot P(\vec x)$ enzovoort primitief recursief zijn.
   \[
   \Char{\lnot P}(\vec x) = \begin{cases}
     0 & \text{als $\Char{P}(\vec x) = 1$}\\
     1 & \text{anders}
   \end{cases}
   \]
-  Voor de negatie trekken we de oorspronkelijke uitkomst dus af van 1.
-  We definiëren $\Char{\lnot P}(\vec x)$ als
+  We kunnen $\Char{\lnot P}(\vec x)$ definiëren als
   $1 \tsub \Char{P}(\vec x)$.
   \[
   \Char{P \land Q}(\vec x) = \begin{cases}
@@ -79,11 +77,10 @@ functies berekenen. Daardoor zijn ook deze relaties primitief recursief:
     0 & \text{anders}
   \end{cases}
   \]
-  Bij de bewerking en moeten beide uitkomsten 1 zijn. Daarom definiëren we
-  $\Char{P \land Q}(\vec x)$ als
-  $\Char{P}(\vec x) \cdot \Char{Q}(\vec x)$, of als
-  $\fn{min}(\Char{P}(\vec x), \Char{Q}(\vec x))$. Voor de bewerkingen
-  of en als-dan krijgen we op dezelfde manier
+  We kunnen $\Char{P \land Q}(\vec x)$ definiëren als
+  $\Char{P}(\vec x) \cdot \Char{Q}(\vec x)$ of als
+  $\fn{min}(\Char{P}(\vec x), \Char{Q}(\vec x))$. Op soortgelijke wijze
+  geldt
   \begin{align*}
     \Char{P \lor Q}(\vec x) & = \fn{max}(\Char{P}(\vec x), \Char{Q}(\vec x)) \text{ en}\\
     \Char{P \lif Q}(\vec x) & = \fn{max}(1 \tsub
@@ -92,69 +89,64 @@ functies berekenen. Daardoor zijn ook deze relaties primitief recursief:
 \end{proof}
 
 \begin{prop}
-  Een begrensde kwantor kijkt alleen naar waarden onder een genoemde
-  grens. Als $R(\vec x, z)$ een primitief recursieve relatie is, dan
-  zijn de volgende twee begrensde relaties ook primitief recursief:
+  De verzameling primitief recursieve relaties is gesloten onder
+  begrensde kwantificatie. Als $R(\vec x, z)$ een primitief recursieve
+  relatie is, dan zijn dus ook de relaties
   \begin{align*}
     & \bforall{z < y}{R(\vec x, z)} \text{ en}\\
     & \bexists{z < y}{R(\vec x, z)}.
   \end{align*}
-  $\bforall{z < y}{R(\vec x, z)}$ geldt voor $\vec x$ en $y$ wanneer
-  $R(\vec x, z)$ geldt voor elke~$z$ die kleiner is dan~$y$. Bij
-  $\bexists{z < y}{R(\vec x, z)}$ hoeft de relatie maar voor ten minste
-  één van die waarden te gelden.
+  $\bforall{z < y}{R(\vec x, z)}$ geldt voor $\vec x$ en $y$ precies
+  dan als $R(\vec x, z)$ geldt voor elke~$z$ kleiner dan~$y$; voor
+  $\bexists{z < y}{R(\vec x, z)}$ geldt de overeenkomstige
+  existentiële voorwaarde.
 \end{prop}
 
 \begin{proof}
-  Bij $\bforall{z < 0}{R(\vec x, z)}$ zijn er geen waarden om te
-  controleren: er zijn immers geen $z$ die kleiner zijn dan~$0$.
-  Daarom spreken we af dat deze uitspraak waar is. Om
-  dezelfde reden spreken we af dat $\bexists{z < 0}{R(\vec x, z)}$
-  onwaar is. Een begrensde `voor alle'-kwantor werkt als een eindig
-  product of als telkens opnieuw het minimum nemen. Stel
-  $P(\vec x, y) \defiff \bforall{z < y}{R(\vec x, z)}$. Dan definiëren
-  we $\Char{P}(\vec x, y)$ met
+  Volgens afspraak beschouwen we $\bforall{z < 0}{R(\vec x, z)}$ als
+  waar, om de eenvoudige reden dat er geen $z$ kleiner dan~$0$ is, en
+  $\bexists{z < 0}{R(\vec x, z)}$ als onwaar. Een begrensde universele
+  kwantor werkt net als een eindig product of een herhaald minimum. Als
+  $P(\vec x, y) \defiff \bforall{z < y}{R(\vec x, z)}$, dan kan
+  $\Char{P}(\vec x, y)$ worden gedefinieerd door
   \begin{align*}
     \Char{P}(\vec x, 0) & = 1\\
     \Char{P}(\vec x, y+1) & =
     \fn{min}(\Char{P}(\vec x, y), \Char{R}(\vec x, y)).
   \end{align*}
-  Voor een begrensde `er bestaat'-kwantor nemen we op dezelfde manier
-  $\fn{max}$. We kunnen hem ook uit de begrensde `voor alle'-kwantor
-  maken met
+  Begrensde existentiële kwantificatie kan op dezelfde wijze met
+  $\fn{max}$ worden gedefinieerd. Zij kan ook uit begrensde universele
+  kwantificatie worden gedefinieerd met de equivalentie
   $\bexists{z < y}{R(\vec x, z)}
-  \liff \lnot \bforall{z < y}{\lnot R(\vec x, z)}$. Tot slot kunnen we
-  een grens waar de eindwaarde meetelt altijd omzetten in een grens met
-  alleen kleinere waarden. Zo is
-  $\bexists{x \leq y}{\dots x\dots}$ hetzelfde als
-  $\bexists{x < y+1}{\dots x \dots}$.
+  \liff \lnot \bforall{z < y}{\lnot R(\vec x, z)}$. Merk bijvoorbeeld op
+  dat een begrensde kwantor van de vorm $\bexists{x \leq y}{\dots
+  x\dots}$ equivalent is met $\bexists{x < y+1}{\dots x \dots}$.
 \end{proof}
 
 \begin{prob}
-  Laat zien dat de drieplaatsige relatie $x \equiv y \mod n$
+  Toon aan dat de drieplaatsige relatie $x \equiv y \mod n$
   (congruentie modulo~$n$) primitief recursief is.
 \end{prob}
 
-Ook de functie $\fn{cond}(x,y,z)$ is nuttig. Deze primitief recursieve
-functie kiest één van de laatste twee invoerwaarden:
+Een andere nuttige primitief recursieve functie is de functie voor
+gevalsonderscheiding $\fn{cond}(x,y,z)$, gedefinieerd door
 \begin{align*}
   \fn{cond}(x,y,z) & = \begin{cases}
   y & \text{als $x = 0$} \\
   z & \text{anders}.
 \end{cases}
-\intertext{We leggen haar recursief vast met}
+\intertext{Deze functie wordt recursief gedefinieerd door}
 \fn{cond}(0,y,z) & = y,\\
 \fn{cond}(x+1,y,z) & = z.
 \end{align*}
-Met deze functie kunnen we een nieuwe primitief recursieve functie per
-geval vastleggen, zolang alle gebruikte functies en relaties primitief
-recursief zijn:
+Hiermee kunnen definities van primitief recursieve functies door
+gevalsonderscheiding uit primitief recursieve relaties worden
+gerechtvaardigd:
 
 \begin{prop}
-Neem primitief recursieve functies $g_0(\vec x)$, \dots,~$g_m(\vec x)$
-en primitief recursieve relaties $R_0(\vec x)$, \dots,
-$R_{m-1}(\vec x)$. Dan is de volgende functie $f$ ook primitief
-recursief:
+Als $g_0(\vec x)$, \dots,~$g_m(\vec x)$ primitief recursieve functies
+zijn en $R_0(\vec x)$, \dots, $R_{m-1}(\vec x)$ primitief recursieve
+relaties zijn, dan is ook de functie $f$, gedefinieerd door
 \[
 f(\vec x) = \begin{cases}
     g_0(\vec x) & \text{als $R_0(\vec{x})$} \\
@@ -166,18 +158,16 @@ f(\vec x) = \begin{cases}
     g_m(\vec x) & \mbox{anders}
 \end{cases}
 \]
-We testen de relaties dus in de getoonde volgorde. De eerste die geldt,
-bepaalt de uitkomst; als geen enkele geldt, krijgen we de laatste
-functie-uitkomst.
+primitief recursief.
 \end{prop}
 
 \begin{proof}
-  Als $m = 1$, is dit precies de functie
+  Voor $m = 1$ is dit precies de functie die wordt gedefinieerd door
   \[
   f(\vec x) = \fn{cond}(\Char{\lnot R_0}(\vec x),g_0(\vec x),g_1(\vec
   x)).
   \]
-  Als $m$ groter is dan $1$, passen we deze constructie herhaaldelijk
-  toe.
+  Voor $m$ groter dan $1$ kan men eenvoudig definities van deze vorm
+  samenstellen.
 \end{proof}
 \end{document}

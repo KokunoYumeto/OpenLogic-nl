@@ -6,156 +6,119 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{inc}{inp}{tar}
+\olfileid[nl]{inc}{inp}{tar}
 
-\olsection{De stelling van Tarski: één formule kan niet alle rekenkundige waarheid herkennen}
+\olsection{De ondefinieerbaarheid van waarheid}
 
-Het begrip \emph{definieerbaarheid} betekent hier dat we iets met een
-formule in de taal van de rekenkunde kunnen vastleggen. Om dat precies
-te maken, moeten we eerst hebben afgesproken hoe we de formules en
-zinnen uit die taal lezen. Volgens de bedoelde lezing gaan de zinnen
-over de gewone natuurlijke getallen. Elke uitspraak die zo ontstaat,
-is waar of onwaar. Laat $\Struct{N}$ de !!{structure} zijn waarvan de
-objecten precies de getallen uit $\Nat$ zijn. De symbolen uit de taal
-van de rekenkunde krijgen er hun gebruikelijke betekenis. De notatie
-$\Sat{N}{!A}$ betekent dan: ``$!A$ is waar als we de rekenkundige
-symbolen op deze gewone manier lezen.''
+Het begrip \emph{definieerbaarheid} veronderstelt een formele semantiek
+voor de taal van de rekenkunde. We hebben een verzameling formules en
+zinnen in de taal van de rekenkunde beschreven. Volgens de ``bedoelde
+interpretatie'' worden zulke zinnen opgevat als uitspraken over de
+natuurlijke getallen, en zo'n uitspraak kan waar of onwaar zijn. Zij
+$\Struct{N}$ de !!{structure} met domein $\Nat$ en de
+standaardinterpretatie van de symbolen uit de taal van de rekenkunde.
+Dan betekent $\Sat{N}{!A}$: ``$!A$ is waar onder de
+standaardinterpretatie.''
 
 \begin{defn}
-Neem een relatie $R(x_1,\dots,x_k)$ op natuurlijke getallen. We kunnen
-deze relatie in $\Struct{N}$ met een formule vastleggen. We zeggen dan
-dat zij daar \emph{definieerbaar} is. Dat kan precies als er een formule
-$!A(x_1,\dots,x_k)$ in de taal van de rekenkunde bestaat met de
-volgende eigenschap. Kies willekeurige getallen $n_1,\dots,n_k$. Dan
-geldt $R(n_1,\dots,n_k)$ dan en slechts dan als
-$\Sat{N}{!A(\num n_1,\dots,\num n_k)}$.
-Links staat dat de relatie voor de gekozen getallen geldt. Rechts
-vullen we de vaste getaltekens in de formule in. De zin die dan
-ontstaat, moet waar zijn voor de gewone natuurlijke getallen.
+Een relatie $R(x_1,\dots,x_k)$ op natuurlijke getallen heet
+\emph{definieerbaar} in $\Struct{N}$ dan en slechts dan als er een
+formule $!A(x_1,\dots,x_k)$ in de taal van de rekenkunde bestaat zodat
+voor alle $n_1,\dots,n_k$ geldt: $R(n_1,\dots,n_k)$ dan en slechts dan
+als $\Sat{N}{!A(\num n_1,\dots,\num n_k)}$.
 \end{defn}
 
-We kunnen dezelfde eigenschap met bewijsbaarheid beschrijven. Een
-relatie is precies dan definieerbaar in $\Struct{N}$ als zij
-representeerbaar is in de theorie $\Th{TA}$. Hier gebruiken we de
-theorie $\Th{TA} = \Setabs{!A}{\Sat{N}{!A}}$. Zij bevat alle
-rekenkundige zinnen die waar zijn voor de gewone natuurlijke getallen.
-Dit heet ware rekenkunde. Die theorie bevat dus precies de ware zinnen.
-Daarom bewijst deze theorie voor elke rij getallen precies het juiste
-ja- of nee-geval. Dit betekent hetzelfde: de formule legt de relatie
-precies vast voor de gewone natuurlijke getallen. Is die stap
-nog niet duidelijk? Vergelijk dan de twee definities nog eens.
+Anders gezegd: een relatie is definieerbaar in $\Struct{N}$ dan en
+slechts dan als zij representeerbaar is in de theorie $\Th{TA}$, waarbij
+$\Th{TA} = \Setabs{!A}{\Sat{N}{!A}}$ de verzameling ware zinnen van de
+rekenkunde is. (Als dit niet meteen duidelijk is, ga dan terug naar de
+definities en verifieer dat dit inderdaad zo is.)
 
 \begin{lem}
-Elke berekenbare relatie---dus elke relatie waarvoor een algoritme bij
-iedere invoer beslist of zij geldt---is met een formule vast te leggen
-in~$\Struct{N}$.
+Elke berekenbare relatie is definieerbaar in~$\Struct{N}$.
 \end{lem}
 
 \begin{proof}
-Een eerder resultaat geeft voor zo'n relatie een formule die haar in
-$\Th{Q}$ representeert. Die formule levert voor ieder stel getallen het
-juiste ja- of nee-geval. Wat deze theorie daarover bewijst, is waar in
-de gewone natuurlijke getallen. Dezelfde formule legt de relatie dus
-ook in $\Struct{N}$ vast.
+Uit de definities volgt rechtstreeks dat een formule die een relatie
+in $\Th{Q}$ representeert, diezelfde relatie in $\Struct{N}$
+definieert.
 \end{proof}
 
-Geldt het omgekeerde ook? Heeft elke relatie die we in $\Struct{N}$
-met een formule kunnen vastleggen ook een algoritme dat altijd beslist
-of zij geldt? Nee. De volgende relatie is een tegenvoorbeeld.
+Nu kunnen we vragen of ook de omkering geldt. Is elke relatie die in
+$\Struct{N}$ definieerbaar is ook berekenbaar? Het antwoord is nee.
+Bijvoorbeeld:
 
 \begin{lem}
-De stoprelatie---de relatie die aangeeft of een programma met een
-bepaalde code bij een gegeven invoer stopt---is definieerbaar in
-$\Struct{N}$.
+De stoprelatie is definieerbaar in $\Struct{N}$.
 \end{lem}
 
 \begin{proof}
-De normaalvormstelling van Kleene geeft elke partieel berekenbare
-functie~$f$ een index~$e$. Zo'n index is een code van een programma
-voor de functie. Voor die code geldt $f(x) =
-U(\umin{s}{T(e,x,s)})$ voor alle $x \in \Nat$. De functie $U$ heeft
-voor elke invoer een uitkomst. Voor elke invoer kan een algoritme
-beslissen of de relatie $T$ geldt. Beide zijn primitief recursief en dus totaal. De
-relatie T zegt dat een getal een voltooide berekening met de gegeven
-programmacode en invoer vastlegt. De functie U leest de uitkomst uit
-die berekening. De waarde $f(x)$ bestaat dus---met andere woorden: de
-berekening stopt---precies als er een~$s$ is waarvoor $T(e,x,s)$
-geldt.
+Volgens de normaalvormstelling van Kleene heeft elke partieel
+berekenbare functie~$f$ een index~$e$ zodat $f(x) =
+U(\umin{s}{T(e,x,s)})$ voor alle $x \in \Nat$, waarbij $U$ en $T$
+primitief recursief en dus totaal zijn. Bijgevolg is $f(x)$
+gedefinieerd (dat wil zeggen: de berekening stopt) dan en slechts dan
+als er een~$s$ bestaat waarvoor $T(e,x,s)$ geldt.
 
-Laat $H$ nu de stoprelatie zijn. Volgens de vorige alinea is dat
-precies de volgende verzameling paren:
+Zij nu $H$ de stoprelatie, dus
 \[
 H = \Setabs{\tuple{e,x}}{\lexists[s][T(e, x, s)]}.
 \]
-Laat $!D_T$ een formule zijn die de relatie $T$ in $\Struct{N}$
-vastlegt. Dan kunnen we in de vorige beschrijving de relatie vervangen
-door die formule:
+Laat $!D_T$ de relatie $T$ in $\Struct{N}$ definiëren. Dan
 \[
 H = \Setabs{\tuple{e,x}}{\Sat{N}{\lexists[s][!D_T(\num e, \num x, s)]}},
 \]
-De formule $\lexists[s][!D_T(z, x, s)]$ legt dus de stoprelatie~$H$ in
-$\Struct{N}$ vast.
+zodat $\lexists[s][!D_T(z, x, s)]$ de relatie~$H$ in $\Struct{N}$
+definieert.
 \end{proof}
 
 \begin{prob}
-Laat zien dat de relatie
-$Q(n) \defiff n \in \Setabs{\Gn{!A}}{\Th{Q} \Proves !A}$ met een
-formule in de rekenkunde is vast te leggen.
+Laat zien dat $Q(n) \defiff n \in \Setabs{\Gn{!A}}{\Th{Q} \Proves !A}$
+definieerbaar is in de rekenkunde.
 \end{prob}
 
-We hebben nu verschillende relaties met een rekenkundige formule
-vastgelegd. Kan dat ook voor de hele theorie $\Th{TA}$? Kan één formule
-precies de codes herkennen van alle ware rekenkundige zinnen? Dat is
-de vraag of de verzameling $\Setabs{\Gn{!A}}{\Sat{N}{!A}}$ in de
-rekenkunde definieerbaar is. De stelling van Tarski zegt dat dit niet
-kan.
+Hoe zit het met $\Th{TA}$ zelf? Is deze theorie definieerbaar in de
+rekenkunde? Anders gezegd: is de verzameling
+$\Setabs{\Gn{!A}}{\Sat{N}{!A}}$ definieerbaar in de rekenkunde? De
+stelling van Tarski geeft een ontkennend antwoord.
 
 \begin{thm}
 \ollabel{thm:tarski}
-De verzameling van alle rekenkundige !!{sentence}s die waar zijn voor
-de gewone natuurlijke getallen, is niet met één rekenkundige formule
-vast te leggen.
+De verzameling ware !!{sentence}s van de rekenkunde is niet
+definieerbaar in de rekenkunde.
 \end{thm}
 
 \begin{proof}
-Stel dat één formule $!D(x)$ dit wel kon. Dan zou voor elke
-rekenkundige zin gelden: $\Sat{N}{!A}$ dan en slechts dan als
-$\Sat{N}{!D(\gn{!A})}$. De formule herkent de code van de zin dus
-precies wanneer die zin waar is. Het diagonalisatielemma geeft ons nu
-een zin $!A$ waarvoor $\Th{Q} \Proves !A \liff \lnot
-!D(\gn{!A})$. Omdat wat die theorie bewijst waar is in de gewone
-natuurlijke getallen, volgt daaruit
-$\Sat{N}{!A \liff \lnot !D(\gn{!A})}$. Deze speciaal gebouwde zin is
-dus waar precies als de formule haar code niet als waar herkent. We
-hebben nu twee tegengestelde voorwaarden. Volgens de veronderstelde
-definitie herkent de formule de code juist wel wanneer de zin waar is.
-Volgens de speciaal gebouwde zin geldt $\Sat{N}{!A}$ dan en
-slechts dan als $\Sat{N}{\lnot !D(\gn{!A})}$. Dat is een
-tegenspraak. De formule $!D(y)$ kan de verzameling ware rekenkundige
-uitspraken dus niet definiëren.
+Stel dat $!D(x)$ deze verzameling definieerde, dus dat
+$\Sat{N}{!A}$ dan en slechts dan als $\Sat{N}{!D(\gn{!A})}$. Volgens
+het diagonalisatielemma is er een zin $!A$ zodat
+$\Th{Q} \Proves !A \liff \lnot !D(\gn{!A})$, en dus
+$\Sat{N}{!A \liff \lnot !D(\gn{!A})}$. Maar dan geldt
+$\Sat{N}{!A}$ dan en slechts dan als
+$\Sat{N}{\lnot !D(\gn{!A})}$, in strijd met de veronderstelling dat
+$!D(y)$ de verzameling ware uitspraken van de rekenkunde definieert.
 \end{proof}
 
-Tarski gebruikte hetzelfde idee voor het algemenere filosofische
-begrip waarheid. Neem een willekeurige taal $L$. Wat moet een goede
-uitleg van waarheid voor $L$ dan doen? Volgens Tarski moet zij voor elke
-zin $X$ het volgende opleveren:
+Tarski paste deze analyse toe op een algemener filosofisch begrip van
+waarheid. Voor een willekeurige taal $L$ betoogde hij dat een adequaat
+waarheidsbegrip voor $L$ voor elke zin $X$ aan het volgende moet
+voldoen:
 \begin{quote}
 `$X$' is waar dan en slechts dan als $X$.
 \end{quote}
-Zijn bekende voorbeeld gaat over het Engels. In Nederlandse vertaling
-luidt het:
+Tarski's vaak aangehaalde voorbeeld voor het Engels luidt, in
+Nederlandse vertaling:
 \begin{quote}
 `Sneeuw is wit' is waar dan en slechts dan als sneeuw wit is.
 \end{quote}
-Stel nu dat een taal sterk genoeg is om de diagonaalfunctie te
-representeren. Neem ook een predicaat $T(x)$ in die taal. Dan kunnen we een
-zin $X$ bouwen die zegt: ``$X$ dan en slechts dan als niet
-$T(\text{`$X$'})$.'' Die zin zegt dus van haar eigen aangehaalde vorm
-dat het predicaat er niet voor geldt. Een waarheidspredicaat mag een
-zin niet tegelijk waar en onwaar noemen. Daarom kan één predicaat niet
-voor alle zinnen van zo'n taal de waarheid aangeven als we binnen
-dezelfde taal blijven. We moeten buiten de taal stappen en er in een
-andere taal over spreken. We kunnen een waarheidspredicaat voor een
-taal dus niet in die taal zelf definiëren.
+Voor elke taal die sterk genoeg is om de diagonaalfunctie te
+representeren, en voor elk talig predicaat $T(x)$, kunnen we echter een
+zin $X$ construeren die voldoet aan: ``$X$ dan en slechts dan als niet
+$T(\text{`$X$'})$.'' Omdat een waarheidspredicaat niet sommige zinnen
+zowel waar als onwaar mag noemen, concludeerde Tarski dat men geen
+waarheidspredicaat voor alle zinnen van een taal kan specificeren
+zonder op de een of andere manier buiten de grenzen van die taal te
+treden. Een waarheidspredicaat voor een taal kan dus niet in die taal
+zelf worden gedefinieerd.
 
 \end{document}

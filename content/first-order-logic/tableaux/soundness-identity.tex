@@ -6,45 +6,42 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{fol}{tab}{sid}
+\olfileid[nl]{fol}{tab}{sid}
 
-\olsection{Correctheid met \usetoken{S}{identity}: ook de gelijkheidsregels blijven veilig}
+\olsection{Correctheid met \usetoken{S}{identity}}
 
 \begin{prop}
-Ook met regels voor identiteit zijn !!{tableau}s correct. Een gesloten
-!!{tableau} kan dus niet vervulbaar zijn.
+!!^{tableau}s met regels voor identiteit zijn correct: geen gesloten
+!!{tableau} is vervulbaar.
 \end{prop}
 
 \begin{proof}
-We gebruiken hetzelfde idee als eerder. Neem !!a{tableau} met een
-vervulbare tak en pas op die tak een van de regels voor~$\eq$ toe. We
-hoeven alleen te bewijzen dat de nieuwe tak ook vervulbaar is. Laat
-$\Gamma$ de verzameling !!{signed formula}s op de tak zijn. Neem een
-!!{structure}~$\Struct{M}$ die alle formules in~$\Gamma$ waar maakt.
+Net als eerder hoeven we alleen aan te tonen dat, als !!a{tableau} een
+vervulbare tak heeft, de tak die ontstaat door er een van de regels
+voor~$\eq$ op toe te passen ook vervulbaar is. Laat $\Gamma$ de
+verzameling !!{signed formula}s op de tak zijn en laat $\Struct{M}$
+!!a{structure} zijn die~$\Gamma$ vervult.
 
-Breid de tak eerst uit met~$\eq$. Dat betekent dat we de
-!!{signed formula}~$\sFmla{\True}{\eq[t][t]}$ toevoegen. Natuurlijk
-geldt $\Sat{M}{\eq[t][t]}$. Daarom maakt $\Struct{M}$ ook alle formules
-in $\Gamma \cup \{\sFmla{\True}{\eq[t][t]}\}$ waar.
+Stel dat de tak met~$\eq$ wordt uitgebreid, dat wil zeggen door de
+!!{signed formula}~$\sFmla{\True}{\eq[t][t]}$ toe te voegen.
+Vanzelfsprekend geldt $\Sat{M}{\eq[t][t]}$, zodat $\Struct{M}$ ook
+$\Gamma \cup \{\sFmla{\True}{\eq[t][t]}\}$ vervult.
 
-Breid de tak nu uit met $\TRule{\True}{\eq}$. We voegen dan de
-!!{signed formula}~$\sFmla{S}{!A(t_2)}$ toe. In $\Gamma$ staan al
-zowel $\sFmla{\True}{\eq[t_1][t_2]}$ als
-$\sFmla{\True}{!A(t_1)}$. Daarom gelden
-$\Sat{M}{\eq[t_1][t_2]}$ en $\Sat{M}{!A(t_1)}$. Kies een toekenning
-$s$ van objecten aan variabelen waarvoor
-$s(x) = \Value{t_1}{M}$. Volgens
-\olref[syn][ass]{prop:sentence-sat-true} geldt dan
-$\Sat{M}{!A(t_1)}[s]$. Omdat $\varAssign{s}{s}{x}$, volgt uit
-\olref[syn][ext]{prop:ext-formulas} dat $\Sat{M}{!A(x)}[s]$. Verder
-geldt $\Sat{M}{\eq[t_1][t_2]}$. Dus is
-$\Value{t_1}{M} = \Value{t_2}{M}$ en daarom
-$s(x) = \Value{t_2}{M}$. Pas
-\olref[syn][ext]{prop:ext-formulas} nog een keer toe. Dan krijgen we
-ook $\Sat{M}{!A(t_2)}[s]$. Volgens
-\olref[syn][ass]{prop:sentence-sat-true} geldt dus
-$\Sat{M}{!A(t_2)}$. Voor $\TRule{\False}{\eq}$ werkt het bewijs op
-dezelfde manier.
+Als de tak met $\TRule{\True}{\eq}$ wordt uitgebreid, voegen we een
+!!{signed formula}~$\sFmla{S}{!A(t_2)}$ toe, maar $\Gamma$ bevat zowel
+$\sFmla{\True}{\eq[t_1][t_2]}$ als $\sFmla{\True}{!A(t_1)}$. Er geldt
+dus $\Sat{M}{\eq[t_1][t_2]}$ en $\Sat{M}{!A(t_1)}$. Laat $s$ een
+bedeling zijn waarvoor $s(x) = \Value{t_1}{M}$. Volgens
+\olref[syn][ass]{prop:sentence-sat-true} geldt
+$\Sat{M}{!A(t_1)}[s]$. Omdat $\varAssign{s}{s}{x}$, geldt volgens
+\olref[syn][ext]{prop:ext-formulas} dat $\Sat{M}{!A(x)}[s]$. Omdat
+$\Sat{M}{\eq[t_1][t_2]}$, geldt
+$\Value{t_1}{M} = \Value{t_2}{M}$ en dus $s(x) = \Value{t_2}{M}$.
+Door \olref[syn][ext]{prop:ext-formulas} nogmaals toe te passen,
+krijgen we ook $\Sat{M}{!A(t_2)}[s]$. Volgens
+\olref[syn][ass]{prop:sentence-sat-true} geldt
+$\Sat{M}{!A(t_2)}$. Het geval van $\TRule{\False}{\eq}$ wordt op
+dezelfde wijze behandeld.
 \end{proof}
 
 \end{document}

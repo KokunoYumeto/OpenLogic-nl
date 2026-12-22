@@ -6,117 +6,113 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{sfr}{siz}{pai}
-\olsection{Paarfuncties en de codes die ze geven}
+\olfileid[nl]{sfr}{siz}{pai}
+\olsection{Paarfuncties en codes}
 
 \begin{explain}
-Aan de zigzagmethode van Cantor zie je dat je $\Nat^n$ in een lijst kunt zetten.
-Kijk nu naar onze tabel voor $\Nat^2$. Als je de zigzag door de tabel
-volgt en de plaatsen telt, zie je dat $\tuple{1,2}$ het getal~$7$
-krijgt. Het zou handig zijn als we dit getal meteen konden uitrekenen.
-Daarvoor willen we de functie die bij elk paar teruggaat naar zijn nummer
-in de zigzaglijst: de
-\emph{inverse} $g\colon \Nat^2 \to \Nat$, waarbij
+Cantors zigzagmethode maakt zichtbaar dat $\Nat^n$ kan worden opgesomd. Laten
+we ons echter richten op de tabel die $\Nat^2$ voorstelt. Als we de
+zigzaglijn in de tabel volgen en de posities tellen, zien we dat
+$\tuple{1,2}$ aan het getal~$7$ wordt gekoppeld. Het zou echter handig
+zijn dit rechtstreeks te kunnen berekenen. We willen dus de
+\emph{inverse} van de zigzagopsomming bij de hand hebben,
+$g\colon \Nat^2 \to \Nat$, waarvoor geldt
 \[
 g(\tuple{0,0}) = 0, \;
 g(\tuple{0,1}) = 1, \;
 g(\tuple{1,0}) = 2, \; \dots,  
 g(\tuple{1,2}) = 7, \; \dots
 \]
-Met deze functie rekenen we precies uit op welke plaats $\tuple{n, m}$
-in onze lijst komt.
+Daarmee kunnen we precies berekenen op welke plaats $\tuple{n, m}$ in
+onze opsomming voorkomt.
 
-We kunnen $g$ direct vastleggen met twee feiten. Als de kolomindex
-groter is dan nul en in het vakje op rij $n$ en in kolom $m$ de
-waarde~$v$ staat, dan staat in het vakje op
-rij $(n+1)$ en in kolom $(m-1)$ de waarde $v + 1$. Het tweede feit is
-dat de eerste rij van onze lijst de driehoeksgetallen bevat. Die beginnen
-met $0$, $1$, $3$, $6$, enzovoort. Het $k$-de driehoeksgetal krijg je
-door de natuurlijke getallen tot en met $k$ op te tellen. Dat kun je uitrekenen
-als $k(k+1)/2$. Met beide feiten krijgen we deze functie:
+In feite kunnen we $g$ rechtstreeks definiëren. Daarvoor gebruiken we
+twee feiten. Ten eerste: als de kolomindex positief is en op het
+snijpunt van de $n$-de rij en de $m$-de kolom de waarde~$v$ staat, dan
+staat op het snijpunt van de
+$(n+1)$-ste rij en de $(m-1)$-ste kolom de waarde $v + 1$. Ten tweede
+bestaat de eerste rij van onze opsomming uit de driehoeksgetallen,
+beginnend met $0$, $1$, $3$, $6$, enzovoort. Het $k$-de
+driehoeksgetal is de som van de natuurlijke getallen tot en met $k$; die som kan
+worden berekend als $k(k+1)/2$. Deze twee feiten geven de functie
 \[
   g(n,m) = \frac{(n+m+1)(n+m)}{2} + n
 \]
-Meestal schrijven we $g(n, m)$ in plaats van $g(\tuple{n, m})$. Dat
-leest makkelijker. De formule zegt: zoek eerst het
-$(n+m)^\text{de}$ driehoeksgetal en tel daar $n$ bij op. Zo komen de
-getallen precies in de juiste vakjes van de tabel. Het paar
-$\tuple{1, 2}$ krijgt dus $\frac{4 \times 3}{2} + 1 = 7$.
+Meestal schrijven we $g(n, m)$ in plaats van $g(\tuple{n, m})$, omdat
+dat prettiger leest. De formule zegt dat we eerst het
+$(n+m)^\text{de}$ driehoeksgetal bepalen en daar vervolgens $n$ bij
+optellen. Deze formule vult de tabel precies op de gewenste manier. In het
+bijzonder wordt het paar $\tuple{1, 2}$ afgebeeld op $\frac{4 \times 3}{2} +
+1 = 7$.
 
-De functie $g$ is dus de \emph{inverse} van een opsomming van paren. Bij elk
-paar geeft ze het nummer van zijn plaats in de lijst.
-Zo'n functie heet een \emph{paarfunctie}.
+Deze functie $g$ is de \emph{inverse} van een opsomming van een
+verzameling paren. Zulke functies heten \emph{paarfuncties}.
 \end{explain}
 
 \begin{defn}[Paarfunctie]
-  Een functie $f\colon A \times B \to \Nat$ heet een rekenkundige
-  \emph{paarfunctie} als $f$ injectief is: verschillende invoerparen
-  krijgen dan verschillende getallen. We zeggen ook: $f$
-  \emph{codeert} $A \times B$. Het getal $f(x,y)$ is de
+  Een functie $f\colon A \times B \to \Nat$ is een rekenkundige
+  \emph{paarfunctie} als $f$ injectief is. We zeggen ook: $f$
+  \emph{codeert} $A \times B$, en $f(x,y)$ is de
   \emph{code} van $\tuple{x,y}$.
 \end{defn}
 
 \begin{explain}
 Met paarfuncties kunnen we bijvoorbeeld paren van natuurlijke getallen
-coderen. Elk \emph{paar} krijgt dan \emph{één} getal. Met de
-inverse van de paarfunctie gaan we de andere kant op: we vinden uit welk
-paar bij het getal hoort. Dat heet het getal \emph{decoderen}.
+coderen. Anders gezegd: we kunnen elk \emph{paar} elementen door
+\emph{één} getal voorstellen. Met de inverse van de paarfunctie
+kunnen we het getal \emph{decoderen}, dat wil zeggen: bepalen welk paar
+het voorstelt.
 \end{explain}
 
 \begin{prob}
-Geef een manier om alle niet-negatieve rationale getallen in één lijst
-te zetten.
+Geef een opsomming van de verzameling van alle niet-negatieve rationale
+getallen.
 \end{prob}
 
 \begin{prob}
-Laat zien dat $\Rat$ !!{enumerable} is. Bedenk daarbij dat je elk
-rationaal getal kunt schrijven als een breuk $z/m$ met $z \in \Int$,
-$m \in \Nat^+$.
+Toon aan dat $\Rat$ !!{enumerable} is. Bedenk dat elk rationaal getal
+kan worden geschreven als een breuk $z/m$ met $z \in \Int$, $m \in \Nat^+$.
 \end{prob}
 
 \begin{prob}
-Beschrijf hoe je alle elementen van $\Bin^*$ in één lijst zet.
+Definieer een opsomming van $\Bin^*$.
 \end{prob}
 
 \begin{prob}
-Denk terug aan je eerste cursus logica: elke mogelijke tabel met
-waarheidswaarden legt een waarheidsfunctie vast. De waarheidsfuncties
-zijn dus precies alle functies $\Bin^k \to \Bin$ voor een bepaalde
-$k$. Bewijs dat je de verzameling van alle waarheidsfuncties in een
-lijst kunt zetten.
+Uit de inleidende cursus logica weten we dat elke mogelijke waarheidstafel een
+waarheidsfunctie weergeeft. De waarheidsfuncties zijn dus precies alle functies
+$\Bin^k \to \Bin$ voor een zekere~$k$. Bewijs dat de verzameling van alle
+waarheidsfuncties kan worden opgesomd.
 \end{prob}
 
 \begin{prob}
-Neem een willekeurige oneindige !!{enumerable}s verzameling. Laat zien
-dat de verzameling van alle eindige deelverzamelingen ervan ook
-!!{enumerable} is.
+Toon aan dat de verzameling van alle eindige deelverzamelingen van een
+willekeurige oneindige !!{enumerable}s verzameling !!{enumerable} is.
 \end{prob}
 
 \begin{prob}
-Een deelverzameling van $\Nat$ heet \emph{co-eindig} als er binnen $\Nat$ maar
-eindig veel getallen buiten liggen. Precies gezegd: $A \subseteq \Nat$
-is co-eindig dan en slechts dan als $\Nat\setminus A$
-eindig is. Laat de !!{element}s van $I$ precies de eindige en co-eindige
-deelverzamelingen van $\Nat$ zijn. Laat zien dat $I$ !!{enumerable} is.
+Een deelverzameling van $\Nat$ heet \emph{co-eindig} dan en slechts dan
+als zij in $\Nat$ het complement van een eindige verzameling is; dus
+is $A \subseteq \Nat$ co-eindig dan en slechts dan als
+$\Nat\setminus A$ eindig is. Laat $I$ de verzameling zijn waarvan de
+!!{element}s precies de eindige en co-eindige deelverzamelingen van
+$\Nat$ zijn. Toon aan dat $I$ !!{enumerable} is.
 \end{prob}
 
 \begin{prob}
-Laat zien dat het samenvoegen van !!{enumerable} veel !!{enumerable}s
-verzamelingen weer een !!{enumerable}s verzameling oplevert. Precies
-gezegd: neem verzamelingen $A_1$, $A_2$, \dots{} waarvan elke $A_i$
-!!{enumerable} is. Laat zien dat ook de verzameling waarin ze allemaal
-samenkomen, $\bigcup_{i=1}^\infty A_i$, !!{enumerable} is. [Let op: dit
-is moeilijk!]
+Toon aan dat een !!{enumerable}s vereniging van !!{enumerable}s
+verzamelingen !!{enumerable} is. Dus: als $A_1$, $A_2$, \dots{}
+verzamelingen zijn en elke $A_i$ !!{enumerable} is, dan is ook hun
+vereniging $\bigcup_{i=1}^\infty A_i$ !!{enumerable}. [NB: dit is
+moeilijk!]
 \end{prob}
 
 \begin{prob}
-Neem een willekeurige paarfunctie $f \colon A \times B \to \Nat$.
-Laat zien dat de inverse van $f$, de functie die haar werking omdraait,
-een opsomming, dus een lijst, van $A \times B$ is.
+Laat $f \colon A \times B \to \Nat$ een willekeurige paarfunctie zijn.
+Toon aan dat de inverse van $f$ een opsomming van $A \times B$ is.
 \end{prob}
 
 \begin{prob}
-Geef een functie die elk drietal uit $\Nat^3$ een eigen natuurlijk
-getal als code geeft.
+Geef een functie die $\Nat^3$ codeert.
 \end{prob}
 \end{document}

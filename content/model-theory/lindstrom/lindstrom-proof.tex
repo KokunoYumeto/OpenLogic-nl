@@ -6,130 +6,119 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{mod}{lin}{prf}
+\olfileid[nl]{mod}{lin}{prf}
 
 \olsection{De stelling van Lindstr\"om}
 
 \begin{lem}
 \ollabel{lem:lindstrom}
-Neem $!E \in L(\Lang{L})$, waarbij $\Lang{L}$ eindig is. Stel bovendien
-dat er een $n \in \Nat$ bestaat met de volgende eigenschap. Neem om het
-even welke twee !!{structure}s $\Struct{M}$ en~$\Struct{N}$. Als
-$\Struct{M} \equiv_n \Struct{N}$ en $\Struct{M} \models_L !E$, dan ook
-$\Struct{N} \models_L !E$. De waarheid van de zin wordt dus al bepaald
-door de eerste-ordezinnen tot die kwantordiepte. Dan is $!E$ equivalent
-met een eerste-orde-!!{sentence}: er bestaat een eerste-orde-$!D$ zodat
+Stel dat $!E \in L(\Lang{L})$, waarbij $\Lang{L}$ eindig is, en neem
+ook aan dat er een $n \in \Nat$ bestaat zodat voor elke twee
+!!{structure}s $\Struct{M}$ en~$\Struct{N}$ geldt: als $\Struct{M}
+\equiv_n \Struct{N}$ en $\Struct{M} \models_L !E$, dan geldt ook
+$\Struct{N} \models_L !E$. Dan is $!E$ equivalent met een
+eerste-orde-!!{sentence}; er bestaat dus een eerste-orde-$!D$ waarvoor
 $\Mod(L){!E} = \Mod(L){!D}$.
 \end{lem}
 
 \begin{proof} 
 Kies $n$ zo dat elke twee $n$-equivalente !!{structure}s
-$\Struct{M}$ en $\Struct{N}$ het eens zijn over de waarheid
-van~$!E$. Volgens \olref[bas][pis]{prop:qr-finite} zijn er in een
-eindige !!{language}, op logische equivalentie na, maar eindig veel
-eerste-orde-!!{sentence}s met kwantordiepte ten hoogste~$n$. Leg nu één
-!!{structure}~$\Struct{M}$ vast. Laat $!D_{\Struct{M}}$ de conjunctie
-zijn van alle eerste-orde-!!{sentence}s~$!E$ die in~$\Struct{M}$ waar
-zijn en waarvoor $\QuantRank{!E} \le n$. Er staan, op equivalentie na,
-maar eindig veel zinnen in die conjunctie. Daarom geldt
-$\Struct{N} \models !D_{\Struct{M}}$ precies wanneer $\Struct{N}
-\equiv_n \Struct{M}$. Neem vervolgens de disjunctie $!D =
+$\Struct{M}$ en $\Struct{N}$ dezelfde waarheidswaarde aan~$!E$
+toekennen. Volgens \olref[bas][pis]{prop:qr-finite} zijn er, op logische
+equivalentie na, slechts eindig veel eerste-orde-!!{sentence}s in een
+eindige !!{language} met kwantordiepte ten hoogste~$n$. Leg nu een
+!!{structure}~$\Struct{M}$ vast en laat $!D_{\Struct{M}}$ de conjunctie
+zijn van alle eerste-orde-!!{sentence}s~$!E$ die waar zijn
+in~$\Struct{M}$ en waarvoor $\QuantRank{!E} \le n$. Deze conjunctie is
+eindig, en $\Struct{N} \models !D_{\Struct{M}}$ geldt dan en slechts dan
+als $\Struct{N} \equiv_n \Struct{M}$. Stel vervolgens $!D =
 \textstyle\bigvee \Setabs{!D_{\Struct{M}}}{\Struct{M} \models_L !E}$.
 Ook deze disjunctie is, op logische equivalentie na, eindig.
 
-Nu volgt $\Mod(L){!E} = \Mod(L){!D}$. Neem eerst aan dat
-$\Struct{N} \models_L !D$. Dan is er een $\Struct{M} \models_L !E$
-waarvoor $\Struct{N} \models !D_{\Struct{M}}$. De structuren zijn dus
-tot de gekozen kwantordiepte equivalent. Volgens de aanname van het
-lemma geldt daarom ook $\Struct{N} \models_L !E$. Neem omgekeerd aan dat
-$\Struct{N} \models_L !E$. Dan is $!D_\Struct{N}$ één van de disjuncten
-in $!D$. Omdat $\Struct{N} \models !D_\Struct{N}$, geldt dus ook
-$\Struct{N} \models_L !D$.
+Hieruit volgt $\Mod(L){!E} = \Mod(L){!D}$. Als namelijk
+$\Struct{N} \models_L !D$, dan geldt voor een zekere $\Struct{M}
+\models_L !E$ dat $\Struct{N} \models !D_{\Struct{M}}$, en volgens de
+aanname van het lemma dus ook $\Struct{N} \models_L !E$. Omgekeerd: als
+$\Struct{N} \models_L !E$, dan is $!D_\Struct{N}$ een disjunct in $!D$.
+Omdat $\Struct{N} \models !D_\Struct{N}$, geldt dan ook $\Struct{N}
+\models_L !D$.
 \end{proof}
 
 \begin{thm}[De stelling van Lindstr\"om]
-  \ollabel{thm:lindstrom} Stel dat $\tuple{L, \models_L}$ zowel de
-  compactheidseigenschap als de L\"owenheim--Skolem-eigenschap heeft.
-  Dan $\tuple{L, \models_L} \le \tuple{F, \models}$ (dus
+  \ollabel{thm:lindstrom} Stel dat $\tuple{L, \models_L}$ de
+  compactheids- en L\"owenheim--Skolem-eigenschappen heeft. Dan
+  $\tuple{L, \models_L} \le \tuple{F, \models}$ (dus
   $\tuple{L, \models_L}$ is equivalent met de eerste-ordelogica).
 \end{thm}
 
 \begin{proof}
-Volgens \olref{lem:lindstrom} hoeven we nog maar het volgende te
-bewijzen. Neem $!E \in L(\Lang{L})$, met $\Lang{L}$ eindig. Er moet een
-$n \in \Nat$ bestaan waarvoor elke twee !!{structure}s $\Struct{M}$
-en~$\Struct{N}$ aan deze voorwaarde voldoen: als $\Struct{M} \equiv_n
-\Struct{N}$, dan zijn $\Struct{M}$ en $\Struct{N}$ het eens over~$!E$.
-Het lemma zegt dan dat $!E$ equivalent is met een
-eerste-orde-!!{sentence}. Daaruit volgt $\tuple{L, \models_L} \le
-\tuple{F, \models}$. We werken met een eindige, zuiver relationele
-!!{language}. Volgens \olref[bas][pis]{thm:b-n-f} mogen we daarom de
-uitspraak $\Struct{M} \equiv_n \Struct{N}$ vervangen door de
-overeenkomstige algebraïsche uitspraak $I_n(\emptyset,\emptyset)$.
+Volgens \olref{lem:lindstrom} volstaat het om voor elke $!E \in
+L(\Lang{L})$, met $\Lang{L}$ eindig, aan te tonen dat er een $n \in
+\Nat$ bestaat waarvoor het volgende geldt. Voor elke twee !!{structure}s
+$\Struct{M}$ en~$\Struct{N}$: als $\Struct{M} \equiv_n \Struct{N}$, dan
+kennen $\Struct{M}$ en $\Struct{N}$ dezelfde waarheidswaarde toe
+aan~$!E$. Dan is $!E$ immers equivalent met een
+eerste-orde-!!{sentence}, waaruit $\tuple{L, \models_L} \le \tuple{F,
+\models}$ volgt. Omdat we in een eindige, zuiver relationele
+!!{language} werken, mogen we volgens \olref[bas][pis]{thm:b-n-f} de
+bewering $\Struct{M} \equiv_n \Struct{N}$ vervangen door de
+overeenkomstige algebraïsche bewering $I_n(\emptyset,\emptyset)$.
 
-Leg $!E$ vast en neem voor een tegenspraak aan dat er geen geschikte
-grens bestaat. Dan zijn er voor elke $n$ !!{structure}s $\Struct{M}_n$
-en $\Struct{N}_n$ waarvoor $I_n(\emptyset, \emptyset)$, waarbij we het
-zo kiezen dat $\Struct{M}_n \models_L !E$ maar $\Struct{N}_n
-\not\models_L !E$. Volgens de isomorfie-eigenschap mogen we de
-structuren zo kiezen dat alle $\Struct{M}_n$'s de constanten van de taal
-als dezelfde objecten interpreteren. De taal heeft bovendien maar eindig
-veel atomaire !!{sentence}s. We mogen daarom aannemen dat al deze
-structuren dezelfde atomaire !!{sentence}s waar maken; anders nemen we
-een geschikte deelrij van de $\Struct{M}_n$'s. Laat $\Struct{M}$ de
-vereniging van alle $\Struct{M}_n$'s zijn. Dit is de kleinste
-!!{structure} die elke $\Struct{M}_n$ als substructuur bevat. Net als in
-het bewijs van \olref[lsp]{thm:abstract-p-isom} laten we
-$\Struct{M}^*$ de uitbreiding van $\Struct{M}$ zijn. Haar !!{domain} is
-$\Domain{M} \cup
-\Domain{M}^{<\omega}$. Haar uitgebreide !!{language} bevat de
-concatenatiepredicaten $P$ en~$Q$.
+Gegeven $!E$, nemen we voor een tegenspraak aan dat er voor elke $n$
+!!{structure}s $\Struct{M}_n$ en $\Struct{N}_n$ bestaan waarvoor
+$I_n(\emptyset, \emptyset)$, maar waarbij bijvoorbeeld $\Struct{M}_n
+\models_L !E$ en $\Struct{N}_n \not\models_L !E$. Volgens de
+isomorfie-eigenschap mogen we aannemen dat alle $\Struct{M}_n$'s de
+constanten van de taal als dezelfde objecten interpreteren. Omdat de
+taal slechts eindig veel atomaire !!{sentence}s heeft, mogen we
+bovendien aannemen dat ze dezelfde atomaire !!{sentence}s waar maken;
+anders kunnen we een deelrij van de $\Struct{M}_n$'s nemen. Laat
+$\Struct{M}$ de vereniging van alle $\Struct{M}_n$'s zijn, dus de unieke
+minimale !!{structure} die elke $\Struct{M}_n$ als substructuur heeft.
+Laat, zoals in het bewijs van \olref[lsp]{thm:abstract-p-isom},
+$\Struct{M}^*$ de uitbreiding van $\Struct{M}$ zijn met !!{domain}
+$\Domain{M} \cup \Domain{M}^{<\omega}$, in de uitgebreide !!{language}
+die de concatenatiepredicaten $P$ en~$Q$ bevat.
 
-Definieer $\Struct{N}_n$, $\Struct{N}$ en $\Struct{N}^*$ op dezelfde
-manier. Bouw nu één grote !!{structure} $\Struct{M}$. Haar !!{domain}
-bevat eerst de !!{domain}s van $\Struct{M}^*$ en $\Struct{N}^*$. Voeg
-ook de natuurlijke getallen~$\Nat$ met hun gewone ordening~$\le$ toe.
-De !!{language} heeft extra predicaten die de vier !!{domain}s
+Definieer op dezelfde manier $\Struct{N}_n$, $\Struct{N}$ en
+$\Struct{N}^*$. Laat nu $\Struct{M}$ de !!{structure} zijn waarvan de
+!!{domain} zowel de !!{domain}s van $\Struct{M}^*$ en $\Struct{N}^*$ als
+de natuurlijke getallen~$\Nat$ met hun natuurlijke ordening~$\le$
+omvat. Haar !!{language} heeft extra predicaten voor de !!{domain}s
 $\Domain{M}$, $\Domain{N}$, $\Domain{M}^{<\omega}$ en
-$\Domain{N}^{<\omega}$ aanwijzen. Andere predicaten coderen de domeinen
-van $\Struct{M}_n$ en $\Struct{N}_n$ als volgt:
+$\Domain{N}^{<\omega}$, en verder predicaten die de domeinen van
+$\Struct{M}_n$ en $\Struct{N}_n$ coderen in de volgende zin:
 \begin{align*}
   \Domain{M_n} & = \Setabs{a \in \Domain{M}}{R(a, n)}; & 
   \Domain{N_n} & = \Setabs{a \in \Domain{N}}{S(a,n)}; \\
   \Domain{M}^{<\omega}_n & = \Setabs{a \in \Domain{M}^{<\omega}}{R(a,n)}; &
   \Domain{N}^{<\omega}_n & = \Setabs{a \in \Domain{N}^{<\omega}}{S(a,n)}. 
 \end{align*}
-De !!{structure}~$\Struct{M}$ heeft daarnaast een ternaire relatie $J$.
-De uitspraak $J(n, \mathbf{a}, \mathbf{b})$ geldt precies wanneer
+De !!{structure}~$\Struct{M}$ heeft ook een ternaire relatie $J$
+waarvoor $J(n, \mathbf{a}, \mathbf{b})$ dan en slechts dan geldt als
 $I_n(\mathbf{a}, \mathbf{b})$.
 
-We kunnen dit alles met !!a{sentence}~$!D$ beschrijven. Deze zin staat
-in de !!{language}~$\Lang{L}$, uitgebreid met $R$, $S$, $J$ en de
-andere nieuwe tekens. De zin zegt eerst dat $\le$ een discrete lineaire
-ordening is met een eerste element maar zonder een laatste element.
-Verder zegt hij dat $\Struct{M}_n \models !E$ en $\Struct{N}_n
-\not\models !E$. Ten slotte zegt hij voor elke $n$ in de ordening dat
-$J(n, \mathbf{a}, \mathbf{b})$ precies geldt wanneer
-$I_n(\mathbf{a}, \mathbf{b})$.
+Er bestaat nu !!a{sentence}~$!D$ in de !!{language}~$\Lang{L}$,
+uitgebreid met $R$, $S$, $J$, enzovoort, die zegt dat $\le$ een discrete
+lineaire ordening met een eerste maar zonder een laatste element is, en
+dat $\Struct{M}_n \models !E$, $\Struct{N}_n \not\models !E$, en voor
+elke $n$ in de ordening $J(n, \mathbf{a}, \mathbf{b})$ dan en slechts
+dan geldt als $I_n(\mathbf{a}, \mathbf{b})$.
 
-De compactheidseigenschap geeft nu een model $\Struct{M}^*$ van $!D$
-waarin de ordening een niet-standaard element~$n^*$ bevat. Zo'n element
-ligt verder in de ordening dan elk standaard natuurlijk getal. In het
+Met de compactheidseigenschap vinden we een model $\Struct{M}^*$ van
+$!D$ waarin de ordening een niet-standaard element~$n^*$ bevat. In het
 bijzonder bevat $\Struct{M^*}$ dan sub!!{structure}s
 $\Struct{M_{n^*}}$ en $\Struct{N_{n^*}}$ waarvoor $\Struct{M_{n^*}}
-\models_L !E$ en $\Struct{N_{n^*}} \not\models_L !E$. Definieer een
-verzameling $\mathcal{I}$ van paren $k$-tupels uit
-$\Domain{M_{n^*}}$ en $\Domain{N_{n^*}}$. We stellen
-$\tuple{\mathbf{a}, \mathbf{b}} \in \mathcal{I}$ precies wanneer
-$J(n^*-k, \mathbf{a}, \mathbf{b})$. Hier is $k$ de lengte van
-$\mathbf{a}$ en $\mathbf{b}$. Omdat $n^*$ niet-standaard is, geldt voor
-elke standaard-$k$ dat $n^* - k >0$. Daardoor kan $\mathcal{I}$ elke
-eindige heen-en-weerstap leveren en getuigt deze verzameling ervan dat
-$\Struct{M_{n^*}} \simeq_p \Struct{N_{n^*}}$. Volgens
-\olref[lsp]{thm:abstract-p-isom} is $\Struct{M_{n^*}}$ dan
-$L$-equivalent met $\Struct{N_{n^*}}$. Dat is een tegenspraak, want de
-twee structuren waren juist gekozen om het over de waarheid van de zin
-oneens te zijn.
+\models_L !E$ en $\Struct{N_{n^*}} \not\models_L !E$. Definieer nu een
+verzameling $\mathcal{I}$ van paren $k$-tupels uit $\Domain{M_{n^*}}$
+en $\Domain{N_{n^*}}$ door $\tuple{\mathbf{a}, \mathbf{b}} \in
+\mathcal{I}$ te stellen dan en slechts dan als $J(n^*-k, \mathbf{a},
+\mathbf{b})$, waarbij $k$ de lengte van $\mathbf{a}$ en $\mathbf{b}$ is.
+Omdat $n^*$ niet-standaard is, geldt voor elke standaard-$k$ dat $n^* -
+k >0$, en de verzameling $\mathcal{I}$ getuigt ervan dat
+$\Struct{M_{n^*}} \simeq_p \Struct{N_{n^*}}$. Maar volgens
+\olref[lsp]{thm:abstract-p-isom} is $\Struct{M_{n^*}}$
+$L$-equivalent met $\Struct{N_{n^*}}$, een tegenspraak.
 \end{proof}
 
 \end{document}

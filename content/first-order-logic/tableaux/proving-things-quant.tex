@@ -6,24 +6,25 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{fol}{tab}{prq}
+\olfileid[nl]{fol}{tab}{prq}
 
-\olsection{\usetoken{P}{tableau} met kwantoren (‘voor alle’ en ‘er bestaat’)}
+\olsection{\usetoken{P}{tableau} met kwantoren}
 
 \begin{ex}
-Bij kwantoren mogen we de eigenvariabelevoorwaarde niet overtreden.
-Daardoor moeten we regels soms in een andere volgorde toepassen. Het
-helpt meestal om eerst de regels met deze voorwaarde toe te passen. In
-het uiteindelijke !!{tableau} staan die dan hoger.
+Bij kwantoren moeten we erop letten dat we de eigenvariabelevoorwaarde
+niet schenden. Soms moeten we daarvoor de volgorde aanpassen waarin we
+bepaalde inferenties uitvoeren. In het algemeen helpt het om regels
+waarop de eigenvariabelevoorwaarde van toepassing is eerst af te
+handelen (in het voltooide !!{tableau} staan ze dan hoger).
 
-We bekijken hoe we !!a{tableau} maken voor de !!{sentence}
+Laten we bekijken hoe we !!a{tableau} geven voor de !!{sentence}
 $\lexists[x][\lnot !A(x)] \lif \lnot \lforall[x][!A(x)]$.
-Eerst zetten we zoals gewoonlijk de aanname bovenaan:
+Zoals gewoonlijk beginnen we met het noteren van de aanname:
 \begin{oltableau}
 [\sFmla{\False}{\lexists[x][\lnot \formula{A}(x)]\lif \lnot
     \lforall[x][\formula{A}(x)]}, just=\TAss]
 \end{oltableau}
-De !!{main operator} is $\lif$. Daarom passen we
+Omdat de !!{main operator} $\lif$ is, passen we
 $\TRule{\False}{\lif}$ toe:
 \begin{oltableau}
 [\sFmla{\False}{\lexists[x][\lnot \formula{A}(x)]\lif \lnot
@@ -35,9 +36,10 @@ $\TRule{\False}{\lif}$ toe:
   ]
 ]
 \end{oltableau}
-Voor regel~$2$ gebruiken we $\TRule{\True}{\lexists}$. Daarvoor moeten
-we een nieuwe !!{constant} kiezen. Er staat nog geen !!{constant} in
-het !!{tableau}, dus we mogen er zelf een kiezen, bijvoorbeeld~$a$.
+Vervolgens behandelen we regel~$2$ met
+$\TRule{\True}{\lexists}$. Hiervoor is een nieuwe !!{constant} nodig.
+Omdat er nog geen !!{constant}s voorkomen, kunnen we een willekeurige
+kiezen, bijvoorbeeld~$a$.
 \begin{oltableau}
 [\sFmla{\False}{\lexists[x][\lnot \formula{A}(x)]\lif \lnot
     \lforall[x][\formula{A}(x)]}, just=\TAss, checked
@@ -67,9 +69,9 @@ Nu passen we $\TRule{\False}{\lnot}$ toe op regel~$3$:
   ]
 ]
 \end{oltableau}
-We sluiten het !!{tableau} in twee stappen. Eerst passen we
-$\TRule{\True}{\lnot}$ toe op regel~$4$. Daarna passen we
-$\TRule{\True}{\lforall}$ toe op regel~$5$.
+We verkrijgen een gesloten !!{tableau} door
+$\TRule{\True}{\lnot}$ toe te passen op regel~$4$, gevolgd door
+$\TRule{\True}{\lforall}$ op regel~$5$.
 \begin{oltableau}
 [\sFmla{\False}{\lexists[x][\lnot \formula{A}(x)]\lif \lnot
     \lforall[x][\formula{A}(x)]}, just=\TAss, checked
@@ -94,13 +96,13 @@ $\TRule{\True}{\lforall}$ toe op regel~$5$.
 \end{ex}
 
 \begin{ex}
-We bekijken hoe we !!a{tableau} maken voor de verzameling
+Laten we bekijken hoe we !!a{tableau} geven voor de verzameling
 \[
 \sFmla{\False}{\lexists[x][!C(x,b)]},
 \sFmla{\True}{\lexists[x][(!A(x) \land !B(x))]},
 \sFmla{\True}{\lforall[x][(!B(x) \lif !C(x,b))]}.
 \]
-We beginnen zoals gewoonlijk met de aannamen:
+Zoals gewoonlijk beginnen we met de aannamen:
 \begin{oltableau}
   [\sFmla{\False}{\lexists[x][\formula{C}(x,b)]}, just=\TAss
     [\sFmla{\True}{\lexists[x][(\formula{A}(x) \land \formula{B}(x))]},
@@ -110,10 +112,10 @@ We beginnen zoals gewoonlijk met de aannamen:
     ]
   ]
 \end{oltableau}
-Pas een regel met de eigenvariabelevoorwaarde altijd eerst toe. Hier is
-dat $\TRule{\True}{\lexists}$ op regel~$2$. In de aannamen staat de
-!!{constant}~$b$ al. We moeten dus een andere !!{constant} gebruiken en
-nemen weer~$a$.
+We moeten steeds eerst een regel met de eigenvariabelevoorwaarde
+toepassen; in dit geval is dat $\TRule{\True}{\lexists}$ op regel~$2$.
+Omdat de aannamen de !!{constant}~$b$ bevatten, moeten we een andere
+gebruiken; we kiezen opnieuw~$a$.
 \begin{oltableau}
   [\sFmla{\False}{\lexists[x][\formula{C}(x,b)]}, just=\TAss
     [\sFmla{\True}{\lexists[x][(\formula{A}(x) \land \formula{B}(x))]},
@@ -127,13 +129,14 @@ nemen weer~$a$.
   ]
 \end{oltableau}
 Als we nu $\TRule{\False}{\lexists}$ op regel~$1$ of
-$\TRule{\True}{\lforall}$ op regel~$3$ toepassen, moeten we kiezen welke
-term~$t$ we op de plaats van~$x$ zetten. Bij deze regels geldt de
-eigenvariabelevoorwaarde niet. We mogen daarom elke term kiezen. Soms
-moeten we dezelfde regel zelfs meerdere keren toepassen, telkens met
-een andere~$t$. Meestal is het handig om een term te nemen die al in het
-!!{tableau} staat. Hier zijn dat $a$ en~$b$. We verwachten dat $a$
-eerder een tak zal sluiten.
+$\TRule{\True}{\lforall}$ op regel~$3$ toepassen, moeten we beslissen
+welke term~$t$ we voor~$x$ substitueren. Voor deze regels geldt geen
+eigenvariabelevoorwaarde, zodat we iedere gewenste term kunnen kiezen.
+In sommige gevallen moeten we de regel zelfs meermaals met
+verschillende~$t$'s toepassen. Doorgaans loont het echter een term te
+kiezen die al in het !!{tableau} voorkomt---hier zijn dat $a$ en~$b$.
+In dit geval kunnen we verwachten dat $a$ eerder tot een gesloten tak
+zal leiden.
 \begin{oltableau}
   [\sFmla{\False}{\lexists[x][\formula{C}(x,b)]}, just=\TAss
     [\sFmla{\True}{\lexists[x][(\formula{A}(x) \land \formula{B}(x))]},
@@ -150,9 +153,9 @@ eerder een tak zal sluiten.
     ]
   ]
 \end{oltableau}
-We zetten nog geen vinkje bij de !!{signed formula}s op de regels $1$
-en $3$, want misschien moeten we ze nog een keer gebruiken. Nu passen
-we $\TRule{\True}{\land}$ toe op regel~$4$:
+We vinken de !!{signed formula}s op de regels $1$ en $3$ niet af, omdat
+we ze mogelijk opnieuw moeten gebruiken. Nu passen we
+$\TRule{\True}{\land}$ toe op regel~$4$:
 \begin{oltableau}
   [\sFmla{\False}{\lexists[x][\formula{C}(x,b)]}, just=\TAss
     [\sFmla{\True}{\lexists[x][(\formula{A}(x) \land \formula{B}(x))]},
@@ -174,7 +177,7 @@ we $\TRule{\True}{\land}$ toe op regel~$4$:
     ]
   ]
 \end{oltableau}
-Nu passen we $\TRule{\True}{\lif}$ toe op regel~$6$. Daardoor sluit het
+Als we nu $\TRule{\True}{\lif}$ toepassen op regel~$6$, sluit het
 !!{tableau}:
 \begin{oltableau}
   [\sFmla{\False}{\lexists[x][\formula{C}(x,b)]}, just=\TAss
@@ -212,12 +215,12 @@ Nu passen we $\TRule{\True}{\lif}$ toe op regel~$6$. Daardoor sluit het
 \end{ex}
 
 \begin{ex}
-We maken !!a{tableau} voor de verzameling
+We construeren !!a{tableau} voor de verzameling
 \[
 \sFmla{\True}{\lforall[x][!A(x)]}, \sFmla{\True}{\lforall[x][!A(x)] 
   \lif \lexists[y][!B(y)]}, \sFmla{\True}{\lnot\lexists[y][!B(y)]}.
 \]
-Zoals gewoonlijk schrijven we eerst de aannamen op:
+Zoals gewoonlijk schrijven we de aannamen op:
 \begin{oltableau}
   [\sFmla{\True}{\lforall[x][\formula{A}(x)]}, just=\TAss
     [\sFmla{\True}{\lforall[x][\formula{A}(x)] \lif
@@ -227,11 +230,11 @@ Zoals gewoonlijk schrijven we eerst de aannamen op:
     ]
   ]
 \end{oltableau}
-Eerst passen we de regel $\TRule{\True}{\lnot}$ toe op regel~$3$. De
-vuistregel was: ``pas regels met eigenvariabelevoorwaarden altijd eerst
-toe.'' Daaruit volgt ook: ``wacht met kwantorregels zonder
-eigenvariabelevoorwaarden totdat je ze nodig hebt.'' Wacht ook met
-regels die het !!{tableau} laten vertakken.
+We beginnen door de regel $\TRule{\True}{\lnot}$ op regel~$3$ toe te
+passen. Uit de vuistregel ``pas regels met eigenvariabelevoorwaarden
+altijd eerst toe'' volgt een tweede: ``stel de toepassing van
+kwantorregels zonder eigenvariabelevoorwaarden uit totdat ze nodig
+zijn.'' Stel ook regels uit die tot een vertakking leiden.
 \begin{oltableau}
   [\sFmla{\True}{\lforall[x][\formula{A}(x)]}, just=\TAss
     [\sFmla{\True}{\lforall[x][\formula{A}(x)] \lif
@@ -242,9 +245,9 @@ regels die het !!{tableau} laten vertakken.
     ]
   ]
 \end{oltableau}
-Bij de nieuwe regel~$4$ hoort $\TRule{\False}{\lexists}$. Voor die
-kwantorregel geldt de eigenvariabelevoorwaarde niet. Daarom wachten we
-ermee en passen we eerst $\TRule{\True}{\lif}$ toe op regel~$2$.
+Op de nieuwe regel~$4$ moeten we $\TRule{\False}{\lexists}$ toepassen,
+een kwantorregel zonder eigenvariabelevoorwaarde. We stellen dit dus uit
+en passen eerst $\TRule{\True}{\lif}$ toe op regel~$2$.
 \begin{oltableau}
   [\sFmla{\True}{\lforall[x][\formula{A}(x)]}, just=\TAss
     [\sFmla{\True}{\lforall[x][\formula{A}(x)] \lif
@@ -259,8 +262,9 @@ ermee en passen we eerst $\TRule{\True}{\lif}$ toe op regel~$2$.
     ]
   ]
 \end{oltableau}
-Bij beide nieuwe !!{signed formula}s hoort een regel met de
-eigenvariabelevoorwaarde. Die regels passen we nu toe:
+Op beide nieuwe !!{signed formula}s moeten regels met
+eigenvariabelevoorwaarden worden toegepast. Die komen dus nu aan de
+beurt:
 \begin{oltableau}
   [\sFmla{\True}{\lforall[x][\formula{A}(x)]}, just=\TAss
     [\sFmla{\True}{\lforall[x][\formula{A}(x)] \lif
@@ -280,11 +284,10 @@ eigenvariabelevoorwaarde. Die regels passen we nu toe:
   ]
 \end{oltableau}
 Om de takken te sluiten, moeten we de !!{signed formula}s op de regels
-$1$ en~$3$ gebruiken. Daarbij horen de regels
-\TRule{\True}{\lforall} en \TRule{\False}{\lexists}. Voor geen van beide
-geldt de eigenvariabelevoorwaarde. We mogen dus kiezen welke termen
-werken. Voor de eerste gebruiken we $b$ en voor de tweede gebruiken
-we~$c$.
+$1$ en~$3$ gebruiken. Voor de bijbehorende regels
+(\TRule{\True}{\lforall} en \TRule{\False}{\lexists}) gelden geen
+eigenvariabelevoorwaarden. We mogen dus de geschikte termen kiezen. In
+dit geval zijn dat respectievelijk $b$ en~$c$.
 \begin{oltableau}
   [\sFmla{\True}{\lforall[x][\formula{A}(x)]}, just=\TAss
     [\sFmla{\True}{\lforall[x][\formula{A}(x)] \lif
@@ -318,7 +321,7 @@ we~$c$.
 \end{ex}
 
 \begin{prob}
-Maak voor elk van de volgende gevallen een gesloten !!{tableau}:
+Geef gesloten !!{tableau}s voor de volgende gevallen:
 \begin{enumerate}
 \item $\sFmla{\False}{(\lforall[x][!A(x)] \land \lforall[y][!B(y)])
 \lif \lforall[z][(!A(z) \land !B(z))]}$.
@@ -336,7 +339,7 @@ Maak voor elk van de volgende gevallen een gesloten !!{tableau}:
 \end{prob}
 
 \begin{prob}
-Maak voor elk van de volgende gevallen een gesloten !!{tableau}:
+Geef gesloten !!{tableau}s voor de volgende gevallen:
 \begin{enumerate}
 \item $\sFmla{\False}{\lnot\lforall[x][!A(x)] \lif \lexists[x][\lnot!A(x)]}$.
 \item $\sFmla{\True}{(\lforall[x][!A(x)] \lif !B)}, \sFmla{\False}{\lexists[y][(!A(y) \lif !B)]}$.

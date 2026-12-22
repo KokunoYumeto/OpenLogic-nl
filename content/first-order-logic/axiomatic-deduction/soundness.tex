@@ -7,126 +7,123 @@
 \begin{document}
 
 \iftag{FOL}
-      {\olfileid[nl-gewoon]{fol}{axd}{sou}}
-      {\olfileid[nl-gewoon]{pl}{axd}{sou}}
+      {\olfileid[nl]{fol}{axd}{sou}}
+      {\olfileid[nl]{pl}{axd}{sou}}
       
-\olsection{Correctheid: het systeem leidt niets onjuists af}
+\olsection{Correctheid}
 
 \begin{explain}
-!!^a{derivation}{}ssysteem, zoals axiomatische deductie, is
-\emph{correct} als het niets kan !!{derive} wat niet echt geldt.
-Correctheid geeft dus een veiligheidsgarantie: het systeem leidt geen
-onjuiste dingen af. Welke precieze garantie we nodig hebben, hangt af
-van de bewijstheoretische eigenschap waarover het gaat. We willen
-bijvoorbeeld weten dat
+!!^a{derivation}{}ssysteem, zoals axiomatische deductie, is \emph{correct}
+als het niets kan !!{derive} wat in werkelijkheid niet geldt.
+Correctheid is dus een soort gegarandeerde veiligheidseigenschap van
+!!{derivation}{}ssystemen. Afhankelijk van de bewijstheoretische
+eigenschap die aan de orde is, willen we bijvoorbeeld weten dat
 \begin{enumerate}
-\item elke !!{derivable}~$!A$ ook echt geldig is;
-\item als $!A$ formeel uit andere formules~$\Gamma$ !!{derivable} is,
-  het ook logisch uit die formules volgt;
+\item elke !!{derivable}~$!A$ geldig is;
+\item als $!A$ uit enkele andere formules~$\Gamma$ !!{derivable} is,
+  het ook een gevolg daarvan is;
 \item als een verzameling !!{formula}s~$\Gamma$ inconsistent is, zij
-  onvervulbaar is: de formules zijn niet allemaal tegelijk waar te
-  maken.
+  onvervulbaar is.
 \end{enumerate}
-Deze eigenschappen zijn belangrijk. Als een ervan niet geldt, deugt
-het !!{derivation}{}ssysteem niet: het zou te veel !!{derive}. Daarom
-moeten we bewijzen dat zo'n systeem correct is.
+Dit zijn belangrijke eigenschappen van !!a{derivation}{}ssysteem. Als
+een ervan niet geldt, is het !!{derivation}{}ssysteem gebrekkig: het zou
+te veel !!{derive}. Het is daarom van het grootste belang de
+correctheid van !!a{derivation}{}ssysteem vast te stellen.
 \end{explain}
 
 \begin{prop}
-  Is $!A$ een axioma? Dan geldt
+  Als $!A$ een axioma is, dan geldt
   \iftag{FOL}
-    {$\Sat{M}{!A}[s]$ voor elke !!{structure}~$\Struct{M}$ en elke toekenning~$s$.}
+    {$\Sat{M}{!A}[s]$ voor elke !!{structure}~$\Struct{M}$ en toekenning~$s$.}
     {$\pSat{v}{!A}$ voor elke !!{valuation}~$\pAssign{v}$.}
 \end{prop}
 
 \begin{proof}
-\iftag{FOL}{We moeten voor elk axioma controleren dat het geldig is.
-  Bekijk als voorbeeld \olref[qua]{ax:q1}. Stel dat $t$ !!{free for}
-  $x$ in $!A$ is. Neem ook aan dat
-  $\Sat{M}{\lforall[x][!A]}[s]$. Per definitie van vervulling geldt
-  dan voor elke $\varAssign{s'}{s}{x}$ ook $\Sat{M}{!A}[s']$. Kies in het
-  bijzonder de toekenning waarvoor
-  $s'(x) = \Value{t}{M}[s]$. Uit
+\iftag{FOL}{We moeten nagaan dat alle axioma's geldig zijn. We
+  behandelen bijvoorbeeld \olref[qua]{ax:q1}. Veronderstel dat $t$
+  !!{free for} $x$ in $!A$ is en neem aan dat
+  $\Sat{M}{\lforall[x][!A]}[s]$. Volgens de definitie van vervulling
+  geldt dan voor elke $\varAssign{s'}{s}{x}$ ook
+  $\Sat{M}{!A}[s']$, en in het bijzonder wanneer
+  $s'(x) = \Value{t}{M}[s]$. Volgens
   \olref[syn][ext]{prop:ext-formulas},
-  volgt dan $\Sat{M}{\Subst{!A}{t}{x}}[s]$. Daarmee hebben we laten
-  zien dat
-  $\Sat{M}{(\lforall[x][!A] \lif \Subst{!A}{t}{x})}[s]$.}{Maak voor
-  elk axioma een waarheidstabel. Controleer daarmee dat elk axioma een
+  geldt $\Sat{M}{\Subst{!A}{t}{x}}[s]$. Dit toont aan dat
+  $\Sat{M}{(\lforall[x][!A] \lif \Subst{!A}{t}{x})}[s]$.}{Stel voor
+  elk axioma een waarheidstabel op om na te gaan dat het een
   tautologie is.}
 \end{proof}
 
-\begin{thm}[Correctheid: formeel afleidbaar betekent logisch gevolg]
+\begin{thm}[Correctheid]
 \ollabel{thm:soundness}
 Als $\Gamma \Proves !A$, dan $\Gamma \Entails !A$.
 \end{thm}
 
 \begin{proof}
-We bewijzen dit met inductie naar de lengte van de !!{derivation} van
-$!A$ uit~$\Gamma$. Begin met een !!{derivation} zonder stappen die op
-een afleidingsregel berusten. Elke !!{formula} daarin is dan een
-instantie van een axioma of behoort tot~$\Gamma$. Volgens de vorige
-  propositie zijn alle axioma's \iftag{FOL}{geldig}{tautologieën}. Is
-  $!A$ een axioma, dan geldt dus $\Gamma \Entails !A$. Als
-  $!A \in \Gamma$, dan geldt meteen $\Gamma \Entails !A$.
+We gebruiken inductie naar de lengte van de !!{derivation} van $!A$
+uit~$\Gamma$. Als geen stap door een afleidingsregel wordt
+gerechtvaardigd, zijn alle !!{formula}s in de !!{derivation} instanties
+van axioma's of behoren ze tot~$\Gamma$. Volgens de vorige propositie
+zijn alle axioma's \iftag{FOL}{geldig}{tautologieën}. Als $!A$ een
+axioma is, geldt dus $\Gamma \Entails !A$. Als $!A \in \Gamma$, dan
+geldt triviaal $\Gamma \Entails !A$.
 
-Kijk nu naar een !!{derivation} van~$!A$ waarvan de laatste stap modus
-ponens gebruikt. Eerder daarin staan dan de !!{formula}s $!B$ en
-$!B \lif !A$. De delen van de !!{derivation} die daar eindigen, zijn
-korter: ze bevatten minstens één stap met een afleidingsregel minder.
-De inductiehypothese geeft dus $\Gamma \Entails !B$ en
-$\Gamma \Entails !B \lif !A$. Volgens
+Als de laatste stap van de !!{derivation} van~$!A$ door modus ponens
+wordt gerechtvaardigd, komen de !!{formula}s $!B$ en $!B \lif !A$ in
+de !!{derivation} voor. De inductiehypothese is van toepassing op de
+delen van de !!{derivation} die met deze !!{formula}s eindigen, want
+die bevatten ten minste één door een afleidingsregel gerechtvaardigde
+stap minder. Volgens de inductiehypothese gelden dus
+$\Gamma \Entails !B$ en $\Gamma \Entails !B \lif !A$. Uit
 \iftag{FOL}
       {\olref[syn][sem]{thm:sem-deduction}}
       {\olref[pl][syn][sem]{thm:sem-deduction}}
-volgt daaruit $\Gamma \Entails !A$.
+volgt dan $\Gamma \Entails !A$.
 
-\iftag{FOL}{Er is nog een soort laatste stap: een stap met \QR. Zo'n
-stap heeft de vorm $!C \lif \lforall[x][!B(x)]$. Eerder staat dan
-$!C \lif !B(c)$, waarbij $c$ niet voorkomt in $\Gamma$, niet in $!C$
-en ook niet in $\lforall[x][!B(x)]$. De inductiehypothese geeft
-$\Gamma \Entails !C \lif !B(c)$. Volgens
-\olref[syn][sem]{thm:sem-deduction} volgt daaruit
+\iftag{FOL}{Veronderstel nu dat de laatste stap door \QR{} wordt
+gerechtvaardigd. Die stap heeft dan de vorm
+$!C \lif \lforall[x][!B(x)]$ en er is een voorafgaande stap
+$!C \lif !B(c)$, waarbij $c$ niet voorkomt in $\Gamma$, $!C$ of
+$\lforall[x][!B(x)]$. Volgens de inductiehypothese geldt
+$\Gamma \Entails !C \lif !B(c)$. Uit
+\olref[syn][sem]{thm:sem-deduction} volgt
 $\Gamma \cup \{!C\} \Entails !B(c)$.
 
-Neem nu een structuur~$\Struct{M}$ waarvoor $\Sat{M}{\Gamma \cup
-  \{!C\}}$. We moeten laten zien dat
-$\Sat{M}{\lforall[x][!B(x)]}$. De formule
-$\lforall[x][!B(x)]$ is !!a{sentence}. Volgens
-\olref[syn][ass]{prop:sat-quant} is het daarom genoeg om voor elke
-variabelentoekenning~$s$ te bewijzen dat $\Sat{M}{!B(x)}[s]$.
-Alle formules in $\Gamma \cup \{!C\}$ zijn zinnen. Uit
-\olref[syn][ass]{defn:sat} en \olref[syn][ass]{defn:satisfaction}
-volgt daarom dat
-$\Sat{M}{!D}[s]$ voor alle $!D \in \Gamma$. Maak nu een structuur
-$\Struct{M'}$ die hetzelfde is als $\Struct{M}$, op één punt na:
-$\Assign{c}{M'} = s(x)$. De constante $c$ komt niet voor in~$\Gamma$
-of~$!C$. Daarom geeft
+Beschouw een structuur~$\Struct{M}$ waarvoor $\Sat{M}{\Gamma \cup
+  \{!C\}}$. We moeten aantonen dat
+$\Sat{M}{\lforall[x][!B(x)]}$. Omdat $\lforall[x][!B(x)]$
+!!a{sentence} is, moeten we volgens
+\olref[syn][ass]{prop:sat-quant} aantonen dat voor elke
+variabelentoekenning~$s$ geldt dat $\Sat{M}{!B(x)}[s]$. Omdat
+$\Gamma \cup \{!C\}$ uitsluitend uit zinnen bestaat, geldt volgens
+\olref[syn][ass]{defn:sat} en \olref[syn][ass]{defn:satisfaction} dat $\Sat{M}{!D}[s]$ voor alle
+$!D \in \Gamma$. Laat $\Struct{M'}$ gelijk zijn aan $\Struct{M}$,
+behalve dat $\Assign{c}{M'} = s(x)$. Omdat $c$ niet voorkomt
+in~$\Gamma$ of~$!C$, geldt volgens
 \olref[syn][ext]{cor:extensionality-sent} dat
-$\Sat{M'}{\Gamma \cup \{!C\}}$. We weten al dat
-$\Gamma \cup \{!C\} \Entails !B(c)$. Dus $\Sat{M'}{!B(c)}$.
-De formule $!B(c)$ is !!a{sentence}. Volgens
-\olref[syn][ass]{prop:sentence-sat-true} geldt daarom
-$\Sat{M'}{!B(c)}[s]$. Uit
-\olref[syn][ext]{prop:ext-formulas} volgt dat
+$\Sat{M'}{\Gamma \cup \{!C\}}$. Uit
+$\Gamma \cup \{!C\} \Entails !B(c)$ volgt $\Sat{M'}{!B(c)}$. Omdat
+$!B(c)$ !!a{sentence} is, geldt volgens
+\olref[syn][ass]{prop:sentence-sat-true} dat
+$\Sat{M'}{!B(c)}[s]$. Volgens
+\olref[syn][ext]{prop:ext-formulas} geldt
 $\Sat{M'}{!B(x)}[s]$ dan en slechts dan als
 $\Sat{M'}{!B(c)}[s]$; bedenk dat $!B(c)$ gelijk is aan
-$\Subst{!B(x)}{c}{x}$. Dus $\Sat{M'}{!B(x)}[s]$. De constante $c$ komt
-niet voor in~$!B(x)$. Volgens
-\olref[syn][ext]{prop:extensionality} geldt dan ook
-$\Sat{M}{!B(x)}[s]$.
-De toekenning~$s$ was willekeurig. Daarom
-$\Sat{M}{\lforall[x][!B(x)]}$. Dus
-$\Gamma \cup \{!C\} \Entails \lforall[x][!B(x)]$. Gebruik ten
-slotte \olref[syn][sem]{thm:sem-deduction}. Dat geeft
+$\Subst{!B(x)}{c}{x}$. Dus $\Sat{M'}{!B(x)}[s]$. Omdat $c$ niet
+voorkomt in~$!B(x)$, volgt uit
+\olref[syn][ext]{prop:extensionality} dat $\Sat{M}{!B(x)}[s]$. De
+variabelentoekenning~$s$ was willekeurig, dus
+$\Sat{M}{\lforall[x][!B(x)]}$. Bijgevolg
+$\Gamma \cup \{!C\} \Entails \lforall[x][!B(x)]$. Uit
+\olref[syn][sem]{thm:sem-deduction} volgt ten slotte
 $\Gamma \Entails !C \lif \lforall[x][!B(x)]$.
 
-Er blijft één geval over als oefening. Daarin is $!A$ met \QR{}
-verkregen en heeft het de vorm $\lexists[x][!B(x)] \lif !C$.}{}
+Het geval waarin $!A$ door \QR{} wordt gerechtvaardigd maar de vorm
+$\lexists[x][!B(x)] \lif !C$ heeft, laten we als oefening.}{}
 \end{proof}
 
 \tagprob{FOL}
 \begin{prob}
-  Maak het bewijs van \olref[fol][axd][sou]{thm:soundness} af.
+  Voltooi het bewijs van \olref[fol][axd][sou]{thm:soundness}.
 \end{prob}
 \tagendprob
 
@@ -141,16 +138,17 @@ Als $\Gamma$ vervulbaar is, dan is zij consistent.
 \end{cor}
 
 \begin{proof}
-We bewijzen de contrapositie. Neem aan dat $\Gamma$ niet consistent
-is. Dan $\Gamma \Proves \lfalse$. Er bestaat dus !!a{derivation} van
-$\lfalse$ uit~$\Gamma$. Volgens \olref{thm:soundness} moet elke
+We bewijzen de contrapositie. Stel dat $\Gamma$ niet consistent is.
+Dan $\Gamma \Proves \lfalse$, dat wil zeggen dat er
+!!a{derivation} van $\lfalse$ uit~$\Gamma$ bestaat. Volgens
+\olref{thm:soundness} moet elke
 \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
-die $\Gamma$ vervult ook~$\lfalse$ vervullen. Maar
+die $\Gamma$ vervult ook~$\lfalse$ vervullen. Omdat
 \iftag{FOL}{$\Sat/{M}{\lfalse}$ voor elke
   !!{structure}~$\Struct{M}$}{$\pSat/{v}{\lfalse}$ voor elke
-  !!{valuation}~$\pAssign{v}$}. Geen
-\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} kan dus $\Gamma$ vervullen.
-Daarom is $\Gamma$ niet vervulbaar.
+  !!{valuation}~$\pAssign{v}$}, kan geen
+\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} $\Gamma$ vervullen. Dus is
+$\Gamma$ niet vervulbaar.
 \end{proof}
 
 

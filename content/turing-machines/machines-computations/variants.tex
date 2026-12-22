@@ -6,90 +6,85 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{tur}{mac}{var}
-\olsection{Andere manieren om een turingmachine vast te leggen}
+\olfileid[nl]{tur}{mac}{var}
+\olsection{Varianten van turingmachines}
 
-Je kunt op veel manieren precies vastleggen wat een turingmachine is.
-Wij gebruiken één van die manieren. Soms staan wij meer toe dan andere
-definities. Wij laten elk eindig alfabet toe, dus elke eindige
-verzameling bandsymbolen. Een strengere definitie kan alleen de twee
-bandsymbolen $\TMstroke$ en~$\TMblank$ toelaten. Bij ons mag een machine
-in één stap een symbool op de band schrijven én de kop verplaatsen. In
-sommige andere definities doet een stap maar één van beide. Bij ons mag
-de machine ook schrijven terwijl de kop blijft staan. Andere definities
-laten de $\TMstay$-``instructie'' weg. Op andere punten stellen
-wij juist strengere regels. Onze band loopt maar aan één kant oneindig
-door. Elders gebruikt men ook een band die zowel naar links als naar
-rechts oneindig doorloopt. Je kunt een machine zelfs meerdere losse
-banden geven, of een oneindig rooster van vakjes. Bij ons vormen de
-instructies samen een transitiefunctie: bij dezelfde situatie hoort
-nooit meer dan één instructie. Een andere definitie kan een
-transitierelatie gebruiken. Dan mag de machine in één situatie uit meer
-dan één toegestane instructie kiezen.
+Er zijn in feite veel manieren om turingmachines te definiëren; de
+onze is er slechts één van. In sommige opzichten is onze definitie
+ruimer dan andere. Wij staan willekeurige eindige alfabetten toe; een
+beperktere definitie zou slechts twee bandsymbolen kunnen toestaan,
+$\TMstroke$ en~$\TMblank$. Wij staan toe dat de machine tegelijk een
+symbool op de band schrijft en de kop verplaatst; in andere definities
+schrijft zij of verplaatst zij de kop. Wij staan ook toe dat zij schrijft
+zonder de kop te verplaatsen; andere definities laten de
+$\TMstay$-``instructie'' weg. In andere opzichten is onze definitie juist
+beperkter. Wij nemen aan dat de band slechts in één richting oneindig is;
+andere definities laten de band zowel naar links als naar rechts oneindig
+doorlopen. Men kan zelfs een willekeurig aantal afzonderlijke banden of
+een oneindig rooster van vakjes toestaan. Wij geven de verzameling
+instructies van de turingmachine weer met een transitiefunctie; andere
+definities gebruiken een transitierelatie, zodat de machine in een
+bepaalde situatie meer dan één mogelijke instructie kan hebben.
 
-Vooral die laatste verandering is belangrijk. Stel dat de machine in
-toestand~$q$ staat en symbool~$\sigma$ leest. In onze definitie vertelt
-$\delta(q, \sigma)$ dan wat het nieuwe symbool wordt, wat de nieuwe
-toestand wordt en waar de kop daarna staat. We kunnen de instructies ook
-geven als een relatie tussen een paar $\tuple{q, \sigma}$ met de
-huidige toestand en het gelezen symbool, en een drietal
-$\tuple{q', \sigma', D}$ met de volgende toestand, het te schrijven
-symbool en de richting. Dan hoeft de volgende stap niet meer vast te
-liggen. De transitierelatie kan zowel $\tuple{q,
+Vooral deze laatste verruiming van de definitie is interessant. Wanneer
+de machine in onze definitie in toestand~$q$ staat en symbool~$\sigma$
+leest, legt $\delta(q, \sigma)$ het nieuwe symbool, de nieuwe toestand
+en de nieuwe positie van de kop vast. Staan we daarentegen toe dat de
+instructieverzameling een relatie is tussen paren $\tuple{q,
+  \sigma}$ van een huidige toestand en een huidig symbool en drietallen
+$\tuple{q', \sigma', D}$ van een nieuwe toestand, een nieuw symbool en
+een richting, dan hoeft de volgende stap van de turingmachine niet
+eenduidig vast te liggen: de transitierelatie kan zowel $\tuple{q,
   \sigma, q', \sigma', D}$ als $\tuple{q, \sigma, q'', \sigma'', D'}$
-bevatten. Zo'n machine heet een \emph{non-deterministische}
-turingmachine: in dezelfde situatie is meer dan één volgende stap
-toegestaan. Zulke machines zijn belangrijk in de complexiteitstheorie,
-die onder meer onderzoekt hoeveel tijd en geheugen
-berekeningen kosten.
+bevatten. In dat geval hebben we een \emph{non-deterministische}
+turingmachine. Zulke machines spelen een belangrijke rol in de
+complexiteitstheorie.
 
-Ook over het stoppen van een turingmachine kun je verschillende
-afspraken maken. Volgens onze afspraak stopt de machine zodra er geen
-transitie voor de huidige situatie bestaat. Andere definities wijzen
-een speciale stoptoestand aan en laten de machine daar stoppen. In
-\olref[hal]{sec} hebben we al uitgelegd dat zo'n stoptoestand niet
-verandert wat een turingmachine kan berekenen. Onze band loopt maar aan
-één kant oneindig door. Daardoor kan de machine op het meest linkse
-vakje een instructie krijgen die zij niet letterlijk kan uitvoeren:
-beweeg de kop naar links. Volgens onze afspraak blijft de kop dan gewoon
-staan, in plaats van van de band ``af te vallen''. We hadden ook kunnen
-afspreken dat de machine dan stopt. Ook met die afspraak kun je precies
-dezelfde functies berekenen. Neem namelijk een machine die stopt als
-zij vanaf vakje~$0$ naar links probeert te bewegen. Verwijder elke
-transitie $\delta(q,\TMendtape) = \tuple{q',\sigma,\TMleft}$. Zodra de
-machine op~$\TMendtape$ zo'n stap zou moeten zetten, is er geen
-transitie meer en stopt zij.\footnote{Dit werkt niet \emph{helemaal}.
-Niets houdt ons namelijk tegen om $\TMendtape$ ook op een ander vakje
-dan vakje~$0$ te schrijven en het daar weer te lezen (zie
-\olref[una]{ex:mover}). We kunnen daarvoor een tweede symbool
-$\TMendtape'$ toevoegen en alleen dat tweede symbool elders op de band
+Er bestaan ook verschillende conventies voor het moment waarop een
+turingmachine stopt. Volgens onze conventie stopt zij wanneer de
+transitiefunctie ongedefinieerd is; andere definities eisen dat de
+machine zich in een speciaal aangewezen stoptoestand bevindt. In
+\olref[hal]{sec} hebben we uitgelegd waarom zo'n aangewezen stoptoestand
+geen beperking vormt voor wat turingmachines kunnen berekenen. Omdat de
+banden van onze turingmachines slechts in één richting oneindig zijn,
+kan een machine een instructie soms niet naar behoren uitvoeren: zij
+leest dan het meest linkse vakje en zou naar links moeten bewegen.
+Volgens onze definitie blijft de kop dan staan in plaats van van de band
+``af te vallen'', maar we hadden ook kunnen bepalen dat de machine in
+dat geval stopt. Ook die definitie is equivalent. We kunnen het gedrag
+van een turingmachine die stopt zodra zij vanaf vakje~$0$ naar links
+probeert te bewegen simuleren door elke transitie
+$\delta(q,\TMendtape) = \tuple{q',\sigma,\TMleft}$ te verwijderen. De
+machine stopt dan op~$\TMendtape$ in plaats van te proberen naar links
+te bewegen.\footnote{Dit werkt niet \emph{helemaal}, want niets verhindert
+ons om $\TMendtape$ op andere vakjes dan vakje~$0$ te schrijven en daar
+weer te lezen (zie \olref[una]{ex:mover}). Dit kunnen we ondervangen door
+een tweede symbool~$\TMendtape'$ toe te voegen dat we voor dat doel
 gebruiken.}
 
-Getallen kun je eveneens op verschillende manieren op de band zetten.
-Daarmee leg je ook vast welke functie de machine van haar invoer naar
-haar uitvoer berekent. Wij gebruiken unaire getalrepresentatie: we schrijven een
-getal als een rij streepjes. Je kunt getallen ook binair schrijven, met
-nullen en enen. Voor die binaire getalrepresentatie heb je naast
-$\TMblank$ en~$\TMendtape$ twee bandsymbolen nodig.
+Ook getallen kunnen op verschillende manieren worden weergegeven, en
+daarmee verschilt de invoer-uitvoerfunctie die door een turingmachine
+wordt berekend. Wij gebruiken unaire representatie, maar men kan ook
+binaire representatie gebruiken. Daarvoor zijn naast $\TMblank$
+en~$\TMendtape$ twee symbolen nodig.
 
-Het belangrijke punt is dat geen van deze keuzes verandert welke
-functies een turingmachine kan berekenen. \emph{Kan een turingmachine
-een functie volgens één van deze definities berekenen, dan kan zij die
-functie volgens alle definities berekenen.}
+Nu geldt het volgende opmerkelijke feit: geen van deze varianten
+verandert welke functies turingberekenbaar zijn. \emph{Als een functie
+volgens één definitie turingberekenbaar is, dan is zij dat volgens al
+deze definities.}
 
-We gaan niet alle details van dat bewijs na. Eén voorbeeld laat het
-idee zien. Een band die naar beide kanten oneindig doorloopt, of extra
-banden, geven de machine geen extra rekenkracht: zij kan er geen nieuwe
-functies door berekenen. Een turingmachine met één band die maar aan één
-kant oneindig doorloopt, kan het werk van meerdere banden of van een
-tweezijdig oneindige band stap voor stap nadoen. Met extra toestanden en
-instructies kunnen we een programma voor een machine met meerdere banden
-of een tweezijdig oneindige band bijvoorbeeld ``ombouwen'' tot een
-programma voor een machine met één band die maar aan één kant oneindig
-doorloopt. De omgebouwde machine kan
-de even vakjes gebruiken als de vakjes van band~$1$ (of als de
-``positieve'' vakjes van een tweezijdig oneindige band). De oneven
-vakjes gebruikt zij dan als de vakjes van band~$2$ (of als de
-``negatieve'' vakjes).
+We werken het bewijs hiervan niet in detail uit. Eén voorbeeld: het
+toestaan van een band die in beide richtingen oneindig is of van
+meerdere banden levert geen extra rekenkracht op. Dat komt er ruwweg op
+neer dat een turingmachine
+met één band die in één richting oneindig is, meerdere banden of een in
+beide richtingen oneindige band kan simuleren. Met extra toestanden en
+instructies kunnen we bijvoorbeeld een programma voor een machine met
+meerdere banden of een in beide richtingen oneindige band ``vertalen''
+naar een programma voor een machine met één band die in één richting
+oneindig is. De vertaalde machine kan de even vakjes gebruiken voor de
+vakjes van band~$1$ (of de ``positieve'' vakjes van een in beide
+richtingen oneindige band) en de oneven vakjes voor de vakjes van
+band~$2$ (of de ``negatieve'' vakjes).
 
 \end{document}

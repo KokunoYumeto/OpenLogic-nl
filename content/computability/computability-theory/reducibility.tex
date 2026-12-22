@@ -6,77 +6,73 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{cmp}{thy}{red}
-\olsection{Een probleem tot een ander herleiden}
+\olfileid[nl]{cmp}{thy}{red}
+\olsection{Reduceerbaarheid}
 
 \begin{explain}
-We kennen nu minstens één verzameling, $K_0$, die wel berekenbaar
-opsombaar maar niet berekenbaar is. Er zijn meer van zulke
-verzamelingen. Met reduceerbaarheid kunnen we dat voor een nieuwe
-verzameling aantonen door haar met een al bekend geval te verbinden.
-We hoeven dan niet telkens helemaal opnieuw te beginnen.
+We weten nu dat er ten minste één verzameling, $K_0$, berekenbaar
+opsombaar maar niet berekenbaar is. Uiteraard bestaan er meer. Met de
+methode van reduceerbaarheid kunnen we krachtig aantonen dat andere
+verzamelingen dezelfde eigenschappen hebben, zonder steeds naar de
+eerste beginselen terug te keren.
 
-Een ``reductie'' van een verzameling $A$ naar een verzameling~$B$ werkt
-als volgt. Stel dat we kunnen uitmaken of elementen in~$B$ zitten. De
-reductie zet die antwoorden om in antwoorden op de vraag of elementen
-in~$A$ zitten. Hier gebruiken we één bepaalde vorm: de
-``many-one-reductie''. Er bestaan ook andere reducties, met andere
-eigenschappen. Reducties spelen ook een hoofdrol in de
-complexiteitstheorie. Daar vragen we niet alleen of iets berekenbaar
-is, maar ook hoeveel tijd en geheugen de berekening kost. Een
-verzameling heet
-bijvoorbeeld ``NP-volledig'' als zij in NP ligt en elk NP-probleem
-ertoe kan worden herleid. Daarvoor gebruikt men een soortgelijke
-reductie, met één extra eis: de reductie moet in polynomiale tijd te
-berekenen zijn.
+In het algemeen is een ``reductie'' van een verzameling $A$ naar een
+verzameling~$B$ een methode die antwoorden op de vraag of elementen
+tot~$B$ behoren, omzet in antwoorden op de vraag of elementen tot~$A$
+behoren. We richten ons op een begrip dat ``many-one-reduceerbaarheid''
+heet, maar er bestaan veel andere vormen van reduceerbaarheid, met
+uiteenlopende eigenschappen. Reduceerbaarheidsbegrippen staan ook
+centraal in de complexiteitstheorie, waar bovendien de efficiëntie van
+berekeningen telt. Een verzameling heet bijvoorbeeld ``NP-volledig''
+als zij in NP ligt en elk NP-probleem ertoe kan worden gereduceerd. De
+gebruikte reductie lijkt op de reductie hieronder, met de extra eis dat
+zij in polynomiale tijd kan worden berekend.
 
-We hebben al ongemerkt een reductie gebruikt. Definieer de
+We hebben het reductiebegrip al impliciet gebruikt. Definieer de
 verzameling~$K$ door
 \[
 K = \Setabs{x}{\cfind{x}(x) \fdefined},
 \]
-dus $K = \Setabs{x}{x \in W_x}$. Uit ons bewijs dat het stopprobleem
-onoplosbaar is (\olref[hlt]{thm:halting-problem}) volgt rechtstreeks
-dat $K$ niet berekenbaar is. De verzameling $K_0$ was gedefinieerd als
+dus $K = \Setabs{x}{x \in W_x}$. Ons bewijs dat het stopprobleem
+onoplosbaar is (\olref[hlt]{thm:halting-problem}), toont het
+rechtstreeksst dat $K$ niet berekenbaar is. Bedenk dat $K_0$ de
+verzameling is
 \[
 K_0 = \Setabs{\tuple{e, x}}{\cfind{e}(x) \fdefined },
 \]
-Daarna schrijft de bron $K_0 = \Setabs{\tuple{x,e}}{x \in W_e}$. In
-die tweede formule zijn de twee componenten per ongeluk omgedraaid:
-eerst hoort de programmacode te komen en daarna de invoer. Een bewijs
-dat~$K$ niet berekenbaar is, geeft nu meteen hetzelfde resultaat
-voor~$K_0$. Stel namelijk dat $K_0$ wel berekenbaar was. Om dan te
-beslissen of een element~$x$ in $K$ zit, hoeven we alleen te vragen of
-het paar $\tuple{x, x}$ in $K_0$ zit. De functie~$f$ stuurt $x$ naar
-$\tuple{x, x}$. Zij is dus een \emph{reductie} van $K$ naar $K_0$.
+De bron vervolgt met $K_0 = \Setabs{\tuple{x,e}}{x \in W_e}$, maar
+verwisselt daarin de componenten: de eerste component moet dezelfde
+programmacode en de tweede dezelfde invoer blijven als in de
+voorafgaande definitie. Elk bewijs van de onberekenbaarheid van~$K$
+laat zich eenvoudig uitbreiden tot een bewijs voor~$K_0$. Als $K_0$
+berekenbaar was, konden we beslissen of een element~$x$ tot $K$
+behoort door eenvoudig te vragen of het paar $\tuple{x, x}$ tot $K_0$
+behoort. De functie~$f$ die $x$ afbeeldt op $\tuple{x, x}$ is een
+voorbeeld van een \emph{reductie} van $K$ naar $K_0$.
 \end{explain}
 
 \begin{defn}
-Neem twee verzamelingen natuurlijke getallen $A$ en $B$. Neem ook een
-berekenbare functie~$f\colon \Nat \to \Nat$. We noemen die functie een
-\emph{many-one-reductie} van $A$ naar~$B$ als zij voor ieder natuurlijk
-getal~$x$ het lidmaatschap bewaart. De precieze voorwaarde staat in de
-volgende formule.
+Laat $A$ en $B$ verzamelingen natuurlijke getallen zijn. Een
+berekenbare functie~$f\colon \Nat \to \Nat$ is een
+\emph{many-one-reductie} van $A$ naar~$B$ als voor ieder natuurlijk
+getal~$x$ geldt:
 \[
 x \in A \quad \text{precies dan als} \quad f(x) \in B.
 \]
-Als zo'n functie $f$ bestaat, zeggen we dat $A$
-\emph{many-one-reduceerbaar} is tot~$B$. Dit schrijven we als
-$A \leq_m B$. Kunnen we $A$ zo tot $B$ herleiden én andersom? Dan zijn
-$A$ en $B$ \emph{many-one-equivalent}. Dit schrijven we als
-$A \equiv_m B$.
+Als zo'n reductie $f$ bestaat, heet $A$ \emph{many-one-reduceerbaar}
+tot~$B$; we schrijven $A \leq_m B$. Als $A$ many-one-reduceerbaar is
+tot $B$ en omgekeerd, heten $A$ en $B$ \emph{many-one-equivalent}; we
+schrijven $A \equiv_m B$.
 \end{defn}
 
-Is de functie $f$ uit de definitie injectief, dan heet $A$
-\emph{1-reduceerbaar} tot~$B$. Injectief betekent hier dat twee
-verschillende invoeren nooit dezelfde uitkomst krijgen. De meeste
-reducties hieronder voldoen aan deze extra eis, maar we gebruiken dat
-niet.
+Als de functie $f$ uit de voorgaande definitie bovendien injectief is,
+heet $A$ \emph{1-reduceerbaar} tot~$B$. De meeste reducties hieronder
+voldoen aan deze sterkere eis, maar we zullen dat feit niet gebruiken.
 
 \begin{digress}
-1-reduceerbaarheid is echt een sterkere eis dan
-many-one-reduceerbaarheid, al is dat niet meteen duidelijk. Er bestaan
-namelijk oneindige verzamelingen $A$ en~$B$ waarvoor $A$ wel
+Het is waar, maar allerminst evident, dat 1-reduceerbaarheid werkelijk
+een sterkere eis is dan many-one-reduceerbaarheid. Er bestaan met
+andere woorden oneindige verzamelingen $A$ en~$B$ waarvoor $A$
 many-one-reduceerbaar is tot~$B$, maar niet 1-reduceerbaar tot~$B$.
 \end{digress}
 

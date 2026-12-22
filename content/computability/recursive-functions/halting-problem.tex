@@ -6,14 +6,15 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{cmp}{rec}{hlt}
-\olsection{Kunnen we altijd bepalen of een berekening stopt?}
+\olfileid[nl]{cmp}{rec}{hlt}
+\olsection{Het stopprobleem}
 
-Het \emph{stopprobleem} vraagt in het algemeen het volgende. We krijgen
-een specificatie~$e$ van een berekenbare functie, bijvoorbeeld haar
-programma, en een getal~$n$. Kunnen we dan bepalen of de berekening bij
-invoer~$n$ stopt en dus een uitkomst geeft? Alan Turing bewees dat geen
-berekenbare functie dit voor alle gevallen kan bepalen. De functie
+Het \emph{stopprobleem} is in het algemeen het probleem om bij een
+specificatie~$e$, bijvoorbeeld een programma, van een berekenbare
+functie en een getal~$n$ te beslissen of de berekening van de functie
+bij invoer~$n$ stopt, dat wil zeggen een uitkomst oplevert. Alan Turing
+bewees dat dit probleem zelf niet door een berekenbare functie kan
+worden opgelost. De functie
 \[
 h(e, n) =
 \begin{cases}
@@ -21,21 +22,21 @@ h(e, n) =
 0 & \text{anders,}
 \end{cases}
 \]
-is zelf niet berekenbaar.
+is dus niet berekenbaar.
 
-Bij partieel recursieve functies kan de index~$e$ uit de
-normaalvormstelling van Kleene als programmaspecificatie dienen. Is $f$
-partieel recursief, dan is elke $e$ waarvoor de vergelijking uit die
-stelling geldt een index van~$f$: een nummer van een programma of
-definitie van de functie. Voor een getal~$e$ zegt de stelling dat
+In de context van partieel recursieve functies kan de index~$e$ uit de
+normaalvormstelling van Kleene de rol van programmaspecificatie vervullen.
+Als $f$ een partieel recursieve functie is, is elke $e$ waarvoor de
+vergelijking uit de normaalvormstelling geldt een index van~$f$. Voor
+een getal~$e$ zegt de normaalvormstelling dat
 \[
 \cfind{e}(x) \simeq U(\mu s \; T(e, x, s))
 \]
-partieel recursief is. Zij zegt ook dat er voor elke partieel recursieve
-$f\colon \Nat \to \Nat$ een $e \in \Nat$ bestaat waarvoor
-$\cfind{e}(x) \simeq f(x)$ geldt voor alle~$x \in \Nat$. Voor elke
-dergelijke $f$ bestaan niet één maar oneindig veel mogelijke indices~$e$. De
-\emph{stopfunctie}~$h$ legt nu het antwoord vast:
+partieel recursief is, en dat er voor elke partieel recursieve
+$f\colon \Nat \to \Nat$ een $e \in \Nat$ bestaat zodat
+$\cfind{e}(x) \simeq f(x)$ voor alle~$x \in \Nat$. Voor elke dergelijke
+$f$ bestaan er zelfs niet één, maar oneindig veel zulke~$e$. De
+\emph{stopfunctie}~$h$ wordt gedefinieerd door
 \[
 h(e, x) =
 \begin{cases}
@@ -43,9 +44,8 @@ h(e, x) =
 0 & \text{anders.}
 \end{cases}
 \]
-Dus $h(e, x) = 0$ als $\cfind{e}(x) \fundefined$: de berekening heeft
-dan geen uitkomst. De waarde is ook 0 wanneer~$e$ helemaal geen index van
-een partieel recursieve functie is.
+Merk op dat $h(e, x) = 0$ geldt als $\cfind{e}(x) \fundefined$, maar ook
+als~$e$ helemaal geen index van een partieel recursieve functie is.
 
 \begin{thm}
 \ollabel{thm:halting-problem}
@@ -53,8 +53,8 @@ De stopfunctie~$h$ is niet partieel recursief.
 \end{thm}
 
 \begin{proof}
-Neem ter tegenspraak aan dat $h$ partieel recursief is. Dan kunnen we de
-volgende functie definiëren:
+Als $h$ partieel recursief zou zijn, zouden we de volgende functie kunnen
+definiëren:
 \[
 d(y) =
 \begin{cases}
@@ -62,33 +62,31 @@ d(y) =
 \umin{x}{x \neq x} & \text{anders.}
 \end{cases}
 \]
-Geen enkel getal $x$ voldoet aan $x \neq x$. Daarom bestaat
-$\umin{x}{x \neq x}$ niet. De uitdrukking $d(y) \fundefined$ geldt dus
-precies wanneer $h(y,y) \neq 0$. Uit de definitie krijgen we twee
-gevolgen:
+Geen enkel getal $x$ voldoet aan $x \neq x$ en daarom bestaat er geen
+$\umin{x}{x \neq x}$. Bijgevolg geldt $d(y) \fundefined$ dan en slechts
+dan als $h(y,y) \neq 0$. Uit deze definitie volgt:
 \begin{enumerate}
-\item $d(y) \fdefined$ precies wanneer $\cfind{y}(y) \fundefined$ of
-  $y$ geen index van een partieel recursieve functie is.
-\item $d(y) \fundefined$ precies wanneer $\cfind{y}(y) \fdefined$.
+\item $d(y) \fdefined$ dan en slechts dan als $\cfind{y}(y)
+  \fundefined$ of $y$ geen index van een partieel recursieve functie is.
+\item $d(y) \fundefined$ dan en slechts dan als $\cfind{y}(y) \fdefined$.
 \end{enumerate}
-Als $h$ partieel recursief was, zou $d$ dat ook zijn. Volgens de
-normaalvormstelling van Kleene heeft die functie dan een index~$e_d$. Bekijk nu
-de waarde $h(e_d, e_d)$. Die waarde kan alleen $0$ of~$1$ zijn.
+Als $h$ partieel recursief was, zou ook $d$ partieel recursief zijn. Uit
+de normaalvormstelling van Kleene zou dan volgen dat zij een index~$e_d$
+heeft. Beschouw de waarde van $h(e_d, e_d)$. Er zijn twee mogelijkheden:
+$0$ en~$1$.
 \begin{enumerate}
-\item Stel dat $h(e_d, e_d) = 1$. Dan $\cfind{e_d}(e_d) \fdefined$.
-  Maar $\cfind{e_d} \simeq d$, terwijl $d(e_d)$ alleen gedefinieerd is
+\item Als $h(e_d, e_d) = 1$, dan $\cfind{e_d}(e_d) \fdefined$. Maar
+  $\cfind{e_d} \simeq d$, en $d(e_d)$ is gedefinieerd dan en slechts dan
   als $h(e_d, e_d) = 0$. Dus $h(e_d, e_d) \neq 1$.
-\item Stel dat $h(e_d, e_d) = 0$. Dan is $e_d$ geen index van een
-  partieel recursieve functie, of het is wel een index maar
-  $\cfind{e_d}(e_d) \fundefined$. Opnieuw geldt $\cfind{e_d} \simeq d$.
-  Bovendien is $d(e_d)$ ongedefinieerd precies wanneer
-  $\cfind{e_d}(e_d) \fdefined$. Omdat de twee functies gelijk zijn, zou
-  dezelfde waarde dan tegelijk wel en geen uitkomst hebben.
+\item Als $h(e_d, e_d) = 0$, dan is $e_d$ geen index van een partieel
+  recursieve functie, of wel zo'n index en geldt $\cfind{e_d}(e_d)
+  \fundefined$. Maar opnieuw geldt $\cfind{e_d} \simeq d$, en $d(e_d)$ is
+  ongedefinieerd dan en slechts dan als $\cfind{e_d}(e_d) \fdefined$.
 \end{enumerate}
-We komen dus uit op de conclusie dat $e_d$ toch geen index van een
-partieel recursieve functie kan zijn. Maar onder onze aanname waren $h$
-en daarmee $d$ partieel recursief. Dan mochten we $e_d$ juist als index
-van die functie kiezen. Deze tegenspraak laat zien dat $h$ niet partieel recursief
+De conclusie is dat $e_d$ toch geen index van een partieel recursieve
+functie kan zijn. Als $h$ echter partieel recursief was, zou ook $d$ dat
+zijn en was onze definitie van $e_d$ als een index van die functie wel
+toelaatbaar. We moeten dus concluderen dat $h$ niet partieel recursief
 kan zijn.
 \end{proof}
 

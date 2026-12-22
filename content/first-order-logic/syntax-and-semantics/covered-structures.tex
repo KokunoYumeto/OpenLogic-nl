@@ -6,25 +6,21 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{fol}{syn}{cov}
+\olfileid[nl]{fol}{syn}{cov}
 
-\olsection{Gedekte \printtoken{p}{structure} voor talen van de eerste orde
-(eerste-ordetalen)}
+\olsection{Gedekte \printtoken{p}{structure} voor eerste-ordetalen}
 
 \begin{explain}
-Een term heet \emph{gesloten} als er geen !!{variable}s in staan.
+Bedenk dat een term \emph{gesloten} heet als hij geen !!{variable}s bevat.
 \end{explain}
 
-\begin{defn}[De !!{value} van een gesloten term]
-Neem een gesloten term $t$ van de taal~$\Lang L$ en een
-!!{structure}~$\Struct M$ voor~$\Lang L$. De
-\emph{!!{value}}~$\Value{t}{M}$ is het element van het domein dat de
-term binnen deze structuur aanwijst. Je bepaalt die waarde zo:
+\begin{defn}[!!^{value} van gesloten termen]
+Als $t$ een gesloten term van de taal~$\Lang L$ is en $\Struct M$ een
+!!{structure} voor~$\Lang L$, wordt de \emph{!!{value}}~$\Value{t}{M}$
+als volgt gedefinieerd:
 \begin{enumerate}
-\item Bestaat $t$ alleen uit de !!{constant}~$c$, dan is
-  $\Value{c}{M} = \Assign{c}{M}$.
-\item Heeft $t$ de vorm $\Atom{f}{t_1, \ldots, t_n}$, bepaal dan eerst
-  de waarden van de termen binnen de haakjes. Pas daarna de functie toe:
+\item Als $t$ enkel de !!{constant}~$c$ is, dan is $\Value{c}{M} = \Assign{c}{M}$.
+\item Als $t$ de vorm $\Atom{f}{t_1, \ldots, t_n}$ heeft, dan
   \[
   \Value{t}{M} = \Assign{f}{M}(\Value{t_1}{M}, \ldots,
   \Value{t_n}{M}).
@@ -34,29 +30,27 @@ term binnen deze structuur aanwijst. Je bepaalt die waarde zo:
 
 \begin{defn}[Gedekte !!{structure}]
 Een !!{structure} heet \emph{gedekt} als elk element van het domein de
-!!{value} van een gesloten term is. Je kunt dan dus elk domeinelement
-met minstens één term zonder variabelen aanwijzen.
+!!{value} van een gesloten term is.
 \end{defn}
 
 \begin{ex}
-Neem de taal~$\Lang L$ met de !!{constant}s $\Obj{zero}$,
-$\Obj{one}$, $\Obj{two}$, \dots. Deze taal bevat ook het binaire
-!!{predicate}~$<$ en de binaire !!{function}s $+$ en $\times$.
-Neem als !!a{structure}~$\Struct M$ voor~$\Lang L$ de volgende. Het
-domein is $\Domain M = \{0, 1, 2, \ldots \}$. De structuur legt het zo
-vast: $\Assign{\Obj{zero}}{M} = 0$, $\Assign{\Obj{one}}{M} = 1$,
-$\Assign{\Obj{two}}{M} = 2$, enzovoort. Voor het binaire
-relatiesymbool $<$ bevat de verzameling $\Assign{<}{M}$ precies de
-paren $\tuple{c_1, c_2} \in \Domain{M}^2$ waarvoor $c_1$ kleiner is
-dan~$c_2$. Zo geldt $\tuple{1, 3} \in \Assign{<}{M}$; daarentegen
-geldt $\tuple{2, 2} \notin \Assign{<}{M}$. Bij de
-binaire !!{function} $+$ is $\Assign{+}{M}$ de gewone optelling. Zo
-levert $\Assign{+}{M}(2,3)$ als uitkomst~$5$. Voor de binaire
-!!{function}~$\times$ gebruiken we op dezelfde manier de gewone
-vermenigvuldiging. Daarom is de !!{value} van $\Obj{four}$ gewoon~$4$.
-De !!{value} van $\times(\Obj{two},
-+(\Obj{three},\Obj{zero}))$ (of, met het bewerkingsteken tussen de
-getallen: $\Obj{two} \times (\Obj{three} + \Obj{zero})$) is
+Zij~$\Lang L$ de taal met de !!{constant}s $\Obj{zero}$,
+$\Obj{one}$, $\Obj{two}$, \dots, het binaire !!{predicate}~$<$ en de
+binaire !!{function}s $+$ en $\times$. Neem als !!a{structure}~$\Struct
+M$ voor~$\Lang L$ de structuur met domein $\Domain M = \{0, 1, 2, \ldots
+\}$ en toekenningen $\Assign{\Obj{zero}}{M} = 0$,
+$\Assign{\Obj{one}}{M} = 1$, $\Assign{\Obj{two}}{M} = 2$, enzovoort.
+Voor het binaire relatiesymbool $<$ is de verzameling $\Assign{<}{M}$
+de verzameling van alle paren $\tuple{c_1, c_2} \in \Domain{M}^2$
+waarvoor $c_1$ kleiner is dan~$c_2$: zo geldt bijvoorbeeld
+$\tuple{1, 3} \in \Assign{<}{M}$, maar $\tuple{2, 2} \notin
+\Assign{<}{M}$. Voor de binaire !!{function} $+$ definiëren we
+$\Assign{+}{M}$ op de gebruikelijke wijze---zo beeldt
+$\Assign{+}{M}(2,3)$ af op~$5$---en analoog voor de binaire
+!!{function}~$\times$. De !!{value} van $\Obj{four}$ is dus gewoon
+$4$, en de !!{value} van $\times(\Obj{two},
++(\Obj{three},\Obj{zero}))$ (of, in infixnotatie, $\Obj{two} \times
+(\Obj{three} + \Obj{zero})$) is
 \begin{multline*}
 \Value{\times(\Obj{two}, +(\Obj{three},\Obj{zero}))}{M} =\\
 \begin{aligned}
@@ -73,8 +67,8 @@ getallen: $\Obj{two} \times (\Obj{three} + \Obj{zero})$) is
 \end{ex}
 
 \begin{prob}
-Is $\Struct N$, het standaardmodel van de rekenkunde, gedekt? Leg uit
-waarom wel of niet.
+Is $\Struct N$, het standaardmodel van de rekenkunde, gedekt? Licht uw
+antwoord toe.
 \end{prob}
 
 \end{document}

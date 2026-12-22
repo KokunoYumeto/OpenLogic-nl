@@ -6,120 +6,120 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{tur}{mac}{int}
+\olfileid[nl]{tur}{mac}{int}
 \olsection{Inleiding}
 
-Wanneer noemen we een functie, bijvoorbeeld van $\Nat$ naar $\Nat$,
-\emph{berekenbaar}? Een bekend antwoord, en ook een van de eerste
-antwoorden, is: als een turingmachine die functie kan berekenen. Alan
-Turing beschreef dit idee in 1936. Een turingmachine is een voorbeeld
-van \emph{een berekeningsmodel}. Zo'n model legt wiskundig precies vast
-wat we met een vast stappenplan voor een berekening bedoelen. Er is
-discussie over wat daar precies onder valt. Toch is men het er in brede
-kring over eens dat een turingmachine zo'n stappenplan kan vastleggen.
-Bij het woord ``turingmachine'' denk je misschien aan een echt apparaat
-met bewegende onderdelen. Strikt genomen is het echter alleen een
-wiskundige beschrijving. Die beschrijving laat praktische grenzen weg.
-We stellen daarom geen grens aan de tijd of het geheugen dat de machine
-mag gebruiken. De machine kan iets dus ook berekenen als daarvoor meer
-opslagruimte of meer stappen nodig zouden zijn dan er atomen in het
-heelal zijn.
+Wat betekent het dat een functie, bijvoorbeeld van $\Nat$ naar $\Nat$,
+\emph{berekenbaar} is? Een van de eerste en bekendste antwoorden luidt dat
+een functie berekenbaar is als zij door een turingmachine kan worden
+berekend. Alan Turing werkte dit begrip in 1936 uit. Turingmachines zijn
+een voorbeeld van \emph{een berekeningsmodel}: een wiskundig nauwkeurige
+manier om het begrip ``berekeningsprocedure'' te definiëren. Over wat dit
+precies inhoudt bestaat discussie, maar algemeen wordt aanvaard dat
+turingmachines berekeningsprocedures kunnen specificeren. Hoewel de term
+``turingmachine'' het beeld oproept van een fysiek apparaat met bewegende
+onderdelen, is een turingmachine strikt genomen een zuiver wiskundige
+constructie. Als zodanig idealiseert zij het begrip berekeningsprocedure.
+Zo stellen we geen grens aan de tijd of het geheugen die een turingmachine
+mag gebruiken: zij kan iets berekenen, ook als die berekening meer
+opslagruimte of meer stappen zou vergen dan er atomen in het heelal zijn.
 
 \begin{explain}
-Een turingmachine kun je het best zien als het programma van een bijzonder
-soort denkbeeldig apparaat. Dat apparaat heeft een \emph{band} en een
-\emph{lees-schrijfkop}. In de versie die we hier gebruiken, loopt de band
-onbeperkt door naar rechts, maar niet naar links. De band is verdeeld in
-\emph{vakjes}. In elk vakje kan één symbool staan uit een vaste, eindige
-verzameling symbolen. Zo'n verzameling heet een \emph{alfabet}. Een alfabet
-mag elk gewenst aantal verschillende symbolen bevatten. Wij gebruiken
-vooral deze drie: $\TMendtape$, $\TMblank$ en $\TMstroke$. Als het apparaat
-start, staat in ieder vakje het lege symbool $\TMblank$. Alleen het meest
-linkse vakje, met $\TMendtape$, en een eindig aantal vakjes met de
-\emph{invoer} zijn niet leeg. De machine heeft maar een eindig aantal
-\emph{toestanden} en bevindt zich op elk moment in één daarvan. Bij de
-start staat de kop boven het meest linkse vakje en staat de machine in een
-vaste \emph{begintoestand}. Bij elke stap kijkt de machine naar twee dingen:
-het symbool in het vakje
-onder de kop en de toestand waarin de machine staat. Het programma bepaalt
-daarmee wat er daarna gebeurt. Het programma is een partiële functie; voor
-sommige mogelijke invoeren hoeft die functie dus geen uitkomst te geven.
-De functie krijgt een toestand~$q$ en een symbool~$\sigma$ als invoer en
-geeft een drietal~$\tuple{q', \sigma', D}$ als uitkomst. Staat de machine
-in toestand $q$ en leest zij symbool $\sigma$, dan doet ze drie dingen.
-Eerst vervangt ze het symbool in het huidige vakje door $\sigma'$. Daarna
-zegt $D$ of de kop naar links gaat, naar rechts gaat of blijft staan:
-$\TMleft$, $\TMright$ of $\TMstay$. Ten slotte gaat de machine verder in
-toestand~$q'$.
+Een turingmachine kan men wellicht het best opvatten als een programma voor
+een bijzonder soort denkbeeldig mechanisme. Dit mechanisme bestaat uit een
+\emph{band} en een \emph{lees-schrijfkop}. In de hier gebruikte versie van
+turingmachines is de band naar één kant oneindig (naar rechts) en verdeeld
+in \emph{vakjes}. Elk vakje kan een symbool uit een eindig \emph{alfabet}
+bevatten. Zo'n alfabet kan een willekeurig aantal verschillende symbolen
+bevatten, maar wij zullen voornamelijk met drie symbolen volstaan:
+$\TMendtape$, $\TMblank$ en $\TMstroke$. Wanneer het mechanisme wordt
+gestart, is de band leeg (dat wil zeggen dat ieder vakje het symbool
+$\TMblank$ bevat), afgezien van het meest linkse vakje, dat $\TMendtape$
+bevat, en een eindig aantal vakjes die de \emph{invoer} bevatten. Het
+mechanisme bevindt zich op ieder moment in een van een eindig aantal
+\emph{toestanden}. Bij aanvang staat de kop boven het meest linkse vakje en
+verkeert het mechanisme in een bepaalde \emph{begintoestand}. Bij iedere
+stap bepalen de inhoud van het vakje onder de kop, de toestand van het
+mechanisme en het turingmachineprogramma samen wat er vervolgens gebeurt.
+Het turingmachineprogramma wordt gegeven door een partiële functie die een
+toestand~$q$ en een symbool~$\sigma$ als invoer neemt en een
+drietal~$\tuple{q', \sigma', D}$ als uitvoer geeft. Wanneer het mechanisme
+zich in toestand $q$ bevindt en symbool $\sigma$ leest, vervangt het het
+symbool in het huidige vakje door $\sigma'$. De kop beweegt naar links,
+naar rechts of blijft staan, al naargelang $D$ gelijk is aan $\TMleft$,
+$\TMright$ of $\TMstay$, en het mechanisme gaat over in toestand~$q'$.
 
-Kijk bijvoorbeeld naar de situatie in \olref{fig:tm}.
+Beschouw bijvoorbeeld de situatie in \olref{fig:tm}.
 \begin{figure}
   \olasset{\olpath/assets/diagrams/turing-machine.tikz}
   \caption{Een turingmachine die haar programma uitvoert.}
   \ollabel{fig:tm}
 \end{figure}
-Op het zichtbare deel van de band staat in het meest linkse vakje het
-bandbeginsymbool $\TMendtape$. Daarna volgen drie $1$'en, een $0$ en nog
-vier $1$'en. De kop leest het derde vakje van links. Daar staat een~$1$.
-De machine staat tegelijk in toestand~$q_1$. We zeggen dan: ``de machine
-leest een $1$ in toestand~$q_1$.'' Stel dat het programma voor invoer
-$\tuple{q_1, 1}$ het drietal $\tuple{q_2, 0, \TMstay}$ teruggeeft. De
-machine vervangt dan de~$1$ in het derde vakje door een~$0$, laat de
-lees-schrijfkop staan en gaat verder in toestand~$q_2$. Stel dat het
-programma daarna het drietal $\tuple{q_3, 0, \TMright}$ teruggeeft voor
-invoer $\tuple{q_2, 0}$. De machine schrijft dan opnieuw
-een~$0$ op de plaats waar al een~$0$ stond. De inhoud onder de
-lees-schrijfkop verandert dus niet. Vervolgens schuift de kop één vakje
-naar rechts en gaat de machine verder in toestand~$q_3$. Zo gaat het door.
+Het zichtbare deel van de band van de turingmachine bevat in het meest
+linkse vakje het bandbeginsymbool $\TMendtape$, gevolgd door drie
+$1$'en, een $0$ en nog vier $1$'en. De kop leest het derde vakje van
+links, dat een~$1$ bevat, en de machine bevindt zich in toestand~$q_1$.
+We zeggen: ``de machine leest een $1$ in toestand~$q_1$.'' Als het
+programma van de turingmachine voor invoer $\tuple{q_1, 1}$ het drietal
+$\tuple{q_2, 0, \TMstay}$ teruggeeft, vervangt de machine nu de~$1$ in het
+derde vakje door een~$0$, laat zij de lees-schrijfkop op zijn plaats en
+gaat zij over in toestand~$q_2$. Als het programma vervolgens het drietal
+$\tuple{q_3, 0, \TMright}$ teruggeeft voor invoer $\tuple{q_2, 0}$,
+overschrijft de machine de~$0$ met opnieuw een~$0$ (zodat de inhoud van
+de band onder de lees-schrijfkop feitelijk niet verandert), beweegt zij
+één vakje naar rechts en gaat zij over in toestand~$q_3$. Enzovoort.
 
-We zeggen dat de machine \emph{stopt} zodra zij een toestand $q_n$ en een
-symbool $\sigma$ tegenkomt waarvoor geen instructie voor
-$\tuple{q_n, \sigma}$ bestaat. Anders gezegd: de transitiefunctie heeft
-voor invoer $\tuple{q_n,\sigma}$ geen uitkomst. De machine heeft dan niets
-meer om uit te voeren en houdt op. Soms geeft men het stoppen weer met een
-aparte stoptoestand~$h$. Later bekijken we dit uitvoeriger.
+We zeggen dat de machine \emph{stopt} wanneer zij een toestand $q_n$ en
+een symbool $\sigma$ bereikt waarvoor geen instructie voor
+$\tuple{q_n, \sigma}$ bestaat, dat wil zeggen wanneer de transitiefunctie
+voor invoer $\tuple{q_n,\sigma}$ ongedefinieerd is. De machine heeft dan
+geen instructie om uit te voeren en beëindigt haar werking. Soms wordt
+dit stoppen weergegeven door een bijzondere stoptoestand~$h$. Dit wordt
+later uitvoeriger uiteengezet.
 \end{explain}
 
 \begin{digress}
-Het sterke aan Turings artikel ``On computable numbers'' is dat hij twee
-dingen doet. Hij geeft een precieze formele definitie en legt ook uit waarom
-die definitie past bij wat we gewoonlijk met berekenbaar bedoelen. Eén kant
-is gemakkelijk te zien: als een turingmachine een functie kan berekenen,
-dan is die functie ook in de gewone, intuïtieve betekenis berekenbaar. De
-omgekeerde kant vraagt meer uitleg. Waarom zou elke functie die we normaal
-berekenbaar noemen ook door zo'n machine kunnen worden berekend? Turing
-geeft daarvoor drie soorten argumenten. In zijn eigen woorden zijn dat:
+Het fraaie van Turings artikel ``On computable numbers'' is dat hij niet
+alleen een formele definitie geeft, maar ook beargumenteert dat deze
+definitie het intuïtieve begrip berekenbaarheid dekt. Uit de definitie
+blijkt direct dat iedere functie die een turingmachine kan berekenen, ook
+in intuïtieve zin berekenbaar is. Turing geeft drie soorten argumenten
+voor de omkering: iedere functie die we van nature als berekenbaar zouden
+beschouwen, kan door zo'n machine worden berekend. In Turings eigen
+woorden zijn dat:
 \begin{enumerate}
-\item Je doet rechtstreeks een beroep op de intuïtie.
-\item Je bewijst dat twee definities op hetzelfde neerkomen (als de nieuwe
+\item Een rechtstreeks beroep op de intuïtie.
+\item Een bewijs dat twee definities equivalent zijn (wanneer de nieuwe
   definitie intuïtief aannemelijker is).
-\item Je geeft voorbeelden van grote groepen getallen die berekenbaar zijn.
+\item Voorbeelden geven van grote klassen van getallen die berekenbaar
+  zijn.
 \end{enumerate}
-Wij willen berekenbaarheid ``in beginsel'' vastleggen. We laten praktische
-grenzen aan tijd en geheugen dus buiten beschouwing. Als die ruime betekenis
-eenmaal vaststaat, kun je apart vragen hoeveel tijd en geheugen een
-berekening mag kosten. Dat onderwerp heet ``computationele complexiteit''.
+Ons doel is het begrip berekenbaarheid ``in beginsel'' te definiëren,
+dus zonder rekening te houden met praktische beperkingen van tijd en
+ruimte. Zodra deze ruimste definitie van berekenbaarheid vastligt, kan
+men uiteraard berekeningen met begrensde hulpbronnen onderzoeken. Dat
+vormt de kern van het vakgebied dat ``computationele complexiteit'' heet.
 \end{digress}
 
 \begin{history}
-Alan Turing bedacht turingmachines in 1936. Zijn directe vraag was toen of
-de eerste-ordelogica beslisbaar is. Toch is zijn artikel later beschreven
-als een beslissend werk over de grondslagen van het ontwerpen van computers.
-Turing onderzoekt in het artikel vooral berekenbare reële getallen: reële
-getallen waarvan je de cijfers na de komma kunt berekenen. Hij merkt erbij
-op dat zijn ideeën ook zonder veel moeite werken voor berekenbare functies
-op de natuurlijke getallen, enzovoort. Dit alles gebeurde opvallend vroeg.
-De eerste werkende computer voor
-allerlei taken werd pas vijf volle jaren later gebouwd, in 1941, door de
-Duitser Konrad Zuse in de huiskamer van zijn ouders. Zeven jaar na Turings
-artikel bouwden Turing en zijn collega's in Bletchley Park de Colossus, die
-codes kon kraken (1943). Negen jaar na het artikel volgde de Amerikaanse
-ENIAC (1945). Twaalf jaar na het artikel werd in Manchester de eerste
-Britse computer voor allerlei taken gebouwd: de Manchester Small-Scale
-Experimental Machine (1948). Dertien jaar na het artikel testten de
-Amerikanen voor het eerst de BINAC (1949). De Manchester SSEM was de eerste
-computer met een opgeslagen programma. Eerdere machines moesten voor elke
-nieuwe taak met de hand opnieuw worden bedraad.
+Alan Turing ontwikkelde turingmachines in 1936. Hoewel zijn belangstelling
+destijds uitging naar de beslisbaarheid van de eerste-ordelogica, is zijn
+artikel beschreven als een bepalend werk over de grondslagen van het
+computerontwerp. Turing richt zich daarin op berekenbare reële getallen,
+dat wil zeggen reële getallen waarvan de decimale ontwikkeling berekenbaar
+is. Hij merkt echter op dat zijn begrippen zonder veel moeite kunnen worden
+aangepast aan berekenbare functies op de natuurlijke getallen, enzovoort.
+Dit was maar liefst vijf jaar voordat in 1941 de eerste werkende computer
+voor algemeen gebruik werd gebouwd (door de Duitser Konrad Zuse, in de
+huiskamer van zijn ouders), zeven jaar voordat Turing en zijn collega's in
+Bletchley Park de codebrekende Colossus bouwden (1943), negen jaar voor de
+Amerikaanse ENIAC (1945), twaalf jaar voordat in Manchester de eerste
+Britse computer voor algemeen gebruik---de Manchester Small-Scale
+Experimental Machine---werd gebouwd (1948), en dertien jaar voordat de
+Amerikanen de BINAC voor het eerst testten (1949). De Manchester SSEM
+geldt als de eerste computer met een opgeslagen programma: eerdere
+machines moesten voor iedere nieuwe taak met de hand opnieuw worden
+bedraad.
 \end{history}
 
 \end{document}

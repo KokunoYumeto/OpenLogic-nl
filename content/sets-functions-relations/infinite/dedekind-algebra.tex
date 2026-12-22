@@ -6,53 +6,52 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{sfr}{infinite}{dedekind}
+\olfileid[nl]{sfr}{infinite}{dedekind}
 \olsection{Dedekindalgebra's}
 
-De natuurlijke getallen moeten niet alleen oneindig zijn. Ze moeten ook
-bepaalde (algebraïsche) eigenschappen hebben, zodat optellen,
-vermenigvuldigen enzovoort goed werken.
+We verlangen niet alleen dat de natuurlijke getallen oneindig zijn;
+ze moeten ook bepaalde (algebraïsche) eigenschappen hebben: optelling,
+vermenigvuldiging enzovoort moeten zich goed gedragen.
 
-Dedekind nam de \emph{opvolgerfunctie} als uitgangspunt. Die functie
-stuurt elk getal naar zijn opvolger. Daarna beschreef hij de getallen
-met deze drie eigenschappen:
+Dedekinds idee was om de \emph{opvolgerfunctie} als uitgangspunt te
+nemen en de getallen vervolgens te karakteriseren aan de hand van de
+volgende eigenschappen:
 \begin{enumerate}
-	\item Er is een getal, $0$, dat niet de opvolger van een getal is
-	\\anders gezegd: $0 \notin \ran{s}$
-	\\in symbolen: $\forall x\ s(x) \neq 0$
+	\item Er is een getal, $0$, dat van geen enkel getal de opvolger is
+	\\d.w.z., $0 \notin \ran{s}$
+	\\d.w.z., $\forall x\ s(x) \neq 0$
 	\item Verschillende getallen hebben verschillende opvolgers
-	\\dus is $s$ injectief: verschillende invoeren krijgen verschillende uitkomsten
-	\\in symbolen: $\forall x \forall y (s(x) = s(y) \lif x = y)$
-	\item\ollabel{repeatedapplication} Elk getal krijg je door bij $0$ te
-	beginnen en steeds de opvolgerfunctie toe te passen.
+	\\d.w.z., $s$ is injectief
+	\\d.w.z., $\forall x \forall y (s(x) = s(y) \lif x = y)$
+	\item\ollabel{repeatedapplication} Elk getal wordt verkregen door de
+	opvolgerfunctie herhaaldelijk op $0$ toe te passen.
 \end{enumerate}
-De eerste twee eigenschappen kunnen we makkelijk in eerste-ordelogica
-opschrijven (zie hierboven). Maar voor \olref{repeatedapplication}
-hebben we meer nodig dan alleen eerste-ordelogica. Dedekind wist deze
-eigenschap, \olref{repeatedapplication}, als volgt met verzamelingen te
-omschrijven:
+De eerste twee voorwaarden zijn eenvoudig met eerste-ordelogica te
+behandelen (zie hierboven). Voor \olref{repeatedapplication} volstaat
+eerste-ordelogica echter niet. Dedekinds doorbraak was om voorwaarde
+\olref{repeatedapplication} als volgt in verzamelingenleer te
+herformuleren:
 \begin{enumerate}
 	\item[3$'$.] De natuurlijke getallen vormen de kleinste verzameling
-	die \emph{gesloten is onder de opvolgerfunctie}. Dat betekent: pas je
-	$s$ toe op een willekeurig element van de verzameling, dan krijg je
+	die \emph{gesloten is onder de opvolgerfunctie}: als we $s$ op een
+	willekeurig element van de verzameling toepassen, verkrijgen we
 	opnieuw een element van die verzameling.
 \end{enumerate}
-We moeten dit nu precies uitschrijven.
+We moeten dit echter stap voor stap uitwerken.
 
 \begin{defn}\ollabel{Closure}
-	Neem een functie $f$. We noemen een verzameling $X$ $f$-\emph{gesloten}
-	{precies als} $(\forall x \in X)f(x) \in X$. De functie brengt
-	elementen van die verzameling dan niet buiten de verzameling. Voor
-	elke $o$ leggen we nu vast:
+	Voor elke functie $f$ heet de verzameling $X$ $f$-\emph{gesloten}
+	{dan en slechts dan als} $(\forall x \in X)f(x) \in X$. Definieer
+	nu voor elke $o$:
 	$$\closureofunder{f}{o} = \bigcap\Setabs{X}{o \in X\text{ en }X
 \text{ $f$-gesloten is}}$$
 \end{defn}
 
 Dus $\closureofunder{f}{o}$ is de doorsnede van alle $f$-gesloten
-verzamelingen waar $o$ een element van is: het deel dat al die
-verzamelingen gemeen hebben. Daarom is $\closureofunder{f}{o}$
-intuïtief de \emph{kleinste} $f$-gesloten verzameling waar $o$ een
-element van is. Het volgende resultaat maakt dat precies:
+verzamelingen die $o$ als element bevatten. Intuïtief is
+$\closureofunder{f}{o}$ dan de \emph{kleinste} $f$-gesloten verzameling
+die $o$ als element bevat. Het volgende resultaat maakt deze
+intuïtieve gedachte precies:
 \begin{lem}\ollabel{closureproperties}
 	Voor elke verzameling $A$, elke functie $f \colon A \to A$ en elke
 	$o \in A$:
@@ -65,31 +64,29 @@ element van is. Het volgende resultaat maakt dat precies:
 \end{lem}
 
 \begin{proof}
-Er is minstens één $f$-gesloten verzameling waar $o$ een element van
-is, namelijk $\ran{f}\cup \{o\}$. Daarom bestaat
+Er bestaat ten minste één $f$-gesloten verzameling die $o$ als element
+bevat, namelijk $\ran{f}\cup \{o\}$. De verzameling
 $\closureofunder{f}{o}$, de doorsnede van \emph{alle} zulke
-verzamelingen. We moeten nu
-\olref{closurehaselem}--\olref{closuresmallest} nalopen.
+verzamelingen, bestaat dus. Nu moeten we
+\olref{closurehaselem}--\olref{closuresmallest} verifiëren.
 
-Voor \olref{closurehaselem}: $o \in \closureofunder{f}{o}$. Alle
-verzamelingen in de doorsnede hebben $o$ als element, dus hun doorsnede
-ook.
+\Olref{closurehaselem} volgt omdat $o \in \closureofunder{f}{o}$: dit
+is een doorsnede van verzamelingen die $o$ allemaal als element hebben.
 
-Voor \olref{closureclosed}: neem $x \in \closureofunder{f}{o}$. Als
-$o \in X$ en $X$ $f$-gesloten is, dan zit $x \in X$ en zit ook
-$f(x) \in X$, want $X$ is $f$-gesloten. Dit geldt voor elke verzameling
-in de doorsnede, dus $f(x) \in \closureofunder{f}{o}$.
+Voor \olref{closureclosed}, stel dat $x \in \closureofunder{f}{o}$.
+Als $o \in X$ en $X$ $f$-gesloten is, dan is dus $x \in X$ en ook
+$f(x) \in X$, omdat $X$ $f$-gesloten is. Bijgevolg is
+$f(x) \in \closureofunder{f}{o}$.
 
-Voor \olref{closuresmallest} gebruiken we een algemene regel: als
-$X \in C$, dan $\bigcap C \subseteq X$.
+\Olref{closuresmallest} volgt uit het algemene feit dat als $X \in C$,
+dan $\bigcap C \subseteq X$.
 \end{proof}
 
-Nu kunnen we de volgende definitie geven:
+Hiermee kunnen we de volgende definitie geven:
 
 \begin{defn}
-Een \emph{Dedekindalgebra} bestaat uit drie dingen: een verzameling
-$A$, een functie $f \colon A \to A$ en een gekozen element $o \in A$.
-Ze moeten aan deze voorwaarden voldoen:
+Een \emph{Dedekindalgebra} bestaat uit een verzameling $A$, een functie
+$f \colon A \to A$ en een element $o \in A$ waarvoor geldt:
 	\begin{enumerate}
 		\item \ollabel{ded:proper} $o \notin \ran{f}$
 		\item \ollabel{ded:injection} $f$ is injectief
@@ -97,12 +94,12 @@ Ze moeten aan deze voorwaarden voldoen:
 	\end{enumerate}
 \end{defn}
 
-Omdat $A = \closureofunder{f}{o}$, weten we uit het vorige resultaat
-dat $A$ de kleinste $f$-gesloten verzameling is waar $o$ een element
-van is. Elke Dedekindalgebra is Dedekind-oneindig. Dat zie je direct aan
-voorwaarden \olref{ded:proper} en \olref{ded:injection} van de
-definitie. Maar er geldt ook iets in de omgekeerde richting: van elke
-Dedekind-oneindige verzameling kunnen we een Dedekindalgebra maken.
+Omdat $A = \closureofunder{f}{o}$, volgt uit ons eerdere resultaat dat
+$A$ de kleinste $f$-gesloten verzameling is die $o$ als element bevat.
+Een Dedekindalgebra is duidelijk Dedekind-oneindig; dit volgt direct
+uit de onderdelen \olref{ded:proper} en \olref{ded:injection} van de
+definitie. Belangrijker is dat elke Dedekind-oneindige verzameling tot
+een Dedekindalgebra kan worden gemaakt.
 
 \begin{thm}\ollabel{thm:DedekindInfiniteAlgebra}
 Als er een Dedekind-oneindige verzameling bestaat, dan bestaat er een
@@ -110,24 +107,24 @@ Dedekindalgebra.
 \end{thm}
 
 \begin{proof}
-Neem een Dedekind-oneindige verzameling $D$. Er is dan een injectie $g
-\colon D \to D$ en een element $o \in D \setminus \ran{g}$. Neem nu
-$A = \closureofunder{g}{o}$. Volgens \olref{closureproperties} bestaat
-$A$ en geldt $o \in A$. Neem $f = \funrestrictionto{g}{A}$. We laten
-zien dat $A, f, o$ samen een Dedekindalgebra vormen.
+Zij $D$ Dedekind-oneindig. Dan bestaan er een injectie $g \colon D \to
+D$ en een element $o \in D \setminus \ran{g}$. Stel nu $A =
+\closureofunder{g}{o}$; volgens \olref{closureproperties} bestaat $A$
+en geldt $o \in A$. Stel $f = \funrestrictionto{g}{A}$. We tonen aan
+dat $A, f, o$ samen een Dedekindalgebra vormen.
 
-Voor \olref{ded:proper}: $o \notin \ran{g}$ en $\ran{f} \subseteq
-\ran{g}$, dus $o\notin \ran{f}$.
+Voor \olref{ded:proper} geldt: $o \notin \ran{g}$ en $\ran{f}
+\subseteq \ran{g}$, dus $o\notin \ran{f}$.
 
 Voor \olref{ded:injection}: $g$ is een injectie op $D$ en $f
-\subseteq g$, dus is de beperking ook injectief.
+\subseteq g$, dus is de beperking eveneens een injectie.
 
 Voor \olref{ded:closure}: volgens \olref{closureproperties} is $A$
-$g$-gesloten; dus is $A$ ook $f$-gesloten. Daarom is
+$g$-gesloten; dus is $A$ zeker ook $f$-gesloten. Daarom is
 $\closureofunder{f}{o} \subseteq A$ volgens
-\olref{closureproperties}. Verder is $\closureofunder{f}{o}$ zelf
-$f$-gesloten en geldt $f = \funrestrictionto{g}{A}$. Daaruit volgt dat
-$\closureofunder{f}{o}$ ook $g$-gesloten is. Dus
+\olref{closureproperties}. Ook is $\closureofunder{f}{o}$
+$f$-gesloten en geldt $f = \funrestrictionto{g}{A}$; daaruit volgt dat
+$\closureofunder{f}{o}$ $g$-gesloten is. Dus
 $A \subseteq \closureofunder{f}{o}$ volgens
 \olref{closureproperties}.
 \end{proof}

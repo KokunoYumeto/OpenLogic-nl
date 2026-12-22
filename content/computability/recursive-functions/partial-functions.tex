@@ -6,113 +6,112 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{cmp}{rec}{par}
+\olfileid[nl]{cmp}{rec}{par}
 \olsection{Partieel recursieve functies}
 
 
-Ons vorige bewijs laat meer zien dan alleen dat sommige berekenbare
-functies niet primitief recursief zijn. Voor dat bewijs hadden we alleen
-een lijst functies $f_0,f_1,\dots$ nodig waarbij we uit $x$ en $y$ de
-waarde $f_x(y)$ kunnen berekenen. Hetzelfde argument werkt dus voor
-\emph{elke klasse functies die we op zo'n manier in een lijst kunnen
-  zetten}. Daardoor lijken we vast te lopen. We willen alle berekenbare
-functies precies beschrijven. Maar zodra zo'n beschrijving een lijst
-oplevert waarvan we de waarden kunnen berekenen, maakt het
-diagonaalargument een berekenbare functie die niet op die lijst staat.
+Ter motivering van de definitie van de recursieve functies merken we op
+dat ons bewijs dat er berekenbare functies zijn die niet primitief
+recursief zijn, in feite veel meer aantoont. Het argument was eenvoudig:
+we gebruikten alleen dat men functies $f_0,f_1,\dots$ zo kan opsommen dat
+men voor $x$ en $y$ de waarde $f_x(y)$ kan berekenen. Het
+argument geldt dus voor \emph{elke klasse functies die op die manier kan
+  worden opgesomd}. Dit brengt ons in een lastig parket: we willen de
+berekenbare functies expliciet beschrijven, maar geen enkele expliciete
+beschrijving van een verzameling berekenbare functies kan uitputtend
+zijn.
 
-De oplossing is dat we \emph{partiële} functies toelaten: functies die
-voor sommige invoer geen uitkomst hebben. Alle berekenbare partiële
-functies kunnen we \emph{wel} in een lijst zetten.\iftag{TMs}{ Dat is
-  eigenlijk al bijna duidelijk, want ook alle turingmachines kunnen we
-  systematisch in een lijst zetten.}{} Later bekijken we opnieuw het
-diagonaalargument. Dan zien we waarom het niet meer werkt als de lijst
-ook partiële functies bevat.
+De uitweg is \emph{partiële} functies toe te laten. We zullen zien dat
+het \emph{wel} mogelijk is de berekenbare partiële functies op te
+sommen.\iftag{TMs}{ We weten eigenlijk al vrijwel dat dit het geval is,
+  want turingmachines kunnen systematisch worden opgesomd.}{} We komen
+later terug op ons diagonaalargument en onderzoeken waarom het niet
+opgaat wanneer partiële functies worden meegenomen.
 
-Wat moeten we aan de primitief recursieve functies toevoegen om precies
-alle partieel recursieve functies te krijgen? Daarvoor zijn twee stappen
-nodig:
+De vraag luidt nu: wat moeten we aan de primitief recursieve functies
+toevoegen om alle partieel recursieve functies te verkrijgen? We moeten
+twee dingen doen:
 \begin{enumerate}
-\item We passen de definitie van primitief recursieve functies zo aan dat
-  zij ook over partiële functies kan gaan.
-\item We \emph{voegen} een nieuwe bewerking aan de definitie toe. Daardoor
-  krijgen we ook partiële functies die nog niet primitief recursief waren.
+\item We moeten onze definitie van de primitief recursieve functies zo
+  wijzigen dat ook partiële functies worden toegelaten.
+\item We moeten iets aan de definitie \emph{toevoegen}, zodat zij enkele
+  nieuwe partiële functies omvat.
 \end{enumerate}
 
-De eerste stap is eenvoudig. We beginnen nog steeds met de nulfunctie,
-de opvolgerfunctie en de projectiefuncties. Daarna mogen we nog steeds
-functies samenstellen en primitieve recursie gebruiken. We moeten alleen
-rekening houden met termen die voor een bepaalde invoer geen uitkomst
-hebben. Zijn $f$ en $g$ partiële functies, dan betekent $f(x)
-\fdefined$ dat $f$ bij invoer $x$ wel een uitkomst heeft. Het getal $x$
-ligt dan in het domein van $f$. De notatie $f(x) \fundefined$ betekent
-juist dat $f$ bij~$x$ geen uitkomst heeft. Met $f(x) \simeq g(x)$ zeggen
-we iets sterkers dan gewone gelijkheid: $f(x)$ en $g(x)$ hebben beide
-geen uitkomst, of ze hebben allebei een uitkomst en die uitkomsten zijn
-gelijk.
-Dezelfde notatie gebruiken we ook voor ingewikkeldere termen. Als $h$ en
-$g_0$, \dots,~$g_k$ partiële functies zijn, spreken we daarom het
-volgende af. De term
+Het eerste is eenvoudig. Zoals eerder beginnen we met de nulfunctie, de
+opvolgerfunctie en de projectiefuncties, en sluiten we af onder
+samenstelling en primitieve recursie. Het enige verschil is dat we de
+definities van samenstelling en primitieve recursie moeten aanpassen aan
+de mogelijkheid dat sommige termen in de definitie ongedefinieerd zijn.
+Als $f$ en $g$ partiële functies zijn, schrijven we $f(x) \fdefined$ om
+aan te geven dat $f$ bij $x$ gedefinieerd is, dat wil zeggen dat $x$ tot
+het domein van $f$ behoort. We schrijven $f(x) \fundefined$ voor het
+tegengestelde, dus wanneer $f$ bij~$x$ niet gedefinieerd is. De notatie
+$f(x) \simeq g(x)$ betekent dat $f(x)$ en $g(x)$ ofwel beide
+ongedefinieerd zijn, ofwel beide gedefinieerd en gelijk zijn. We gebruiken
+deze notaties ook voor ingewikkeldere termen. We spreken af dat als $h$
+en $g_0$, \dots,~$g_k$ allemaal partiële functies zijn, de term
 \[
 h(g_0(\vec x),\dots,g_k(\vec x))
 \]
-heeft precies dan een uitkomst als elke $g_i$ bij $\vec x$ een uitkomst
-heeft en $h$ een uitkomst heeft bij $g_0(\vec x)$, \dots,~$g_k(\vec x)$.
-Zo blijven de eerdere definities van samenstelling en primitieve recursie
-gelden. We vervangen daarin alleen ``$=$'' door ``$\simeq$''.
+precies dan gedefinieerd is als elke $g_i$ bij $\vec x$ gedefinieerd is
+en $h$ bij $g_0(\vec x)$, \dots,~$g_k(\vec x)$ gedefinieerd is. Met deze
+afspraak zijn de definities van samenstelling en primitieve recursie voor
+partiële functies dezelfde als hierboven, behalve dat we ``$=$'' door
+``$\simeq$'' moeten vervangen.
 
-De nieuwe bewerking heet de \emph{operator voor onbegrensd zoeken}. Er is
-vooraf geen bovengrens aan hoe ver we mogen zoeken. Neem een partiële
-functie $f(x,\vec z)$ op de natuurlijke getallen. Dan betekent $\mu x \;
-f(x,\vec z)$:
+Om uit de primitief recursieve functies partiële functies te verkrijgen,
+voegen we de \emph{operator voor onbegrensd zoeken} aan de definitie toe.
+Als $f(x,\vec z)$ een willekeurige partiële functie op de natuurlijke
+getallen is, definiëren we $\mu x \; f(x,\vec z)$ als
 \begin{quote}
   de kleinste $x$ waarvoor $f(0,\vec z), f(1,\vec z), \dots, f(x,\vec
-  z)$ allemaal een uitkomst hebben en $f(x,\vec z) = 0$, als zo'n $x$
-  bestaat.
+  z)$ allemaal gedefinieerd zijn en $f(x,\vec z) = 0$, als zo'n $x$
+  bestaat,
 \end{quote}
-Bestaat zo'n getal niet, dan is $\mu x \; f(x,\vec z)$ ongedefinieerd.
-Daarmee is $\mu x \; f(x,\vec z)$ eenduidig vastgelegd.
+waarbij $\mu x \; f(x,\vec z)$ anders ongedefinieerd is. Daarmee is
+$\mu x \; f(x,\vec z)$ eenduidig gedefinieerd.
 
 \begin{explain}
-In deze definitie noemen we nergens\iftag{TMs}{ turingmachines,}{}
-algoritmen of een bepaald rekenmodel. Toch kunnen we ons, net als bij
-samenstelling en primitieve recursie, concreet voorstellen hoe het zoeken
-werkt. Als een partiële functie bij een invoer geen uitkomst heeft, stopt
-de bijbehorende berekening niet. Om $\mu x \; f(x,\vec z)$ te berekenen,
-berekenen we achtereenvolgens $f(0,\vec z), f(1,\vec z), f(2,\vec z)$
-totdat een berekening 0 teruggeeft. Stopt een eerdere berekening onderweg
-niet, dan komen we niet bij de volgende waarde. De hele berekening van
-$\mu x \; f(x,\vec z)$ stopt dan ook niet.
+Merk op dat onze definitie niet verwijst naar\iftag{TMs}{ turingmachines,
+  of}{} algoritmen of enig specifiek rekenmodel. Net als achter
+samenstelling en primitieve recursie schuilt achter onbegrensd zoeken
+echter een operationele rekenintuïtie. Bij de berekenbaarheid van een
+partiële functie komen argumenten waarbij de functie ongedefinieerd is
+overeen met invoer waarvoor de berekening niet stopt. De procedure om
+$\mu x \; f(x,\vec z)$ te berekenen komt hierop neer: bereken
+$f(0,\vec z), f(1,\vec z), f(2,\vec z)$ totdat de waarde 0 wordt
+teruggegeven. Als een van de tussenliggende berekeningen niet stopt, dan
+stopt de berekening van $\mu x \; f(x,\vec z)$ evenmin.
 \end{explain}
 
-Voor een relatie $R(x,\vec z)$ definiëren we $\mu x \; R(x,\vec z)$ als
-$\mu x \; (1 \tsub \Char{R}(x,\vec z))$. De uitdrukking $\mu x \;
-R(x,\vec z)$ geeft dus de kleinste waarde van $x$ terug waarvoor
-$R(x,\vec z)$ geldt. Is
-$f(x,\vec z)$ een totale functie, dus heeft zij bij elke invoer een
-uitkomst, dan is $\mu x \; f(x,\vec z)$ hetzelfde als $\mu x \;
-(f(x,\vec z) = 0)$. De eerste definitie kan meer aan: daarin hoeft
-$f(x,\vec z)$ niet overal gedefinieerd te zijn. De karakteristieke
-functie van een relatie is daarentegen altijd totaal.
+Als $R(x,\vec z)$ een willekeurige relatie is, definiëren we $\mu x \;
+R(x,\vec z)$ als $\mu x \; (1 \tsub \Char{R}(x,\vec z))$. Met andere
+woorden: $\mu x \; R(x,\vec z)$ geeft de kleinste waarde van $x$ terug
+waarvoor $R(x,\vec z)$ geldt. Als $f(x,\vec z)$ dus een totale functie
+is, is $\mu x \; f(x,\vec z)$ hetzelfde als $\mu x \; (f(x,\vec z) =
+0)$. Onze oorspronkelijke definitie is algemener, omdat zij ook toelaat
+dat $f(x,\vec z)$ niet overal gedefinieerd is. De karakteristieke functie
+van een relatie is daarentegen altijd totaal.
 
 \begin{defn}
-De \emph{partieel recursieve functies} vormen de kleinste verzameling
-partiële functies op natuurlijke getallen die aan de volgende eisen
-voldoet. De verzameling bevat de nulfunctie, de opvolgerfunctie en de
-projectiefuncties, voor elk mogelijk aantal invoerwaarden. Ook blijft een
-functie in de verzameling wanneer we haar krijgen door samenstelling,
-primitieve recursie of onbegrensd zoeken.
+De verzameling van \emph{partieel recursieve functies} is de kleinste
+verzameling partiële functies op de natuurlijke getallen, met waarden in
+de natuurlijke getallen en met uiteenlopende aantallen argumenten, die de
+nulfunctie, de opvolgerfunctie en de projectiefuncties bevat en die
+gesloten is onder samenstelling, primitieve recursie en onbegrensd zoeken.
 \end{defn}
 
-Sommige partieel recursieve functies blijken totaal te zijn: zij hebben
-bij elke invoer een uitkomst.
+Sommige partieel recursieve functies zijn uiteraard totaal, dat wil
+zeggen dat zij bij elk argument gedefinieerd zijn.
 
 \begin{defn}
 \ollabel{defn:recursive-fn}
-De \emph{recursieve functies} zijn precies de partieel recursieve functies
-die totaal zijn.
+De verzameling van \emph{recursieve functies} is de verzameling van de
+partieel recursieve functies die totaal zijn.
 \end{defn}
 
-Om te benadrukken dat zo'n functie overal gedefinieerd is, noemen we een
-recursieve functie soms ook ``totaal recursief''.
+Een recursieve functie wordt soms ``totaal recursief'' genoemd om te
+benadrukken dat zij overal gedefinieerd is.
 
 \end{document}

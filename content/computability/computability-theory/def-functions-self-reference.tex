@@ -6,13 +6,14 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{cmp}{thy}{slf}
-\olsection{Een functie met zichzelf definiëren}
+\olfileid[nl]{cmp}{thy}{slf}
+\olsection{Functies definiëren met zelfverwijzing}
 
-Het kan handig zijn om een functie met zichzelf te definiëren. Neem
-bijvoorbeeld berekenbare functies $k$, $l$ en~$m$. Het voorgaande lemma
-bij de recursiestelling zegt dat er dan een partiële berekenbare
-functie~$f$ bestaat waarvoor bij elke~$y$ geldt:
+Het is doorgaans nuttig functies in termen van zichzelf te kunnen
+definiëren. Gegeven berekenbare functies $k$, $l$ en~$m$ zegt het
+voorgaande lemma bij de recursiestelling bijvoorbeeld dat er een
+partiële berekenbare functie~$f$ bestaat die voor elke~$y$ aan de
+volgende vergelijking voldoet:
 \[
 f(y) \simeq
 \begin{cases}
@@ -20,7 +21,7 @@ k(y) & \text{als $l(y) = 0$} \\
 f(m(y)) & \text{anders.}
 \end{cases}
 \]
-Hoe krijgen we die $f$ precies? Eerst definiëren we
+Meer bepaald verkrijgen we $f$ door eerst
 \[
 g(x,y) \simeq
 \begin{cases}
@@ -28,12 +29,11 @@ k(y) & \text{als $l(y) = 0$} \\
 \cfind{x}(m(y)) & \text{anders}
 \end{cases}
 \]
-Daarna gebruiken we het lemma om een index~$e$ te vinden waarvoor
+te definiëren en vervolgens met het lemma een index~$e$ te vinden zodat
 $\cfind{e}(y) \simeq g(e,y)$.
 
-Een concreet voorbeeld is de grootste gemeenschappelijke deler. Deze
-functie geeft het grootste getal dat beide invoergetallen zonder rest
-deelt. We schrijven haar als $\fn{gcd}(u,v)$ en kunnen haar zo definiëren:
+Als concreet voorbeeld kan de functie voor de ``grootste
+gemeenschappelijke deler'' $\fn{gcd}(u,v)$ worden gedefinieerd door
 \[
 \fn{gcd}(u,v) \simeq
 \begin{cases}
@@ -41,17 +41,18 @@ v & \text{als $u = 0$} \\
 \fn{gcd}(\fn{mod}(v, u), u) & \text{anders}
 \end{cases}
 \]
-Hier is $\fn{mod}(v, u)$ de rest die overblijft wanneer we $v$ door~$u$
-delen. Het lemma laat zien dat $\fn{gcd}$ partieel berekenbaar is. (We
-kunnen dit inderdaad in de bovenstaande vorm schrijven als $y$ het paar
-$\tuple{u, v}$ codeert.) Met inductie naar~$u$ kunnen we daarna bewijzen
-dat $\fn{gcd}$ bij elke invoer een uitkomst geeft en dus totaal is.
+Hier staat $\fn{mod}(v, u)$ voor de rest bij deling van $v$ door~$u$.
+Uit het lemma volgt dat $\fn{gcd}$ partieel berekenbaar is. (Dit kan
+inderdaad in de bovenstaande vorm worden gebracht door $y$ het paar
+$\tuple{u, v}$ te laten coderen.) Vervolgens blijkt uit inductie naar~$u$
+dat $\fn{gcd}$ in feite totaal is.
 
-Je kunt natuurlijk veel ingewikkeldere zelfverwijzende definities maken
-dan deze voorbeelden. De meeste programmeertalen laten je op de een of
-andere manier een functie met zichzelf definiëren. Dat is iets minder
-opmerkelijk dan een functie te definiëren met behulp van een \emph{index}
-van het algoritme dat de functie berekent. De recursiestelling maakt dat
-laatste in volle algemeenheid mogelijk.
+Uiteraard kan men veel ingewikkeldere zelfverwijzende definities
+opstellen dan de zojuist besproken voorbeelden. De meeste programmeertalen
+ondersteunen op de een of andere manier definities van functies in termen
+van zichzelf. Merk op dat dit iets minder opmerkelijk is dan een functie
+te kunnen definiëren in termen van een \emph{index} van een algoritme dat
+de functie berekent. Juist dat maakt de recursiestelling in volle
+algemeenheid mogelijk.
 
 \end{document}

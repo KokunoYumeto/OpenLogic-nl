@@ -6,17 +6,18 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{tur}{mac}{rep}
-\olsection{Zo geef je turingmachines weer}
+\olfileid[nl]{tur}{mac}{rep}
+\olsection{Turingmachines weergeven}
 
 \begin{explain}
-Je kunt met een tekening laten zien hoe een turingmachine werkt. Zo'n
-tekening heet een \emph{transitiediagram}. De toestanden van de
-machine staan erin als rondjes, met pijlen ertussen. Elk rondje is één
-toestand. Elke pijl is een instructie die de machine vanuit die
-toestand kan uitvoeren. Boven of onder de pijl staat precies wat die
-instructie doet. De volgende machine heeft maar twee toestanden,
-$q_0$ en $q_1$, en één instructie:
+Turingmachines kunnen met \emph{transitiediagrammen} in beeld worden
+gebracht. Zo'n diagram bestaat uit toestanden die als knopen zijn
+getekend en door pijlen zijn verbonden. Elke knoop stelt een toestand
+van de machine voor. Elke pijl stelt een instructie voor die vanuit die
+toestand kan worden uitgevoerd; de bijzonderheden van de instructie
+staan boven of onder de bijbehorende pijl. Beschouw de volgende
+machine, die maar twee interne toestanden, $q_0$ en $q_1$, en één
+instructie heeft:
 \[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
                     semithick]
@@ -28,20 +29,19 @@ $q_0$ en $q_1$, en één instructie:
   \path (A) edge  node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (B);
 \end{tikzpicture}
 \]
-Op de band staat de invoer. De lees-schrijfkop kan lezen wat er in een
-vak staat en er ook iets nieuws schrijven. De tekst bij de pijl
-betekent: \emph{staat de machine in toestand $q_0$ en leest de kop
-een~$\TMblank$, schrijf dan een~$\TMstroke$, schuif de kop één vak
-naar rechts en ga naar toestand $q_1$}. In de notatie van de
-transitiefunctie koppelt deze instructie $\tuple{q_0, \TMblank}$ aan
+Een turingmachine heeft, zoals gezegd, een lees-schrijfkop en een band
+waarop de invoer staat. De instructie luidt: \emph{als de machine in
+toestand $q_0$ een~$\TMblank$ leest, schrijf dan een~$\TMstroke$,
+beweeg naar rechts en ga naar toestand $q_1$}. Dit is hetzelfde als
+dat de transitiefunctie $\tuple{q_0, \TMblank}$ afbeeldt op
 $\tuple{q_1, \TMstroke, \TMright}$.
 \end{explain}
 
 \begin{ex}
-\emph{Machine voor een even aantal streepjes}: De volgende
-turingmachine stopt precies wanneer er een even aantal
-$\TMstroke$'s op de band staat. We nemen daarbij aan dat alle
-$\TMstroke$'s vóór de eerste $\TMblank$ op de band staan.
+\emph{Machine voor een even aantal streepjes}: De volgende turingmachine stopt dan en
+slechts dan als er een even aantal $\TMstroke$'s op de band staat
+(waarbij we aannemen dat alle $\TMstroke$'s vóór de eerste
+$\TMblank$ op de band staan).
 \[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
                     semithick]
@@ -56,8 +56,7 @@ $\TMstroke$'s vóór de eerste $\TMblank$ op de band staan.
 \end{tikzpicture}
 \]
 
-De pijlen in het diagram geven deze drie regels van de
-transitiefunctie weer:
+Het transitiediagram hoort bij de volgende transitiefunctie:
 \begin{align*}
 \delta(q_0, \TMstroke) & = \tuple{q_1, \TMstroke, \TMright},\\
 \delta(q_1, \TMstroke) & = \tuple{q_0, \TMstroke, \TMright},\\
@@ -66,60 +65,62 @@ transitiefunctie weer:
 \end{ex}
 
 \begin{explain}
-Deze machine stopt alleen als de invoer een even aantal streepjes
-heeft. Bij een oneven aantal blijft ze in theorie zonder einde
-doorgaan. Wil je weten wat een machine bij een bepaalde invoer doet,
-dan kun je haar stap voor stap volgen. Na elke stap kun je een
-momentopname tekenen. Zo'n momentopname heet een
-\emph{configuratie}. Later leggen we precies vast wat een configuratie
-is. Voorlopig kun je configuraties zien als een reeks tekeningen van
-de machine tijdens het werk. Elke tekening laat drie dingen zien: wat
-er op de band staat, in welke toestand de machine is en boven welk vak
-de lees-schrijfkop staat.
+De bovenstaande machine stopt alleen wanneer de invoer uit een even
+aantal streepjes bestaat. Anders blijft de machine (in theorie)
+onbeperkt werken. Bij elke machine en invoer kunnen we de
+opeenvolgende \emph{configuraties} van de machine nalopen om de
+uitvoer te bepalen. Later geven we een formele definitie van een
+configuratie. Voorlopig kunnen we een configuratie opvatten als een
+van een reeks diagrammen die laten zien hoe de machine er op ieder
+moment van de uitvoering voorstaat. Een configuratie toont de inhoud
+van de band, de toestand van de machine en de plaats van de
+lees-schrijfkop.
 
-We volgen de machine eerst bij een invoer van vier $\TMstroke$'s. We
-verwachten dat ze dan stopt. Daarna proberen we een invoer van drie
-$\TMstroke$'s. Dan zal de machine voor altijd blijven doorgaan.
+We doorlopen eerst de configuraties van de machine voor een even aantal streepjes bij een
+invoer van vier $\TMstroke$'s. In dat geval verwachten we dat de
+machine stopt. Daarna laten we de machine werken op een invoer van
+drie $\TMstroke$'s; dan blijft zij onbeperkt doorgaan.
 
-De machine begint in toestand~$q_0$. De kop staat boven de meest
-linkse~$\TMstroke$. De beginconfiguratie ziet er zo uit:
+De machine begint in toestand~$q_0$ en leest de meest linkse
+$\TMstroke$. De beginconfiguratie van de machine kunnen we als volgt
+weergeven:
 \[
 \TMendtape \TMstroke_0 \TMstroke \TMstroke \TMstroke \TMblank \ldots
 \]
-Deze eerste momentopname is niet ingewikkeld. De machine begint in
-toestand q0 en de kop leest de meest linkse~$\TMstroke$. Daarom
-staat de naam van de toestand als kleine index bij de eerste
-$\TMstroke$. Nu geldt de instructie
+Deze configuratie is eenvoudig te lezen. De machine begint in
+toestand q0 en de kop staat op de meest linkse~$\TMstroke$. Dat
+geven we aan door de naam van de toestand als index bij de eerste
+$\TMstroke$ te zetten. De toepasselijke instructie is nu
 $\delta(q_0, \TMstroke) = \tuple{q_1, \TMstroke, \TMright}$.
-De machine laat dus hetzelfde streepje staan, schuift de kop één vak
-naar rechts en gaat naar toestand~$q_1$.
+De machine beweegt dus één vak naar rechts en gaat over in
+toestand~$q_1$.
 \[
 \TMendtape \TMstroke \TMstroke_1 \TMstroke \TMstroke \TMblank \ldots
 \]
-Nu is de machine in toestand~$q_1$ en leest de kop een
-$\TMstroke$. Daarom voert ze de instructie
+De machine bevindt zich nu in toestand~$q_1$ en leest een
+$\TMstroke$. Daarom moeten we de instructie
 $\delta(q_1, \TMstroke) = \tuple{q_0,
-  \TMstroke, \TMright}$ uit. Daarna ziet de band er zo uit:
+  \TMstroke, \TMright}$ uitvoeren. Dit levert de configuratie
 \[
 \TMendtape \TMstroke \TMstroke \TMstroke_0 \TMstroke \TMblank \ldots
 \]
-Dezelfde twee regels worden nog een keer uitgevoerd. Zo krijgen we
-achtereenvolgens deze twee configuraties:
+Vervolgens worden de instructies nogmaals in dezelfde volgorde
+toegepast. Dat levert de volgende twee configuraties op:
 \[
 \TMendtape \TMstroke \TMstroke \TMstroke \TMstroke_1 \TMblank \ldots
 \]
 \[
 \TMendtape \TMstroke \TMstroke \TMstroke \TMstroke \TMblank_0 \ldots
 \]
-De machine is nu in toestand~$q_0$ en de kop leest een
-$\TMblank$. In het diagram loopt voor deze combinatie geen pijl.
-Er is dus geen instructie die de machine kan uitvoeren en de machine
-stopt. In dit voorbeeld betekent stoppen dat de invoer is
-geaccepteerd.
+De machine bevindt zich nu in toestand~$q_0$ en leest een
+$\TMblank$. Uit het transitiediagram blijkt meteen dat er geen
+instructie kan worden uitgevoerd. De machine is dus gestopt. Daarmee
+is de invoer geaccepteerd.
 
-Geven we de machine drie $\TMstroke$'s als invoer, dan lijken de
-eerste stappen bijna hetzelfde. Ze voert dezelfde regels uit; alleen
-staat er één streepje minder op de band:
+Neem nu aan dat we de machine starten met een invoer van drie
+$\TMstroke$'s. De eerste configuraties lijken op die van daarnet,
+omdat dezelfde instructies worden uitgevoerd; alleen de inhoud van de
+band verschilt enigszins:
 \[
 \TMendtape \TMstroke_0 \TMstroke \TMstroke \TMblank \ldots
 \]
@@ -132,23 +133,23 @@ staat er één streepje minder op de band:
 \[
 \TMendtape \TMstroke \TMstroke \TMstroke \TMblank_1 \ldots
 \]
-De kop is nu voorbij alle $\TMstroke$'s en leest een~$\TMblank$ in
-toestand~$q_1$. In het diagram staat daarvoor de
-instructie $\delta(q_1, \TMblank) =\tuple{q_1,
-\TMblank, \TMright}$. Rechts staan er zonder einde lege vakken met
-$\TMblank$ op de band. De machine kan deze ene instructie daarom
-\emph{voor altijd} blijven uitvoeren: ze blijft in toestand~$q_1$ en
-schuift steeds één vak verder naar rechts. Ze stopt nooit en
-accepteert deze invoer dus niet.
+De kop is nu alle $\TMstroke$'s gepasseerd en leest een~$\TMblank$ in
+toestand~$q_1$. Volgens het diagram is de instructie
+$\delta(q_1, \TMblank) =\tuple{q_1,
+\TMblank, \TMright}$ van toepassing. Omdat de band naar rechts
+onbeperkt met $\TMblank$ is gevuld, blijft de machine deze instructie
+\emph{voor altijd} uitvoeren. Zij blijft in toestand~$q_1$ en beweegt
+steeds verder naar rechts. De machine stopt nooit en accepteert de
+invoer niet.
 \end{explain}
 
 \begin{explain}
-Een turingmachine hoeft niet te stoppen. Stoppen betekent hier dat er
-geen instructie meer is die de machine kan uitvoeren. Wil je juist
-een machine die nooit stopt, zorg dan dat er vanuit elke toestand voor
-elk symbool een pijl loopt. Ook de machine voor een even aantal
-streepjes kunnen we eindeloos laten doorgaan: we hoeven alleen een
-instructie toe te voegen voor het lezen van een $\TMblank$ in~$q_0$.
+Het is van belang dat niet elke machine stopt. Als stoppen betekent
+dat de machine geen instructie meer kan uitvoeren, kunnen we een
+machine maken die nooit stopt door voor ieder symbool in iedere
+toestand een uitgaande pijl aan te brengen. We kunnen de
+machine voor een even aantal streepjes onbeperkt laten doorlopen door een instructie toe te
+voegen voor het lezen van een $\TMblank$ in~$q_0$.
 \end{explain}
 
 \begin{ex}
@@ -170,20 +171,21 @@ instructie toe te voegen voor het lezen van een $\TMblank$ in~$q_0$.
 \end{ex}
 
 \begin{explain}
-Je kunt dezelfde turingmachine ook in een machinetabel opschrijven.
-Bovenaan, langs de $x$-as, staan de symbolen van het bandalfabet.
-Links, langs de $y$-as, staan de toestanden. Het vak waar een toestand
-en een gelezen symbool bij elkaar komen, bevat de rest van de
-instructie: eerst het nieuwe symbool, dan de nieuwe toestand en ten
-slotte de richting waarin de kop beweegt. Een leeg vak betekent dat er
-voor die toestand en dat symbool geen instructie is. Daar kan de
-machine dus stoppen. In een diagram of een lijst instructies vallen
-zulke stoppunten niet altijd meteen op. In een machinetabel hoef je
-alleen naar de lege vakken te zoeken.
+Machinetabellen vormen een andere manier om turingmachines weer te
+geven. In zo'n tabel staat het bandalfabet langs de $x$-as en staan de
+toestanden van de machine langs de $y$-as. In ieder vak op het
+snijpunt van een toestand en een symbool staat de rest van de
+instructie: het nieuwe symbool, de nieuwe toestand en de
+bewegingsrichting. Uit een machinetabel is gemakkelijk af te lezen in
+welke toestand en bij welk gelezen symbool de machine stopt. Ieder
+leeg vak geeft een mogelijke combinatie aan waarbij de machine kan
+stoppen. In een transitiediagram of een verzameling instructies zijn
+de stoppunten niet altijd onmiddellijk zichtbaar; in een
+machinetabel vinden we ze snel door de lege vakken op te zoeken.
 \end{explain}
 
 \begin{ex}
-Dit is de machinetabel van de machine voor een even aantal streepjes:
+De machinetabel van de machine voor een even aantal streepjes is:
 \[
 \centering
 \begin{tabular}{lllll}
@@ -198,35 +200,36 @@ Dit is de machinetabel van de machine voor een even aantal streepjes:
 \multicolumn{1}{l|}{\phantom{\TMtrans{\TMstroke}{q_1}{\TMright}}} &  \\ \cline{1-4}
 \end{tabular}
 \]
-Het lege vak in de eerste rij laat zien dat de machine stopt wanneer
-ze een~$\TMblank$ leest in toestand~$q_0$.
+Zoals te zien is, stopt de machine wanneer zij een~$\TMblank$ leest
+in toestand~$q_0$.
 \end{ex}
 
 \begin{explain}
-Tot nu toe hebben we alleen machines bekeken die invoer lezen en
-accepteren. Een turingmachine kan ook op de band schrijven. Een
-voorbeeld is een \emph{verdubbelmachine}. Zet je een blok van~$n$
-$\TMstroke$'s op de band, dan laat deze machine een blok van~$2n$
-$\TMstroke$'s als uitvoer achter.
+Tot nu toe hebben we alleen machines beschouwd die invoer lezen en
+accepteren. Turingmachines kunnen echter zowel lezen als schrijven.
+Een voorbeeld daarvan---naast vele andere---is een
+\emph{verdubbelmachine}. Als een verdubbelmachine begint met een blok
+van~$n$ $\TMstroke$'s op de band, levert zij een blok van~$2n$
+$\TMstroke$'s als uitvoer.
 \end{explain}
 
 \begin{ex}
-  \ollabel{ex:doubler} Voor we de verdubbelmachine tekenen, hebben we
-  een \emph{plan} nodig. De machine zoals we die hier gebruiken kan
-  niet onthouden hoeveel $\TMstroke$'s ze al heeft gelezen. Ze moet
-  daarom op de band bijhouden welke $\TMstroke$'s uit de invoer al
-  zijn verwerkt. Dat kan door de invoer en de uitvoer met
-  een~$\TMblank$ van elkaar te scheiden. Eerst wist de machine de
-  eerste $\TMstroke$ uit de invoer. Ze gaat langs de rest van de
-  invoer, laat een $\TMblank$ vrij en schrijft twee nieuwe
-  $\TMstroke$'s. Daarna gaat ze terug, zoekt de tweede $\TMstroke$ uit
-  de invoer en schrijft ook daarvoor twee streepjes in de uitvoer.
-  Voor elke ene $\TMstroke$ uit de invoer komen er zo twee
-  $\TMstroke$'s in de uitvoer. De machine wist ieder invoerstreepje
-  zodra het is verwerkt. Daardoor slaat ze geen $\TMstroke$ over en
-  verdubbelt ze er ook geen twee keer. Als de hele invoer is gewist,
-  staan er nog $2n$ $\TMstroke$'s op de band. In
-  \olref{fig:doubler} staat het transitiediagram van deze machine.
+  \ollabel{ex:doubler} Voordat we een verdubbelmachine bouwen, moeten
+  we een \emph{strategie} voor de oplossing bepalen. De machine kan in
+  de hier gebruikte vorm niet onthouden hoeveel $\TMstroke$'s zij
+  heeft gelezen. We hebben daarom een manier nodig om bij te houden
+  welke $\TMstroke$'s op de band al zijn verwerkt. We kunnen de
+  uitvoer bijvoorbeeld met een~$\TMblank$ van de invoer scheiden. De
+  machine wist dan de eerste $\TMstroke$ uit de invoer, gaat langs de
+  rest van de invoer, laat een $\TMblank$ vrij en schrijft twee nieuwe
+  $\TMstroke$'s. Vervolgens gaat de machine terug, zoekt de tweede
+  $\TMstroke$ in de invoer en verdubbelt ook die. Voor iedere
+  $\TMstroke$ in de invoer schrijft zij twee $\TMstroke$'s in de
+  uitvoer. Doordat de machine de invoer gaandeweg wist, wordt geen
+  $\TMstroke$ overgeslagen of tweemaal verdubbeld. Zodra de gehele
+  invoer is gewist, staan er nog $2n$ $\TMstroke$'s op de band. Het
+  transitiediagram van de zo verkregen turingmachine is weergegeven
+  in \olref{fig:doubler}.
   \begin{figure}
 \[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
@@ -253,50 +256,49 @@ $\TMstroke$'s als uitvoer achter.
         edge              node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (1);
 \end{tikzpicture}
 \]
-\caption{De verdubbelmachine}
+\caption{Een verdubbelmachine}
 \ollabel{fig:doubler}
 \end{figure}
 \end{ex}
 
 \begin{prob}
-Kies zelf een invoer. Schrijf daarna stap voor stap de configuraties
-op die de verdubbelmachine uit \olref[tur][mac][rep]{ex:doubler}
-doorloopt.
+Kies een willekeurige invoer en doorloop de configuraties van de
+verdubbelmachine in \olref[tur][mac][rep]{ex:doubler}.
 \end{prob}
 
 \begin{prob}
-Ontwerp een turingmachine met alfabet $\{\TMendtape,\TMblank, A, B\}$.
-De machine moet stoppen en de invoer dus accepteren als een rij $A$'s
-en $B$'s evenveel $A$'s als $B$'s heeft \emph{en} alle $A$'s vóór
-alle $B$'s staan. Zijn er niet evenveel $A$'s als $B$'s, of staat er
-nog een $A$ na een~$B$, dan moet de machine blijven doorgaan en de
-invoer dus verwerpen. (Ze moet bijvoorbeeld $AABB$ en $AAABBB$ accepteren, maar
-$AAB$ en $AABBAABB$ verwerpen.)
+Ontwerp een turingmachine met alfabet $\{\TMendtape,\TMblank, A, B\}$
+die iedere symboolrij van $A$'s en $B$'s accepteert, dus erop stopt,
+als het aantal $A$'s gelijk is aan het aantal $B$'s \emph{en} alle
+$A$'s vóór alle $B$'s staan. De machine moet iedere symboolrij
+verwerpen, dus er niet op stoppen, als het aantal $A$'s niet gelijk is
+aan het aantal~$B$'s of als niet alle $A$'s vóór alle~$B$'s staan.
+(De machine moet bijvoorbeeld $AABB$ en $AAABBB$ accepteren, maar
+zowel $AAB$ als $AABBAABB$ verwerpen.)
 \end{prob}
 
 \begin{prob}
-Ontwerp een turingmachine met alfabet $\{\TMendtape,\TMblank, A, B\}$.
-De invoer mag elke rij $\alpha$ van $A$'s en $B$'s zijn. De machine
-moet die rij twee keer achter elkaar op de band zetten, zodat de
-uitvoer de vorm $\alpha\alpha$ heeft. (Bij invoer $ABBA$ moet de
-uitvoer bijvoorbeeld $ABBAABBA$ zijn.)
+Ontwerp een turingmachine met alfabet $\{\TMendtape,\TMblank, A, B\}$
+die als invoer iedere symboolrij $\alpha$ van $A$'s en $B$'s neemt en
+deze dupliceert tot een uitvoer van de vorm $\alpha\alpha$. (De invoer
+$ABBA$ moet bijvoorbeeld de uitvoer $ABBAABBA$ opleveren.)
 \end{prob}
 
 \begin{prob}
-\emph{Op alfabetische volgorde?} Ontwerp een turingmachine met alfabet
-$\{\TMendtape,\TMblank, A, B\}$. Bij een eindige rij $A$'s en $B$'s
-moet de machine nagaan of alle $A$'s links van alle $B$'s staan. Ze
-moet de invoer op de band laten staan. Staat de rij op deze
-‘alfabetische’ volgorde, dan stopt ze. Zo niet, dan blijft ze voor
-altijd doorgaan.
+\emph{Alfabetisch?} Ontwerp een turingmachine met alfabet
+$\{\TMendtape,\TMblank, A, B\}$ die voor een eindige rij $A$'s en
+$B$'s controleert of alle $A$'s links van alle $B$'s staan. De
+machine moet de invoerreeks op de band laten staan en stoppen als de
+reeks ‘alfabetisch’ is, of onbeperkt blijven doorlopen als dat niet zo
+is.
 \end{prob}
 
 \begin{prob}
-\emph{Op alfabetische volgorde zetten:} Ontwerp een turingmachine met
-alfabet $\{\TMendtape,\TMblank, A, B\}$ die een eindige rij $A$'s en
-$B$'s als invoer krijgt en die rij zo omordent dat alle $A$'s links
-van alle~$B$'s staan. (De rij $BABAA$ moet bijvoorbeeld $AAABB$
-worden en de rij $ABBABB$ moet $AABBBB$ worden.)
+\emph{Alfabetiseerder:} Ontwerp een turingmachine met alfabet
+$\{\TMendtape,\TMblank, A, B\}$ die een eindige rij $A$'s en $B$'s als
+invoer neemt en ze zo rangschikt dat alle $A$'s links van alle~$B$'s
+staan. (De rij $BABAA$ moet bijvoorbeeld de rij $AAABB$ worden en de
+rij $ABBABB$ de rij $AABBBB$.)
 \end{prob}
 
 \end{document}

@@ -6,29 +6,29 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{inc}{art}{trm}
-\olsection{Getalcodes voor termen}
+\olfileid[nl]{inc}{art}{trm}
+\olsection{Termen coderen}
 
 \begin{explain}
-Een term is een bepaald soort rij symbolen. We bouwen zo'n rij stap
-voor stap op uit constanten en variabelen, volgens de regels voor de
-opbouw van termen. Een rij symbolen kan als getal worden gecodeerd: we
-combineren de codes van de losse symbolen met een manier om een rij
-getallen te coderen. Daarom is het niet moeilijk om termen een
-G\"odelgetal te geven. We moeten vooral laten zien dat we kunnen
-uitrekenen of een getal het G\"odelgetal van een volgens de regels
-opgebouwde term is. Sterker nog: die test is primitief recursief.
+Een term is eenvoudigweg een bepaald soort rij symbolen: volgens de
+vormingsregels voor termen wordt hij inductief opgebouwd uit constanten
+en variabelen. Omdat rijen symbolen als getallen kunnen worden
+gecodeerd---met een codering voor de symbolen en een methode om rijen
+getallen te coderen---is het niet moeilijk om aan termen G\"odelgetallen
+toe te kennen. De eigenlijke opgave is aan te tonen dat de eigenschap
+die een getal heeft wanneer het het G\"odelgetal van een welgevormde
+term is, berekenbaar en zelfs primitief recursief is.
 \end{explain}
 
-!!^{variable}s en !!{constant}s zijn de eenvoudigste termen. We kunnen
-gemakkelijk testen of $x$ het G\"odelgetal van zo'n term is.
+!!^{variable}s en !!{constant}s zijn de eenvoudigste termen. Het is
+gemakkelijk te toetsen of $x$ het G\"odelgetal van zo'n term is:
 $\fn{Var}(x)$ geldt als $x$ gelijk is aan $\Gn{\Obj v_i}$ voor een
-bepaalde~$i$. Anders gezegd: $x$ is een rij van lengte~$1$. Het ene
-element $(x)_0$ is de code van een !!{variable}~$\Obj v_i$. Dus is $x$
-gelijk aan $\tuple{\tuple{1, i}}$ voor een bepaalde~$i$. Op dezelfde
-manier geldt $\fn{Const}(x)$ als $x$ gelijk is aan $\Gn{\Obj c_i}$ voor
-een bepaalde~$i$. Beide relaties zijn primitief recursief. Als zo'n $i$
-bestaat, is hij namelijk altijd $< x$:
+zekere~$i$. Met andere woorden, $x$ is een rij van lengte~$1$ waarvan
+het enige element $(x)_0$ de code van een zekere !!{variable}~$\Obj v_i$
+is, dat wil zeggen: $x$ is gelijk aan $\tuple{\tuple{1, i}}$ voor een
+zekere~$i$. Evenzo geldt $\fn{Const}(x)$ als $x$ gelijk is aan
+$\Gn{\Obj c_i}$ voor een zekere~$i$. Beide relaties zijn primitief
+recursief, want als zo'n $i$ bestaat, moet hij $< x$ zijn:
 \begin{align*}
   \fn{Var}(x) & \defiff \bexists{i<x}{x = \tuple{\tuple{1, i}}}\\
   \fn{Const}(x) & \defiff \bexists{i<x}{x = \tuple{\tuple{2, i}}}
@@ -36,71 +36,69 @@ bestaat, is hij namelijk altijd $< x$:
 
 \begin{prop}
 \ollabel{prop:term-primrec}
-De relaties $\fn{Term}(x)$ en $\fn{ClTerm}(x)$ zijn primitief
-recursief. De eerste geldt precies als $x$ het G\"odelgetal van een
-term is; de tweede precies als het om een gesloten term gaat.
+De relaties $\fn{Term}(x)$ en $\fn{ClTerm}(x)$, die gelden desda $x$
+respectievelijk het G\"odelgetal van een term of een gesloten term is,
+zijn primitief recursief.
 \end{prop}
 
 \begin{proof}
-Een rij symbolen~$s$ is precies dan een term als er een rij termen
-$s_0$, \dots, $s_{k-1} = s$ bestaat die laat zien hoe de term~$s$
-volgens de opbouwregels uit !!{constant}s en !!{variable}s is gemaakt.
-Zo'n rij heet een constructiereeks. Voor iedere $i < k$ moet één van
-de volgende drie dingen gelden:
+Een rij symbolen~$s$ is een term desda er een rij termen~$s_0$,
+\dots, $s_{k-1} = s$ bestaat die vastlegt hoe de term~$s$ volgens de
+vormingsregels voor termen uit !!{constant}s en !!{variable}s is
+opgebouwd. Wil zo'n kandidaat-constructiereeks de vormingsregels volgen,
+dan moet voor iedere $i < k$ een van de volgende gevallen gelden:
 \begin{enumerate}
 \item $s_i$ is een !!{variable}~$\Obj v_j$, of
 \item $s_i$ is een !!{constant}~$\Obj c_j$, of
-\item $s_i$ is met een !!{function} opgebouwd uit $n$ termen $t_1$,
-  \dots, $t_n$ die al vóór plaats~$i$ voorkomen; die functie heeft
-  $n$ argumentplaatsen en is $\Obj f^n_j$.
+\item $s_i$ is opgebouwd uit $n$ termen $t_1$, \dots, $t_n$ die vóór
+  plaats~$i$ voorkomen, met een $n$-plaatsige !!{function}~$\Obj f^n_j$.
 \end{enumerate}
-We willen aantonen dat de bijbehorende relatie tussen G\"odelgetallen
-primitief recursief is. Daarom moeten we deze voorwaarde schrijven met
-primitief recursieve functies en relaties en met begrensde
-kwantificatie: ``voor alle'' of ``er bestaat'', maar alleen onder een
-bekende grens.
+Om aan te tonen dat de overeenkomstige relatie op G\"odelgetallen
+primitief recursief is, moeten we deze voorwaarde primitief recursief
+uitdrukken, dus met primitief recursieve functies en relaties en met
+begrensde kwantificatie.
 
-Neem aan dat $y$ het getal is dat de rij $s_0$, \dots, $s_{k-1}$
-codeert. Dan is $y = \tuple{\Gn{s_0}, \dots, \Gn{s_{k-1}}}$. Dit
-getal codeert een constructiereeks voor de term met G\"odelgetal~$x$
-precies als voor alle $i < k$ geldt:
+Stel dat $y$ het getal is dat de rij $s_0$, \dots, $s_{k-1}$ codeert,
+dat wil zeggen dat $y = \tuple{\Gn{s_0}, \dots, \Gn{s_{k-1}}}$. Het
+codeert een constructiereeks voor de term met G\"odelgetal~$x$ desda
+voor alle $i < k$ geldt:
 \begin{enumerate}
 \item $\fn{Var}((y)_i)$, of
 \item $\fn{Const}((y)_i)$, of
-\item er zijn een $n$ en een getal~$z = \tuple{z_1, \dots, z_n}$
-  waarvoor iedere $z_l$ gelijk is aan een bepaalde $(y)_{i'}$ met
+\item er bestaan een $n$ en een getal~$z = \tuple{z_1, \dots, z_n}$
+  zodanig dat iedere $z_l$ gelijk is aan een zekere $(y)_{i'}$ met
   $i' < i$ en
 \[
 (y)_i = \Gn{\Obj f^n_j(} \concat \fn{flatten}(z) \concat \Gn{)},
 \]
 \end{enumerate}
-en bovendien $(y)_{k-1} = x$. (De functie $\fn{flatten}(z)$ maakt van
-de rij $\tuple{\Gn{t_1}, \dots, \Gn{t_n}}$ het getal
-$\Gn{t_1, \dots, t_n}$. Die functie is primitief recursief.)
+en bovendien $(y)_{k-1} = x$. (De functie $\fn{flatten}(z)$ zet de rij
+$\tuple{\Gn{t_1}, \dots, \Gn{t_n}}$ om in $\Gn{t_1, \dots, t_n}$ en
+is primitief recursief.)
 
-In (3) zijn de indices $j$ en $n$, de G\"odelgetallen $z_l$ van de
-termen $t_l$ en de code~$z$ van de rij~$\tuple{z_1, \dots, z_n}$
-allemaal kleiner dan~$y$. We mogen $k$ hierboven vervangen door
-$\len{y}$. Zo kunnen we de zin ``$y$ is de code van een
-constructiereeks voor de term met G\"odelgetal~$x$'' schrijven als een
-primitief-recursieve voorwaarde.
+De indices $j$ en $n$, de G\"odelgetallen $z_l$ van de termen $t_l$ en
+de code~$z$ van de rij~$\tuple{z_1, \dots, z_n}$ zijn in (3) allemaal
+kleiner dan~$y$. We kunnen $k$ hierboven vervangen door $\len{y}$.
+Daarom kunnen we de uitspraak ``$y$ is de code van een constructiereeks
+voor de term met G\"odelgetal~$x$'' zo uitdrukken dat daaruit blijkt dat
+deze relatie primitief recursief is.
 
-Nu hebben we alleen nog een primitief recursieve bovengrens voor~$y$
-nodig. Is $x$ het G\"odelgetal van een term, dan heeft die term een
-constructiereeks van hoogstens $\len{x}$ termen. Iedere term in de
-constructiereeks van~$s$ begint namelijk ergens in~$s$, en twee
-verschillende subtermen kunnen niet op dezelfde plaats beginnen. Het
-G\"odelgetal van iedere subterm van~$s$ is vanzelf $\le x$. Er bestaat
-daarom altijd een constructiereeks met een code
+We hoeven nu alleen nog vast te stellen dat er een primitief recursieve
+bovengrens voor~$y$ bestaat. Als $x$ het G\"odelgetal van een term is,
+heeft die term namelijk een constructiereeks met hoogstens $\len{x}$
+termen (want iedere term in de constructiereeks van~$s$ moet op een
+plaats in~$s$ beginnen, en geen twee subtermen kunnen op dezelfde plaats
+beginnen). Het G\"odelgetal van iedere subterm van~$s$ is uiteraard
+$\le x$. Er bestaat dus altijd een constructiereeks met code
 $\le p_{k-1}^{k(x+1)}$, waarbij $k=\len{x}$.
 
-Voor $\fn{ClTerm}$ laten we gewoon het geval van !!{variable}s weg.
+Voor $\fn{ClTerm}$ laten we eenvoudig de clausule voor !!{variable}s weg.
 \end{proof}
 
 \begin{prob}
-Laat zien dat de functie $\fn{flatten}(z)$ primitief recursief is. Zij
-maakt van de rij $\tuple{\Gn{t_1}, \dots, \Gn{t_n}}$ het getal
-$\Gn{t_1, \dots, t_n}$.
+Toon aan dat de functie $\fn{flatten}(z)$, die de rij
+$\tuple{\Gn{t_1}, \dots, \Gn{t_n}}$ omzet in $\Gn{t_1, \dots, t_n}$,
+primitief recursief is.
 \end{prob}
 
 \begin{prop}\ollabel{prop:num-primrec}
@@ -108,7 +106,7 @@ $\Gn{t_1, \dots, t_n}$.
 \end{prop}
 
 \begin{proof}
-  We definiëren $\fn{num}(n)$ met primitieve recursie:
+  We definiëren $\fn{num}(n)$ door primitieve recursie:
   \begin{align*}
     \fn{num}(0) & = \Gn{\Obj 0}\\
     \fn{num}(n+1) & = \Gn{\prime(} \concat \fn{num}(n) \concat \Gn{)}.

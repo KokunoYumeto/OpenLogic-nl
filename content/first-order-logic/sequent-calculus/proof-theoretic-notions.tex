@@ -7,54 +7,54 @@
 \begin{document}
 
 \begin{editorial}
-  In deze paragraaf staan de definities van bewijsbaarheid en
-  consistentie voor natuurlijke deductie bij elkaar.
+  Deze paragraaf bundelt de definities van de bewijsbaarheidsrelatie en
+  consistentie voor natuurlijke deductie.
 \end{editorial}
 
 \iftag{FOL}
-      {\olfileid[nl-gewoon]{fol}{seq}{ptn}}
-      {\olfileid[nl-gewoon]{pl}{seq}{ptn}}
+      {\olfileid[nl]{fol}{seq}{ptn}}
+      {\olfileid[nl]{pl}{seq}{ptn}}
 
-\olsection{Begrippen over formele afleidingen}
+\olsection{Bewijstheoretische begrippen}
 
 \begin{explain}
-Eerder hebben we belangrijke semantische begrippen gedefinieerd:
-geldigheid, semantisch gevolg en vervulbaarheid. Die begrippen gaan
-over de vraag of !!{sentence}s waar zijn in !!{structure}s. Nu
-definiëren we de bijbehorende \emph{bewijstheoretische begrippen}. Die
-gaan over de !!{derivability} of !!{nonderivability} van bepaalde
-sequenten. Een belangrijke ontdekking was dat de semantische en de
-bewijstheoretische begrippen precies met elkaar overeenkomen. De
-\emph{correctheidsstelling} en de \emph{volledigheidsstelling} zeggen
-dat dit zo is.
+Zoals we enkele belangrijke semantische begrippen hebben gedefinieerd
+(geldigheid, semantisch gevolg en vervulbaarheid), definiëren we nu de
+overeenkomstige \emph{bewijstheoretische begrippen}. Deze worden niet
+gedefinieerd aan de hand van de vervulling van !!{sentence}s in
+!!{structure}s, maar aan de hand van de !!{derivability} of
+!!{nonderivability} van bepaalde sequenten. De ontdekking dat deze
+begrippen samenvallen was van groot belang. Dat ze samenvallen, is de
+inhoud van de \emph{correctheidsstelling} en de
+\emph{volledigheidsstelling}.
 \end{explain}
 
 \begin{defn}[Stellingen]
-!!^a{sentence}~$!A$ heet een \emph{stelling} als er in~$\Log{LK}$
-!!a{derivation} van de sequent $\quad \Sequent !A$ bestaat. Is dat zo,
-dan schrijven we $\Proves !A$. Is $!A$ geen stelling, dan schrijven we
-$\Proves/ !A$.
+!!^a{sentence}~$!A$ is een \emph{stelling} als er in~$\Log{LK}$
+!!a{derivation} van de sequent $\quad \Sequent !A$ bestaat. We schrijven
+$\Proves !A$ als $!A$ een stelling is en $\Proves/ !A$ als dat niet zo
+is.
 \end{defn}
 
 \begin{defn}[!!^{derivability}]
 !!^a{sentence}~$!A$ is \emph{!!{derivable} uit} een verzameling
-!!{sentence}s~$\Gamma$, genoteerd $\Gamma \Proves !A$, precies in het
-volgende geval. Kies eerst een eindige deelverzameling~$\Gamma_0
-\subseteq \Gamma$. Kies vervolgens een rij~$\Gamma_0'$ die uit de
-!!{sentence}s in~$\Gamma_0$ bestaat. $\Log{LK}$ moet de sequent $\Gamma_0' \Sequent !A$
-afleiden. Als $!A$ niet !!{derivable} is uit $\Gamma$, schrijven
-we $\Gamma \Proves/ !A$.
+!!{sentence}s~$\Gamma$, genoteerd $\Gamma \Proves !A$, dan en slechts
+dan als er een eindige deelverzameling~$\Gamma_0 \subseteq \Gamma$ en
+een rij~$\Gamma_0'$ van de !!{sentence}s in~$\Gamma_0$ bestaan zodat
+$\Log{LK}$ de sequent $\Gamma_0' \Sequent !A$ afleidt. Als $!A$
+niet !!{derivable} is uit $\Gamma$, schrijven we $\Gamma \Proves/ !A$.
 \end{defn}
 
-De regels voor contractie, verzwakking en verwisseling zorgen ervoor
-dat de volgorde en het aantal !!{sentence}s in~$\Gamma_0'$ niet uitmaken.
-Als $\Gamma_0' \Sequent !A$ !!{derivable} is, dan geldt dat ook voor
-$\Gamma_0'' \Sequent !A$, zolang $\Gamma_0''$ dezelfde !!{sentence}s
-bevat als~$\Gamma_0'$. Neem bijvoorbeeld $\Gamma_0 = \{!B, !C\}$. De
-rijen $\Gamma_0' = \tuple{!B, !B, !C}$ en $\Gamma_0'' = \tuple{!C, !C,
-!B}$ bevatten allebei alleen de !!{sentence}s uit~$\Gamma_0$. Als een
-sequent met de ene rij !!{derivable} is, dan is de overeenkomstige
-sequent met de andere rij dat ook. Dat blijkt bijvoorbeeld uit:
+Vanwege de contractie-, verzwakkings- en verwisselingsregels zijn de
+volgorde en het aantal voorkomens van de !!{sentence}s in~$\Gamma_0'$
+niet van belang: als $\Gamma_0' \Sequent !A$ !!{derivable} is, dan
+geldt dit ook voor $\Gamma_0'' \Sequent !A$ voor elke $\Gamma_0''$ die
+dezelfde !!{sentence}s bevat als~$\Gamma_0'$. Als bijvoorbeeld
+$\Gamma_0 = \{!B, !C\}$, dan zijn zowel $\Gamma_0' = \tuple{!B, !B,
+!C}$ als $\Gamma_0'' = \tuple{!C, !C, !B}$ rijen die uitsluitend de
+!!{sentence}s uit~$\Gamma_0$ bevatten. Is een sequent met de ene rij
+!!{derivable}, dan is de overeenkomstige sequent met de andere rij dat
+ook, bijvoorbeeld:
 \begin{prooftree}
   \AxiomC{}
   \Deduce$!B, !B, !C \fCenter !A$
@@ -65,20 +65,20 @@ sequent met de andere rij dat ook. Dat blijkt bijvoorbeeld uit:
   \RightLabel{\LeftR{\Weakening}}
   \UnaryInf$!C, !C, !B \fCenter !A$
 \end{prooftree}
-Vanaf nu gebruiken we daarom een verkorte schrijfwijze. Als $\Gamma_0$
-een eindige verzameling !!{sentence}s is, kan $\Gamma_0 \Sequent !A$
-staan voor elke sequent waarvan de linkerkant een rij met
-!!{sentence}s uit~$\Gamma_0$ is. Als het nodig is, rekenen we stappen
-met contractie, verwisseling en verzwakking er stilzwijgend bij.
+Voortaan bedoelen we, voor een eindige verzameling
+!!{sentence}s~$\Gamma_0$, met $\Gamma_0 \Sequent !A$ elke sequent waarvan het
+antecedent een rij van !!{sentence}s uit~$\Gamma_0$ is. Waar nodig
+veronderstellen we stilzwijgend toepassingen van contractie,
+verwisseling en verzwakking.
 
 \begin{defn}[Consistentie]
-Een verzameling zinnen~$\Gamma$ is \emph{inconsistent} als uit een
-eindig deel~$\Gamma_0 \subseteq \Gamma$ een sequent met een lege
-rechterkant kan worden afgeleid: $\Log{LK}$ leidt dan
-$\Gamma_0 \Sequent \quad$ af. Is $\Gamma$ niet inconsistent, dan geldt
-voor elk eindig deel $\Gamma_0 \subseteq \Gamma$ dat $\Log{LK}$ de
-sequent $\Gamma_0 \Sequent \quad$ niet afleidt. We noemen de
-verzameling dan \emph{consistent}.
+Een verzameling zinnen~$\Gamma$ is \emph{inconsistent} dan en slechts
+dan als er een eindige deelverzameling~$\Gamma_0 \subseteq \Gamma$
+bestaat waarvoor $\Log{LK}$ de sequent $\Gamma_0 \Sequent \quad$
+afleidt. Is $\Gamma$ niet inconsistent, dat wil zeggen: geldt voor
+elke eindige $\Gamma_0 \subseteq \Gamma$ dat $\Log{LK}$ de sequent
+$\Gamma_0 \Sequent \quad$ niet afleidt, dan heet de verzameling
+\emph{consistent}.
 \end{defn}
 
 \begin{prop}[Reflexiviteit]
@@ -87,8 +87,8 @@ Als $!A \in \Gamma$, dan $\Gamma \Proves !A$.
 \end{prop}
 
 \begin{proof}
-De beginsequent $!A \Sequent !A$ is !!{derivable}. Bovendien geldt
-$\{!A\} \subseteq \Gamma$.
+De beginsequent $!A \Sequent !A$ is !!{derivable}, en $\{!A\}
+\subseteq \Gamma$.
 \end{proof}
 
 \begin{prop}[Monotonie]
@@ -98,11 +98,11 @@ Als $\Gamma \subseteq \Delta$ en $\Gamma \Proves !A$, dan $\Delta
 \end{prop}
 
 \begin{proof}
-Neem aan dat $\Gamma \Proves !A$. Dan is er een eindige $\Gamma_0
-\subseteq \Gamma$ waarvoor $\Gamma_0 \Sequent !A$ !!{derivable} is.
-Omdat $\Gamma \subseteq \Delta$, is diezelfde $\Gamma_0$ ook een
-eindig deel van~$\Delta$. De !!{derivation} van $\Gamma_0 \Sequent !A$
-laat dus ook zien dat $\Delta \Proves !A$.
+Stel $\Gamma \Proves !A$. Er is dus een eindige $\Gamma_0 \subseteq
+\Gamma$ waarvoor $\Gamma_0 \Sequent !A$ !!{derivable} is. Omdat
+$\Gamma \subseteq \Delta$, is $\Gamma_0$ ook een eindige
+deelverzameling van~$\Delta$. De !!{derivation} van $\Gamma_0 \Sequent
+!A$ toont daarom ook aan dat $\Delta \Proves !A$.
 \end{proof}
 
 \begin{prop}[Transitiviteit]
@@ -112,12 +112,11 @@ $\Gamma \cup \Delta \Proves !B$.
 \end{prop}
 
 \begin{proof}
-Uit $\Gamma \Proves !A$ krijgen we een eindige $\Gamma_0 \subseteq
-\Gamma$ en !!a{derivation}~$\pi_0$ van $\Gamma_0 \Sequent !A$. Uit
-$\{!A\} \cup \Delta \Proves !B$ krijgen we een eindige $\Delta_0
-\subseteq \Delta$ en !!a{derivation}~$\pi_1$ van $!A, \Delta_0
-\Sequent !B$. Beschouw de volgende !!{derivation}, waarin we die twee
-combineren:
+Als $\Gamma \Proves !A$, bestaan er een eindige $\Gamma_0 \subseteq
+\Gamma$ en !!a{derivation}~$\pi_0$ van $\Gamma_0 \Sequent !A$. Als
+$\{!A\} \cup \Delta \Proves !B$, bestaat er voor een eindige
+deelverzameling $\Delta_0 \subseteq \Delta$ !!a{derivation}~$\pi_1$
+van $!A, \Delta_0 \Sequent !B$. Beschouw de volgende !!{derivation}:
 \begin{prooftree}
   \AxiomC{}
   \RightLabel{$\pi_0$}
@@ -128,19 +127,19 @@ combineren:
   \RightLabel{\Cut}
   \BinaryInf$\Gamma_0, \Delta_0 \fCenter !B$
 \end{prooftree}
-Omdat $\Gamma_0 \cup \Delta_0 \subseteq \Gamma \cup \Delta$, laat
-deze afleiding zien dat $\Gamma \cup \Delta \Proves !B$.
+Omdat $\Gamma_0 \cup \Delta_0 \subseteq \Gamma \cup \Delta$, toont
+dit aan dat $\Gamma \cup \Delta \Proves !B$.
 \end{proof}
 
-Hieruit volgen twee bijzondere gevallen. Ten eerste: als $\Gamma
-\Proves !A$ en $!A \Proves !B$, dan $\Gamma \Proves !B$. Ten tweede:
-als $!A_1, \dots, !A_n \Proves !B$ en $\Gamma \Proves !A_i$ voor
-elke~$i$, dan $\Gamma \Proves !B$.
+Dit betekent in het bijzonder dat uit $\Gamma \Proves !A$ en $!A
+\Proves !B$ volgt dat $\Gamma \Proves !B$. Ook volgt dat, als $!A_1,
+\dots, !A_n \Proves !B$ en $\Gamma \Proves !A_i$ voor elke~$i$, dan
+$\Gamma \Proves !B$.
 
 \begin{prop}
 \ollabel{prop:incons}
-$\Gamma$ is inconsistent precies als $\Gamma \Proves {!A}$ voor elke
-zin~$!A$.
+$\Gamma$ is inconsistent dan en slechts dan als $\Gamma \Proves {!A}$
+voor elke zin~$!A$.
 \end{prop}
 
 \begin{proof}
@@ -154,23 +153,24 @@ Bewijs \olref{prop:incons}.
 \begin{prop}[Compactheid]
   \ollabel{prop:proves-compact}
   \begin{enumerate}
-  \item Als $\Gamma \Proves !A$, dan is er een eindig deel $\Gamma_0
-    \subseteq \Gamma$ waarvoor $\Gamma_0 \Proves !A$.
-  \item Als elk eindig deel van~$\Gamma$ consistent is, dan is ook de
-    hele verzameling $\Gamma$ consistent.
+  \item Als $\Gamma \Proves !A$, dan is er een eindige deelverzameling
+    $\Gamma_0 \subseteq \Gamma$ waarvoor $\Gamma_0 \Proves !A$.
+  \item Als elke eindige deelverzameling van~$\Gamma$ consistent is,
+    dan is $\Gamma$ consistent.
   \end{enumerate}
 \end{prop}
 
 \begin{proof}
   \begin{enumerate}
-    \item Uit $\Gamma \Proves !A$ volgt dat er een eindig deel
-      $\Gamma_0 \subseteq \Gamma$ is waarvoor de sequent $\Gamma_0
-      \Sequent !A$ !!a{derivation} heeft. Daarmee geldt meteen
+    \item Als $\Gamma \Proves !A$, dan is er een eindige
+      deelverzameling $\Gamma_0 \subseteq \Gamma$ waarvoor de sequent
+      $\Gamma_0 \Sequent !A$ !!a{derivation} heeft. Bijgevolg geldt
       $\Gamma_0 \Proves !A$.
-    \item Stel dat $\Gamma$ inconsistent is. Dan is er een eindig deel
-      $\Gamma_0 \subseteq \Gamma$ waarvoor $\Log{LK}$ de sequent
-      $\Gamma_0 \Sequent \quad$ afleidt. Dat eindige deel
-      $\Gamma_0$ van~$\Gamma$ is dus zelf inconsistent.
+    \item Als $\Gamma$ inconsistent is, dan is er een eindige
+      deelverzameling~$\Gamma_0 \subseteq \Gamma$ waarvoor $\Log{LK}$
+      de sequent $\Gamma_0 \Sequent \quad$ afleidt. Dan is
+      $\Gamma_0$ dus een inconsistente eindige deelverzameling
+      van~$\Gamma$.
   \end{enumerate}
 \end{proof}
 \end{document}

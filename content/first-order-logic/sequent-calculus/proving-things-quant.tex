@@ -6,43 +6,44 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{fol}{seq}{prq}
+\olfileid[nl]{fol}{seq}{prq}
 
-\olsection{\usetoken{P}{derivation} met kwantoren (`voor alle' en `er bestaat')}
+\olsection{\usetoken{P}{derivation} met kwantoren}
 
 \begin{ex}
 Geef een $\Log{LK}$-!!{derivation} van de sequent
 $\lexists[x][\lnot !A(x)] \Sequent \lnot \lforall[x][!A(x)]$.
 
-Bij kwantoren moeten we de eigenvariabelevoorwaarde in de gaten
-houden. Die voorwaarde beperkt welke letter we in sommige regels mogen
-invullen. Daardoor kan de volgorde van onze stappen ertoe doen. Pak de
-regels waarvoor die voorwaarde geldt het liefst als eerste aan. In het
-afgemaakte bewijs komen zulke regels dan lager te staan.
-Daarnaast helpt het om vooruit te kijken naar de beginsequent waarop
-we willen uitkomen. Hier moet dat iets als $!A(a) \Sequent !A(a)$ zijn.
-Als we de kwantorregels van onder naar boven gebruiken, moeten we dus
-dezelfde term kiezen. We noemen die term $a$ en gebruiken hem bij zowel
-de $\lforall$- als de $\lexists$-regel. Met verschillende termen zouden
-we iets als $!A(a) \Sequent !A(b)$ krijgen. Die sequent is niet
-afleidbaar.
+Bij kwantoren moeten we erop letten dat we de
+eigenvariabelevoorwaarde niet schenden. Soms vergt dit dat we de
+volgorde waarin we bepaalde afleidingsstappen uitvoeren aanpassen. In
+het algemeen is het nuttig eerst regels af te handelen waarvoor de
+eigenvariabelevoorwaarde geldt; in het voltooide bewijs staan die
+regels dan lager. Ook is het raadzaam vooruit te kijken en te bepalen
+hoe de beginsequent eruit zou kunnen zien. In ons geval moet dit iets
+zijn als $!A(a) \Sequent !A(a)$. Wanneer we de kwantorregels
+``omkeren'', moeten we daarom dezelfde term kiezen, die we $a$ noemen,
+voor zowel de $\lforall$- als de $\lexists$-regel. Met twee
+verschillende termen zouden we uitkomen op iets als $!A(a) \Sequent
+!A(b)$, en die sequent is uiteraard niet afleidbaar.
 
-We beginnen zoals altijd met de sequent die onderaan moet staan:
+Zoals gebruikelijk schrijven we eerst
 \begin{prooftree}
 \AxiomC{}
 \UnaryInf$\lexists[x][\lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
 \end{prooftree}
-We kunnen nu \LeftR{\exists} of \RightR{\lnot} gebruiken. Voor
-\LeftR{\exists} geldt de eigenvariabelevoorwaarde. Daarom handelen we
-die regel meteen af en passen we hem als eerste toe.
+We kunnen nu de regel \LeftR{\exists} of de regel \RightR{\lnot}
+toepassen. Omdat voor \LeftR{\exists} de eigenvariabelevoorwaarde
+geldt, is het verstandig die regel zo vroeg mogelijk af te handelen.
+Daarom passen we hem eerst toe.
 \begin{prooftree}
 \AxiomC{}
 \UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x][!A(x)]$
 \RightLabel{\LeftR{\lexists}}
 \UnaryInf$ \lexists[x][\lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
 \end{prooftree}
-Als we daarna \LeftR{\lnot} en \RightR{\lnot} van onder naar boven
-toepassen, krijgen we
+Als we de regels \LeftR{\lnot} en \RightR{\lnot} achterwaarts
+toepassen, verkrijgen we
 \begin{prooftree}
 \AxiomC{}
 \UnaryInf$\lforall[x][!A(x)] \fCenter !A(a)$
@@ -55,10 +56,11 @@ toepassen, krijgen we
 \RightLabel{\LeftR{\lexists}}
 \UnaryInf$ \lexists[x] \lnot !A(x) \fCenter \lnot \lforall[x] !A(x)$
 \end{prooftree}
-Nu kunnen we alleen nog \LeftR{\forall} toepassen. Voor deze regel geldt
-de eigenvariabelebeperking niet. We willen uitkomen op een
-beginsequent van de vorm $!A(a) \Sequent !A(a)$. Daarom vullen we bij
-deze regel $a$ in als argument van $!A$.
+Nu is onze enige mogelijkheid de regel \LeftR{\forall} toe te passen.
+Voor deze regel geldt de eigenvariabelebeperking niet, zodat dit geen
+probleem oplevert. We willen een beginsequent van de vorm $!A(a)
+\Sequent !A(a)$ verkrijgen. Daarom kiezen we bij de toepassing van de
+regel $a$ als argument van $!A$.
 \begin{prooftree}
 \Axiom$!A(a) \fCenter !A(a)$
 \RightLabel{\LeftR{\lforall}}
@@ -72,11 +74,11 @@ deze regel $a$ in als argument van $!A$.
 \RightLabel{\LeftR{\lexists}}
 \UnaryInf$ \lexists[x][ \lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
 \end{prooftree}
-Bij kwantoren moeten we aan het einde nog eens controleren of we de
-eigenvariabelevoorwaarde nergens hebben geschonden. Die voorwaarde
-gold hier alleen voor \LeftR{\exists}. De eigenvariabele~$a$ komt niet
-voor in de onderste sequent van die regel; dat is de eindsequent.
-Daarom is dit een correcte !!{derivation}.
+Vooral bij kwantoren is het van belang nu nogmaals te controleren dat
+de eigenvariabelevoorwaarde niet is geschonden. De enige toegepaste
+regel waarvoor die voorwaarde geldt, is \LeftR{\exists}. De
+eigenvariabele~$a$ komt niet voor in de onderste sequent van die regel,
+namelijk de eindsequent. Dit is dus een correcte !!{derivation}.
 \end{ex}
 
 \begin{prob}
@@ -101,6 +103,6 @@ Geef !!{derivation}s van de volgende sequenten:
 \item $(\lforall[x][!A(x)] \lif !B) \Sequent \lexists[y][(!A(y) \lif !B)]$.
 \item $\Sequent \lexists[x][(!A(x) \lif \lforall[y][!A(y)])]$.
 \end{enumerate}
-(Bij elk van deze opgaven is de regel $\RightR{\Contraction}$ nodig.)
+(Hiervoor is telkens de regel $\RightR{\Contraction}$ nodig.)
 \end{prob}
 \end{document}

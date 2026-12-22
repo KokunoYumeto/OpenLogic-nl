@@ -6,83 +6,90 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{cmp}{rec}{pre}
+\olfileid[nl]{cmp}{rec}{pre}
 \olsection{Primitieve recursie}
 
-Elk natuurlijk getal kun je vanuit~$0$ bereiken door eindig vaak~$+1$
-te doen. Elk natuurlijk getal is dus~$0$, of de opvolger van \dots{} de
-opvolger van~$0$. Met dat gegeven kunnen we een functie
-$h\colon\Nat \to \Nat$ in twee stappen vastleggen. (a)~We zeggen wat
-$h$ doet met argument~$0$. (b)~We zeggen hoe je uit de waarde $h(x)$
-de volgende waarde $h(x+1)$ berekent. Stap (a) geeft meteen $h(0)$,
-zodat $h$ voor~$0$ is gedefinieerd. Daarna gebruiken we stap (b) met
-$x=0$: we berekenen $h(1) = h(0+1)$ uit~$h(0)$. Met dezelfde regel en
-$x=1$ berekenen we $h(2) = h(1+1)$ uit~$h(1)$. Zo gaan we
-door. Voor elk natuurlijk getal~$x$ bereiken we uiteindelijk de stap
-waarin we $h(x)$ uit $h(x+1)$ definiëren. Daardoor is $h(x)$ voor alle
-$x \in \Nat$ gedefinieerd.
+Een kenmerk van de natuurlijke getallen is dat elk natuurlijk getal
+vanuit~$0$ kan worden bereikt door de opvolgerbewerking~$+1$ eindig
+vaak toe te passen---elk natuurlijk getal is ofwel~$0$, ofwel de
+opvolger van \dots{} de opvolger van~$0$. Dit gegeven kan als volgt
+worden benut om een functie~$h\colon\Nat \to \Nat$ vast te leggen:
+(a)~leg de waarde van $h$ voor argument~$0$ vast, en (b)~leg tevens
+vast hoe uit de waarde van $h(x)$ de waarde van $h(x+1)$ kan worden
+berekend. Onderdeel (a) vertelt ons rechtstreeks wat $h(0)$ is, zodat
+$h$ voor~$0$ is gedefinieerd. Met de instructie uit (b) voor $x=0$
+kunnen we vervolgens $h(1) = h(0+1)$ uit~$h(0)$ berekenen. Met
+dezelfde instructie voor $x=1$ berekenen we $h(2) = h(1+1)$
+uit~$h(1)$, enzovoort. Voor elk natuurlijk getal~$x$ bereiken we
+uiteindelijk de stap waarin we $h(x)$ uit $h(x+1)$ definiëren, zodat
+$h(x)$ voor alle $x \in \Nat$ is gedefinieerd.
 
-Stel bijvoorbeeld dat we $h\colon \Nat \to \Nat$ met deze twee
+Stel bijvoorbeeld dat we $h\colon \Nat \to \Nat$ met de volgende twee
 vergelijkingen vastleggen:
 \begin{align*}
 h(0) & =  1\\
 h(x+1) & =  2 \cdot h(x)
 \end{align*}
-Als we al kunnen vermenigvuldigen, leveren deze vergelijkingen precies
-de informatie uit (a) en~(b). We passen de tweede vergelijking steeds
-opnieuw toe en krijgen
+Als we al kunnen vermenigvuldigen, geven deze vergelijkingen de
+informatie die hierboven voor (a) en~(b) werd verlangd. Door de tweede
+vergelijking achtereenvolgens toe te passen, verkrijgen we
 \begin{align*}
   h(1) & = 2\cdot h(0) = 2,\\
   h(2) & = 2\cdot h(1) = 2\cdot 2,\\
   h(3) & = 2 \cdot h(2) = 2\cdot 2 \cdot 2,\\
   & \vdots
 \end{align*}
-De functie~$h$ die we zo hebben vastgelegd is dus $h(x) = 2^x$.
+Hieruit blijkt dat de zo vastgelegde functie~$h$ gelijk is aan
+$h(x) = 2^x$.
 
-Door de opbouw van de natuurlijke getallen is er maar één functie~$h$
-die aan deze twee voorwaarden voldoet. Zo'n paar vergelijkingen heet
-een \emph{definitie door primitieve recursie} van~$h$. We definiëren
-$h$ ``recursief'': $h$ zelf staat aan de rechterkant van de
-tweede vergelijking. De recursie is ``primitief'' omdat we voor
-$h(x+1)$ alleen de meteen voorafgaande waarde~$h(x)$ gebruiken. Dit is
-de eenvoudigste manier om een functie op~$\Nat$ recursief te
-definiëren.
+Het genoemde kenmerk van de natuurlijke getallen garandeert dat er
+slechts één functie~$h$ aan deze twee voorwaarden voldoet. Een
+dergelijk paar vergelijkingen heet een \emph{definitie door primitieve
+recursie} van de functie~$h$. We zeggen dat we~$h$ ``recursief''
+definiëren: in de definitie, en meer bepaald in de tweede vergelijking,
+komt $h$ zelf aan de rechterkant voor. De recursie is ``primitief'' omdat we bij de
+definitie van $h(x+1)$ alleen de waarde~$h(x)$ gebruiken, dus de
+onmiddellijk voorafgaande waarde. Dit is de eenvoudigste manier om een
+functie op~$\Nat$ recursief te definiëren.
 
-Ook optellen en vermenigvuldigen kunnen we door primitieve recursie
-definiëren. Dit zijn functies met $2$ argumentplaatsen. We zetten één
-argument vast en gebruiken het andere voor de recursie. Voor
-$\Add(x, y)$ zetten we bijvoorbeeld~$x$ vast. Eerst definiëren we de
-waarde voor $y=0$. Daarna definiëren we de waarde voor $y+1$ met de
-waarde voor~$y$. Omdat $x$ vaststaat, komt het aan beide kanten van de
-definiërende vergelijkingen voor.
+Ook fundamentelere functies, zoals optelling en vermenigvuldiging,
+kunnen we door primitieve recursie definiëren. De betrokken functies
+zijn in deze gevallen echter $2$-plaatsig. We zetten één
+argumentplaats vast en gebruiken de andere voor de recursie. Om
+bijvoorbeeld $\Add(x, y)$ te definiëren, kunnen we~$x$ vastzetten en de
+waarde eerst voor $y=0$ definiëren, en vervolgens die voor $y+1$ in
+termen van~$y$. Omdat $x$ is vastgezet, komt het zowel links als rechts
+in de definiërende vergelijkingen voor.
 \begin{align*}
 \Add(x,0) & =  x\\
 \Add(x,y+1) & =  \Add(x,y)+1
 \end{align*}
-Deze vergelijkingen leggen $\Add$ voor alle $x$ \emph{en}~$y$ vast.
-Om $\Add(2,3)$ te vinden, nemen we $x = 2$. Met de eerste vergelijking
-vinden we $\Add(2,0) = 2$. Daarna gebruiken we de tweede vergelijking
-steeds opnieuw en vinden we
+Deze vergelijkingen leggen de waarde van $\Add$ voor alle $x$
+\emph{en}~$y$ vast. Om bijvoorbeeld $\Add(2,3)$ te vinden, passen we
+de definiërende vergelijkingen voor $x = 2$ toe: met de eerste vinden
+we $\Add(2,0) = 2$ en met de tweede vervolgens achtereenvolgens
 $\Add(2,1) = 2 + 1 = 3$, $\Add(2, 2) = 3 + 1 = 4$, $\Add(2,
 3) = 4 + 1 = 5$.
 
-In de tweede vergelijking voor $\Add$ staat rechts het teken~$+$, maar
-we tellen er alleen~$1$ mee op. We gebruiken dus de opvolgerfunctie
-$\Succ(z) = z+1$. We passen die toe op de vorige waarde
-$\Add(x,y)$ en definiëren daarmee $\Add(x,y+1)$. Je kunt de recursieve definitie daarom
-zien als één functie die we telkens op de vorige waarde toepassen. We
-mogen die functie ook van $x$ en~$y$ laten afhangen. Soms is dat zelfs
-nodig. Kijk naar deze vergelijkingen:
+In de definitie van $\Add$ gebruikten we aan de rechterkant van de
+tweede vergelijking~$+$, maar uitsluitend om~$1$ op te tellen. Met
+andere woorden: we gebruikten de opvolgerfunctie
+$\Succ(z) = z+1$ en pasten die toe op de voorafgaande waarde
+$\Add(x,y)$ om $\Add(x,y+1)$ te definiëren. We kunnen de recursieve
+definitie dus zien als gegeven door één functie die we op de
+voorafgaande waarde toepassen. Het kan echter geen kwaad---en is soms
+noodzakelijk---om toe te staan dat die functie niet alleen van de
+voorafgaande waarde afhangt, maar ook van $x$ en~$y$. Beschouw:
 \begin{align*}
   \Mult(x,0) & =  0 \\
   \Mult(x,y+1) & =  \Add(\Mult(x,y),x)
 \end{align*}
-Dit is een primitief recursieve definitie van de functie $\Mult$. We
-passen $\Add$ toe op de vorige waarde $\Mult(x,y)$ en op het eerste
-argument~$x$. De vergelijkingen leggen $\Mult(x,y)$ voor alle $x$ en
-$y$ vast. Zo bepalen we $\Mult(2,3)$ door achtereenvolgens
-$\Mult(2,0)$, $\Mult(2,1)$, $\Mult(2,2)$ en~$\Mult(2,3)$ te
-berekenen:
+Dit is een primitief recursieve definitie van een functie $\Mult$:
+we passen de functie $\Add$ toe op zowel de voorafgaande waarde
+$\Mult(x,y)$ als het eerste argument~$x$. De vergelijkingen definiëren
+de functie~$\Mult(x,y)$ voor alle argumenten $x$ en~$y$. Zo wordt
+$\Mult(2,3)$ bepaald door achtereenvolgens $\Mult(2,0)$,
+$\Mult(2,1)$, $\Mult(2,2)$ en~$\Mult(2,3)$ te berekenen:
 \begin{align*}
   \Mult(2,0) & = 0\\
   \Mult(2,1) & = \Mult(2,0+1) =
@@ -93,33 +100,33 @@ berekenen:
   \Add(\Mult(2,2), 2) = \Add(4, 2) = 6
 \end{align*}
 
-Het algemene patroon is nu duidelijk. Om een functie
-$h(x_0, \dots, x_{k-1}, y)$ primitief recursief te definiëren, geven we
-twee vergelijkingen. De eerste legt $h(x_0, \dots, x_{k-1}, 0)$ vast
-zonder~$h$ te gebruiken. De tweede legt
-$h(x_0, \dots, x_{k-1}, y+1)$ vast met de vorige waarde
-$h(x_0, \dots, x_{k-1}, y)$, de andere argumenten $x_0$,
-\dots,~$x_{k-1}$ en~$y$. In die tweede vergelijking mogen we alleen de
-meteen voorafgaande waarde van~$h$ gebruiken. Noem de bewerkingen aan
-de rechterkant van de vergelijkingen $f$ en~$g$. Om een nieuwe
-functie~$h$ primitief recursief te definiëren, ziet het algemene
-patroon er dan zo uit:
+Het algemene patroon luidt nu als volgt. Voor een primitief recursieve
+definitie van een functie~$h(x_0, \dots, x_{k-1}, y)$ geven we twee
+vergelijkingen. De eerste definieert de waarde van
+$h(x_0, \dots, x_{k-1}, 0)$ zonder naar~$h$ te verwijzen. De tweede
+definieert de waarde van $h(x_0, \dots, x_{k-1}, y+1)$ in termen van
+$h(x_0, \dots, x_{k-1}, y)$, de overige argumenten $x_0$,
+\dots,~$x_{k-1}$ en~$y$. In deze tweede vergelijking mag alleen de
+onmiddellijk voorafgaande waarde van~$h$ worden gebruikt. Beschouwen we
+de bewerkingen aan de rechterkant van deze twee vergelijkingen zelf als
+functies $f$ en~$g$, dan ziet het algemene patroon voor de definitie van
+een nieuwe functie~$h$ door primitieve recursie er zo uit:
 \begin{align*}
   h(x_0, \dots, x_{k-1}, 0) & = f(x_0, \dots, x_{k-1})\\
   h(x_0, \dots, x_{k-1}, y+1) & =
   g(x_0, \dots, x_{k-1}, y, h(x_0, \dots, x_{k-1}, y))
 \end{align*}  
-Voor $\Add$ hebben we $k=1$. Hier is $f(x_0) = x_0$ de
-identiteitsfunctie. Verder is $g(x_0, y, z) = z + 1$ de functie met
-$3$ argumentplaatsen die de opvolger van haar derde argument geeft:
+Voor $\Add$ geldt $k=1$ en is $f(x_0) = x_0$ (de
+identiteitsfunctie), terwijl $g(x_0, y, z) = z + 1$ de $3$-plaatsige
+functie is die de opvolger van haar derde argument oplevert:
 \begin{align*}
   \Add(x_0, 0) & = f(x_0) = x_0\\
   \Add(x_0, y+1) & = g(x_0, y, \Add(x_0, y)) =
   \Succ(\Add(x_0, y))
 \end{align*}
-Voor $\Mult$ is $f(x_0) = 0$ de constante functie die altijd~$0$
-geeft. De functie $g(x_0, y, z) = \Add(z,x_0)$ heeft $3$
-argumentplaatsen en geeft de som van haar laatste en eerste argument:
+Voor $\Mult$ is $f(x_0) = 0$ (de constante functie die steeds~$0$
+oplevert) en is $g(x_0, y, z) = \Add(z,x_0)$ de $3$-plaatsige functie
+die de som van haar laatste en eerste argument oplevert:
 \begin{align*}
   \Mult(x_0,0) & =  f(x_0) = 0 \\
   \Mult(x_0,y+1) & =  g(x_0, y, \Mult(x_0,y)) =

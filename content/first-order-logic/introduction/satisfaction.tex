@@ -6,110 +6,113 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{fol}{int}{sat}
+\olfileid[nl]{fol}{int}{sat}
 
-\olsection{Wanneer een formule waar is (vervulling)}
+\olsection{Vervulling}
 
-Nu we weten wat !!{formula}s zijn, kunnen we alvast naar de semantiek
-van de eerste-ordelogica kijken. Daarvoor moeten we eerst !!a{structure}
-definiëren. In onze eenvoudige taal heeft !!a{structure}~$\Struct M$
-drie delen. Het eerste is een niet-lege verzameling $\Domain{M}$, het
-\emph{!!{domain}}. Het tweede is het object dat $\Obj a$ in~$\Struct M$
-aanwijst. Het derde is de verzameling objecten waarvoor $\Obj P$ in
-$\Struct M$ waar is. Het door~$\Obj a$ aangewezen object schrijven we
-als $\Assign{\Obj a}{M}$ en de verzameling waarvoor $\Obj P$ waar is
-als $\Assign{\Obj P}{M}$. !!^a{structure}~$\Struct{M}$ bestaat dus uit
-precies $\Domain{M}$, $\Assign{\Obj a}{M} \in \Domain{M}$ en
-$\Assign{\Obj P}{M} \subseteq \Domain{M}$. In de algemene situatie
-zijn er veel !!{predicate}s en !!{constant}s, kunnen de !!{constant}s
-meer dan één plaats hebben en zijn er ook !!{function}s. Daarom wordt
-die situatie ingewikkelder.
+Zodra we weten wat !!{formula}s zijn, kunnen we reeds vooruitlopen op
+de semantiek van de eerste-ordelogica. De fundamentele definitie is
+hier die van !!a{structure}. Voor onze eenvoudige taal heeft
+!!a{structure}~$\Struct M$ slechts drie componenten: een niet-lege
+verzameling $\Domain{M}$, het \emph{!!{domain}} geheten; het object dat
+$\Obj a$ in~$\Struct M$ aanduidt; en de objecten waarvoor $\Obj P$ in
+$\Struct M$ waar is. Het door~$\Obj a$ aangeduide object noteren we als
+$\Assign{\Obj a}{M}$ en de verzameling objecten waarvoor $\Obj P$ waar
+is als~$\Assign{\Obj P}{M}$. !!^a{structure}~$\Struct{M}$ bestaat dus
+precies uit deze drie zaken: $\Domain{M}$,
+$\Assign{\Obj a}{M} \in \Domain{M}$ en
+$\Assign{\Obj P}{M} \subseteq \Domain{M}$. Het algemene geval is
+ingewikkelder, want dan zijn er vele !!{predicate}s en !!{constant}s,
+kunnen de !!{constant}s meer dan één plaats hebben en zijn er ook
+!!{function}s.
 
-Hiermee kunnen we al bepalen wanneer !!{formula}s zonder
-!!{variable}s waar zijn. We gebruiken een inductieve definitie die op
-de definitie van !!{formula}s lijkt. Eerst leggen we vast wanneer een
-atomaire formule waar is in~$\Struct{M}$. Daarna leggen we bijvoorbeeld
-vast wanneer $\lnot !A$ waar is in~$\Struct{M}$ door te kijken of $!A$
-waar is in~$\Struct{M}$. Dat kan zo:
+Dit volstaat voor een definitie van vervulling voor !!{formula}s die
+geen !!{variable}s bevatten. We geven een inductieve definitie die de
+wijze weerspiegelt waarop we !!{formula}s hebben gedefinieerd. Eerst
+bepalen we wanneer een atomaire formule in~$\Struct{M}$ wordt vervuld.
+Vervolgens bepalen we bijvoorbeeld wanneer $\lnot !A$ in~$\Struct{M}$
+wordt vervuld op grond van de vraag of $!A$ in~$\Struct{M}$ wordt
+vervuld. We zouden het volgende kunnen definiëren:
 \begin{enumerate}
-  \item $\Atom{\Obj P}{\Obj a}$ is waar in~$\Struct{M}$ precies als
+  \item $\Atom{\Obj P}{\Obj a}$ wordt in~$\Struct{M}$ vervuld dan en slechts dan als
   $\Assign{\Obj a}{M} \in \Assign{\Obj P}{M}$.
-  \item $\lnot !A$ is waar in~$\Struct{M}$ precies als $!A$ niet waar
-  is in~$\Struct{M}$.
-  \item $(!A \land !B)$ is waar in~$\Struct{M}$ precies als $!A$ waar
-  is in~$\Struct{M}$ en $!B$ ook waar is in~$\Struct{M}$.
+  \item $\lnot !A$ wordt in~$\Struct{M}$ vervuld dan en slechts dan als $!A$ niet
+  in~$\Struct{M}$ wordt vervuld.
+  \item $(!A \land !B)$ wordt in~$\Struct{M}$ vervuld dan en slechts dan als $!A$
+  in~$\Struct{M}$ wordt vervuld en ook $!B$ in~$\Struct{M}$ wordt vervuld.
 \end{enumerate}
 Neem $\Domain{M} = \{0, 1, 2\}$, $\Assign{\Obj a}{M} = 1$ en
-$\Assign{\Obj P}{M} = \{1, 2\}$. Dan is
-$\Atom{\Obj P}{\Obj a}$ waar in~$\Struct{M}$, want
-$\Assign{\Obj a}{M} =  1 \in \{1,2\} = \Assign{\Obj P}{M}$. Daarom is
-$\lnot \Atom{\Obj P}{\Obj a}$ niet waar in~$\Struct{M}$. De formule
-$\lnot\lnot \Atom{\Obj P}{\Obj a}$ is er wel waar en
-$(\lnot \Atom{\Obj P}{\Obj a} \land \Atom{\Obj P}{\Obj a})$ niet.
-Zo kunnen we doorgaan.
+$\Assign{\Obj P}{M} = \{1, 2\}$. Volgens deze definitie wordt
+$\Atom{\Obj P}{\Obj a}$ in~$\Struct{M}$ vervuld, want
+$\Assign{\Obj a}{M} =  1 \in \{1,2\} = \Assign{\Obj P}{M}$. Verder
+wordt $\lnot \Atom{\Obj P}{\Obj a}$ niet in~$\Struct{M}$ vervuld,
+$\lnot\lnot \Atom{\Obj P}{\Obj a}$ wel en
+$(\lnot \Atom{\Obj P}{\Obj a} \land \Atom{\Obj P}{\Obj a})$ niet,
+enzovoort.
 
-Bij de kwantoren ontstaat een probleem. We zouden willen zeggen:
-``$\lexists[\Obj v_0][\Atom{\Obj P}{\Obj v_0}]$ is waar precies als
-$\Atom{\Obj P}{\Obj v_0}$ waar is.'' Maar de
-!!{structure}~$\Struct{M}$ zegt niet welke waarde de !!{variable}s
-hebben. We willen eigenlijk zeggen dat $\Atom{\Obj P}{\Obj v_0}$ waar
-is \emph{voor een of andere waarde van~$\Obj v_0$}. Daarom moeten we
-!!{element}s van~$\Domain{M}$ niet alleen aan $\Obj a$, maar ook
-aan~$\Obj v_0$ kunnen toekennen. We voeren daarvoor \emph{toekenningen}
-aan !!{variable}s in. !!^a{variable} toekenning is een functie~$s$ die
-iedere !!{variable} koppelt aan !!a{element} van~$\Domain{M}$, in ons
-voorbeeld aan een van $1$, $2$ of~$3$. We weten vooraf niet welke
-!!{variable}s in !!a{formula} zullen staan. Daarom kunnen we niet
-beperken aan welke !!{variable}s $s$ een waarde geeft. De eenvoudige
-oplossing is dat $s$ aan \emph{alle} !!{variable}s~$\Obj v_0$,
-$\Obj v_1$, \dots\@ een waarde toekent. We gebruiken later alleen de
-waarden die nodig zijn.
+Het probleem ontstaat bij de definitie voor kwantoren. We zouden
+willen zeggen: ``$\lexists[\Obj v_0][\Atom{\Obj P}{\Obj v_0}]$ wordt
+vervuld dan en slechts dan als $\Atom{\Obj P}{\Obj v_0}$ wordt
+vervuld.'' De !!{structure}~$\Struct{M}$ zegt echter niet hoe we met
+!!{variable}s moeten omgaan. We bedoelen eigenlijk dat
+$\Atom{\Obj P}{\Obj v_0}$ wordt vervuld \emph{voor een of andere waarde
+van~$\Obj v_0$}. Om dit precies te maken, moeten we !!{element}s
+van~$\Domain{M}$ niet alleen aan $\Obj a$, maar ook aan~$\Obj v_0$
+kunnen toekennen. Daartoe voeren we \emph{bedelingen} voor
+!!{variable}s in.
+!!^a{variable} bedeling is eenvoudigweg een functie~$s$ die
+!!{variable}s naar !!{element}s van~$\Domain{M}$ afbeeldt (in ons
+voorbeeld naar een van $1$, $2$ of~$3$). Omdat we niet vooraf weten
+welke !!{variable}s in !!a{formula} zullen voorkomen, kunnen we de
+!!{variable}s waaraan $s$ een waarde toekent niet beperken. De
+eenvoudige oplossing is te eisen dat $s$ aan \emph{alle}
+!!{variable}s~$\Obj v_0$, $\Obj v_1$, \dots\@ een waarde toekent. We
+gebruiken vervolgens alleen de benodigde waarden.
 
-Of !!{formula}s waar zijn, hangt nu niet alleen af van
-!!a{structure}. Het hangt af van !!a{structure}~$\Struct{M}$ \emph{en}
-!!a{variable} toekenning~$s$. We schrijven dit kort als
-$\Sat{M}{!A}[s]$. Voor atomaire !!{formula}s met !!{variable}s komt er
-een extra regel bij:
+We definiëren de vervulling van !!{formula}s niet alleen ten opzichte
+van !!a{structure}, maar ten opzichte van !!a{structure}~$\Struct{M}$
+\emph{en} !!a{variable} bedeling~$s$. Kortheidshalve schrijven we
+$\Sat{M}{!A}[s]$. Onze definitie bevat nu een extra clausule voor
+atomaire !!{formula}s met !!{variable}s:
 \begin{enumerate}
-  \item $\Sat{M}{\Atom{\Obj P}{\Obj a}}[s]$ precies als
+  \item $\Sat{M}{\Atom{\Obj P}{\Obj a}}[s]$ dan en slechts dan als
   $\Assign{\Obj a}{M} \in \Assign{\Obj P}{M}$.
-  \item $\Sat{M}{\Atom{\Obj P}{\Obj v_i}}[s]$ precies als
+  \item $\Sat{M}{\Atom{\Obj P}{\Obj v_i}}[s]$ dan en slechts dan als
   $s(\Obj v_i) \in \Assign{\Obj P}{M}$.
-  \item $\Sat{M}{\lnot !A}[s]$ precies als niet $\Sat{M}{!A}[s]$.
-  \item $\Sat{M}{(!A \land !B)}[s]$ precies als $\Sat{M}{!A}[s]$ en $\Sat{M}{!B}[s]$.
+  \item $\Sat{M}{\lnot !A}[s]$ dan en slechts dan als niet $\Sat{M}{!A}[s]$.
+  \item $\Sat{M}{(!A \land !B)}[s]$ dan en slechts dan als $\Sat{M}{!A}[s]$ en $\Sat{M}{!B}[s]$.
 \end{enumerate}
-Hiermee kunnen we zeggen wanneer $\Struct{M}$ de formule
-$\Atom{\Obj P}{\Obj v_0}$ waar maakt bij de waarde~$s(\Obj v_0)$. Voor
-$\lexists[\Obj v_0][\Atom{\Obj P}{\Obj v_0}]$ is nog één stap nodig.
-We willen dat $\Sat{M}{\lexists[\Obj v_0][\Atom{\Obj P}{\Obj
-v_0}]}[s]$ precies als $\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[s']$ voor
-\emph{een of andere} manier~$s'$ om aan~$\Obj v_0$ een waarde toe te
-kennen. De aan~$\Obj v_0$ toegekende waarde hoeft niet de waarde te zijn
-die $s(\Obj v_0)$ aanwijst. We gebruiken daarom een nieuwe notatie. Als
-$m \in \Domain{M}$, dan is $\Subst{s}{m}{\Obj v_0}$ bijna dezelfde
-toekenning als~$s$. Voor alle !!{variable}s behalve~$\Obj v_0$ zijn ze
-gelijk, maar aan $\Obj v_0$ kent de nieuwe toekenning~$m$ toe. De regel
-wordt dan:
+Dit lost één probleem op: we kunnen nu zeggen wanneer $\Struct{M}$ de
+formule $\Atom{\Obj P}{\Obj v_0}$ bij de waarde~$s(\Obj v_0)$ vervult.
+Voor een juiste definitie van $\lexists[\Obj v_0][\Atom{\Obj P}{\Obj
+v_0}]$ is nog één stap nodig. We willen dat
+$\Sat{M}{\lexists[\Obj v_0][\Atom{\Obj P}{\Obj v_0}]}[s]$ dan en slechts
+dan als $\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[s']$ voor \emph{een of andere}
+wijze~$s'$ om aan~$\Obj v_0$ een waarde toe te kennen. De aan~$\Obj v_0$
+toegekende waarde hoeft echter niet gelijk te zijn aan de waarde die
+$s(\Obj v_0)$ aanduidt.
+Daarom voeren we een notatie in. Als $m \in \Domain{M}$, is
+$\Subst{s}{m}{\Obj v_0}$ de bedeling die gelijk is aan~$s$ (voor alle
+!!{variable}s behalve~$\Obj v_0$), maar aan $\Obj v_0$ de waarde~$m$
+toekent. Onze definitie luidt nu:
 \begin{enumerate}\setcounter{enumi}{4}
-  \item $\Sat{M}{\lexists[\Obj v_i][!A]}[s]$ precies als
-  $\Sat{M}{!A}[\Subst{s}{m}{\Obj v_i}]$ voor een~$m \in \Domain{M}$.
+  \item $\Sat{M}{\lexists[\Obj v_i][!A]}[s]$ dan en slechts dan als
+  $\Sat{M}{!A}[\Subst{s}{m}{\Obj v_i}]$ voor een zekere~$m \in \Domain{M}$.
 \end{enumerate}
-Werkt dit? Neem $s(\Obj v_i) = 0$ voor alle~$i \in \Nat$. Dan geldt
-$\Sat{M}{\lexists[\Obj v_0][\Atom{\Obj P}{\Obj v_0}]}[s]$ precies als
-er een $m \in \Domain{M}$ is waarvoor
+Werkt dit? Stel dat $s(\Obj v_i) = 0$ voor alle~$i \in \Nat$. Dan
+geldt $\Sat{M}{\lexists[\Obj v_0][\Atom{\Obj P}{\Obj v_0}]}[s]$ dan en
+slechts dan als er een $m \in \Domain{M}$ bestaat waarvoor
 $\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[\Subst{s}{m}{\Obj v_0}]$. Zo'n waarde
-is er: we kunnen $m = 1$ of $m = 2$ kiezen. De waarde~$s(\Obj v_0)$
-die aan~$\Obj v_0$ wordt toegekend door~$s$ zelf is hier $0$, en die
-werkt niet. Toch is de formule
-waar, want
-$\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[\Subst{s}{1}{\Obj v_0}]$ geldt,
-maar $\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[s]$ niet.
+bestaat: we kunnen $m = 1$ of $m = 2$ kiezen. Dit blijft waar wanneer
+de waarde~$s(\Obj v_0)$ die aan~$\Obj v_0$ wordt toegekend door~$s$
+zelf---hier $0$---niet voldoet. We hebben immers
+$\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[\Subst{s}{1}{\Obj v_0}]$, maar niet
+$\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[s]$.
 
-Dit ziet er verwarrend en omslachtig uit omdat het dat ook is. Toch is
-de extra uitwerking nodig. Alleen zo krijgen we een precieze,
-inductieve definitie van wanneer alle !!{formula}s waar zijn. Zo'n
-definitie hebben we weer nodig om de semantische begrippen precies
-vast te leggen. Andere werkwijzen bestaan, maar die zijn allemaal even
-(on)elegant.
+Dit is inderdaad verwarrend en omslachtig. De extra complexiteit is
+echter nodig voor een precieze, inductieve definitie van vervulling
+voor alle !!{formula}s. Een dergelijke definitie is op haar beurt
+nodig om de semantische begrippen precies te definiëren. Er bestaan
+andere werkwijzen, maar die zijn alle even (on)elegant.
 
 \end{document}

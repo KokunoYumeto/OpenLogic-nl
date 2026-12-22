@@ -6,73 +6,66 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{inc}{req}{bet}
-\olsection{Het lemma over de bètafunctie}
+\olfileid[nl]{inc}{req}{bet}
+\olsection{Het bètafunctielema}
 
 
-We willen laten zien dat we primitieve recursie kunnen uitvoeren als we
-optelling, vermenigvuldiging en $\Char{=}$ mogen gebruiken. Daarvoor
-hebben we functies nodig die met rijen werken: lijsten waarin de
-volgorde telt. (Als we ook machten konden berekenen, zou dit makkelijker
-zijn.) Met primitieve recursie konden we onder meer het
-``$n$-de priemgetal'' definiëren. Dan konden we een vrij eenvoudige
-codering kiezen. Maar nu hebben we primitieve recursie juist nog niet.
-We willen bewijzen dat we die kunnen uitvoeren door telkens naar het
-kleinste getal te zoeken dat werkt (minimalisatie).
-Daarom hebben we een slimmere codering nodig.
+Om aan te tonen dat we primitieve recursie kunnen uitvoeren wanneer
+optelling, vermenigvuldiging en $\Char{=}$ beschikbaar zijn, moeten we
+functies ontwikkelen die rijen verwerken. (Als we ook machtsverheffing
+hadden, zou dit eenvoudiger zijn.) Toen we over primitieve recursie
+beschikten, konden we bijvoorbeeld het ``$n$-de priemgetal'' definiëren en een
+tamelijk eenvoudige codering kiezen. Hier hebben we echter geen primitieve
+recursie---we willen juist aantonen dat primitieve recursie met
+minimalisatie kan worden uitgevoerd---dus is een slimmere aanpak nodig.
 
 \begin{lem}
 \ollabel{lem:beta}
-Er is een functie $\beta(d,i)$ met de volgende eigenschap. Neem een
-willekeurige rij $a_0$, \dots,~$a_n$. Dan bestaat er een getal~$d$ dat
-deze rij codeert, zodat voor elke $i \le n$ geldt:
-$\beta(d,i) = a_i$. Bovendien kunnen we $\beta$ uit de basisfuncties
-definiëren. We hoeven daarvoor alleen functies na elkaar toe te passen
-(samenstelling) en zonder vooraf gekozen bovengrens te zoeken bij
-functies waarvoor zo'n zoekactie altijd een uitkomst vindt (reguliere
-functies).
+Er bestaat een functie $\beta(d,i)$ zodanig dat er voor iedere rij $a_0$,
+\dots,~$a_n$ een getal~$d$ bestaat waarvoor voor iedere $i \le n$ geldt
+dat $\beta(d,i) = a_i$. Bovendien kan $\beta$ uit de basisfuncties worden
+gedefinieerd met uitsluitend samenstelling en onbegrensd zoeken bij
+reguliere functies.
 \end{lem}
 
-Het getal $d$ is dus een code voor de rij
-$\tuple{a_0, \dots, a_n}$. De functie $\beta(d,i)$ pakt daar het
-$i$-de element weer uit. (Deze ``codering'' is \emph{niet} de
-codering met priemmachten die we al kennen!) Het lemma belooft niet
-meer dan nodig is. Het zegt niet dat we twee rijen achter elkaar
-kunnen zetten (concatenatie) of een element achter een rij kunnen
-zetten. Het zegt zelfs niet dat we~$d$ uit $a_0$, \dots,~$a_n$ kunnen
-\emph{berekenen} met functies die alleen zijn te maken door functies
-na elkaar toe te passen en onbegrensd te zoeken bij reguliere functies.
-Het zegt alleen dat
-er een functie is die zo'n code weer uitpakt en dat voor iedere rij
-ergens zo'n code bestaat.
+Beschouw $d$ als een code van de rij $\tuple{a_0, \dots, a_n}$ en
+$\beta(d,i)$ als de functie die het $i$-de element teruggeeft. (Merk op
+dat deze ``codering'' \emph{niet} de reeds bekende codering met
+priemmachten gebruikt!) Het lemma is vrij minimaal: het zegt niet dat
+we rijen kunnen concateneren of elementen kunnen toevoegen, en zelfs
+niet dat we~$d$ uit $a_0$, \dots,~$a_n$ kunnen \emph{berekenen} met
+functies die door samenstelling en onbegrensd zoeken bij reguliere
+functies definieerbaar zijn. Het zegt alleen dat er een
+``decodeerfunctie'' bestaat waarvoor iedere rij ``gecodeerd'' is.
 
-De letter $\beta$ komt van G\"odel. Het moeilijke deel is een geschikte
-$\beta$ te definiëren met de beperkte middelen die we hebben. We mogen
-alleen functies na elkaar toepassen en minimalisatie gebruiken. Wel
-mogen we optellen, vermenigvuldigen en~$\Char{=}$ gebruiken. Er zijn
-verschillende bewijzen mogelijk. Een van de duidelijkste is nog steeds
-G\"odels oorspronkelijke aanpak. Die gebruikt een getaltheoretisch
-resultaat: de stelling van Sunzi, traditioneel de ``Chinese
-reststelling'' genoemd.
+De notatie $\beta$ is afkomstig van G\"odel. Nogmaals: de moeilijkheid
+van het bewijs van het lemma ligt in het definiëren van een geschikte
+$\beta$ met de schijnbaar beperkte middelen, dus uitsluitend met
+samenstelling en minimalisatie---waarbij we wel optelling,
+vermenigvuldiging en~$\Char{=}$ mogen gebruiken. Dit lemma kan op
+verschillende manieren worden bewezen, maar een van de elegantste is
+nog steeds G\"odels oorspronkelijke methode. Die gebruikt een
+getaltheoretisch resultaat dat de stelling van Sunzi heet
+(traditioneel de ``Chinese reststelling'').
 
 \begin{defn}
-Twee natuurlijke getallen $a$ en $b$ heten \emph{relatief priem}, of
-onderling ondeelbaar, als hun grootste gemene deler~$1$ is. Ze hebben
-dan dus geen andere gemeenschappelijke deler.
+Twee natuurlijke getallen $a$ en $b$ zijn \emph{relatief priem} (ook:
+onderling ondeelbaar) dan en slechts dan als hun grootste gemene deler
+gelijk is aan~$1$; met andere woorden, zij hebben geen andere
+gemeenschappelijke delers.
 \end{defn}
 
 \begin{defn}
-Natuurlijke getallen $a$ en $b$ heten \emph{congruent modulo~$c$},
-$a \equiv b \mod c$, als $c \mid (a-b)$. Dit betekent precies dat er
-dezelfde rest overblijft wanneer we $a$ en $b$ door~$c$ delen.
+Natuurlijke getallen $a$ en $b$ zijn \emph{congruent modulo~$c$},
+$a \equiv b \mod c$, dan en slechts dan als $c \mid (a-b)$, dat wil
+zeggen dat $a$ en $b$ bij deling door~$c$ dezelfde rest hebben.
 \end{defn}
 
-De stelling van Sunzi zegt het volgende:
+De stelling van Sunzi luidt als volgt:
 \begin{thm}
-Stel dat $x_0$, \dots,~$x_n$ paarsgewijs relatief priem zijn: elk
-tweetal verschillende getallen uit deze lijst heeft dus geen
-gemeenschappelijke deler groter dan één. Kies verder willekeurige getallen
-$y_0$, \dots,~$y_n$. Dan is er een getal $z$ waarvoor
+Stel dat $x_0$, \dots,~$x_n$ paarsgewijs relatief priem zijn. Laat
+$y_0$, \dots,~$y_n$ willekeurige getallen zijn. Dan bestaat er een
+getal $z$ zodanig dat
 \begin{align*}
 z & \equiv y_0 \mod x_0 \\
 z & \equiv y_1 \mod x_1 \\
@@ -81,21 +74,20 @@ z & \equiv y_n \mod x_n.
 \end{align*}
 \end{thm}
 
-Zo gaan we de stelling gebruiken. Stel dat $x_0$,
-\dots,~$x_n$ respectievelijk groter zijn dan $y_0$, \dots,~$y_n$.
-Dan kan het ene getal $z$ de hele rij
-$\tuple{y_0, \dots,y_n}$ coderen. Om~$y_i$ terug te vinden, delen we
-$z$ door~$x_i$ en nemen we de rest. We moeten dus waarden
-$x_0$, \dots,~$x_n$ vinden die tegelijk groot genoeg en paarsgewijs
-relatief priem zijn.
+We gebruiken de stelling van Sunzi als volgt. Als $x_0$,
+\dots,~$x_n$ respectievelijk groter zijn dan $y_0$, \dots,~$y_n$, dan
+kan $z$ als code van de rij $\tuple{y_0, \dots,y_n}$ dienen. Om~$y_i$
+terug te vinden, hoeven we $z$ slechts door~$x_i$ te delen en de rest
+te nemen. Voor deze codering moeten we dus geschikte waarden voor
+$x_0$, \dots,~$x_n$ vinden.
 
-De volgende constructie levert zulke waarden. Begin met
-$y_0$, \dots,~$y_n$ en neem
+Daarbij helpen de volgende observaties. Neem, gegeven
+$y_0$, \dots,~$y_n$,
 \begin{align*}
 j &= \max(n, y_0 + 1, \dots, y_n + 1), \\
 m &= \lcm(1,\dots,j),
 \end{align*}
-waarbij de tweede regel het kleinste gemene veelvoud aangeeft. Neem vervolgens
+en definieer
 \begin{align*}
 x_0 & = 1 + m \\
 x_1 & = 1 + 2 \cdot m \\
@@ -103,52 +95,45 @@ x_2 & = 1 + 3 \cdot m \\
 & \vdots  \\
 x_n & = 1 + (n+1) \cdot m
 \end{align*}
-Dan gelden twee dingen:
+Dan gelden twee feiten:
 \begin{enumerate}
 \item\ollabel{rel-prime} $x_0,\dots,x_n$ zijn relatief priem.
-\item\ollabel{less} Voor elke $i$ geldt $y_i < x_i$.
+\item\ollabel{less} Voor iedere $i$ geldt $y_i < x_i$.
 \end{enumerate}
-We bewijzen eerst \olref{rel-prime}. Neem twee verschillende plaatsen
-in de rij. Stel dat $p$ een priemgetal is en
-$p \mid x_i$ en $p \mid x_k$. Dan geldt zowel
-$p \mid 1 + (i+1) m$ als $p \mid 1 + (k+1) m$. Maar dan deelt $p$
-ook hun verschil:
+Om \olref{rel-prime} te bewijzen, nemen we een priemgetal $p$ en twee
+verschillende indices waarvoor $p \mid x_i$ en $p \mid x_k$. Dan geldt
+zowel $p \mid 1 + (i+1) m$ als $p \mid 1 + (k+1) m$. Het getal $p$
+deelt dan ook hun verschil,
 \[
 (1 + (i+1)m) - (1+ (k+1)m) = (i-k) m.
 \]
-Omdat $p$ een deler is van $1 + (i+1)m$, kan het niet ook $m$ delen:
-anders zou bij de eerste deling een rest van~$1$ overblijven. Dus $p$
-deelt $i-k$, omdat $p$ het getal $(i-k)m$ deelt. Verder is
-$\left|i-k\right|$ op zijn meest~$n$, en we kozen $j \geq n$. De twee
-plaatsen zijn verschillend, dus hun verschil is niet nul. Een priemgetal
-dat dit verschil deelt, is niet groter dan de absolute waarde ervan.
-Onze priemdeler is daarom niet groter dan de grens die we bij de keuze
-van het kleinste gemene veelvoud gebruikten. Dus geldt $p \mid m$. Dat
-is de tegenspraak. Geen priemgetal deelt dus
-zowel $x_i$ als $x_k$, en de getallen zijn paarsgewijs relatief priem. Bewering
-\olref{less} volgt meteen uit $y_i < j \leq m < x_i$.
+Omdat $p$ een deler is van $1 + (i+1)m$, kan het niet tevens $m$
+delen (anders zou bij de eerste deling een rest van~$1$ overblijven).
+Dus $p$ deelt $i-k$, omdat $p$ het getal $(i-k)m$ deelt. Maar
+$\left|i-k\right|$ is ten hoogste~$n$, en we hebben $j \geq n$
+gekozen. Hieruit volgt $p \mid m$, opnieuw
+een tegenspraak. Er bestaat dus geen priemgetal dat zowel $x_i$ als
+$x_k$ deelt. Bewering~\olref{less} is eenvoudig:
+we hebben $y_i < j \leq m < x_i$.
 
-Nu kunnen we het lemma over de $\beta$-functie bewijzen. We mogen
-$0$, de opvolger, optelling, vermenigvuldiging, $\Char{=}$ en
-projecties gebruiken. Ook mogen we functies gebruiken die we daaruit
-maken door ze na elkaar toe te passen en onbegrensd te zoeken bij
-reguliere functies. Een relatie mogen we gebruiken wanneer haar
-karakteristieke functie zo te definiëren is. Zoals eerder kunnen we
-laten zien dat booleaanse combinaties en begrensde kwantificatie van
-toegestane relaties weer toegestane relaties opleveren. Bijvoorbeeld:
+Nu bewijzen we het lemma over de $\beta$-functie. We mogen $0$, de
+opvolger, optelling, vermenigvuldiging, $\Char{=}$, projecties en iedere
+functie gebruiken die daaruit door samenstelling en onbegrensd zoeken
+bij reguliere functies is gedefinieerd. Ook mogen we een relatie
+gebruiken als haar karakteristieke functie op die manier definieerbaar
+is. Zoals eerder kunnen we aantonen dat deze relaties gesloten zijn
+onder booleaanse combinaties en begrensde kwantificatie; bijvoorbeeld:
 \begin{align*}
 \fn{not}(x) & \defis \Char{=}(x,0)\\
 \bmin{x \leq z}{R(x,y)} & \defis \umin{x}{(R(x,y) \lor x = z)}\\
 \bexists{x \leq z}{R(x,y)} & \defiff R(\bmin{x \leq z}{R(x,y)}, y)
 \end{align*}
-Daarmee kunnen we ook de volgende functies en relaties zonder
-primitieve recursie definiëren:
+Vervolgens kunnen we aantonen dat ook alle onderstaande functies en
+relaties zonder primitieve recursie definieerbaar zijn:
 \begin{enumerate}
-\item De paringsfunctie $J(x,y) = \frac{1}{2}[(x+y)(x+y+1)] + x$,
-die twee getallen als één getal codeert;
-% Misschien wat meer uitleg; dit is enigszins verwarrend.
-\item de projectiefuncties, die uit zo'n code de twee getallen
-terughalen:
+\item De paringsfunctie, $J(x,y) = \frac{1}{2}[(x+y)(x+y+1)] + x$;
+% misschien wat meer uitleg; dit is enigszins verwarrend.
+\item de projectiefuncties
 \begin{align*}
 K(z) & = \bmin{x \leq z}{\bexists{y \leq z}{z = J(x,y)}},\\
 L(z) & = \bmin{y \leq z}{\bexists{x \leq z}{z = J(x,y)}};
@@ -157,49 +142,46 @@ L(z) & = \bmin{y \leq z}{\bexists{x \leq z}{z = J(x,y)}};
 \item de deelbaarheidsrelatie $x \mid y$;
 % \item $x \tsub y$
 % \item $\fn{Prime}(x)$
-% \item Als p een priemgetal is, de relatie ``x is een macht van p'':
+% \item Aangenomen dat p priem is, de relatie ``x is een macht van p'':
 % \[
 % \bforall{y \leq x}{(y \mid x \lif y = 1 \lor y = x)}.
 % \]
-\item de functie $\fn{rem}(x,y)$. Deze geeft de rest wanneer $y$
-  door~$x$ wordt gedeeld: de eerste invoer is hier dus de deler.
+\item de functie $\fn{rem}(x,y)$ die de rest teruggeeft wanneer
+  $y$ door~$x$ wordt gedeeld.
 \end{enumerate}
 Definieer nu
 \begin{align*}
 \beta^*(d_0,d_1,i) & = \fn{rem}(1+(i+1) d_1,d_0) \text{ en}\\
 \beta(d,i) & = \beta^*(K(d),L(d),i).
 \end{align*}
-Dit is de functie die we nodig hebben. Neem een rij
-$a_0,\dots,a_n$ zoals in het lemma. Stel
+Dit is de gezochte functie. Neem $a_0,\dots,a_n$ als hierboven en stel
 \[
 j = \max(n,a_0+1,\dots,a_n+1),
 \]
-en neem $d_1 = \lcm(1,\dots,j)$. Uit \olref{rel-prime} weten we dat
-$1+d_1$, $1+2 d_1$, \dots, $1+(n+1) d_1$ paarsgewijs relatief priem
-zijn. Uit~\olref{less} weten we dat ze respectievelijk groter zijn dan
-$a_0,\dots,a_n$. De stelling van Sunzi geeft daarom een getal~$d_0$
-waarvoor voor elke~$i$ geldt:
+en neem $d_1 = \lcm(1,\dots,j)$. Volgens \olref{rel-prime} zijn
+$1+d_1$, $1+2 d_1$, \dots, $1+(n+1) d_1$ relatief priem, en volgens
+\olref{less} zijn ze respectievelijk groter dan $a_0,\dots,a_n$. Volgens de
+stelling van Sunzi bestaat er een waarde~$d_0$ waarvoor voor iedere~$i$
+geldt dat
 \[
 d_0 \equiv a_i \mod (1+(i+1)d_1)
 \]
-Omdat $d_1$ groter is dan~$a_i$, is die laatste waarde zelf de rest bij deze
-deling. Dus
+en dus geldt (omdat $d_1$ groter is dan~$a_i$)
 \[
 a_i = \fn{rem}(1+(i+1)d_1,d_0).
 \]
-Codeer ten slotte deze twee getallen als $d = J(d_0,d_1)$. Voor elke
-$i \le n$ geldt dan
+Neem $d = J(d_0,d_1)$. Dan geldt voor iedere $i \le n$
 \begin{align*}
 \beta(d,i) & =  \beta^*(d_0,d_1,i) \\
 & =  \fn{rem}(1+(i+1) d_1,d_0) \\
 & =  a_i
 \end{align*}
-Daarmee is het lemma over de $\beta$-functie bewezen.
+zoals vereist. Daarmee is het lemma over de $\beta$-functie bewezen.
 
 \begin{prob}
-  Laat zien dat de relaties $x < y$ en $x \mid y$, en de
+  Toon aan dat de relaties $x < y$, $x \mid y$ en de
   functie~$\fn{rem}(x,y)$ zonder primitieve recursie kunnen worden
-  gedefinieerd. Je mag $0$, de opvolger, optelling, vermenigvuldiging,
+  gedefinieerd. U mag $0$, de opvolger, optelling, vermenigvuldiging,
   $\Char{=}$, projecties en begrensde minimalisatie en kwantificatie
   gebruiken.
 \end{prob}

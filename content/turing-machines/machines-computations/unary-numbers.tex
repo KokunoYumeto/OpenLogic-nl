@@ -6,46 +6,43 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{tur}{mac}{una}
-\olsection{Getallen schrijven met streepjes}
+\olfileid[nl]{tur}{mac}{una}
+\olsection{Unaire getalrepresentatie}
 
 \begin{explain}
-Op de band van een turingmachine staat een rij symbolen. Wat zo'n rij
-als invoer of uitvoer voorstelt, hangt af van het alfabet dat de
-machine gebruikt. Hier gaat het vooral om machines die \emph{functies
-op natuurlijke getallen} berekenen: de getallen die erin gaan, en het
-getal dat eruit komt, zijn natuurlijke getallen. Deze manier om een
-getal te schrijven heet een unaire getalrepresentatie. We gebruiken
-daarvoor één soort symbool~$\TMstroke$. Voor $n \in \Nat$ betekent $\TMstroke^n$ het
-volgende. Als $n = 0$, is het de lege rij: er staat geen enkel
-streepje. Anders is het een rij van precies $n$~streepjes $\TMstroke$.
+Turingmachines werken met rijen symbolen die op hun band staan.
+Afhankelijk van het alfabet van een turingmachine kunnen zulke
+symboolrijen verschillende soorten invoer en uitvoer voorstellen. Van
+bijzonder belang zijn turingmachines die \emph{functies op natuurlijke
+getallen} berekenen. Een eenvoudige representatie van natuurlijke
+getallen gebruikt rijen van één enkel symbool~$\TMstroke$. Voor $n \in
+\Nat$ is $\TMstroke^n$ de lege rij als $n = 0$ en anders de rij die uit
+precies $n$~symbolen $\TMstroke$ bestaat.
 \end{explain}
 
 \begin{defn}[Berekening]
-We zeggen dat een turingmachine~$M$ de functie $f\colon \Nat^k \to
-\Nat$ \emph{berekent} als $M$ bij elke mogelijke invoer van de volgende
-vorm stopt:
+Een turingmachine~$M$ \emph{berekent} de functie $f\colon \Nat^k \to
+\Nat$ dan en slechts dan als $M$ voor elke invoer van de vorm
 \[
 \TMstroke^{n_1} \TMblank \TMstroke^{n_2} \TMblank \dots \TMblank \TMstroke^{n_k}
 \]
-Zo'n invoer bestaat uit blokken streepjes met telkens een leeg symbool
-ertussen. De uitvoer moet $\TMstroke^{f(n_1, \dots, n_k)}$ zijn.
+stopt met uitvoer $\TMstroke^{f(n_1, \dots, n_k)}$.
 \end{defn}
 
 \begin{prob}
-  Schrijf zelf op wanneer een turingmachine~$M$ de functie $f\colon
-  \Nat^k \to \Nat^m$ berekent.
+  Definieer wanneer een turingmachine~$M$ de functie $f\colon \Nat^k
+  \to \Nat^m$ berekent.
 \end{prob}
 
 \begin{ex}\ollabel{ex:adder}
-\emph{Optellen:}
-We bouwen een machine die de functie $f(n,m) = n + m$ berekent. Aan
-het begin staan er twee blokken~$\TMstroke$'s op de band. Het ene blok
-heeft lengte $n$ en het andere lengte~$m$. Aan het eind moet er één blok
-van $n+m$~$\TMstroke$'s staan. De twee invoerblokken van~$\TMstroke$'s
-zijn gescheiden door een~$\TMblank$. De machine kan ze samenvoegen door
-op het vakje met die~$\TMblank$ een streepje te schrijven. Daarmee komt
-er één streepje bij. Daarom wist zij daarna de laatste~$\TMstroke$.
+\emph{Optelling:}
+We construeren een machine die de functie $f(n,m) = n + m$ berekent.
+Deze machine begint met twee blokken $\TMstroke$'s van lengte $n$
+en~$m$ op de band en stopt met één blok dat uit $n+m$~$\TMstroke$'s
+bestaat. De twee invoerblokken van~$\TMstroke$'s zijn door
+een~$\TMblank$ gescheiden. We kunnen ze dus samenvoegen door een
+streepje te schrijven in het vakje met die~$\TMblank$ en vervolgens de
+laatste~$\TMstroke$ te wissen.
 \begin{figure}\[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
                     semithick]
@@ -61,38 +58,38 @@ er één streepje bij. Daarom wist zij daarna de laatste~$\TMstroke$.
             edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
         (C) edge [loop above] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (C);
 \end{tikzpicture}
-\]\caption{Deze machine berekent $f(x,y) = x+y$}
+\]\caption{Een machine die $f(x,y) = x+y$ berekent}
 \ollabel{fig:adder}
 \end{figure}
 \end{ex}
 
 \begin{prob}
-Volg de machine uit \olref[tur][mac][una]{ex:adder} stap voor stap voor
-invoer~$\tuple{3,2}$ en schrijf haar configuratie na elke stap op. Wat
-gebeurt er als de machine $0+0$ berekent?
+Doorloop de configuraties van de machine uit
+\olref[tur][mac][una]{ex:adder} voor invoer~$\tuple{3,2}$. Wat gebeurt
+er wanneer de machine $0+0$ berekent?
 \end{prob}
 
 \begin{explain}
-In \olref[rep]{ex:doubler} bouwden we een verdubbelmachine. Zij krijgt
-een rij~$\TMstroke$'s als invoer en laat tweemaal zoveel
-$\TMstroke$'s op de band achter. Links van het verdubbelde blok staan
-echter nog symbolen~$\TMblank$. De uitvoer is daardoor niet precies één
-blok~$\TMstroke$'s, zoals de definitie hierboven eist. Daarom berekent
-die machine niet echt de functie $f(x) = 2x$. We geven twee manieren om
-dat te herstellen.
+In \olref[rep]{ex:doubler} gaven we een turingmachine die een rij
+$\TMstroke$'s als invoer neemt en stopt met een rij van tweemaal zoveel
+$\TMstroke$'s op de band: de verdubbelmachine. De uitvoer bevat echter
+$\TMblank$'s links van het verdubbelde blok $\TMstroke$'s. Anders dan
+men misschien zou denken, berekent deze machine daarom niet werkelijk
+de functie $f(x) = 2x$. We beschrijven twee manieren om dit te
+verhelpen.
 \end{explain}
 
 \begin{ex}
-De machine in \olref{fig:doubler-disc} berekent wel de functie $f(x) =
-2x$. De machine uit \olref[rep]{ex:doubler} wist de invoer. Zij schrijft
-twee~$\TMstroke$'s helemaal rechts voor elke~$\TMstroke$ in de invoer.
-De nieuwe machine doet het anders. Voor elke~$\TMstroke$ in de invoer
-voegt zij rechts één nieuwe~$\TMstroke$ toe. Zij moet weten waar de
-invoer ophoudt. Daarom laat zij eerst een~$\TMblank$ tussen de invoer en
-de nieuwe streepjes staan. Helemaal aan het eind vult zij die plek met
-een~$\TMstroke$. Ook moet de machine onthouden welk invoerstreepje zij
-op dat moment verwerkt. Dat doet zij door zo'n~$\TMstroke$ tijdelijk
-door een~$\TMblank$ te vervangen.
+De machine in \olref{fig:doubler-disc} berekent de functie $f(x) =
+2x$. De machine uit \olref[rep]{ex:doubler} wist de invoer en schrijft
+voor elke $\TMstroke$ in de invoer twee $\TMstroke$'s helemaal rechts.
+Deze machine voegt daarentegen voor elke~$\TMstroke$ in de invoer één
+nieuwe~$\TMstroke$ rechts toe. Om het einde van de invoer te kunnen
+bijhouden, laat zij tussen de invoer en de toegevoegde streepjes
+een~$\TMblank$ staan, die zij helemaal aan het einde met
+een~$\TMstroke$ vult. Om bovendien te ``onthouden'' waar zij in de
+invoer is, vervangt zij tijdelijk een~$\TMstroke$ in het invoerblok
+door een~$\TMblank$.
   \begin{figure}
 \[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
@@ -127,30 +124,29 @@ door een~$\TMblank$ te vervangen.
     (8) edge [loop right] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (8);
     \end{tikzpicture}
 \]
-\caption{Deze machine berekent $f(x) = 2x$}
+\caption{Een machine die $f(x) = 2x$ berekent}
 \ollabel{fig:doubler-disc}
 \end{figure}
 \end{ex}
 
 \begin{ex}\ollabel{ex:mover}
-Er is nog een tweede manier om $f(x) = 2x$ te berekenen. We kunnen de
-oude verdubbelmachine houden en er aan het eind toestanden en
-instructies bij zetten. Die moeten het verdubbelde blok streepjes
-helemaal naar links schuiven. De machine in \olref{fig:mover} doet
-alleen dat laatste werk. Bij de start staat eerst een blok~$\TMblank$'s
-op de band en daarna een blok~$\TMstroke$'s. De kop mag ergens in het
-blok~$\TMblank$'s staan. De machine wist de $\TMstroke$'s daarna één
-voor één en schrijft ze opnieuw aan het begin van de band.
-De machine moet ook kunnen zien wanneer alle streepjes zijn verplaatst.
-Daarom markeert zij eerst het einde van het blok~$\TMstroke$'s met
-een~$\TMendtape$-symbool. Als zij klaar is, wist zij dat symbool weer. De
-toestanden zijn vanaf~$q_6$ genummerd, zodat we ze direct aan de
-verdubbelmachine kunnen toevoegen. Daarvoor is nog één instructie
-nodig: $\delta(q_0, \TMblank) = \tuple{q_6,\TMblank,\TMstay}$. In het
-diagram is dat een pijl van~$q_0$ naar~$q_6$ met het opschrift
-$\TMtrans{\TMblank}{\TMblank}{\TMstay}$. Er blijft één lastig geval
-over: de gecombineerde machine werkt niet voor invoer~$x=0$. Dat komt
-in de volgende opgave aan bod.
+Een tweede manier om $f(x) = 2x$ te berekenen is de oorspronkelijke
+verdubbelmachine te behouden, maar aan het einde toestanden en
+instructies toe te voegen die het verdubbelde blok streepjes helemaal
+naar links op de band verplaatsen. De machine in \olref{fig:mover}
+voert precies dit laatste deel uit. Zij begint met een band waarop een
+blok~$\TMblank$'s wordt gevolgd door een blok~$\TMstroke$'s, terwijl de
+kop zich ergens in het blok~$\TMblank$'s bevindt. Vervolgens wist zij
+de $\TMstroke$'s één voor één en schrijft ze aan het begin van de band.
+Om te kunnen vaststellen wanneer dit klaar is, markeert zij eerst het
+einde van het blok $\TMstroke$'s met een~$\TMendtape$-symbool; aan het
+einde wordt dit symbool weer gewist. We nummeren de toestanden
+vanaf~$q_6$, zodat ze aan de verdubbelmachine kunnen worden toegevoegd. Er
+is dan nog één extra instructie nodig: $\delta(q_0,
+\TMblank) = \tuple{q_6,\TMblank,\TMstay}$, dus een pijl van~$q_0$
+naar~$q_6$ met opschrift~$\TMtrans{\TMblank}{\TMblank}{\TMstay}$.
+(Er is één subtiel probleem: de resulterende machine werkt niet voor
+invoer~$x=0$. Dit laten we als opgave.)
 \begin{figure}
   \[
   \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
@@ -185,31 +181,30 @@ in de volgende opgave aan bod.
     (13) edge node {\TMtrans{\TMendtape}{\TMblank}{\TMstay}} (14);
   \end{tikzpicture}
   \]
-  \caption{Een blok $\TMstroke$'s helemaal naar links schuiven}
+  \caption{Een blok $\TMstroke$'s naar links verplaatsen}
   \ollabel{fig:mover}
 \end{figure}
 \end{ex}
 
 \begin{prob}
-In \olref[tur][mac][una]{ex:mover} combineerden we de verdubbelmachine
-uit \olref[tur][mac][rep]{ex:doubler} met de machine uit
-\olref[tur][mac][una]{fig:mover}, die het blok naar links schuift. Wat
-gebeurt er als deze gecombineerde machine begint met invoer~$x=0$,
-dus met een lege band? Pas de machine zo aan dat zij ook dan stopt met
-uitvoer~$2x=0$. Eén extra toestand en één extra transitie moeten genoeg
-zijn.
+In \olref[tur][mac][una]{ex:mover} beschreven we een machine die de
+verdubbelmachine uit \olref[tur][mac][rep]{ex:doubler} combineert
+met de verplaatsmachine uit \olref[tur][mac][una]{fig:mover}. Wat
+gebeurt er als deze gecombineerde machine begint met invoer~$x=0$, dus
+met een lege band? Hoe kunt u de machine zo aanpassen dat zij in dit
+geval stopt met uitvoer~$2x=0$? (Dit moet mogelijk zijn door één
+toestand en één transitie toe te voegen.)
 \end{prob}
 
 \begin{prob}
-\emph{Aftrekken:} Bouw een turingmachine voor twee niet-lege rijen
-streepjes. De ene rij heeft lengte $n$ en de andere lengte~$m$, waarbij
-$n > m$. De machine moet de functie $f(n,m) = n - m$ berekenen.
+\emph{Aftrekking:} Ontwerp een turingmachine die bij invoer van twee
+niet-lege rijen streepjes van lengte $n$ en~$m$, waarbij $n > m$, de
+functie $f(n,m) = n - m$ berekent.
 \end{prob}
 
 \begin{prob}
-\emph{Gelijkheid:} Bouw een turingmachine die 1 teruggeeft als de twee
-invoergetallen gelijk zijn en 0 als ze niet gelijk zijn. Het gaat dus
-om de volgende functie:
+\emph{Gelijkheid:} Ontwerp een turingmachine die de volgende functie
+berekent:
 \[
 \fn{equality}(n,m) = 
 \begin{cases}
@@ -217,31 +212,28 @@ om de volgende functie:
   \text{0} & \text{als~$n \neq m$}
 \end{cases}
 \]
-Hierbij is~$n$ een positief geheel getal en geldt~$m \in \PosInt$.
+waarbij~$n$ een positief geheel getal is en~$m \in \PosInt$.
 \end{prob}
 
 \begin{prob}
-Ontwerp een turingmachine die de functie $\min(x,y)$ berekent. De
-positieve gehele getallen $x$ en $y$ staan elk als een rij
-$\TMstroke$'s op de band, met een $\TMblank$ tussen de twee rijen. U
-mag het alfabet van de machine uitbreiden met extra symbolen.
+Ontwerp een turingmachine die de functie $\min(x,y)$ berekent, waarbij
+$x$ en $y$ positieve gehele getallen zijn die op de band worden
+voorgesteld door rijen $\TMstroke$'s met daartussen een $\TMblank$.
+U mag extra symbolen in het alfabet van de machine gebruiken.
 
-De functie $\min$ geeft de kleinste van haar twee invoerwaarden terug.
-Daarom is $\min(3,5)=3$, $\min(20,16)=16$ en $\min(4,4)=4$, enzovoort.
+De functie $\min$ kiest de kleinste waarde van haar argumenten. Dus
+$\min(3,5)=3$, $\min(20,16)=16$ en $\min(4,4)=4$, enzovoort.
 \end{prob}
 
 \begin{defn}
-  Een partiële functie hoeft niet voor iedere invoer een waarde te
-  hebben. We zeggen dat een turingmachine~$M$ de partiële functie
-  $f\colon \Nat^k \pto \Nat$ berekent als voor elke invoer een van de
-  volgende regels geldt:
+  Een turingmachine~$M$ berekent de partiële functie $f\colon \Nat^k
+  \pto \Nat$ dan en slechts dan als voor elke invoer geldt:
   \begin{enumerate}
     \item $M$ stopt op invoer $\TMstroke^{n_1}\concat\TMblank\concat
-    \dots \concat\TMblank\concat\TMstroke^{n_k}$ met uitvoer
-    $\TMstroke^{m}$ als $f(n_1, \dots, n_k) = m$.
-    \item $M$ stopt helemaal niet, of stopt met een ongeldige uitvoer.
-    Zo'n uitvoer bestaat niet uit één enkel blok~$\TMstroke$'s. Dit is
-    wat er moet gebeuren als $f(n_1, \dots, n_k)$ ongedefinieerd is.
+    \dots \concat\TMblank\concat\TMstroke^{n_k}$ met uitvoer $\TMstroke^{m}$ als $f(n_1, \dots, n_k) = m$.
+    \item $M$ stopt niet, of stopt met een uitvoer die niet uit één
+    enkel blok~$\TMstroke$'s bestaat, als $f(n_1, \dots, n_k)$
+    ongedefinieerd is.
   \end{enumerate}
 \end{defn}
 

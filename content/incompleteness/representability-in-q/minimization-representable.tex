@@ -6,29 +6,26 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{inc}{req}{min}
-\olsection{Onbegrensd zoeken bij een reguliere functie in $\Th{Q}$ representeren}
+\olfileid[nl]{inc}{req}{min}
+\olsection{Onbegrensd zoeken bij reguliere functies is representeerbaar in $\Th{Q}$}
 
-We bekijken nu onbegrensd zoeken. Stel dat $g(x, z)$ een reguliere
-functie is die we in $\Th{Q}$ kunnen representeren met de
-!!{formula}~$!A_g(x, z, y)$. Regulier betekent hier dat de zoektocht
-altijd een keer slaagt. Zet de overige invoer vast. Dan is er een
-waarde van de zoekinvoer waarbij de functie nul oplevert. Definieer
-$f$ door $f(z) = \umin{x}{[g(x, z) = 0]}$. We zoeken
-!!a{formula}~$!A_f(z, y)$ die $f$ representeert. Wat moet die formule
-zeggen? De waarde van $f(z)$ is de eerste waarde~$x$ waarvoor
-$g(x, z) = 0$. ``De eerste'' houdt twee dingen in. Bij die waarde is de
-uitkomst nul, en bij elke eerdere waarde $w < x$ geldt
-$g(w, z) \neq 0$. Daarom nemen we:
+Beschouw onbegrensd zoeken. Stel dat $g(x, z)$ regulier en in
+$\Th{Q}$ representeerbaar is, bijvoorbeeld door de
+!!{formula}~$!A_g(x, z, y)$. Definieer $f$ door
+$f(z) = \umin{x}{[g(x, z) = 0]}$. We zoeken !!a{formula}~$!A_f(z, y)$
+die $f$ representeert. De waarde van $f(z)$ is het getal~$x$ waarvoor
+(a) $g(x, z) = 0$ en dat (b) het kleinste dergelijke getal is: voor
+iedere $w < x$ geldt $g(w, z) \neq 0$. Daarom ligt de volgende keuze
+voor de hand:
 \[
 !A_f(z,y) \ident !A_g(y, z, \Obj 0) \land \lforall[w][(w < y \lif \lnot
   !A_g(w, z, \Obj 0))].
 \]
-Heeft de functie meer dan één andere invoer, dan vervangen we $z$ door
-de hele lijst $z_0$, \dots, $z_k$.
+In het algemene geval moeten we $z$ uiteraard vervangen door
+$z_0$, \dots, $z_k$.
 
-Om te bewijzen dat deze formule werkt, moeten we eerst precies weten
-welke rekenfeiten $\Th{Q}$ zelf kan bewijzen.
+Voor het bewijs hebben we opnieuw enkele lemma's nodig over wat
+$\Th{Q}$ kan bewijzen.
 
 \begin{lem}
 \ollabel{lem:succ} Voor iedere !!{constant}~$a$ en ieder natuurlijk
@@ -39,42 +36,38 @@ getal~$n$ geldt
 \end{lem}
 
 \begin{proof}
-We bewijzen dit met inductie naar $n$. Eerst het basisgeval
-$n = 0$. Dan moeten we laten zien dat $\Th{Q}$
-$\eq[(a' + \Obj 0)][(a + \Obj 0)']$ bewijst. De vier regels hieronder
-vormen de hele keten:
+Het bewijs verloopt zoals gewoonlijk met inductie naar $n$. In het
+basisgeval is $n = 0$ en moeten we aantonen dat $\Th{Q}$
+$\eq[(a' + \Obj 0)][(a + \Obj 0)']$ bewijst. We hebben:
 \begin{align}
-  \Th{Q} & \Proves \eq[(a' + \Obj 0)][a'] \quad \text{volgens axioma $Q_4$.}
+  \Th{Q} & \Proves \eq[(a' + \Obj 0)][a'] \quad \text{volgens axioma $Q_4$}
   \ollabel{step1}\\
-  \Th{Q} & \Proves  \eq[(a + \Obj 0)][a] \quad \text{volgens axioma $Q_4$.}
+  \Th{Q} & \Proves  \eq[(a + \Obj 0)][a] \quad \text{volgens axioma $Q_4$}
   \ollabel{step2} \\
-  \Th{Q} & \Proves \eq[(a + \Obj 0)'][a'] \quad \text{door op beide kanten van \olref{step2} een opvolger te nemen.}
+  \Th{Q} & \Proves \eq[(a + \Obj 0)'][a'] \quad \text{volgens \olref{step2}}
   \ollabel{step3} \\
   \Th{Q} & \Proves \eq[(a' + \Obj 0)][(a + \Obj 0)'] \quad
-  \text{door \olref{step1} en \olref{step3} te verbinden.}\notag
+  \text{volgens \olref{step1} en \olref{step3}}\notag
 \end{align}
-Nu de inductiestap. De inductiehypothese is
-$\Th{Q} \Proves \eq[(a' + \num n)][(a + \num n)']$.
-Het standaardgetal $\num{n+1}$ is hetzelfde als $\num{n}'$. Daarom
-hoeven we nog maar te bewijzen dat $\Th{Q}$
-$\eq[(a' + \num{n}')][(a + \num{n}')']$ bewijst. Dit keer loopt de
-keten als volgt:
+In de inductiestap mogen we aannemen dat we hebben aangetoond dat
+$\Th{Q} \Proves \eq[(a' + \num n)][(a + \num n)']$. Omdat
+$\num{n+1}$ gelijk is aan $\num{n}'$, moeten we aantonen dat $\Th{Q}$
+$\eq[(a' + \num{n}')][(a + \num{n}')']$ bewijst. We hebben:
 \begin{align}
   \Th{Q} & \Proves \eq[(a' + \num n')][(a' + \num n)'] \quad
-  \text{volgens axioma $!Q_5$.} \ollabel{step5}\\
+  \text{volgens axioma $!Q_5$} \ollabel{step5}\\
   \Th{Q} & \Proves \eq[(a' + \num n)'][(a + \num n')'] \quad
-  \text{door de inductiehypothese te gebruiken en daarna axioma $!Q_5$.} \ollabel{step6}\\
+  \text{volgens de inductiehypothese en axioma $!Q_5$} \ollabel{step6}\\
   \Th{Q} & \Proves \eq[(a' + \num n')][(a + \num n')'] \quad
-  \text{door \olref{step5} en \olref{step6} achter elkaar te zetten.} \notag
+  \text{volgens \olref{step5} en \olref{step6}.} \notag
 \end{align}
 \end{proof}
 
-Let op wat we hiermee wel en niet hebben bewezen. Voor elk vooraf
-gekozen natuurlijk getal krijgen we een afzonderlijk bewijs in
-$\Th{Q}$. Dat is zwakker dan één bewijs in die theorie van de algemene
-uitspraak $\lforall[x][\lforall[y][(x' + y) = (x + y)']]$. Deze
-!!{sentence} is wel waar in~$\Struct{N}$, maar $\Th{Q}$ bewijst haar
-niet.
+Het is opnieuw vermeldenswaard dat dit zwakker is dan de bewering dat
+$\Th{Q}$ de formule
+$\lforall[x][\lforall[y][(x' + y) = (x + y)']]$ bewijst. Hoewel deze
+!!{sentence} waar is in~$\Struct{N}$, wordt zij niet door $\Th{Q}$
+bewezen.
 
 \begin{lem}
 \ollabel{lem:less-zero}
@@ -82,28 +75,25 @@ $\Th{Q} \Proves \lforall[x][\lnot x < \Obj 0]$.
 \end{lem}
 
 \begin{proof}
-We geven geen uitgeschreven formele !!{derivation}. We leggen wel uit
-welke formele stappen nodig zijn.
+We geven een informeel bewijs: we geven slechts aanwijzingen voor de
+constructie van de formele !!{derivation}.
 
-We moeten $\lnot a < \Obj 0$ bewijzen voor een willekeurige~$a$. De
-definitie van $<$ zegt dat we
-$\lnot \lexists[y][\eq[(y'+a)][\Obj 0]]$ in $\Th{Q}$ moeten bewijzen. We nemen het
-tegengestelde aan, dus $\lexists[y][\eq[(y'+a)][\Obj 0]]$, en zoeken
-een tegenspraak. Laat $\eq[(b'+a)][\Obj 0]$ zo'n geval zijn. Volgens
-$!Q_3$ geldt $\eq[a][\Obj 0] \lor \lexists[y][\eq[a][y']]$. Er zijn
-dus twee mogelijkheden voor a.
+We moeten $\lnot a < \Obj 0$ bewijzen voor een willekeurige~$a$.
+Volgens de definitie van $<$ moeten we
+$\lnot \lexists[y][\eq[(y'+a)][\Obj 0]]$ in $\Th{Q}$ bewijzen. We nemen
+$\lexists[y][\eq[(y'+a)][\Obj 0]]$ aan en leiden een tegenspraak af.
+Stel dat $\eq[(b'+a)][\Obj 0]$. Met $!Q_3$ volgt
+$\eq[a][\Obj 0] \lor \lexists[y][\eq[a][y']]$. We onderscheiden de
+twee gevallen.
 
-Eerste mogelijkheid: $\eq[a][\Obj 0]$. Als we dat invullen in
-$\eq[(b'+a)][\Obj 0]$, krijgen we
-$\eq[(b' + \Obj 0)][\Obj 0]$. Axioma~$!Q_4$ van $\Th{Q}$ geeft tegelijk
-$\eq[(b' + \Obj 0)][b']$. Daaruit volgt $\eq[b'][\Obj 0]$. Maar
-axioma~$!Q_2$ geeft ook $\eq/[b'][\Obj 0]$. Dat is de gezochte
-tegenspraak.
+Geval 1: $\eq[a][\Obj 0]$ geldt. Uit $\eq[(b'+a)][\Obj 0]$ volgt dan
+$\eq[(b' + \Obj 0)][\Obj 0]$. Volgens axioma~$!Q_4$ van $\Th{Q}$ geldt
+$\eq[(b' + \Obj 0)][b']$, en dus $\eq[b'][\Obj 0]$. Maar uit
+axioma~$!Q_2$ volgt ook $\eq/[b'][\Obj 0]$, een tegenspraak.
 
-Tweede mogelijkheid: voor een bepaalde $c$ geldt $\eq[a][c']$. Na
-invullen krijgen we $\eq[(b' + c')][\Obj 0]$. Axioma~$!Q_5$ maakt
-daarvan $\eq[(b' + c)'][\Obj 0]$. Dit is opnieuw in strijd met
-axioma~$Q_2$.
+Geval 2: voor een zekere $c$ geldt $\eq[a][c']$. Dan geldt
+$\eq[(b' + c')][\Obj 0]$. Volgens axioma~$!Q_5$ geldt
+$\eq[(b' + c)'][\Obj 0]$, opnieuw in tegenspraak met axioma~$Q_2$.
 \end{proof}
 
 \begin{lem}
@@ -117,39 +107,36 @@ Voor ieder natuurlijk getal~$n$ geldt
 \end{lem}
 
 \begin{proof}
-We gebruiken inductie naar~$n$. In het basisgeval is $n = 0$. We moeten
-dan laten zien dat $a < \num 1 \lif \eq[a][\Obj 0]$ voor een
-willekeurige~$a$. Neem dus aan dat $a < \num 1$.
-Volgens het axioma dat $<$ definieert, geldt
-$\lexists[y][\eq[(y'+a)][\Obj 0']]$, want
-$\num 1 \ident \Obj 0'$.
+We gebruiken inductie naar~$n$. Beschouw eerst het basisgeval $n = 0$.
+We moeten dan $a < \num 1 \lif \eq[a][\Obj 0]$ aantonen voor een
+willekeurige~$a$. Stel dat $a < \num 1$.
+Volgens het definiërende axioma voor $<$ geldt dan
+$\lexists[y][\eq[(y'+a)][\Obj 0']]$ (want
+$\num 1 \ident \Obj 0'$).
 
-Laat $b$ een waarde zijn die aan die bestaansuitspraak voldoet. Dan
-hebben we $\eq[(b'+a)][\Obj 0']$. We moeten
-$\eq[a][\Obj 0]$ afleiden. Axioma~$!Q_3$ geeft twee mogelijkheden:
-$\eq[a][\Obj 0]$, of er is een $c$ waarvoor $\eq[a][c']$. Bij de eerste
-mogelijkheid zijn we klaar. Neem daarom de tweede en stel
-$\eq[a][c']$. Dan volgt $\eq[(b' + c')][\Obj 0']$. Axioma~$!Q_5$ van
-$\Th{Q}$ geeft $\eq[(b'+c)'][\Obj 0']$. Axioma~$!Q_1$ haalt daarna aan
-beide kanten de opvolger weg en geeft $\eq[(b' + c)][\Obj 0]$. Volgens
-axioma~$!Q_8$ zegt dit dat $c < \Obj 0$. Het vorige lemma,
-\olref{lem:less-zero}, zegt juist dat dit niet kan.
+Stel dat $b$ deze eigenschap heeft, dus dat
+$\eq[(b'+a)][\Obj 0']$. We moeten $\eq[a][\Obj 0]$ aantonen. Volgens
+axioma~$!Q_3$ geldt ofwel $\eq[a][\Obj 0]$, ofwel is er een $c$ waarvoor
+$\eq[a][c']$. In het eerste geval valt niets meer te bewijzen. Stel dus
+dat $\eq[a][c']$. Dan geldt $\eq[(b' + c')][\Obj 0']$. Volgens
+axioma~$!Q_5$ van $\Th{Q}$ geldt $\eq[(b'+c)'][\Obj 0']$. Volgens
+axioma~$!Q_1$ geldt $\eq[(b' + c)][\Obj 0]$. Met axioma~$!Q_8$ betekent
+dit dat $c < \Obj 0$, in tegenspraak met \olref{lem:less-zero}.
 
-Nu de inductiestap. We bewijzen het geval voor $n+1$ en nemen daarbij
-aan dat het geval voor~$n$ al bewezen is. Stel dat $a < \num {n+2}$. Axioma
-$!Q_3$ geeft opnieuw twee mogelijkheden: $\eq[a][\Obj 0]$, of er is
-een $b$ waarvoor $\eq[a][b']$. In de eerste mogelijkheid volgt
-$\eq[a][\Obj 0] \lor \dots \lor \eq[a][\num{n+1}]$ meteen. Neem dus
-de tweede mogelijkheid. Dan geldt $b' < \num {n+2}$, oftewel
-$b' < \num{n+1}'$. Axioma~$!Q_8$ geeft een $c$ waarvoor
-$\eq[(c'+b')][\num{n+1}']$. Met axioma $!Q_5$ volgt
-$\eq[(c'+b)'][\num{n+1}']$. Met axioma~$!Q_1$ halen we de opvolgers weg
-en krijgen we $\eq[(c'+b)][\num{n+1}]$. Dan geldt
-$b < \num{n+1}$ volgens axioma~$!Q_8$. De inductiehypothese geeft nu
-$\eq[b][\Obj 0] \lor \dots \lor \eq[b][\num{n}]$. Als we in elk deel
-van die of-uitspraak een opvolger nemen, krijgen we
-$\eq[b'][\Obj 0'] \lor \dots \lor \eq[b'][\num{n}']$. Daaruit volgt
-tenslotte $\eq[a][\num{1}] \lor \dots \lor \eq[a][\num{n+1}]$, omdat
+Nu de inductiestap. We bewijzen het geval voor $n+1$ onder de aanname
+van het geval voor~$n$. Stel dus dat $a < \num {n+2}$. Met $!Q_3$
+onderscheiden we opnieuw twee gevallen: $\eq[a][\Obj 0]$ en, voor een
+zekere $b$, $\eq[a][b']$. In het eerste geval volgt
+$\eq[a][\Obj 0] \lor \dots \lor \eq[a][\num{n+1}]$ onmiddellijk. In
+het tweede geval geldt $b' < \num {n+2}$, dus
+$b' < \num{n+1}'$. Volgens axioma~$!Q_8$ is er een $c$ waarvoor
+$\eq[(c'+b')][\num{n+1}']$. Volgens axioma $!Q_5$ geldt
+$\eq[(c'+b)'][\num{n+1}']$. Volgens axioma~$!Q_1$ geldt
+$\eq[(c'+b)][\num{n+1}]$, en dus $b < \num{n+1}$ volgens
+axioma~$!Q_8$. Volgens de inductiehypothese geldt
+$\eq[b][\Obj 0] \lor \dots \lor \eq[b][\num{n}]$. Daaruit volgt met
+logica $\eq[b'][\Obj 0'] \lor \dots \lor \eq[b'][\num{n}']$, en dus
+$\eq[a][\num{1}] \lor \dots \lor \eq[a][\num{n+1}]$ omdat
 $\eq[a][b']$.
 \end{proof}
 
@@ -162,71 +149,68 @@ $\eq[a][b']$.
 \end{lem}
 
 \begin{proof}
-We bewijzen ook dit met inductie naar~$m$. Begin met $m=0$. Er geldt
+We gebruiken inductie naar~$m$. Beschouw eerst het geval $m=0$.
+Er geldt
 $\Th{Q} \Proves \lforall[y][(\eq[y][\Obj 0] \lor \lexists[z][\eq[y][z']])]$
-volgens~$!Q_3$.
-Neem een willekeurige~$a$. Dan is ofwel $\eq[a][\Obj 0]$, of er is een
-$b$ waarvoor $\eq[a][b']$. In de eerste mogelijkheid geldt meteen
-$(a < \Obj 0 \lor \Obj 0 < a) \lor \eq[a][\Obj 0]$. Neem nu de tweede
-mogelijkheid, $\eq[a][b']$. Dan geldt
-$\eq[(b' + \Obj 0)][(a + \Obj 0)]$ volgens de regels voor~$\eq$.
-Volgens $!Q_4$ geldt
-$\eq[(a + \Obj 0)][a]$. Samen geven deze twee gelijkheden
-$\eq[(b' + \Obj 0)][a]$, en dus
+volgens~$!Q_3$. Zij $a$ willekeurig. Dan geldt ofwel
+$\eq[a][\Obj 0]$, ofwel is er een~$b$ waarvoor $\eq[a][b']$. In het eerste geval geldt ook
+$(a < \Obj 0 \lor \Obj 0 < a) \lor \eq[a][\Obj 0]$. Als daarentegen
+$\eq[a][b']$, dan geldt $\eq[(b' + \Obj 0)][(a + \Obj 0)]$ volgens de
+logica van~$\eq$. Volgens $!Q_4$ geldt
+$\eq[(a + \Obj 0)][a]$, zodat $\eq[(b' + \Obj 0)][a]$ en bijgevolg
 $\lexists[z][\eq[(z' + \Obj 0)][a]]$. Volgens de definitie van $<$ in
-$!Q_8$ betekent dit $\Obj 0 < a$. Als $\Obj 0 < a$, dan volgt ook
+$!Q_8$ geldt dus $\Obj 0 < a$. Als $\Obj 0 < a$, geldt ook
 $(\Obj 0 < a \lor a < \Obj 0) \lor \eq[a][\Obj 0]$.
 
-Voor de inductiestap gebruiken we de volgende inductiehypothese.
+Stel nu dat
 \begin{align*}
   \Th{Q} & \Proves \lforall[y][((y < \num{m} \lor \num{m} < y) \lor
     \eq[y][\num{m}])]
-  \intertext{We willen bewijzen dat}
+  \intertext{en dat we willen aantonen dat}
   \Th{Q} & \Proves \lforall[y][((y < \num{m+1} \lor \num{m+1} < y) \lor
     \eq[y][\num{m+1}])]
 \end{align*}
-Neem een willekeurige~$a$. Volgens $!Q_3$ is ofwel
-$\eq[a][\Obj 0]$, of er is een $b$ waarvoor $\eq[a][b']$. In de eerste
-mogelijkheid geldt $\eq[\num{m}' + a][\num{m+1}]$ volgens $!Q_4$, en
+Zij $a$ willekeurig. Volgens $!Q_3$ geldt ofwel
+$\eq[a][\Obj 0]$, ofwel is er een~$b$ waarvoor $\eq[a][b']$. In het
+eerste geval geldt $\eq[\num{m}' + a][\num{m+1}]$ volgens $!Q_4$, en
 dus $a < \num{m+1}$ volgens $!Q_8$.
 
-Neem nu de tweede mogelijkheid, $\eq[a][b']$. De inductiehypothese
-geeft drie mogelijkheden voor b:
+Beschouw nu het tweede geval, $\eq[a][b']$. Volgens de
+inductiehypothese geldt
 $(b < \num{m} \lor \num{m} < b) \lor \eq[b][\num{m}]$.
 
-Eerste mogelijkheid: $b < \num{m}$. Volgens $!Q_8$ zegt dit precies
-dat $\lexists[z][\eq[(z' + b)][\num{m}]]$. Laat $c$ een waarde zijn die
-hieraan voldoet. Uit $\eq[(c' + b)][\num{m}]$ volgt na het nemen van
-opvolgers $\eq[(c' + b)'][\num{m}']$. Volgens $!Q_5$ geldt
+De eerste disjunct $b < \num{m}$ is volgens $!Q_8$ equivalent met
+$\lexists[z][\eq[(z' + b)][\num{m}]]$. Stel dat $c$ deze eigenschap
+heeft. Uit $\eq[(c' + b)][\num{m}]$ volgt ook
+$\eq[(c' + b)'][\num{m}']$. Volgens $!Q_5$ geldt
 $\eq[(c' + b)'][(c' + b')]$. Dus geldt
-$\eq[(c' + b')][\num{m}']$. Zo krijgen we
-$\lexists[u][\eq[(u' + b')][\num{m+1}]]$ door de bestaanskwantor in te
-voeren met $c$ als getuige; hierbij gebruiken we dat
-$\num{m}' \ident \num{m+1}$. Dit zegt: uit $b < \num{m}$ volgt
-$b' < \num{m+1}$. Omdat a gelijk is aan die opvolger, volgt
+$\eq[(c' + b')][\num{m}']$. We krijgen
+$\lexists[u][\eq[(u' + b')][\num{m+1}]]$ door existentiële introductie
+met $c$ als getuige, waarbij
+we gebruiken dat $\num{m}' \ident \num{m+1}$. Dus volgt uit
+$b < \num{m}$ dat $b' < \num{m+1}$ en daarmee dat
 $a < \num{m+1}$.
 
-Tweede mogelijkheid: $\num{m} < b$. Dit betekent
-$\lexists[z][\eq[(z' + \num{m})][b]]$. Laat $c$ zo'n~$z$ zijn, dus
-$\eq[(c' + \num{m})][b]$. Na het nemen van opvolgers krijgen we
-$\eq[(c' + \num{m})'][b']$. Volgens $!Q_5$ is dit
+Stel nu dat $\num{m} < b$, dus
+$\lexists[z][\eq[(z' + \num{m})][b]]$. Stel dat $c$ zo'n~$z$ is, dus
+dat $\eq[(c' + \num{m})][b]$. Uit de logica volgt
+$\eq[(c' + \num{m})'][b']$. Volgens $!Q_5$ geldt
 $\eq[(c' + \num{m}')][b']$. Omdat $\eq[a][b']$ en
-$\num{m}' \ident \num{m+1}$, volgt
-$\eq[(c' + \num{m+1})][a]$. Axioma~$!Q_8$ zegt dan dat
+$\num{m}' \ident \num{m+1}$, geldt
+$\eq[(c' + \num{m+1})][a]$. Volgens $!Q_8$ is
 $\num{m+1} < a$.
 
-Derde mogelijkheid: $\eq[b][\num{m}]$. Dan volgt door aan beide kanten
-een opvolger te nemen $\eq[b'][\num{m}']$, en dus
-$\eq[a][\num{m+1}]$.
+Neem ten slotte aan dat $\eq[b][\num{m}]$. Dan volgt met logica
+$\eq[b'][\num{m}']$, en dus $\eq[a][\num{m+1}]$.
 
-De drie mogelijkheden voor~$m$ en~$b$ leveren zo precies de drie
-benodigde mogelijkheden voor~$m+1$ en~$a$ op.
+Uit iedere disjunct van het geval voor~$m$ en~$b$ verkrijgen we dus de
+overeenkomstige disjunct voor~$m+1$ en~$a$.
 \end{proof}
 
 \begin{prop}
 \ollabel{prop:rep-minimization}
-Stel dat $!A_g(x, z, y)$ de functie $g(x, z)$ in~$\Th{Q}$
-representeert. Dan representeert de formule
+Als $!A_g(x, z, y)$ de functie $g(x, z)$ in~$\Th{Q}$ representeert, dan
+representeert
 \[
 !A_f(z,y) \ident !A_g(y, z, \Obj 0) \land \lforall[w][(w < y \lif \lnot
   !A_g(w, z, \Obj 0))]
@@ -235,54 +219,48 @@ de functie $f(z) = \umin{x}{[g(x, z) = 0]}$.
 \end{prop}
 
 \begin{proof}
-Een representerende formule moet eerst de juiste uitkomst geven. We
-laten daarom zien dat uit $f(n) = m$ volgt dat
-$\Th{Q} \Proves !A_f(\num n, \num m)$. Voluit moeten we dus dit
-bewijzen:
+Eerst tonen we aan dat uit $f(n) = m$ volgt dat
+$\Th{Q} \Proves !A_f(\num n, \num m)$, dat wil zeggen:
 \begin{align}
   \Th{Q} & \Proves !A_g(\num{m}, \num{n}, \Obj 0) \land \lforall[w][(w <
     \num{m} \lif \lnot !A_g(w, \num{n}, \Obj 0))]. \notag
-  \intertext{De formule $!A_g(x, z, y)$ representeert de functie $g(x, z)$.
-    Als $f(n) = m$, dan is $g(m, n) = 0$. Daarom}
+  \intertext{Omdat $!A_g(x, z, y)$ de functie $g(x, z)$ representeert en
+    $g(m, n) = 0$ als $f(n) = m$, geldt}
 \Th{Q} & \Proves !A_g(\num{m}, \num{n}, \Obj 0). \notag
-\intertext{Verder betekent $f(n) = m$ dat voor iedere $k < m$ geldt
-    $g(k, n) \neq 0$. Daarom}
+\intertext{Als $f(n) = m$, dan geldt voor iedere $k < m$ dat
+    $g(k, n) \neq 0$. Dus}
 \Th{Q} & \Proves \lnot !A_g(\num{k}, \num{n}, \Obj 0). \notag
-\intertext{We moeten deze afzonderlijke uitspraken nog samenbrengen tot één
-    uitspraak over alle eerdere waarden. Dat geeft}
+\intertext{Daaruit volgt}
 \Th{Q} & \Proves \lforall[w][(w < \num{m} \lif \lnot
   !A_g(w, \num{n}, \Obj 0))]. \ollabel{rep-less}
 \end{align}
-Als $m = 0$, volgt de laatste regel uit \olref{lem:less-zero}: er zijn
-dan helemaal geen eerdere waarden. In alle andere gevallen volgt zij
-uit \olref{lem:less-nsucc}, dat elke eerdere waarde opsomt.
+met \olref{lem:less-zero} als $m = 0$ en anders met
+\olref{lem:less-nsucc}.
 
-Nu bewijzen we de tweede eis: de formule mag geen andere uitkomst
-toestaan. Als $f(n) = m$, moeten we laten zien dat
+Nu tonen we aan dat uit $f(n) = m$ volgt dat
 $\Th{Q} \Proves \lforall[y][(!A_f(\num{n}, y) \lif \eq[y][\num{m}])]$.
-We schrijven niet iedere formele afleidingsregel uit, maar geven wel de
-hele redeneerlijn.
+Ook dit argument schetsen we informeel; de formalisering laten we aan
+de lezer over.
 
-Stel dat $!A_f(\num{n}, b)$. De definitie van de formule geeft dan twee
-feiten: (a) $!A_g(b, \num{n}, \Obj 0)$ en (b)
-$\lforall[w][(w < b \lif \lnot !A_g(w, \num{n}, \Obj 0))]$. \Olref{lem:trichotomy}
-geeft
-$(b < \num{m} \lor \num{m} < b) \lor \eq[b][\num{m}]$. We sluiten de
-eerste twee mogelijkheden uit. Dan blijft alleen de vereiste
-gelijkheid over. Zowel $b < \num{m}$ als $\num{m} < b$ leidt namelijk
-tot een tegenspraak.
+Stel dat $!A_f(\num{n}, b)$. Hieruit volgen (a)
+$!A_g(b, \num{n}, \Obj 0)$ en (b)
+$\lforall[w][(w < b \lif \lnot !A_g(w, \num{n}, \Obj 0))]$. Volgens
+\olref{lem:trichotomy} geldt
+$(b < \num{m} \lor \num{m} < b) \lor \eq[b][\num{m}]$. We tonen aan
+dat zowel $b < \num{m}$ als $\num{m} < b$ tot een tegenspraak leidt.
 
-Neem eerst $\num{m} < b$. Uit feit~(b) volgt dan
+Als $\num{m} < b$, volgt uit~(b)
 $\lnot !A_g(\num{m}, \num{n}, \Obj 0)$. Maar $m = f(n)$, dus
-$g(m, n) = 0$. De theorie bewijst daarom juist
-$\Th{Q} \Proves !A_g(\num{m}, \num{n}, \Obj 0)$, want $!A_g$
-representeert de functie~$g$. De
-twee uitspraken spreken elkaar tegen.
+$g(m, n) = 0$. Dan geldt
+$\Th{Q} \Proves !A_g(\num{m}, \num{n}, \Obj 0)$ omdat $!A_g$ de
+functie~$g$ representeert. Dit is een
+tegenspraak.
 
-Neem nu $b < \num{m}$. Uit \olref{rep-less} hebben we al
+Stel nu dat $b < \num{m}$. Volgens \olref{rep-less} geldt
 $\Th{Q} \Proves \lforall[w][(w < \num{m} \lif \lnot
-  !A_g(w, \num{n}, \Obj 0))]$. Als we daarin b nemen, volgt
-$\lnot !A_g(b, \num{n}, \Obj 0)$. Dat spreekt feit~(a) tegen.
+  !A_g(w, \num{n}, \Obj 0))]$, zodat
+$\lnot !A_g(b, \num{n}, \Obj 0)$ volgt. Ook dit is in tegenspraak
+met~(a).
 \end{proof}
 
 \end{document}

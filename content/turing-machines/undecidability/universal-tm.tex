@@ -6,140 +6,139 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{tur}{und}{uni}
-\olsection{Eén turingmachine die andere turingmachines nadoet}
+\olfileid[nl]{tur}{und}{uni}
+\olsection{Universele turingmachines}
 
-In \olref[enu]{sec} zagen we dat je iedere turingmachine met een
-eindige rij gehele getallen kunt beschrijven. In die rij staan codes
-voor de toestanden, het alfabet, de begintoestand en de instructies van
-de machine. De verzameling van al deze beschrijvingen is
-!!{enumerable}: je kunt ze allemaal in één lijst zetten. Zij is zelfs
-!!{denumerable}: de lijst is oneindig, maar alle beschrijvingen passen
-erin. Daarom bestaat er een !!{surjective}s functie van~$\Nat$ op de
-beschrijvingen. Dat betekent dat ieder natuurlijk getal naar een
-beschrijving gaat en dat iedere beschrijving minstens één keer wordt
-bereikt. Zo'n !!{surjective}s functie kun je bijvoorbeeld met Cantors
-zigzagmethode maken. Daarmee kunnen we alle beschrijvingen van
-turingmachines opsommen. We kiezen nu één vaste opsomming. Daarna
-kunnen we spreken over turingmachine nummer~$1$, nummer~$2$, \dots,
-nummer~$e$. Zo'n nummer heet een \emph{index}.
+In \olref[enu]{sec} hebben we besproken hoe iedere turingmachine door
+een eindige rij gehele getallen kan worden beschreven. Deze rij
+codeert de toestanden, het alfabet, de begintoestand en de instructies
+van de turingmachine. We merkten ook op dat de verzameling van al deze
+beschrijvingen !!{enumerable} is. Omdat de verzameling van zulke
+beschrijvingen !!{denumerable} is, bestaat er een !!{surjective}s
+functie van~$\Nat$ op deze beschrijvingen. Zo'n !!{surjective}s functie
+kan bijvoorbeeld met Cantors zigzagmethode worden verkregen. Zij geeft
+ons een manier om alle beschrijvingen van turingmachines op te sommen.
+Zodra we één zo'n opsomming vastleggen, kunnen we spreken over
+turingmachine nummer~$1$, nummer~$2$, \dots, nummer~$e$. Deze nummers
+heten \emph{indices}.
 
 \begin{defn}
-Staat $M$ in onze vaste lijst bij nummer~$e$, dan noemen we $e$ een
-\emph{index} van~$M$. We schrijven $M_e$ voor turingmachine
+Als $M$ in onze vaste opsomming turingmachine nummer~$e$ is, noemen we
+$e$ een \emph{index} van~$M$. We schrijven $M_e$ voor turingmachine
 nummer~$e$.
 \end{defn}
 
-Eén machine kan meer dan één index hebben. Je kunt de instructies van
-dezelfde machine~$M$ bijvoorbeeld in verschillende volgordes opsommen.
-Zo krijg je verschillende beschrijvingen en dus verschillende indices.
+Een machine kan meer dan één index hebben. Twee beschrijvingen van~$M$
+kunnen bijvoorbeeld verschillen in de volgorde waarin de instructies
+worden opgesomd; die verschillende beschrijvingen hebben dan
+verschillende indices.
 
-We kunnen de lijst zo kiezen dat je in beide richtingen echt kunt
-rekenen. Uit een index kun je de beschrijving van~$M$ berekenen. Uit
-een beschrijving van een machine~$M$ kun je ook een index berekenen.
-Volgens de these van Church en Turing bestaat er dan een turingmachine
-die bij index~$e$ de beschrijving van de bijbehorende machine terugvindt.
-Zij schrijft die beschrijving als uitvoer op haar band. De beschrijving
-is een rij blokken van~$\TMstroke$'s. Ieder blok stelt één positief
-geheel getal uit de beschrijving van~$M_e$ voor.
+Van belang is dat we de beschrijvingen van turingmachines zo kunnen
+opsommen dat we de beschrijving van~$M$ effectief uit haar index kunnen
+berekenen en omgekeerd een index van een machine~$M$ effectief uit
+haar beschrijving kunnen berekenen. Volgens de Church--Turing-these
+bestaat er dan een turingmachine die de beschrijving van de
+turingmachine met index~$e$ reconstrueert en die beschrijving als
+uitvoer op haar band schrijft. Deze beschrijving bestaat uit een rij
+blokken van~$\TMstroke$'s, die de positieve gehele getallen in de
+beschrijvende rij van~$M_e$ voorstellen.
 
-Nu kunnen we twee vragen stellen. Welke functies met indices als invoer
-kan een turingmachine zelf berekenen? En bij welke eigenschappen van
-een index kan een turingmachine altijd bepalen of die eigenschap geldt?
-Neem als voorbeeld de functie die bij een index~$e$ het aantal
-toestanden van de machine met index~$e$ geeft. Een
-turingmachine kan deze functie berekenen. Zij begint met één blok van
-$e$~$\TMstroke$'s op haar band en zet de code $e$ eerst om in de
-bijbehorende beschrijving. Die beschrijving staat daarna als een rij
-blokken van~$\TMstroke$'s op de band. Het eerste !!{element} van de rij
-geeft het aantal toestanden. De machine wist daarom alle andere blokken
-en stopt met alleen het eerste blok van $\TMstroke$'s op haar band.
+Dit roept de volgende vragen op. Welke functies van indices van
+turingmachines zijn zelf met een turingmachine berekenbaar? Welke
+eigenschappen van zulke indices zijn met een turingmachine beslisbaar?
+Een voorbeeld is de functie die een index~$e$ afbeeldt op het aantal
+toestanden van de turingmachine met index~$e$. Deze functie is met een
+turingmachine berekenbaar. Zo'n machine doet het volgende. Zij begint
+met één blok van $e$~$\TMstroke$'s op haar band en decodeert eerst $e$
+tot de bijbehorende beschrijving. De beschrijving staat dan als een rij
+blokken van~$\TMstroke$'s op de band. Het eerste !!{element} van deze
+rij is het aantal toestanden. De machine hoeft daarom alleen alles
+behalve het eerste blok van $\TMstroke$'s te wissen en vervolgens te
+stoppen.
 
-Nu volgt een opvallend resultaat:
+Een opmerkelijk resultaat luidt als volgt:
 
 \begin{thm}\ollabel{thm:universal-tm} Er bestaat een \emph{universele
-  turingmachine}~$U$. Bij invoer $\tuple{e,n}$ geldt:
+  turingmachine}~$U$ die bij invoer $\tuple{e,n}$
   \begin{enumerate}
-    \item zij precies stopt wanneer $M_e$ op invoer~$n$ stopt, en
-    \item als $M_e$ met uitvoer $m$ stopt, $U$ dat ook doet.
+    \item dan en slechts dan stopt als $M_e$ op invoer~$n$ stopt, en
+    \item als $M_e$ met uitvoer $m$ stopt, ook $U$ met die uitvoer stopt.
   \end{enumerate}
-  De machine~$U$ berekent dus de functie
-  $f\colon \Nat \times \Nat \pto \Nat$. Daarbij is $f(e,n) = m$ als
-  $M_e$ op invoer~$n$ stopt met uitvoer~$m$. In alle andere gevallen
-  is de functie ongedefinieerd.
+  $U$ berekent dus de functie $f\colon \Nat \times \Nat \pto \Nat$
+  die wordt gegeven door $f(e,n) = m$ als $M_e$ op invoer~$n$ met
+  uitvoer~$m$ stopt en die anders ongedefinieerd is.
 \end{thm}
 
 \begin{proof}
-  De machine~$U$ helemaal uitwerken is in de praktijk bijna onmogelijk:
-  zij is bijzonder ingewikkeld. We kunnen wel in grote lijnen zeggen
-  wat zij doet. Daarna gebruiken we de these van Church en Turing. Bij
-  het begin staat op de band van~$U$ eerst een blok van $e$
-  $\TMstroke$'s en daarna een blok van $n$~$\TMstroke$'s. De machine
-  zet de index~$e$ om in een beschrijving en schrijft die rechts van de
-  invoer~$n$. Zo ontstaat een lijst getallen. Elk getal staat als een
-  blok van $\TMstroke$'s op de band en tussen twee blokken staat
-  een~$\TMblank$. De lijst beschrijft de instructies van machine~$M_e$.
-  Vervolgens schrijft $U$ het nummer van de begintoestand van~$M_e$ en
-  het getal~$1$ rechts van de beschrijving van~$M_e$. Ook die getallen
-  schrijft zij unair, dus als blokken van $\TMstroke$'s.
-  Daarna kopieert zij de invoer, het blok van $n$~$\TMstroke$'s, naar
-  rechts. Voor iedere $\TMstroke$ in de invoer schrijft zij een blok
-  van drie $\TMstroke$'s. Het symbool $\TMstroke$ heeft code~$3$.
-  Het getal $1$ is de code van~$\TMendtape$ en $2$ is de code
-  van~$\TMblank$. De gekopieerde bandinhoud bestaat dus uit
-  blokken die door $\TMblank$-symbolen van elkaar zijn gescheiden. Aan
-  het linkeruiteinde daarvan schrijft $U$ één~$\TMstroke$. Dat is de
-  code van~$\TMendtape$.
+  Het is praktisch onmogelijk om~$U$ daadwerkelijk te construeren,
+  want zij is uiterst ingewikkeld. We kunnen haar werking echter in
+  hoofdlijnen beschrijven en vervolgens een beroep doen op de
+  Church--Turing-these. Bij aanvang bevat de band van~$U$ een blok van
+  $e$ $\TMstroke$'s, gevolgd door een blok van $n$~$\TMstroke$'s.
+  Eerst ``decodeert'' zij de index~$e$ rechts van de invoer~$n$. Dit
+  levert een lijst getallen op---blokken van $\TMstroke$'s die door
+  $\TMblank$'s zijn gescheiden---waarin de instructies van machine~$M_e$
+  zijn beschreven. $U$ schrijft vervolgens het nummer van de
+  begintoestand van~$M_e$ en het getal~$1$ op de band rechts van de
+  beschrijving van~$M_e$.
+  Ook deze getallen worden unair weergegeven als blokken van
+  $\TMstroke$'s. Daarna kopieert zij de invoer, het blok van
+  $n$~$\TMstroke$'s, naar rechts. Daarbij vervangt zij iedere $\TMstroke$
+  door een blok van drie $\TMstroke$'s. Het symbool $\TMstroke$ heeft
+  immers nummer~$3$, terwijl $1$ het nummer van~$\TMendtape$ is en $2$
+  het nummer van~$\TMblank$. Aan het linkeruiteinde van deze rij
+  blokken, die door $\TMblank$-symbolen op de band van~$U$ zijn
+  gescheiden, schrijft zij één~$\TMstroke$: de code van~$\TMendtape$.
 
-  Op de band van~$U$ staan nu vijf onderdelen. Eerst staan er de
-  index~$e$ en het getal~$n$. Daarna volgt de code van de begintoestand.
-  Dat is voortaan de ``huidige toestand''. Vervolgens komt het getal
-  van de eerste koppositie~$1$. Dat is voortaan de ``huidige
-  koppositie''. Ten slotte staat er de begininhoud van de nagebootste
-  ``band''. Die inhoud is
-  een rij blokken van~$\TMstroke$'s. Ieder blok is het codenummer van
-  een symbool van~$M_e$, dus van één van de nagebootste ``symbolen''.
-  Tussen de blokken staan $\TMblank$'s.
+  De band van~$U$ bevat nu de index~$e$, het getal~$n$, het codenummer
+  van de begintoestand (de ``huidige toestand''), het nummer van de
+  aanvankelijke koppositie~$1$ (de ``huidige koppositie'') en de
+  begininhoud van de ``band''. Die laatste inhoud is een rij blokken
+  van~$\TMstroke$'s die de codenummers van de symbolen van~$M_e$
+  voorstellen, dus de ``symbolen''. De blokken worden door
+  $\TMblank$'s gescheiden.
 
-  Nu simuleert de machine stap voor stap wat $M_e$ bij invoer~$n$ zou doen:
+  Zij simuleert nu met de volgende stappen wat $M_e$ bij invoer~$n$
+  zou doen:
   \begin{enumerate}
-    \item Zoek het getal~$k$ dat de ``huidige koppositie'' aangeeft.
-    Aan het begin is dat~$1$.
-    \item Ga naar het $k$-de blok op de nagebootste ``band'' en kijk
-    welk ``symbool'' daar staat.
+    \item Zoek het getal~$k$ dat de ``huidige koppositie'' aangeeft
+    (aanvankelijk is dat~$1$),
+    \item ga naar het $k$-de blok op de ``band'' en bepaal welk
+    ``symbool'' daar staat,
     \item\ollabel{find-inst}%
-    Zoek de instructie die hoort bij de huidige ``toestand'' en het
-    huidige ``symbool''.
-    \item Ga terug naar het $k$-de blok op de ``band''. Vervang het
-    ``symbool'' daar door de code van het symbool dat $M_e$ zou schrijven.
-    \item Ga naar de plek waar de huidige ``toestand'' staat. Vervang
-    dat getal door het nummer van de nieuwe toestand.
-    \item Ga naar de plek waar de ``koppositie'' staat. Wis daar
-    een~$\TMstroke$ als de instructie naar links gaat, of voeg een
-    $\TMstroke$ toe als de instructie naar rechts gaat.
-    \item Herhaal deze stappen.\footnote{Hier slaan we enkele lastige
-    details over. Als $U$ de teller voor de ``huidige koppositie''
-    verhoogt, kan zij bijvoorbeeld extra ruimte nodig hebben. Dan moet
-    zij de hele nagebootste ``band'' naar rechts verschuiven.}
+    zoek de instructie die bij de huidige ``toestand'' en het huidige
+    ``symbool'' hoort,
+    \item ga terug naar het $k$-de blok op de ``band'' en vervang het
+    ``symbool'' daar door het codenummer van het symbool dat $M_e$ zou
+    schrijven,
+    \item ga naar de plaats waar de huidige ``toestand'' wordt
+    bijgehouden en vervang het getal daar door het nummer van de nieuwe
+    toestand,
+    \item ga naar de plaats waar de ``koppositie'' wordt bijgehouden en
+    wis een~$\TMstroke$ of voeg een~$\TMstroke$ toe, naargelang de
+    instructie een beweging naar links of naar rechts voorschrijft.
+    \item Herhaal deze stappen.\footnote{We gaan hier aan enkele
+    subtiele moeilijkheden voorbij. $U$ heeft bijvoorbeeld mogelijk
+    extra ruimte nodig wanneer zij de teller voor de ``huidige
+    koppositie'' verhoogt. In dat geval moet zij de volledige ``band''
+    naar rechts verschuiven.}
   \end{enumerate}
-  Als $M_e$ bij invoer~$n$ nooit stopt, blijft $U$ haar stappen ook
-  eindeloos herhalen. Haar uitvoer is dan ongedefinieerd.
+  Als $M_e$ bij invoer~$n$ nooit stopt, stopt $U$ evenmin en is haar
+  uitvoer dus ongedefinieerd.
 
-  Stel dat de universele machine in stap~\olref{find-inst} geen passende
-  instructie vindt in de beschrijving van~$M_e$. Voor het huidige paar
-  ``toestand''/``symbool'' staat er dan geen instructie. Dat betekent
-  dat $M_e$ zou stoppen. Nu wist $U$ het deel van haar eigen band dat
-  links van de nagebootste ``band'' staat. Ieder blok van drie
-  $\TMstroke$'s op die ``band'' stelt één $\TMstroke$ op de band
-  van~$M_e$ voor. Voor ieder zo'n blok schrijft de universele machine
-  één $\TMstroke$ aan het linkeruiteinde van haar eigen band. Tegelijk wist zij de
-  nagebootste ``band'' stukje voor stukje. Als zij klaar is, bevat de
-  band van~$U$ één blok van~$\TMstroke$'s met lengte~$m$.
+  Als in stap~\olref{find-inst} blijkt dat de beschrijving van~$M_e$
+  geen instructie voor het huidige paar ``toestand''/``symbool'' bevat,
+  zou $M_e$ stoppen. In dat geval wist $U$ het deel van haar band links
+  van de ``band''. Voor ieder blok van drie~$\TMstroke$'s, dat een
+  $\TMstroke$ op de band van~$M_e$ voorstelt, schrijft zij een
+  $\TMstroke$ aan het linkeruiteinde van haar eigen band en wist zij de
+  ``band'' geleidelijk. Daarna bevat de band van~$U$ één blok van
+  $\TMstroke$'s met lengte~$m$.
   
-  Treft $U$ op de nagebootste ``band'' iets anders aan dan een blok van
-  drie~$\TMstroke$'s, dan stopt zij meteen. De band van~$U$ bevat dan
-  niet één enkel blok van~$\TMstroke$'s. De uitvoer is daarom geen
-  natuurlijk getal. In dit geval is $f(e,n)$ dus ongedefinieerd.
+  Als $U$ op de ``band'' iets anders aantreft dan een blok van drie
+  $\TMstroke$'s, stopt zij onmiddellijk. De band van~$U$ bevat dan geen
+  enkel blok van~$\TMstroke$'s, zodat haar uitvoer geen natuurlijk
+  getal is. In dit geval is $f(e,n)$ dus ongedefinieerd.
 \end{proof}
 
 \end{document}

@@ -6,95 +6,95 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{sol}{syn}{exp}
-\olsection{Wat de taal kan zeggen}
+\olfileid[nl]{sol}{syn}{exp}
+\olsection{Expressiviteit}
 
 \begin{explain}
-Met tweede-ordevariabelen kan de taal veel meer zeggen dan met alleen
-eerste-ordelogica. Een existentiële tweede-ordekwantor laat ons zeggen:
-er bestaat een functie of relatie met de gevraagde eigenschap. In de
-eerste-ordelogica kan dat alleen als de taal daarvoor al een apart,
-niet-logisch symbool heeft, dus !!a{function} of !!{predicate}. Een
-universele tweede-ordekwantor laat ons juist over alle mogelijkheden
-spreken. We kunnen dan een uitspraak doen over elke deelverzameling
-van en elke relatie op het !!{domain}. We kunnen ook spreken over elke
-functie die een vast aantal invoeren uit het !!{domain} neemt en een
-uitkomst in dat domein geeft. In de eerste-ordelogica kunnen we alleen
-spreken over de deelverzamelingen, relaties of functies die de
-niet-logische symbolen van de taal al aanwijzen. Er is nog een extra
-verschil. Ook in de beschrijving van de gevraagde eigenschap mogen we
-weer tweede-ordekwantoren gebruiken. Zo kunnen we relaties vastleggen
-die geen eerste-ordeformule kan vastleggen. We kunnen ook eigenschappen
-van het domein zeggen die de eerste-ordelogica niet kan zeggen.
+Kwantificatie over tweede-ordevariabelen vergroot de expressiviteit van
+de taal ten opzichte van de eerste-ordelogica enorm. Met existentiële
+tweede-ordekwantificatie kunnen we zeggen dat er functies of relaties
+met bepaalde eigenschappen bestaan. In de eerste-ordelogica kan dat
+alleen door daarvoor een niet-logisch symbool (dat wil zeggen
+!!a{function} of !!{predicate}) vast te leggen. Met universele
+tweede-ordekwantificatie kunnen we zeggen dat alle deelverzamelingen
+van en relaties op het !!{domain}, en alle functies van willekeurige
+ariteit op het !!{domain} met waarden daarin, een eigenschap hebben. In
+de eerste-ordelogica kunnen we alleen zeggen dat de deelverzamelingen,
+relaties of functies die aan een niet-logisch symbool van de taal zijn
+toegekend, een eigenschap hebben. Wanneer we zeggen dat zulke
+deelverzamelingen, relaties of functies bestaan of dat ze allemaal een
+eigenschap hebben, kunnen we bovendien in de beschrijving van die
+eigenschap zelf tweede-ordekwantificatie gebruiken. Daardoor kunnen we
+relaties definiëren die in de eerste-ordelogica niet definieerbaar zijn
+en eigenschappen van het domein uitdrukken die daarin niet
+uitdrukbaar zijn.
 \end{explain}
 
 \begin{defn}
-Neem !!a{structure}~$\Struct{M}$ voor een taal~$\Lang{L}$. Een
-relatie~$R \subseteq \Domain{M}^2$ is met~$\Lang{L}$
-\emph{definieerbaar}, oftewel met een formule vast te leggen, als er
-!!a{formula}~$!A_R(x, y)$ bestaat. Alleen de variabelen $x$ en~$y$
-mogen daarin vrij zijn. De formule moet precies de paren van de relatie
-aanwijzen: $R(a, b)$ geldt (dus $\tuple{a,b} \in R$) precies als
-$\Sat{M}{!A_R(x, y)}[s]$ bij $s(x) = a$ en $s(y) = b$.
+Als $\Struct{M}$ !!a{structure} voor een taal~$\Lang{L}$ is, heet een
+relatie~$R \subseteq \Domain{M}^2$ 
+\emph{definieerbaar} in~$\Lang{L}$ als er !!a{formula}~$!A_R(x, y)$
+bestaat waarin alleen de variabelen $x$ en~$y$ vrij zijn, zodanig dat
+$R(a, b)$ geldt (dat wil zeggen: $\tuple{a,b} \in R$) dan en slechts
+dan als $\Sat{M}{!A_R(x, y)}[s]$ voor $s(x) = a$ en $s(y) = b$.
 \end{defn}
 
 \begin{ex}
-In de eerste-ordelogica kunnen we de relatie ``gelijk zijn''
-$\Id{\Domain{M}}$ (dus $\Setabs{\tuple{a,a}}{a \in \Domain{M}}$)
-vastleggen met de formule $\eq[x][y]$. In de tweede-ordelogica kan het
-\emph{zonder~$\eq$}. Stel eerst dat $a$ en $b$ hetzelfde !!{element}
-van~$\Domain{M}$ zijn. Dan horen zij bij precies dezelfde
-deelverzamelingen van~$\Domain{M}$, want de !!{element}s bepalen een
-verzameling. Stel nu dat $a$ en $b$ verschillend zijn. Dan is er een
-deelverzameling die ze uit elkaar houdt: $a \in \{a\}$, maar
-$b \notin \{a\}$ als $a \neq b$. De woorden ``bij dezelfde
-deelverzamelingen van~$\Domain{M}$ horen'' geven dus een relatie die
-voor de !!{element}s $a$ en $b$ precies geldt als $a = b$. In de
-tweede-ordelogica kunnen we over alle deelverzamelingen van~$\Domain{M}$
-kwantificeren. Daarom legt de volgende !!{formula} de relatie
-$\Id{\Domain{M}}$ vast:
+In de eerste-ordelogica kunnen we de identiteitsrelatie
+$\Id{\Domain{M}}$ (dat wil zeggen:
+$\Setabs{\tuple{a,a}}{a \in \Domain{M}}$) definiëren met de formule
+$\eq[x][y]$. In de tweede-ordelogica kunnen we deze relatie
+\emph{zonder~$\eq$} definiëren. Als $a$ en $b$ hetzelfde !!{element}
+van~$\Domain{M}$ zijn, dan zijn zij namelijk !!{element}s van dezelfde
+deelverzamelingen van~$\Domain{M}$ (want verzamelingen worden door hun
+!!{element}s bepaald). Zijn $a$ en $b$ daarentegen verschillend, dan
+zijn zij geen !!{element}s van dezelfde deelverzamelingen: zo geldt
+$a \in \{a\}$, maar $b \notin \{a\}$ als $a \neq b$. De relatie
+``!!{element}s van dezelfde deelverzamelingen van~$\Domain{M}$ zijn''
+geldt dus voor $a$ en $b$ dan en slechts dan als $a = b$. Deze relatie
+is in de tweede-ordelogica uitdrukbaar, omdat we over alle
+deelverzamelingen van~$\Domain{M}$ kunnen kwantificeren. De volgende
+!!{formula} definieert bijgevolg $\Id{\Domain{M}}$:
 \[
 \lforall[X][(X(x) \liff X(y))]
 \]
 \end{ex}
 
 \begin{prob}
-Laat zien dat $\lforall[X][(X(x) \lif X(y))]$ hetzelfde doet. Let op:
-hier staat $\lif$ en niet~$\liff$. De formule definieert dus
-$\Id{\Domain{M}}$.
+Toon aan dat $\lforall[X][(X(x) \lif X(y))]$ (let op:
+$\lif$, niet~$\liff$!) de relatie $\Id{\Domain{M}}$ definieert.
 \end{prob}
 
 \begin{ex}
-Neem een tweeplaatsig !!{predicate}~$R$. Dan is $\Assign{R}{M}$ een
-tweeplaatsige relatie op~$\Domain{M}$. We gebruiken de letter $R$ hier
-voor twee dingen: voor het !!{predicate}~$R$ en voor de relatie
-$\Assign{R}{M}$ die erbij hoort. De \emph{transitieve afsluiting}
-$R^+$ van~$R$ bevat alle paren die via één of meer R-stappen verbonden
-zijn. Precies gezegd: zij geldt tussen $a$ en $b$ als er tussenschakels
-$c_1$, \dots, $c_k$ bestaan. Dan moeten $R(a,c_1)$, $R(c_1, c_2)$,
-\dots, $R(c_k,b)$ gelden. Ook $k = 0$ mag. Dan zijn er geen
-tussenschakels: als $R(a,b)$ geldt, dan geldt ook $R^+(a,b)$. Daarom
-is $R \subseteq R^+$. De relatie $R^+$ is precies de kleinste
-transitieve relatie die~$R$ bevat. Met tweede-ordelogica kunnen we
-zeggen dat $X$ transitief is en~$R$ bevat:
+Als $R$ een tweeplaatsig !!{predicate} is, dan is $\Assign{R}{M}$ een
+tweeplaatsige relatie op~$\Domain{M}$. Enigszins verwarrend gebruiken
+we $R$ zowel als het !!{predicate} voor~$R$ als voor de relatie
+$\Assign{R}{M}$ zelf. De \emph{transitieve afsluiting}~$R^+$ van~$R$
+is de relatie die tussen $a$ en $b$ geldt dan en slechts dan als er
+$c_1$, \dots, $c_k$ bestaan waarvoor $R(a,c_1)$, $R(c_1, c_2)$,
+\dots, $R(c_k,b)$ geldt. Dit omvat het geval $k = 0$: als $R(a,b)$
+geldt, dan geldt dus ook $R^+(a,b)$. Bijgevolg is $R \subseteq R^+$.
+In feite is $R^+$ de kleinste relatie die~$R$ bevat en transitief is.
+In de tweede-ordelogica kunnen we zeggen dat $X$ een transitieve
+relatie is die~$R$ bevat:
 \begin{multline*}
   !B_R(X) \ident \lforall[x][\lforall[y][(R(x,y) \lif X(x, y))]] \land {}\\
 \lforall[x][\lforall[y][\lforall[z][((X(x,y) \land X(y,z)) \lif X(x,
       z))]]].
 \end{multline*}
-Het eerste deel zegt $R \subseteq X$. Het tweede deel zegt dat $X$
-transitief is.
+De eerste conjunct zegt dat $R \subseteq X$ en de tweede dat
+$X$ transitief is.
 
-Nu moet $X$ ook de kleinste van zulke relaties zijn. Dat betekent: deze
-relatie zit in elke transitieve relatie die $R$ bevat. Daarmee kunnen we de
-transitieve afsluiting van~$R$ vastleggen met de !!{formula}
+Dat $X$ de kleinste dergelijke relatie is, betekent dat elke transitieve
+relatie die $R$ bevat, ook de gekozen relatie bevat. We kunnen de
+transitieve afsluiting van~$R$ dus definiëren met de !!{formula}
 \[
 R^+(X) \ident !B_R(X) \land \lforall[Y][(!B_R(Y) \lif
   \lforall[x][\lforall[y][(X(x, y) \lif Y(x,y))]])].
 \]
-De uitspraak $\Sat{M}{R^+(X)}[s]$ geldt precies als $s(X) = R^+$.
-De transitieve afsluiting van~$R$ is niet met eerste-ordelogica uit te
-drukken.
+Er geldt $\Sat{M}{R^+(X)}[s]$ dan en slechts dan als $s(X) = R^+$.
+De transitieve afsluiting van~$R$ kan niet in de eerste-ordelogica
+worden uitgedrukt.
 \end{ex}
 
 \end{document}

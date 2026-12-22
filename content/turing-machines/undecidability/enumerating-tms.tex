@@ -6,28 +6,26 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{tur}{und}{enu}
-\olsection{Alle turingmachines in één lijst zetten}
+\olfileid[nl]{tur}{und}{enu}
+\olsection{Turingmachines opsommen}
 
 \begin{explain}
-De verzameling van alle turingmachines is !!{enumerable}: we kunnen al
-die machines in één lijst zetten. Dat kan doordat je iedere
-turingmachine met eindig veel gegevens kunt beschrijven. Er zijn maar
-eindig veel toestanden en maar eindig veel symbolen in het
-bandalfabet. De transitiefunctie hoeft niet bij ieder argument een
-uitkomst te hebben en is dus een partiële functie van
-$Q \times \Sigma$ naar
-$Q \times \Sigma \times \{\TMleft, \TMright, \TMstay\}$. Om deze
-functie vast te leggen, hoeven we alleen haar waarden te noemen bij de
-eindig vele paren waarvoor zij wel is gedefinieerd.
+We kunnen aantonen dat de verzameling van alle turingmachines
+!!{enumerable} is. Dit volgt uit het feit dat iedere turingmachine een
+eindige beschrijving heeft. De verzameling toestanden en het
+bandalfabet zijn eindig. De transitiefunctie is een partiële functie
+van $Q \times \Sigma$ naar
+$Q \times \Sigma \times \{\TMleft, \TMright, \TMstay\}$. Ook deze
+functie kan dus worden vastgelegd door haar waarden op te sommen voor
+de eindig vele argumentparen waarvoor zij is gedefinieerd.
 
-Toch zit er een moeilijkheid in deze redenering. De definitie zegt niet
-welke voorwerpen de !!{element}s van de verzameling toestanden en het
-bandalfabet mogen zijn. Voor ieder reëel getal bestaat er daarom
-formeel een turingmachine die dat getal als toestand gebruikt. Maar het
-\emph{gedrag} van de machine verandert niet als we andere namen of
-voorwerpen voor haar toestanden en bandsymbolen gebruiken. Kijk naar de
-twee turingmachines in \olref{fig:variants}.
+Dit is op zichzelf juist, maar er is een subtiel probleem. De definitie
+van een turingmachine stelt geen beperkingen aan de !!{element}s van de
+verzameling toestanden of het bandalfabet. Technisch gezien bestaat er
+dus bijvoorbeeld voor ieder reëel getal een turingmachine die dat getal
+als toestand gebruikt. Het \emph{gedrag} van een turingmachine hangt
+echter niet af van de objecten die als toestanden en bandsymbolen
+dienen. Beschouw de twee turingmachines in \olref{fig:variants}.
 \begin{figure}
 \begin{center}
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
@@ -53,25 +51,25 @@ twee turingmachines in \olref{fig:variants}.
 edge [bend left] node {\TMtrans{A}{A}{\TMright}} (A);
 \end{tikzpicture}
 \end{center}
-\caption{Twee versies van de \emph{Even}-machine}
+\caption{Varianten van de \emph{Even}-machine}
 \ollabel{fig:variants}
 \end{figure}
-De twee diagrammen horen bij twee machines. Machine~$M$ heeft het
+Deze twee diagrammen beschrijven twee machines. Machine~$M$ heeft het
 bandalfabet $\Sigma = \{\TMendtape,\TMblank,\TMstroke\}$ en de
-toestanden $\{q_0,q_1\}$. Machine~$M'$ heeft het alfabet
-$\Sigma' = \{\TMendtape,\TMblank,A\}$ en de toestanden $\{s,h\}$. Hun
-instructies zijn verder hetzelfde. Machine~$M$ stopt bij een rij van
-$n$ keer $\TMstroke$ precies wanneer $n$ even is. Machine~$M'$ stopt
-bij een rij van $n$ keer $A$ precies wanneer $n$ even is. We hebben
-alleen de namen veranderd: $\TMstroke$ werd~$A$, $q_0$ werd~$s$ en
-$q_1$ werd~$h$.
-Dit werkt bij iedere turingmachine. We mogen twee machines als dezelfde
-machine zien als je de ene krijgt door de symbolen en toestanden van de
-andere te hernoemen. We kunnen daarom positieve gehele getallen als
-vaste namen gebruiken. We noemen $\sigma_0$ dan~$1$, $\sigma_1$
-dan~$2$, enzovoort. Ook noemen we $\TMendtape$ voortaan~$1$,
-$\TMblank$ voortaan~$2$, enzovoort. De \emph{Even}-machine krijgt dan
-het diagram in \olref{fig:standard-even}.
+verzameling toestanden $\{q_0,q_1\}$; machine~$M'$ heeft het alfabet
+$\Sigma' = \{\TMendtape,\TMblank,A\}$ en de toestanden $\{s,h\}$. Voor
+het overige zijn hun instructies gelijk: $M$ stopt bij een rij van $n$
+keer $\TMstroke$ dan en slechts dan als $n$ even is, en $M'$ stopt bij
+een rij van $n$ keer $A$ dan en slechts dan als $n$ even is. We hebben
+alleen $\TMstroke$ hernoemd tot~$A$, $q_0$ tot~$s$ en $q_1$ tot~$h$.
+Dit voorbeeld laat zich veralgemenen: we kunnen twee turingmachines als
+dezelfde machine beschouwen wanneer de ene uit de andere ontstaat door
+de symbolen en toestanden op deze manier te hernoemen. We kunnen de
+symbolen en toestanden van een turingmachine zelfs eenvoudigweg als
+positieve gehele getallen opvatten: in plaats van $\sigma_0$ nemen
+we~$1$, in plaats van $\sigma_1$ nemen we~$2$, enzovoort;
+$\TMendtape$ wordt~$1$, $\TMblank$ wordt~$2$, enzovoort. Zo wordt de
+\emph{Even}-machine de machine in \olref{fig:standard-even}.
 \begin{figure}
 \[\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
   semithick]
@@ -85,34 +83,35 @@ het diagram in \olref{fig:standard-even}.
 edge [bend left] node {\TMtrans{3}{3}{\TMright}} (A);
 \end{tikzpicture}
 \]
-\caption{Een standaardversie van de \emph{Even}-machine}
+\caption{Een standaard-\emph{Even}-machine}
 \ollabel{fig:standard-even}
 \end{figure}
-We noemen een turingmachine waarvan de toestanden en symbolen positieve
-gehele getallen zijn een \emph{standaardmachine}. Vanaf nu hoeven we
-alleen zulke machines te bekijken.\footnote{De term
-``standaardmachine'' is zelf niet standaard.}
+We kunnen een turingmachine waarvan de toestanden en symbolen positieve
+gehele getallen zijn een \emph{standaardmachine} noemen en vanaf nu
+alleen zulke machines beschouwen.\footnote{De term
+``standaardmachine'' is niet standaard.}
 
-We wilden alle turingmachines in één lijst zetten. Door wat we zojuist
-hebben gezien, is het genoeg om alle standaardturingmachines in één
-lijst te zetten. Neem zo'n machine
-$M = \tuple{Q, \Sigma, q_0, \delta}$. We gaan haar beschrijven met een
-eindige rij positieve gehele getallen. Eerst schrijven we het aantal
-toestanden op en daarna de toestanden zelf. Dan volgen het aantal
-symbolen, de symbolen zelf en de begintoestand. Dit zijn allemaal
-positieve gehele getallen, want $M$ is een standaardturingmachine.
-Nu moeten we alleen~$\delta$ nog vastleggen. Haar mogelijke argumenten
-zijn paren $\tuple{q,\sigma}$. Daar zijn er maar eindig veel van, want
-$Q$ en~$\Sigma$ zijn eindig. We schrijven voor ieder argument waarbij
-$\delta$ wel een waarde heeft één $5$-tal
-$\tuple{q, \sigma, q', \sigma', d}$ op. Zo'n vijftal betekent dat
-$\delta(q,\sigma) = \tuple{q', \sigma', D}$. Het getal~$d$ codeert de
-richting~$D$: bijvoorbeeld $1$ voor~$\TMleft$, $2$ voor~$\TMright$ en
-$3$ voor~$\TMstay$.
+We wilden aantonen dat de verzameling turingmachines !!{enumerable} is.
+Gezien het voorgaande volstaat het om aan te tonen dat de verzameling
+standaardturingmachines !!{enumerable} is. Zij
+$M = \tuple{Q, \Sigma, q_0, \delta}$ een standaardturingmachine. Hoe
+kunnen we haar beschrijven met een eindige rij positieve gehele
+getallen? We noteren eerst het aantal toestanden, de toestanden zelf,
+het aantal symbolen, de symbolen zelf en de begintoestand. Al deze
+gegevens zijn positieve gehele getallen, omdat $M$ een
+standaardturingmachine is. Dan rest~$\delta$. De verzameling mogelijke
+argumenten, dus de paren $\tuple{q,\sigma}$, is eindig omdat $Q$
+en~$\Sigma$ eindig zijn. De informatie in~$\delta$ bestaat daarom uit
+de eindige lijst van alle $5$-tallen
+$\tuple{q, \sigma, q', \sigma', d}$ waarvoor
+$\delta(q,\sigma) = \tuple{q', \sigma', D}$, waarbij het getal~$d$ de
+richting~$D$ codeert. We kunnen bijvoorbeeld $1$ gebruiken
+voor~$\TMleft$, $2$ voor~$\TMright$ en $3$ voor~$\TMstay$.
 
-Zo beschrijven we iedere standaardturingmachine met een eindige lijst
-positieve gehele getallen, dus met een rij $s_M \in (\PosInt)^*$. De
-standaardversie van de \emph{Even}-machine krijgt bijvoorbeeld de code
+Zo kan iedere standaardturingmachine worden beschreven door een
+eindige lijst positieve gehele getallen, dus door een rij
+$s_M \in (\PosInt)^*$. De standaard-\emph{Even}-machine wordt
+bijvoorbeeld gecodeerd door de rij
 \[
 2, \underbrace{1, 2}_Q, 3, \overbrace{1, 2, 3}^\Sigma, 1, \underbrace{1, 3, 2, 3, 2}_{\delta(1,3) = \tuple{2,3,R}}, 
 \overbrace{2, 2, 2, 2, 2}^{\delta(2,2) = \tuple{2,2,R}},
@@ -121,41 +120,39 @@ standaardversie van de \emph{Even}-machine krijgt bijvoorbeeld de code
 \end{explain}
 
 \begin{thm}
-Er bestaan functies van $\Nat$ naar~$\Nat$ die geen turingmachine kan
-berekenen.
+Er bestaan functies van $\Nat$ naar~$\Nat$ die niet met een
+turingmachine berekenbaar zijn.
 \end{thm}
 
 \begin{proof}
-We weten dat de verzameling van alle eindige rijen positieve gehele
-getallen~$(\PosInt)^*$ !!{enumerable} is
-(\zcref{sfr:siz:zigzag:prob:posint-star}). Je kunt al die rijen dus in
-één lijst zetten. De beschrijvingen van standaardturingmachines vormen
-een deelverzameling van~$(\PosInt)^*$. Daarom kun je ook al die
-beschrijvingen in één lijst zetten.
-Iedere functie van $\Nat$ naar~$\Nat$ die een turingmachine kan
-berekenen, wordt door minstens één en zelfs door verscheidene
-turingmachines berekend. We kunnen de toestanden en symbolen van elk
-van die machines een positief geheel getal als naam geven. In het
-bijzonder noemen we $\TMendtape$ dan~$1$, $\TMblank$ dan~$2$ en
-$\TMstroke$ dan~$3$. Zo krijgen we een standaardturingmachine die
-dezelfde functie berekent. Ook alle functies van $\Nat$ naar~$\Nat$
-die een turingmachine kan berekenen, kunnen we dus in één lijst zetten.
+We weten dat de verzameling eindige rijen positieve gehele getallen
+$(\PosInt)^*$ !!{enumerable} is
+(\zcref{sfr:siz:zigzag:prob:posint-star}). De beschrijvingen van
+standaardturingmachines vormen een deelverzameling van~$(\PosInt)^*$
+en zijn dus eveneens aftelbaar. Iedere met een turingmachine
+berekenbare functie van $\Nat$ naar~$\Nat$ wordt door een of zelfs
+verscheidene turingmachines berekend. Door de toestanden en symbolen
+van zo'n machine te hernoemen tot positieve gehele getallen---in het
+bijzonder $\TMendtape$ tot~$1$, $\TMblank$ tot~$2$ en $\TMstroke$
+tot~$3$---zien we dat iedere met een turingmachine berekenbare functie
+door een standaardturingmachine wordt berekend. De verzameling van al
+deze functies van $\Nat$ naar~$\Nat$ is dus eveneens aftelbaar.
 
-Maar de verzameling van alle functies van $\Nat$ naar~$\Nat$ is
-niet !!{enumerable} (\zcref{sfr:siz:red:prob:nat-nat}). Je kunt dus niet
-al die functies in één lijst zetten. Stel dat iedere functie toch door
-een turingmachine kon worden berekend. Dan konden we de beschrijvingen
-van al die machines opsommen en zo ook alle functies opsommen die ze
-berekenen. Dat is onmogelijk. Er bestaan daarom functies die geen
-turingmachine kan berekenen.
+Daarentegen is de verzameling van alle functies van $\Nat$
+naar~$\Nat$ niet !!{enumerable}
+(\zcref{sfr:siz:red:prob:nat-nat}). Als iedere functie door een
+turingmachine berekenbaar was, konden we alle functies opsommen door
+alle beschrijvingen van de turingmachines die ze berekenen op te
+sommen. Er bestaan dus functies die niet met een turingmachine
+berekenbaar zijn.
 \end{proof}
 
 \begin{prob}
-  Kun je turingmachines zo beschrijven dat je de toestanden en de
-  symbolen van het alfabet niet apart hoeft op te sommen? Je mag zelf
-  bepalen wat je in deze nieuwe beschrijving een ``standaardmachine''
-  noemt. Leg dan wel uit waarom er voor iedere turingmachine een
-  standaardmachine is die haar kan simuleren.
+  Kun je een manier bedenken om turingmachines te beschrijven waarbij
+  de toestanden en alfabetsymbolen niet uitdrukkelijk hoeven te worden
+  opgesomd? Je mag zelf een begrip ``standaardmachine'' definiëren,
+  maar leg dan ook uit waarom iedere turingmachine door een
+  ``standaardmachine'' in jouw nieuwe betekenis kan worden gesimuleerd.
 \end{prob}
 
 \end{document}

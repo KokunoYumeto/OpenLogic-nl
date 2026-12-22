@@ -7,33 +7,33 @@
 \begin{document}
 
 \iftag{FOL}
-      {\olfileid[nl-gewoon]{fol}{com}{lin}}
-      {\olfileid[nl-gewoon]{pl}{com}{lin}}
+      {\olfileid[nl]{fol}{com}{lin}}
+      {\olfileid[nl]{pl}{com}{lin}}
 
-\olsection{Het lemma van Lindenbaum}
+\olsection{Lemma van Lindenbaum}
 
 \begin{explain}
-We bewijzen nu dat elke consistente verzameling !!{sentence}s in een
-grotere verzameling past die niet alleen consistent, maar ook
-!!{complete} is. We bouwen die grotere verzameling stap voor stap. Bij
-elke stap voegen we één !!{sentence} toe en zorgen we dat de verzameling
-consistent blijft. We doen dit zo dat voor elke $!A$ op een bepaald
-moment $!A$ of $\lnot !A$ wordt toegevoegd. Daarna nemen we de vereniging
-van alle stappen. Die bevat dan $!A$ of haar ontkenning~$\lnot !A$ en is
-dus volledig. Zij is ook consistent, want bij geen enkele stap hebben we
-een inconsistentie ingevoerd.
+We bewijzen nu een lemma waaruit blijkt dat elke consistente verzameling
+!!{sentence}s opgenomen is in een verzameling zinnen die niet alleen
+consistent, maar ook !!{complete} is. In het bewijs voegen we telkens één
+!!{sentence} toe en garanderen we bij elke stap dat de verzameling
+consistent blijft. We doen dit zo dat voor elke $!A$ in een zeker stadium
+ofwel $!A$ ofwel $\lnot !A$ wordt toegevoegd. De vereniging van alle
+stadia in deze constructie bevat dan $!A$ of haar ontkenning~$\lnot !A$
+en is dus volledig. Zij is ook consistent, omdat we er bij elke stap voor
+zorgen dat we geen inconsistentie invoeren.
 \end{explain}
 
 \begin{lem}[Lemma van Lindenbaum]
 \ollabel{lem:lindenbaum} Elke consistente verzameling~$\Gamma$ in een
-taal~$\Lang{L}$ past in een grotere verzameling~$\Gamma^*$ die zowel
-!!{complete} als consistent is.
+taal~$\Lang{L}$ kan worden uitgebreid tot !!a{complete} en consistente
+verzameling~$\Gamma^*$.
 \end{lem}
 
 \begin{proof}
-Neem een consistente verzameling $\Gamma$. Zet $!A_0$, $!A_1$,
-\dots{} in één lijst met alle !!{sentence}s van~$\Lang L$. Begin met
-$\Gamma_0 = \Gamma$ en definieer
+Laat $\Gamma$ consistent zijn. Laat $!A_0$, $!A_1$, \dots{} een
+opsomming zijn van alle !!{sentence}s van~$\Lang L$. Definieer
+$\Gamma_0 = \Gamma$ en
 \[
 \Gamma_{n+1} =
 \begin{cases}
@@ -42,17 +42,15 @@ $\Gamma_0 = \Gamma$ en definieer
 \Gamma_n \cup \{ \lnot !A_n \} & \textrm{anders.}
 \end{cases}
 \]
-Neem ten slotte $\Gamma^* = \bigcup_{n \geq 0} \Gamma_n$.
+Stel $\Gamma^* = \bigcup_{n \geq 0} \Gamma_n$.
 
-Elke $\Gamma_n$ is consistent. Om te beginnen is $\Gamma_0$ per
-definitie consistent. Als $\Gamma_{n+1} = \Gamma_n \cup \{!A_n\}$,
-hebben we deze mogelijkheid gekozen omdat de nieuwe verzameling
-consistent is. Is zij niet consistent, dan nemen we
-$\Gamma_{n+1} = \Gamma_n \cup \{\lnot !A_n\}$. We moeten nog nagaan dat
-$\Gamma_n \cup \{\lnot !A_n\}$ dan wel consistent is. Stel dat ook deze
-verzameling inconsistent is. Dan zijn \emph{zowel}
-$\Gamma_n \cup \{!A_n\}$ als $\Gamma_n \cup \{\lnot !A_n\}$
-inconsistent. Volgens
+Elke $\Gamma_n$ is consistent: $\Gamma_0$ is per definitie consistent.
+Als $\Gamma_{n+1} = \Gamma_n \cup \{!A_n\}$, dan is dit omdat de
+laatstgenoemde verzameling consistent is. Als zij dat niet is, dan
+$\Gamma_{n+1} = \Gamma_n \cup \{\lnot !A_n\}$. We moeten verifiëren dat
+$\Gamma_n \cup \{\lnot !A_n\}$ consistent is. Veronderstel dat dit niet
+zo is. Dan zijn \emph{zowel} $\Gamma_n \cup \{!A_n\}$ als
+$\Gamma_n \cup \{\lnot !A_n\}$ inconsistent. Volgens
 \iftag{FOL}{%
   \tagrefs{prfAX/{fol:axd:prv:prop:provability-exhaustive},
     prfSC/{fol:seq:prv:prop:provability-exhaustive},
@@ -62,30 +60,30 @@ inconsistent. Volgens
     prfSC/{pl:seq:prv:prop:provability-exhaustive},
     prfND/{pl:ntd:prv:prop:provability-exhaustive},
     prfTab/{pl:tab:prv:prop:provability-exhaustive}}}
-zou $\Gamma_n$ zelf dan inconsistent zijn. Dat botst met de
-inductieaanname.
+zou $\Gamma_n$ dan inconsistent zijn, in tegenspraak met de
+inductiehypothese.
 
-Voor elke~$n$ en elke $i < n$ geldt $\Gamma_i \subseteq \Gamma_n$. Dat
-bewijzen we met een eenvoudige inductie naar~$n$. Als $n=0$, bestaat er
-geen $i < 0$. De bewering klopt dan vanzelf. Neem voor de inductiestap
-aan dat zij klopt voor~$n$. We laten zien: als $i < n+1$, dan
-$\Gamma_i \subseteq \Gamma_{n+1}$. Onze constructie geeft
+Voor elke~$n$ en elke $i < n$ geldt $\Gamma_i \subseteq \Gamma_n$. Dit
+volgt door een eenvoudige inductie naar~$n$. Voor $n=0$ bestaan er geen
+$i < 0$, zodat de bewering automatisch geldt. Veronderstel voor de
+inductiestap dat zij geldt voor~$n$. We tonen aan dat uit $i < n+1$
+volgt dat $\Gamma_i \subseteq \Gamma_{n+1}$. Volgens de constructie is
 $\Gamma_{n+1} = \Gamma_n \cup \{!A_n\}$ of $= \Gamma_n \cup \{\lnot
-!A_n\}$. In beide gevallen is $\Gamma_n \subseteq \Gamma_{n+1}$. Stel
-nu dat $i < n+1$. Dan geldt $\Gamma_i \subseteq \Gamma_n$ volgens de
-inductieaanname als $i < n$, of gebruiken we het duidelijke feit
-$\Gamma_n \subseteq \Gamma_n$ als $i = n$. In beide gevallen
-krijgen we $\Gamma_i \subseteq \Gamma_{n+1}$ door de transitiviteit
-van~$\subseteq$.
+!A_n\}$. Dus $\Gamma_n \subseteq \Gamma_{n+1}$. Als $i < n+1$, dan
+geldt volgens de inductiehypothese $\Gamma_i \subseteq \Gamma_n$ (als
+$i < n$), of geldt het triviale feit $\Gamma_n \subseteq \Gamma_n$ (als
+$i = n$). We verkrijgen dan $\Gamma_i \subseteq \Gamma_{n+1}$ door de
+transitiviteit van~$\subseteq$.
 
-Nu kunnen we bewijzen dat $\Gamma^*$ consistent is. Neem een eindige
-verzameling $\Gamma' \subseteq \Gamma^*$. Elk $!B \in \Gamma'$ zit ook
-in~$\Gamma_i$ voor een bepaalde~$i$. Kies als $n$ de grootste van deze
-indices. Omdat $\Gamma_i \subseteq \Gamma_n$ als $i \le n$, geldt
-voor elk $!B \in \Gamma'$ ook $\in \Gamma_n$. Anders gezegd:
-$\Gamma' \subseteq \Gamma_n$. De verzameling $\Gamma_n$ is consistent.
-Dus is elke eindige deelverzameling $\Gamma' \subseteq \Gamma^*$
-consistent. Volgens \iftag{FOL}{%
+Hieruit volgt dat $\Gamma^*$ consistent is. Dit kan als volgt worden
+ingezien. Laat $\Gamma' \subseteq \Gamma^*$ eindig zijn. Elk
+$!B \in \Gamma'$ behoort dan ook tot~$\Gamma_i$ voor een zekere~$i$.
+Laat $n$ de grootste van deze indices zijn. Omdat
+$\Gamma_i \subseteq \Gamma_n$ als $i \le n$, geldt voor elk
+$!B \in \Gamma'$ ook $\in \Gamma_n$; met andere woorden,
+$\Gamma' \subseteq \Gamma_n$. Bovendien is $\Gamma_n$ consistent. Elke
+eindige deelverzameling $\Gamma' \subseteq \Gamma^*$ is dus consistent.
+Volgens \iftag{FOL}{%
   \tagrefs{prfAX/{fol:axd:ptn:prop:proves-compact},
     prfSC/{fol:seq:ptn:prop:proves-compact},
     prfND/{fol:ntd:ptn:prop:proves-compact},
@@ -93,14 +91,12 @@ consistent. Volgens \iftag{FOL}{%
   \tagrefs{prfAX/{pl:axd:ptn:prop:proves-compact},
     prfSC/{pl:seq:ptn:prop:proves-compact},
     prfND/{pl:ntd:ptn:prop:proves-compact},
-    prfTab/{pl:tab:ptn:prop:proves-compact}}} is $\Gamma^*$ daarom
-consistent.
+    prfTab/{pl:tab:ptn:prop:proves-compact}}} is $\Gamma^*$ consistent.
 
-Elke !!{sentence} van $\Frm[L]$ staat in de lijst waarmee we
-~$\Gamma^*$ hebben gedefinieerd. Stel dat $!A_n \notin \Gamma^*$. Dat
-kan alleen komen doordat $\Gamma_n \cup \{!A_n\}$ inconsistent was. In
-dat geval geldt $\lnot !A_n \in \Gamma^*$. De verzameling $\Gamma^*$ is
-dus !!{complete}.
+Elke !!{sentence} van $\Frm[L]$ komt voor in de opsomming waarmee
+~$\Gamma^*$ is gedefinieerd. Als $!A_n \notin \Gamma^*$, dan komt dit
+doordat $\Gamma_n \cup \{!A_n\}$ inconsistent was. Maar dan geldt
+$\lnot !A_n \in \Gamma^*$, zodat $\Gamma^*$ !!{complete} is.
 \end{proof}
 
 \end{document}

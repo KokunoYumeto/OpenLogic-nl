@@ -6,35 +6,35 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{mod}{int}{def}
+\olfileid[nl]{mod}{int}{def}
 
 \olsection{Beths definitiestelling}
 
 Een belangrijke toepassing van de interpolatiestelling is Beths
-definitiestelling. Om een $n$-plaatsige relatie~$R$ \emph{expliciet} te
-definiëren, geven we !!a{formula}~$!C$ met $n$ vrije !!{variable}s. In
-die formule komt~$R$ niet voor. De formule legt dan rechtstreeks vast
-wanneer de relatie~$R$ geldt; zij definieert de relatie met~$!C$. Neem nu
-een theorie~$\Sigma(P)$ in een !!{language} met het $n$-plaatsige
-!!{predicate}~$P$. Die theorie definieert~$P$ expliciet als zij de
-volgende formele definitie bevat, of als die definitie er ten minste
-logisch uit volgt:
+definitiestelling. Om een $n$-plaatsige relatie~$R$ te definiëren, kunnen
+we !!a{formula}~$!C$ met $n$ vrije !!{variable}s geven waarin~$R$ niet
+voorkomt. Dit is een \emph{expliciete} definitie van~$R$ door middel
+van~$!C$. We zeggen dan ook dat een theorie~$\Sigma(P)$ in een
+!!{language} met het $n$-plaatsige !!{predicate}~$P$ het predicaat~$P$
+expliciet definieert als zij een geformaliseerde expliciete definitie
+bevat (of die ten minste impliceert), dat wil zeggen:
 \[
 \Sigma(P) \Entails \lforall[x_1][\dots
   \lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff !C(x_1, \dots,
     x_n))]].
 \]
-Een expliciete definitie is maar één manier om een relatie volledig te
-bepalen. Het kan ook zo gaan: geef in een model betekenis aan alle andere
-tekens van de taal. Als daardoor nog maar één mogelijke interpretatie
-van~$P$ overblijft, legt de rest van de !!{language} de betekenis van het
-predicaat vast. Beths definitiestelling zegt dat een theorie die~$P$ zo
-\emph{impliciet definieert}, ook $P$ expliciet definieert.
+Een expliciete definitie is echter slechts één manier om een relatie te
+definiëren---in de zin dat de relatie volledig wordt bepaald. Een theorie
+kan ook zo zijn dat in elk model de interpretatie van~$P$ vastligt zodra de
+rest van de !!{language} is geïnterpreteerd. De definitiestelling zegt dat
+als een theorie de interpretatie van~$P$ op deze manier vastlegt---als zij
+$P$ \emph{impliciet definieert}---zij het predicaat ook expliciet
+definieert.
 
 \begin{defn}
-Neem een !!{language} $\Lang{L}$ waarin het !!{predicate}~$P$ niet
+Stel dat $\Lang{L}$ !!a{language} is waarin het !!{predicate}~$P$ niet
 voorkomt. Een verzameling $\Sigma(P)$ van !!{sentence}s van $\Lang{L}
-\cup \{P\}$ \emph{definieert expliciet}~$P$ precies dan wanneer er
+\cup \{P\}$ \emph{definieert expliciet}~$P$ dan en slechts dan als er
 !!a{formula}~$!C(x_1, \dots, x_n)$ van $\Lang{L}$ bestaat waarvoor
 \[
 \Sigma(P) \Entails \lforall[x_1][\dots
@@ -44,89 +44,81 @@ voorkomt. Een verzameling $\Sigma(P)$ van !!{sentence}s van $\Lang{L}
 \end{defn}
 
 \begin{defn}
-Neem een !!{language} $\Lang{L}$ waarin de !!{predicate}s~$P$ en~$P'$
-niet voorkomen. Een verzameling $\Sigma(P)$ van !!{sentence}s van
-$\Lang{L} \cup \{P\}$ \emph{definieert impliciet} $P$ precies dan wanneer
+Stel dat $\Lang{L}$ !!a{language} is waarin de !!{predicate}s~$P$
+en~$P'$ niet voorkomen. Een verzameling $\Sigma(P)$ van !!{sentence}s
+van $\Lang{L} \cup \{P\}$ \emph{definieert impliciet} $P$ dan en slechts
+dan als
 \[
 \Sigma(P) \cup \Sigma(P') \Entails \lforall[x_1][\dots
   \lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff \Atom{P'}{x_1,\dots,
       x_n})]],
 \]
-Hier ontstaat $\Sigma(P')$ door elke keer $P$ door $P'$ te vervangen in
+waarbij $\Sigma(P')$ ontstaat door overal $P$ door $P'$ te vervangen in
 $\Sigma(P)$.
 \end{defn}
 
-Dit betekent het volgende. Neem om het even welk model $\Struct{M}$ en
-twee mogelijke relaties $R, R' \subseteq \Domain{M}^n$. Stel dat zowel
-$\Expan{M}{R} \Entails \Sigma(P)$ als $\Expan{M}{R'} \Entails
-\Sigma(P')$. Dan moeten de twee relaties gelijk zijn: $R=R'$. De notatie
-$\Expan{M}{R}$ staat hier voor de !!{structure}~$\Struct{M'}$ die we
-krijgen wanneer we $\Lang{L}$ uitbreiden tot $\Lang{L} \cup \{P\}$ en
-het nieuwe predicaat als $\Assign{P}{M'} = R$ interpreteren. Voor
-$\Expan{M}{R'}$ werkt dit op dezelfde manier.
+Met andere woorden: voor elk model $\Struct{M}$ en alle $R, R' \subseteq
+\Domain{M}^n$ geldt dat als zowel $\Expan{M}{R} \Entails \Sigma(P)$ als
+$\Expan{M}{R'} \Entails \Sigma(P')$, dan $R=R'$. Hierbij is
+$\Expan{M}{R}$ de !!{structure}~$\Struct{M'}$ bij de expansie van
+$\Lang{L}$ tot $\Lang{L} \cup \{P\}$ waarvoor $\Assign{P}{M'} = R$;
+voor $\Expan{M}{R'}$ geldt hetzelfde.
 
 \begin{thm}[Beths definitiestelling] Een verzameling $\Sigma(P)$ van
-  $\Lang{L} \cup\{P\}$-!!{formula}s definieert $P$ impliciet dan en
-  slechts dan als $\Sigma(P)$ het predicaat $P$ expliciet definieert.
+  $\Lang{L} \cup\{P\}$-!!{formula}s definieert $P$ dan en slechts dan
+  impliciet als $\Sigma(P)$ het predicaat $P$ expliciet definieert.
 \end{thm}
 
 \begin{proof}
-Stel eerst dat $\Sigma(P)$ het predicaat $P$ expliciet definieert. Dan
-gelden beide gevolgtrekkingen
+Als $\Sigma(P)$ het predicaat $P$ expliciet definieert, gelden beide
 \begin{align*}
   \Sigma(P) & \Entails & \lforall[x_1][\dots \lforall[x_n]
     [(\Atom{P}{x_1,\dots, x_n} \liff !C(x_1,\dots,x_n))]]\\
   \Sigma(P') & \Entails & \lforall[x_1][\dots \lforall[x_n]
     [(\Atom{P'}{x_1,\dots, x_n} \liff !C(x_1,\dots,x_n))]]
 \end{align*}
-Daaruit volgt meteen dat beide interpretaties van het predicaat gelijk
-moeten zijn. Nu bewijzen we de andere richting. Neem aan dat $\Sigma(P)$
-het predicaat $P$ impliciet definieert. Voeg eerst de !!{constant}s $c_1$,
-\dots,~$c_n$ aan $\Lang{L}$ toe. Dan geldt
+en volgt de conclusie. Voor de omgekeerde richting nemen we aan dat
+$\Sigma(P)$ het predicaat $P$ impliciet definieert. Eerst voegen we de
+!!{constant}s $c_1$, \dots,~$c_n$ toe aan $\Lang{L}$. Dan geldt
 \[
 \Sigma(P) \cup \Sigma(P') \Entails
 \Atom{P}{c_1, \dots, c_n} \to  \Atom{P'}{c_1, \dots, c_n}.
 \]
-Door compactheid zijn daarvoor maar eindig veel zinnen uit beide
-verzamelingen nodig. Er bestaan dus eindige verzamelingen $\Delta_0
-\subseteq \Sigma(P)$ en $\Delta_1 \subseteq \Sigma(P')$ waarvoor
+Volgens compactheid bestaan er eindige verzamelingen $\Delta_0 \subseteq
+\Sigma(P)$ en $\Delta_1 \subseteq \Sigma(P')$ waarvoor
 \[
 \Delta_0 \cup \Delta_1 \Entails
 \Atom{P}{c_1, \dots, c_n} \to \Atom{P'}{c_1, \dots, c_n}.
 \]
-Maak nu één conjunctie $!D(P)$ van alle !!{sentence}s $!A(P)$ waarvoor
-$!A(P) \in \Delta_0$ of $!A(P') \in \Delta_1$. Maak op dezelfde manier
-$!D(P')$ uit alle !!{sentence}s $!A(P')$ waarvoor $!A(P) \in \Delta_0$
-of $!A(P') \in \Delta_1$. Dan geldt $!D(P) \land !D(P') \Entails
-\Atom{P}{c_1, \dots, c_n} \to P'c_1\dots c_n$. We herschikken deze
-gevolgtrekking zodat elk !!{predicate} aan één kant van $\Entails$ staat:
+Laat $!D(P)$ de conjunctie zijn van alle !!{sentence}s $!A(P)$ waarvoor
+$!A(P) \in \Delta_0$ of $!A(P') \in \Delta_1$, en laat $!D(P')$ de
+conjunctie zijn van alle !!{sentence}s $!A(P')$ waarvoor $!A(P) \in
+\Delta_0$ of $!A(P') \in \Delta_1$. Dan geldt $!D(P) \land !D(P')
+\Entails \Atom{P}{c_1, \dots, c_n} \to P'c_1\dots c_n$. We kunnen dit
+zo herschikken dat elk !!{predicate} aan één kant van $\Entails$ voorkomt:
 \[
 !D(P) \land \Atom{P}{c_1, \dots, c_n} \Entails
 !D(P') \to \Atom{P'}{c_1, \dots, c_n}.
 \]
-De interpolatiestelling van Craig geeft nu !!a{sentence}
-$!C(c_1,\dots, c_n)$ waarin $P$ en $P'$ allebei niet voorkomen. Voor die
-zin gelden de twee gevolgtrekkingen:
+Volgens de interpolatiestelling van Craig bestaat er !!a{sentence}
+$!C(c_1,\dots, c_n)$ waarin $P$ noch $P'$ voorkomt, waarvoor:
 \begin{align*}
   !D(P) \land \Atom{P}{c_1, \dots, c_n} & \Entails !C(c_1,\dots, c_n); \\
   !C(c_1,\dots, c_n) & \Entails !D(P') \to \Atom{P'}{c_1, \dots, c_n}.
 \end{align*}
-Uit de eerste gevolgtrekking halen we $!D(P) \Entails
-\Atom{P}{c_1,\dots, c_n} \lif !C(c_1,\dots, c_n)$. Voor de tweede
-gebruiken we dat alleen de naam van het predicaat verandert. Een
-$\Lang{L} \cup \{P\}$-model $\Expan{M}{R} \Entails !A(P)$ dan en
-slechts dan als het overeenkomstige $\Lang{L} \cup \{P'\}$-model
-$\Expan{M}{R} \models !A(P')$. Daarom hebben we
-$!C(c_1,\dots, c_n) \Entails !D(P) \lif \Atom{P}{c_1,\dots, c_n}$.
-Daaruit volgt:
+Uit de eerste van deze twee gevolgtrekkingen krijgen we: $!D(P) \Entails
+\Atom{P}{c_1,\dots, c_n} \lif !C(c_1,\dots, c_n)$. Uit de tweede volgt,
+omdat een $\Lang{L} \cup \{P\}$-model $\Expan{M}{R} \Entails !A(P)$
+dan en slechts dan als het overeenkomstige $\Lang{L} \cup
+\{P'\}$-model $\Expan{M}{R} \models !A(P')$, dat
+$!C(c_1,\dots, c_n) \Entails !D(P) \lif \Atom{P}{c_1,\dots, c_n}$;
+daaruit volgt:
 \[
 !D(P) \Entails !C(c_1,\dots,c_n) \to \Atom{P}{c_1,\dots, c_n}.
 \]
-Samen zeggen de twee richtingen dat $!D(P) \Entails
-\Atom{P}{c_1,\dots, c_n} \liff !C(c_1, \dots, c_n)$. Als we meer
-premissen toevoegen, blijft dit gevolg geldig; dat is monotonie. Daarna
-vervangen we de nieuwe constanten weer door willekeurige variabelen en
-kwantificeren we universeel; dat is generalisatie. Zo krijgen we ook
+Samen leveren de twee gevolgtrekkingen $!D(P) \Entails
+\Atom{P}{c_1,\dots, c_n} \liff !C(c_1, \dots, c_n)$ op, en door
+monotonie en generalisatie geldt ook
 \[
 \Sigma(P) \Entails
 \lforall[x_1][\dots\lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff

@@ -7,27 +7,28 @@
 \begin{document}
 
 \iftag{FOL}
-      {\olfileid[nl-gewoon]{fol}{ntd}{pro}}
-      {\olfileid[nl-gewoon]{pl}{ntd}{pro}}
+      {\olfileid[nl]{fol}{ntd}{pro}}
+      {\olfileid[nl]{pl}{ntd}{pro}}
 
 \olsection{Voorbeelden van \usetoken{P}{derivation}}
 
 \begin{ex}
-We maken !!a{derivation} van de !!{sentence}
+Laten we !!a{derivation} geven van de !!{sentence}
 $(!A \land !B) \lif !A$.
 
-Eerst schrijven we de gewenste conclusie onderaan de !!{derivation}.
+We beginnen door de gewenste conclusie onderaan de !!{derivation} te
+schrijven.
 \begin{prooftree}
 \AxiomC{}
 \UnaryInfC{$(!A\land !B) \lif !A$}
 \end{prooftree}
 
-Vervolgens zoeken we uit welke regel !!a{sentence} van deze vorm kan
-opleveren. De !!{main operator}, dus het buitenste logische teken, van
-de conclusie is $\lif$. Daarom proberen we met de regel \Intro{\lif}
-bij de conclusie uit te komen. Schrijf tijdens het werk de gebruikte
-aannamen op en zet de naam bij elke afleidingsregel. Dan kun je aan
-het einde van het bewijs gemakkelijk controleren of alle aannamen zijn
+Vervolgens moeten we bepalen welk soort inferentie !!a{sentence} van
+deze vorm als resultaat kan hebben. De !!{main operator} van de
+conclusie is $\lif$. We proberen de conclusie daarom met de regel
+\Intro{\lif} te verkrijgen. Het is raadzaam de betrokken aannamen op
+te schrijven en de afleidingsregels gaandeweg te benoemen. Zo is
+gemakkelijk te zien of aan het einde van het bewijs alle aannamen zijn
 !!{discharged}.
 \begin{prooftree}
 \AxiomC{$\Discharge{!A \land !B}{1}$}
@@ -36,10 +37,10 @@ het einde van het bewijs gemakkelijk controleren of alle aannamen zijn
 \UnaryInfC{$(!A\land !B) \lif !A$}
 \end{prooftree}
 
-Nu vullen we de stappen van de aanname $!A \land !B$ naar $!A$ in.
-Er is maar één logisch verbindingsteken waarmee we rekening moeten
-houden: $\land$. Daarom gebruiken we de $\land$-eliminatieregel. Dat
-geeft het volgende bewijs:
+Nu moeten we de stappen van de aanname $!A \land !B$ naar $!A$
+invullen. Omdat we slechts met één connectief te maken hebben,
+$\land$, moeten we de $\land$-eliminatieregel gebruiken. Dat levert
+het volgende bewijs op:
 \begin{prooftree}
 \AxiomC{$\Discharge{!A \land !B}{1}$}
 \RightLabel{\Elim{\land}}
@@ -52,38 +53,39 @@ We hebben nu een correcte !!{derivation} van $(!A \land
 \end{ex}
 
 \begin{ex}
-Nu maken we !!a{derivation} van $(\lnot !A \lor !B)
+Laten we nu !!a{derivation} geven van $(\lnot !A \lor !B)
 \lif (!A \lif !B)$.
 
-Eerst schrijven we de gewenste conclusie onderaan de !!{derivation}.
+We beginnen door de gewenste conclusie onderaan de !!{derivation} te
+schrijven.
 \begin{prooftree}
 \AxiomC{}
 \UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
 \end{prooftree}
-We zoeken een logische regel die deze conclusie kan opleveren. Daarvoor
-kijken we naar de logische verbindingstekens in de conclusie:
-$\lnot$, $\lor$ en $\lif$. Op dit moment telt alleen het eerste
-voorkomen van $\lif$. Dat is de !!{main operator}, dus het buitenste
-logische teken, van de !!{sentence} in het eindsequent. $\lnot$,
-$\lor$ en het tweede voorkomen van $\lif$ staan binnen het bereik van
-een ander verbindingsteken. Die behandelen we later. We beginnen dus
-met de regel \Intro{\lif}. Een correcte toepassing ziet er zo uit:
+Om een logische regel te vinden die deze conclusie kan opleveren,
+bekijken we de logische connectieven in de conclusie: $\lnot$,
+$\lor$ en $\lif$. Voorlopig is alleen het eerste voorkomen van
+$\lif$ van belang, want dat is de !!{main operator} van de
+!!{sentence} in het eindsequent. $\lnot$, $\lor$ en het tweede
+voorkomen van $\lif$ vallen binnen het bereik van een ander
+connectief; die behandelen we dus later. We beginnen daarom met de
+regel \Intro{\lif}. Een correcte toepassing moet er als volgt uitzien:
 \begin{prooftree}
 \AxiomC{$\Discharge{\lnot !A \lor !B}{1}$}
 \DeduceC{$!A \lif !B$}
 \DischargeRule{\Intro{\lif}}{1}
 \UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
 \end{prooftree}
-We kunnen nu op twee manieren verdergaan. We kunnen van onder naar
-boven blijven werken en de regel \Intro{\lif} nog eens toepassen. We
-kunnen ook van boven naar beneden werken en een regel \Elim{\lor}
-toepassen. We kiezen de tweede manier. De aanname
-$\lnot !A \lor !B$ wordt de meest linkse uitgangsformule van
-\Elim{\lor}. Voor een geldige toepassing van \Elim{\lor} moeten de
-twee andere uitgangsformules hetzelfde zijn als de conclusie
-$!A \lif !B$. We mogen elk daarvan afleiden uit een andere aanname:
-uit een van de twee disjuncten van $\lnot !A \lor !B$. Onze
-!!{derivation} ziet er dus zo uit:
+Er zijn nu twee manieren om verder te gaan. We kunnen van onder naar
+boven blijven werken en naar een tweede toepassing van de regel
+\Intro{\lif} zoeken, of we kunnen van boven naar beneden werken en een
+regel \Elim{\lor} toepassen. Laten we voor het laatste kiezen. We
+gebruiken de aanname $\lnot !A \lor !B$ als de meest linkse premisse
+van \Elim{\lor}. Voor een geldige toepassing van \Elim{\lor} moeten
+de twee andere premissen identiek zijn aan de conclusie
+$!A \lif !B$. Elk van die premissen mag achtereenvolgens uit een
+andere aanname worden afgeleid, namelijk uit een van de twee disjuncten
+van $\lnot !A \lor !B$. Onze !!{derivation} ziet er dus als volgt uit:
 \begin{prooftree}
 \AxiomC{$\Discharge{\lnot !A \lor !B}{1}$}
 \AxiomC{$\Discharge{\lnot !A}{2}$}
@@ -97,7 +99,7 @@ uit een van de twee disjuncten van $\lnot !A \lor !B$. Onze
 \end{prooftree}
 
 In elk van de twee takken rechts willen we $!A \lif !B$ !!{derive}.
-Dat gaat het gemakkelijkst met \Intro{\lif}.
+Dat kan het best met \Intro{\lif}.
 \begin{prooftree}
 \AxiomC{$\Discharge{\lnot !A \lor !B}{1}$}
 \AxiomC{$\Discharge{\lnot !A}{2}, \Discharge{!A}{3}$}
@@ -114,11 +116,11 @@ Dat gaat het gemakkelijkst met \Intro{\lif}.
 \UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
 \end{prooftree}
 
-Er ontbreken nog twee delen van de !!{derivation}. In het midden
-hebben we !!{derivation}s van $!B$ uit $\lnot !A$ en $!A$ nodig.
-Links hebben we er een uit $!A$ en $!B$ nodig. We beginnen
-met het eerste geval. $\lnot !A$ en $!A$ zijn de twee
-uitgangsformules van \Elim{\lnot}:
+Voor de twee ontbrekende delen van de !!{derivation} hebben we in het
+midden !!{derivation}s van $!B$ uit $\lnot !A$ en $!A$ nodig, en
+links uit $!A$ en $!B$. Laten we het eerste geval eerst
+behandelen. $\lnot !A$ en $!A$ zijn de twee premissen van
+\Elim{\lnot}:
 \begin{prooftree}
 \AxiomC{$\Discharge{\lnot !A}{2}$}
 \AxiomC{$\Discharge{!A}{3}$}
@@ -126,8 +128,8 @@ uitgangsformules van \Elim{\lnot}:
 \BinaryInfC{$\lfalse$}
 \DeduceC{$!B$}
 \end{prooftree}
-Met \FalseInt krijgen we $!B$ als conclusie en kunnen we de tak
-afmaken.
+Met \FalseInt kunnen we $!B$ als conclusie verkrijgen en de tak
+voltooien.
 \begin{prooftree}
 \AxiomC{$\Discharge{\lnot !A \lor !B}{1}$}
 \AxiomC{$\Discharge{\lnot !A}{2}$}
@@ -148,13 +150,14 @@ afmaken.
 \UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
 \end{prooftree}
 
-Kijk nu naar de meest rechtse tak. De definitie van !!{derivation}
-\emph{staat toe dat we aannamen opheffen}, maar \emph{verplicht ons
-daar niet toe}. We mogen $!B$ dus uit een van de aannamen $!A$ en
-$!B$ afleiden zonder de andere te gebruiken. $!B$ uit~$!B$
-!!{derive} is heel eenvoudig: $!B$ op zichzelf is al zo'n
-!!{derivation}. Er is geen inferentie nodig. We kunnen de
-aanname~$!A$ daarom gewoon weglaten.
+Laten we nu de meest rechtse tak bekijken. Hier is het van belang te
+beseffen dat de definitie van !!{derivation} \emph{toestaat dat
+aannamen worden opgeheven}, maar dit \emph{niet vereist}. Als we
+$!B$ uit een van de aannamen $!A$ en $!B$ kunnen afleiden zonder de
+andere te gebruiken, is dat dus toegestaan. $!B$ uit~$!B$ !!{derive}
+is triviaal: $!B$ op zichzelf is al zo'n !!{derivation}, zonder dat
+inferenties nodig zijn. We kunnen de aanname~$!A$ daarom eenvoudig
+weglaten.
 \begin{prooftree}
 \AxiomC{$\Discharge{\lnot !A \lor !B}{1}$}
 \AxiomC{$\Discharge{\lnot !A}{2}$}
@@ -173,24 +176,24 @@ aanname~$!A$ daarom gewoon weglaten.
 \DischargeRule{\Intro{\lif}}{1} 
 \UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
 \end{prooftree}
-Let erop dat de meest rechtse \Intro{\lif}-inferentie in de voltooide
-!!{derivation} geen enkele aanname opheft.
+Merk op dat de meest rechtse \Intro{\lif}-inferentie in de voltooide
+!!{derivation} feitelijk geen enkele aanname opheft.
 \end{ex}
 
 \begin{ex}
-Tot nu toe hadden we de regel \FalseCl{} niet nodig. Deze regel is
-bijzonder. We mogen er namelijk een aanname mee opheffen die geen
-formuledeel (sub-!!{formula}) van de conclusie van de regel is. De
-regel hangt nauw samen met \FalseInt{}. \FalseInt{} is zelfs een
-bijzonder geval van \FalseCl{}. Er bestaat een logica die
-‘intuïtionistische logica’ heet. Daarin mag alleen \FalseInt{}
-worden gebruikt. De regel \FalseCl{} is een laatste
-uitweg als niets anders werkt. Stel bijvoorbeeld dat we
-$!A \lor \lnot !A$ willen !!{derive}. Normaal zouden we proberen
-$!A \lor \lnot !A$ met $\Intro{\lor}$ af te leiden. Dan zouden we
-echter zonder aannamen
-hetzij $!A$, hetzij $\lnot !A$ moeten !!{derive}. Dat kan niet.
-\FalseCl{} biedt uitkomst.
+Tot dusver hebben we de regel \FalseCl{} niet nodig gehad. Deze regel
+is bijzonder omdat we er een aanname mee mogen opheffen die geen
+sub-!!{formula} van de conclusie van de regel is. Hij hangt nauw samen
+met de regel \FalseInt{}. De regel \FalseInt{} is zelfs een bijzonder
+geval van de regel \FalseCl{}. Er bestaat een logica die
+‘intuïtionistische logica’ heet en waarin alleen \FalseInt{} is
+toegestaan. De regel \FalseCl{} is een laatste
+redmiddel wanneer niets anders werkt. Stel bijvoorbeeld dat we
+$!A \lor \lnot !A$ willen !!{derive}. Onze gebruikelijke strategie
+zou zijn om te proberen $!A \lor \lnot !A$ met $\Intro{\lor}$ af te
+leiden. Daarvoor zouden we echter zonder aannamen hetzij $!A$,
+hetzij $\lnot !A$ moeten !!{derive}, en dat is onmogelijk. \FalseCl{}
+brengt uitkomst.
 \begin{prooftree}
   \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}$}
   \DeduceC{$\lfalse$}
@@ -198,8 +201,8 @@ hetzij $!A$, hetzij $\lnot !A$ moeten !!{derive}. Dat kan niet.
   \UnaryInfC{$!A \lor \lnot !A$}
 \end{prooftree}
 Nu zoeken we !!a{derivation} van $\lfalse$ uit $\lnot(!A \lor
-\lnot !A)$. $\lfalse$ is de conclusie van $\Elim{\lnot}$, dus we
-kunnen die regel proberen:
+\lnot !A)$. Omdat $\lfalse$ de conclusie van $\Elim{\lnot}$ is,
+kunnen we die regel proberen:
 \begin{prooftree}
   \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}$}
   \DeduceC{$\lnot !A$}
@@ -210,8 +213,8 @@ kunnen die regel proberen:
   \DischargeRule{\FalseCl}{1}
   \UnaryInfC{$!A \lor \lnot !A$}
 \end{prooftree}
-Om !!a{derivation} van~$\lnot !A$ te vinden, passen we
-~$\Intro{\lnot}$ toe:
+Onze strategie om !!a{derivation} van~$\lnot !A$ te vinden, vereist
+een toepassing van~$\Intro{\lnot}$:
 \begin{prooftree}
   \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}, \Discharge{!A}{2}$}
   \DeduceC{$\lfalse$}
@@ -224,10 +227,10 @@ Om !!a{derivation} van~$\lnot !A$ te vinden, passen we
   \DischargeRule{\FalseCl}{1}
   \UnaryInfC{$!A \lor \lnot !A$}
 \end{prooftree}
-Hier krijgen we $\lfalse$ gemakkelijk met $\Elim{\lnot}$. We passen
-die regel toe op de aanname $\lnot(!A \lor \lnot !A)$ en op
-$!A \lor \lnot !A$. Deze tweede formule volgt uit onze nieuwe aanname
-$!A$ met~$\Intro{\lor}$:
+Hier kunnen we $\lfalse$ gemakkelijk verkrijgen door
+$\Elim{\lnot}$ toe te passen op de aanname
+$\lnot(!A \lor \lnot !A)$ en op $!A \lor \lnot !A$. De laatste
+formule volgt uit onze nieuwe aanname $!A$ met~$\Intro{\lor}$:
 \begin{prooftree}
   \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}$}
   \AxiomC{$\Discharge{!A}{2}$}
@@ -244,8 +247,8 @@ $!A$ met~$\Intro{\lor}$:
   \DischargeRule{\FalseCl}{1}
   \UnaryInfC{$!A \lor \lnot !A$}
 \end{prooftree}
-Rechts volgen we dezelfde stappen, maar krijgen we $!A$ met
-~\FalseCl:
+Rechts gebruiken we dezelfde strategie, behalve dat we $!A$ met
+~\FalseCl verkrijgen:
 \begin{prooftree}
   \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}$}
   \AxiomC{$\Discharge{!A}{2}$}
@@ -271,7 +274,7 @@ Rechts volgen we dezelfde stappen, maar krijgen we $!A$ met
 \end{ex}
 
 \begin{prob}
-Geef !!{derivation}s die het volgende laten zien:
+Geef !!{derivation}s die het volgende aantonen:
 \begin{enumerate}
 \item $!A \land (!B \land !C) \Proves (!A \land !B) \land !C$.
 \item $!A \lor (!B \lor !C) \Proves (!A \lor !B) \lor !C$.
@@ -281,7 +284,7 @@ Geef !!{derivation}s die het volgende laten zien:
 \end{prob}
 
 \begin{prob}
-Geef !!{derivation}s die het volgende laten zien:
+Geef !!{derivation}s die het volgende aantonen:
 \begin{enumerate}
 \item $(!A \lor !B) \lif !C \Proves !A \lif !C$.
 \item $(!A \lif !C) \land (!B \lif !C) \Proves (!A \lor !B) \lif !C$.
@@ -299,7 +302,7 @@ Geef !!{derivation}s die het volgende laten zien:
 \end{prob}
 
 \begin{prob}
-Geef !!{derivation}s die het volgende laten zien:
+Geef !!{derivation}s die het volgende aantonen:
 \begin{enumerate}
 \item $\lnot(!A \lif !B) \Proves !A$.
 \item $\lnot(!A \land !B) \Proves \lnot !A \lor \lnot !B$.

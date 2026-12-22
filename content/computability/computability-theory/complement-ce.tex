@@ -6,54 +6,51 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{cmp}{thy}{cmp}
-\olsection{Het complement is niet altijd berekenbaar opsombaar}
+\olfileid[nl]{cmp}{thy}{cmp}
+\olsection{Berekenbaar opsombare verzamelingen zijn niet gesloten onder complement}
 
-Stel dat $A$ berekenbaar opsombaar is. Is dan ook alles buiten~$A$
-altijd berekenbaar opsombaar? Dat complement is
-$\Complement{A} = \Nat \setminus A$. De volgende stelling en haar
-gevolg laten zien dat het antwoord ``nee'' is.
+Stel dat $A$ berekenbaar opsombaar is. Is het complement van~$A$,
+$\Complement{A} = \Nat \setminus A$, dan altijd eveneens berekenbaar
+opsombaar? De volgende stelling en gevolgtrekking tonen dat het
+antwoord ``nee'' is.
 
 \begin{thm}
 \ollabel{thm:ce-comp}
-Neem een willekeurige verzameling natuurlijke getallen $A$. De
-verzameling $A$ is precies dan berekenbaar als zowel $A$ zelf als haar
-complement $\Complement{A}$ berekenbaar opsombaar is.
+Laat $A$ een willekeurige verzameling natuurlijke getallen zijn. Dan
+is $A$ precies dan berekenbaar als zowel $A$ als $\Complement{A}$
+berekenbaar opsombaar is.
 \end{thm}
 
 \begin{proof}
-Eerst de ene richting. Als $A$ berekenbaar is, dan is ook
-$\Complement{A}$ berekenbaar ($\Char{A} = 1 \tsub
-\Char{\Complement{A}}$). Daarom zijn beide verzamelingen berekenbaar
-opsombaar.
+De voorwaartse richting is eenvoudig. Als $A$ berekenbaar is, dan is
+$\Complement{A}$ eveneens berekenbaar ($\Char{A} = 1 \tsub
+\Char{\Complement{A}}$), en zijn beide dus berekenbaar opsombaar.
 
-Nu de andere richting. Stel dat $A$ en~$\Complement{A}$ allebei
-berekenbaar opsombaar zijn. Laat $A$ het domein van~$\cfind{d}$ zijn,
-en laat $\Complement{A}$ het domein van~$\cfind{e}$ zijn. Definieer
-$h$ zo:
+Veronderstel voor de omgekeerde richting dat $A$ en~$\Complement{A}$
+beide berekenbaar opsombaar zijn. Laat $A$ het domein van~$\cfind{d}$
+zijn en $\Complement{A}$ het domein van~$\cfind{e}$. Definieer $h$ door
 \[
 h(x) = \umin{s}{(T(d,x,s) \lor T(e,x,s))}.
 \]
-Bij invoer~$x$ zoekt $h$ tegelijk naar een stoppende berekening van
-$\cfind{d}$ en naar een stoppende berekening van~$\cfind{e}$. Als
-$x \in A$, vindt de eerste zoekactie iets. Als $x \in \Complement{A}$,
-vindt de tweede iets. Een van beide gevallen geldt altijd, dus $h$ is
-een totale berekenbare functie. Voor iedere~$x$ schrijft de bron nu:
-$x \in A$ precies als $T(e, x, h(x))$, dus als $\cfind{e}$ de
-procedure is die een uitkomst heeft. Eerder kreeg de procedure voor A
-echter de letter d en die voor het complement de letter e. Hier moet e
-daarom als d worden gelezen. De relatie $T(e, x, h(x))$ is
-berekenbaar. Daarmee is ook $A$ berekenbaar.
+Bij invoer~$x$ zoekt $h$ dus naar een stoppende berekening van
+$\cfind{d}$ of naar een stoppende berekening van~$\cfind{e}$. Als
+$x \in A$, slaagt de eerste zoektocht; als $x \in \Complement{A}$,
+slaagt de tweede. De functie $h$ is daarom totaal berekenbaar. Voor
+iedere~$x$ schrijft de bron vervolgens dat $x \in A$ precies dan als
+$T(e, x, h(x))$, dat wil zeggen als $\cfind{e}$ de gedefinieerde
+functie is. De voorafgaande indextoewijzing koppelt d echter aan A en
+e aan haar complement; op deze plaats moet e dus als d worden gelezen.
+Omdat de relatie $T(e, x, h(x))$ berekenbaar is, is $A$ berekenbaar.
 \end{proof}
 
 \begin{explain}
-Zonder formules werkt het zo. Om $A$ te beslissen, zoeken we bij
-invoer $x$ tegelijk naar stoppende berekeningen van $\cfind{e}$ en
-$\cfind{f}$. Een van beide procedures moet stoppen. De bron zegt dat
-het getal in de verzameling zit als $\cfind{e}$ stopt. De letters zijn
-hier verschoven: volgens het bewijs horen achtereenvolgens d en e te
-staan. De eerste procedure is die voor de verzameling zelf. Stopt die,
-dan zit $x$ in~$A$; anders zit $x$ in~$\Complement{A}$.
+Informeel is de berekening eenvoudiger te doorzien. Om $A$ te
+beslissen, zoeken we bij invoer $x$ naar stoppende berekeningen van
+$\cfind{e}$ en $\cfind{f}$. Een van beide moet stoppen; de bron zegt
+dat, als dit $\cfind{e}$ is, $x$ tot~$A$ behoort en dat $x$ anders tot
+$\Complement{A}$ behoort. Volgens de indextoewijzing in het bewijs
+moeten de twee procedureletters hier achtereenvolgens als d en e
+worden gelezen; de eerste procedure is die voor A.
 \end{explain}
 
 \begin{cor}
@@ -62,10 +59,10 @@ $\Complement{K_0}$ is niet berekenbaar opsombaar.
 \end{cor}
 
 \begin{proof}
-De verzameling $K_0$ is wel berekenbaar opsombaar, maar niet
-berekenbaar. Als $\Complement{K_0}$ ook berekenbaar opsombaar was, zou
-$K_0$ volgens \olref{thm:ce-comp} berekenbaar zijn. Dat spreekt
-\olref[ncp]{thm:K-0} tegen.
+We weten dat $K_0$ berekenbaar opsombaar maar niet berekenbaar is. Als
+$\Complement{K_0}$ berekenbaar opsombaar was, dan zou $K_0$ volgens
+\olref{thm:ce-comp} berekenbaar zijn. Dit is in tegenspraak met
+\olref[ncp]{thm:K-0}.
 \end{proof}
 
 \end{document}

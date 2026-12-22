@@ -7,29 +7,29 @@
 \begin{document}
 
 \iftag{FOL}
-      {\olfileid[nl-gewoon]{fol}{axd}{pro}}
-      {\olfileid[nl-gewoon]{pl}{axd}{pro}}
+      {\olfileid[nl]{fol}{axd}{pro}}
+      {\olfileid[nl]{pl}{axd}{pro}}
 
 \olsection{Voorbeelden van \usetoken{P}{derivation}}
 
 
 \begin{ex}
-We willen $(\lnot !D \lor !E) \lif (!D \lif !E)$ bewijzen. Deze
-formule is geen invulling van een van onze axioma's. Daarom moeten we
-haar met de regel \MP{} !!{derive}. MP is onze enige regel. Staan $!A$
-en $!A \lif !B$ al in de rij, dan mogen we~$!B$ toevoegen. We kunnen
-beginnen met \olref[prp]{ax:lor3}. Vul voor~$!A$ de formule $\lnot !D$
-in, voor~$!B$ de formule~$!E$ en voor~$!C$ de formule $!D \lif !E$.
-Dan krijgen we
+Stel dat we $(\lnot !D \lor !E) \lif (!D \lif !E)$ willen bewijzen.
+Dit is duidelijk geen instantie van een van onze axioma's, dus moeten
+we de regel \MP{} gebruiken om de formule !!{derive}. Onze enige regel
+is~MP: uit $!A$ en $!A \lif !B$ mogen we~$!B$ als gerechtvaardigde stap
+opnemen. Een mogelijke strategie is \olref[prp]{ax:lor3} te gebruiken
+met $!A$ gelijk aan $\lnot !D$, $!B$ gelijk aan $!E$ en $!C$ gelijk
+aan $!D \lif !E$. Dat geeft de instantie
 \[
 (\lnot !D \lif (!D \lif !E)) \lif ((!E \lif (!D \lif !E)) \lif ((\lnot
 !D \lor !E) \lif (!D \lif !E))).
 \]
-Waarom helpt dit? Pas MP twee keer toe. Dan krijgen we het laatste
-deel, en dat is precies de formule die we zoeken. De formule $\lnot !D
-\lif (!D \lif !E)$ is een invulling van \olref[prp]{ax:lnot2}. Ook
-$!E \lif (!D \lif !E)$ is een invulling van
-\olref[prp]{ax:lif1}. Daarmee wordt onze !!{derivation}:
+Waarom? Twee toepassingen van MP leveren het laatste deel op, en dat
+is precies wat we willen. Verder zien we direct dat $\lnot !D \lif
+(!D \lif !E)$ een instantie is van \olref[prp]{ax:lnot2} en dat $!E
+\lif (!D \lif !E)$ een instantie is van \olref[prp]{ax:lif1}. Onze
+!!{derivation} luidt dus:
 \begin{derivation}
   1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\
   2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\
@@ -41,36 +41,37 @@ $!E \lif (!D \lif !E)$ is een invulling van
 \end{ex}
 
 \begin{ex}\ollabel{ex:identity}
-Nu zoeken we !!a{derivation} van $!D \lif !D$. Ook deze formule is
-geen invulling van een axioma. We moeten haar dus met \MP{}
-!!{derive}. Het axioma \olref[prp]{ax:lif1} heeft de vorm~$!A \lif
-!B$, en daarop kunnen we~\MP toepassen. Deze aanpak helpt alleen als
-de formule~$!B$ die \MP{} oplevert gelijk is aan~$!D \lif !D$. Dat is
-immers de formule die we willen !!{derive}. Dan moet~$!A$ gelijk zijn
-aan~$!D$. We kunnen dus deze invulling van
-\olref[prp]{ax:lif1} proberen:
+Laten we proberen !!a{derivation} van $!D \lif !D$ te vinden. Deze
+formule is geen instantie van een axioma, dus moeten we \MP{} gebruiken
+om haar !!{derive}. \Olref[prp]{ax:lif1} is een axioma van de vorm~$!A
+\lif !B$ waarop we~\MP kunnen toepassen. Om ons te helpen, moet de
+formule~$!B$ die \MP{} hier als correcte stap rechtvaardigt natuurlijk
+$!D \lif !D$ zijn, want die formule willen we !!{derive}. Dan moet~$!A$
+ook $!D$ zijn. We zouden dus de volgende instantie van
+\olref[prp]{ax:lif1} kunnen nemen:
 \[
 !D \lif (!D \lif !D)
 \]
-Voor \MP hebben we daarnaast de andere premisse nodig, namelijk~$!A$.
-In ons geval is dat~$!D$. Maar $!D$ alleen kunnen we niet
-!!{derive}. Deze aanpak werkt dus niet; we hebben een andere nodig.
+Om \MP toe te passen, moeten we ook de bijbehorende tweede premisse,
+namelijk~$!A$, rechtvaardigen. In ons geval is dat echter~$!D$, en
+$!D$ op zichzelf zullen we niet kunnen !!{derive}. We hebben dus een
+andere strategie nodig.
 
-Het andere axioma met alleen~$\lif$ is \olref[prp]{ax:lif2}:
+Het andere axioma waarin alleen~$\lif$ voorkomt, is
+\olref[prp]{ax:lif2}, namelijk
 \[
 (!A \lif (!B \lif !C)) \lif ((!A \lif !B) \lif (!A \lif !C))
 \]
-Pas \MP{} twee keer toe en we bereiken het laatste deel van deze
-formule. We zoeken daarom een invulling van \olref[prp]{ax:lif2}
-waarbij $!A \lif !C$ gelijk is aan $!D \lif !D$, de !!{formula} die we
-willen krijgen. Zowel~$!A$ als~$!C$ moet dan~$!D$ zijn. Nu moeten we
-$!B$ zo kiezen dat we zowel $!A \lif (!B \lif !C)$ als $!A \lif !B$
-kunnen gebruiken. In ons geval zijn dat $!D \lif (!B \lif !D)$ en $!D
-\lif !B$. Ook die twee formules moeten !!{derivable} zijn. De eerste
-is altijd een invulling van \olref[prp]{ax:lif1}, welke formule we ook
-voor~$!B$ kiezen. De tweede, $!D \lif !B$, is eveneens een invulling
-van \olref[prp]{ax:lif1} als $!B$ gelijk is aan $(!D \lif !D)$. We
-krijgen dus deze !!{derivation}:
+Met twee toepassingen van \MP{} kunnen we de laatste geneste
+implicatie bereiken. We zoeken dus opnieuw een instantie, ditmaal van
+\olref[prp]{ax:lif2}, waarin $!A \lif !C$ gelijk is aan $!D \lif !D$,
+de !!{formula} waarop we mikken. Dan zijn zowel~$!A$ als~$!C$ gelijk
+aan~$!D$. Hoe kiezen we~$!B$ zo dat zowel $!A \lif (!B \lif !C)$ als
+$!A \lif !B$, in ons geval dus $!D \lif (!B \lif !D)$ en $!D \lif
+!B$, ook !!{derivable} zijn? De eerste formule is al een instantie van
+\olref[prp]{ax:lif1}, ongeacht onze keuze voor~$!B$. En $!D \lif !B$
+is eveneens een instantie van \olref[prp]{ax:lif1} als $!B$ gelijk is
+aan $(!D \lif !D)$. Onze !!{derivation} is dus:
 \begin{derivation}
   1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\
   2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\
@@ -82,10 +83,10 @@ krijgen dus deze !!{derivation}:
 \end{ex}
 
 \begin{ex}\ollabel{ex:chain}
-Soms willen we laten zien dat er !!a{derivation} bestaat van een
-!!{formula} uit een aantal andere !!{formula}s~$\Gamma$. We laten hier
-bijvoorbeeld zien dat we $!A \lif !C$ kunnen !!{derive} uit $\Gamma =
-\{!A \lif !B, !B \lif !C\}$.
+Soms willen we aantonen dat er !!a{derivation} bestaat van een
+!!{formula} uit andere !!{formula}s~$\Gamma$. Laten we bijvoorbeeld
+aantonen dat we $!A \lif !C$ kunnen !!{derive} uit $\Gamma = \{!A \lif
+!B, !B \lif !C\}$.
 \begin{derivation}
   1. & $!A \lif !B$ & \Hyp\\
   2. & $!B \lif !C$ & \Hyp\\
@@ -96,8 +97,8 @@ bijvoorbeeld zien dat we $!A \lif !C$ kunnen !!{derive} uit $\Gamma =
   6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\
   7. & $!A \lif !C$ & 1, 6, \MP
 \end{derivation}
-De regels met het label ``\Hyp'' (voor ``hypothese'') laten zien dat de
-!!{formula} op zo'n regel !!a{element} is van~$\Gamma$.
+De regels met het label ``\Hyp'' (voor ``hypothese'') geven aan dat de
+!!{formula} op die regel !!a{element} is van~$\Gamma$.
 \end{ex}
 
 \begin{prop}
@@ -106,23 +107,23 @@ De regels met het label ``\Hyp'' (voor ``hypothese'') laten zien dat de
 \end{prop}
 
 \begin{proof}
-  Neem aan dat $\Gamma \Proves !A \lif !B$ en $\Gamma \Proves !B
-  \lif !C$. Er is dan !!a{derivation} van $!A \lif !B$ uit~$\Gamma$.
-  Er is ook !!a{derivation} van~$!B \lif !C$ uit~$\Gamma$. Zet de
-  tweede rij achter de eerste. Zo krijgen we één !!{derivation}. Voeg
-  daar nu de regels 3--7 van de !!{derivation} uit het vorige
-  voorbeeld aan toe. Het resultaat is !!a{derivation} van $!A \lif
-  !C$---dat is de laatste regel van de nieuwe !!{derivation}---uit
-  $\Gamma$. De reden waarom de regels 4 en~7 zijn toegestaan, blijft
-  kloppen. Vervang alleen de verwijzing naar regel~1 door een verwijzing naar de laatste
-  regel van de !!{derivation} van~$!A \lif !B$. Vervang de verwijzing
-  naar regel~2 door een verwijzing naar de laatste regel van de
-  !!{derivation} van~$!B \lif !C$.
+  Stel dat $\Gamma \Proves !A \lif !B$ en $\Gamma \Proves !B \lif
+  !C$. Dan bestaat er !!a{derivation} van $!A \lif !B$ uit~$\Gamma$,
+  en eveneens !!a{derivation} van~$!B \lif !C$ uit~$\Gamma$. Voeg
+  deze samen tot één !!{derivation} door ze achter elkaar te plaatsen.
+  Voeg vervolgens de regels 3--7 van de !!{derivation} uit het vorige
+  voorbeeld toe. Dit is !!a{derivation} van $!A \lif !C$---de laatste
+  regel van de nieuwe !!{derivation}---uit~$\Gamma$. De
+  rechtvaardigingen van de regels 4 en~7 blijven geldig als we de
+  verwijzing naar regel~1 vervangen door een verwijzing naar de
+  laatste regel van de !!{derivation} van~$!A \lif !B$, en de
+  verwijzing naar regel~2 door een verwijzing naar de laatste regel
+  van de !!{derivation} van~$!B \lif !C$.
 \end{proof}
 
 \begin{prob} 
-Laat zien dat de volgende beweringen gelden. Schrijf daarvoor
-!!{derivation}s uit die alleen de axioma's als uitgangspunt gebruiken:
+Toon de volgende beweringen aan door !!{derivation}s uit de axioma's
+te geven:
 \begin{enumerate} 
 \item $(!A \land !B) \lif (!B \land !A)$
 \item $((!A \land !B) \lif !C) \lif (!A \lif (!B \lif !C))$

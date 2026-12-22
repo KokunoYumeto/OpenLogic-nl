@@ -6,86 +6,83 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{cmp}{rec}{pri}
+\olfileid[nl]{cmp}{rec}{pri}
 \olsection{Priemgetallen}
 
-Met begrensde kwantificatie en begrensde minimalisatie kunnen we voor
-veel bekende functies en relaties bewijzen dat ze primitief recursief
-zijn. Neem bijvoorbeeld de uitspraak ``$x$ deelt $y$''. We schrijven
-die als $x \mid y$. De uitspraak $x \mid y$ klopt wanneer $y$ een geheel
-veelvoud is van~$x$. Is de deler niet nul, dan kun je $y$ zonder rest
-door~$x$ delen. Voor de getallen $x$ en $y$ zegt het tegengestelde: deel het
-tweede door het eerste. Blijft er een rest $> 0$ over, dan schrijven we
-$x \nmid y$. Dat is hetzelfde als het volgende: $x \mid y$ precies
-wanneer er een~$z$ bestaat waarvoor $x \cdot z = y$. Als zo'n $z$
-bestaat, moet die waarde $\leq y$ zijn. We hoeven dus maar tot die grens
-te zoeken: $x \mid y$ precies wanneer er een $z \le y$ bestaat waarvoor
-$x \cdot z = y$. We bouwen de relatie $x \mid y$ nu met begrensde
-existentiële kwantificatie op uit $=$ en vermenigvuldiging:
+Begrensde kwantificatie en begrensde minimalisatie leveren veel
+middelen om aan te tonen dat gebruikelijke functies en relaties
+primitief recursief zijn. Beschouw bijvoorbeeld de relatie ``$x$
+deelt $y$'', genoteerd als $x \mid y$. De relatie $x \mid y$ geldt als
+$y$ een geheel veelvoud is van~$x$. Als de deler niet nul is, betekent
+dit dat deling van $y$ door~$x$ zonder rest mogelijk is. (Voor $x$ en
+$y$ geldt het tegendeel als bij deling
+van het tweede getal door het eerste een rest $> 0$ overblijft; dan
+schrijven we $x \nmid y$.) Met andere woorden: $x \mid y$ dan en slechts
+dan als er een~$z$ bestaat waarvoor $x \cdot z = y$. Zo'n $z$ moet, als
+het bestaat, uiteraard $\leq y$ zijn. Dus geldt $x \mid y$ dan en slechts
+dan als er een $z \le y$ bestaat waarvoor $x \cdot z = y$. We kunnen de
+relatie $x \mid y$ door begrensde existentiële kwantificatie uit $=$ en
+vermenigvuldiging definiëren als
 \[
 x \mid y \defiff \bexists{z \leq y}{(x \cdot z) = y}.
 \]
-Daarmee hebben we bewezen dat $x \mid y$ primitief recursief is.
+Daarmee hebben we aangetoond dat $x \mid y$ primitief recursief is.
 
-Een natuurlijk getal~$x$ is een \emph{priemgetal} als het niet $0$ of
-$1$ is. Verder kun je het alleen zonder rest delen door $1$ en door het
-getal zelf. Dat betekent: als $y \mid x$, dan geldt $y = 1$ of~$y=x$. Om te
-controleren of $x$ priem is, hoeven we alleen te kijken of $y \mid x$
-voor alle $y \le x$. Een getal waarvoor $y > x$ geldt, kan onmogelijk
-een deler zijn; dan geldt~$y \nmid x$. De relatie
-$\fn{Prime}(x)$ geldt precies wanneer $x$ priem is. We leggen dat zo
-vast:
+Een natuurlijk getal~$x$ is \emph{priem} als het noch $0$ noch $1$ is
+en alleen deelbaar is door $1$ en zichzelf. Met andere woorden: zodra
+$y \mid x$, geldt ofwel $y = 1$, ofwel~$y=x$. Om te toetsen of $x$
+priem is, hoeven we slechts na te gaan of $y \mid x$ voor alle $y \le x$,
+want als $y > x$, dan geldt automatisch~$y \nmid x$. De relatie
+$\fn{Prime}(x)$, die dan en slechts dan geldt als $x$ priem is, kan dus
+worden gedefinieerd door
 \[
 \fn{Prime}(x) \defiff x \geq 2 \land \bforall{y \leq x}{(y \mid x \lif y
   = 1 \lor y = x)}
 \]
-Deze relatie is dus primitief recursief.
+en is bijgevolg primitief recursief.
 
-De rij priemgetallen begint met $2$, $3$, $5$, $7$, $11$, enzovoort.
-De functie $p(x)$ vertelt welk priemgetal op plaats $x$ in die rij
-staat. We beginnen bij nul: $p(0) = 2$, $p(1) = 3$, $p(2) = 5$,
-enzovoort. Voor het gemak schrijven we $p(x)$ vaak als $p_x$; zo is
-$p_0=2$, $p_1=3$, enzovoort.
+De priemgetallen zijn $2$, $3$, $5$, $7$, $11$, enzovoort. Beschouw de
+functie $p(x)$ die het $x$-de priemgetal in die rij geeft, dus $p(0) =
+2$, $p(1) = 3$, $p(2) = 5$, enzovoort. Voor het gemak schrijven we
+$p(x)$ vaak als $p_x$; zo is $p_0=2$, $p_1=3$, enzovoort.
 
-Stel dat we een functie
-$\fn{nextPrime(x)}$ hebben. Die geeft het eerste priemgetal dat groter
-is dan~$x$. Met die functie kunnen we $p$ gemakkelijk door primitieve
-recursie definiëren:
+Als we beschikten over een functie
+$\fn{nextPrime(x)}$ die het eerste priemgetal groter dan~$x$ geeft, dan
+kan $p$ gemakkelijk door primitieve recursie worden gedefinieerd:
 \begin{align*}
   p(0) & = 2\\
   p(x+1) & = \fn{nextPrime}(p(x))
 \end{align*}
-De waarde $\fn{nextPrime}(x)$ is de kleinste $y$ waarvoor $y > x$ en
-$y$~priem is. Je kunt de getallen dus op volgorde blijven proberen;
-dat is onbegrensd zoeken. Maar dankzij een resultaat van Euclides kan
-het ook met begrensde minimalisatie. Er is namelijk altijd een
-priemgetal dat groter is dan $x$. Dat priemgetal is niet groter dan
-$\fact{x}+1$:
+Omdat $\fn{nextPrime}(x)$ de kleinste $y$ is waarvoor $y > x$ en
+$y$~priem is, kan deze waarde gemakkelijk door onbegrensd zoeken worden
+berekend. Dankzij een resultaat van Euclides kan de functie echter ook
+door begrensde minimalisatie worden gedefinieerd: er bestaat altijd een
+priemgetal dat groter is dan $x$ en hoogstens $\fact{x}+1$ is.
 \[
   \fn{nextPrime(x)} =
   \bmin{y \leq \fact{x}+1}{(y > x \land \fn{Prime}(y))}.
 \]
-Daarmee zijn $\fn{nextPrime}(x)$ en dus ook $p(x)$ niet alleen
-berekenbaar, maar primitief recursief.
+Hieruit volgt dat $\fn{nextPrime}(x)$ en dus ook $p(x)$ niet alleen
+berekenbaar, maar primitief recursief zijn.
 
-(Waarom werkt die grens van Euclides? Voor nul en één voldoet het
-priemgetal twee meteen. Neem nu een groter natuurlijk getal. Laat
-$p_n$ het grootste priemgetal $\le x$ zijn en vermenigvuldig alle
-priemgetallen tot die grens: $p = p_0\cdot p_1 \cdot \dots \cdot p_n$.
-Dat zijn alle priemgetallen~$\le x$. Er zijn nu twee mogelijkheden.
-Of $p+1$ is zelf priem, of er ligt een priemgetal boven $x$ en
-onder~$p+1$. Waarom? Stel dat $p+1$ niet priem is. Dan bestaat er een
-priemgetal waarvoor $q \mid p+1$ en $q < p+1$. Geen enkel
-priemgetal $\le x$ deelt $p+1$. Volgens de definitie van~$p$ deelt elk
-priemgetal $p_i \le x$ namelijk $p$ met rest~$0$. Zo'n priemgetal
-$p_i \le x$ deelt $p+1$ met rest~$1$. Daarom geldt
-$p_i \nmid p+1$. Dus is $q$ een priemgetal $> x$ en $< p+1$.
-Verder geldt $p \le \fact{x}$. Er bestaat dus een priemgetal $> x$ dat
-$\le \fact{x}+1$ is.)
+(Voor wie het bewijs van de stelling van Euclides wil zien: voor nul en
+één volgt de beweerde grens meteen uit het priemgetal twee. Neem nu een
+groter natuurlijk getal. Zij $p_n$ het grootste priemgetal $\le x$ en
+beschouw het product $p = p_0\cdot p_1 \cdot \dots \cdot p_n$ van alle
+priemgetallen~$\le x$. Ofwel is $p+1$ priem, ofwel bestaat er een
+priemgetal dat groter is dan $x$ en kleiner dan~$p+1$. Waarom?
+Veronderstel dat $p+1$ niet priem is. Dan bestaat er een priemgetal
+waarvoor $q \mid p+1$ en $q < p+1$. Geen van de priemgetallen $\le x$
+deelt $p+1$. (Volgens de definitie van~$p$ deelt elk priemgetal
+$p_i \le x$ het getal~$p$, dus met rest~$0$. Elk priemgetal
+$p_i \le x$ deelt daarom $p+1$ met rest~$1$, zodat
+$p_i \nmid p+1$.) Bijgevolg is $q$ een priemgetal $> x$ en $< p+1$.
+Bovendien geldt $p \le \fact{x}$, zodat er een priemgetal $> x$ en
+$\le \fact{x}+1$ bestaat.)
 
 \begin{prob}
-Definieer met begrensde minimalisatie de gehele deling $d(x, y)$,
-waarbij een eventuele rest wordt weggelaten.
+Definieer de gehele deling $d(x, y)$ met behulp van begrensde
+minimalisatie.
 \end{prob}
 
 \end{document}

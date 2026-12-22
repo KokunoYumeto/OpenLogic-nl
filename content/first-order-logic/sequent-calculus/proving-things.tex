@@ -7,74 +7,74 @@
 \begin{document}
 
 \iftag{FOL}
-      {\olfileid[nl-gewoon]{fol}{seq}{pro}}
-      {\olfileid[nl-gewoon]{pl}{seq}{pro}}
+      {\olfileid[nl]{fol}{seq}{pro}}
+      {\olfileid[nl]{pl}{seq}{pro}}
 
-\olsection{Voorbeelden: zo bouw je \usetoken{P}{derivation}}
+\olsection{Voorbeelden van \usetoken{P}{derivation}}
 
 \begin{ex}
-Maak een $\Log{LK}$-!!{derivation} van de sequent $!A \land !B \Sequent !A$.
+Geef een $\Log{LK}$-!!{derivation} van de sequent $!A \land !B \Sequent !A$.
 
-We zetten eerst de gewenste eindsequent onderaan de !!{derivation}.
+We beginnen door de gewenste eindsequent onderaan de !!{derivation}
+te schrijven.
 \begin{prooftree}
 \AxiomC{}
 \UnaryInf$!A\land !B \fCenter !A$
 \end{prooftree}
-Nu moeten we uitzoeken welke afleidingsstap deze onderste sequent kan
-hebben opgeleverd. Dat kan een structurele regel zijn. Toch is het
-handig om eerst naar een logische regel te kijken. In de onderste
-sequent komt maar één logisch connectief voor: $\land$. We hebben dus
-een $\land$-regel nodig. Het $\land$-teken staat in het antecedent,
-oftewel aan de linkerkant van de sequent. Daarom nemen we de regel
-\LeftR{\land}.
+Vervolgens moeten we bepalen welke afleidingsstap een onderste sequent
+van deze vorm kan hebben. Dat zou een structurele regel kunnen zijn,
+maar het is verstandig eerst naar een logische regel te zoeken. Het
+enige logische connectief in de onderste sequent is $\land$. We zoeken
+dus een $\land$-regel. Omdat het $\land$-teken in het antecedent
+voorkomt, gaat het om de regel \LeftR{\land}.
 \begin{prooftree}
 \AxiomC{}
 \RightLabel{\LeftR{\land}}
 \UnaryInf$!A\land !B \fCenter !A$
 \end{prooftree}
-Boven deze toepassing van \LeftR{\land} kan een van twee sequenten
-staan: $!A \Sequent !A$ of $!B \Sequent !A$. De eerste sequent, $!A
-\Sequent !A$, is een beginsequent; dat is precies wat we zoeken. De
-tweede, $!B \Sequent !A$, is in het algemeen niet afleidbaar. We vullen
-daarom de eerste sequent in:
+Er zijn twee mogelijkheden voor de bovenste sequent van deze
+toepassing van \LeftR{\land}: dat kan $!A \Sequent !A$ of $!B
+\Sequent !A$ zijn. De sequent $!A \Sequent !A$ is een beginsequent,
+terwijl $!B \Sequent !A$ in het algemeen niet afleidbaar is. We vullen
+daarom de eerste bovenste sequent in:
 \begin{prooftree}
 \Axiom$!A \fCenter !A$
 \RightLabel{\LeftR{\land}}
 \UnaryInf$!A\land !B \fCenter !A$
 \end{prooftree}
-Daarmee hebben we een correcte $\Log{LK}$-!!{derivation} van de
+Hiermee hebben we een correcte $\Log{LK}$-!!{derivation} van de
 sequent $!A \land !B \Sequent !A$.
 \end{ex}
 
 \begin{ex}
-Maak een $\Log{LK}$-!!{derivation} van de sequent $\lnot !A \lor !B
+Geef een $\Log{LK}$-!!{derivation} van de sequent $\lnot !A \lor !B
 \Sequent !A \lif !B$.
 
-Begin weer onderaan de !!{derivation} en schrijf daar de gewenste
-eindsequent.
+Schrijf eerst de gewenste eindsequent onderaan de !!{derivation}.
 \begin{prooftree}
 \AxiomC{}
 \UnaryInf$\lnot !A \lor !B \fCenter !A \lif !B$
 \end{prooftree}
-Om te zien welke logische regel als laatste kan zijn gebruikt,
-bekijken we de logische tekens in de eindsequent: $\lnot$, $\lor$ en
-$\lif$. Op dit moment tellen alleen $\lor$ en $\lif$. Dat zijn de
-!!{main operator}s van !!{sentence}s in de eindsequent. Het
-$\lnot$-teken staat binnen het bereik van een ander connectief; dat
-handelen we later af. Voor de laatste stap kunnen we dus \LeftR{\lor}
-of \RightR{\lif} kiezen. Allebei kan. We nemen \RightR{\lif}, want dan
-hoeven we de afleiding nog niet meteen in twee takken te splitsen. Om
-de gegeven onderste sequent met \RightR{\lif} te krijgen, moet de
-afleiding er zo uitzien:
+Om een logische regel te vinden die deze eindsequent kan opleveren,
+bekijken we de logische connectieven erin: $\lnot$, $\lor$ en $\lif$.
+Voorlopig zijn alleen $\lor$ en $\lif$ van belang, omdat zij de
+!!{main operator}s zijn van !!{sentence}s in de eindsequent. Het
+$\lnot$-teken staat binnen het bereik van een ander connectief en
+komt daarom later aan bod. Voor de laatste afleidingsstap kunnen we dus
+kiezen tussen \LeftR{\lor} en \RightR{\lif}. Beide regels zijn
+mogelijk, maar we kiezen \RightR{\lif}, al was het maar omdat we het
+opsplitsen in twee takken dan nog even uitstellen. Uit de vorm van een
+toepassing van \RightR{\lif} met deze onderste sequent volgt dat de
+afleiding er zo uit moet zien:
 \begin{prooftree}
 \AxiomC{}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}} \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
 \end{prooftree}
 
-We kunnen de regel \LeftR{\lor} toepassen zodra $\lnot !A \lor !B$
-helemaal links in het antecedent staat. Volgens het regelschema splitst
-de afleiding dan in de volgende twee bovenste sequenten:
+Als we $\lnot !A \lor !B$ helemaal links in het antecedent plaatsen,
+kunnen we de regel \LeftR{\lor} toepassen. Volgens het regelschema
+moeten dan de volgende twee bovenste sequenten ontstaan:
 \begin{prooftree}
 \AxiomC{}
 \UnaryInf$\lnot !A, !A \fCenter !B$
@@ -87,9 +87,9 @@ de afleiding dan in de volgende twee bovenste sequenten:
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
 \end{prooftree}
-We werken van onder naar boven en willen bij beginsequenten uitkomen.
-De rechtertak is al bijna klaar: na één verzwakking en één verwisseling
-staat er bovenaan een beginsequent.
+Bedenk dat we van onder naar boven naar beginsequenten toewerken. We
+zijn daar nu bijna. In de rechtertak zijn nog slechts één verzwakking
+en één verwisseling nodig om een beginsequent te bereiken:
 \begin{prooftree}
 \AxiomC{}
 \UnaryInf$\lnot !A, !A \fCenter !B$
@@ -106,9 +106,9 @@ staat er bovenaan een beginsequent.
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
 \end{prooftree}
 
-Kijk nu naar de linkertak. Het enige logische connectief in
-!!{sentence} is daar $\lnot$. De !!{sentence}s met dat teken staan in
-het antecedent. Daarom gebruiken we de regel \LeftR{\lnot}.
+In de linkertak is het enige logische connectief in !!{sentence} het
+$\lnot$-teken in de !!{sentence}s van het antecedent. We hebben hier
+dus een toepassing van de regel \LeftR{\lnot} nodig.
 \begin{prooftree}
 \AxiomC{}
 \UnaryInf$ !A \fCenter !B, !A$
@@ -126,9 +126,8 @@ het antecedent. Daarom gebruiken we de regel \LeftR{\lnot}.
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
 \end{prooftree}
-Ook de linkertak is dan bijna klaar. Net als rechts zijn nog één
-verzwakking en één verwisseling nodig om op een beginsequent uit te
-komen.
+Net als in de rechtertak volstaan één verzwakking en één verwisseling
+om ook de linkertak met een beginsequent af te sluiten.
 \begin{prooftree}
 \Axiom$!A \fCenter !A$
 \RightLabel{\RightR{\Weakening}}
@@ -152,30 +151,32 @@ komen.
 \end{ex}
 
 \begin{ex}
-Maak een $\Log{LK}$-!!{derivation} van de sequent $\lnot !A \lor \lnot !B
+Geef een $\Log{LK}$-!!{derivation} van de sequent $\lnot !A \lor \lnot !B
 \Sequent \lnot (!A \land !B)$.
 
-We gebruiken dezelfde aanpak als hierboven en schrijven eerst de
-gewenste eindsequent onderaan.
+Met de voorgaande werkwijze schrijven we eerst de gewenste
+eindsequent onderaan.
 \begin{prooftree}
 \AxiomC{}
 \UnaryInf$ \lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B) $
 \end{prooftree}
-De hoofdconnectieven van de !!{sentence}s in de eindsequent zijn
-$\lor$ en $\lnot$. We kunnen hier met \LeftR{\lor} of met
-\RightR{\lnot} beginnen. We nemen \RightR{\lnot}; dan hoeven we de
-afleiding nog even niet in twee takken te splitsen.
+De beschikbare hoofdconnectieven van de !!{sentence}s in de
+eindsequent zijn $\lor$ en $\lnot$. Zowel \LeftR{\lor} als
+\RightR{\lnot} kan hier worden toegepast. We beginnen met
+\RightR{\lnot}, omdat we daarmee het opsplitsen in twee takken nog
+even uitstellen:
 \begin{prooftree}
 \AxiomC{}
 \UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
 \RightLabel{\RightR{\lnot}}
 \UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
 \end{prooftree}
-Nu kunnen we verder met \LeftR{\land} of met \LeftR{\lor}. We proberen
-eerst \LeftR{\land}. Daarboven kan dan $!A, \lnot !A \lor !B \Sequent
-\quad$ of $!B, \lnot !A \lor !B \Sequent \quad$ staan. De
-!!{derivation} werkt voor $!A$ en $!B$ op dezelfde manier, dus kiezen
-we de eerste sequent:
+Nu kunnen we kiezen tussen de regels \LeftR{\land} en
+\LeftR{\lor}. Laten we eerst nagaan wat er gebeurt als we
+\LeftR{\land} toepassen. Als bovenste sequent kunnen we dan $!A,
+\lnot !A \lor !B \Sequent \quad$ of $!B, \lnot !A
+\lor !B \Sequent \quad$ kiezen. De !!{derivation} is symmetrisch ten
+opzichte van $!A$ en $!B$, dus kiezen we de eerste mogelijkheid:
 \begin{prooftree}
 \AxiomC{}
 \UnaryInf$!A, \lnot !A \lor \lnot !B \fCenter $
@@ -184,7 +185,7 @@ we de eerste sequent:
 \RightLabel{\RightR{\lnot}}
 \UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
 \end{prooftree}
-Als we de !!{derivation} verder invullen, zien we het probleem:
+Als we de !!{derivation} verder invullen, lopen we echter vast:
 \begin{prooftree}
 \Axiom$!A \fCenter !A$
 \RightLabel{\LeftR{\lnot}}
@@ -203,11 +204,12 @@ Als we de !!{derivation} verder invullen, zien we het probleem:
 \RightLabel{\RightR{\lnot}}
 \UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
 \end{prooftree}
-De sequent bovenaan de rechtertak kan niet verder worden aangepakt.
-Ook met structurele regels kunnen we er geen beginsequent van maken.
-Dit pad loopt dus dood. De keuze voor \LeftR{\land} was verkeerd. We
-gaan terug naar de vorige tussenstand en gebruiken daar \LeftR{\lor}
-in plaats van die regel. Dan krijgen we
+De sequent bovenaan de rechtertak kan niet verder worden gereduceerd.
+Ook kunnen structurele afleidingsstappen er geen beginsequent van
+maken. Dit is dus niet de juiste route: de toepassing van
+\LeftR{\land} hierboven was een vergissing. We keren terug naar de
+voorgaande tussenstand en passen in plaats daarvan \LeftR{\lor} toe.
+Dat geeft
 \begin{prooftree}
 \AxiomC{}
 \UnaryInf$\lnot !A, !A \land !B \fCenter $
@@ -222,8 +224,8 @@ in plaats van die regel. Dan krijgen we
 \RightLabel{\RightR{\lnot}}
 \UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
 \end{prooftree}
-We maken beide takken af zoals we eerder hebben gedaan. Het resultaat
-is
+Als we beide takken op de eerder gebruikte manier voltooien, krijgen
+we
 \begin{prooftree}
 \Axiom$ !A \fCenter!A$
 \RightLabel{\LeftR{\land}}
@@ -244,16 +246,17 @@ is
 \RightLabel{\RightR{\lnot}}
 \UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
 \end{prooftree}
-(We hadden bij deze stappen de $\land$-regels ook lager dan de
-$\lnot$-regels kunnen zetten. Ook dan hadden we een correcte
-!!{derivation} gekregen.)
+(We hadden in deze stappen de $\land$-regels ook lager dan de
+$\lnot$-regels kunnen toepassen en toch een correcte !!{derivation}
+verkregen.)
 \end{ex}
 
 \begin{ex}
-Tot nu toe hebben we de contractieregel niet gebruikt, maar soms
-hebben we hem wel nodig. Stel dat we $\quad \Sequent !A \lor \lnot !A$
-willen bewijzen. Als we $\RightR{\lor}$ van onder naar boven toepassen,
-krijgen we een van deze twee !!{derivation}s:
+Tot nu toe hebben we de contractieregel niet gebruikt, maar soms is
+die wel nodig. Beschouw het volgende voorbeeld. We willen $\quad
+\Sequent !A \lor \lnot !A$ bewijzen. Als we $\RightR{\lor}$
+achterwaarts toepassen, krijgen we een van de volgende twee
+!!{derivation}s:
 \begin{prooftree}
 \AxiomC{}
 \UnaryInf$ \fCenter !A$
@@ -267,12 +270,12 @@ krijgen we een van deze twee !!{derivation}s:
 \RightLabel{\RightR{\lor}}
 \UnaryInf$ \fCenter !A \lor \lnot !A$
 \end{prooftree}
-Geen van beide komt bovenaan uit op een beginsequent. De oplossing is
-om de contractieregel van onder naar boven te lezen. Van boven naar
-beneden voegt die regel twee voorkomens van !!a{sentence} samen tot één
-voorkomen. Als we van onder naar boven een bewijs zoeken, mogen we dus
-in de premisse een extra voorkomen van $!A \lor \lnot !A$ laten staan.
-Dat kan bijvoorbeeld zo:
+Geen van beide loopt bovenaan uit op een beginsequent. Het beslissende
+inzicht is dat we met de contractieregel twee voorkomens van
+!!a{sentence} tot één kunnen samentrekken. Bij het zoeken naar een
+bewijs, dus wanneer we van onder naar boven werken, kunnen we daarom
+in de premisse een voorkomen van $!A \lor \lnot !A$ behouden,
+bijvoorbeeld als volgt:
 \begin{prooftree}
 \AxiomC{}
 \UnaryInf$ \fCenter !A \lor \lnot !A, !A$
@@ -281,8 +284,8 @@ Dat kan bijvoorbeeld zo:
 \RightLabel{\RightR{\Contraction}}
 \UnaryInf$ \fCenter !A \lor \lnot !A$
 \end{prooftree}
-Nu kunnen we $\RightR{\lor}$ nog een keer toepassen en ook $\lnot !A$
-krijgen. Daarmee wordt de !!{derivation} volledig.
+Nu kunnen we $\RightR{\lor}$ voor de tweede maal toepassen en ook
+$\lnot !A$ verkrijgen. Zo komen we tot een volledige !!{derivation}.
 \begin{prooftree}
 \Axiom$!A \fCenter !A$
 \RightLabel{\RightR{\lnot}}
@@ -299,7 +302,7 @@ krijgen. Daarmee wordt de !!{derivation} volledig.
 \end{ex}
 
 \begin{prob}
-Maak !!{derivation}s van de volgende sequenten:
+Geef !!{derivation}s van de volgende sequenten:
 \begin{enumerate}
 \item $!A \land (!B \land !C) \Sequent (!A \land !B) \land !C$.
 \item $!A \lor (!B \lor !C) \Sequent (!A \lor !B) \lor !C$.
@@ -309,7 +312,7 @@ Maak !!{derivation}s van de volgende sequenten:
 \end{prob}
 
 \begin{prob}
-Maak !!{derivation}s van de volgende sequenten:
+Geef !!{derivation}s van de volgende sequenten:
 \begin{enumerate}
 \item $(!A \lor !B) \lif !C \Sequent !A \lif !C$.
 \item $(!A \lif !C) \land (!B \lif !C) \Sequent (!A \lor !B) \lif !C$.
@@ -327,7 +330,7 @@ Maak !!{derivation}s van de volgende sequenten:
 \end{prob}
 
 \begin{prob}
-Maak !!{derivation}s van de volgende sequenten:
+Geef !!{derivation}s van de volgende sequenten:
 \begin{enumerate}
 \item $\lnot(!A \lif !B) \Sequent !A$.
 \item $\lnot(!A \land !B) \Sequent \lnot !A \lor \lnot !B$.
@@ -338,6 +341,6 @@ Maak !!{derivation}s van de volgende sequenten:
 \item $(!A \lif !B) \lif !A \Sequent !A$.
 \item $\Sequent (!A \lif !B) \lor (!B \lif !C)$.
 \end{enumerate}
-(Voor al deze opgaven is de regel $\RightR{\Contraction}$ nodig.)
+(Bij elk van deze opgaven is de regel $\RightR{\Contraction}$ nodig.)
 \end{prob}
 \end{document}

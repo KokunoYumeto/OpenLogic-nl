@@ -6,100 +6,96 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{cmp}{thy}{nfm}
-\olsection{De normaalvormstelling: één vaste vorm voor elke berekenbare functie}
+\olfileid[nl]{cmp}{thy}{nfm}
+\olsection{De normaalvormstelling}
 
-Stel dat we twee dingen kunnen doen. We kunnen een berekenbare functie
-precies beschrijven. En we kunnen controleren of een voorgesteld verslag
-echt alle stappen bevat van de berekening van die functie bij een
-bepaalde invoer. Het gekozen rekenmodel maakt dan niet uit. We kunnen de
-waarde van elke berekenbare functie~$f$ bij elke invoer~$x$ op dezelfde
-manier vinden:
+Stel dat we definities van berekenbare functies kunnen beschrijven en
+kunnen toetsen of een vermeende beschrijving van het volledige
+berekeningsverloop van zo'n functie bij een bepaalde invoer correct is.
+Dan ligt het voor de hand dat we, onafhankelijk van het
+berekeningsmodel, de waarde van elke berekenbare functie~$f$ bij elke
+invoer~$x$ als volgt kunnen bepalen:
 \begin{enumerate}
-  \item Loop alle mogelijke verslagen van volledige berekeningen langs.
-  \item Controleer of een verslag echt de berekening van~$f(x)$
+  \item Doorzoek alle mogelijke beschrijvingen van berekeningsverlopen.
+  \item Toets of een gegeven verslag werkelijk een berekening van~$f(x)$
   weergeeft.
-  \item Hebben we het juiste verslag gevonden, haal daar dan de waarde
-  van~$f(x)$ uit.
+  \item Haal de waarde van~$f(x)$ uit het juiste verslag zodra we dat
+  hebben gevonden.
 \end{enumerate}
-De normaalvormstelling van Kleene zegt dat dit inderdaad kan.
+Dat dit inderdaad zo is, is de inhoud van de normaalvormstelling van
+Kleene.
 
 \begin{thm}[De normaalvormstelling van Kleene]
 \ollabel{thm:normal-form}
 Er bestaan een primitief recursieve relatie~$T(e, x, s)$ en een
-primitief recursieve functie~$U(s)$ met deze eigenschap. Neem welke
-partieel berekenbare functie $f$ je maar wilt. Zo'n berekenbare functie
-hoeft niet bij elke invoer een uitkomst te hebben. Dan bestaat er een
-getal~$e$ waarvoor
+primitief recursieve functie~$U(s)$ met de volgende eigenschap: als $f$
+een willekeurige partieel berekenbare functie is, dan bestaat er een~$e$
+zodanig dat
 \[
 f(x) \simeq U(\umin{s}{T(e, x, s)})
 \]
-geldt voor elke~$x$.
+voor elke~$x$.
 \end{thm}
 
-\begin{proof}[Idee van het bewijs]
-Kies een rekenmodel. Daarin kunnen we precies beschrijven welke
-berekenbare functie~$f$ bedoeld is. We kunnen die beschrijving met het
-natuurlijke getal~$e$ coderen. Ook kunnen we precies vastleggen wat een
-``berekeningsrij'' is. Zo'n rij is een verslag van alle stappen waarmee
-de functie met index~$e$ bij invoer~$x$ wordt uitgerekend. Zo'n rij
-kunnen we ook als één getal~$s$ bewaren. De codering kan aan twee
-voorwaarden voldoen:
+\begin{proof}[Bewijsschets]
+Voor ieder berekeningsmodel kan men een beschrijving van de berekenbare
+functie~$f$ nauwkeurig definiëren en zo'n beschrijving met een natuurlijk
+getal~$e$ coderen. Ook kan men nauwkeurig het begrip
+``berekeningsrij'' definiëren. Zo'n rij legt het verloop vast waarmee de
+functie met index~$e$ bij invoer~$x$ wordt berekend. Een berekeningsrij
+kan eveneens door een getal~$s$ worden gecodeerd. Dit kan zo worden
+gedaan dat
 \begin{enumerate}
-  \item De relatie $T(e, x, s)$ controleert het getal~$s$. Ze geldt
-  precies dan als dat getal de berekeningsrij bewaart van de functie met
-  index~$e$ bij invoer~$x$.
-  \item De functie $U(s)$ haalt uit een door~$s$ gecodeerde
-  berekeningsrij de uiteindelijke uitkomst.
+  \item de relatie $T(e, x, s)$ precies dan geldt als het getal~$s$ de
+  berekeningsrij codeert van de functie met index~$e$ bij invoer~$x$,
+  en
+  \item de functie $U(s)$ aan een door~$s$ gecodeerde berekeningsrij
+  de uiteindelijke uitkomst van die berekening toekent,
 \end{enumerate}
-Beide zijn berekenbaar. Ze zijn zelfs primitief recursief: de
-relatie~$T$ en de functie~$U$ horen allebei tot die strengere klasse.
+en beide berekenbaar zijn. Sterker nog: de relatie~$T$ en de functie~$U$
+zijn primitief recursief.
 \end{proof}
 
 \begin{explain}
-Voor een volledig bewijs zouden we eerst één rekenmodel moeten kiezen.
-Daarna zouden we precies moeten uitwerken hoe we functiebeschrijvingen
-en berekeningsrijen coderen. Ook zouden we moeten bewijzen dat de
-relatie~$T$ en de functie~$U$ primitief recursief zijn. Voor de meeste
-toepassingen is minder nodig. Dan is het genoeg dat $T$ en~$U$
-berekenbaar zijn en dat $U$~totaal is, dus bij elke invoer een uitkomst
-heeft.
+Voor een volledig bewijs van de normaalvormstelling zouden we een
+berekeningsmodel moeten vastleggen, de codering van beschrijvingen van
+berekenbare functies en berekeningsrijen in detail moeten uitvoeren en
+moeten verifiëren dat de relatie~$T$ en de functie~$U$ primitief
+recursief zijn. Voor de meeste toepassingen volstaat het dat $T$ en~$U$
+berekenbaar zijn en dat $U$~totaal is.
 
-Onthoud het bewijs zo: $\umin{s}{T(e, x, s)}$ zoekt naar een
-berekeningsrij van de functie met index~$e$ bij invoer~$x$. Als zo'n rij
-bestaat, haalt $U$ de uitkomst eruit.
+Het bewijs van de normaalvormstelling kan men het best als volgt
+onthouden: $\umin{s}{T(e, x, s)}$ zoekt een berekeningsrij van de
+functie met index~$e$ bij invoer~$x$, en $U$ geeft de uitkomst van die
+berekeningsrij terug als er zo'n rij bestaat.
 \end{explain}
 
-Kleene gebruikte oorspronkelijk de partieel recursieve functies als
-rekenmodel. In dat model blijkt iets belangrijks. Voor de definitie van
-een functie hoeven we maar één keer onbegrensd te zoeken, dus zonder
-vooraf een bovengrens vast te leggen. Daarvoor is één operator
-$\umin{y}{f(\vec x, y)}$ nodig. In die zin heeft elke partieel recursieve
-functie een normaalvorm. We kunnen elke functie uit die klasse in deze
-ene vaste vorm schrijven.
+Als de partieel recursieve functies het berekeningsmodel vormen, zoals
+bij Kleene oorspronkelijk het geval was, volgt dat voor de definitie van
+elke functie slechts één toepassing van onbegrensd zoeken nodig is, dus
+één operator $\umin{y}{f(\vec x, y)}$. In die zin heeft iedere partieel
+recursieve functie een normaalvorm.
 
-Met $T$ en $U$ kunnen we de lijst $\cfind{0}$, $\cfind{1}$,
-$\cfind{2}$, \dots{} vastleggen. We kiezen nu geschikte versies van $T$
-en~$U$ en houden die vanaf hier vast. De vergelijking
+Met $T$ en $U$ kan men de opsomming $\cfind{0}$, $\cfind{1}$,
+$\cfind{2}$, \dots{} definiëren. Voortaan nemen we aan dat een geschikte
+keuze van $T$ en~$U$ is vastgelegd en beschouwen we de vergelijking
 \[
 \cfind{e}(x) \simeq U(\umin{s}{T(e,x,s)})
 \]
-is voortaan precies wat we met de \emph{definitie} van $\cfind{e}$
-bedoelen.
+als de \emph{definitie} van $\cfind{e}$.
 
-Nog een nuttig feit:
+Daarnaast geldt het volgende nuttige feit:
 
 \begin{thm}
-Voor elke partieel berekenbare functie bestaan oneindig veel indices.
+Elke partieel berekenbare functie heeft oneindig veel indices.
 \end{thm}
 
-Ook hier zie je gemakkelijk waarom. Begin met een beschrijving van een
-berekenbare functie. Maak een nieuwe beschrijving. Die berekent dezelfde
-functie en heeft dus dezelfde invoer-uitvoerparen. Voeg alleen eerst een
-stap toe die niets aan de berekening verandert. Laat het programma
-bijvoorbeeld controleren of $0 = 0$, of tot $5$ tellen. Daarna voert het
-de oorspronkelijke berekening uit. De nieuwe beschrijving heeft altijd
-een andere index. Toch zijn beide getallen indices van dezelfde functie;
-alleen de weg naar de uitkomst verschilt een beetje.
+Ook dit is intuïtief duidelijk. Bij elke (beschrijving van een)
+berekenbare functie kan men een andere beschrijving maken die dezelfde
+functie, met dezelfde invoer-uitvoerparen, berekent, maar bijvoorbeeld
+eerst iets doet dat geen invloed op de berekening heeft (zoals toetsen
+of $0 = 0$, of tot $5$ tellen). De index van de gewijzigde beschrijving
+verschilt steeds van de oorspronkelijke index. Beide zijn indices van
+dezelfde functie; alleen de wijze van berekenen verschilt enigszins.
 
 \end{document}

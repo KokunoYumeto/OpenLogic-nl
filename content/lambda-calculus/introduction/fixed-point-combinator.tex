@@ -6,14 +6,12 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{lam}{int}{fix}
-\olsection{Dekpuntscombinatoren: een term maken die op hetzelfde neerkomt
-als je er een andere term op toepast}
+\olfileid[nl]{lam}{int}{fix}
+\olsection{Dekpuntscombinatoren}
 
-Begin met een lambda-term $g$. We zoeken een andere term $k$. Die moet
-de volgende eigenschap hebben: de term $k$ is $\beta$-equivalent aan
-$gk$. Dit betekent dat beide termen door verder te reduceren bij
-dezelfde term kunnen uitkomen. Definieer nu
+Stel dat een lambda-term $g$ is gegeven en dat we een andere term $k$
+zoeken met de eigenschap dat $k$ $\beta$-equivalent is aan $gk$.
+Definieer volgens onze notatieafspraken de termen
 \[
 \fn{diag}(x) = xx
 \]
@@ -21,33 +19,24 @@ en
 \[
 l(x) = g(\fn{diag}(x))
 \]
-De eerste definitie zegt: pas de invoer op zichzelf toe. De tweede laat
-de gegeven lambda-term vervolgens werken op het resultaat. Volgens onze
-notatieafspraak is $l$ dus de term $\lambd[x][g(xx)]$. Neem voor $k$ de
-term $ll$. Dan krijgen we
+Met andere woorden, $l$ is de term $\lambd[x][g(xx)]$. Laat $k$ de term
+$ll$ zijn. Dan geldt
 \begin{align*}
 k & = (\lambd[x][g(xx)])(\lambd[x][g(xx)]) \\
 & \red  g((\lambd[x][g(xx)])(\lambd[x][g(xx)])) \\
 & = gk.
 \end{align*}
-De eerste regel schrijft beide exemplaren van de term volledig uit. In
-de tweede regel passen we de lambda-abstractie op zichzelf toe. Vooraan
-verschijnt daardoor de gegeven lambda-term, met de hele term uit de
-eerste regel als argument.
-Neem nu
+Nemen we
 \[
 Y = \lambd[g][((\lambd[x][g(xx)])(\lambd[x][g(xx)]))]
 \]
-Geef de zojuist gedefinieerde combinator de gegeven lambda-term als
-invoer. Dan reduceren $Yg$ en $g(Yg)$ tot dezelfde term. Daarom geldt
-$Yg \equiv_\beta g(Yg)$. Deze eerste versie heet de combinator van
-Curry. We kunnen ook de volgende combinator nemen:
+dan reduceren $Yg$ en $g(Yg)$ tot een gemeenschappelijke term. Dus
+$Yg \equiv_\beta g(Yg)$. Deze eerste versie heet de combinator van Curry. Nemen
+we in plaats daarvan
 \[
 Y = (\lambd[xg][g(xxg)])(\lambd[xg][g(xxg)])
 \]
-Bij deze versie reduceert $Yg$ rechtstreeks tot $g(Yg)$. Een gerichte
-reductie zegt meer dan alleen dat de twee termen allebei tot een
-gemeenschappelijke term reduceren. Deze laatste versie van $Y$ heet de
-combinator van Turing.
+dan reduceert $Yg$ zelfs tot $g(Yg)$, wat een sterkere bewering is.
+Deze laatste versie van $Y$ heet de combinator van Turing.
 
 \end{document}

@@ -7,40 +7,40 @@
 \begin{document}
 
 \iftag{FOL}
-      {\olfileid[nl-gewoon]{fol}{tab}{ptn}}
-      {\olfileid[nl-gewoon]{pl}{tab}{ptn}}
+      {\olfileid[nl]{fol}{tab}{ptn}}
+      {\olfileid[nl]{pl}{tab}{ptn}}
       
-\olsection{Begrippen over wat bewijsbaar is}
+\olsection{Bewijstheoretische begrippen}
 
 \begin{editorial}
-In deze paragraaf leggen we vast wanneer iets met tableaus bewijsbaar
-is en wanneer een verzameling zinnen consistent is.
+Deze paragraaf bundelt de definities van de afleidbaarheidsrelatie
+en consistentie voor tableaus.
 \end{editorial}
 
 \begin{explain}
-We hebben al drie belangrijke begrippen over betekenis gedefinieerd:
-geldigheid, logisch gevolg en vervulbaarheid. Nu geven we de
-bijbehorende \emph{begrippen over wat bewijsbaar is}. Daarbij kijken we
-niet of !!{sentence}s waar zijn in !!{structure}s. We kijken of er
-bepaalde gesloten !!{tableau}s bestaan. Een belangrijke ontdekking was
-dat beide manieren steeds hetzelfde antwoord geven. Dat is precies wat
-de \emph{correctheids-} en \emph{volledigheidsstellingen} zeggen.
+Zoals we enkele belangrijke semantische begrippen hebben gedefinieerd
+(geldigheid, logisch gevolg en vervulbaarheid), definiëren we nu de
+overeenkomstige \emph{bewijstheoretische begrippen}. Deze worden niet
+gedefinieerd door na te gaan of !!{sentence}s in !!{structure}s waar
+zijn, maar door na te gaan of bepaalde gesloten !!{tableau}s bestaan.
+Het was een belangrijke ontdekking dat deze begrippen samenvallen. Dit
+is de inhoud van de \emph{correctheids-} en
+\emph{volledigheidsstellingen}.
 \end{explain}
 
 
 \begin{defn}[Stellingen]
-Een !!{sentence}~$!A$ noemen we een \emph{stelling} als er een gesloten
+Een !!{sentence}~$!A$ is een \emph{stelling} als er een gesloten
 !!{tableau} bestaat voor~$\sFmla{\False}{!A}$. We schrijven
 $\Proves !A$ als $!A$ een stelling is en $\Proves/ !A$ als dat niet
 zo is.
 \end{defn}
 
 \begin{defn}[!!^{derivability}]
-!!^a{sentence} $!A$ is precies dan \emph{!!{derivable} uit} een
-verzameling !!{sentence}s~$\Gamma$, $\Gamma \Proves !A$, als we een
-eindige verzameling
-$\{!B_1, \dots, !B_n\} \subseteq \Gamma$ kunnen kiezen waarvoor een
-gesloten !!{tableau} bestaat voor de verzameling
+!!^a{sentence} $!A$ is \emph{!!{derivable} uit} een verzameling
+!!{sentence}s~$\Gamma$, $\Gamma \Proves !A$, dan en slechts dan als er
+een eindige verzameling $\{!B_1, \dots, !B_n\} \subseteq \Gamma$ is
+en er een gesloten !!{tableau} bestaat voor de verzameling
 \[
 \{
   \sFmla{\False}{!A},
@@ -53,38 +53,37 @@ $\Gamma \Proves/ !A$.
 \end{defn}
 
 \begin{defn}[Consistentie]
-Een verzameling !!{sentence}s~$\Gamma$ noemen we precies dan
-\emph{inconsistent} als we er een eindige verzameling
-$\{!B_1, \dots, !B_n\} \subseteq \Gamma$ uit kunnen kiezen waarvoor
-een gesloten !!{tableau} bestaat voor de verzameling
+Een verzameling !!{sentence}s~$\Gamma$ heet \emph{inconsistent} dan en
+slechts dan als er een eindige verzameling
+$\{!B_1, \dots, !B_n\} \subseteq \Gamma$ is en er een gesloten
+!!{tableau} bestaat voor de verzameling
 \[
 \{
   \sFmla{\True}{!B_1}, \dots,
   \sFmla{\True}{!B_n}  
   \}.
 \]
-Als $\Gamma$ niet inconsistent is, noemen we die verzameling
-\emph{consistent}.
+Als $\Gamma$ niet inconsistent is, noemen we haar \emph{consistent}.
 \end{defn}
 
-\begin{prop}[Reflexiviteit: wat is aangenomen, volgt ook]
+\begin{prop}[Reflexiviteit]
 \ollabel{prop:reflexivity}
 Als $!A \in \Gamma$, dan $\Gamma \Proves !A$.
 \end{prop}
 
 \begin{proof}
-Als $!A \in \Gamma$, is $\{!A\}$ een eindige deelverzameling
-van~$\Gamma$. Het volgende !!{tableau}
+Als $!A \in \Gamma$, dan is $\{!A\}$ een eindige deelverzameling
+van~$\Gamma$ en is het !!{tableau}
 \begin{oltableau}
   [\sFmla{\False}{\formula{A}}, just = \TAss
     [\sFmla{\True}{\formula{A}}, just = \TAss,close]
   ]
 \end{oltableau}
-is gesloten.
+gesloten.
 \end{proof}
   
 
-\begin{prop}[Monotoniciteit: extra aannamen mogen erbij]
+\begin{prop}[Monotoniciteit]
 \ollabel{prop:monotonicity}
 Als $\Gamma \subseteq \Delta$ en $\Gamma \Proves !A$, dan $\Delta
 \Proves !A$.
@@ -95,61 +94,59 @@ Elke eindige deelverzameling van~$\Gamma$ is ook een eindige
 deelverzameling van~$\Delta$.
 \end{proof}
 
-\begin{prop}[Transitiviteit: afleidingen achter elkaar zetten]
+\begin{prop}[Transitiviteit]
 \ollabel{prop:transitivity}
 Als $\Gamma \Proves !A$ en $\{!A\} \cup
 \Delta \Proves !B$, dan $\Gamma \cup \Delta \Proves !B$.
 \end{prop}
 
 \begin{proof}
-Stel dat $\{!A\} \cup \Delta \Proves !B$. Dan is er een eindige
+Als $\{!A\} \cup \Delta \Proves !B$, dan is er een eindige
 deelverzameling $\Delta_0 =
-\{!C_1, \dots, !C_n\} \subseteq \Delta$ waarvoor
+\{!C_1, \dots, !C_n\} \subseteq \Delta$ zodat
 \begin{align*}
 \{\sFmla{\False}{!B}, & \sFmla{\True}{!A}, \sFmla{\True}{!C_1},
 \dots, \sFmla{\True}{!C_n}\}
-\intertext{een gesloten !!{tableau} bestaat. Stel nu dat
-  $\Gamma \Proves !A$. Dan zijn er $!D_1$, \dots,
-  $!D_m \subseteq \Gamma$ waarvoor}
+\intertext{een gesloten !!{tableau} heeft. Als $\Gamma \Proves !A$,
+  dan zijn er $!D_1$, \dots, $!D_m \subseteq \Gamma$ zodat}
 \{\sFmla{\False}{!A}, & \sFmla{\True}{!D_1},
 \dots, \sFmla{\True}{!D_m}\}
 \end{align*}
-een gesloten !!{tableau} bestaat.
+een gesloten !!{tableau} heeft.
 
-Bekijk nu het !!{tableau} met de aannamen
+Beschouw nu het !!{tableau} met de aannamen
 \[
 \sFmla{\False}{!B},
 \sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_n},
 \sFmla{\True}{!D_1}, \dots, \sFmla{\True}{!D_m}.
 \]
-Pas de regel \Cut{} toe op~$!A$. Daardoor splitst het !!{tableau} in
-twee takken. De ene krijgt $\sFmla{\True}{!A}$; de andere krijgt
-$\sFmla{\False}{!A}$. Op de eerste tak staan dan alle elementen van
+Pas op~$!A$ de regel \Cut{} toe. Hierdoor ontstaan twee takken: de ene
+bevat $\sFmla{\True}{!A}$, de andere $\sFmla{\False}{!A}$. Op de ene
+tak zijn dus alle elementen van
 \[
 \{\sFmla{\False}{!B}, \sFmla{\True}{!A},
 \sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_n}\}
 \]
-We weten dat er voor deze aannamen een gesloten !!{tableau} bestaat.
-Dat kunnen we dus aan deze tak vastmaken. Elke tak die via
-$\sFmla{\True}{!A}$ loopt, sluit dan. Op de andere tak staan alle
-elementen van
+beschikbaar. Omdat er voor deze aannamen een gesloten !!{tableau}
+bestaat, kunnen we dat aan deze tak vastmaken; elke tak die door
+$\sFmla{\True}{!A}$ loopt, sluit. Op de andere tak zijn alle elementen
+van
 \[
 \{\sFmla{\False}{!A}, \sFmla{\True}{!D_1}, \dots,
 \sFmla{\True}{!D_m}\}
 \]
-Ook die kant kunnen we aanvullen tot een gesloten !!{tableau}. Zo
-krijgen we één gesloten tableau. Daarmee hebben we laten zien dat
-$\Gamma \cup \Delta \Proves !B$.
+beschikbaar. We kunnen dus ook de andere kant aanvullen tot een
+gesloten !!{tableau}. Dit bewijst $\Gamma \cup \Delta \Proves !B$.
 \end{proof}
 
-Hieruit volgen twee nuttige gevallen. Als $\Gamma \Proves !A$ en $!A
-\Proves !B$, dan $\Gamma \Proves !B$. En als $!A_1,
+Dit betekent in het bijzonder dat als $\Gamma \Proves !A$ en $!A
+\Proves !B$, dan $\Gamma \Proves !B$. Hieruit volgt ook dat als $!A_1,
 \dots, !A_n \Proves !B$ en $\Gamma \Proves !A_i$ voor elke~$i$, dan
 $\Gamma \Proves !B$.
 
 \begin{prop}
 \ollabel{prop:incons}
-$\Gamma$ is precies dan inconsistent als $\Gamma \Proves !A$ geldt
+$\Gamma$ is inconsistent dan en slechts dan als $\Gamma \Proves !A$
 voor elke !!{sentence}~$!A$.
 \end{prop}
 
@@ -159,44 +156,42 @@ Opgave.
 
 \tagprob{FOL}
 \begin{prob}
-Geef een bewijs van \olref[fol][tab][ptn]{prop:incons}
+Bewijs \olref[fol][tab][ptn]{prop:incons}
 \end{prob}
 \tagendprob
 
 \tagprob{notFOL}
 \begin{prob}
-Geef een bewijs van \olref[pl][tab][ptn]{prop:incons}
+Bewijs \olref[pl][tab][ptn]{prop:incons}
 \end{prob}
 \tagendprob
 
-\begin{prop}[Compactheid: eindige delen zijn genoeg]
+\begin{prop}[Compactheid]
   \ollabel{prop:proves-compact}
   \begin{enumerate}
-  \item Als $\Gamma \Proves !A$, dan kunnen we een eindige
-    deelverzameling $\Gamma_0 \subseteq \Gamma$ kiezen waarvoor
-    $\Gamma_0 \Proves !A$.
+  \item Als $\Gamma \Proves !A$, dan is er een eindige deelverzameling
+    $\Gamma_0 \subseteq \Gamma$ zodat $\Gamma_0 \Proves !A$.
   \item Als elke eindige deelverzameling van~$\Gamma$ consistent is,
-    dan is $\Gamma$ zelf consistent.
+    dan is $\Gamma$ consistent.
   \end{enumerate}
 \end{prop}
 
 \begin{proof}
   \begin{enumerate}
-    \item Stel dat $\Gamma \Proves !A$. Dan is er een eindige
+    \item Als $\Gamma \Proves !A$, dan bestaan er een eindige
       deelverzameling $\Gamma_0 = \{!B_1, \dots, !B_n\}$ en een
       gesloten !!{tableau} voor
       \[
       \{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
       \]
-      Datzelfde !!{tableau} bewijst ook $\Gamma_0 \Proves !A$.
-    \item Stel dat $\Gamma$ inconsistent is. Dan is er een eindige
-      deelverzameling $\Gamma_0 = \{!B_1, \dots, !B_n\}$ waarvoor een
-      gesloten !!{tableau} bestaat voor
+      Dit !!{tableau} bewijst ook $\Gamma_0 \Proves !A$.
+    \item Als $\Gamma$ inconsistent is, dan bestaat er voor een eindige
+      deelverzameling $\Gamma_0 = \{!B_1, \dots, !B_n\}$ een gesloten
+      !!{tableau} voor
       \[
       \{\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
       \]
-      Dit gesloten !!{tableau} laat zien dat $\Gamma_0$ inconsistent
-      is.
+      Dit gesloten !!{tableau} bewijst dat $\Gamma_0$ inconsistent is.
   \end{enumerate}
 \end{proof}
 

@@ -6,60 +6,59 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{cmp}{rec}{seq}
+\olfileid[nl]{cmp}{rec}{seq}
 \olsection{Rijen}
 
-De verzameling primitief recursieve functies kan opmerkelijk veel aan.
-Om er nog meer mee te kunnen, hebben we een goede manier nodig om
-\emph{rijen} te verwerken. We laten daarom elke eindige rij natuurlijke
-getallen bij een natuurlijk getal horen. Dat doen we zo: de rij
-$\langle a_0, a_1, a_2, \dots, a_k \rangle$ hoort bij het getal
+De verzameling primitief recursieve functies is opmerkelijk robuust.
+We kunnen echter nog meer doen zodra we een geschikt middel hebben
+ontwikkeld om met \emph{rijen} om te gaan. We identificeren eindige
+rijen natuurlijke getallen als volgt met natuurlijke getallen: de rij
+$\langle a_0, a_1, a_2, \dots, a_k \rangle$ correspondeert met het
+getal
 \[
 p_0^{a_0+1} \cdot p_1^{a_1+1} \cdot p_2^{a_2+1} \cdot \dots \cdot
 p_k^{a_k+1}.
 \]
-Bij elke exponent tellen we één op. Daardoor krijgen bijvoorbeeld de
+We tellen één bij de exponenten op om te waarborgen dat bijvoorbeeld de
 rijen $\langle 2, 7, 3\rangle$ en $\langle 2, 7, 3, 0, 0 \rangle$
-verschillende getalcodes: de twee nullen aan het einde verdwijnen niet
-uit de code. Zowel $0$ als~$1$ kan de lege rij coderen. We kiezen hier
-concreet $\emptyseq$ als naam voor~$0$.
+verschillende getalcodes hebben. Zowel $0$ als~$1$ kan als code voor de
+lege rij dienen; concreet laten we $\emptyseq$ staan voor~$0$.
 
-Waarom werkt deze code? Dat volgt uit de hoofdstelling van de
-rekenkunde. Die zegt dat elk natuurlijk getal $n \ge 2$ op precies één
-manier kan worden geschreven in de vorm
+Dat deze codering van rijen werkt, volgt uit de zogeheten hoofdstelling
+van de rekenkunde: elk natuurlijk getal $n \ge 2$ kan op precies één
+manier worden geschreven in de vorm
 \[
 n = p_0^{a_0} \cdot p_1^{a_1} \cdot \dots \cdot p_k^{a_k}
 \]
-met $a_k \ge 1$. Daarom is de afbeelding $\tuple{}(a_0,
-\dots, a_k) = \tuple{a_0, \dots, a_k}$ injectief. Dat betekent hier:
-verschillende rijen krijgen verschillende getallen, en bij elk getal
+met $a_k \ge 1$. Dit waarborgt dat de afbeelding $\tuple{}(a_0,
+\dots, a_k) = \tuple{a_0, \dots, a_k}$ injectief is: verschillende
+rijen worden op verschillende getallen afgebeeld en bij elk getal
 hoort hoogstens één rij.
 
-We laten nu zien dat vier bewerkingen primitief recursief zijn: de
-lengte van een rij bepalen, haar $i$-de element bepalen, een element
-achteraan toevoegen en twee rijen achter elkaar zetten.
+We tonen nu aan dat de bewerkingen die de lengte van een rij en haar
+$i$-de element bepalen, een element achter een rij voegen en twee
+rijen aaneenschakelen, allemaal primitief recursief zijn.
 
 \begin{prop}
-  De functie $\len{s}$ geeft de lengte van de rij $s$ en is primitief
-  recursief.
+  De functie $\len{s}$, die de lengte van de rij $s$ geeft, is
+  primitief recursief.
 \end{prop}
 
 \begin{proof}
-  Definieer de relatie $R(i, s)$ door
+  Zij $R(i, s)$ de relatie die wordt gedefinieerd door
   \[
   R(i, s) \text{ dan en slechts dan als }
   p_i \mid s \land p_{i+1} \nmid s.
   \]
-  $R$ is duidelijk primitief recursief. Neem nu aan dat $s$ de code van
-  een niet-lege rij is, dus
+  $R$ is duidelijk primitief recursief. Als $s$ de code van een
+  niet-lege rij is, dus
   \[
   s = p_0^{a_0+1} \cdot \dots \cdot p_{k}^{a_{k}+1},
   \]
-  Dan geldt $R(i,s)$ wanneer $p_i$ het grootste priemgetal is waarvoor
-  $p_i \mid s$, dus wanneer $i = k$. Bij alle eerdere plaatsen deelt
-  ook het volgende priemgetal de code; bij deze laatste plaats niet. De
-  lengte van $s$ is daarom $i+1$ precies wanneer $p_i$ het grootste
-  priemgetal is dat~$s$ deelt. We leggen de lengte dus zo vast:
+  geldt $R(i,s)$ als $p_i$ het grootste priemgetal is waarvoor
+  $p_i \mid s$, dus als $i = k$. De lengte van $s$ is derhalve $i+1$
+  dan en slechts dan als $p_i$ het grootste priemgetal is dat~$s$
+  deelt. We kunnen dus stellen dat
   \[
   \len{s} =
   \begin{cases}
@@ -67,18 +66,18 @@ achteraan toevoegen en twee rijen achter elkaar zetten.
     1 + \bmin{i < s}{R(i, s)} & \text{anders.}
   \end{cases}
   \]
-  We mogen hier begrensde minimalisatie gebruiken. Er is namelijk maar
-  één $i$ waarvoor $R(i,s)$ geldt als $s$ een rijcode is. Als zo'n
-  $i$ bestaat, is het bovendien kleiner dan~$s$ zelf.
+  Hier mogen we begrensde minimalisatie gebruiken, want er is maar één
+  $i$ waarvoor $R(i,s)$ geldt wanneer $s$ de code van een rij is; als
+  zo'n $i$ bestaat, is het bovendien kleiner dan~$s$ zelf.
 \end{proof}
 
 \begin{prop}
-  De functie $\fn{append}(s,a)$ zet $a$ achteraan in de rij $s$ en is
-  primitief recursief.
+  De functie $\fn{append}(s,a)$, die het resultaat geeft van het
+  achtervoegen van $a$ aan de rij $s$, is primitief recursief.
 \end{prop}
 
 \begin{proof}
-  We kunnen $\fn{append}$ zo definiëren:
+  $\fn{append}$ kan als volgt worden gedefinieerd:
   \[
   \fn{append}(s,a) =
   \begin{cases}
@@ -89,17 +88,15 @@ achteraan toevoegen en twee rijen achter elkaar zetten.
 \end{proof}
 
 \begin{prop}
-  De functie $\fn{element}(s,i)$ geeft het $i$-de element van $s$. Het
-  eerste element heet het $0$-de. De functie geeft $0$ terug als $i$
-  groter dan of gelijk aan de lengte van $s$ is. Deze functie is
-  primitief recursief.
+  De functie $\fn{element}(s,i)$, die het $i$-de element van $s$ geeft
+  (waarbij het eerste element het $0$-de heet), of $0$ als $i$ groter
+  dan of gelijk aan de lengte van $s$ is, is primitief recursief.
 \end{prop}
 
 \begin{proof}
-Het getal $a$ is het $i$-de element van~$s$ precies wanneer
-$p_i^{a+1}$ de grootste macht van~$p_i$ is die~$s$ deelt. Dan geldt dus
-$p_i^{a+1} \mid s$, maar $p_i^{a+2} \nmid s$. We zoeken daarom naar de
-eerste macht die niet meer deelt:
+Merk op dat $a$ het $i$-de element van~$s$ is dan en slechts dan als
+$p_i^{a+1}$ de grootste macht van~$p_i$ is die~$s$ deelt, dus als
+$p_i^{a+1} \mid s$ maar $p_i^{a+2} \nmid s$. Bijgevolg:
   \[
   \fn{element}(s,i) =
   \begin{cases}
@@ -109,10 +106,10 @@ eerste macht die niet meer deelt:
   \]
 \end{proof}
 
-De volledige functienamen hierboven zijn omslachtig. Daarom voeren we
-een kortere notatie in. We schrijven $(s)_i$ in plaats van
-$\fn{element}(s,i)$. Verder is $\tuple{s_0, \dots, s_k}$ een afkorting
-voor
+In plaats van de volledige namen van de hierboven gedefinieerde
+functies te gebruiken, voeren we een compactere notatie in. We schrijven
+$(s)_i$ in plaats van $\fn{element}(s,i)$ en gebruiken
+$\tuple{s_0, \dots, s_k}$ als afkorting voor
 \[
 \fn{append}(\fn{append}(\dots \fn{append}(\emptyseq,s_0)
 \dots),s_k).
@@ -121,55 +118,48 @@ Als $s$ lengte~$k$ heeft, zijn de elementen van $s$ dus
 $(s)_0$, \dots,~$(s)_{k-1}$.
 
 \begin{prop}
-De functie $\fn{concat}(s,t)$ zet twee rijen achter elkaar, oftewel:
-zij schakelt ze aaneen. Deze functie is primitief recursief.
+De functie $\fn{concat}(s,t)$, die twee rijen aaneenschakelt, is
+primitief recursief.
 \end{prop}
 
 \begin{proof}
-  We willen dat de functie $\fn{concat}$ de volgende eigenschap heeft:
+  We zoeken een functie $\fn{concat}$ met de eigenschap dat
   \[
     \fn{concat}(\tuple{a_0, \dots, a_k}, \tuple{b_0, \dots, b_l}) =
     \tuple{a_0, \dots, a_k, b_0, \dots, b_l}.
   \]
-  Daarvoor gebruiken we een hulpfunctie $\fn{hconcat}(s,t,n)$. Die zet
-  de eerste $n$ elementen van $t$ achter~$s$. We definiëren de functie
-  met primitieve recursie:
+  We gebruiken een hulpfunctie $\fn{hconcat}(s,t,n)$ die de eerste $n$
+  elementen van $t$ aan~$s$ toevoegt. Deze functie kan als volgt door
+  primitieve recursie worden gedefinieerd:
   \begin{align*}
     \fn{hconcat}(s,t,0) & = s\\
     \fn{hconcat}(s,t,n+1) & = \fn{append}(\fn{hconcat}(s,t,n),(t)_n)
-    \intertext{Daarna definiëren we $\fn{concat}$ door}
+    \intertext{Vervolgens kunnen we $\fn{concat}$ definiëren door}
     \fn{concat}(s,t) & = \fn{hconcat}(s,t,\len{t}).
   \end{align*}
-  Bij nul elementen blijft de eerste rij staan. In elke volgende stap
-  komt het volgende element uit de tweede rij erbij. Na alle stappen
-  staat dus de volledige tweede rij achter de eerste.
 \end{proof}
 
-We schrijven voortaan $s \concat t$ in plaats van $\fn{concat}(s,t)$.
+We schrijven $s \concat t$ in plaats van $\fn{concat}(s,t)$.
 
-Hoe groot kan de getalcode van een rij worden? We willen dat kunnen
-aflezen aan haar lengte en grootste element. Neem eerst een rij $s$ met
-positieve lengte~$k$, waarvan elk element kleiner dan of gelijk aan een
-getal~$x$ is. De code $s$ heeft dan hoogstens $k$ priemfactoren. Elke
-priemfactor is hoogstens~$p_{k-1}$ en heeft een exponent van ten hoogste
-$x+1$ in de priemfactorisatie van~$s$. Als we elke factor door de
-grootst mogelijke waarde vervangen, krijgen we dus de grens
+Het is nuttig de getalcode van een rij te kunnen begrenzen aan de hand
+van haar lengte en haar grootste element. Stel dat $s$ een rij met
+positieve lengte~$k$ is waarvan elk element kleiner dan of gelijk aan
+een getal~$x$ is. Dan heeft $s$ hoogstens $k$ priemfactoren, elk
+hoogstens~$p_{k-1}$ en elk verheven tot ten hoogste $x+1$ in de
+priemfactorisatie van~$s$. Als we dus definiëren
 \[
 \fn{sequenceBound}(x,k) = p_{k-1}^{k \cdot (x+1)},
 \]
-dan is de getalcode van de beschreven rij~$s$ hoogstens
-$\fn{sequenceBound}(x,k)$. Bij lengte nul werkt de getoonde formule
-niet, omdat er geen laatste priemgetal is. Daar stellen we de grens
+dan is de getalcode van de hierboven beschreven rij~$s$ hoogstens
+$\fn{sequenceBound}(x,k)$. Bij lengte nul stellen we deze grens
 afzonderlijk gelijk aan één.
 
-Met zo'n bovengrens kunnen we nieuwe functies definiëren door maar een
-eindig stuk af te zoeken. Zo kunnen we $\fn{concat}$ ook met begrensd
-zoeken definiëren. We geven eerst een primitief recursieve
-\emph{specificatie}: voorwaarden waaraan de getalcode van de gezochte
-aaneengeschakelde rij moet voldoen. Daarna geven we aan hoe ver we
-hoeven te zoeken. De formule hieronder bedoelt drie eisen tegelijk: de
-lengte klopt, het eerste stuk kopieert de eerste rij en het tweede stuk
-kopieert de tweede rij.
+Met zo'n grens voor rijen kunnen we nieuwe functies door begrensd zoeken
+definiëren. Zo kunnen we $\fn{concat}$ met begrensd zoeken definiëren.
+We hoeven slechts een primitief recursieve \emph{specificatie} te geven
+van het gezochte object (de getalcode van de aaneengeschakelde rij) en
+een grens voor het zoekbereik. De volgende formule drukt de bedoelde
+voorwaarden uit:
 \begin{align*}
   \fn{concat}(s,t) = {} & \bmin{v < \fn{sequenceBound}(s+t,\len{s} +
     \len{t})}{} \\
@@ -177,14 +167,14 @@ kopieert de tweede rij.
     & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i) \land {} \\
       & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})}
 \end{align*}
-De twee kopieereisen moeten onafhankelijk naast elkaar staan. In de
-weergegeven formule staat de tweede eis binnen de eerste. Als de eerste
-rij leeg is, wordt die buitenste eis vanzelf waar en zou de tweede eis
-verdwijnen. Voor de bedoelde definitie blijft de tweede eis ook dan
-zelfstandig gelden.
+De twee begrensde voorwaarden zijn daarbij als afzonderlijke conjuncten
+bedoeld: de ene kopieert de eerste rij en de andere, onafhankelijk
+daarvan, de tweede. In de weergegeven formule staat de tweede voorwaarde
+syntactisch binnen de eerste; voor een lege eerste rij moet zij juist
+zelfstandig blijven gelden.
 
 \begin{prob}
-Laat zien dat er een primitief recursieve functie~$\fn{sconcat}(s)$
+Toon aan dat er een primitief recursieve functie~$\fn{sconcat}(s)$
 bestaat met de eigenschap dat
 \[
 \fn{sconcat}(\tuple{s_0, \dots, s_k}) = s_0 \concat \dots \concat s_k.
@@ -192,8 +182,8 @@ bestaat met de eigenschap dat
 \end{prob}
 
 \begin{prob}
-Laat zien dat er een primitief recursieve functie~$\fn{tail}(s)$
-bestaat met de eigenschap dat
+Toon aan dat er een primitief recursieve functie~$\fn{tail}(s)$ bestaat
+met de eigenschap dat
 \begin{align*}
   \fn{tail}(\emptyseq) & = 0 \text{ en}\\
   \fn{tail}(\tuple{s_0, \dots, s_{k}}) & = \tuple{s_1, \dots, s_{k}}.
@@ -202,9 +192,8 @@ bestaat met de eigenschap dat
 
 \begin{prop}
   \ollabel{prop:subseq}
-  De functie $\fn{subseq}(s, i, n)$ geeft de deelrij van $s$ met
-  lengte~$n$ die bij het $i$-de element begint. Deze functie is
-  primitief recursief.
+  De functie $\fn{subseq}(s, i, n)$, die de deelrij van $s$ met
+  lengte~$n$ vanaf het $i$-de element geeft, is primitief recursief.
 \end{prop}
 
 \begin{proof}

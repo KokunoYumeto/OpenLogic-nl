@@ -6,26 +6,25 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{tur}{und}{hal}
-\olsection{Het stopprobleem: stopt de machine ooit?}
+\olfileid[nl]{tur}{und}{hal}
+\olsection{Het stopprobleem}
 
 \begin{explain}
-We kiezen één vaste opsomming van turingmachinebeschrijvingen. Dat is
-een lijst $M_1$, $M_2$, $M_3$, \dots{} van zulke beschrijvingen. Iedere
-turingmachine krijgt zo een \emph{index}: het nummer van een plaats in
-de lijst.
+Neem aan dat we een opsomming van turingmachinebeschrijvingen hebben
+vastgelegd. Iedere turingmachine krijgt daardoor een \emph{index}: een
+plaats in de opsomming $M_1$, $M_2$, $M_3$, \dots{} van
+turingmachinebeschrijvingen.
 
-De verzameling turingmachinebeschrijvingen is !!{enumerable}: we kunnen
-die beschrijvingen in één lijst zetten. Dat geldt daardoor ook voor de
-turingmachines zelf. Maar alle functies van $\Nat$ naar $\Nat$ samen
-passen niet in één lijst. Er moeten dus functies bestaan die geen
-turingmachine kan berekenen. We kunnen ook een concrete functie
-aanwijzen waarvoor dat geldt: de stopfunctie.
+We weten dat er niet-turingberekenbare functies moeten bestaan: de
+verzameling turingmachinebeschrijvingen---en dus de verzameling
+turingmachines---is !!{enumerable}, maar de verzameling van alle functies
+van $\Nat$ naar $\Nat$ is dat niet. We kunnen echter ook concrete
+voorbeelden van niet-berekenbare functies vinden. Een daarvan is de
+stopfunctie.
 \end{explain}
 
 \begin{defn}[Stopfunctie]
- De \emph{stopfunctie}~$h$ vertelt bij een machine-index en een invoer
- of de bijbehorende machine bij die invoer stopt. Precies:
+ De \emph{stopfunctie}~$h$ wordt gedefinieerd door
 \[
 h(e,n) =
 \begin{cases}
@@ -36,24 +35,20 @@ h(e,n) =
 \end{defn}
 
 \begin{defn}[Stopprobleem]
-Het \emph{stopprobleem} stelt de volgende vraag. Neem om het even welke
-getallen $e$ en~$n$. Stopt de turingmachine~$M_e$ als haar invoer uit
-$n$ streepjes bestaat?
+Het \emph{stopprobleem} is het probleem om voor willekeurige $e$, $n$
+te bepalen of de turingmachine~$M_e$ bij een invoer van~$n$ streepjes stopt.
 \end{defn}
 
 \begin{explain}
-We willen bewijzen dat geen turingmachine de functie~$h$ kan
-berekenen. Daarvoor bekijken we eerst een verwante functie~$s$. We
-bewijzen dat geen turingmachine die tweede functie kan berekenen.
-Daarbij gebruiken we twee eerdere resultaten. Ten eerste kan een
-gedisciplineerde turingmachine alles berekenen wat een willekeurige
-turingmachine kan berekenen (\olref[mac][dis]{sec}). Ten tweede kunnen
-we twee turingmachines achter elkaar laten werken en daar één machine
-van maken (\olref[mac][cmb]{sec}).
+We tonen aan dat~$h$ niet turingberekenbaar is door te bewijzen dat een
+verwante functie,~$s$, niet turingberekenbaar is. Dit bewijs steunt op
+het feit dat alles wat door een turingmachine kan worden berekend, ook
+door een gedisciplineerde turingmachine kan worden berekend
+(\olref[mac][dis]{sec}), en op het feit dat twee turingmachines tot één
+machine kunnen worden samengesteld (\olref[mac][cmb]{sec}).
 \end{explain}
 
-\begin{defn} De functie~$s$ gebruikt één en hetzelfde getal als index
-van de machine en als invoer voor die machine. We definiëren haar door
+\begin{defn} De functie~$s$ wordt gedefinieerd door
 \[
 s(e) =
 \begin{cases}
@@ -64,88 +59,86 @@ s(e) =
 \end{defn}
 
 \begin{lem}
-De functie~$s$ is niet turingberekenbaar: geen turingmachine kan haar
-berekenen.
+De functie~$s$ is niet turingberekenbaar.
 \end{lem}
 
 \begin{proof}
-Stel voorlopig het tegendeel: de functie~$s$ is toch
-turingberekenbaar. Dan bestaat er een turingmachine~$S$ die~$s$
-berekent. Volgens het eerdere resultaat mogen we haar vervangen door
-een gedisciplineerde machine die hetzelfde berekent. Neem daarom vanaf
-nu aan dat $S$ gedisciplineerd is. Als zij stopt, staat haar kop dus op
-het eerste vakje. Nu
-bouwen we nog een machine~$J$. Start die tweede machine met invoer~$0$.
-Het vakje rechts van het eindsymbool bevat dan $\TMblank$. Als zij dat
-lege symbool in haar begintoestand leest, stopt zij. Bij iedere andere
-invoer blijft zij naar rechts gaan en stopt zij nooit. De ene machine
-$S \concat J$ laat eerst $S$ en daarna~$J$ werken. Ook deze machine
-staat ergens in onze lijst. Zij is dus $M_e$ voor een bepaalde
-index~$e$. Start $M_e$ nu met een invoer van~$e$ $\TMstroke$s. De
-machine~$M_e$ stopt of blijft doorgaan. We bekijken beide mogelijkheden.
+Neem ter tegenspraak aan dat de functie~$s$ turingberekenbaar is. Er
+zou dan een turingmachine~$S$ bestaan die~$s$ berekent. Zonder verlies
+van algemeenheid mogen we aannemen dat $S$ gedisciplineerd is; in het
+bijzonder leest zij bij het stoppen het eerste vakje. Deze machine kan
+worden samengesteld met een andere machine~$J$, die stopt als zij met
+invoer~$0$ wordt gestart (dus als zij in de begintoestand $\TMblank$
+leest op het vakje rechts van het eindsymbool), en anders onbeperkt
+naar rechts gaat zonder ooit te stoppen. De machine $S \concat J$,
+die ontstaat door $S$ met~$J$ samen te stellen, is een turingmachine.
+Zij is dus $M_e$ voor een zekere~$e$ (zij komt immers ergens in de
+opsomming voor). Start $M_e$ met een invoer van~$e$ $\TMstroke$s. Er
+zijn twee mogelijkheden: $M_e$ stopt of zij stopt niet.
 \begin{enumerate}
-\item Neem eerst aan dat $M_e$ bij een invoer van $e$ $\TMstroke$s
-  stopt. Dan is $s(e) = 1$. Machine~$S$ stopt bij invoer~$e$ dus met
-  één $\TMstroke$ op de band. Daarna begint $J$ haar werk met die
-  $\TMstroke$ op de band. In dat geval stopt $J$ niet. Maar $M_e$ is
-  precies de machine $S \concat J$: eerst werkt $S$, daarna werkt $J$.
-  Daarom kan $M_e$ bij een invoer van $e$ $\TMstroke$s niet stoppen.
-  Dat spreekt onze aanname tegen.
+\item Neem aan dat $M_e$ bij een invoer van $e$ $\TMstroke$s stopt.
+  Dan is $s(e) = 1$. Wanneer $S$ met~$e$ wordt gestart, stopt zij dus
+  met één $\TMstroke$ als uitvoer op de band. Vervolgens start $J$ met
+  een $\TMstroke$ op de band. In dat geval stopt $J$ niet. Maar $M_e$
+  is de machine $S \concat J$ en moet dus precies doen wat eerst $S$
+  en daarna $J$ doen: in dit geval onbeperkt naar rechts gaan zonder
+  ooit te stoppen. $M_e$ kan bijgevolg niet stoppen bij een invoer van
+  $e$ $\TMstroke$'s.
 
 \item Neem nu aan dat $M_e$ bij een invoer van $e$ $\TMstroke$s niet
-  stopt. Dan is $s(e) = 0$. Machine~$S$ stopt bij invoer~$e$ dus met
-  een lege band. Machine~$J$ begint met die lege band en stopt meteen.
-  Opnieuw doet $M_e$ wat eerst $S$ en daarna~$J$ doen. $M_e$ moet dus
-  stoppen bij een invoer van $e$ $\TMstroke$s.
+  stopt. Dan is $s(e) = 0$ en stopt $S$, wanneer zij met invoer~$e$
+  wordt gestart, met een lege band. Als $J$ met een lege band wordt
+  gestart, stopt zij onmiddellijk. Ook nu doet $M_e$ wat eerst $S$ en
+  daarna~$J$ doen. $M_e$ moet dus stoppen bij een invoer van $e$
+  $\TMstroke$'s.
 \end{enumerate}
-Beide mogelijkheden leveren een tegenspraak op. De turingmachine~$S$
-kan daarom niet bestaan. De functie~$s$ is niet turingberekenbaar.
+In beide gevallen volgt een tegenspraak met onze aanname. Een
+turingmachine~$S$ kan dus niet bestaan: $s$~is niet turingberekenbaar.
 \end{proof}
 
-\begin{thm}[Het stopprobleem heeft geen oplossing]
-\ollabel{thm:halting-problem} Het stopprobleem is onoplosbaar. Anders
-gezegd: geen turingmachine kan de functie~$h$ berekenen.
+\begin{thm}[Onoplosbaarheid van het stopprobleem]
+\ollabel{thm:halting-problem} Het stopprobleem is onoplosbaar, dat wil
+zeggen: de functie~$h$ is niet turingberekenbaar.
 \end{thm}
 
 \begin{proof}
-Stel dat de functie~$h$ toch turingberekenbaar is, en laat~$H$ een
-machine zijn die dat doet. Met $H$ zouden we dan een machine kunnen
-bouwen die~$s$ berekent. Die nieuwe machine maakt eerst een kopie van
-haar invoer. Tussen het origineel en de kopie staat een~$\TMblank$-symbool.
-Daarna gaat de kop
-terug naar het begin en begint $H$ te werken. We kunnen een machine
-bouwen die de invoer zo kopieert (zie
-\zcref{tur:mac:dis:prob:copier}). Bestond $H$, dan konden we die na de
-kopieermachine laten werken. De samengestelde machine zou dan bepalen
-of $M_e$ bij invoer~$e$ stopt. Zij zou dus~$s$
-berekenen. We hebben net bewezen dat zo'n machine niet kan bestaan.
-Daarom kan ook geen turingmachine~$h$ berekenen.
+Neem aan dat $h$ turingberekenbaar is, bijvoorbeeld door een
+turingmachine~$H$. Met $H$ zouden we een turingmachine kunnen bouwen
+die~$s$ berekent. Maak eerst een kopie van de invoer, gescheiden door
+een~$\TMblank$-symbool. Ga vervolgens terug naar het begin en laat~$H$
+werken. Een machine die het eerste doet, kunnen we zonder meer bouwen
+(zie \zcref{tur:mac:dis:prob:copier}). Als $H$ bestond, zouden we haar
+met zo'n kopieermachine kunnen samenstellen. De nieuwe machine zou
+bepalen of $M_e$ bij invoer~$e$ stopt en dus~$s$ berekenen. We hebben
+echter al aangetoond dat zo'n machine niet kan bestaan. Bijgevolg is
+ook~$h$ niet turingberekenbaar.
 \end{proof}
 
 \begin{prob}
-Bij het driestreepjesstopprobleem (3-Halt) krijg je een willekeurig
-gekozen turingmachine. De invoer bestaat uit drie $\TMstroke$'s; de rest
-van de band is leeg. De vraag is of er een beslissingsprocedure bestaat
-die altijd bepaalt of die machine stopt. Bewijs dat zo'n procedure niet
-kan bestaan, dus dat het 3-Halt-probleem onoplosbaar is.
+Het driestreepjesstopprobleem (3-Halt) vraagt om een beslissingsprocedure
+die bepaalt of een willekeurig gekozen turingmachine stopt bij een
+invoer van drie $\TMstroke$'s op een verder lege band. Bewijs dat het
+3-Halt-probleem onoplosbaar is.
 \end{prob}
 
 \begin{prob}
-Stel dat we het stopprobleem kunnen oplossen voor ieder paar van een
-turingmachine~$M_e$ en een invoer~$n$ waarvoor $e \neq n$. Toon aan
-dat we het probleem dan ook kunnen oplossen wanneer $e = n$.
+Toon aan dat, als het stopprobleem oplosbaar is voor paren van een
+turingmachine~$M_e$ en een invoer~$n$ waarvoor $e \neq n$, het ook
+oplosbaar is in de gevallen waarin $e = n$.
 \end{prob}
 
 \begin{prob}
-We hebben het stopprobleem geformuleerd met een getal~$e$ als invoer.
-Via onze lijst wijst dat getal de turingmachine~$M_e$ aan. Stel nu dat
-we niet zo'n index invoeren, maar rechtstreeks een beschrijving van een
-turingmachine uit \olref[tur][und][enu]{sec}. Kan er dan wel een
-turingmachine bestaan die het stopprobleem beslist? Leg uit waarom wel
-of waarom niet.
+We hebben bewezen dat het stopprobleem onoplosbaar is als de invoer een
+getal~$e$ is dat via een opsomming van alle turingmachines een
+turingmachine~$M_e$ aanduidt. Wat gebeurt er als we in plaats daarvan
+toestaan dat de turingmachinebeschrijvingen uit
+\olref[tur][und][enu]{sec} rechtstreeks als invoer dienen? Kan er een
+turingmachine bestaan die het stopprobleem beslist, maar beschrijvingen
+van turingmachines in plaats van indices als invoer krijgt? Leg uit
+waarom wel of niet.
 \end{prob}
 
-\begin{prob} Voor de \emph{partiële} functie~$s'$ geldt
+\begin{prob} Toon aan dat de \emph{partiële} functie~$s'$, gedefinieerd door
   \[
   s'(e) =
   \begin{cases}
@@ -153,7 +146,7 @@ of waarom niet.
     \text{ongedefinieerd} & \text{als machine~$M_e$ niet stopt bij invoer $e$}
   \end{cases}
   \]
-  Toon aan dat deze functie \emph{wel} turingberekenbaar is.
+  \emph{wel} turingberekenbaar is.
 \end{prob}
 
 \end{document}

@@ -6,113 +6,109 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{inc}{int}{def}
+\olfileid[nl]{inc}{int}{def}
 
-\olsection{De begrippen die we nodig hebben}
+\olsection{Definities}
 
-Hilbert wilde de wiskunde in een formeel systeem onderbrengen. Daarna
-wilde hij bewijzen dat dit systeem geen tegenspraak oplevert en elke
-vraag kan beslechten. Om dat plan uit te voeren, moeten we eerst drie
-dingen kiezen: een taal, de regels van de logica en een stelsel van
-axioma's. We nemen hier aan dat we de wiskunde in een eerste-ordetaal
-kunnen schrijven. Zo'n taal heeft een verzameling !!{constant}s,
-!!{function}s en !!{predicate}s. Samen met de connectieven en
-kwantoren van de eerste-ordelogica kunnen we daarmee wiskundige
-beweringen opschrijven. De meeste mensen zijn het erover eens dat zo'n
-taal bestaat. De taal van de verzamelingenleer is er een. Daarin is
-$\in$ het enige niet-logische symbool. Op het eerste gezicht is dat
-moeilijk te geloven: hoe kan één enkel symbool genoeg zijn? Er was veel
-werk voor nodig om te laten zien dat we vrijwel de hele wiskunde met
-deze sobere woordenschat kunnen opschrijven. We houden het voorlopig
-bij de rekenkunde, dus bij het deel van de wiskunde over de natuurlijke
-getallen~$\Nat$. Voor rekenkundige feiten gebruiken we de taal
-$\Lang L_A$. De taal $\Lang L_A$ bevat één tweeplaatsig
-!!{predicate}~$<$, één !!{constant}~$\Obj 0$, één eenplaatsige
-!!{function}~$\prime$ en twee tweeplaatsige !!{function}s~$+$
-en~$\times$.
+Om Hilberts project uit te voeren, de wiskunde te formaliseren en aan
+te tonen dat zo'n formalisering consistent en compleet is, moet men
+allereerst een taal, een logisch raamwerk en een axiomasysteem kiezen.
+We nemen voor ons doel aan dat de wiskunde in een eerste-ordetaal kan
+worden geformaliseerd. Dat wil zeggen dat er een verzameling
+!!{constant}s, !!{function}s en !!{predicate}s bestaat waarmee we,
+samen met de connectieven en kwantoren van de eerste-ordelogica,
+wiskundige beweringen kunnen uitdrukken. Algemeen wordt aangenomen dat
+zo'n taal bestaat: de taal van de verzamelingenleer, waarin $\in$ het
+enige niet-logische symbool is. Op het eerste gezicht lijkt het
+uiteraard zeer onaannemelijk dat zo'n eenvoudige taal zoveel
+uitdrukkingskracht heeft. Er was dan ook veel werk nodig om vast te
+stellen dat vrijwel de gehele wiskunde in dit uiterst sobere
+vocabulaire kan worden uitgedrukt. We beperken ons voorlopig tot de
+rekenkunde, het deel van de wiskunde dat alleen de natuurlijke
+getallen~$\Nat$ behandelt. De aangewezen taal om rekenkundige feiten
+uit te drukken is~$\Lang L_A$. De taal $\Lang L_A$ bevat één
+tweeplaatsig !!{predicate}~$<$, één !!{constant}~$\Obj 0$, één
+eenplaatsige !!{function}~$\prime$ en twee tweeplaatsige
+!!{function}s~$+$ en~$\times$.
 
 \begin{defn}
 Een verzameling !!{sentence}s~$\Gamma$ heet een \emph{theorie} als
-alle zinnen die logisch uit die verzameling volgen er zelf al in
-zitten. In symbolen:
+zij gesloten is onder semantisch gevolg, dat wil zeggen als
 $\Gamma = \Setabs{!A}{\Gamma \Entails !A}$.
 \end{defn}
 
-Je kunt op twee eenvoudige manieren aangeven welke zinnen bij een
-theorie horen. Bij de eerste manier neem je alle !!{sentence}s die
-waar zijn in één bepaalde !!{structure}. Neem bijvoorbeeld de
-!!{structure} voor $\Lang L_A$ waarvan het !!{domain} de verzameling
-$\Nat$ is. Geef elk niet-logisch symbool daarin zijn gebruikelijke
-betekenis.
+Theorieën zijn op twee eenvoudige manieren vast te leggen. De eerste
+is als de verzameling !!{sentence}s die waar zijn in een bepaalde
+!!{structure}. Neem bijvoorbeeld de !!{structure} voor $\Lang L_A$
+waarvan het !!{domain} gelijk is aan~$\Nat$ en waarin alle
+niet-logische symbolen op de gebruikelijke wijze worden geïnterpreteerd.
 
 \begin{defn}\ollabel{def:standard-model}
-Het \emph{standaardmodel van de rekenkunde} is de !!{structure}
-$\Struct N$ die je zo krijgt:
+Het \emph{standaardmodel van de rekenkunde} is de !!{structure}~$\Struct
+N$ die als volgt is gedefinieerd:
 \begin{enumerate}
 \item $\Domain N = \Nat$
 \item $\Assign{\Obj 0}{N} = 0$
-\item $\Assign{\Obj \prime}{N}(n) = n + 1$ voor elk $n \in \Nat$
-\item $\Assign{\Obj +}{N}(n, m) = n + m$ voor elk $n, m \in \Nat$
-\item $\Assign{\Obj \times}{N}(n, m) = n\cdot m$ voor elk $n, m \in \Nat$
+\item $\Assign{\Obj \prime}{N}(n) = n + 1$ voor alle $n \in \Nat$
+\item $\Assign{\Obj +}{N}(n, m) = n + m$ voor alle $n, m \in \Nat$
+\item $\Assign{\Obj \times}{N}(n, m) = n\cdot m$ voor alle $n, m \in \Nat$
 \item $\Assign{\Obj <}{N} = \Setabs{\tuple{n, m}}{n \in \Nat, m \in
   \Nat, n < m}$
 \end{enumerate}
 \end{defn}
 
-De tekens `$\times$' en `$\cdot$' lijken allebei vermenigvuldiging te
-betekenen, maar ze doen hier verschillend werk. Het teken $\times$
-hoort bij de formele taal van de rekenkunde. We hebben het gekozen
-omdat het aan vermenigvuldigen doet denken. Toch is $\times$ niet de
-vermenigvuldiging zelf, maar een tweeplaatsig functiesymbool (formeel
-$\Obj f^2_1$). Het teken $\cdot$ \emph{is} juist wel de gewone
-vermenigvuldigingsfunctie. Met $n \cdot m$ bedoelen we het product van
-de getallen $n$ en~$m$. Met $x \times y$ bedoelen we een term, dus een
-uitdrukking in de taal van de rekenkunde. In het standaardmodel geven
-we het functiesymbool~$\times$ de betekenis van de functie $\cdot$ op
-de natuurlijke getallen. Bij optellen gebruiken we hetzelfde teken
-$+$ voor beide rollen: als functiesymbool in de formele taal en als de
-gewone optelfunctie op de natuurlijke getallen. De context laat zien
-welke rol wordt bedoeld.
+Let op het verschil tussen `$\times$' en `$\cdot$'. Het teken
+$\times$ is een symbool van de taal van de rekenkunde. Het is
+uiteraard gekozen om aan vermenigvuldiging te herinneren, maar
+$\times$ is niet de vermenigvuldigingsbewerking zelf. Het is een
+tweeplaatsig functiesymbool (formeel $\Obj f^2_1$). Daarentegen
+\emph{is} $\cdot$
+de gebruikelijke vermenigvuldigingsfunctie. Met $n \cdot m$ bedoelen
+we het product van de getallen $n$ en~$m$; met $x \times y$ spreken we
+over een term in de taal van de rekenkunde. In het standaardmodel
+wordt het functiesymbool~$\times$ geïnterpreteerd als de functie
+$\cdot$ op de natuurlijke getallen. Voor de optelling gebruiken we
+$+$ zowel als functiesymbool van de taal van de rekenkunde als voor de
+optelfunctie op de natuurlijke getallen. Uit de context moet blijken
+welke betekenis is bedoeld.
 
 \begin{defn}
-Neem alle !!{sentence}s die waar zijn in het standaardmodel van de
-rekenkunde. Deze verzameling heet de theorie van de \emph{ware
-rekenkunde}. Dus:
+De theorie van de \emph{ware rekenkunde} is de verzameling
+!!{sentence}s die waar zijn in het standaardmodel van de rekenkunde,
+dat wil zeggen:
 \[
 \Th{TA} = \Setabs{!A}{\Sat{N}{!A}}.
 \]
 \end{defn}
 
-$\Th{TA}$ is inderdaad een theorie. Stel namelijk dat
-$\Th{TA} \Entails !A$. Dan is $!A$ waar in elke !!{structure} waarin
-alle zinnen van~$\Th{TA}$ waar zijn. Dat geldt in het bijzonder voor
-het standaardmodel: we hebben $\Sat{N}{\Th{TA}}$, dus ook $\Sat{N}{!A}$.
-Daarom is $!A \in \Th{TA}$.
+$\Th{TA}$ is een theorie. Als $\Th{TA} \Entails !A$, dan is $!A$
+immers waar in elke !!{structure} waarin~$\Th{TA}$ waar is. Omdat
+$\Sat{N}{\Th{TA}}$, geldt dus~$\Sat{N}{!A}$ en bijgevolg
+$!A \in \Th{TA}$.
 
-Er is nog een manier om een theorie~$\Gamma$ vast te leggen. Begin met
-een verzameling zinnen~$\Gamma_0$ en neem voor~$\Gamma$ alle
-!!{sentence}s die logisch uit~$\Gamma_0$ volgen. Dan krijg je de
-``afsluiting'' van $\Gamma_0$: je hebt alle logische gevolgen eraan
-toegevoegd. Deze aanpak helpt alleen als precies vastligt welke
-!!{element}s in~$\Gamma_0$ zitten, bijvoorbeeld doordat ze op een
-lijst staan. Op zijn minst moet er een berekenbare test zijn die voor
-elke !!{sentence} bepaalt of die wel of niet in~$\Gamma_0$ zit. Met
-andere woorden: $\Gamma_0$ moet beslisbaar zijn. De !!{sentence}s
-in~$\Gamma_0$ noemen we de \emph{axioma's} voor~$\Gamma$. We zeggen
-dat $\Gamma$ door~$\Gamma_0$ is \emph{geaxiomatiseerd}.
+De tweede manier om een theorie~$\Gamma$ vast te leggen is als de
+verzameling !!{sentence}s die semantisch volgen uit een bepaalde
+verzameling zinnen~$\Gamma_0$. In dat geval is $\Gamma$ de
+``afsluiting'' van $\Gamma_0$ onder semantisch gevolg. Deze manier is
+alleen interessant als $\Gamma_0$ expliciet is vastgelegd, bijvoorbeeld
+doordat de !!{element}s van~$\Gamma_0$ zijn opgesomd. Op zijn minst
+moet $\Gamma_0$ beslisbaar zijn: er moet een berekenbare test bestaan
+die bepaalt of !!a{sentence} wel of niet tot~$\Gamma_0$ behoort. De
+!!{sentence}s in~$\Gamma_0$ noemen we \emph{axioma's} voor~$\Gamma$,
+en $\Gamma$ heet door~$\Gamma_0$ \emph{geaxiomatiseerd}.
 
 \begin{defn}
-Een theorie~$\Gamma$ is door~$\Gamma_0$ \emph{geaxiomatiseerd}
-precies als
+Een theorie~$\Gamma$ is door~$\Gamma_0$ \emph{geaxiomatiseerd} dan en
+slechts dan als
 \[
 \Gamma = \Setabs{!A}{\Gamma_0 \Entails !A}
 \]
 \end{defn}
 
 \begin{defn}
-De theorie $\Th{Q}$ die door de volgende zinnen is geaxiomatiseerd, is
-een kleine en eenvoudige theorie van de rekenkunde. Zij staat bekend
-als ``Robinsons $\Th{Q}$''.
+De door de volgende zinnen geaxiomatiseerde theorie $\Th{Q}$ staat
+bekend als ``Robinsons $\Th{Q}$'' en is een zeer eenvoudige theorie
+van de rekenkunde.
 \begin{align*}
 & \lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]] \tag{$!Q_1$}\\
 & \lforall[x][\eq/[\Obj 0][x']] \tag{$!Q_2$}\\
@@ -123,177 +119,172 @@ als ``Robinsons $\Th{Q}$''.
 & \lforall[x][\lforall[y][\eq[(x \times y')][((x \times y) + x)]]] \tag{$!Q_7$}\\
 & \lforall[x][\lforall[y][(x < y \liff \lexists[z][\eq[(z' + x)][y]])]] \tag{$!Q_8$}
 \end{align*}
-Samen vormen de !!{sentence}s $!Q_1, \dots, !Q_8$ de verzameling
-axioma's van~$\Th{Q}$. De theorie $\Th{Q}$ bevat elke !!{sentence} die
-logisch uit deze acht axioma's volgt:
+De !!{sentence}s $!Q_1, \dots, !Q_8$ vormen de axioma's
+van~$\Th{Q}$. De theorie $\Th{Q}$ bestaat dus uit alle
+!!{sentence}s die daar semantisch uit volgen:
 \[
 \Th{Q} = \Setabs{!A}{\{!Q_1, \dots, !Q_8\} \Entails !A}.
 \]
 \end{defn}
 
 \begin{defn}
-Neem !!a{formula}~$!A(x)$ in $\Lang L_A$. De vrije variabelen daarvan
-zijn $x$ en $y_1$, \dots, $y_n$. Elke !!{sentence} van de volgende
-vorm
+Stel dat $!A(x)$ !!a{formula} in $\Lang L_A$ is met vrije
+variabelen~$x$ en $y_1$, \dots, $y_n$. Elke !!{sentence} van de vorm
 \[
 \lforall[y_1][\dots\lforall[y_n][((!A(\Obj 0) \land \lforall[x][(!A(x)
 \lif !A(x'))]) \lif \lforall[x][!A(x)])]]
 \]
-heet een exemplaar van het \emph{inductieschema}.
+is dan een exemplaar van het \emph{inductieschema}.
 
-De \emph{Peano-rekenkunde}~$\Th{PA}$ begint met de axioma's van
-$\Th{Q}$ en voegt daar elk exemplaar van het inductieschema aan toe.
-Dat zijn samen haar axioma's.
+De \emph{Peano-rekenkunde}~$\Th{PA}$ is de theorie die wordt
+geaxiomatiseerd door de axioma's van $\Th{Q}$ samen met alle
+exemplaren van het inductieschema.
 \end{defn}
 
 \begin{explain}
-Waarom is elk exemplaar van het inductieschema waar in~$\Struct{N}$?
-Dat zie je het makkelijkst als de !!{formula}~$!A$ maar één vrije
-!!{variable} heeft, namelijk~$x$. De formule $!A(x)$ kiest dan een
-deelverzameling~$X_{!A}$ van~$\Nat$ uit in~$\Struct{N}$. De
-verzameling $X_{!A}$ bestaat precies uit de getallen~$n \in \Nat$
-waarvoor $\Sat{N}{!A(x)}[s]$ als $s(x) = n$. Het bijbehorende
-exemplaar van het inductieschema is
+Elk exemplaar van het inductieschema is waar in~$\Struct{N}$. Dat is
+het eenvoudigst in te zien als de !!{formula}~$!A$ slechts één vrije
+!!{variable}~$x$ heeft. Dan definieert $!A(x)$ een
+deelverzameling~$X_{!A}$ van~$\Nat$ in~$\Struct{N}$. De verzameling
+$X_{!A}$ bestaat uit alle~$n \in \Nat$ waarvoor
+$\Sat{N}{!A(x)}[s]$ als $s(x) = n$.
+Het bijbehorende exemplaar van het inductieschema is
 \[
 ((!A(\Obj 0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif 
   \lforall[x][!A(x)]).
 \]
-Stel dat het stuk vóór de laatste implicatie waar is in~$\Struct{N}$.
-Dan geldt $0 \in X_{!A}$. Telkens als $n \in X_{!A}$, hoort ook het
-getal $n+1$ bij die verzameling. Omdat $0 \in X_{!A}$, volgt
-$1 \in X_{!A}$. Uit
-$1 \in X_{!A}$ volgt $2 \in X_{!A}$, enzovoort. Dus geldt voor elke
-$n \in \Nat$ dat $n \in X_{!A}$. Dat is precies wat het laatste stuk
-zegt: $\lforall[x][!A(x)]$ is waar in~$\Struct{N}$.
+Als het antecedent daarvan waar is in~$\Struct{N}$, dan geldt
+$0 \in X_{!A}$ en behoort met elke $n \in X_{!A}$ ook $n+1$ tot
+die verzameling. Uit $0 \in X_{!A}$ volgt dus $1 \in X_{!A}$. Uit
+$1 \in X_{!A}$ volgt $2 \in X_{!A}$, enzovoort. Voor elke
+$n \in \Nat$ geldt derhalve $n \in X_{!A}$. Dit betekent dat
+$\lforall[x][!A(x)]$ waar is in~$\Struct{N}$.
 \end{explain}
 
-Zowel $\Th{Q}$ als $\Th{PA}$ heeft dus een vastgelegde verzameling
-axioma's. Nu komt de grote vraag: hoeveel kunnen deze theorieën
-bewijzen? Kan $\Th{PA}$ bijvoorbeeld elke waarheid over~$\Nat$
-bewijzen die we in~$\Lang L_A$ kunnen opschrijven? Geven de axioma's
-van $\Th{PA}$ antwoord op elke vraag die in~$\Lang L_A$ kan worden
-gesteld?
+Zowel $\Th{Q}$ als $\Th{PA}$ zijn geaxiomatiseerde theorieën. De
+hoofdvraag is hoe sterk deze theorieën zijn. Kan $\Th{PA}$ bijvoorbeeld
+alle waarheden over~$\Nat$ bewijzen die in~$\Lang L_A$ kunnen worden
+uitgedrukt? Meer specifiek: beslechten de axioma's van $\Th{PA}$ alle
+vragen die in~$\Lang L_A$ kunnen worden geformuleerd?
 
-We kunnen dezelfde vraag kort schrijven als: is
-$\Th{PA} = \Th{TA}$? De theorie $\Th{TA}$ bevat per definitie elke
-ware zin over~$\Nat$. Zij geeft dus antwoord op elke vraag die we
-in~$\Lang L_A$ kunnen stellen. Neem namelijk !!a{sentence}~$!A$ in
-$\Lang L_A$. Dan is die zin waar in het standaardmodel, of haar
-ontkenning is daar waar. In symbolen: $\Sat{N}{!A}$ of
-$\Sat{N}{\lnot !A}$. Daarom geldt $\Th{TA} \Entails !A$ of
-$\Th{TA} \Entails \lnot !A$. Een theorie die voor elke zin de zin
-zelf of haar ontkenning bevat, heet \emph{!!{complete}}.
+Anders geformuleerd luidt de vraag: is $\Th{PA} = \Th{TA}$? De
+theorie $\Th{TA}$ bewijst uiteraard alle waarheden over~$\Nat$ (dat
+wil zeggen: zij bevat ze) en beslecht alle vragen die in~$\Lang L_A$
+kunnen worden geformuleerd. Als $!A$ !!a{sentence} in $\Lang L_A$ is,
+geldt immers $\Sat{N}{!A}$ of $\Sat{N}{\lnot !A}$, en dus
+$\Th{TA} \Entails !A$ of $\Th{TA} \Entails \lnot !A$. Zo'n theorie
+noemen we \emph{!!{complete}}.
 
 \begin{defn}
-Een theorie $\Gamma$ is \emph{!!{complete}} precies als voor elke
-!!{sentence}~$!A$ in haar taal een van de volgende twee dingen geldt:
+Een theorie $\Gamma$ is \emph{!!{complete}} dan en slechts dan als
+voor elke !!{sentence}~$!A$ in haar taal geldt dat
 $\Gamma \Entails !A$ of $\Gamma \Entails \lnot !A$.
 \end{defn}
 
 \begin{explain}
-De volledigheidsstelling zegt dat $\Gamma \Entails !A$ precies dan
-geldt als $\Gamma \Proves !A$. We kunnen de vorige definitie dus ook
-met bewijzen geven. De theorie $\Gamma$ is compleet precies als voor
-elke !!{sentence}~$!A$ in haar taal een van de volgende twee dingen
-geldt: $\Gamma \Proves !A$ of $\Gamma \Proves \lnot !A$.
+Volgens de volledigheidsstelling geldt $\Gamma \Entails !A$ dan en
+slechts dan als $\Gamma \Proves !A$. De theorie $\Gamma$ is dus
+compleet dan en slechts dan als voor elke !!{sentence}~$!A$ in haar
+taal geldt $\Gamma \Proves !A$ of $\Gamma \Proves \lnot !A$.
 \end{explain}
 
-Er komt nog een vraag bij. Bestaat er een vaste rekenprocedure waaraan
-we !!a{sentence} kunnen geven en die dan test of de zin in~$\Th{TA}$,
-in~$\Th{PA}$ of zelfs maar in~$\Th{Q}$ zit? Om deze vraag precies te
-stellen, leggen we vast wanneer een verzameling, bijvoorbeeld een
-verzameling !!{sentence}s, !!{decidable} heet.
+Een volgende vraag is of er een berekeningsprocedure bestaat waarmee
+we kunnen testen of !!a{sentence} tot~$\Th{TA}$, tot~$\Th{PA}$ of
+zelfs alleen maar tot~$\Th{Q}$ behoort. We kunnen deze vraag
+preciseren door te definiëren wanneer een verzameling, bijvoorbeeld
+een verzameling !!{sentence}s, !!{decidable} is.
 
 \begin{defn}
-Een verzameling $X$ is \emph{!!{decidable}} precies als er een
-rekenprocedure bestaat die bij invoer~$x$ altijd een antwoord geeft:
-$1$ als $x \in X$ en anders~$0$.
+Een verzameling $X$ is \emph{!!{decidable}} dan en slechts dan als er
+een berekeningsprocedure bestaat die bij invoer~$x$ de waarde~$1$
+oplevert als $x \in X$ en anders de waarde~$0$.
 \end{defn}
 
-De vraag is nu dus: is $\Th{TA}$ beslisbaar? En geldt dat voor
-$\Th{PA}$ of voor~$\Th{Q}$?
+Onze vraag wordt dus: zijn $\Th{TA}$, $\Th{PA}$ en $\Th{Q}$
+!!{decidable}?
 
-Op al deze vragen is het antwoord nee. Geen van deze theorieën is
-beslisbaar. Dat ligt niet aan iets bijzonders van juist deze drie
-theorieën. Dezelfde uitkomsten gelden voor \emph{elke} theorie die aan
-bepaalde voorwaarden voldoet. Eén zo'n voorwaarde is dat haar axioma's
-samen !!a{decidable}s verzameling vormen. Zowel $\Th{Q}$ als $\Th{PA}$
-voldoen aan die voorwaarde.
+Het antwoord op al deze vragen is nee: geen van deze
+theorieën is beslisbaar. Dit verschijnsel is echter niet kenmerkend
+voor juist deze theorieën. In feite gelden dezelfde resultaten voor
+\emph{elke} theorie die aan bepaalde voorwaarden voldoet. Een van die
+voorwaarden, waaraan $\Th{Q}$ en $\Th{PA}$ voldoen, is dat de theorie
+door !!a{decidable}s verzameling axioma's wordt geaxiomatiseerd.
 
 \begin{defn}
-Een theorie is \emph{!!{axiomatizable}} als er !!a{decidable}s
-verzameling axioma's bestaat die precies deze theorie axiomatiseert.
+Een theorie is \emph{!!{axiomatizable}} als zij door !!a{decidable}s
+verzameling axioma's wordt geaxiomatiseerd.
 \end{defn}
 
 \begin{ex}
-Als een theorie maar eindig veel !!{sentence}s als axioma heeft, is zij
-!!{axiomatizable}. Een eindige verzameling is namelijk altijd
-!!{decidable}. Daarom is bijvoorbeeld $\Th{Q}$ !!{axiomatizable}.
+Elke theorie die door een eindige verzameling !!{sentence}s wordt
+geaxiomatiseerd, is !!{axiomatizable}, want elke eindige verzameling
+is !!{decidable}. Zo is bijvoorbeeld $\Th{Q}$ !!{axiomatizable}.
 
-Ook een theorie met een vast axiomaschema, zoals~$\Th{PA}$, is
-!!{axiomatizable}. We kunnen namelijk stap voor stap testen of een zin
-$!B$ een axioma van~$\Th{PA}$ is. Daarmee berekenen we de functie
-$\Char{X}$: de uitkomst is $\Char{X}(!B) = 1$ als $!B$ een axioma
-van~$\Th{PA}$ is, en $= 0$ in alle andere gevallen. Kijk eerst of $!B$
-een van de axioma's van~$\Th{Q}$ is. Zo ja, dan is het antwoord ``ja'' en is
-$\Char{X}(!B) = 1$. Zo nee, kijk dan of die zin uit het inductieschema
-komt. Ook dat kunnen we volgens een vast stappenplan testen. Elk
+Ook schematisch geaxiomatiseerde theorieën als~$\Th{PA}$ zijn
+!!{axiomatizable}. Om te testen of $!B$ een van de axioma's
+van~$\Th{PA}$ is, dat wil zeggen om de functie $\Char{X}$ te berekenen
+waarbij $\Char{X}(!B) = 1$ als $!B$ een axioma van~$\Th{PA}$ is en
+$= 0$ anders, kunnen we als volgt te werk gaan. Eerst gaan we na of
+$!B$ een van de axioma's van~$\Th{Q}$ is. Zo ja, dan is het antwoord
+``ja'' en geldt $\Char{X}(!B) = 1$. Zo nee, dan testen we of die zin een
+exemplaar van het inductieschema is. Dat kan stelselmatig, bijvoorbeeld
+als volgt. Elk
 exemplaar van het inductieschema begint met een aantal universele
-kwantoren. Daarna komt een sub-!!{formula} in de vorm ``als ..., dan
-...''. Het stuk na ``dan'' is
-$\lforall[x][!A(x, y_1, \dots, y_n)]$. Hier zijn $x$ en $y_1$,
-\dots, $y_n$ precies de vrije variabelen van~$!A$. De kwantoren vooraan
-in~$!B$ binden $y_1$, \dots,~$y_n$. Haal eerst deze formule~$!A$
-eruit. Controleer daarna of haar vrije variabelen precies de
-variabelen zijn die door de voorste universele kwantoren en
-door~$\lforall[x]$ worden gebonden. Ten slotte controleer je of het
-stuk vóór ``dan'' gelijk is aan
+kwantoren, gevolgd door een sub-!!{formula} die een implicatie is. Het
+consequens van die implicatie is
+$\lforall[x][!A(x, y_1, \dots, y_n)]$, waarbij $x$ en $y_1$, \dots,
+$y_n$ alle vrije variabelen van~$!A$ zijn en de voorste kwantoren
+van~$!B$ de variabelen~$y_1$, \dots,~$y_n$ binden. Nadat we deze~$!A$
+hebben bepaald en hebben gecontroleerd dat haar vrije variabelen
+overeenkomen met de variabelen die door de voorste universele
+kwantoren en~$\lforall[x]$ worden gebonden, controleren we of het
+antecedent van de implicatie overeenkomt met
 \[
 !A(\Obj 0, y_1, \dots, y_n) \land \lforall[x][(!A(x, y_1, \dots, y_n)
 \lif !A(x', y_1, \dots, y_n))]
 \]
-Klopt ook dat stuk, dan is $!B$ een exemplaar van het inductieschema.
-Klopt het niet, dan is $!B$ geen exemplaar.
+Als dat zo is, is $!B$ een exemplaar van het inductieschema; zo niet,
+dan is $!B$ dat niet.
 \end{ex}
 
-Voor deze vraag, en voor de ruimere vraag welke theorieën compleet of
-beslisbaar zijn, hebben we nog een begrip nodig. Een verzameling $X$
-is !!{enumerable} als zij leeg is of als er !!a{surjective}s functie
-$f \colon \Nat \to X$ bestaat. Zo'n functie raakt elk element van de
-verzameling minstens één keer en geeft daarmee een opsomming van~$X$.
+Voor het beantwoorden van deze vraag---en van de algemenere vraag
+welke theorieën compleet of beslisbaar zijn---is ook de volgende
+definitie nuttig. Een verzameling $X$ is !!{enumerable} dan en slechts
+dan als zij leeg is of als er !!a{surjective}s functie
+$f \colon \Nat \to X$ bestaat. Zo'n functie heet een opsomming van~$X$.
 
 \begin{defn}
 Een verzameling $X$ heet \emph{!!{computably enumerable}} (afgekort
-!!{c.e.}) als zij leeg is of als een berekenbare functie haar kan
-opsommen.
+!!{c.e.}) dan en slechts dan als zij leeg is of een berekenbare
+opsomming heeft.
 \end{defn}
 
-Voor de onvolledigheidsstellingen is !!{axiomatizability} niet genoeg.
-De theorie moet ook eenvoudige feiten over berekenbare functies en
-!!{decidable}s relaties kunnen bewijzen. Wat bedoelen we daarmee? Voor
-een berekenbare functie moet de theorie bij elke concrete invoer de
-juiste uitkomst kunnen bewijzen. Zulke uitspraken zijn de
-!!{sentence}s die we hier ``eenvoudige feiten'' noemen. Met ``sterk
-genoeg'' bedoelen we dat deze zinnen echt stellingen van de theorie
-zijn. Neem als voorbeeld de optelling. De waarde van $+$ bij de invoer
-$2$ en $3$ is~$5$: $2+3 = 5$. Een zin in de taal van de rekenkunde
-die zegt dat de waarde van $+$ bij de invoer $2$ en $3$ gelijk is
-aan~$5$, is $(\num{2} + \num{3}) = \num{5}$. De theorie $\Th{Q}$ kan
-deze zin bewijzen. Meer in het algemeen willen we bij elke berekenbare
-functie $f(x_1, x_2)$ !!a{formula}~$!A_f(x_1, x_2, y)$ in
-$\Lang{L_A}$ hebben waarvoor
-$\Th{Q} \Proves !A_f(\num{n_1}, \num{n_2}, \num{m})$ als
-$f(n_1, n_2) = m$. Zo bewijst $\Th{Q}$ dat de waarde van~$f$ bij de
-invoer $n_1$, $n_2$ gelijk is aan~$m$. De theorie moet bovendien
-bewijzen dat geen ander getal de waarde van~$f$ bij de invoer $n_1$,
-$n_2$ kan zijn. Voor een !!{decidable}s relatie moet zij zowel het juiste
-``ja''-geval als het juiste ``nee''-geval kunnen bewijzen. De volgende
-twee definities zeggen precies wat dat inhoudt.
+Naast !!{axiomatizability} geldt voor theorieën waarop de
+onvolledigheidsstellingen van toepassing zijn nog een voorwaarde: zij
+moeten sterk genoeg zijn om elementaire feiten over berekenbare
+functies en !!{decidable}s relaties te bewijzen. Met ``elementaire
+feiten'' bedoelen we !!{sentence}s die voor elke keuze van argumenten
+de waarden van berekenbare functies uitdrukken. Met ``sterk genoeg''
+bedoelen we dat deze zinnen stellingen van de betrokken theorieën zijn.
+Neem bijvoorbeeld de berekenbare optelfunctie. De waarde van $+$ voor
+de argumenten $2$ en $3$ is
+$5$, oftewel $2+3 = 5$. Een zin in de taal van de rekenkunde die
+uitdrukt dat de waarde van $+$ voor de argumenten $2$ en $3$ gelijk is
+aan~$5$, is $(\num{2} + \num{3}) = \num{5}$. De theorie $\Th{Q}$
+bewijst deze zin bijvoorbeeld. Algemener willen we voor elke
+berekenbare functie $f(x_1, x_2)$ !!a{formula}
+$!A_f(x_1, x_2, y)$ in~$\Lang{L_A}$ waarvoor
+$\Th{Q} \Proves !A_f(\num{n_1}, \num{n_2}, \num{m})$ telkens als
+$f(n_1, n_2) = m$. Zo bewijst $\Th{Q}$ dat de waarde van~$f$ voor de
+argumenten $n_1$, $n_2$ gelijk is aan~$m$. We eisen zelfs iets meer,
+namelijk dat de theorie bewijst dat geen ander getal de waarde van~$f$
+voor de argumenten $n_1$,~$n_2$ is. Voor !!{decidable}s relaties geldt
+hetzelfde. De volgende twee definities leggen dit nauwkeurig vast.
 
 \begin{defn}
 Een !!{formula}~$!A(x_1, \dots, x_k, y)$ \emph{!!{represents}} de
-functie $f\colon \Nat^k \to \Nat$ in~$\Gamma$ precies als uit
-$f(n_1, \dots, n_k) = m$ de volgende twee bewijzen volgen:
+functie $f\colon \Nat^k \to \Nat$ in~$\Gamma$ dan en slechts dan als
+uit $f(n_1, \dots, n_k) = m$ volgt dat
 \begin{enumerate}
 \item $\Gamma \Proves !A(\num{n_1}, \dots, \num{n_k}, \num{m})$, en
 \item $\Gamma \Proves \lforall[y](!A(\num{n_1}, \dots, \num{n_k},
@@ -303,36 +294,38 @@ y) \lif y = \num{m})$.
 
 \begin{defn}
 Een !!{formula}~$!A(x_1, \dots, x_k)$ \emph{!!{represents}} de
-relatie $R \subseteq \Nat^k$ in~$\Gamma$ precies als de theorie beide
-gevallen goed bewijst:
+relatie $R \subseteq \Nat^k$ in~$\Gamma$ dan en slechts dan als
 \begin{enumerate}
-\item als $R(n_1, \dots, n_k)$ waar is, dan
+\item indien $R(n_1, \dots, n_k)$, dan
   $\Gamma \Proves !A(\num{n_1}, \dots, \num{n_k})$, en
-\item als $R(n_1, \dots, n_k)$ niet waar is, dan
-  $\Gamma \Proves \lnot !A(\num{n_1}, \dots, \num{n_k})$.
+\item indien niet $R(n_1, \dots, n_k)$, dan $\Gamma \Proves \lnot
+  !A(\num{n_1}, \dots, \num{n_k})$.
 \end{enumerate}
 \end{defn}
 
-Voor de onvolledigheidsstellingen heeft ``sterk genoeg'' nu een
-precieze betekenis. De theorie moet alle berekenbare functies en alle !!{decidable}s relaties representeren.
-De theorie $\Th{Q}$ doet dat,
-en elke uitbreiding van~$\Th{Q}$ doet het ook. Het kost wel tijd om
-dit te bewijzen: het is geen eenvoudig feit over wat $\Th{Q}$ kan
-bewijzen. We moeten uit maar een paar axioma's van~$\Th{Q}$ al die
-feiten over berekeningen afleiden. Toch is $\Th{Q}$ zelf een heel
-zwakke theorie. De meeste interessante theorieën zijn sterker
-dan~$\Th{Q}$: ze bewijzen minstens alles wat $\Th{Q}$ bewijst. Zodra
-we hebben bewezen dat $\Th{Q}$ alle berekenbare functies en beslisbare relaties
-representeert, nemen sterkere theorieën die bewijzen dus over. Daarom
-geldt deze voorwaarde voor veel interessante theorieën. Het moeilijke
-bewijs voor $\Th{Q}$ levert ons zo een breed resultaat op: zodra zo'n
-theorie ook aan de andere voorwaarden voldoet, gelden de
-onvolledigheidsstellingen voor haar. Een theorie die
-``de hele wiskunde'' wil formaliseren, moet in elk geval kunnen
-bewijzen wat eenvoudige berekeningen als uitkomst hebben. Zij moet
-daarom minstens alles kunnen bewijzen wat $\Th{Q}$ bewijst. Elke
-kandidaat voor een theorie van ``de hele wiskunde'' voldoet dus in
-elk geval aan deze krachtvoorwaarde.
+Een theorie is ``sterk genoeg'' om onder de onvolledigheidsstellingen
+te vallen als zij alle berekenbare functies en alle !!{decidable}s
+relaties !!{represents}. De theorie $\Th{Q}$ en haar uitbreidingen
+voldoen aan deze voorwaarde, maar het zal enige tijd kosten om dat aan
+te tonen. Het is een niet-triviaal feit over wat $\Th{Q}$ kan
+bewijzen, en het bewijs is moeilijk omdat $\Th{Q}$ slechts enkele
+axioma's heeft waaruit al deze feiten moeten worden afgeleid. Toch is
+$\Th{Q}$ een zeer zwakke theorie. Hoewel het dus moeilijk is te
+bewijzen dat $\Th{Q}$ alle berekenbare functies en beslisbare relaties
+representeert, zijn de meeste interessante theorieën sterker
+dan~$\Th{Q}$: zij bewijzen meer dan $\Th{Q}$. Alles wat $\Th{Q}$
+bewijst, wordt ook door elke sterkere theorie bewezen. Omdat $\Th{Q}$
+alle berekenbare functies en beslisbare relaties representeert, geldt
+dat dus ook voor elke sterkere theorie. Veel interessante
+theorieën voldoen dus aan deze voorwaarde van de
+onvolledigheidsstellingen. Ons moeilijke werk loont daarom: zodra ook
+aan de overige voorwaarden is voldaan, zijn de
+onvolledigheidsstellingen op een brede klasse van theorieën van
+toepassing. Elke theorie die ``de gehele wiskunde'' wil
+formaliseren, moet zeker alles bewijzen wat $\Th{Q}$ bewijst. Zij moet
+immers op zijn minst de uitkomsten van elementaire berekeningen kunnen
+vastleggen. Elke kandidaat voor een theorie van ``de gehele wiskunde''
+voldoet dus in elk geval aan deze krachtvoorwaarde.
 
 
 \end{document}

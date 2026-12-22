@@ -6,36 +6,28 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{lam}{int}{bas}
-\olsection{De basisfuncties voor primitieve recursie zijn \usetoken{S}{lambda definable}}
+\olfileid[nl]{lam}{int}{bas}
+\olsection{De primitief recursieve basisfuncties zijn \usetoken{S}{lambda definable}}
 
 \begin{lem}
-De drie basisfuncties zijn $\Zero$, $\Succ$ en $\Proj{n}{i}$. Alle drie
-zijn !!{lambda definable}.
+De functies $\Zero$, $\Succ$ en $\Proj{n}{i}$ zijn !!{lambda definable}.
 \end{lem}
 
 \begin{proof}
-De nulfunctie $\Zero$ wordt weergegeven door
-$\lambd[x][\lambd[y][y]]$. De term gebruikt de eerste invoer niet en
-geeft meteen de tweede invoer terug. De gekozen functie wordt dus nul
-keer toegepast.
+$\Zero$ is eenvoudigweg
+$\lambd[x][\lambd[y][y]]$.
 
-De opvolgerfunctie~$\Succ$ telt één bij een natuurlijk getal op. De
-bijbehorende lambda-term is
-$\fn{Succ}(u) = \lambd[x][\lambd[y][x(uxy)]]$. Waarom werkt de term?
-Beschouw een Church-getal $\num{n}$ als een herhaalopdracht. Neem ook een
-functie~$f$. De term $\fn{Succ}(\num{n},f)$ geeft een nieuwe functie.
-Geef de nieuwe functie de invoer~$y$. Eerst past de term de
-functie $f$ precies $n$ keer toe, met~$y$ als beginwaarde. Daarna past de
-term dezelfde functie nog één keer toe. De term voert de handeling dus
-in totaal één keer vaker uit.
+De opvolgerfunctie~$\Succ$ wordt gedefinieerd door
+$\fn{Succ}(u) = \lambd[x][\lambd[y][x(uxy)]]$. Ga na waarom dit werkt.
+Voor ieder Church-getal $\num{n}$, opgevat als iterator, en iedere
+functie~$f$ is $\fn{Succ}(\num{n},f)$ de functie die op invoer~$y$ de
+functie $f$ eerst $n$ keer toepast, met~$y$ als beginwaarde, en haar
+vervolgens nog één keer toepast.
 
-Een projectiefunctie kiest één invoer uit een lijst. De formule
-$\fn{Proj}^n_i(x_0, \dots, x_{n-1}) = x_i$ heeft evenveel invoeren als
-de bovenindex aangeeft. De onderindex geeft aan welke invoer wordt
-teruggegeven. Volgens onze afspraak is $\fn{Proj}^n_i$ daarom de
-lambda-term $\lambd[x_0][\dots \lambd[x_{n-1}][x_i]]$. De term neemt
-alle invoeren één voor één aan en eindigt met de gekozen invoer.
+Over projecties valt niets meer te zeggen: $\fn{Proj}^n_i(x_0, \dots,
+x_{n-1}) = x_i$. Met andere woorden, volgens onze afspraken is
+$\fn{Proj}^n_i$ de lambda-term
+$\lambd[x_0][\dots \lambd[x_{n-1}][x_i]]$.
 \end{proof}
 
 \end{document}

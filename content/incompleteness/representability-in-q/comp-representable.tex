@@ -6,7 +6,7 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{inc}{req}{crq}
+\olfileid[nl]{inc}{req}{crq}
 \olsection{Berekenbare functies zijn representeerbaar in $\Th{Q}$}
 
 \begin{thm}
@@ -14,56 +14,49 @@ Elke berekenbare functie is representeerbaar in~$\Th{Q}$.
 \end{thm}
 
 \begin{proof}
-We leggen eerst vast wat we hier met berekenbaar bedoelen. Volgens
-de Church--Turing-these mogen we een functie berekenbaar noemen precies
-als ze algemeen recursief is. Een algemeen recursieve functie bouw je
-op uit drie eenvoudige functies: de nulfunctie~$\Zero$, de
-opvolgerfunctie~$\Succ$ en de projectiefunctie~$\Proj{n}{i}$. Bij het
-opbouwen mag je functies na elkaar toepassen, primitieve recursie
-gebruiken en regulier minimaliseren.
-\Olref[pri]{lem:prim-rec} laat zien dat primitieve recursie
-uit deze lijst kan worden weggewerkt. Stel dat we $h$ uit $f$ en~$g$
-door primitieve recursie hebben gedefinieerd. Dan kun je diezelfde functie
-ook bouwen uit $f$, $g$, $\Zero$, $\Succ$, $\Proj{n}{i}$, $\Add$,
-$\Mult$ en $\Char{=}$, met alleen samenstelling en reguliere
-minimalisatie. Een functie is dus algemeen recursief precies als je
-haar uit $\Zero$, $\Succ$, $\Proj{n}{i}$, $\Add$, $\Mult$ en
-$\Char{=}$ kunt bouwen met alleen deze twee bewerkingen.
+Ter precisering noemen we, met een beroep op de Church--Turing-these,
+een functie berekenbaar dan en slechts dan als zij algemeen recursief
+is. De algemeen recursieve functies zijn precies de functies die uit
+de nulfunctie~$\Zero$, de opvolgerfunctie~$\Succ$ en de
+projectiefunctie~$\Proj{n}{i}$ door samenstelling, primitieve recursie
+en reguliere minimalisatie kunnen worden gedefinieerd. Volgens
+\olref[pri]{lem:prim-rec} kan iedere functie~$h$ die uit $f$ en~$g$
+door primitieve recursie kan worden gedefinieerd, ook uit $f$, $g$,
+$\Zero$, $\Succ$, $\Proj{n}{i}$, $\Add$, $\Mult$ en $\Char{=}$ door
+samenstelling en reguliere minimalisatie worden gedefinieerd.
+Bijgevolg is een functie algemeen recursief dan en slechts dan als zij
+uit $\Zero$, $\Succ$, $\Proj{n}{i}$, $\Add$, $\Mult$ en $\Char{=}$ door
+samenstelling en reguliere minimalisatie kan worden gedefinieerd.
 
-We hebben al bewezen dat al die basisfuncties in~$\Th{Q}$
+Verder hebben we aangetoond dat de betrokken basisfuncties in~$\Th{Q}$
 representeerbaar zijn
 (\zcref{inc:req:bre:prop:rep-zero,inc:req:bre:prop:rep-succ,inc:req:bre:prop:rep-proj,inc:req:bre:prop:rep-id,inc:req:bre:prop:rep-add,inc:req:bre:prop:rep-mult}),
-en dat samenstelling en reguliere minimalisatie de
-representeerbaarheid bewaren
+en dat iedere functie die uit representeerbare functies door
+samenstelling of reguliere minimalisatie is gedefinieerd
 (\olref[cmp]{prop:rep-composition},
-\olref[min]{prop:rep-minimization}). Daarom is elke algemeen
-recursieve functie representeerbaar in~$\Th{Q}$. Volgens onze eerste
-afspraak geldt dat dus voor elke berekenbare functie.
+\olref[min]{prop:rep-minimization}) eveneens representeerbaar is. Dus
+is iedere algemeen recursieve functie representeerbaar in~$\Th{Q}$.
 \end{proof}
 
 \begin{explain}
-We hebben nu laten zien dat de berekenbare functies precies de
-functies zijn die in $\Th{Q}$ representeerbaar zijn. Het resultaat gaat
-nog verder. Een theorie die $\Th{Q}$ uitbreidt, kan dezelfde formules
-en bewijzen gebruiken. Dat geldt ook wanneer we $\Th{Q}$ in een andere
-theorie kunnen interpreteren. Dan vertalen we haar taal en bewijzen op
-een vaste manier naar die andere theorie. Zo'n theorie kan dus alle
-berekenbare functies representeren.
-De omgekeerde richting geldt ook. Neem een !!{derivation}{}ssysteem
-waarin een algoritme kan controleren of iets een geldige
-!!{derivation} is. Als een formule daarin een functie representeert,
-kunnen we de mogelijke !!{derivation}s systematisch doorzoeken totdat
-we het bewijs voor de juiste uitkomst vinden. Daarmee hebben we een
-algoritme dat de functie berekent. Iedere representeerbare functie is
-in zo'n systeem dus berekenbaar.
-Daarom zijn de berekenbare functies precies de representeerbare
-functies. Dat geldt voor de Peano-rekenkunde en zelfs voor de
-Zermelo--Fraenkel-verzamelingenleer. G\"odel merkte al op dat dit best
-verrassend is. Welke uitspraken een theorie kan bewijzen, hangt juist
-sterk af van haar axioma's: met sterkere axioma's kun je grofweg meer
-bewijzen. Maar zolang de theorieën axiomatiseerbaar zijn, krijgen we
-geen grotere klasse functies. In al deze theorieën zijn de
-representeerbare functies precies de berekenbare functies.
+We hebben aangetoond dat de klasse van berekenbare functies kan worden
+gekarakteriseerd als de klasse van functies die in $\Th{Q}$
+representeerbaar zijn. Het bewijs is in feite algemener. Uit de
+definitie van representeerbaarheid volgt zonder veel moeite dat iedere
+theorie die $\Th{Q}$ uitbreidt (of waarin $\Th{Q}$ kan worden
+geïnterpreteerd) de berekenbare functies kan representeren. Omgekeerd
+is in ieder !!{derivation}{}ssysteem waarin het begrip !!{derivation}
+berekenbaar is, iedere representeerbare functie berekenbaar. De klasse
+van berekenbare functies kan dus bijvoorbeeld worden gekarakteriseerd
+als de klasse van functies die in de Peano-rekenkunde of zelfs in de
+Zermelo--Fraenkel-verzamelingenleer representeerbaar zijn. Zoals
+G\"odel opmerkte, is dit enigszins verrassend. We zullen zien dat
+vragen over bewijsbaarheid zeer gevoelig zijn voor de gekozen theorie:
+grofweg kan men met sterkere axioma's meer bewijzen. Toch zijn de
+representeerbare functies in een brede klasse van axiomatische
+theorieën precies de berekenbare functies; zolang de theorieën
+axiomatiseerbaar zijn, representeren sterkere theorieën niet meer
+functies.
 \end{explain}
 
 \end{document}

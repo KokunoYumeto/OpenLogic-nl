@@ -6,93 +6,90 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{cmp}{rec}{com}
+\olfileid[nl]{cmp}{rec}{com}
 \olsection{Samenstelling}
 
-Stel dat $f$ en $g$ twee functies van natuurlijke getallen zijn die
-elk één invoer hebben. We kunnen ze samenstellen:
-$h(x) = f(g(x))$. We hebben de nieuwe functie~$h(x)$ zo door
-\emph{samenstelling} uit de functies $f$ en~$g$ gemaakt: we passen de
-tweede functie eerst toe en de eerste daarna. We willen hetzelfde ook
-doen met functies die meer dan één invoer hebben.
+Als $f$ en $g$ twee eenplaatsige functies van natuurlijke getallen
+zijn, kunnen we ze samenstellen: $h(x) = f(g(x))$. De nieuwe
+functie~$h(x)$ is dan door \emph{samenstelling} uit de functies $f$
+en~$g$ gedefinieerd. We willen dit veralgemenen tot functies van meer
+dan één argument.
 
-Dat gaat als volgt. Neem een functie $f$ met $k$ invoerplaatsen. Neem
-daarnaast $g_0$, \dots, $g_{k-1}$: dit zijn $k$ functies die elk
-$n$ invoerplaatsen hebben. Daarmee definiëren we een nieuwe functie
-met $n$ invoerplaatsen, namelijk $h$:
+Dit kan als volgt. Stel dat $f$ een $k$-plaatsige functie is en dat
+$g_0$, \dots, $g_{k-1}$ de $k$ functies zijn die alle $n$-plaatsig
+zijn. Dan kunnen we als volgt een nieuwe $n$-plaatsige functie $h$
+definiëren:
 \[
 h(x_0, \dots, x_{n-1}) =
 f(g_0(x_0, \dots, x_{n-1}), \dots, g_{k-1}(x_0, \dots, x_{n-1}))
 \]
-Als $f$ en alle $g_i$ berekenbaar zijn, is ook $h$ berekenbaar. Zo
-bereken je $h(x_0, \dots, x_{n-1})$. Bereken eerst de waarde
+Als $f$ en alle $g_i$ berekenbaar zijn, is ook $h$ berekenbaar. Om
+$h(x_0, \dots, x_{n-1})$ te berekenen, berekenen we eerst de waarde
 $y_i = g_i(x_0, \dots, x_{n-1})$ voor elke $i = 0$,
 \dots,~$k-1$.
-Gebruik die uitkomsten daarna als invoer voor $f$. Zo bereken je
+Vervolgens voeren we deze waarden in bij $f$ en berekenen we
 $h(x_0, \dots, x_{k-1}) = f(y_0, \dots, y_{k-1})$.
 
-Deze beschrijving lijkt misschien te streng. Wanneer we met bestaande
-functies een nieuwe functie berekenen, gebruiken we soms niet alle
-invoerwaarden. Dat gebeurde bij
-$g(x, y, z) = \Succ(z)$, die we gebruikten in de primitief-recursieve
-definitie van~$\Add$. Neem nu aan dat we ook de volgende functies
-mogen gebruiken:
+Dit lijkt misschien een al te beperkende beschrijving van wat er
+gebeurt wanneer we met bestaande functies een nieuwe functie
+berekenen. Soms gebruiken we immers niet alle argumenten van een
+functie, zoals bij de definitie van $g(x, y, z) = \Succ(z)$ voor de
+primitief-recursieve definitie van~$\Add$. Stel dat we de volgende
+functies mogen gebruiken:
 \[
 \Proj{n}{i}(x_0, \dots, x_{n-1}) = x_i
 \]
-De functies~$\Proj{k}{i}$ heten \emph{projectiefuncties}. De functie
-$\Proj{n}{i}$ heeft $n$ invoerplaatsen en geeft alleen de invoer op
-de gekozen plaats terug. We kunnen $g$ dan zo definiëren:
+De functies~$\Proj{k}{i}$ heten \emph{projectiefuncties}:
+$\Proj{n}{i}$ is een $n$-plaatsige functie. Dan kan $g$ worden
+gedefinieerd door
 \[
 g(x, y, z) = \Succ(\Proj{3}{2}(x, y, z)).
 \]
-Hier wordt de rol van $f$ vervuld door de functie met $1$ invoerplaats
-$\Succ$, dus $k=1$. De ene $3$-plaatsige functie $\Proj{3}{2}$ neemt
-de rol van $g_0$ over. Het resultaat heeft zelf $3$ invoerplaatsen. Het
-geeft de opvolger van de derde invoer terug.
+Hier wordt de rol van $f$ vervuld door de $1$-plaatsige functie
+$\Succ$, zodat $k=1$. Daarnaast is er één $3$-plaatsige functie
+$\Proj{3}{2}$ die de rol van $g_0$ vervult. Het resultaat is een
+$3$-plaatsige functie die de opvolger van het derde argument oplevert.
 
-Met projectiefuncties kunnen we invoerwaarden ook in een andere
-volgorde zetten of dezelfde invoer meer dan eens gebruiken. De functie
-$h(x) = \Add(x, x)$ kunnen we bijvoorbeeld zo definiëren:
+Met de projectiefuncties kunnen we ook nieuwe functies definiëren door
+argumenten van volgorde te veranderen of te identificeren. Zo kan de
+functie $h(x) = \Add(x, x)$ worden gedefinieerd door
 \[
 h(x_0) = \Add(\Proj{1}{0}(x_0),\Proj{1}{0}(x_0)).
 \]
-Hier geldt $k=2$ en $n=1$. De rol van $f(y_0,y_1)$ wordt vervuld door
-$\Add$. De rollen van $g_0(x_0)$ en $g_1(x_0)$ worden allebei vervuld
-door~$\Proj{1}{0}(x_0)$. Dit is de projectiefunctie met één
-invoerplaats, dus de functie die haar invoer onveranderd teruggeeft
-(de identieke functie).
+Hier zijn $k=2$ en $n=1$, wordt de rol van $f(y_0,y_1)$ vervuld door
+$\Add$, en worden de rollen van $g_0(x_0)$ en $g_1(x_0)$ beide vervuld
+door~$\Proj{1}{0}(x_0)$, de eenplaatsige projectiefunctie (oftewel de
+identieke functie).
 
-Stel nu dat we de functie $f(y_0, y_1)$ al hebben. Dan kunnen we een
-functie $h(x_0, x_1) = f(x_1, x_0)$ maken die de twee invoerwaarden van
-plaats laat wisselen:
+Als $f(y_0, y_1)$ een reeds beschikbare functie is, kunnen we de
+functie $h(x_0, x_1) = f(x_1, x_0)$ definiëren door
 \[
 h(x_0, x_1) = f(\Proj{2}{1}(x_0, x_1),\Proj{2}{0}(x_0, x_1)).
 \]
-Hier geldt $k=2$ en $n = 2$. De rollen van $g_0$ en $g_1$ worden
+Hier zijn $k=2$ en $n = 2$, en worden de rollen van $g_0$ en $g_1$
 respectievelijk vervuld door $\Proj{2}{1}$ en~$\Proj{2}{0}$.
 
-Er lijkt nog een beperking te zijn: $g_0$, \dots,~$g_{k-1}$ moeten
-allemaal hetzelfde aantal invoerplaatsen~$n$ hebben. (De
-\emph{plaatsigheid} van een functie is gewoon het aantal argumenten.
-Een functie met $n$ invoerplaatsen heeft dus plaatsigheid~$n$.) Met
-projectiefuncties kunnen we ook deze beperking opvangen. Stel
-bijvoorbeeld dat $f$ en~$g$ elk $3$ invoerplaatsen hebben. Laat $h$
-de volgende functie met $2$ invoerplaatsen zijn:
+Ook de eis dat $g_0$, \dots,~$g_{k-1}$ alle dezelfde
+plaatsigheid~$n$ hebben, kan bezwaarlijk lijken. (De
+\emph{plaatsigheid} van een functie is het aantal argumenten; een
+$n$-plaatsige functie heeft plaatsigheid~$n$.) De projectiefuncties
+verschaffen echter de gewenste flexibiliteit. Stel bijvoorbeeld dat
+$f$ en~$g$ $3$-plaatsige functies zijn en dat $h$ de $2$-plaatsige
+functie is die wordt gedefinieerd door
 \[
 h(x,y) = f(x,g(x,x,y),y).
 \]
-Met projectiefuncties kunnen we de definitie van~$h$ zo herschrijven:
+De definitie van~$h$ kan met projectiefuncties worden herschreven als
 \[
 h(x,y) = f(\Proj{2}{0}(x,y), g(\Proj{2}{0}(x,y), \Proj{2}{0}(x,y),
 \Proj{2}{1}(x,y)), \Proj{2}{1}(x,y)).
 \]
-Nu ontstaat $h$ door $f$ samen te stellen met $\Proj{2}{0}$, $l$ en
-$\Proj{2}{1}$. Hierbij geldt
+Dan is $h$ de samenstelling van $f$ met $\Proj{2}{0}$, $l$ en
+$\Proj{2}{1}$, waarbij
 \[
 l(x,y) = g(\Proj{2}{0}(x,y),\Proj{2}{0}(x,y),\Proj{2}{1}(x,y)),
 \]
-De functie $l$ ontstaat dus door $g$ samen te stellen met
-$\Proj{2}{0}$, $\Proj{2}{0}$ en~$\Proj{2}{1}$.
+dat wil zeggen: $l$ is de samenstelling van $g$ met $\Proj{2}{0}$,
+$\Proj{2}{0}$ en~$\Proj{2}{1}$.
 
 \end{document}

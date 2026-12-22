@@ -6,137 +6,127 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{inc}{inp}{2in}
+\olfileid[nl]{inc}{inp}{2in}
 
 \olsection{De tweede onvolledigheidsstelling}
 
-Hoe zeggen we met een formule dat $\Th{PA}$ niet kan bewijzen dat zij
-zelf consistent is? Als $\Th{PA}$ niet consistent is, kan zij bewijzen
-dat nul gelijk is aan één. Dat schrijven we als
-$\Th{PA} \Proves \eq[0][1]$. Daarom nemen we als consistentiezin
-$\OCon[\Th{PA}]$ de !!{sentence} $\lnot
-\OProv[\Th{PA}](\gn{\eq[0][1]})$. Die zin zegt: ``nul gelijk aan één
-is niet bewijsbaar in de theorie.'' Nu zegt de volgende stelling precies
-wat we nodig hebben.
+Hoe kunnen we de bewering uitdrukken dat $\Th{PA}$ haar eigen
+consistentie niet bewijst? Zeggen dat $\Th{PA}$ inconsistent is, komt
+erop neer dat $\Th{PA} \Proves \eq[0][1]$. We kunnen daarom als
+consistentiezin $\OCon[\Th{PA}]$ de !!{sentence} $\lnot
+\OProv[\Th{PA}](\gn{\eq[0][1]})$ nemen. Dan levert de volgende stelling
+precies het gewenste resultaat:
 
 \begin{thm}
 \ollabel{thm:second-incompleteness}
-Als $\Th{PA}$ consistent is, kan $\Th{PA}$ haar eigen consistentiezin
-$\OCon[\Th{PA}]$ niet !!{derive}.
+Als $\Th{PA}$ consistent is, dan leidt $\Th{PA}$
+$\OCon[\Th{PA}]$ niet af.
 \end{thm}
 
-Hier is één voorbehoud belangrijk. De stelling hangt af van de precieze
-formule die we voor $\OCon[\Th{PA}]$ kiezen. Die keuze hangt weer af van
-de formule $\OProv[\Th{PA}](y)$. Voor het bewijs gebruiken we van
-$\OProv[\Th{PA}](y)$ maar drie eigenschappen: de
-!!{derivability}{}svoorwaarden P1--P3. Daarom werkt hetzelfde bewijs voor
-elke theorie met !!a{derivability} predicaat dat deze drie eigenschappen
-heeft.
+Van belang is dat de stelling afhangt van de gekozen representatie van
+$\OCon[\Th{PA}]$, en dus van de gekozen representatie van
+$\OProv[\Th{PA}](y)$. We gebruiken uitsluitend dat de representatie van
+$\OProv[\Th{PA}](y)$ aan de drie !!{derivability}{}svoorwaarden voldoet.
+De stelling geldt daarom algemener voor iedere theorie met !!a{derivability}
+predicaat dat deze eigenschappen heeft.
 
-G\"odels korte bewijsschets maakt het idee heel duidelijk. De stelling
-komt dan bijna als een goede clou. Laat $!G_\Th{PA}$ de G\"odelzin zijn
-uit het bewijs van \olref[1in]{thm:first-incompleteness}. Daar bewezen
-we: ``Als $\Th{PA}$ consistent is, dan kan $\Th{PA}$
-$!G_\Th{PA}$ niet !!{derive}.'' Nu zetten we die redenering om in een
-bewijs dat \emph{binnen} $\Th{PA}$ zelf kan worden uitgevoerd. We krijgen
+Het is verhelderend G\"odels bewijsschets te lezen, want de stelling
+volgt daaruit als een goede pointe. De redenering luidt als volgt. Laat
+$!G_\Th{PA}$ de G\"odelzin zijn die we in het bewijs van
+\olref[1in]{thm:first-incompleteness} hebben geconstrueerd. We hebben
+bewezen: ``Als $\Th{PA}$ consistent is, dan leidt $\Th{PA}$ $!G_\Th{PA}$ niet af.'' Formaliseren we dit \emph{in} $\Th{PA}$, dan
+hebben we een bewijs van
 \[
 \OCon[\Th{PA}] \lif \lnot \OProv[\Th{PA}](\gn{!G_\Th{PA}}).
 \]
-Stel vervolgens dat $\Th{PA}$ $\OCon[\Th{PA}]$ wel afleidt. Dan leidt zij ook
-$\lnot \OProv[\Th{PA}](\gn{!G_\Th{PA}})$ af. Omdat $!G_\Th{PA}$ de G\"odelzin
-is, zegt zij juist van zichzelf dat zij niet bewijsbaar is. Die formule is
-daarom gelijkwaardig aan $!G_\Th{PA}$. Onze aanname dwingt
-$\Th{PA}$ dus om $!G_\Th{PA}$ af te leiden.
+Veronderstel nu dat $\Th{PA}$ $\OCon[\Th{PA}]$ afleidt. Dan leidt zij ook
+$\lnot \OProv[\Th{PA}](\gn{!G_\Th{PA}})$ af. Omdat $!G_\Th{PA}$ een G\"odelzin
+is, is dit equivalent met $!G_\Th{PA}$. Dus leidt $\Th{PA}$ $!G_\Th{PA}$ af.
 
-Daar zit de tegenspraak. Als $\Th{PA}$ consistent is, weten we al dat zij
-$!G_\Th{PA}$ niet afleidt. Een consistente $\Th{PA}$ kan dus ook
-haar consistentiezin $\OCon[\Th{PA}]$ niet !!{derive}.
+Maar we weten dat een consistente $\Th{PA}$ de zin $!G_\Th{PA}$ niet
+afleidt. Als $\Th{PA}$ consistent is, kan zij dus
+$\OCon[\Th{PA}]$ niet !!{derive}.
 
-Nu schrijven we dezelfde redenering preciezer uit. Laat
-$!G_\Th{PA}$ weer de G\"odelzin voor~$\Th{PA}$ zijn. Met de
-!!{derivability}{}svoorwaarden (P1)--(P3) laten we binnen $\Th{PA}$ zelf
-zien dat zij $\OCon[\Th{PA}] \lif !G_\Th{PA}$ afleidt. Daaruit
-volgt dat $\Th{PA}$ $\OCon[\Th{PA}]$ niet afleidt. De volgende
-berekening vindt geheel binnen~$\Th{PA}$ plaats. Om de regels korter te
-maken, laten we de indices $\Th{PA}$ weg.
+Om de redenering nauwkeuriger te maken, laten we $!G_\Th{PA}$ de
+G\"odelzin voor~$\Th{PA}$ zijn. Met de !!{derivability}{}svoorwaarden
+(P1)--(P3) laten we zien dat $\Th{PA}$
+$\OCon[\Th{PA}] \lif !G_\Th{PA}$ afleidt. Daaruit volgt dat
+$\Th{PA}$ $\OCon[\Th{PA}]$ niet afleidt. Hieronder staat een
+bewijsschets in~$\Th{PA}$. Voor de leesbaarheid laten we de indices
+$\Th{PA}$ weg.
 \begin{align}
 & !G \liff \lnot \OProv(\gn{!G}) \ollabel{G2-1}\\
-& \qquad\text{$!G$ is de G\"odelzin.}\notag \\
+& \qquad\text{$!G$ is een G\"odelzin}\notag \\
 & !G \lif \lnot \OProv(\gn{!G}) \ollabel{G2-2}\\
-  & \qquad\text{Volgt uit \olref{G2-1}.} \notag\\
+  & \qquad\text{uit \olref{G2-1}} \notag\\
 & !G \lif
   (\OProv(\gn{!G}) \lif \lfalse) \ollabel{G2-3}\\
-  & \qquad\text{Uit \olref{G2-2}; dit is gewone propositielogica.}\notag\\
+  & \qquad\text{uit \olref{G2-2} met propositielogica}\notag\\
 & \OProv(\gn{
     !G \lif
     (\OProv(\gn{!G}) \lif \lfalse)
   }) \ollabel{G2-4}\\
-  & \qquad\text{Pas P1 toe op \olref{G2-3}.} \notag\\
+  & \qquad\text{uit \olref{G2-3} met voorwaarde P1} \notag\\
 & \OProv(\gn{!G}) \lif
   \OProv(\gn{
     (\OProv(\gn{!G}) \lif \lfalse)
     }) \ollabel{G2-5}\\
-  & \qquad\text{Pas P2 toe op \olref{G2-4}.} \notag\\
+  & \qquad\text{uit \olref{G2-4} met voorwaarde P2} \notag\\
 & \OProv(\gn{!G}) \lif (\OProv(\gn{\OProv(\gn{!G})}) \lif \OProv(\gn{\lfalse})) \ollabel{G2-6}\\
-  & \qquad\text{Uit \olref{G2-5} met P2 en propositielogica.} \notag\\
+  & \qquad\text{uit \olref{G2-5} met voorwaarde P2 en propositielogica} \notag\\
 & \OProv(\gn{!G}) \lif
   \OProv(\gn{\OProv(\gn{!G})}) \ollabel{G2-7}\\
-   & \qquad\text{Met P3.} \notag\\
+   & \qquad\text{met P3} \notag\\
 & \OProv(\gn{!G}) \lif \OProv(\gn{\lfalse}) \ollabel{G2-8}\\
-  & \qquad \text{Combineer \olref{G2-6} en \olref{G2-7} met propositielogica.}\notag\\
+  & \qquad \text{uit \olref{G2-6} en \olref{G2-7} met propositielogica}\notag\\
 & \OCon \lif \lnot \OProv(\gn{!G}) \ollabel{G2-9}\\
-  & \qquad\text{Neem de contrapositie van \olref{G2-8} en gebruik $\OCon \ident \lnot \OProv(\gn{\lfalse})$.}\notag \\
+  & \qquad\text{contrapositie van \olref{G2-8} en $\OCon \ident \lnot \OProv(\gn{\lfalse})$}\notag \\
 & \OCon \lif !G \notag\\
-  & \qquad\text{Combineer \olref{G2-1} en \olref{G2-9} met propositielogica.}\notag
+  & \qquad\text{uit \olref{G2-1} en \olref{G2-9} met propositielogica}\notag
 \end{align}
-Met ``propositielogica'' bedoelen de toelichtingen alleen eenvoudige
-regels. Bij \olref{G2-3} gebruiken we bijvoorbeeld
-$\Proves \lnot!A \liff (!A\lif \lfalse)$. Een ontkenning zegt dus dat
-de aangenomen formule tot een tegenspraak leidt. Bij
-\olref{G2-8} gebruiken we
-$!A \lif (!B \lif !C), !A \lif !B \Proves !A \lif !C$.
-Voor \olref{G2-5} en \olref{G2-6} gebruiken we P2 in deze vorm:
+De hierboven gebruikte logica bestaat slechts uit elementaire feiten
+uit de propositielogica. Zo gebruikt \olref{G2-3} de equivalentie
+$\Proves \lnot!A \liff (!A\lif \lfalse)$, en gebruikt \olref{G2-8}
+$!A \lif (!B \lif !C), !A \lif !B \Proves !A \lif !C$. Het gebruik
+van voorwaarde~P2 in \olref{G2-5} en \olref{G2-6} berust op instanties
+van~P2,
 $\OProv(\gn{!A \lif !B}) \lif
-(\OProv(\gn{!A}) \lif \OProv(\gn{!B}))$. De eerste keer vullen we
-$!A \ident !G$ en $!B \ident \OProv(\gn{!G}) \lif \lfalse$ in.
-De tweede keer vullen we $!A \ident \OProv(\gn{!G})$ en
-$!B \ident \lfalse$ in.
+(\OProv(\gn{!A}) \lif \OProv(\gn{!B}))$. In het eerste geval is
+$!A \ident !G$ en $!B \ident \OProv(\gn{!G}) \lif \lfalse$; in het
+tweede geval is $!A \ident \OProv(\gn{!G})$ en
+$!B \ident \lfalse$.
 
-Hetzelfde resultaat geldt niet alleen voor de Peano-rekenkunde. In algemene vorm
-luidt het zo:
+De abstractere versie van de tweede onvolledigheidsstelling luidt als volgt:
 
 \begin{thm}
-\ollabel{thm:second-incompleteness-gen} Neem een theorie $\Th{T}$.
-We nemen aan dat zij consistent en !!{axiomatized} is en dat zij
-$\Th{Q}$ uitbreidt. Laat $\OProv[\Th{T}](y)$ een formule zijn die voor
-$\Th{T}$ aan de !!{derivability}{}svoorwaarden P1--P3 voldoet. Dan kan
-$\Th{T}$ haar consistentiezin $\OCon[\Th{T}]$ niet !!{derive}.
+\ollabel{thm:second-incompleteness-gen} Zij $\Th{T}$ een willekeurige
+consistente, !!{axiomatized}s theorie die $\Th{Q}$ uitbreidt, en zij
+$\OProv[\Th{T}](y)$ een formule die voor~$\Th{T}$ aan de
+!!{derivability}{}svoorwaarden P1--P3 voldoet. Dan leidt $\Th{T}$ $\OCon[\Th{T}]$ niet af.
 \end{thm}
 
 \begin{prob}
-Laat zien dat $\Th{PA}$ de formule
-$!G_{\Th{PA}} \lif \OCon[\Th{PA}]$ afleidt.
+Laat zien dat $\Th{PA}$ $!G_{\Th{PA}} \lif \OCon[\Th{PA}]$
+afleidt.
 \end{prob}
 
 \begin{digress}
-De les is dat geen ``redelijke'' consistente theorie voor de wiskunde
-haar eigen consistentiezin kan !!{derive}. Stel dat een theorie
-$\Th{T}$ alle axioma's van $\Th{Q}$ bevat. Stel ook dat zij alle
-``finitaire'' manieren van redeneren bevat die Hilbert wilde gebruiken.
-Wat ``finitair'' precies betekent, laten we hier nog open. Zelfs de hele
-theorie $\Th{T}$ kan de consistentiezin van $\Th{T}$ niet !!{derive}.
-Het kleinere finitaire deel kan de consistentiezin van $\Th{T}$ dan
-zeker ook niet !!{derive}. In die zin kan
-een bewijs dat alleen finitaire middelen gebruikt niet de consistentie
-van ``de hele wiskunde'' bewijzen.
+De slotsom is dat geen enkele ``redelijke'' consistente theorie voor de
+wiskunde haar eigen consistentiezin kan !!{derive}. Stel dat $\Th{T}$
+een wiskundige theorie is die $\Th{Q}$ en Hilberts ``finitaire''
+redeneringen bevat, wat die ook precies mogen zijn. De volledige theorie
+$\Th{T}$ kan de consistentiezin van $\Th{T}$ niet !!{derive}. Dan kan a fortiori
+ook het finitaire fragment de consistentiezin van~$\Th{T}$ niet
+!!{derive}. In die zin kan er geen finitair consistentiebewijs voor
+``de gehele wiskunde'' bestaan.
 
-Het woord ``finitair'' heeft geen volledig vaste grens. G\"odel liet in
-1931 de mogelijkheid open dat wij iets finitair noemen dat buiten de
-wiskunde valt die Hilbert wilde formaliseren. Maar daarmee was G\"odel
-ruimhartig. Tegenwoordig is moeilijk voor te stellen dat iets met recht
-finitair heet, maar niet in bijvoorbeeld $\Th{ZFC}$ kan worden
-geformaliseerd. Deze theorie is de Zermelo--Fraenkel-verzamelingenleer
-met het keuzeaxioma.
+De term ``finitair'' laat enige interpretatieruimte. G\"odel erkende in
+zijn artikel uit 1931 de mogelijkheid dat iets wat wij ``finitair''
+zouden noemen buiten de soorten wiskunde valt die Hilbert wilde
+formaliseren. G\"odel stelde zich daarmee welwillend op. Tegenwoordig is
+moeilijk in te zien hoe iets redelijkerwijs finitair kan heten maar niet
+formaliseerbaar is in bijvoorbeeld $\Th{ZFC}$, de
+Zermelo--Fraenkel-verzamelingenleer met het keuzeaxioma.
 \end{digress}
 
 \end{document}

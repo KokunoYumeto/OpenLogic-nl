@@ -6,79 +6,77 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{cmp}{rec}{tre}
+\olfileid[nl]{cmp}{rec}{tre}
 \olsection{Bomen}
 
-Soms willen we een boom in één natuurlijk getal vastleggen. Bij rijen
-deden we hetzelfde: de rij zelf kreeg een getalcode, en eigenschappen en
-bewerkingen van de rij werden primitief recursieve relaties en functies
-op die code. Voor bomen gebruiken we die rijcodes opnieuw. Een boom kan
-uit één knoop bestaan, eventueel met een label. Een boom kan ook bestaan
-uit een knoop waaraan een aantal kleinere bomen vastzit. Die bovenste
-knoop heet de \emph{wortel}. De deelbomen die rechtstreeks aan de wortel
-vastzitten, heten de \emph{directe deelbomen}.
+Het is soms nuttig bomen als natuurlijke getallen weer te geven. We
+kunnen immers ook rijen door getallen weergeven, en eigenschappen en
+bewerkingen van rijen door primitief recursieve relaties en functies op
+hun codes. Hiervoor gebruiken we opnieuw rijen en hun codes. Een boom
+bestaat ofwel uit één knoop (eventueel met een label), ofwel uit een
+knoop (eventueel met een label) die met een aantal deelbomen is
+verbonden. Die knoop heet de \emph{wortel} van de boom. De deelbomen die
+rechtstreeks met de wortel zijn verbonden, heten de \emph{directe
+deelbomen}.
 
-De code van een boom is zelf een rij $\tuple{k, d_1, \dots, d_k}$.
-Het eerste getal, $k$, zegt hoeveel directe deelbomen er zijn. De
-volgende getallen $d_1$, \dots,~$d_k$ zijn de codes van die deelbomen.
-Als de knopen labels hebben, zetten we die labels na de directe
-deelbomen in de code. Een boom met alleen één knoop met label~$l$ krijgt
-dus de code $\tuple{0,l}$. Neem daarnaast een wortel met label~$l_1$
-waaraan twee losse knopen met labels $l_2$ en $l_3$ vastzitten. Die boom
-krijgt de code $\tuple{2,
+We coderen bomen recursief als een rij $\tuple{k, d_1, \dots, d_k}$,
+waarbij $k$ het aantal directe deelbomen is en $d_1$, \dots,~$d_k$ de
+codes van die directe deelbomen zijn. Als de knopen labels hebben,
+kunnen die na de directe deelbomen worden opgenomen. Een boom die
+alleen uit één knoop met label~$l$ bestaat, krijgt dus de code
+$\tuple{0,l}$. Een boom met een wortel (met label~$l_1$) die met twee
+afzonderlijke knopen (met labels $l_2$, $l_3$) is verbonden, krijgt de
+code $\tuple{2,
   \tuple{0, l_2}, \tuple{0, l_3}, l_1}$.
 
 \begin{prop}
   \ollabel{prop:subtreeseq}
-  De functie $\fn{SubtreeSeq}(t)$ geeft de code van een rij. De
-  elementen van die rij zijn de codes van alle deelbomen van de boom
-  met code~$t$. Deze functie is primitief recursief.
+  De functie $\fn{SubtreeSeq}(t)$, die de code geeft van een rij waarvan
+  de elementen de codes zijn van alle deelbomen van de boom met
+  code~$t$, is primitief recursief.
 \end{prop}
 
 \begin{proof}
-  Kijk eerst naar $\fn{ISubtrees}(t) = \fn{subseq}(t, 1, (t)_0)$.
-  Deze functie is primitief recursief. Zij haalt uit de code van~$t$
-  precies de codes van de directe deelbomen. Nu bouwen we de rij met
-  alle deelbomen stap voor stap op. De hulpfunctie
-  $\fn{hSubtreeSeq}(t,n)$ bevat alle deelbomen die hoogstens $n$
-  verbindingen van de wortel van boom~$t$ verwijderd zijn. Dezelfde
-  deelboomcode kan daarbij meer dan één keer voorkomen. Bij $0$ hebben we
-  alleen de wortel van~$t$, dus alleen de boomcode~$t$. Bij niveau~$n+1$
-  van $t$ houden we de hele rij tot en met niveau~$n$ en zetten we daar
-  de directe deelbomen achter van de bomen op niveau~$n$. Daarvoor hebben
-  we nog een tweede hulpfunctie nodig. Stel dat $f(x)$
-  een primitief recursieve functie is die telkens de code van een rij
-  geeft. Dan voegt $g_f(s, k) = f((s)_0) \concat
-  \dots \concat f((s)_k)$ de uitkomsten vanaf plaats nul tot en met
-  plaats k achter elkaar. Ook deze functie is primitief recursief:
+  Merk eerst op dat $\fn{ISubtrees}(t) = \fn{subseq}(t, 1, (t)_0)$
+  primitief recursief is en de codes van de directe deelbomen van een
+  boom~$t$ geeft. We definiëren nu een hulpfunctie
+  $\fn{hSubtreeSeq}(t,n)$ die een rij berekent met alle deelbomen die ten
+  hoogste $n$ verbindingen van de wortel van boom~$t$ verwijderd zijn;
+  daarin kunnen herhalingen voorkomen. Op niveau~$0$ staat alleen
+  de wortel van~$t$, zodat de bijbehorende rij uitsluitend uit~$t$
+  bestaat. Om de cumulatieve rij tot en met niveau~$n+1$ van $t$ te
+  verkrijgen, schakelen we de rij tot en met niveau~$n$ aaneen met een
+  rij van alle directe deelbomen van de bomen op niveau~$n$. Voor die
+  laatste rij merken we op dat, als $f(x)$ een primitief recursieve functie is die codes
+  van rijen geeft, ook $g_f(s, k) = f((s)_0) \concat
+  \dots \concat f((s)_k)$ primitief recursief is:
     \begin{align*}
       g(s, 0) & = f((s)_0)\\
       g(s, k+1) & = g(s, k) \concat f((s)_{k+1})
     \end{align*}
-    In deze twee vergelijkingen is de functieletter g een korte naam voor
+    In deze recursievergelijkingen staat de functieletter g kort voor
     dezelfde hierboven ingevoerde functie met onderschrift f, waarbij f
-    vaststaat. Als $s$ een rij bomen is, dan
-    geeft $h(s) = g_{\fn{ISubtrees}}(s, \len{s})$ de rij met de directe
-    deelbomen van de bomen in~$s$. Daarmee definiëren we
-    $\fn{hSubtreeSeq}$:
+    wordt vastgehouden. Als $s$ bijvoorbeeld een rij bomen is,
+    geeft $h(s) = g_{\fn{ISubtrees}}(s, \len{s})$ de rij van de directe
+    deelbomen van de elementen van~$s$. Daarmee definiëren we
+    $\fn{hSubtreeSeq}$ door
     \begin{align*}
       \fn{hSubtreeSeq}(t, 0) & = \tuple{t} \\
       \fn{hSubtreeSeq}(t, n+1) & = \fn{hSubtreeSeq}(t, n) \concat
       h(\fn{hSubtreeSeq}(t, n)).
     \end{align*}
-    De eerste regel begint met alleen de oorspronkelijke boomcode. De
-    tweede regel bewaart alles wat al in de rij stond en voegt de directe
-    deelbomen daarvan toe. Het hoogste niveau in een boom met code~$t$ is
-    de grootste afstand van de wortel tot een blad. Die afstand is niet
-    groter dan~$t$. Daarom bevat de rij voor de boom met code~$t$,
-    namelijk $\fn{hSubtreeSeq}(t, t)$, de codes van alle deelbomen.
+    Het hoogste niveau van de deelbomen in een door~$t$ gecodeerde boom,
+    dat wil zeggen de maximale afstand tussen de wortel en een blad, is
+    begrensd door de code~$t$. Een rij met de codes van alle deelbomen
+    van de door~$t$ gecodeerde boom wordt dus gegeven door
+    $\fn{hSubtreeSeq}(t, t)$.
 \end{proof}
 
 \begin{prob}
-  In de definitie van $\fn{hSubtreeSeq}$ uit het bewijs van
-  \olref[cmp][rec][tre]{prop:subtreeseq} kunnen deelboomcodes worden
-  herhaald. Geef een andere definitie die waarborgt dat elke
-  deelboomcode maar één keer in de uiteindelijke rij staat.
+  De definitie van $\fn{hSubtreeSeq}$ in het bewijs van
+  \olref[cmp][rec][tre]{prop:subtreeseq} bevat in het algemeen
+  herhalingen. Geef een alternatieve definitie die waarborgt dat de code
+  van een deelboom maar één keer in de resulterende rij voorkomt.
 \end{prob}
 
 \end{document}

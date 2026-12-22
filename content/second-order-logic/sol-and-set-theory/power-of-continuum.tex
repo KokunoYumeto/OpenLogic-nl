@@ -6,59 +6,54 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{sol}{set}{pow}
+\olfileid[nl]{sol}{set}{pow}
 
-\olsection{De grootte van het continuüm}
+\olsection{De machtigheid van het continuüm}
 
 \begin{explain}
-In de tweede-ordelogica kunnen we variabelen laten lopen over alle
-deelverzamelingen van het !!{domain}. We kunnen zo'n variabele niet
-ook laten lopen over verzamelingen van die deelverzamelingen. Daarvoor
-zouden we rechtstreeks \emph{derde-orde}logica nodig hebben. Neem de stelling
-van Cantor als voorbeeld. Die zegt dat er geen !!{injective}s functie
-van de machtsverzameling van een verzameling naar die verzameling zelf
-bestaat. We zouden willen zeggen: ``voor iedere verzameling~$X$ en
-iedere verzameling~$P$: als $P$ de machtsverzameling van~$X$ is, dan
- niet $\cardle{P}{X}$''. Om te zeggen dat $P$ de machtsverzameling
-van~$X$ is, moeten we vastleggen dat de !!{element}s van $P$ precies
-alle deelverzamelingen van~$X$ zijn. Een poging is
-$\lforall[Y][(P(Y) \liff Y \subseteq X)]$. Maar $P(Y)$ is geen
-!!{formula} van de tweede-ordelogica. De eenplaatsige
-relatievariabele~$P$ mag namelijk alleen een term als invoer krijgen.
-Zo'n term wijst één domeinelement aan. De variabele voor een
-deelverzameling is geen term en kan hier dus niet als invoer dienen.
+In de tweede-ordelogica kunnen we over deelverzamelingen van het
+!!{domain} kwantificeren, maar niet over verzamelingen van
+deelverzamelingen van het !!{domain}. Om dit rechtstreeks te doen,
+zouden we \emph{derde-orde}logica nodig hebben. Als we bijvoorbeeld de
+stelling van Cantor willen formuleren dat er geen !!{injective}s
+functie van de machtsverzameling van een verzameling naar die
+verzameling zelf bestaat, zouden we dit kunnen proberen als: ``voor
+iedere verzameling~$X$ en iedere verzameling~$P$: als $P$ de
+machtsverzameling van~$X$ is, dan niet $\cardle{P}{X}$''. Om te zeggen
+dat $P$ de machtsverzameling van~$X$ is, zouden we moeten formaliseren
+dat de !!{element}s van $P$ precies de deelverzamelingen van~$X$ zijn,
+bijvoorbeeld met $\lforall[Y][(P(Y) \liff Y \subseteq X)]$. Het
+probleem zit in $P(Y)$: dit is geen !!{formula} van de
+tweede-ordelogica, omdat alleen termen argumenten kunnen zijn van
+eenplaatsige relatievariabelen zoals~$P$.
 
-Toch kunnen we \emph{doen alsof} we over verzamelingen van verzamelingen
-kwantificeren, als het domein groot genoeg is. We gebruiken daarvoor
-een tweeplaatsige relatie~$R$. Die verbindt !!{element}s van het
-!!{domain} met !!{element}s van het !!{domain}. Werk met zo'n~$R$.
-Kies één element~$x$. Neem nu alle !!{element}s waarmee het in de
-relatie $R$ staat. De
-uitkomst $\Setabs{y \in \Domain{M}}{R(x,y)}$ is de verzameling die we
-door~$x$ laten coderen. Ook de omgekeerde richting werkt. Stel dat
-$Z \subseteq \Pow{\Domain{M}}$ een aantal deelverzamelingen van
-$\Domain{M}$ bij elkaar neemt. Als~$\Domain{M}$ minstens evenveel
-!!{element}s heeft als~$Z$ verzamelingen bevat, kunnen we een relatie
-$R \subseteq \Domain{M}^2$ kiezen. Daarmee wordt iedere $Y \in Z$
-door minstens één~$x$ met~$R$ gecodeerd.
+We kunnen kwantificatie over verzamelingen van verzamelingen echter
+\emph{simuleren} als het domein groot genoeg is. Het idee gebruikt het
+feit dat een tweeplaatsige relatie~$R$ !!{element}s van het !!{domain}
+met !!{element}s van het !!{domain} verbindt. Bij zo'n~$R$ kunnen we
+alle !!{element}s verzamelen waarmee een gegeven~$x$ in de relatie
+$R$ staat: $\Setabs{y \in \Domain{M}}{R(x,y)}$ is de verzameling die
+door~$x$ wordt ``gecodeerd''. Omgekeerd, als $Z \subseteq
+\Pow{\Domain{M}}$ een collectie deelverzamelingen van~$\Domain{M}$ is
+en~$\Domain{M}$ ten minste evenveel !!{element}s bevat als~$Z$
+verzamelingen bevat, dan bestaat er ook een relatie $R \subseteq
+\Domain{M}^2$ zodat iedere $Y \in Z$ door een~$x$ met~$R$ wordt
+gecodeerd.
 \end{explain}
 
 \begin{defn}
-Als $R \subseteq \Domain{M}^2$, dan \emph{codeert $x$ met $R$} de
-verzameling $\Setabs{y \in \Domain{M}}{R(x, y)}$. We houden dus het
-gekozen element vast en nemen precies de domeinelementen die ermee in
-de gekozen relatie staan.
+Als $R \subseteq \Domain{M}^2$, dan \emph{codeert $x$ met $R$}
+$\Setabs{y \in \Domain{M}}{R(x, y)}$.
 \end{defn}
 
-Neem een !!{element}~$x \in \Domain{M}$ dat met~$R$ een verzameling
-$Z \subseteq \Domain{M}$ codeert. Dan kan een verzameling
-$Y \subseteq \Domain{M}$ op haar beurt een hele verzameling van
-verzamelingen coderen. De !!{element}s van~$Y$ dienen dan als de
-afzonderlijke codes. Zo kan $Y$ met~$R$ de verzameling $\Pow{X}$
-coderen. Daarvoor gelden twee eisen. Voor iedere $Z \subseteq X$ moet er
-een $x \in Y$ zijn dat met~$R$ de verzameling~$Z$ codeert. Omgekeerd
-moet iedere $x \in Y$ met~$R$ een verzameling $Z \subseteq X$
-coderen.
+Als !!a{element}~$x \in \Domain{M}$ met~$R$ een verzameling
+$Z \subseteq \Domain{M}$ codeert, dan codeert een verzameling
+$Y \subseteq \Domain{M}$ een verzameling van verzamelingen, namelijk
+de verzamelingen die door de !!{element}s van~$Y$ worden gecodeerd.
+Een verzameling $Y$ kan dus met~$R$ de verzameling $\Pow{X}$ coderen.
+Dit is precies zo als voor iedere $Z \subseteq X$ een $x \in Y$
+bestaat dat met~$R$ de verzameling~$Z$ codeert, en iedere $x \in Y$
+met~$R$ een verzameling $Z \subseteq X$ codeert.
 
 \begin{prop}
 De !!{formula}
@@ -66,63 +61,57 @@ De !!{formula}
   \fn{Codes}(x, R, Z) \ident \lforall[y][(Z(y) \liff
     R(x, y))]
   \]
-zegt dat $s(x)$ met de relatie~$s(R)$ de verzameling $s(Z)$ codeert.
-De !!{formula}
+drukt uit dat $s(x)$ met~$s(R)$ de verzameling $s(Z)$ codeert. De
+!!{formula}
 \begin{multline*}
   \fn{Pow}(Y, R, X) \ident \\
   \lforall[Z][(Z \subseteq X \lif \lexists[x][(Y(x) \land
     \fn{Codes}(x, R, Z))])] \land {} \\ \lforall[x][(Y(x) \lif
   \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)])]
 \end{multline*}
-zegt twee dingen. Ten eerste codeert minstens één element van $s(Y)$
-met~$s(R)$ iedere deelverzameling van~$s(X)$. Ten tweede codeert elk
-element van $s(Y)$ met~$s(R)$ alleen een deelverzameling van~$s(X)$.
-Zo krijgt elke deelverzameling een code en staat iedere gebruikte code
-voor een deelverzameling.
+drukt uit dat $s(Y)$ met~$s(R)$ de machtsverzameling van~$s(X)$
+codeert, dat wil zeggen: de elementen van $s(Y)$ coderen met~$s(R)$
+precies de deelverzamelingen van~$s(X)$.
 \end{prop}
 
 \begin{explain}
-Deze codeertruc laat ons uitspraken over een machtsverzameling doen.
-We kwantificeren over de codes van deelverzamelingen, niet over die
-deelverzamelingen zelf. Zo kunnen we de stelling van Cantor
-uitdrukken. Neem een relatie waarvan het domein de machtsverzameling
-van~$X$ codeert. Er bestaat dan geen !!{injective}s functie van dat
-codeerdomein naar~$X$ zelf.
+Met deze techniek kunnen we uitspraken over de machtsverzameling
+uitdrukken door over codes van deelverzamelingen te kwantificeren in
+plaats van over de deelverzamelingen zelf. De stelling van Cantor kan
+nu bijvoorbeeld worden uitgedrukt door te zeggen dat er geen
+!!{injective}s functie bestaat van het domein van een relatie die de
+machtsverzameling van~$X$ codeert naar~$X$ zelf.
 \end{explain}
 
 \begin{prop}
-De volgende zin legt die bewering vast:
+De zin
 \begin{multline*}
   \lforall[X][\lforall[Y][\lforall[R][(\fn{Pow}(Y, R, X) \lif \\
       \lnot \lexists[u][(\lforall[x][\lforall[y][((Y(x) \land Y(y) \land \eq[u(x)][u(y)]) \lif
             \eq[x][y])]] \land {}\\
         \lforall[x][(Y(x) \lif X(u(x)))])])]]]
 \end{multline*}
-Hij zegt dat geen functie de verschillende code-elementen uit de
-eerste aangegeven verzameling op verschillende elementen van de
-tweede kan zetten. De zin is geldig.
+is geldig.
 \end{prop}
 
 \begin{explain}
-Neem een !!{denumerable}s verzameling: zij is oneindig, maar haar
-elementen passen wel in een lijst. Haar machtsverzameling is
-!!{nonenumerable}; die past niet in een lijst. De machtsverzameling is
-daarom groter dan iedere !!{denumerable}s verzameling, die
-grootte~$\aleph_0$ heeft. De grootte van $\Pow{\Nat}$ heet de
-``grootte van het continuüm''. Dat is ook de grootte van alle punten
-op de reële getallenlijn,~$\Real$. Als het !!{domain} groot genoeg is
-om de machtsverzameling van !!a{denumerable}s verzameling te coderen,
-kunnen we deze grootte met codes herkennen. We nemen een verzameling
-$Y$ die iedere deelverzameling van een verzameling~$X$ van
-grootte~$\aleph_0$ precies één keer codeert. Een verzameling heeft de
-grootte van het continuüm als zij even groot is als die verzameling
-codes. Is het domein te klein en bevat het geen deelverzameling die
-even groot is als~$\Real$, dan kan ook geen relatie~$\Pow{X}$ coderen.
+De machtsverzameling van !!a{denumerable}s verzameling is
+!!{nonenumerable}; haar machtigheid is dus groter dan die van iedere
+!!{denumerable}s verzameling, die machtigheid~$\aleph_0$ heeft. De
+grootte van $\Pow{\Nat}$ heet de ``machtigheid van het continuüm'',
+omdat zij gelijk is aan de grootte van de punten op de reële
+getallenlijn,~$\Real$. Als het !!{domain} groot genoeg is om de
+machtsverzameling van !!a{denumerable}s verzameling te coderen, kunnen
+we uitdrukken dat een verzameling de grootte van het continuüm heeft:
+zij moet gelijkmachtig zijn met een verzameling~$Y$ die iedere
+deelverzameling van een verzameling~$X$ van grootte~$\aleph_0$
+precies één keer codeert. (Als het domein niet groot genoeg is, dus
+geen deelverzameling bevat die gelijkmachtig is met~$\Real$, kan er
+ook geen relatie zijn die~$\Pow{X}$ codeert.)
 \end{explain}
 
 \begin{prop}
-Neem aan dat $\cardle{\Real}{\Domain{M}}$. Het domein is dan groot
-genoeg. De !!{formula}
+Als $\cardle{\Real}{\Domain{M}}$, dan drukt de !!{formula}
 \begin{multline*}
 \fn{Cont}(Y) \ident 
 \lexists[X][\lexists[R][((\fn{Aleph}_0(X) \land
@@ -130,64 +119,51 @@ genoeg. De !!{formula}
       \lforall[x][\lforall[y][((Y(x) \land {} 
       Y(y) \land \lforall[z][(R(x,z) \liff R(y,z))]) \lif \eq[x][y])]])]]
 \end{multline*}
-zegt dat $\cardeq{s(Y)}{\Real}$. De eerste voorwaarden leveren alle
-codes. De laatste voorwaarde zorgt dat twee verschillende elementen
-nooit dezelfde deelverzameling coderen.
+uit dat $\cardeq{s(Y)}{\Real}$.
 \end{prop}
 
 \begin{proof}
-  De formule $\fn{Pow}(Y, R, X)$ zegt dat $s(Y)$ met~$s(R)$ alle
-  deelverzamelingen van~$s(X)$ codeert. De formule
-  $\fn{Aleph}_0(X)$ zegt dat die laatste verzameling aftelbaar
-  oneindig is. Daarom is $s(Y)$ minstens zo groot als de grootte van
-  het continuüm. Hij kan nog groter zijn als meerdere elementen van
-  $s(Y)$ dezelfde deelverzameling van~$X$ coderen. De laatste
-  voorwaarde sluit dat uit. Zij eist dat de koppeling tussen de
-  elementen van $s(Y)$ en de deelverzamelingen van $s(X)$ via~$s(R)$
-  !!{injective} is. Twee verschillende code-elementen mogen dus niet
-  dezelfde verzameling aanwijzen.
+  $\fn{Pow}(Y, R, X)$ drukt uit dat $s(Y)$ met~$s(R)$ de
+  machtsverzameling van~$s(X)$ codeert; $\fn{Aleph}_0(X)$ zegt dat
+  deze aftelbaar oneindig is. Bijgevolg is $s(Y)$ ten minste zo groot
+  als de machtigheid van het continuüm, maar mogelijk groter als
+  meerdere elementen van $s(Y)$ dezelfde deelverzameling van~$X$
+  coderen. De laatste conjunct sluit dit uit: hij eist dat de
+  associatie tussen elementen van $s(Y)$ en deelverzamelingen van
+  $s(X)$ via $s(R)$ !!{injective} is.
 \end{proof}
 
 \begin{prop}
-De uitspraak $\cardeq{\Domain{M}}{\Real}$ geldt precies als
+$\cardeq{\Domain{M}}{\Real}$ dan en slechts dan als
 \begin{multline*}
   \Sat{M}{\lexists[X][\lexists[Y][\lexists[R][(\fn{Aleph}_0(X) \land \fn{Pow}(Y, R, X) \land \\
           \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {} \\\lforall[x][Y(u(x))])])]]]}.
         \end{multline*}
-De formule rechts kiest een aftelbaar oneindige verzameling en een
-verzameling met precies één code voor iedere deelverzameling daarvan.
-De laatste functie geeft ieder domeinelement een verschillende plek
-in die codeverzameling. Andersom zit de codeverzameling al in het
-domein. De twee verzamelingen zijn dus even groot.
   \end{prop}
 
 \begin{explain}
-De continuümhypothese zegt dat de grootte van het continuüm de eerste
-!!{nonenumerable}s grootte is. Anders gezegd: $\Pow{\Nat}$ heeft
-grootte~$\aleph_1$.
+De continuümhypothese is de uitspraak dat de grootte van het continuüm
+de eerste !!{nonenumerable}s machtigheid is, dat wil zeggen dat
+$\Pow{\Nat}$ grootte~$\aleph_1$ heeft.
 \end{explain}
 
 \begin{prop}
-De continuümhypothese is waar precies als \[\fn{CH} \ident
-\lforall[X][(\fn{Aleph}_1(X) \liff \fn{Cont}(X))]\] geldig is. De
-formule zegt dat de verzamelingen van de eerste niet-aftelbare grootte
-precies de verzamelingen met de grootte van het continuüm zijn.
+De continuümhypothese is waar dan en slechts dan als \[\fn{CH} \ident
+\lforall[X][(\fn{Aleph}_1(X) \liff \fn{Cont}(X))]\] geldig is.
 \end{prop}
 
-Hieruit volgt niet dat $\lnot \fn{CH}$ geldig is precies als de
-continuümhypothese onwaar is. Neem !!a{enumerable} domein. Daarin is
-geen deelverzameling van grootte~$\aleph_1$. Er is ook geen
-deelverzameling met de grootte van het continuüm. De twee kanten van
-de vergelijking zijn daardoor altijd tegelijk onwaar. De formule
-$\fn{CH}$ is in !!a{enumerable} domein dus altijd waar. Voor de
-onwaarheid van de continuümhypothese hebben we een andere zin nodig:
+Merk op dat het niet zo is dat $\lnot \fn{CH}$ geldig is dan en
+slechts dan als de continuümhypothese onwaar is. In !!a{enumerable}
+domein bestaan er geen deelverzamelingen van grootte~$\aleph_1$ en
+ook geen deelverzamelingen met de grootte van het continuüm. Daarom is
+$\fn{CH}$ in !!a{enumerable} domein altijd waar. We kunnen echter een
+andere zin geven die precies dan geldig is als de continuümhypothese
+onwaar is:
 
 \begin{prop}
-De continuümhypothese is onwaar precies als \[\fn{NCH} \ident
+De continuümhypothese is onwaar dan en slechts dan als \[\fn{NCH} \ident
 \lforall[X][(\fn{Cont}(X) \lif \lexists[Y][(Y \subseteq X \land \lnot
-    \fn{Count}(Y) \land \lnot \cardeq{X}{Y})])]\] geldig is. Deze zin
-zegt dat iedere verzameling met de grootte van het continuüm een
-niet-aftelbaar deel heeft dat strikt kleiner is.
+    \fn{Count}(Y) \land \lnot \cardeq{X}{Y})])]\] geldig is.
 \end{prop}
 
 \end{document}

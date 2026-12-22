@@ -6,66 +6,65 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{lam}{int}{syn}
-\olsection{Hoe termen in de lambda-calculus zijn opgebouwd}
+\olfileid[nl]{lam}{int}{syn}
+\olsection{De syntaxis van de lambda-calculus}
 
-We beginnen met de variabelen $x$, $y$, $z$,~\dots en met een paar
-vaste tekens $a$, $b$, $c$,~\dots. Die vaste tekens heten
-constantesymbolen. Met de volgende vier regels bouwen we alle termen
-stap voor stap op:
+Men begint met een rij variabelen $x$, $y$, $z$,~\dots en enkele
+constantesymbolen $a$, $b$, $c$,~\dots. De verzameling termen wordt als
+volgt inductief gedefinieerd:
 \begin{enumerate}
-\item Elke variabele telt als een term.
-\item Elke constante telt als een term.
-\item Zijn $M$ en $N$ termen, dan is ook $(MN)$ een term.
-\item Is $M$ een term en $x$ een variabele, dan is ook
+\item Elke variabele is een term.
+\item Elke constante is een term.
+\item Als $M$ en $N$ termen zijn, dan is $(MN)$ dat ook.
+\item Als $M$ een term en $x$ een variabele is, dan is
   $(\lambd[x][M])$ een term.
 \end{enumerate}
-Een term van de vorm $(MN)$ heet een \emph{applicatie}: je past de term
-links toe op de term rechts. Een term van de vorm $(\lambd[x][M])$ heet
-een \emph{abstractie}: de lambda bindt de genoemde variabele in de term.
+Termen van de vorm $(MN)$ heten \emph{applicaties}; termen van de vorm
+$(\lambd[x][M])$ heten \emph{abstracties}.
 
-Een systeem zonder constanten heet de \emph{zuivere} lambda-calculus, dus
-de lambda-calculus zonder constanten. We werken meestal met de zuivere
-$\lambd$-calculus. Daarom gebruiken we kleine letters voor variabelen.
-Hoofdletters ($M$, $N$, enzovoort) gebruiken we voor termen van de
-$\lambd$-calculus.
+Het systeem zonder ook maar enige constante heet de \emph{zuivere}
+lambda-calculus. We zullen hoofdzakelijk in de zuivere
+$\lambd$-calculus werken; alle kleine letters staan dus voor
+variabelen. Hoofdletters ($M$, $N$, enzovoort) gebruiken we voor
+termen van de $\lambd$-calculus.
 
-We gebruiken de volgende afspraken voor de notatie:
+We hanteren enkele notatieafspraken:
 
 \begin{conv}
 \begin{enumerate}
-\item Staan er geen haakjes, dan groepeer je applicaties van links naar
-  rechts. Zijn $M$, $N$, $P$ en $Q$ bijvoorbeeld termen, dan is
-  $MNPQ$ kort voor $(((MN)P)Q)$.
-\item Staan er geen haakjes, dan laat je een lambda-abstractie zo ver
-  mogelijk doorlopen. Daarom lees je $\lambd[x][MNP]$ als
+\item Wanneer haakjes worden weggelaten, associeert applicatie naar
+  links. Als $M$, $N$, $P$ en $Q$ bijvoorbeeld termen zijn, is
+  $MNPQ$ een afkorting voor $(((MN)P)Q)$.
+\item Ook wanneer haakjes worden weggelaten, krijgt lambda-abstractie
+  het grootst mogelijke bereik. Zo wordt $\lambd[x][MNP]$ gelezen als
   $(\lambd[x][((MN)P)])$.
-\item Eén lambda kan tegelijk meerdere variabelen binden. Zo is
-  $\lambd[xyz][M]$ kort voor
+\item Met één lambda kunnen meerdere variabelen worden geabstraheerd.
+  Zo is $\lambd[xyz][M]$ een afkorting voor
   $\lambd[x][\lambd[y][\lambd[z][M]]]$.
 \end{enumerate}
 \end{conv}
 
-Dit is nog een voorbeeld:
+Zo is bijvoorbeeld
 \[
 \lambd[xy][xxyx \lambd[z][xz]]
 \]
-is kort voor
+een afkorting voor
 \[
 \lambd[x][\lambd[y][((((xx)y)x)(\lambd[z][(xz)]))]].
 \]
-Onthoud deze afspraken. In het begin word je er gek van,
-maar dat went. Na een tijdje zijn ze minder lastig dan een wirwar van
-haakjes.
+Men dient deze afspraken uit het hoofd te leren. In het begin maken ze
+u gek, maar u raakt eraan gewend; na verloop van tijd maken ze u minder
+gek dan het werken met een wirwar van haakjes.
 
-Als twee termen alleen verschillen doordat hun gebonden variabelen
-andere namen hebben, heten ze $\alpha$-equivalent. Voorbeelden zijn
-$\lambd[x][x]$ en $\lambd[y][y]$. Voor het gemak behandelen we ze
-als “dezelfde” term. Zeggen we dat $M$ en $N$ hetzelfde zijn, dan mogen
-de namen van hun gebonden variabelen dus verschillen. Een voorkomen van
-een variabele is “gebonden” als het binnen het bereik staat van een
-$\lambd$ die dezelfde variabele bindt. Andere voorkomens zijn “vrij”.
-In het vorige voorbeeld zijn er geen vrije variabelen. Maar in
+Twee termen die alleen verschillen in de namen van hun gebonden
+variabelen, heten $\alpha$-equivalent; bijvoorbeeld
+$\lambd[x][x]$ en $\lambd[y][y]$. Het is handig deze als “dezelfde”
+term te beschouwen. Wanneer we zeggen dat $M$ en $N$ hetzelfde zijn,
+bedoelen we dus ook: “op het hernoemen van de gebonden variabelen na”.
+Een voorkomen van een variabele heet “gebonden” als het binnen het
+bereik staat van een $\lambd$ die juist die variabele bindt; andere
+voorkomens heten “vrij”. In het vorige voorbeeld komen geen vrije
+variabelen voor; maar in
 \[
 (\lambd[z][yz])x
 \]

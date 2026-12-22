@@ -6,63 +6,62 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{tur}{mac}{cmb}
-\olsection{Turingmachines achter elkaar laten werken}
+\olfileid[nl]{tur}{mac}{cmb}
+\olsection{Turingmachines samenstellen}
 
 \begin{explain}
-De turingmachines uit de voorbeelden tot nu toe waren vrij eenvoudig.
-Toch kun je elk probleem dat je met een moderne programmeertaal kunt
-oplossen, ook met turingmachines oplossen. Voor ingewikkeldere
-problemen moeten we daarom machines achter elkaar kunnen laten werken.
-We delen de hele aanpak op in eenvoudiger stukken. Voor ieder stuk
-bouwen we een eenvoudige turingmachine; daarna maken we daar één
-machine van die alle stappen na elkaar uitvoert. In de volgende
-paragraaf hebben we dit vooral nodig voor het Stopprobleem.
+De turingmachines die tot dusver als voorbeeld dienden, waren tamelijk
+eenvoudig. Toch kan elk probleem dat met een moderne programmeertaal
+kan worden opgelost, ook met turingmachines worden opgelost. Voor het
+bouwen van complexere turingmachines moeten we daarom weten dat we
+machines kunnen samenstellen. Een complexe procedure kan dan in
+eenvoudiger delen worden opgesplitst. Als een probleem op natuurlijke
+wijze in zulke onderdelen uiteenvalt, kunnen we het in fasen aanpakken:
+we bouwen verscheidene eenvoudige turingmachines en stellen daar één
+machine uit samen die het probleem oplost. Dit is met name van belang
+voor de behandeling van het Stopprobleem in de volgende paragraaf.
 
-Hoe laten we de turingmachines $M = \tuple{Q, \Sigma, q_0, \delta}$
-en~$M' = \tuple{Q', \Sigma', q_0', \delta'}$ achter elkaar werken? Eerst
-draait $M$. Zodra die machine stopt, ligt de band er op een bepaalde
-manier bij. Die bandconfiguratie gebruiken we als invoerconfiguratie
-voor een berekening van machine~$M'$. We maken als volgt één
-turingmachine $M \frown M'$ die dit hele proces uitvoert:
+Hoe stellen we de turingmachines $M = \tuple{Q, \Sigma, q_0, \delta}$
+en~$M' = \tuple{Q', \Sigma', q_0', \delta'}$ samen? We gebruiken de
+bandconfiguratie nadat $M$~is gestopt als invoerconfiguratie voor een
+berekening van machine~$M'$. Om één turingmachine $M \frown M'$ te
+verkrijgen die dit doet, gaan we als volgt te werk:
 \begin{enumerate}
-    \item Geef alle toestanden~$Q'$ van~$M'$ een ander nummer of label.
-    Zo hebben $M$ en~$M'$ geen enkele toestand gemeen
+    \item Nummer (of label) alle toestanden~$Q'$ van~$M'$ opnieuw,
+    zodat $M$ en~$M'$ geen toestand gemeen hebben
     ($Q \cap Q' = \emptyset$).
-    \item De toestanden van $M \frown M'$ zijn samen $Q \cup Q'$.
+    \item De toestandsverzameling van $M \frown M'$ is $Q \cup Q'$.
     \item Het bandalfabet is $\Sigma \cup \Sigma'$.
     \item De begintoestand is~$q_0$.
-    \item De transitiefunctie is de functie $\delta''$ hieronder:
+    \item De transitiefunctie is de functie $\delta''$ die gegeven is door:
     \[\delta''(q,\sigma) =
     \begin{cases}
-      \delta(q,\sigma) & \text{als $q \in Q$ en die overgang bestaat}\\
+      \delta(q,\sigma) & \text{als $q \in Q$ en die overgang gedefinieerd is}\\
       \delta'(q,\sigma) & \text{als $q \in Q'$}\\
       \tuple{q_0', \sigma, \TMstay} & \text{als $q \in Q$ en
-      $\delta(q,\sigma)$ niet bestaat}
+      $\delta(q,\sigma)$ ongedefinieerd is}
     \end{cases}\]
 \end{enumerate}
-De nieuwe machine volgt de instructies van~$M$ zolang ze in een
-toestand $q \in Q$ staat. De instructies van~$M'$ volgt ze in een
-toestand~$q \in Q'$. Stel nu dat ze in een toestand $q \in Q$ een symbool~$\sigma$
-leest waarvoor $M$ geen overgang heeft. Dan zou $M$ normaal stoppen.
-De nieuwe machine gaat in plaats daarvan naar de begintoestand
-van~$M'$. De inhoud van de band en de plaats van de kop veranderen bij
-die overstap niet.
+De resulterende machine gebruikt de instructies van~$M$ in een
+toestand $q \in Q$ en de instructies van~$M'$ in een toestand~$q \in
+Q'$. Bevindt zij zich in een toestand $q \in Q$ en leest zij een
+symbool~$\sigma$ waarvoor $M$ geen overgang heeft (zodat $M$ zou zijn
+gestopt), dan gaat zij naar de begintoestand van~$M'$. De bandinhoud en
+de koppositie blijven daarbij ongewijzigd.
 
-Er is wel iets om op te letten. Als machine~$M$ zich niet aan de vier
-vaste regels voor een gedisciplineerde machine houdt, weten we niet waar
-de bandkop staat wanneer $M$~stopt. In de stopconfiguratie van~$M$ hoeft
-de kop dan niet vakje~$1$ te lezen. Wie machines achter elkaar zet, moet
-dus weten waar de eerste machine haar kop achterlaat.
+Als machine~$M$ niet gedisciplineerd is, weten we niet waar de bandkop
+zich bevindt wanneer $M$~stopt. In de stopconfiguratie van~$M$ hoeft de
+kop dus niet vakje~$1$ te lezen. Bij het samenstellen van machines moet
+hiermee rekening worden gehouden.
 \end{explain}
 
 \begin{ex}
-\emph{Machines achter elkaar zetten:} We bouwen een machine die begint
-met twee blokken~$\TMstroke$'s als invoer. Die blokken hebben lengte
-$n$ en~$m$. Wanneer de machine stopt, staat er één blok van $2(m+n)$
-$\TMstroke$'s op de band. We kunnen daarvoor twee bekende machines na
-elkaar gebruiken: de machine voor optellen en de verdubbelmachine. We
-beginnen met een toestandsdiagram van de machine voor optellen.
+\emph{Machines samenstellen:} We ontwerpen een machine die begint met
+invoer bestaande uit twee blokken~$\TMstroke$'s van lengte $n$ en~$m$,
+en stopt met één blok van $2(m+n)$ $\TMstroke$'s op de band. Daartoe
+kunnen we twee reeds bekende machines samenstellen: de optelmachine en
+de verdubbelmachine. Eerst tekenen we een toestandsdiagram van de
+optelmachine.
 \[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
                     semithick]
@@ -79,11 +78,11 @@ beginnen met een toestandsdiagram van de machine voor optellen.
         (C) edge [loop above] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (C);
 \end{tikzpicture}
 \]
-In toestand~$q_2$ moet de machine niet stoppen. Ze moet doorgaan en de
-uitvoer verdubbelen. De verdubbelmachine wist steeds de eerste streep
-van haar invoer en schrijft daarvoor twee strepen in een apart
-uitvoerblok. We voegen daarom een instructie toe die de bandkop op de
-eerste streep van de uitvoer van de optelmachine zet.
+In plaats van in toestand~$q_2$ te stoppen, willen we de berekening
+voortzetten om de uitvoer te verdubbelen. De verdubbelmachine wist de
+eerste streep uit de invoer en schrijft twee strepen in een afzonderlijk
+uitvoerblok. We voegen een instructie toe die ervoor zorgt dat de
+bandkop de eerste streep van de uitvoer van de optelmachine leest.
 \[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
                     semithick]
@@ -104,12 +103,11 @@ eerste streep van de uitvoer van de optelmachine zet.
             edge node[left, xshift=-2mm] {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (E);
 \end{tikzpicture}
 \]
-Nu kunnen we de invoer verdubbelen door de verdubbelmachine vanaf
-toestand~$q_4$ te laten doorgaan. De eerste machine is dan klaar, en de
-tweede neemt het werk over. We geven haar toestanden daarvoor nieuwe
-namen: ze beginnen bij~$q_4$ in plaats van bij~$q_0$. Zo krijgt de
-samengevoegde machine niet twee begintoestanden. Het volledige diagram
-staat in \olref{fig:combined}.
+De invoer kan nu eenvoudig worden verdubbeld: we hoeven alleen de
+verdubbelmachine op toestand~$q_4$ aan te sluiten. Daarvoor hernoemen
+we de toestanden van de verdubbelmachine, zodat zij bij~$q_4$ beginnen
+in plaats van bij~$q_0$. Zo ontstaan er geen twee begintoestanden. Het
+uiteindelijke diagram ziet eruit als in \olref{fig:combined}.
 \begin{figure}
 \[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
@@ -146,32 +144,29 @@ staat in \olref{fig:combined}.
         edge              node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (E);
 \end{tikzpicture}
 \]
-\caption{De machine voor optellen en de verdubbelmachine achter elkaar}
+\caption{De optelmachine en de verdubbelmachine samengesteld}
 \ollabel{fig:combined}
 \end{figure}
 \end{ex}
 
 \begin{prop}
-    Stel dat $M$ en $M'$ zich aan de vier vaste regels voor een
-    gedisciplineerde machine houden. Als zij respectievelijk de functies
+    Als $M$ en $M'$ gedisciplineerd zijn en respectievelijk de functies
     $f\colon \Nat^k \to \Nat$ en $f'\colon \Nat \to \Nat$ berekenen,
-    houdt ook $M \frown M'$ zich aan die regels. Deze machine berekent
-    eerst de eerste functie en past daarna de tweede toe:
-    $\comp{f}{f'}$.
+    dan is $M \frown M'$ gedisciplineerd en berekent deze machine de
+    samenstelling~$\comp{f}{f'}$.
 \end{prop}
 
 \begin{proof}
-    Omdat $M$ zich aan de vier regels houdt, geldt bij stoppen met
-    uitvoer~$f(n_1,\dots,n_k) = m$ dat de kop vakje~$1$ leest. We laten
-    de machine dan overgaan naar de begintoestand van~$M'$. Zij
-    stopt vervolgens met uitvoer $f'(m)$, en de kop leest opnieuw
-    vakje~$1$. Ook de andere voorwaarden uit
-    \olref[dis]{defn:disciplined} blijven gelden.
+    Omdat $M$ gedisciplineerd is, geldt bij stoppen met
+    uitvoer~$f(n_1,\dots,n_k) = m$ dat de kop vakje~$1$ leest. Gaan we
+    daarna naar de begintoestand van~$M'$, dan stopt de machine met
+    uitvoer $f'(m)$ en leest de kop opnieuw vakje~$1$. Ook aan de overige
+    voorwaarden van \olref[dis]{defn:disciplined} is voldaan.
 \end{proof}
 
 \begin{prob}
-    Bouw een gedisciplineerde turingmachine die $f(x) = x+2$ berekent.
-    Neem daarvoor de machine~$M$ uit
-    \zcref{tur:mac:dis:prob:disc-succ} en maak $M \frown M$.
+    Geef een gedisciplineerde turingmachine die $f(x) = x+2$ berekent
+    door de machine~$M$ uit \zcref{tur:mac:dis:prob:disc-succ} te nemen
+    en $M \frown M$ te construeren.
 \end{prob}
 \end{document}

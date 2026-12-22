@@ -6,66 +6,63 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{cmp}{thy}{int}
+\olfileid[nl]{cmp}{thy}{int}
 \olsection{Inleiding}
 
-Binnen de logica onderzoekt de \emph{berekenbaarheidstheorie} welke
-functies en verzamelingen berekenbaar zijn. Ze onderzoekt ook wat je
-kunt berekenen met hulp van andere functies of verzamelingen: de
-relatieve berekenbaarheid. Door de invloed van Kleene heette dit vak
-vroeger \emph{recursietheorie}. Tegenwoordig worden beide namen vaak
-gebruikt.
+De tak van de logica die \emph{berekenbaarheidstheorie} heet, houdt
+zich bezig met de berekenbaarheid of relatieve berekenbaarheid van
+functies en verzamelingen. Dat het vak vroeger \emph{recursietheorie}
+heette, getuigt van de invloed van Kleene; tegenwoordig zijn beide
+namen gangbaar.
 
 We noemen een functie~$f\colon \Nat \pto \Nat$ \emph{partieel
-  berekenbaar} als een rekenmodel haar kan uitrekenen, maar zij niet bij
-elke invoer een uitkomst hoeft te geven. Geeft $f$ wel bij elke invoer
-een uitkomst, dan noemen we $f$ kortweg \emph{berekenbaar}. Een
-relatie~$R$ heet ook berekenbaar als haar karakteristieke
-functie~$\Char{R}$ berekenbaar is. Die functie geeft voor elke invoer
-aan of de relatie daar geldt. Bij partiële functies $f$ en~$g$ betekent
-$f(x) \fdefined$ dat $f$ bij~$x$ wel een uitkomst heeft: $x$ ligt in
-het domein van~$f$. $f(x) \fundefined$ betekent dat $f$ bij $x$ geen
-uitkomst heeft. Met $f(x) \simeq g(x)$ zeggen we dat $f(x)$ en $g(x)$
-tegelijk geen uitkomst hebben, of dat ze allebei een uitkomst hebben en
-die uitkomsten gelijk zijn.
+  berekenbaar} als zij in een zeker berekeningsmodel kan worden
+berekend. Is $f$ totaal, dan noemen we $f$ eenvoudigweg
+\emph{berekenbaar}. Ook een relatie~$R$ met een berekenbare
+karakteristieke functie~$\Char{R}$ heet berekenbaar. Als $f$ en~$g$
+partiële functies zijn, schrijven we $f(x) \fdefined$ als $f$ bij~$x$
+gedefinieerd is, dat wil zeggen als $x$ tot het domein van~$f$ behoort;
+we schrijven $f(x) \fundefined$ voor het tegengestelde, dus als $f$ bij
+$x$ niet gedefinieerd is. Met $f(x) \simeq g(x)$ bedoelen we dat
+$f(x)$ en $g(x)$ óf beide ongedefinieerd zijn, óf beide gedefinieerd en
+gelijk zijn.
 
-We kunnen de theorie van berekenbaarheid onderzoeken zonder steeds één
-bepaald rekenmodel te kiezen. We laten daarvoor zien dat er een
-universele partieel berekenbare functie~$\fn{Un}(k, x)$ bestaat. De
-extra invoer k werkt als een programmanummer. Zo kunnen we alle
-partieel berekenbare functies in een lijst zetten. We schrijven
-$\cfind{k}$ voor de $k$-de functie in die lijst die precies één invoer
-heeft; per definitie geldt
+De berekenbaarheidstheorie kan worden ontwikkeld zonder naar een
+bepaald berekeningsmodel te verwijzen. Daartoe toont men aan dat er een
+universele partieel berekenbare functie~$\fn{Un}(k, x)$ bestaat.
+Daarmee kunnen de partieel berekenbare functies worden opgesomd. We
+voeren de notatie~$\cfind{k}$ in voor de $k$-de éénplaatsige partieel
+berekenbare functie, gedefinieerd door
 $\cfind{k}(x) \simeq \fn{Un}(k, x)$. (Kleene gebruikte hiervoor
-$\{ k \}$, maar die notatie wordt tegenwoordig minder gebruikt.) Dit
-werkt ook op één vaste manier voor partieel berekenbare functies met
-elk aantal invoeren. We schrijven $\cfind{k}[n]$ voor de $k$-de
-$n$-plaatsige partieel recursieve functie.
+$\{ k \}$, maar die notatie is de laatste tijd minder in gebruik.) Iets
+algemener kunnen we de partieel berekenbare functies van willekeurige
+plaatsigheid uniform opsommen. We gebruiken $\cfind{k}[n]$ voor de
+$k$-de $n$-plaatsige partieel recursieve functie.
 
-Laat $f(\vec x, y)$ een totale of partiële functie zijn. Dan is
-$\umin{y}{f (\vec x, y)}$ de functie van~$\vec x$ die vanaf 0 naar het
-eerste getal~$y$ zoekt waarvoor
-$f(\vec x, y) = 0$. De zoekfunctie geeft die waarde alleen terug als
-$f(\vec x, 0)$, \dots, $f(\vec x, y-1)$ allemaal een uitkomst hebben.
-Bestaat er geen $y$ die werkt, dan heeft
-$\umin{y}{f (\vec x, y)}$ geen uitkomst. Bij een relatie
-$R(\vec x, y)$ is $\umin{y}{R(\vec x, y)}$ het eerste getal~$y$
-waarvoor $R(\vec x, y)$ waar is. Dat is hetzelfde als het eerste~$y$
-waarvoor $1 \tsub \Char{R}(\vec x, y) = 0$.
+Als $f(\vec x, y)$ een totale of partiële functie is, dan is
+$\umin{y}{f (\vec x, y)}$ de functie van~$\vec x$ die het kleinste~$y$
+teruggeeft waarvoor $f(\vec x, y) = 0$, mits $f(\vec x, 0)$, \dots,
+$f(\vec x, y-1)$ allemaal gedefinieerd zijn. Als zo'n $y$ niet
+bestaat, is $\umin{y}{f (\vec x, y)}$ ongedefinieerd. Als
+$R(\vec x, y)$ een relatie is, definiëren we $\umin{y}{R(\vec x, y)}$
+als het kleinste~$y$ waarvoor $R(\vec x, y)$ waar is; met andere
+woorden, als het kleinste~$y$ waarvoor
+$1 \tsub \Char{R}(\vec x, y) = 0$.
 
-Je kunt op twee manieren laten zien dat een functie berekenbaar is:
+Om aan te tonen dat een functie berekenbaar is, kan men op twee
+manieren te werk gaan:
 \begin{enumerate}
-\item Helemaal precies: beschrijf een turingmachine of partieel
-  recursieve functie en bewijs dat die de bedoelde functie berekent.
-\item Minder formeel: beschrijf een algoritme dat de functie berekent en
-  beroep je op de these van Church.
+\item Formeel: beschrijf expliciet een turingmachine of partieel
+  recursieve functie en toon aan dat die de bedoelde functie berekent;
+\item Informeel: beschrijf een algoritme dat de functie berekent en
+  beroep u op de these van Church.
 \end{enumerate}
-Er is geen scherpe grens tussen die twee manieren. Als je een algoritme
-met genoeg details beschrijft, moet redelijk duidelijk zijn hoe je in
-beginsel de juiste turingmachine of reeks partieel recursieve definities
-kunt maken. Een volledig formele definitie geeft meestal weinig
-inzicht. Daarom zoeken we een middenweg: bewijzen die je intuïtief kunt
-volgen, maar die toch streng genoeg zijn om de precieze definities
-eruit te kunnen halen.
+Tussen beide bestaat geen scherpe grens. Een gedetailleerde beschrijving
+van een algoritme moet voldoende informatie geven om betrekkelijk
+duidelijk te maken hoe men in beginsel de juiste turingmachine of reeks
+partieel recursieve definities kan opstellen. Volledig formele
+definities zullen waarschijnlijk weinig inzicht verschaffen. We zoeken
+daarom een bruikbaar midden tussen beide benaderingen: intuïtieve maar
+strenge bewijzen waaruit de precieze definities kunnen worden verkregen.
 
 \end{document}

@@ -6,136 +6,127 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{inc}{inp}{ros}
+\olfileid[nl]{inc}{inp}{ros}
 
 \olsection{De stelling van Rosser}
 
-In G\"odels bewijs hadden we $\omega$-consistentie nodig. Kunnen we dat
-bewijs zo veranderen dat gewone consistentie genoeg is? Ja. Rosser vond
-daarvoor een truc. We gebruiken een ``gewijzigd'' !!{derivability}
-predicaat $\ORProv_T(y)$ in plaats van het gewone
-$\OProv[\Th{T}](y)$.
+Kunnen we G\"odels bewijs zo aanpassen dat we een sterker resultaat
+krijgen en ``$\omega$-consistent'' vervangen door alleen ``consistent''?
+Het antwoord is bevestigend, dankzij een door Rosser gevonden kunstgreep.
+Daarbij gebruiken we een ``gewijzigd'' !!{derivability} predicaat
+$\ORProv_T(y)$ in plaats van $\OProv[\Th{T}](y)$.
 
 \begin{thm}
 \ollabel{thm:rosser}
-Neem een consistente, !!{axiomatizable}s theorie~$\Th{T}$ die~$\Th{Q}$
-uitbreidt. Dan is $\Th{T}$ niet compleet.
+Laat $\Th{T}$ een willekeurige consistente, !!{axiomatizable}s theorie
+zijn die $\Th{Q}$ uitbreidt. Dan is $\Th{T}$ niet compleet.
 \end{thm}
 
 \begin{proof}
-We bouwen eerst het gewijzigde predicaat op. De formule
-$\OProv[\Th{T}](y)$ is per definitie $\lexists[x][\OPrf[\Th{T}](x,
-  y)]$. Hier geeft $\OPrf[\Th{T}](x, y)$ een beslisbare relatie weer.
-Die relatie geldt precies als~$x$ het G\"odelgetal is van !!a{derivation}
-van de !!{sentence} met G\"odelgetal~$y$. Er is ook een beslisbare relatie
-tussen $x$ en~$y$. Die geldt als $x$ het G\"odelgetal is van een
-\emph{weerlegging} van de zin met G\"odelgetal~$y$, dus van een afleiding
-van haar ontkenning. Laat $\fn{not}(x)$ de primitief recursieve functie
-zijn die een formulecode omzet in de code van de ontkenning. Als $x$
-de code is van een formule~$!A$, dan is $\fn{not}(x)$ een code van $\lnot
-!A$. Daarom geldt $\Refut[\Th{T}](x, y)$ precies als
-$\Prf[\Th{T}](x, \fn{not}(y))$. De formule
-$\ORefut[\Th{T}](x, y)$ geeft die relatie weer. Stel bijvoorbeeld dat
-$\Th{T} \Proves \lnot !A$ en dat $\delta$ een bijbehorende
-!!{derivation} is. Dan geldt $\Th{Q} \Proves
-\ORefut[\Th{T}](\gn{\delta}, \gn{!A})$. Nu definiëren we
-$\ORProv[\Th{T}](y)$ als
+Breng in herinnering dat $\OProv[\Th{T}](y)$ gedefinieerd is als
+$\lexists[x][\OPrf[\Th{T}](x,
+  y)]$, waarbij $\OPrf[\Th{T}](x, y)$ de beslisbare relatie representeert
+die precies dan geldt als $x$ het G\"odelgetal is van !!a{derivation} van de
+!!{sentence} met G\"odelgetal~$y$. Ook de relatie die tussen $x$ en~$y$
+geldt als $x$ het G\"odelgetal is van een \emph{weerlegging} van de zin
+met G\"odelgetal~$y$, is beslisbaar. Laat $\fn{not}(x)$ de primitief
+recursieve functie zijn die het volgende doet: als $x$ de code van een
+formule~$!A$ is, dan is $\fn{not}(x)$ een code van $\lnot
+!A$. Dan geldt $\Refut[\Th{T}](x, y)$ precies dan als
+$\Prf[\Th{T}](x, \fn{not}(y))$. Laat $\ORefut[\Th{T}](x, y)$ deze relatie
+representeren. Als $\Th{T} \Proves \lnot !A$ en $\delta$ een bijbehorende
+!!{derivation} is, dan geldt dus $\Th{Q} \Proves
+\ORefut[\Th{T}](\gn{\delta}, \gn{!A})$. We definiëren $\ORProv[\Th{T}](y)$ als
 \[
 \lexists[x][(\OPrf[\Th{T}](x,y) \land \lforall[z][(z < x \lif \lnot
   \ORefut[\Th{T}](z,y))])].
 \]
-Grofweg zegt $\ORProv[\Th{T}](y)$: er is een bewijs van $y$ in
-$\Th{T}$ en er is geen kortere weerlegging van~$y$. Als $\Th{T}$
-consistent is, geldt $\ORProv[\Th{T}](y)$ voor precies dezelfde getallen
-als $\OProv[\Th{T}](y)$. Toch gedragen de twee formules zich gezien vanuit
-de \emph{bewijsbaarheid} binnen~$\Th{T}$ niet hetzelfde. Dat is opnieuw
-het verschil tussen wat waar is en wat de theorie kan bewijzen. Als
-$\Th{T}$ \emph{in}consistent is, gelden de twee zelfs \emph{niet} voor
-dezelfde getallen!{}
-($\ORProv[\Th{T}](y)$ wordt vaak gelezen als ``$y$ is volgens Rosser
-bewijsbaar.'' Dat klinkt alsof het om een bijzondere soort bewijsbaarheid
-gaat. Maar in een inconsistente theorie kunnen !!{sentence}s wel
-bewijsbaar zijn en toch niet volgens Rosser bewijsbaar. De naam kan dus
-misleiden. We zouden er net zo goed een betekenisloos woord voor kunnen
-gebruiken en zeggen: ``$y$ is smoefbaar.'')
+Grofweg zegt $\ORProv[\Th{T}](y)$: ``er is een bewijs van $y$ in
+$\Th{T}$, en er is geen kortere weerlegging van~$y$.'' Als $\Th{T}$
+consistent is, geldt $\ORProv[\Th{T}](y)$ voor dezelfde getallen als
+$\OProv[\Th{T}](y)$. Vanuit het gezichtspunt van de \emph{bewijsbaarheid}
+in~$\Th{T}$ hebben de twee echter verschillende eigenschappen; we weten
+inmiddels immers dat waarheid en bewijsbaarheid verschillen. Als $\Th{T}$
+\emph{in}consistent is, gelden de twee juist \emph{niet} voor dezelfde
+getallen!{} ($\ORProv[\Th{T}](y)$ wordt vaak gelezen als ``$y$ is volgens
+Rosser bewijsbaar.'' Zoals zojuist besproken, is bewijsbaarheid volgens
+Rosser geen bijzondere soort bewijsbaarheid: in inconsistente theorieën
+zijn er !!{sentence}s die wel bewijsbaar maar niet volgens Rosser bewijsbaar
+zijn. Dat kan verwarrend zijn. Om die verwarring te vermijden, zouden we
+het ook kunnen lezen als ``$y$ is smoefbaar.'')
 
-Het diagonalisatielemma geeft een formule $!R_\Th{T}$ waarvoor
+Volgens het diagonalisatielemma bestaat er een formule $!R_\Th{T}$ waarvoor
 \begin{equation}
   \Th{Q} \Proves !R_\Th{T} \liff \lnot \ORProv[\Th{T}](\gn{!R_\Th{T}}).
   \ollabel{RT}
 \end{equation}
-In tegenstelling tot het bewijs van
-\olref[1in]{thm:first-incompleteness} beweren we hier iets sterkers. Als
-$\Th{T}$ consistent is, leidt $\Th{T}$ de formule $!R_\Th{T}$ niet af, en ook
-$\lnot !R_\Th{T}$ niet. We hebben de
-aanname van $\omega$-consistentie dus niet nodig.
+In tegenstelling tot het bewijs van \olref[1in]{thm:first-incompleteness}
+beweren we hier dat als $\Th{T}$ consistent is, $\Th{T}$ de formule
+$!R_\Th{T}$ niet afleidt en $\Th{T}$ ook $\lnot !R_\Th{T}$ niet
+afleidt. (We hebben de aanname van $\omega$-consistentie dus niet
+nodig.)
 
-We bewijzen eerst dat $\Th{T} \Proves/ !R_{\Th{T}}$. Stel het
-tegendeel. Dan bestaat er !!a{derivation} van~$!R_{\Th{T}}$ uit~$T$;
-laat $n$ het G\"odelgetal daarvan zijn. Dan geldt
+We tonen eerst aan dat $\Th{T} \Proves/ !R_{\Th{T}}$. Stel dat dit niet zo
+is. Dan bestaat er !!a{derivation} van~$!R_{\Th{T}}$ uit~$T$; laat $n$ het
+G\"odelgetal daarvan zijn. Dan geldt
 $\Th{Q} \Proves \OPrf[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$, omdat
-$\OPrf[\Th{T}]$ de relatie $\Prf[\Th{T}]$ in~$\Th{Q}$ weergeeft. Voor
-ieder $k < n$ is $k$ niet het G\"odelgetal van !!a{derivation} van
-$\lnot !R_{\Th{T}}$, want $\Th{T}$ is consistent. Voor ieder $k < n$
-geldt dus $\Th{Q} \Proves \lnot
-\ORefut[\Th{T}](\num{k}, \gn{!R_{\Th{T}}})$. Met
-\olref[req][min]{lem:less-nsucc} kunnen we al die gevallen samenvoegen:
+$\OPrf[\Th{T}]$ de relatie $\Prf[\Th{T}]$ in~$\Th{Q}$ representeert.
+Verder is voor iedere $k < n$ het getal~$k$ niet het G\"odelgetal van
+!!a{derivation} van $\lnot !R_{\Th{T}}$, want $\Th{T}$ is consistent.
+Voor iedere $k < n$ geldt dus
+$\Th{Q} \Proves \lnot
+\ORefut[\Th{T}](\num{k}, \gn{!R_{\Th{T}}})$. Uit
+\olref[req][min]{lem:less-nsucc} volgt
 $\Th{Q} \Proves \lforall[z][(z < \num{n} \lif \lnot \ORefut[\Th{T}](z,
-  \gn{!R_{\Th{T}}}))]$. Samen geven deze twee feiten
+  \gn{!R_{\Th{T}}}))]$. Bijgevolg geldt
 \[
 \Th{Q} \Proves \lexists[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \land \lforall[z][(z
     < x \lif \lnot \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])],
 \]
-maar dat is precies $\ORProv[\Th{T}](\gn{!R_{\Th{T}}})$. Volgens
+maar dit is precies $\ORProv[\Th{T}](\gn{!R_{\Th{T}}})$. Volgens
 \olref{RT} geldt $\Th{Q} \Proves \lnot !R_{\Th{T}}$. Omdat $\Th{T}$
-de theorie~$\Th{Q}$ uitbreidt, geldt ook
-$\Th{T} \Proves \lnot !R_{\Th{T}}$. We hebben aangenomen dat
-$\Th{T} \Proves !R_{\Th{T}}$, zodat $\Th{T}$ inconsistent zou zijn.
+$\Th{Q}$ uitbreidt, geldt ook $\Th{T} \Proves \lnot !R_{\Th{T}}$. We
+hebben aangenomen dat $\Th{T} \Proves !R_{\Th{T}}$, zodat $\Th{T}$
+inconsistent zou zijn, in strijd met de aanname van de stelling.
 
-Nu bewijzen we dat $\Th{T} \Proves/ \lnot !R_{\Th{T}}$. Stel opnieuw
-het tegendeel en neem aan dat $n$ het G\"odelgetal is van
+Vervolgens tonen we aan dat $\Th{T} \Proves/ \lnot !R_{\Th{T}}$. Stel
+opnieuw het tegendeel en laat $n$ het G\"odelgetal zijn van
 !!a{derivation} van~$\lnot !R_{\Th{T}}$. Dan geldt
-$\Refut[\Th{T}](n, \Gn{!R_{\Th{T}}})$. De formule
-$\ORefut[\Th{T}]$ representeert de relatie $\Refut[\Th{T}]$ in
-$\Th{Q}$. Daarom geldt
-$\Th{Q} \Proves \ORefut[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$. We gaan
-laten zien dat~$\Th{T}$ dan ook $!R_{\Th{T}}$ afleidt. Zij zou dan
-weer inconsistent zijn. Uit het vaste punt volgt:
+$\Refut[\Th{T}](n, \Gn{!R_{\Th{T}}})$. Omdat $\ORefut[\Th{T}]$ de relatie
+$\Refut[\Th{T}]$ in~$\Th{Q}$ representeert, geldt
+$\Th{Q} \Proves \ORefut[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$. We tonen weer
+aan dat $\Th{T}$ dan inconsistent zou zijn, omdat zij ook~$!R_{\Th{T}}$
+zou !!{derive}. Uit
 \begin{align*}
 \Th{Q} & \Proves !R_{\Th{T}} \liff \lnot \ORProv[\Th{T}](\gn{!R_{\Th{T}}}), 
-\intertext{Omdat $\Th{T}$ de theorie~$\Th{Q}$ uitbreidt, is één stap voldoende. We hoeven alleen aan te tonen dat}
+\intertext{en omdat $\Th{T}$ de theorie~$\Th{Q}$ uitbreidt, volstaat het aan te tonen dat}
 \Th{Q} & \Proves \lnot \ORProv[\Th{T}](\gn{!R_{\Th{T}}}).
 \end{align*}
 De !!{sentence} $\lnot
-\ORProv[\Th{T}](\gn{!R_{\Th{T}}})$ kunnen we als volgt uitschrijven.
+\ORProv[\Th{T}](\gn{!R_{\Th{T}}})$, dat wil zeggen
 \begin{align*}
   \lnot & \lexists[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \land
     \lforall[z][(z < x \lif \lnot \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])],
-  \intertext{Deze formule betekent logisch hetzelfde als de volgende.}
+  \intertext{is logisch equivalent met}
   & \lforall[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \lif
     \lexists[z][(z < x \land \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])].
 \end{align*}
-We gebruiken de logica en enkele feiten die $\Th{Q}$ afleidt. Neem
-een willekeurige~$x$ en stel dat
-$\OPrf[\Th{T}](x, \gn{!R_{\Th{T}}})$ geldt. Uit het eerste deel van het
-bewijs weten we dat $\Th{T} \Proves/ !R_{\Th{T}}$. Voor iedere~$k$
-geldt daarom
-$\Th{Q} \Proves \lnot \OPrf[\Th{T}](\num{k}, \gn{!R_{\Th{T}}})$.
-Voor iedere~$k$ volgt dus dat
-$\eq/[x][\num{k}]$. In het bijzonder geldt
-(a)~$\eq/[x][\num{n}]$. Ook geldt
+We redeneren informeel met behulp van de logica en van feiten over wat
+$\Th{Q}$ afleidt. Neem een willekeurige $x$ en veronderstel
+$\OPrf[\Th{T}](x, \gn{!R_{\Th{T}}})$. We weten al dat
+$\Th{T} \Proves/ !R_{\Th{T}}$. Daarom geldt voor iedere $k$ dat
+$\Th{Q} \Proves \lnot \OPrf[\Th{T}](\num{k}, \gn{!R_{\Th{T}}})$. Voor iedere
+$k$ volgt dus dat $\eq/[x][\num{k}]$. In het bijzonder hebben we
+(a)~$\eq/[x][\num{n}]$. Tevens geldt
 $\lnot(\eq[x][\num{0}] \lor \eq[x][\num{1}] \lor \dots \lor
-\eq[x][\num{n-1}])$. Volgens \olref[req][min]{lem:less-nsucc} volgt
-daaruit (b)~$\lnot(x < \num{n})$. Met
-\olref[req][min]{lem:trichotomy}, (a) en (b) krijgen we
-$\num{n} < x$. Eerder zagen we al dat
-$\Th{Q} \Proves \ORefut[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$. Het
-kleinere getal codeert dus een weerlegging. We hebben daarmee
-$\num{n} < x \land
-\ORefut[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$, en dus ook
-$\lexists[z][(z < x \land
+\eq[x][\num{n-1}])$, en dus volgens
+\olref[req][min]{lem:less-nsucc} (b)~$\lnot(x < \num{n})$. Uit
+\olref[req][min]{lem:trichotomy} volgt $\num{n} < x$. Omdat
+$\Th{Q} \Proves \ORefut[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$, hebben we
+$\num{n} < x \land \ORefut[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$, en daaruit
+volgt $\lexists[z][(z < x \land
 \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))]$. Omdat $x$ willekeurig was,
-volgt precies de gevraagde algemene uitspraak:
+verkrijgen we zoals vereist
 \[
 \lforall[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \lif
   \lexists[z][(z < x \land \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])].
@@ -144,17 +135,14 @@ volgt precies de gevraagde algemene uitspraak:
 
 \begin{prob}
 Twee verzamelingen $A$ en $B$ van natuurlijke getallen heten
-\emph{recursief onscheidbaar} als je ze niet met één beslisbare
-verzameling van elkaar kunt scheiden. Precies gezegd: er bestaat geen
-!!{decidable}s verzameling~$X$ waarvoor $A \subseteq X$ en
-$B \subseteq \Complement{X}$ ($\Complement{X}$ is het complement,
-$\Nat \setminus X$, van~$X$). Zo'n verzameling zou dus alles uit de
-eerste groep bevatten en alles uit de tweede buitensluiten. Neem een consistente,
-!!{axiomatizable}s uitbreiding~$\Th{T}$ van~$\Th{Q}$. Laat $A$ de
-verzameling zijn van G\"odelgetallen van !!{sentence}s die in~$\Th{T}$
-bewijsbaar zijn. Laat $B$ de verzameling zijn van G\"odelgetallen van
-zinnen die in~$\Th{T}$ weerlegbaar zijn. Bewijs dat $A$ en~$B$ recursief
-onscheidbaar zijn.
+\emph{recursief onscheidbaar} als er geen !!{decidable}s verzameling~$X$
+bestaat waarvoor $A \subseteq X$ en $B \subseteq \Complement{X}$
+($\Complement{X}$ is het complement, $\Nat \setminus X$, van~$X$). Laat
+$\Th{T}$ een consistente, !!{axiomatizable}s uitbreiding van $\Th{Q}$
+zijn. Stel dat $A$ de verzameling is van G\"odelgetallen van !!{sentence}s
+die in~$\Th{T}$ bewijsbaar zijn, en $B$ de verzameling van G\"odelgetallen
+van zinnen die in~$\Th{T}$ weerlegbaar zijn. Bewijs dat $A$ en~$B$
+recursief onscheidbaar zijn.
 \end{prob}
 
 \end{document}

@@ -7,97 +7,94 @@
 \begin{document}
 
 \iftag{FOL}
-      {\olfileid[nl-gewoon]{fol}{axd}{ptn}}
-      {\olfileid[nl-gewoon]{pl}{axd}{ptn}}
+      {\olfileid[nl]{fol}{axd}{ptn}}
+      {\olfileid[nl]{pl}{axd}{ptn}}
 
-\olsection{Begrippen over formele afleidingen}
+\olsection{Bewijstheoretische begrippen}
 
 \begin{explain}
-We hebben al een paar belangrijke begrippen over betekenis
-gedefinieerd: \iftag{FOL}{geldigheid}{tautologie}, logisch gevolg en
-vervulbaarheid, dus de vraag of de betrokken formules samen waar te
-maken zijn. Nu definiëren we de bijbehorende
-\emph{bewijstheoretische begrippen}: begrippen over formele
-afleidingen. Daarbij vragen we niet of !!{sentence}s waar zijn in
-!!{structure}s. We vragen of bepaalde formules wel of niet
-!!{derivable} zijn. Een belangrijke ontdekking was dat de twee soorten
-begrippen samenvallen. De \emph{correctheids-} en
-\emph{volledigheidsstellingen} zeggen precies dat dit zo is.
+Zoals we een aantal belangrijke semantische begrippen hebben
+gedefinieerd (\iftag{FOL}{geldigheid}{tautologie}, gevolg en
+vervulbaarheid), definiëren we nu de overeenkomstige
+\emph{bewijstheoretische begrippen}. Deze worden niet gedefinieerd aan
+de hand van het waar zijn van !!{sentence}s in !!{structure}s, maar aan
+de hand van de !!{derivability} of !!{nonderivability} van bepaalde
+formules. Het was een belangrijke ontdekking dat deze begrippen
+samenvallen. Dat ze samenvallen, is de inhoud van de
+\emph{correctheids-} en \emph{volledigheidsstellingen}.
 \end{explain}
 
 \begin{defn}[!!^{derivability}]
-We zeggen dat !!a{formula}~$!A$ \emph{!!{derivable} is uit} $\Gamma$.
-Dit schrijven we als $\Gamma \Proves !A$. Het betekent dat er
-!!a{derivation} uit~$\Gamma$ bestaat waarvan~$!A$ de laatste formule
-is.
+!!^a{formula}~$!A$ is \emph{!!{derivable} uit} $\Gamma$, genoteerd als
+$\Gamma \Proves !A$, als er !!a{derivation} uit~$\Gamma$ bestaat die
+eindigt met~$!A$.
 \end{defn}
 
 \begin{defn}[Stellingen]
 !!^a{formula}~$!A$ is een \emph{stelling} als er !!a{derivation} van
-$!A$ uit de lege verzameling bestaat, dus zonder gegeven formules als
-aannamen. We schrijven $\Proves !A$ als $!A$ een stelling is. Als dat
-niet zo is, schrijven we $\Proves/ !A$.
+$!A$ uit de lege verzameling bestaat. We schrijven $\Proves !A$ als
+$!A$ een stelling is en $\Proves/ !A$ als dat niet zo is.
 \end{defn}
 
 \begin{defn}[Consistentie]
-Een verzameling !!{formula}s~$\Gamma$ is precies dan
-\emph{consistent} als $\Gamma\Proves/ \lfalse$. Er is dan geen
-afleiding van een tegenspraak uit die verzameling. Anders is de
-verzameling \emph{inconsistent}.
+Een verzameling !!{formula}s~$\Gamma$ is \emph{consistent} dan en
+slechts dan als $\Gamma\Proves/ \lfalse$; anders is zij
+\emph{inconsistent}.
 \end{defn}
 
-\begin{prop}[Reflexiviteit: wat is aangenomen, volgt ook]
+\begin{prop}[Reflexiviteit]
 \ollabel{prop:reflexivity}
 Als $!A \in \Gamma$, dan $\Gamma \Proves !A$.
 \end{prop}
 
 \begin{proof}
-  De rij die alleen uit de !!{formula}~$!A$ bestaat, is al
-  !!a{derivation} van~$!A$ uit~$\Gamma$.
+  De !!{formula}~$!A$ op zichzelf is !!a{derivation} van~$!A$
+  uit~$\Gamma$.
 \end{proof}
 
-\begin{prop}[Monotoniciteit: extra aannamen mogen erbij]
+\begin{prop}[Monotoniciteit]
 \ollabel{prop:monotonicity}
 Als $\Gamma \subseteq \Delta$ en $\Gamma \Proves !A$, dan $\Delta
 \Proves !A$.
 \end{prop}
 
 \begin{proof}
-Elke !!{derivation} van $!A$ uit $\Gamma$ is ook !!a{derivation} van
-$!A$ uit~$\Delta$.
+Elke !!{derivation} van $!A$ uit $\Gamma$ is tevens !!a{derivation}
+van $!A$ uit~$\Delta$.
 \end{proof}
 
-\begin{prop}[Transitiviteit: afleidingen achter elkaar zetten]
+\begin{prop}[Transitiviteit]
 \ollabel{prop:transitivity}
 Als $\Gamma \Proves !A$ en $\{!A\} \cup \Delta \Proves
 !B$, dan $\Gamma \cup \Delta \Proves !B$.
 \end{prop}
 
 \begin{proof}
-  Stel dat $\{!A\} \cup \Delta \Proves !B$. Dan is er
+  Veronderstel dat $\{!A\} \cup \Delta \Proves !B$. Dan bestaat er
   !!a{derivation} $!B_1$, \dots, $!B_l = !B$ uit~$\{!A\} \cup
-  \Delta$. Sommige stappen in die !!{derivation} gebruiken via een
-  regel een eerdere regel~$!B_i = !A$. We weten ook dat er
-  !!a{derivation} van~$!A$ uit~$\Gamma$ bestaat. Dat is een
-  !!{derivation}~$!A_1$, \dots, $!A_k = !A$, waarin elke $!A_i$ een
-  axioma, !!a{element} van~$\Gamma$ of een juiste toepassing van een
-  afleidingsregel is. Zet de twee rijen nu achter elkaar:
+  \Delta$. Sommige stappen in die !!{derivation} zijn correct op
+  grond van een regel die naar een eerdere regel~$!B_i = !A$
+  verwijst. Volgens de aanname bestaat er !!a{derivation} van~$!A$
+  uit~$\Gamma$, dat wil zeggen !!a{derivation}~$!A_1$, \dots,
+  $!A_k = !A$, waarin elke $!A_i$ een axioma, !!a{element}
+  van~$\Gamma$ of correct volgens een afleidingsregel is. Beschouw nu
+  de rij
   \[
   !A_1, \dots, !A_k = !A, !B_1, \dots, !B_l = !B.
   \]
-  Dit is een juiste !!{derivation} van~$!B$ uit $\Gamma \cup
-  \Delta$. Elke regel met $B_i = !A$ krijgt nu dezelfde
-  rechtvaardiging als~$!A_k = !A$.
+  Dit is een correcte !!{derivation} van~$!B$ uit $\Gamma \cup
+  \Delta$, want elke regel met $B_i = !A$ wordt nu gerechtvaardigd
+  door dezelfde regel die~$!A_k = !A$ rechtvaardigt.
 \end{proof}
 
-Hieruit volgen twee nuttige gevallen. Als $\Gamma \Proves !A$ en $!A
-\Proves !B$, dan $\Gamma \Proves !B$. En als $!A_1,
-\dots, !A_n \Proves !B$ en $\Gamma \Proves !A_i$ voor elke~$i$, dan
-$\Gamma \Proves !B$.
+Merk op dat hieruit in het bijzonder volgt dat, als $\Gamma \Proves
+!A$ en $!A \Proves !B$, dan $\Gamma \Proves !B$. Hieruit volgt ook
+dat, als $!A_1, \dots, !A_n \Proves !B$ en $\Gamma \Proves !A_i$
+voor elke~$i$, dan $\Gamma \Proves !B$.
 
 \begin{prop}
 \ollabel{prop:incons}
-$\Gamma$ is precies dan inconsistent als $\Gamma \Proves !A$ geldt
+$\Gamma$ is inconsistent dan en slechts dan als $\Gamma \Proves !A$
 voor elke~$!A$.
 \end{prop}
 
@@ -117,29 +114,28 @@ Bewijs \olref[pl][axd][ptn]{prop:incons}.
 \end{prob}
 \tagendprob
 
-\begin{prop}[Compactheid: eindige delen zijn genoeg]
+\begin{prop}[Compactheid]
 \ollabel{prop:proves-compact}
   \begin{enumerate}
-  \item Als $\Gamma \Proves !A$, dan is er een eindige
+  \item Als $\Gamma \Proves !A$, dan bestaat er een eindige
     deelverzameling $\Gamma_0 \subseteq \Gamma$ waarvoor
     $\Gamma_0 \Proves !A$.
   \item Als elke eindige deelverzameling van~$\Gamma$ consistent is,
-    dan is $\Gamma$ zelf consistent.
+    dan is $\Gamma$ consistent.
   \end{enumerate}
 \end{prop}
 
 \begin{proof}
   \begin{enumerate}
-    \item Als $\Gamma \Proves !A$, is er een eindige rij
-      !!{formula}s $!A_1$, \dots,~$!A_n$ met $!A \ident !A_n$. Elke
-      $!A_i$ is een logisch axioma, !!a{element} van~$\Gamma$, of volgt
-      met modus ponens uit eerdere !!{formula}s. Laat $\Gamma_0$
-      bestaan uit de $!A_i$ die in~$\Gamma$ staan. Dezelfde
-      !!{derivation} is dan ook !!a{derivation} uit~$\Gamma_0$. Dus
-      $\Gamma_0 \Proves !A$.
-    \item Dit is de contrapositie van~(1): dezelfde bewering met de
-      richting omgekeerd en beide kanten ontkend. Hier gebruiken we
-      het bijzondere geval $!A \ident \lfalse$.
+    \item Als $\Gamma \Proves !A$, bestaat er een eindige rij
+      !!{formula}s $!A_1$, \dots,~$!A_n$ waarvoor $!A \ident !A_n$,
+      waarbij elke $!A_i$ ofwel een logisch axioma, ofwel !!a{element}
+      van~$\Gamma$ is, ofwel door modus ponens uit eerdere
+      !!{formula}s volgt. Laat $\Gamma_0$ bestaan uit die $!A_i$ die
+      tot~$\Gamma$ behoren. De !!{derivation} is dan tevens
+      !!a{derivation} uit~$\Gamma_0$, en dus $\Gamma_0 \Proves !A$.
+    \item Dit is de contrapositie van~(1) voor het bijzondere geval
+      $!A \ident \lfalse$.
 \end{enumerate}
 \end{proof}
 

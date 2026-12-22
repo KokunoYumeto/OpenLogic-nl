@@ -6,21 +6,22 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{pl}{syn}{val}
+\olfileid[nl]{pl}{syn}{val}
 
 \olsection{\usetoken{P}{valuation} en vervulling}
 
 \begin{defn}[!!^{valuation}s]
-De verzameling $\{\True, \False\}$ bestaat uit de twee
-waarheidswaarden ``waar'' en ``onwaar''. \emph{!!^a{valuation}} voor
-$\Lang{L_0}$ is een functie~$\pAssign{v}$. Deze functie kent aan elke
-!!{propositional variable} van de taal $\True$ of $\False$ toe. In
-symbolen: $\pAssign{v} \colon \PVar \to \{\True, \False \}$.
+Zij $\{\True, \False\}$ de verzameling van de twee waarheidswaarden
+``waar'' en ``onwaar''. \emph{!!^a{valuation}} voor $\Lang{L_0}$ is een
+functie~$\pAssign{v}$ die aan de !!{propositional variable}s van de
+taal hetzij $\True$, hetzij $\False$ toekent, dat wil zeggen
+$\pAssign{v} \colon \PVar \to \{\True, \False \}$.
 \end{defn}
 
 \begin{defn}
-  Neem !!a{valuation}~$\pAssign{v}$. We definiëren de evaluatiefunctie
-  $\pValue{v} \colon \Frm[L_0] \to \{\True, \False \}$ stap voor stap:
+  Definieer bij een gegeven !!a{valuation}~$\pAssign{v}$ de
+  evaluatiefunctie $\pValue{v} \colon \Frm[L_0] \to \{\True, \False \}$
+  inductief door:
   \begin{align*}
     \iftag{prvFalse}{\pValue{v}(\lfalse) & = \False; \\}{}
     \iftag{prvTrue}{\pValue{v}(\ltrue) & = \True; \\}{}
@@ -57,7 +58,7 @@ symbolen: $\pAssign{v} \colon \PVar \to \{\True, \False \}$.
 \end{defn}
 
 \begin{explain}
-Deze regels leveren de volgende tabellen met waarheidswaarden op:
+De clausules komen overeen met de volgende waarheidstafels:
 \begin{center}
 \iftag{prvNot}{
   \begin{tabular}{|c||c|} \hline
@@ -117,8 +118,8 @@ Deze regels leveren de volgende tabellen met waarheidswaarden op:
 \end{explain}
 
 \begin{prob}
-Voeg aan $\Lang{L_0}$ een verbindingsteken $\diamondsuit$ voor drie
-plaatsen toe. De waarde ervan wordt als volgt bepaald:
+Beschouw de uitbreiding van $\Lang{L_0}$ met een ternair connectief
+$\diamondsuit$ waarvan de evaluatie wordt gegeven door
 \begin{gather*}
   \pValue{v}(\diamondsuit( !A , !B , !C ) ) = \begin{cases}
     \pValue{v}( !B ) &
@@ -127,16 +128,16 @@ plaatsen toe. De waarde ervan wordt als volgt bepaald:
     \text{als $\pValue{v}(!A) = \False $}.
   \end{cases}
 \end{gather*}
-Schrijf de tabel met waarheidswaarden voor dit verbindingsteken op.
+Stel de waarheidstafel voor dit connectief op.
 \end{prob}
 
 \begin{thm}[Lokale bepaaldheid]
-\ollabel{thm:LocalDetermination} Neem twee !!{valuation}s
-$\pAssign{v_1}$ en $\pAssign{v_2}$. Stel dat ze dezelfde waarde geven
-aan elke !!{propositional variable} die in $!A$ voorkomt. Dus
+\ollabel{thm:LocalDetermination} Stel dat $\pAssign{v_1}$ en
+$\pAssign{v_2}$ !!{valuation}s zijn die overeenstemmen op de
+!!{propositional variable}s die in $!A$ voorkomen, dat wil zeggen dat
 $\pAssign{v_1}(\Obj p_n) = \pAssign{v_2}(\Obj p_n)$ telkens als
-$\Obj p_n$ in de !!{formula}~$!A$ voorkomt. Dan geven ook
-$\pValue{v_1}$ en $\pValue{v_2}$ dezelfde waarde aan~$!A$:
+$\Obj p_n$ in de !!{formula}~$!A$ voorkomt. Dan stemmen
+$\pValue{v_1}$ en $\pValue{v_2}$ ook overeen op~$!A$, dat wil zeggen
 $\pValue{v_1}(!A) = \pValue{v_2}(!A)$.
 \end{thm}
 
@@ -145,10 +146,11 @@ Door inductie naar $!A$.
 \end{proof}
 
 \begin{defn}[Vervulling]
-\ollabel{defn:satisfaction} Nu definiëren we stap voor stap wanneer
-  !!a{formula}~$!A$ door !!a{valuation}~$\pAssign{v}$ wordt \emph{vervuld}. We
-  schrijven dit als $\pSat{v}{!A}$. (De notatie $\pSat/{v}{!A}$
-  betekent ``niet $\pSat{v}{!A}$''.)
+\ollabel{defn:satisfaction} We kunnen het begrip
+  \emph{vervulling van !!a{formula}~$!A$ door
+  !!a{valuation}~$\pAssign{v}$}, $\pSat{v}{!A}$, als volgt inductief
+  definiëren. (We schrijven $\pSat/{v}{!A}$ voor ``niet
+  $\pSat{v}{!A}$''.)
 \begin{enumerate}
 \tagitem{prvFalse}{%
   \indcase{!A}{\lfalse}{$\pSat/{v}{\indfrm}$.}}{}
@@ -157,36 +159,36 @@ Door inductie naar $!A$.
   \indcase{!A}{\ltrue}{$\pSat{v}{\indfrm}$.}}{}
 
 \item \indcase{!A}{\Obj p_i}{$\pSat{v}{\indfrm}$
-  precies als $\pAssign{v}(\Obj p_i) = \True$.}
+  dan en slechts dan als $\pAssign{v}(\Obj p_i) = \True$.}
 
 \tagitem{prvNot}{%
-  \indcase{!A}{\lnot !B}{$\pSat{v}{\indfrm}$ precies als
+  \indcase{!A}{\lnot !B}{$\pSat{v}{\indfrm}$ dan en slechts dan als
     $\pSat/{v}{!B}$.}}{}
 
 \tagitem{prvAnd}{%
-  \indcase{!A}{(!B \land !C)}{$\pSat{v}{\indfrm}$ precies als
-    $\pSat{v}{!B}$ en $\pSat{v}{!C}$.}}{}
+  \indcase{!A}{(!B \land !C)}{$\pSat{v}{\indfrm}$ dan en slechts dan
+    als $\pSat{v}{!B}$ en $\pSat{v}{!C}$.}}{}
 
 \tagitem{prvOr}{%
-  \indcase{!A}{(!B \lor !C)}{$\pSat{v}{\indfrm}$ precies als
-    $\pSat{v}{!B}$ of $\pSat{v}{!C}$ (of allebei).}}{}
+  \indcase{!A}{(!B \lor !C)}{$\pSat{v}{\indfrm}$ dan en slechts dan als
+    $\pSat{v}{!B}$ of $\pSat{v}{!C}$ (of beide).}}{}
 
 \tagitem{prvIf}{%
-  \indcase{!A}{(!B \lif !C)}{$\pSat{v}{\indfrm}$ precies als
-    $\pSat/{v}{!B}$ of $\pSat{v}{!C}$ (of allebei).}}{}
+  \indcase{!A}{(!B \lif !C)}{$\pSat{v}{\indfrm}$ dan en slechts dan als
+    $\pSat/{v}{!B}$ of $\pSat{v}{!C}$ (of beide).}}{}
 
 \tagitem{prvIff}{%
-  \indcase{!A}{(!B \liff !C)}{$\pSat{v}{\indfrm}$ precies als
-    ofwel zowel $\pSat{v}{!B}$ als $\pSat{v}{!C}$ geldt, ofwel noch
-    $\pSat{v}{!B}$ noch $\pSat{v}{!C}$ geldt.}}{}
+  \indcase{!A}{(!B \liff !C)}{$\pSat{v}{\indfrm}$ dan en slechts dan
+    als hetzij zowel $\pSat{v}{!B}$ als $\pSat{v}{!C}$, hetzij noch
+    $\pSat{v}{!B}$ noch $\pSat{v}{!C}$.}}{}
 \end{enumerate}
-Als $\Gamma$ een verzameling !!{formula}s is, geldt
-$\pSat{v}{\Gamma}$ precies als $\pSat{v}{!A}$ voor
+Als $\Gamma$ een verzameling !!{formula}s is, dan geldt
+$\pSat{v}{\Gamma}$ dan en slechts dan als $\pSat{v}{!A}$ voor
 elke~$!A \in \Gamma$.
 \end{defn}
 
 \begin{prop}\ollabel{prop:sat-value}
-  $\pSat{v}{!A}$ precies als $\pValue{v}(!A) = \True$.
+  $\pSat{v}{!A}$ dan en slechts dan als $\pValue{v}(!A) = \True$.
 \end{prop}
 
 \begin{proof}

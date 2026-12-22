@@ -6,49 +6,48 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{sol}{syn}{sat}
+\olfileid[nl]{sol}{syn}{sat}
 
-\olsection{Wanneer een tweede-ordeformule waar is}
+\olsection{Vervulling}
 
 \begin{explain}
-De notatie $\Sat{M}{!A}[s]$ zegt dat de formule waar is in de structuur
-bij de gekozen toekenning aan variabelen. Voor tweede-orde-!!{formula}s
-blijft de !!{structure} hetzelfde als in de eerste-ordelogica. We hoeven
-alleen de toekenning aan !!{variable}s uit te breiden. Een bedeling~$s$
-moet nu niet alleen waarden geven aan eerste-orde-!!{variable}s, maar
-ook aan tweede-orde-!!{variable}s. Daarna kunnen we de waarheidsrelatie
-opnieuw stap voor stap definiëren.
+Om de waarheidsrelatie $\Sat{M}{!A}[s]$ voor tweede-orde-!!{formula}s
+te definiëren, moeten we de definities uitbreiden tot
+tweede-orde-!!{variable}s. Het begrip !!a{structure} is in de
+tweede-ordelogica hetzelfde als in de eerste-ordelogica. Alleen de
+bedelingen~$s$ verschillen: die moeten niet alleen aan de
+eerste-orde-!!{variable}s, maar ook aan de tweede-orde-!!{variable}s
+waarden toekennen.
 \end{explain}
 
-\begin{defn}[Toekenning aan variabelen]
-Een \emph{toekenning aan variabelen}, ook wel een bedeling genoemd, is
-een functie~$s$ voor !!a{structure}~$\Struct{M}$. Zij doet drie dingen:
+\begin{defn}[Bedeling]
+Een \emph{bedeling}~$s$ voor !!a{structure}~$\Struct{M}$ is een
+functie die elke
 \begin{enumerate}
-\item Elke object!!{variable}~$\Obj{v_i}$ krijgt !!a{element}
-  van~$\Domain M$. Dus: $s(\Obj{v_i}) \in \Domain{M}$.
-\item Elke $n$-plaatsige relatievariabele~$\Obj{V_i^n}$ krijgt een
-  $n$-plaatsige relatie op~$\Domain{M}$. Dus:
-  $s(\Obj{V_i^n}) \subseteq \Domain{M}^n$.
-\item Elke $n$-plaatsige functievariabele~$\Obj{u_i^n}$ krijgt een
-  $n$-plaatsige functie op~$\Domain{M}$ met waarden in~$\Domain{M}$.
-  Dus: $s(\Obj{u_i^n})\colon \Domain{M}^n \to \Domain{M}$.
+\item object!!{variable}~$\Obj{v_i}$ afbeeldt op !!a{element}
+  van~$\Domain M$, dat wil zeggen: $s(\Obj{v_i}) \in \Domain{M}$;
+\item $n$-plaatsige relatievariabele~$\Obj{V_i^n}$ afbeeldt op een
+  $n$-plaatsige relatie op~$\Domain{M}$, dat wil zeggen:
+  $s(\Obj{V_i^n}) \subseteq \Domain{M}^n$;
+\item $n$-plaatsige functievariabele~$\Obj{u_i^n}$ afbeeldt op een
+  $n$-plaatsige functie op~$\Domain{M}$ met waarden in~$\Domain{M}$,
+  dat wil zeggen:
+  $s(\Obj{u_i^n})\colon \Domain{M}^n \to \Domain{M}$.
 \end{enumerate}
 \end{defn}
 
 \begin{explain}
-De twee soorten informatie vullen elkaar aan. De !!{structure} geeft
-elke !!{constant} haar !!{value} en koppelt aan elk !!{function} een
-functie. De tweede-ordebedeling geeft elke objectvariabele een object
-en elke functievariabele een functie. Daarmee kunnen we voor iedere
-term uitrekenen welke waarde hij krijgt.
+!!^a{structure} kent aan elke !!{constant} een !!{value} en aan elk
+!!{function} een functie toe. Een tweede-ordebedeling kent aan elke
+objectvariabele een object en aan elke functievariabele een functie
+toe. Samen bepalen zij de waarde van elke term.
 \end{explain}
 
-\begin{defn}[De \usetoken{S}{value} van een term]
-Neem een term $t$ van de taal~$\Lang L$. Neem een !!{structure}
-$\Struct M$ voor~$\Lang L$ en !!a{variable} toekenning~$s$
-voor~$\Struct M$. Voor eerste-ordetermen bepalen we de
-\emph{!!{value}}~$\Value{t}{M}[s]$ met de regels die we al hadden.
-Voor de tweede orde komt er één regel bij:
+\begin{defn}[\usetoken{S}{value} van een term]
+Als $t$ een term van de taal~$\Lang L$ is, $\Struct M$ !!a{structure}
+voor~$\Lang L$ is en $s$ !!a{variable} bedeling voor~$\Struct M$ is,
+wordt de \emph{!!{value}}~$\Value{t}{M}[s]$ gedefinieerd zoals voor
+eerste-ordetermen, met de volgende aanvullende clausule:
 \begin{quote}
 \indcase{t}{\Atom{u}{t_1, \ldots, t_n}}{
 \[
@@ -56,179 +55,166 @@ Voor de tweede orde komt er één regel bij:
 \Value{t_n}{M}[s]).
 \]}
 \end{quote}
-Hier nemen we dus eerst de waarden van de invoertermen. De bedeling
-zegt welke functie bij de functievariabele hoort. Die functie geeft
-vervolgens de waarde van de hele term.
 \end{defn}
 
 \begin{defn}[$x$-variant]
-Neem !!a{variable} toekenning~$s$ voor !!a{structure}~$\Struct M$.
-Dan heet elke andere !!{variable} toekenning~$s'$ voor~$\Struct M$ die
-van~$s$ alleen mag verschillen in wat zij aan~$x$ geeft, een
+Als $s$ !!a{variable} bedeling is voor !!a{structure}~$\Struct M$,
+heet elke !!{variable} bedeling~$s'$ voor~$\Struct M$ die hoogstens
+verschilt van~$s$ in wat zij aan~$x$ toekent, een
 \emph{$x$-variant} van~$s$. Als $s'$ een $x$-variant van~$s$ is,
-schrijven we $\varAssign{s'}{s}{x}$. Voor tweede-ordevariabelen $X$
-en~$u$ werkt dit op dezelfde manier.
+schrijven we $\varAssign{s'}{s}{x}$. (Hetzelfde geldt voor
+tweede-ordevariabelen $X$ en~$u$.)
 \end{defn}
 
 \begin{defn}
-  Eerst veranderen we de waarde van een objectvariabele. Neem
-  !!a{variable} toekenning~$s$ voor !!a{structure}~$\Struct M$ en neem
-  $m \in \Domain{M}$. Dan is~$\Subst{s}{m}{x}$ de !!{variable}
-  toekenning met de volgende regel:
+  Als $s$ !!a{variable} bedeling is voor !!a{structure}~$\Struct M$
+  en $m \in \Domain{M}$, dan is de bedeling~$\Subst{s}{m}{x}$ de
+  !!{variable} bedeling die wordt gedefinieerd door
   \[\Subst{s}{m}{y} = \begin{cases}
     m & \text{als } y \ident x\\
     s(y) & \text{anders},
   \end{cases}\]
-  Nu veranderen we de waarde van een relatievariabele. Als $X$ een
-  $n$-plaatsige relatie!!{variable} is en $R \subseteq \Domain{M}^n$,
-  dan is $\Subst{s}{R}{X}$ de !!{variable} toekenning met de regel
+  Als $X$ een $n$-plaatsige relatie!!{variable} is en $R \subseteq
+  \Domain{M}^n$, dan is $\Subst{s}{R}{X}$ de !!{variable} bedeling die
+  wordt gedefinieerd door
   \[\Subst{s}{R}{y} = \begin{cases}
     R & \text{als } y \ident X\\
     s(y) & \text{anders}.
   \end{cases}\]
-  Ten slotte veranderen we de waarde van een functievariabele. Als $u$
-  een $n$-plaatsige functie!!{variable} is en
+  Als $u$ een $n$-plaatsige functie!!{variable} is en
   $f\colon \Domain{M}^n \to \Domain{M}$, dan is $\Subst{s}{f}{u}$ de
-  !!{variable} toekenning met de regel
+  !!{variable} bedeling die wordt gedefinieerd door
   \[\Subst{s}{f}{y} = \begin{cases}
     f & \text{als } y \ident u\\
     s(y) & \text{anders}.
   \end{cases}\]
-  In alle drie de regels mag $y$ elke eerste- of
-  tweede-orde-!!{variable} zijn. Alleen bij de genoemde variabele
-  verandert de toekenning; alle andere waarden blijven staan.
+  In elk geval mag $y$ elke eerste- of tweede-orde-!!{variable} zijn.
 \end{defn}
 
-\begin{defn}[Wanneer een formule waar is]
-Voor een tweede-orde-!!{formula}~$!A$ nemen we de eerdere regels voor
-vervulling uit \olref[fol][syn][sat]{defn:satisfaction}. We voegen de
-volgende regels toe:
+\begin{defn}[Vervulling]
+Voor tweede-orde-!!{formula}s~$!A$ is de definitie van vervulling die
+van \olref[fol][syn][sat]{defn:satisfaction}, aangevuld met:
 \begin{enumerate}
 \item \indcase{!A}{\Atom{X^n}{t_1, \dots, t_n}}{$\Sat{M}{\indfrm}[s]$
-  precies als de rij waarden van de termen in de relatie ligt die de
-  bedeling aan de relatievariabele geeft, dus als
+  dan en slechts dan als
   $\langle \Value{t_1}{M}[s], \dots, \Value{t_n}{M}[s] \rangle \in
   s(X^n)$.}
 \tagitem{prvAll}{%
-  \indcase{!A}{\lforall[X][!B]}{$\Sat{M}{\indfrm}[s]$ precies als de
-  binnenformule waar blijft bij elke mogelijke relatie
-  $R \subseteq \Domain{M}^n$, dus als
-  $\Sat{M}{!B}[\Subst{s}{R}{X}]$ voor elke keuze van die relatie.}}{}
+  \indcase{!A}{\lforall[X][!B]}{$\Sat{M}{\indfrm}[s]$ dan en slechts
+  dan als voor elke $R \subseteq \Domain{M}^n$,
+  $\Sat{M}{!B}[\Subst{s}{R}{X}]$.}}{}
 
 \tagitem{prvEx}{%
-  \indcase{!A}{\lexists[X][!B]}{$\Sat{M}{\indfrm}[s]$ precies als er
-  minstens één relatie $R \subseteq \Domain{M}^n$
-  bestaat waarvoor $\Sat{M}{!B}[\Subst{s}{R}{X}]$.}}{}
+  \indcase{!A}{\lexists[X][!B]}{$\Sat{M}{\indfrm}[s]$ dan en slechts
+  dan als er ten minste één $R \subseteq \Domain{M}^n$ bestaat
+  waarvoor $\Sat{M}{!B}[\Subst{s}{R}{X}]$.}}{}
 
 \tagitem{prvAll}{%
-  \indcase{!A}{\lforall[u][!B]}{$\Sat{M}{\indfrm}[s]$ precies als de
-  binnenformule waar blijft bij elke functie
-  $f\colon \Domain{M}^n \to \Domain{M}$, dus als
-  $\Sat{M}{!B}[\Subst{s}{f}{u}]$ voor elke keuze van die functie.}}{}
+  \indcase{!A}{\lforall[u][!B]}{$\Sat{M}{\indfrm}[s]$ dan en slechts
+  dan als voor elke $f\colon \Domain{M}^n \to \Domain{M}$,
+  $\Sat{M}{!B}[\Subst{s}{f}{u}]$.}}{}
 
 \tagitem{prvEx}{%
-  \indcase{!A}{\lexists[u][!B]}{$\Sat{M}{\indfrm}[s]$ precies als er
-  minstens één functie $f\colon \Domain{M}^n \to \Domain{M}$ bestaat
-  waarvoor $\Sat{M}{!B}[\Subst{s}{f}{u}]$.}}{}
+  \indcase{!A}{\lexists[u][!B]}{$\Sat{M}{\indfrm}[s]$ dan en slechts
+  dan als er ten minste één $f\colon \Domain{M}^n \to \Domain{M}$
+  bestaat waarvoor $\Sat{M}{!B}[\Subst{s}{f}{u}]$.}}{}
 \end{enumerate}
 \end{defn}
 
 \begin{ex}
-  Kijk naar de !!{formula} $\lforall[z][(\Atom{X}{z} \liff \lnot
-    \Atom{Y}{z})]$. Er staat geen tweede-ordekwantor in. Toch komen de
-  tweede-orde-!!{variable}s $X$ en~$Y$ erin voor; hier hebben ze allebei
-  één plaats. De bijbehorende eerste-orde-!!{sentence}
-  $\lforall[z][(\Atom{P}{z} \liff \lnot \Atom{R}{z})]$ zegt: wat onder
-  de interpretatie van~$P$ valt, valt niet onder die van~$R$, en
-  omgekeerd. Bij een gewoon !!a{predicate}~$P$ levert de !!{structure}
-  die interpretatie als~$\Assign{P}{M}$. Bij tweede-orde-!!{variable}s
-  zoals $X$ en~$Y$ doet de !!{structure} dat niet. Hun interpretatie
-  komt uit de toekenning aan variabelen. De tweede-orde-!!{formula} is
-  geen !!{sentence}, want $X$ en~$Y$ zijn vrije !!{variable}s. Daarom
-  kunnen we alleen zeggen dat zij waar is bij zowel !!a{structure}
-  $\Struct{M}$ als !!a{variable} toekenning~$s$.
+  Beschouw de !!{formula} $\lforall[z][(\Atom{X}{z} \liff \lnot
+    \Atom{Y}{z})]$. Zij bevat geen tweede-ordekwantoren, maar wel de
+  tweede-orde-!!{variable}s $X$ en~$Y$ (hier als eenplaatsig opgevat).
+  De overeenkomstige eerste-orde-!!{sentence}
+  $\lforall[z][(\Atom{P}{z} \liff \lnot \Atom{R}{z})]$ zegt dat alles
+  wat onder de interpretatie van~$P$ valt, niet onder die van~$R$ valt,
+  en omgekeerd. In !!a{structure} wordt de interpretatie van
+  !!a{predicate}~$P$ gegeven door~$\Assign{P}{M}$. Bij
+  tweede-orde-!!{variable}s zoals $X$ en~$Y$ wordt de interpretatie
+  daarentegen niet door de !!{structure} zelf, maar door !!a{variable}
+  bedeling gegeven. Omdat de tweede-orde-!!{formula} geen
+  !!{sentence} is (zij bevat de vrije !!{variable}s $X$ en~$Y$),
+  wordt zij alleen vervuld ten opzichte van zowel !!a{structure}
+  $\Struct{M}$ als !!a{variable} bedeling~$s$.
 
   $\Sat{M}{\lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})]}[s]$
-  geldt precies wanneer niets tegelijk in~$s(X)$ en~$s(Y)$ zit en elk
-  object wel in één van beide zit. Anders gezegd:
+  geldt wanneer de !!{element}s van~$s(X)$ geen !!{element}s van~$s(Y)$
+  zijn, en omgekeerd; dus dan en slechts dan als
   $s(Y) = \Domain{M} \setminus s(X)$. Neem bijvoorbeeld
-  $\Domain{M} = \{1, 2, 3\}$. Er komen geen !!{predicate}s,
-  !!{function}s of !!{constant}s in de formule voor. Daarom hebben we
-  van~$\Struct{M}$ alleen het domein nodig. Kies
-  $s_1(X) = \{1, 2\}$ en $s_1(Y) = \{3\}$. Dan geldt
+  $\Domain{M} = \{1, 2, 3\}$. Omdat er geen !!{predicate}s,
+  !!{function}s of !!{constant}s in voorkomen, is alleen het domein
+  van~$\Struct{M}$ van belang. Voor $s_1(X) = \{1, 2\}$ en
+  $s_1(Y) = \{3\}$ geldt dan
   $\Sat{M}{\lforall[z][(\Atom{X}{z}
       \liff \lnot \Atom{Y}{z})]}[s_1]$.
 
-  Kies nu in plaats daarvan $s_2(X) = \{1, 2\}$ en
-  $s_2(Y) = \{2, 3\}$. Dan geldt
+  Hebben we daarentegen $s_2(X) = \{1, 2\}$ en
+  $s_2(Y) = \{2, 3\}$, dan geldt
   $\Sat/{M}{\lforall[z][(\Atom{X}{z} \liff \lnot
-      \Atom{Y}{z})]}[s_2]$. Het object 2 laat zien waarom. We hebben
-  $\Sat{M}{\Atom{X}{z}}[\Subst{s_2}{2}{z}]$, want
-  $2 \in \Subst{s_2}{2}{z}(X)$. Tegelijk geldt
-  $\Sat/{M}{\lnot \Atom{Y}{z}}[\Subst{s_2}{2}{z}]$, want ook
-  $2 \in \Subst{s_2}{2}{z}(Y)$.
+      \Atom{Y}{z})]}[s_2]$. Dat komt doordat
+  $\Sat{M}{\Atom{X}{z}}[\Subst{s_2}{2}{z}]$ (want
+  $2 \in \Subst{s_2}{2}{z}(X)$), maar
+  $\Sat/{M}{\lnot \Atom{Y}{z}}[\Subst{s_2}{2}{z}]$ (want ook
+  $2 \in \Subst{s_2}{2}{z}(Y)$).
 \end{ex}
 
 \begin{ex}
-  De uitspraak
   $\Sat{M}{\lexists[Y][(\lexists[y][\Atom{Y}{y}] \land
-  \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]}[s]$ betekent
-  dat er een $N \subseteq \Domain{M}$ bestaat zodat
+  \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]}[s]$ geldt
+  als er een $N \subseteq \Domain{M}$ bestaat waarvoor
   $\Sat{M}{(\lexists[y][\Atom{Y}{y}] \land \lforall[z][(\Atom{X}{z}
-  \liff \lnot \Atom{Y}{z})])}[\Subst{s}{N}{Y}]$. Deze keuze moet aan
-  twee voorwaarden voldoen. Ten eerste is $N \neq \emptyset$, zodat
-  $\Sat{M}{\lexists[y][\Atom{Y}{y}]}[\Subst{s}{N}{Y}]$. Ten tweede is,
-  net als in het vorige voorbeeld,
-  $N = \Domain{M} \setminus s(X)$. Daarom geldt
+  \liff \lnot \Atom{Y}{z})])}[\Subst{s}{N}{Y}]$. Dat is het geval
+  voor elke $N \neq \emptyset$ (zodat
+  $\Sat{M}{\lexists[y][\Atom{Y}{y}]}[\Subst{s}{N}{Y}]$) die, zoals in
+  het vorige voorbeeld, voldoet aan
+  $N = \Domain{M} \setminus s(X)$. Met andere woorden:
   $\Sat{M}{\lexists[Y][(\lexists[y][\Atom{Y}{y}] \land
-  \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]}[s]$ precies
-  wanneer $\Domain{M} \setminus s(X)$ niet leeg is. Dat is hetzelfde
-  als $s(X) \neq \Domain{M}$. De !!{formula} is dus bijvoorbeeld waar
+  \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]}[s]$ dan en
+  slechts dan als $\Domain{M} \setminus s(X)$ niet leeg is, dus als
+  $s(X) \neq \Domain{M}$. De !!{formula} wordt dus bijvoorbeeld vervuld
   als $\Domain{M} = \{1, 2, 3\}$ en $s(X) = \{1, 2\}$, maar niet als
   $s(X) = \{1, 2, 3\} = \Domain{M}$.
 
-  Zodra $s(X) = \Domain{M}$, is die !!{formula} niet waar. Daarom is de
-  !!{sentence}
+  Omdat de !!{formula} niet wordt vervuld wanneer
+  $s(X) = \Domain{M}$, wordt de !!{sentence}
   \[
   \lforall[X][\lexists[Y][(\lexists[y][\Atom{Y}{y}] \land
       \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]]
   \]
-  nooit waar. De universele kwantor probeert namelijk ook de keuze
-  waarin X het hele domein krijgt. Voor die keuze is de binnenformule
-  onwaar, in elke !!{structure}~$\Struct{M}$ en bij de bedeling
-  $s(X) = \Domain{M}$. De zin
+  nooit vervuld. In elke !!{structure}~$\Struct{M}$ omvat de universele
+  keuze voor de gebonden variabele ook de bedeling
+  $s(X) = \Domain{M}$; bij die keuze is de binnenformule onwaar.
+  Daarentegen wordt de zin
   \[
   \lexists[X][\lexists[Y][(\lexists[y][\Atom{Y}{y}] \land
       \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]]
   \]
-  is juist bij elke bedeling~$s$ waar. Voor X hoeven we maar één echte
-  deelverzameling van het domein te kiezen. Er is altijd een
-  $R \subseteq \Domain{M}$ met $R \neq \Domain{M}$; we kunnen
-  bijvoorbeeld $R = \emptyset$ nemen.
+  onder elke bedeling~$s$ vervuld, want we kunnen altijd een
+  $R \subseteq \Domain{M}$ vinden waarvoor $R \neq \Domain{M}$
+  (bijvoorbeeld $R = \emptyset$).
 \end{ex}
 
 \begin{ex}
   De tweede-orde-!!{sentence}~$\lforall[X][\lforall[y][X(y)]]$ zegt dat
-  elke $1$-plaatsige relatie, dus elke eigenschap, voor elk object
-  geldt. Dat kan nooit waar zijn. Neem in een willekeurige~$\Struct{M}$
-  een toekenning~$s$ met $s(X) = \emptyset$ en
-  $s(y) = a \in \Domain{M}$. Dan geldt $\Sat/{M}{X(y)}[s]$. Deze zin
-  speelt dus de rol van iets dat altijd onwaar is. Daarom is
-  $!A \lif \lforall[X][\lforall[y][X(y)]]$ in de
-  tweede-ordelogica equivalent met $\lnot !A$. Precies gezegd:
+  elke $1$-plaatsige relatie, dus elke eigenschap, voor elk object geldt.
+  Dat is nooit waar, want in elke~$\Struct{M}$ hebben we bij een
+  bedeling~$s$ met $s(X) = \emptyset$ en $s(y) = a \in \Domain{M}$:
+  $\Sat/{M}{X(y)}[s]$. Dit betekent dat
+  $!A \lif \lforall[X][\lforall[y][X(y)]]$ in de tweede-ordelogica
+  equivalent is met $\lnot !A$; dat wil zeggen:
   $\Sat{M}{!A \lif \lforall[X][\lforall[y][X(y)]]}$ dan en slechts dan
-  als $\Sat{M}{\lnot !A}$. Zo kunnen we~$\lnot$ definiëren met alleen
-  $\lforall$ en~$\lif$.
+  als $\Sat{M}{\lnot !A}$. In de tweede-ordelogica kunnen we~$\lnot$
+  dus definiëren met $\lforall$ en~$\lif$.
 \end{ex}
 
 \begin{prob}
-  Laat zien dat we in de tweede-ordelogica met $\lforall$ en~$\lif$
-  ook de andere verbindingswoorden kunnen definiëren:
+  Toon aan dat $\lforall$ en~$\lif$ in de tweede-ordelogica de andere
+  connectieven kunnen definiëren:
   \begin{enumerate}
-    \item Bewijs dat $!A \land !B$ equivalent is met
-    $\lforall[X][((!A \lif (!B \lif \lforall[x][X(x)]))\lif
+    \item Bewijs dat $!A \land !B$ in de tweede-ordelogica equivalent
+    is met $\lforall[X][((!A \lif (!B \lif \lforall[x][X(x)]))\lif
     \lforall[x][X(x)])]$.
-    \item Zoek een tweede-ordeformule die alleen $\lforall$ en $\lif$
+    \item Vind een tweede-ordeformule die alleen $\lforall$ en $\lif$
     gebruikt en equivalent is met $!A \lor !B$.
   \end{enumerate}
 \end{prob}

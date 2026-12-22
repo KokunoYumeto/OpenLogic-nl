@@ -6,71 +6,73 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{lam}{int}{ovr}
+\olfileid[nl]{lam}{int}{ovr}
 \olsection{Overzicht}
 
-Alonzo Church ontwierp de lambda-calculus in het begin van de jaren dertig.
-Hij wilde er constructieve logica op bouwen. Hij bedoelde de calculus
-\emph{niet} als model van de berekenbare functies. Toch bleek al snel
-dat de calculus dezelfde klasse functies geeft als andere definities
-van berekenbaarheid. Voorbeelden zijn functies die een turingmachine
-kan berekenen en partieel recursieve functies. Die laatste mogen bij
-sommige invoer zonder uitkomst blijven. Dat was eerst enigszins
-verrassend. Juist daarom is deze beschrijving van berekenbaarheid zo
-interessant.
+De lambda-calculus werd oorspronkelijk in het begin van de jaren dertig
+door Alonzo Church ontworpen als grondslag voor constructieve logica,
+en \emph{niet} als model van de berekenbare functies. Al snel bleek
+deze calculus echter equivalent te zijn aan andere definities van
+berekenbaarheid, zoals de met een turingmachine berekenbare functies
+en de partieel recursieve functies. Dat dit aanvankelijk enigszins
+verrassend was, maakt de karakterisering des te interessanter.
 
-Met lambdanotatie schrijf je meteen wat een functie doet. Je hoeft de
-functie niet eerst een aparte naam te geven. Je kunt zeggen: “laat $f$
-de functie zijn waarvoor $f(x) = x + 3$”. In plaats daarvan kun je
-rechtstreeks zeggen: “laat $f$ de functie $\lambd[x][(x + 3)]$ zijn”.
-$\lambd[x][(x+3)]$ is dus een \emph{naam} voor de functie die drie bij
-de invoer optelt. De letter $x$ houdt hier alleen een plaats open.
-Je kunt de hele uitdrukking net zo goed schrijven als
-$\lambd[y][(y + 3)]$; dat geeft dezelfde functie. Ook andere vaste
-waarden kunnen in de uitdrukking blijven staan. Stel dat $g(x, y)$ een
-functie met twee invoeren is en dat $k$ een natuurlijk getal is. Dan
-is $\lambd[x][g(x,k)]$ de functie die bij iedere invoer~$x$ de uitkomst
-~$g(x, k)$ geeft.
+Met lambdanotatie kan men gemakkelijk rechtstreeks naar een functie
+verwijzen door middel van een symbolische uitdrukking die haar
+definieert, zonder haar eerst afzonderlijk een naam te geven. In
+plaats van te zeggen: “laat $f$ de functie zijn die wordt
+gedefinieerd door $f(x) = x + 3$”, kan men zeggen: “laat $f$ de
+functie $\lambd[x][(x + 3)]$ zijn”. Met andere woorden,
+$\lambd[x][(x+3)]$ is eenvoudigweg een \emph{naam} voor de functie
+die drie bij haar argument optelt. In deze uitdrukking is $x$ een
+dummyvariabele, ofwel een plaatshouder: dezelfde functie kan even goed
+worden aangeduid door $\lambd[y][(y + 3)]$. De notatie werkt ook
+wanneer er andere parameters voorkomen. Stel bijvoorbeeld dat
+$g(x, y)$ een functie van twee variabelen is en dat $k$ een natuurlijk
+getal is. Dan is $\lambd[x][g(x,k)]$ de functie die iedere~$x$ op
+~$g(x, k)$ afbeeldt.
 
-Vanuit een uitdrukking een functie maken heet
-\emph{lambda-abstractie}. De andere handeling heet
-\emph{applicatie}: je kunt een functie op een invoer
-\emph{toepassen}. Neem een functie $f$ op de natuurlijke getallen.
-Geef de functie de invoer 2. In de gewone notatie schrijven we de
-uitkomst als~$f(2)$.
+Een functie op deze wijze vanuit een symbolische uitdrukking
+definiëren heet \emph{lambda-abstractie}. De keerzijde van
+lambda-abstractie is \emph{applicatie}: als men een functie $f$ heeft,
+bijvoorbeeld een functie die op de natuurlijke getallen is
+gedefinieerd, kan men haar op iedere waarde \emph{toepassen}, zoals 2. In de
+gebruikelijke notatie schrijven we voor het resultaat uiteraard
+~$f(2)$.
 
-Zet je lambda-abstractie en applicatie achter elkaar, dan kun je de
-uitkomst vereenvoudigen. Je vervangt in de functie de letter die de
-invoerplek aangeeft door de gegeven invoer. Zo wordt
+Wat gebeurt er wanneer lambda-abstractie met applicatie wordt
+gecombineerd? De resulterende uitdrukking kan dan worden vereenvoudigd
+door het argument voor de geabstraheerde variabele in te vullen.
+Bijvoorbeeld:
 \[
 (\lambd[x][(x + 3)])(2)
 \]
-vereenvoudigd tot~$2 + 3$.
+kan worden vereenvoudigd tot~$2 + 3$.
 
-Tot nu toe gebruikten we alleen een nieuwe schrijfwijze voor bekende
-ideeën. Maar de lambda-calculus gaat verder en kijkt anders naar functies
-dan de verzamelingenleer. Hier gelden drie afspraken:
+Tot dusver hebben we niets anders gedaan dan nieuwe notaties voor
+gebruikelijke begrippen in te voeren. De lambda-calculus wijkt echter
+radicaler af van het verzameltheoretische perspectief. In dit kader:
 \begin{enumerate}
-\item Alles staat voor een functie.
-\item Je kunt functies maken met lambda-abstractie.
-\item Je mag alles op al het andere toepassen.
+\item Alles duidt een functie aan.
+\item Functies kunnen met lambda-abstractie worden gedefinieerd.
+\item Alles kan op al het andere worden toegepast.
 \end{enumerate}
-Is $F$ bijvoorbeeld een term in de lambda-calculus, dan geldt $F(F)$ altijd
-als een betekenisvolle uitdrukking. Dit ruime systeem heet de
-\emph{ongetypeerde} lambda-calculus, oftewel de lambda-calculus zonder typen.
-Zonder typen mag je elke uitdrukking op elke andere toepassen.
+Als $F$ bijvoorbeeld een term in de lambda-calculus is, wordt $F(F)$
+altijd geacht betekenisvol te zijn. Dit ruime kader staat bekend als
+de \emph{ongetypeerde} lambda-calculus. “Ongetypeerd” betekent hier:
+“geen beperking op wat op wat kan worden toegepast”.
 
 \begin{digress}
-Er is ook een lambda-calculus met typen: de \emph{getypeerde} lambda-calculus.
-De versie met typen is een belangrijke variant van de versie zonder
-typen. Beide versies lijken in veel opzichten op elkaar. De versie met typen is
-echter veel gemakkelijker te verbinden met de klassieke
-verzamelingenleer. Sommige eigenschappen verschillen bovendien sterk.
+Er bestaat ook een \emph{getypeerde} lambda-calculus, een belangrijke
+variant van de ongetypeerde versie. Hoewel de getypeerde lambda-calculus in
+veel opzichten op de ongetypeerde lijkt, is hij veel gemakkelijker met
+een klassiek verzameltheoretisch kader in overeenstemming te brengen
+en heeft hij enkele sterk verschillende eigenschappen.
 
-Onderzoek naar de lambda-calculus speelt een centrale rol in de
+Onderzoek naar de lambda-calculus is van centraal belang gebleken in de
 theoretische informatica en bij het ontwerpen van programmeertalen.
-LISP is een vroeg voorbeeld van een taal waarop deze ideeën invloed
-hadden. John McCarthy ontwierp LISP in de jaren vijftig.
+LISP, dat John McCarthy in de jaren vijftig ontwierp, is een vroeg
+voorbeeld van een taal die door deze ideeën is beïnvloed.
 \end{digress}
 
 \end{document}

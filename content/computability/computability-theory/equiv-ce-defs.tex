@@ -6,101 +6,96 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{cmp}{thy}{eqc}
+\olfileid[nl]{cmp}{thy}{eqc}
 
-\olsection[Definities van berekenbaar opsombare verzamelingen]{Vier gelijkwaardige manieren om berekenbaar opsombare
-  verzamelingen te herkennen}
+\olsection[Definities van berekenbaar opsombare verzamelingen]{Equivalente definities van
+  berekenbaar opsombare verzamelingen}
 
 
-Dezelfde berekenbaar opsombare verzamelingen kunnen op verschillende
-manieren worden beschreven. De volgende beschrijvingen betekenen
-precies hetzelfde.
+Hieronder staan enkele belangrijke equivalente formuleringen van wat
+het betekent berekenbaar opsombaar te zijn.
 
 \begin{thm}
 \ollabel{thm:ce-equiv}
-Laat $S$ een verzameling natuurlijke getallen zijn. De volgende vier
-uitspraken zijn gelijkwaardig:
+Laat $S$ een verzameling natuurlijke getallen zijn. Dan zijn de
+volgende uitspraken equivalent:
 \begin{enumerate}
-\item\ollabel{case:ce} De verzameling $S$ is berekenbaar opsombaar.
-\item\ollabel{case:ran-pc} De verzameling $S$ bestaat precies uit de uitkomsten van een \emph{partieel} berekenbare functie.
-\item\ollabel{case:ran-prim} De verzameling $S$ is leeg of bestaat precies uit de uitkomsten van een primitief recursieve functie.
-\item\ollabel{case:ce-domain} De verzameling $S$ bestaat precies uit de invoeren waarop een partieel berekenbare functie een uitkomst geeft; dit is haar \emph{domein}.
+\item\ollabel{case:ce} $S$ is berekenbaar opsombaar.
+\item\ollabel{case:ran-pc} $S$ is het beeld van een \emph{partieel} berekenbare functie.
+\item\ollabel{case:ran-prim} $S$ is leeg of het beeld van een primitief recursieve functie.
+\item\ollabel{case:ce-domain} $S$ is het \emph{domein} van een partieel berekenbare functie.
 \end{enumerate}
 \end{thm}
 
 \begin{explain}
-De eerste drie uitspraken gaan over een functie die de elementen van
-de verzameling als uitkomst geeft. Voor een niet-lege berekenbaar
-opsombare verzameling mag dat een berekenbare functie, een partieel
-berekenbare functie of een primitief recursieve functie zijn. De
-vierde uitspraak kijkt in plaats daarvan naar de invoeren waarop een
-functie stopt. Als $S$ berekenbaar opsombaar is, bestaat er een
-programmacode~$e$ waarvoor
+De eerste drie clausules zeggen dat elke niet-lege berekenbaar
+opsombare verzameling kan worden opgesomd door een berekenbare functie,
+een partieel berekenbare functie of een primitief recursieve functie.
+De vierde clausule zegt dat, als $S$ berekenbaar opsombaar is, er een
+index~$e$ bestaat waarvoor
 \[
 S = \Setabs{x}{\cfind{e}(x) \fdefined}.
 \]
-Dus bestaat $S$ precies uit de invoeren waarop het programma
-$\cfind{e}$ stopt. Daarom heet zo'n verzameling ook
-\emph{semibeslisbaar}. Zit een getal in de verzameling, dan krijgen we
-uiteindelijk ``ja''. Zit het er niet in, dan hoeft het programma nooit
-``nee'' te geven: het kan eeuwig doorgaan.{}
+Met andere woorden: $S$ is de verzameling invoeren waarbij de
+berekening van $\cfind{e}$ stopt. Daarom worden berekenbaar opsombare
+verzamelingen ook \emph{semibeslisbaar} genoemd. Als een getal tot de
+verzameling behoort, krijgt men uiteindelijk ``ja''; als het er niet
+toe behoort, krijgt men nooit ``nee''!{}
 \end{explain}
 
 \begin{proof}
-Elke primitief recursieve functie is berekenbaar. Elke berekenbare
-functie is op haar beurt partieel berekenbaar. Daarom volgt
-\olref{case:ce} uit \olref{case:ran-prim}, en volgt
-\olref{case:ran-pc} uit~\olref{case:ce}. (Als $S$ leeg is, is $S$ het
-beeld van de partieel berekenbare functie die nergens een uitkomst
-geeft.) Voor de eerste drie uitspraken ontbreekt nog maar één richting:
-we moeten uit \olref{case:ran-pc} de uitspraak
-\olref{case:ran-prim} afleiden.
+Elke primitief recursieve functie is berekenbaar en elke berekenbare
+functie is partieel berekenbaar. Daarom impliceert
+\olref{case:ran-prim} clausule~\olref{case:ce}, en impliceert
+\olref{case:ce} clausule~\olref{case:ran-pc}. (Als $S$ leeg is, dan is
+$S$ het beeld van de partieel berekenbare functie die nergens
+gedefinieerd is.) Het volstaat dus te laten zien dat
+\olref{case:ran-pc} clausule~\olref{case:ran-prim} impliceert om de
+equivalentie van de eerste drie clausules te bewijzen.
 
-Stel dus dat $S$ precies uit de uitkomsten van de partieel berekenbare
-functie $\cfind{e}$ bestaat. Is $S$ leeg, dan zijn we klaar. Kies
-anders een element $a$ van~$S$. De normaalvormstelling van Kleene
-geeft
+Stel dus dat $S$ het beeld is van de partieel berekenbare functie
+$\cfind{e}$. Als $S$ leeg is, zijn we klaar. Kies anders een
+willekeurig element $a$ van~$S$. Volgens de normaalvormstelling van
+Kleene kunnen we schrijven
 \[
 \cfind{e}(x) = U(\umin{s}{T(e, x, s)}).
 \]
-Hieruit volgt: $\cfind{e}(x) \fdefined$ en $= y$ precies als er een
-$s$ is waarvoor $T(e, x, s)$ geldt en $U(s) = y$. Definieer nu $f(z)$
-zo:
+In het bijzonder geldt $\cfind{e}(x) \fdefined$ en $= y$ precies dan
+als er een $s$ bestaat waarvoor $T(e, x, s)$ en $U(s) = y$. Definieer
+$f(z)$ door
 \[
 f(z) = \begin{cases}
   U((z)_1) & \text{als $T(e, (z)_0, (z)_1)$} \\
   a        & \text{anders.}
 \end{cases}
 \]
-De functie $f$ is primitief recursief, want $T$ en $U$ zijn dat ook.
-\iftag{TMs}{Met turingmachines werkt dit zo. Het getal $z$ codeert een
-  paar $\tuple{(z)_0, (z)_1}$. Stel dat $(z)_1$ een stoppende
-  berekening van machine~$M_e$ bij invoer $(z)_0$ codeert. Dan geeft
-  $f$ de uitkomst van die berekening. Anders geeft de functie het al gekozen
-  element~$a$.}
+Dan is $f$ primitief recursief, omdat $T$ en $U$ dat zijn.
+\iftag{TMs}{In termen van turingmachines: als $z$ een paar
+  $\tuple{(z)_0, (z)_1}$ codeert waarbij $(z)_1$ een stoppende
+  berekening van machine~$M_e$ bij invoer $(z)_0$ is, dan geeft $f$ de
+  uitkomst van die berekening terug; anders geeft zij~$a$ terug.}
 
-We moeten nog bewijzen dat $S$ precies uit de uitkomsten van~$f$
-bestaat. Neem een natuurlijk getal~$y$. We moeten bewijzen dat
-$y \in S$ precies dan als het een uitkomst van~$f$ is. Eerst de ene
-richting. Stel $y \in S$. Dan is $y$ een uitkomst van $\cfind{e}$. Er bestaan dus
-$x$ en~$s$ waarvoor $T(e,x,s)$ geldt en $U(s) = y$. Daarom is
-$y = f(\tuple{x,s})$. Nu de andere richting. Stel dat $y$ een uitkomst
-van~$f$ is. Dan is $y = a$, of er bestaat een~$z$ waarvoor
-$T(e,(z)_0,(z)_1)$ en $U((z)_1) = y$. In het laatste geval schrijft
-de bron $\cfind{e}(x) \fdefined = y$. Met de invoervariabele wordt daar de eerste
-component van het gecodeerde paar bedoeld. In beide gevallen ligt $y$
-in~$S$.
+We moeten aantonen dat $S$ het beeld van~$f$ is. Voor ieder natuurlijk
+getal~$y$ moet dus gelden dat $y \in S$ precies dan als het tot het
+beeld van~$f$ behoort. Stel eerst dat $y \in S$. Dan ligt $y$ in het
+beeld van $\cfind{e}$, zodat er $x$ en~$s$ bestaan waarvoor
+$T(e,x,s)$ geldt en $U(s) = y$. Dan is $y = f(\tuple{x,s})$. Stel
+omgekeerd dat $y$ in het beeld van~$f$ ligt. Dan is $y = a$, of er is
+een~$z$ waarvoor $T(e,(z)_0,(z)_1)$ en $U((z)_1) = y$. In het laatste
+geval staat in de bron $\cfind{e}(x) \fdefined = y$; de invoervariabele
+daarin moet de eerste component van het gecodeerde paar zijn. In beide
+gevallen behoort $y$ tot~$S$.
 
-(De notatie $\cfind{e}(x) \fdefined = y$ zegt twee dingen tegelijk:
-``$\cfind{e}(x)$ heeft een uitkomst en die uitkomst is $y$.'' We
-kunnen ook $\cfind{e}(x) = y$ schrijven. De extra pijl herinnert ons
-eraan dat de functie partieel is en dus niet bij elke invoer een
-uitkomst hoeft te hebben.)
+(De notatie $\cfind{e}(x) \fdefined = y$ betekent dat
+``$\cfind{e}(x)$ gedefinieerd en gelijk aan $y$ is''. We zouden ook
+$\cfind{e}(x) = y$ kunnen schrijven, maar de extra pijl helpt eraan te
+herinneren dat het om een partiële functie gaat.)
 
-Voor het bewijs van \olref{thm:ce-equiv} moeten we nog laten zien dat
-\olref{case:ce} en~\olref{case:ce-domain} hetzelfde betekenen. Eerst
-leiden we \olref{case:ce-domain} af uit~\olref{case:ce}. Stel dat $S$
-precies uit de uitkomsten van de berekenbare functie~$f$ bestaat:
+Om het bewijs van \olref{thm:ce-equiv} af te ronden, volstaat het te
+laten zien dat \olref{case:ce} en~\olref{case:ce-domain} equivalent
+zijn. Eerst bewijzen we dat \olref{case:ce}
+clausule~\olref{case:ce-domain} impliceert. Stel dat $S$ het beeld van
+een berekenbare functie~$f$ is, dus
 \[
 S = \Setabs{y}{\text{voor een zekere $x$ geldt } f(x) = y}.
 \]
@@ -108,49 +103,48 @@ Let
 \[
 g(y) = \umin{x}{(f(x) = y)}.
 \]
-De functie $g$ is partieel berekenbaar. Ze heeft precies dan een
-uitkomst bij $g(y)$ als er een~$x$ bestaat waarvoor $f(x) = y$. Het
-domein van $g$ is dus precies het beeld van~$f$. \iftag{TMs}{Met
-turingmachines: laat turingmachine~$F$ de elementen van~$S$ opsommen.
-Laat $G$ de verzameling~$S$ semibeslissen door de uitkomsten van~$F$
-te doorzoeken. De machine stopt zodra het gegeven element verschijnt
-en blijft anders voor altijd zoeken.}{}
+Dan is $g$ partieel berekenbaar, en is $g(y)$ precies dan gedefinieerd
+als er een~$x$ bestaat waarvoor $f(x) = y$. Het domein van $g$ is dus
+het beeld van~$f$. \iftag{TMs}{In termen van turingmachines: gegeven
+een turingmachine~$F$ die de elementen van~$S$ opsomt, laat $G$ de
+turingmachine zijn die $S$ semibeslist. Zij doorzoekt de uitkomsten
+van~$F$ om te zien of een gegeven element in de verzameling zit. Als
+dat zo is, stopt zij; anders blijft zij eeuwig zoeken.}{}
 
-Ten slotte leiden we \olref{case:ce} af uit
-\olref{case:ce-domain}. Stel dat $S$ het domein is van de partieel
-berekenbare functie~$\cfind{e}$:
+Ten slotte bewijzen we dat \olref{case:ce-domain}
+clausule~\olref{case:ce} impliceert. Stel dat $S$ het domein is van de
+partieel berekenbare functie~$\cfind{e}$, dus
 \[
 S = \Setabs{x}{\cfind{e}(x) \fdefined}.
 \]
-Is $S$ leeg, dan zijn we klaar. Kies anders een element $a$ van~$S$.
-Definieer $f$ zo:
+Als $S$ leeg is, zijn we klaar; kies anders een willekeurig element
+$a$ van~$S$. Definieer $f$ door
 \[
 f(z) = \begin{cases}
 (z)_0 & \text{als $T(e,(z)_0,(z)_1)$} \\
 a & \text{anders.}
 \end{cases}
 \]
-Zoals hierboven ligt een getal $x$ precies dan in het beeld van~$f$
-als $\cfind{e}(x) \fdefined$. Dat is precies de voorwaarde $x \in S$.
-\iftag{TMs}{Met turingmachines: geef ons een machine $M_e$ die $S$
-semibeslist. Doorloop alle mogelijke berekeningen van die machine.
-Telkens als een berekening stopt, geef je de bijbehorende invoer als
-volgend element van $S$ terug. Zo worden de elementen van de
-verzameling opgesomd.}{}
+Dan ligt, zoals hierboven, een getal $x$ precies dan in het beeld
+van~$f$ als $\cfind{e}(x) \fdefined$, dus precies dan als $x \in S$.
+\iftag{TMs}{In termen van turingmachines: gegeven een machine $M_e$
+die $S$ semibeslist, somt men de elementen van $S$ op door alle
+mogelijke turingmachineberekeningen te doorlopen en de invoeren terug
+te geven die bij stoppende berekeningen horen.}{}
 \end{proof}
 
-Clausule~\olref{case:ce-domain} van \olref{thm:ce-equiv} geeft een
-handige lijst van alle berekenbaar opsombare verzamelingen. Neem voor
-elke programmacode~$e$ de verzameling $W_e$: dit is het domein van
-$\cfind{e}$. Dus
+Clausule~\olref{case:ce-domain} van \olref{thm:ce-equiv} biedt een
+handige manier om de berekenbaar opsombare verzamelingen op te sommen.
+Laat voor elke~$e$ de notatie $W_e$ het domein van $\cfind{e}$
+aanduiden, dus
 \[
 W_e = \Setabs{x}{\cfind{e}(x) \fdefined}.
 \] 
-Voor elke berekenbaar opsombare verzameling $A$ geldt dan $A = W_e$
-voor een zekere~$e$.
+Als $A$ een willekeurige berekenbaar opsombare verzameling is, dan
+geldt $A = W_e$ voor een zekere~$e$.
 
-Er is nog een gelijkwaardige manier om deze verzamelingen te
-herkennen.
+De volgende stelling geeft nog een karakterisering van de berekenbaar
+opsombare verzamelingen.
 
 \begin{thm}
 \ollabel{thm:exists-char}
@@ -162,13 +156,13 @@ S = \Setabs{ x }{ \lexists[y][R(x,y)] }.
 \end{thm}
 
 \begin{proof}
-Stel eerst dat $S$ berekenbaar opsombaar is. Voor een bepaalde $e$
-geldt dan $S = W_e$. Met deze waarde van~$e$ kunnen we $S$ zo
-schrijven:
+Stel eerst dat $S$ berekenbaar opsombaar is. Dan geldt voor een zekere
+$e$ dat $S = W_e$. Voor deze waarde van~$e$ kunnen we $S$ schrijven
+als
 \[
 S = \Setabs{ x }{ \lexists[y][T(e, x, y)] }.
 \]
-Stel nu omgekeerd dat $S = \Setabs{ x }{
+Stel omgekeerd dat $S = \Setabs{ x }{
   \lexists[y][R(x, y)] }$. Definieer $f$ door
 \[
 f(x) \simeq \umin{y}{R(x, y)}.

@@ -7,45 +7,46 @@
 \begin{document}
 
 \iftag{FOL}
-      {\olfileid[nl-gewoon]{fol}{seq}{sou}}
-      {\olfileid[nl-gewoon]{pl}{seq}{sou}}
+      {\olfileid[nl]{fol}{seq}{sou}}
+      {\olfileid[nl]{pl}{seq}{sou}}
 
 \olsection{Correctheid}
 
 \begin{explain}
 !!^a{derivation}{}ssysteem, zoals de sequentenrekening, is \emph{correct}
-als het alleen zaken afleidt die werkelijk gelden. Correctheid geeft
-dus een garantie: zo'n !!{derivation}{}ssysteem leidt niet te veel
-af. Welke garantie we precies nodig hebben, hangt af van de eigenschap
-van formele bewijzen die we bekijken. We willen bijvoorbeeld weten dat
+als het geen zaken kan !!{derive} die in werkelijkheid niet gelden.
+Correctheid is dus een soort gegarandeerde veiligheidseigenschap van
+!!{derivation}{}ssystemen. Afhankelijk van de bewijstheoretische
+eigenschap waar het om gaat, willen we bijvoorbeeld weten dat
 \begin{enumerate}
 \item elke !!{derivable}~$!A$ \iftag{FOL}{geldig}{een tautologie} is;
 \item als !!a{sentence} uit enkele andere zinnen !!{derivable}
-  is, die zin daar ook logisch uit volgt;
+  is, die zin ook een gevolg daarvan is;
 \item als een verzameling !!{sentence}s inconsistent is, ze
-  niet waar te maken is.
+  onvervulbaar is.
 \end{enumerate}
-Dit zijn belangrijke eigenschappen van !!a{derivation}{}ssysteem. Mist
-het !!{derivation}{}ssysteem een van deze eigenschappen, dan schiet het
-tekort: het kan dan te veel !!{derive}. Daarom moeten we vaststellen
-dat het !!{derivation}{}ssysteem correct is.
+Dit zijn belangrijke eigenschappen van !!a{derivation}{}ssysteem. Als
+een ervan niet geldt, schiet het !!{derivation}{}ssysteem tekort: het zou
+te veel !!{derive}. Het is daarom van het grootste belang om de
+correctheid van een !!{derivation}{}ssysteem vast te stellen.
 
-Alle drie de eigenschappen zijn omschreven via de !!{derivability} van
-bepaalde sequenten in de sequentenrekening. Om (1)--(3) te bewijzen,
-moeten we daarom nagaan wat zulke !!{derivable}s sequenten semantisch
-betekenen. Eerst definiëren we wanneer een sequent \emph{geldig} is.
-Daarna bewijzen we dat elke !!{derivable}s sequent geldig is. Uit dat
-ene resultaat volgen (1)--(3) als gevolgen.
+Omdat al deze bewijstheoretische eigenschappen via de
+!!{derivability} van bepaalde sequenten in de sequentenrekening zijn
+gedefinieerd, vereist een bewijs van (1)--(3) dat we iets bewijzen over
+de semantische eigenschappen van !!{derivable}s sequenten. We zullen
+eerst definiëren wat het betekent dat een sequent \emph{geldig} is en
+vervolgens aantonen dat elke !!{derivable}s sequent geldig is. (1)--(3)
+volgen dan als corollaria uit dit resultaat.
 \end{explain}
 
 \begin{defn}
 \iftag{FOL}{!!^a{structure}~$\Struct
   M$}{!!^a{valuation}~$\pAssign{v}$} \emph{vervult} een sequent
-$\Gamma \Sequent \Delta$ precies als een van twee dingen gebeurt:
-ofwel $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ voor een $!A \in \Gamma$,
-ofwel $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ voor een $!A \in \Delta$.
+$\Gamma \Sequent \Delta$ dan en slechts dan als ofwel
+$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ voor een $!A \in \Gamma$, ofwel
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ voor een $!A \in \Delta$.
 
-Een sequent is \emph{geldig} precies als elke
+Een sequent is \emph{geldig} dan en slechts dan als elke
 \iftag{FOL}{!!{structure}~$\Struct M$}{!!{valuation}~$\pAssign{v}$}
 hem vervult.
 \end{defn}
@@ -56,25 +57,25 @@ afleidt, dan is $\Theta \Sequent \Xi$ geldig.
 \end{thm}
 
 \begin{proof}
-Laat $\pi$ !!a{derivation} van $\Theta \Sequent \Xi$ zijn. We bewijzen
-de stelling met inductie naar het aantal afleidingsstappen~$n$
-in~$\pi$.
+Laat $\pi$ !!a{derivation} van $\Theta \Sequent \Xi$ zijn. We passen
+inductie toe naar het aantal afleidingsstappen~$n$ in~$\pi$.
 
-In het begingeval is het aantal afleidingsstappen~$0$. Dan bestaat
-$\pi$ alleen uit een beginsequent. Elke beginsequent $!A \Sequent !A$
-is geldig: voor elke \iftag{FOL}{$\Struct M$}{$\pAssign{v}$} geldt ofwel
+Als het aantal afleidingsstappen~$0$ is, bestaat $\pi$ alleen uit een
+beginsequent. Elke beginsequent $!A \Sequent !A$ is klaarblijkelijk
+geldig, want voor elke \iftag{FOL}{$\Struct M$}{$\pAssign{v}$} geldt ofwel
 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ of
 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$.
 
-Neem nu aan dat het aantal afleidingsstappen groter is dan~0. We
-bekijken welk type regel als laatste, dus onderaan, is toegepast. Elke
-!!{derivation} van een premisse daarvan telt minder dan~$n$ stappen.
-De inductiehypothese zegt daarom dat elke premisse geldig is.
+Als het aantal afleidingsstappen groter is dan~0, onderscheiden we
+gevallen naar het type van de onderste afleidingsstap. Volgens de
+inductiehypothese mogen we aannemen dat de premissen van die stap
+geldig zijn, want de !!{derivation} van elke premisse bevat minder dan
+$n$ afleidingsstappen.
 
-We beginnen met de regels met maar één premisse.
+Eerst behandelen we de mogelijke afleidingsstappen met slechts één
+premisse.
 \begin{enumerate}
-\item De laatste afleidingsstap is een verzwakking, dus een stap die
-  een zin toevoegt. Dan is $\Theta
+\item De laatste afleidingsstap is een verzwakking. Dan is $\Theta
   \Sequent \Xi$ ofwel $!A, \Gamma \Sequent \Delta$ (als de laatste
   stap \LeftR{\Weakening} is), ofwel $\Gamma \Sequent \Delta, !A$
   (als die stap \RightR{\Weakening} is), en eindigt de !!{derivation}
@@ -90,25 +91,24 @@ We beginnen met de regels met maar één premisse.
     \RightLabel{\RightR{\Weakening}}
     \UnaryInf$\Gamma \fCenter \Delta, !A$
   \end{prooftree}
-  De inductiehypothese zegt dat $\Gamma \Sequent \Delta$ geldig is.
-  Voor elke
+  Volgens de inductiehypothese is $\Gamma \Sequent \Delta$ geldig, dat
+  wil zeggen: voor elke
   \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$},
   is er ofwel een $!C \in \Gamma$ waarvoor
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, ofwel een $!C \in \Delta$
   waarvoor $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$.
   
-  Bekijk eerst de mogelijkheid aan de linkerkant. Als
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ voor een $!C \in \Gamma$,
-  dan geldt $!C \in \Theta$, want $\Theta = !A, \Gamma$. Er is
-  dus een $!C \in \Theta$ waarvoor
+  Als $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ voor een $!C \in
+  \Gamma$, dan geldt $!C \in \Theta$, want $\Theta = !A,
+  \Gamma$. Er is dus een $!C \in \Theta$ waarvoor
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$. Evenzo geldt: als
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ voor een $!C \in \Delta$, dan
   geldt $!C \in \Xi$ en bovendien
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ voor een $!C \in \Xi$.
-  In beide mogelijkheden is $\Theta \Sequent \Xi$ dus geldig.
-\item De laatste afleidingsstap is \LeftR{\lnot}. De premisse is dan
-  $\Gamma \Sequent \Delta, !A$ en de conclusie $\lnot !A, \Gamma
-  \Sequent \Delta$. De !!{derivation} eindigt dus in
+  Bijgevolg is $\Theta \Sequent \Xi$ geldig.
+\item De laatste afleidingsstap is \LeftR{\lnot}. De premisse van die
+  stap is dan $\Gamma \Sequent \Delta, !A$ en de conclusie is $\lnot
+  !A, \Gamma \Sequent \Delta$. De !!{derivation} eindigt dus in
   \begin{prooftree}
     \AxiomC{}
     \Deduce$\Gamma \fCenter \Delta, !A$
@@ -117,27 +117,24 @@ We beginnen met de regels met maar één premisse.
   \end{prooftree}
   waarbij $\Theta = \lnot !A, \Gamma$ en $\Xi = \Delta$.
 
-  Volgens de inductiehypothese is de premisse $\Gamma \Sequent
-  \Delta, !A$ geldig. Voor elke
-  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} geldt dus een van drie
-  mogelijkheden: (a) $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ voor een
-  $!C \in \Gamma$, (b) $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ voor een
-  $!C \in \Delta$, of (c)
+  Volgens de inductiehypothese is $\Gamma \Sequent \Delta, !A$
+  geldig. Voor elke \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} geldt dus
+  ofwel (a) $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ voor een $!C \in
+  \Gamma$, ofwel (b) $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ voor een
+  $!C \in \Delta$, ofwel (c)
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. We willen aantonen dat ook
   $\Theta \Sequent \Xi$ geldig is. Laat
   \iftag{FOL}{$\Struct{M}$ !!a{structure} zijn}{$\pAssign{v}$
-  !!a{valuation} zijn}. We lopen de drie mogelijkheden langs. Als (a)
-  geldt, is er een $!C \in \Gamma$
+    !!a{valuation} zijn}. Als (a) geldt, is er een $!C \in \Gamma$
   waarvoor $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, en geldt
   $!C \in \Theta$. Als (b) geldt, is er een $!C \in \Delta$ waarvoor
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$, en geldt $!C \in \Xi$. Als ten
   slotte $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, dan
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lnot !A}$. Omdat $\lnot !A \in
   \Theta$, is er een $!C \in \Theta$ waarvoor
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$. In elk van de drie
-  mogelijkheden is $\Theta \Sequent \Xi$ dus geldig.
-\item De laatste afleidingsstap is \RightR{\lnot}. Werk dit geval zelf
-  uit.
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$. Bijgevolg is $\Theta
+  \Sequent \Xi$ geldig.
+\item De laatste afleidingsstap is \RightR{\lnot}: opgave.
 \item De laatste afleidingsstap is \LeftR{\land}. Er zijn twee
   varianten: $!A \land !B$ kan links worden afgeleid uit $!A$ of uit
   $!B$ aan de linkerkant van de premisse. In het eerste geval eindigt
@@ -151,8 +148,7 @@ We beginnen met de regels met maar één premisse.
   en is $\Theta = !A \land !B, \Gamma$, terwijl $\Xi = \Delta$.
   Beschouw \iftag{FOL}{!!a{structure}~$\Struct
     M$}{!!a{valuation}~$\pAssign{v}$}. Volgens de inductiehypothese is
-  $!A, \Gamma \Sequent \Delta$ geldig. Daardoor is er een van drie
-  redenen waarom de premisse geldig is: ofwel (a)
+  $!A, \Gamma \Sequent \Delta$ geldig, zodat ofwel (a)
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$, (b)
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ voor een $!C \in \Gamma$,
   of (c)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ voor een $!C \in
@@ -180,8 +176,7 @@ We beginnen met de regels met maar één premisse.
     \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B$
   \end{prooftree}
   Nu is $\Theta = \Gamma$ en $\Xi = \Delta, !A \lor !B$. Beschouw \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}.
-  Omdat $\Gamma \Sequent \Delta, !A$ geldig is, bekijken we weer drie
-  mogelijkheden. Ofwel (a)
+  Omdat $\Gamma \Sequent \Delta, !A$ geldig is, geldt ofwel (a)
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, (b)
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ voor een $!C \in \Gamma$,
   of (c)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ voor een $!C \in
@@ -202,8 +197,8 @@ We beginnen met de regels met maar één premisse.
     \RightLabel{\RightR{\lif}}
     \UnaryInf$\Gamma \fCenter \Delta, !A \lif !B$
   \end{prooftree}
-  Ook nu zegt de inductiehypothese dat de premisse geldig is. We gaan
-  na waarom daaruit de geldigheid van de conclusie volgt. Laat
+  Ook nu zegt de inductiehypothese dat de premisse geldig is; we willen
+  aantonen dat de conclusie eveneens geldig is. Laat
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} willekeurig zijn. Omdat
   $!A, \Gamma \Sequent \Delta, !B$ geldig is, doet zich ten minste een
   van de volgende gevallen voor: (a)
@@ -211,8 +206,7 @@ We beginnen met de regels met maar één premisse.
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$, (c)
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ voor een~$~!C \in \Gamma$,
   of (d) $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ voor een $!C \in
-  \Delta$. In de gevallen (a) en (b) is de implicatie waar, want dan
-  is de voorzin onwaar of de nazin waar. Er geldt dus
+  \Delta$. In de gevallen (a) en (b) geldt
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$, zodat er een $!C \in
   \Delta, !A \lif !B$ is waarvoor
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$. In geval (c) geldt voor een
@@ -235,9 +229,8 @@ We beginnen met de regels met maar één premisse.
   \end{prooftree}
   We willen aantonen dat de conclusie $\lforall[x][!A(x)], \Gamma
   \Sequent \Delta$ geldig is. Beschouw !!a{structure}~$\Struct M$.
-  Omdat de premisse $!A(t), \Gamma \Sequent \Delta$ geldig is, zijn er
-  drie mogelijkheden. Er geldt ofwel (a) $\Sat/{M}{!A(t)}$, ofwel (b)
-  $\Sat/{M}{!C}$ voor een $!C
+  Omdat de premisse $!A(t), \Gamma \Sequent \Delta$ geldig is, geldt
+  ofwel (a) $\Sat/{M}{!A(t)}$, ofwel (b) $\Sat/{M}{!C}$ voor een $!C
   \in \Gamma$, ofwel (c)~$\Sat{M}{!C}$ voor een $!C \in \Delta$. In
   geval (a) geldt volgens \olref[syn][sem]{prop:quant-terms}: als
   $\Sat{M}{\lforall[x][!A(x)]}$, dan $\Sat{M}{!A(t)}$. Omdat
@@ -245,8 +238,7 @@ We beginnen met de regels met maar één premisse.
   gevallen (b) en (c) vervult $\Struct{M}$ eveneens $\lforall[x][!A(x)],
   \Gamma \Sequent \Delta$. Omdat $\Struct M$ willekeurig was, is
   $\lforall[x][!A(x)], \Gamma \Sequent \Delta$ geldig.
-\item De laatste afleidingsstap is \RightR{\lexists}. Werk dit geval
-  zelf uit.
+\item De laatste afleidingsstap is \RightR{\lexists}: opgave.
 \item De laatste afleidingsstap is \RightR{\lforall}. Dan zijn er
   !!a{formula}~$!A(x)$ en !!a{constant}~$a$ zodanig dat $\pi$ eindigt in
   \begin{prooftree}
@@ -255,9 +247,8 @@ We beginnen met de regels met maar één premisse.
     \RightLabel{\RightR{\lforall}}
     \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!A(x)]$
   \end{prooftree}
-  waarbij aan de eigenvariabelevoorwaarde is voldaan. Die voorwaarde
-  betekent hier dat $a$ niet voorkomt in $!A(x)$, $\Gamma$ of
-  $\Delta$. Volgens de inductiehypothese
+  waarbij aan de eigenvariabelevoorwaarde is voldaan: $a$ komt niet
+  voor in $!A(x)$, $\Gamma$ of $\Delta$. Volgens de inductiehypothese
   is de premisse van de laatste afleidingsstap geldig. We moeten
   aantonen dat ook de conclusie geldig is, dus dat voor elke
   !!{structure}~$\Struct M$ ofwel (a)
@@ -269,10 +260,9 @@ We beginnen met de regels met maar één premisse.
   alle $!C \in \Gamma$ geldt $\Sat{M}{!C}$, en voor alle $!C \in
   \Delta$ geldt $\Sat/{M}{!C}$. We moeten aantonen dat (a) geldt, dus
   $\Sat{M}{\lforall[x][!A(x)]}$. Volgens
-  \olref[syn][ass]{prop:sat-quant} hoeven we daarvoor alleen aan te
-  tonen dat $\Sat{M}{!A(x)}[s]$ voor elke toekenning van objecten aan
-  variabelen~$s$. Laat $s$ dus zo'n willekeurige toekenning zijn. We
-  maken nu de structuur~$\Struct{M'}$ die
+  \olref[syn][ass]{prop:sat-quant} volstaat het aan te tonen dat
+  $\Sat{M}{!A(x)}[s]$ voor alle bedelingen~$s$. Laat $s$ dus een
+  willekeurige bedeling zijn. Beschouw de structuur~$\Struct{M'}$ die
   alleen daarin van~$\Struct{M}$ verschilt dat $\Assign{a}{M'} =
   s(x)$. Volgens \olref[syn][ext]{cor:extensionality-sent} geldt voor
   elke $!C \in \Gamma$ dat $\Sat{M'}{!C}$, omdat $a$ niet in~$\Gamma$
@@ -286,15 +276,13 @@ We beginnen met de regels met maar één premisse.
   $\Sat{M'}{!A(x)}[s]$. Omdat $a$ niet in~$!A(x)$ voorkomt, volgt uit
   \olref[syn][ext]{prop:extensionality} dat
   $\Sat{M}{!A(x)}[s]$. Aangezien $s$ willekeurig was, hebben we bewezen
-  dat $\Sat{M}{!A(x)}[s]$ voor alle zulke toekenningen.
-\item De laatste afleidingsstap is \LeftR{\lexists}. Werk dit geval
-  zelf uit.
+  dat $\Sat{M}{!A(x)}[s]$ voor alle bedelingen.
+\item De laatste afleidingsstap is \LeftR{\lexists}: opgave.
 }{}
 \end{enumerate}
-Nu behandelen we de regels met twee premissen.
+Nu behandelen we de mogelijke afleidingsstappen met twee premissen.
 \begin{enumerate}
-\item De laatste afleidingsstap is een snede: de tussenformule
-  verdwijnt uit de conclusie. Dan eindigt $\pi$ in
+\item De laatste afleidingsstap is een snede. Dan eindigt $\pi$ in
   \begin{prooftree}
     \AxiomC{}
     \Deduce$\Gamma \fCenter \Delta, !A$
@@ -306,7 +294,7 @@ Nu behandelen we de regels met twee premissen.
   Laat \iftag{FOL}{$\Struct{M}$ !!a{structure} zijn}{$\pAssign{v}$
     !!a{valuation} zijn}. Volgens de inductiehypothese zijn de
   premissen geldig, zodat \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}
-  beide premissen vervult. Er zijn twee gevallen: (a)
+  beide premissen vervult. We onderscheiden twee gevallen: (a)
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ en (b)
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. In geval (a) kan
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} de linkerpremisse alleen
@@ -331,13 +319,11 @@ Nu behandelen we de regels met twee premissen.
   Volgens de inductiehypothese is $\Gamma \Sequent
   \Delta, !A$ geldig,
   zodat
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Op dezelfde manier volgt uit
-  de geldigheid van $\Gamma \Sequent \Delta, !B$ dat
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$. Beide conjuncten zijn dus waar,
-  en daarom
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Evenzo is $\Gamma
+  \Sequent \Delta, !B$ geldig, zodat
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$. Dan
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$.
-\item De laatste afleidingsstap is \LeftR{\lor}. Werk dit geval zelf
-  uit.
+\item De laatste afleidingsstap is \LeftR{\lor}: opgave.
 \item De laatste afleidingsstap is \LeftR{\lif}. Dan eindigt $\pi$ in
   \begin{prooftree}
     \AxiomC{}
@@ -354,12 +340,10 @@ Nu behandelen we de regels met twee premissen.
   aantonen dat $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$. Omdat
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} de sequent $\Gamma, \Pi
   \Sequent \Delta, \Lambda$ niet vervult, vervult hij noch $\Gamma
-  \Sequent \Delta$, noch $\Pi \Sequent \Lambda$. De eerste premisse
-  dwingt dan de vereiste waarheid af. Preciezer: omdat $\Gamma
+  \Sequent \Delta$, noch $\Pi \Sequent \Lambda$. Omdat $\Gamma
   \Sequent \Delta, !A$ geldig is, geldt
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. De tweede premisse dwingt de
-  vereiste onwaarheid af: omdat $!B, \Pi \Sequent \Lambda$ geldig is,
-  geldt
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Omdat $!B, \Pi \Sequent
+  \Lambda$ geldig is, geldt
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$. Daaruit volgt
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$, zoals verlangd.
 \end{enumerate}
@@ -367,15 +351,13 @@ Nu behandelen we de regels met twee premissen.
 
 \tagprob{FOL}
 \begin{prob}
-Werk de overgeslagen gevallen in het bewijs van
-\olref[fol][seq][sou]{thm:sequent-soundness} uit.
+Voltooi het bewijs van \olref[fol][seq][sou]{thm:sequent-soundness}.
 \end{prob}
 \tagendprob
 
 \tagprob{notFOL}
 \begin{prob}
-Werk de overgeslagen gevallen in het bewijs van
-\olref[pl][seq][sou]{thm:sequent-soundness} uit.
+Voltooi het bewijs van \olref[pl][seq][sou]{thm:sequent-soundness}.
 \end{prob}
 \tagendprob
 
@@ -390,10 +372,9 @@ Als $\Gamma \Proves !A$, dan $\Gamma \Entails !A$.
 \end{cor}
 
 \begin{proof}
-Als $\Gamma \Proves !A$, dan is er een eindige deelverzameling
-$\Gamma_0 \subseteq \Gamma$ waarvoor !!a{derivation} van
-$\Gamma_0 \Sequent !A$ bestaat. Volgens
-\olref{thm:sequent-soundness} maakt elke
+Als $\Gamma \Proves !A$, dan is er voor een eindige deelverzameling
+$\Gamma_0 \subseteq \Gamma$ !!a{derivation} van $\Gamma_0 \Sequent
+!A$. Volgens \olref{thm:sequent-soundness} maakt elke
 \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
 ofwel een $!B \in \Gamma_0$ onwaar, ofwel $!A$ waar. Als dus
 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, dan ook
@@ -406,8 +387,7 @@ Als $\Gamma$ vervulbaar is, dan is hij consistent.
 \end{cor}
 
 \begin{proof}
-We bewijzen de contrapositie: een inconsistente verzameling is niet
-vervulbaar. Stel dus dat $\Gamma$ niet consistent is.
+We bewijzen de contrapositie. Stel dat $\Gamma$ niet consistent is.
 Dan bestaan er een eindige $\Gamma_0 \subseteq \Gamma$ en
 !!a{derivation} van $\Gamma_0 \Sequent \quad$. Volgens
 \olref{thm:sequent-soundness} is $\Gamma_0 \Sequent \quad$ geldig.

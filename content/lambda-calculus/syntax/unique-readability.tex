@@ -6,95 +6,94 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{lam}{syn}{unq}
-\olsection{Unieke leesbaarheid: elke term heeft precies één opbouw}
+\olfileid[nl]{lam}{syn}{unq}
+\olsection{Unieke leesbaarheid}
 
-Kun je een term op meer dan één manier opbouwen? Nee. Elke lambda-term
-heeft precies één opbouw. Daardoor kun je hem ook maar op één manier
-ontleden. In wat volgt bedoelen we met een \emph{opbouw} de stappen
-waarmee je een term maakt. Zo'n opbouw gebruikt de bouwregels uit
-\olref[trm]{defn:term} één of meer keren.
+Men kan zich afvragen of iedere term op precies één manier kan worden
+gevormd, en dat is inderdaad zo. Voor iedere lambda-term is er maar één
+manier om hem op te bouwen en te ontleden. In wat volgt is een
+\emph{vorming} de procedure waarbij een term wordt opgebouwd door de
+vormingsregels van \olref[trm]{defn:term} één of meer keren toe te passen.
 
 \begin{lem}\ollabel{lem:term-start}
-Het eerste teken van een term is altijd een variabele of een
-openingshaakje.
+Een term begint met een variabele of met een openingshaakje.
 \end{lem}
 
 \begin{proof}
-Alleen wat je met de regels uit \olref[trm]{defn:term} maakt, telt als
-term. Na regel \olref[trm]{defn:term-var} staat er alleen een variabele.
-Na regel \olref[trm]{defn:term-abs} of \olref[trm]{defn:term-app} staat
-vooraan een openingshaakje.
+Iets geldt alleen als term als het volgens \olref[trm]{defn:term} is
+gevormd. Is het het resultaat van \olref[trm]{defn:term-var}, dan moet
+het een variabele zijn. Is het het resultaat van
+\olref[trm]{defn:term-abs} of \olref[trm]{defn:term-app}, dan begint het
+met een openingshaakje.
 \end{proof}
 
 \begin{lem}\ollabel{lem:app-start}
-Maak je een term met de applicatieregel, dan zijn de eerste twee tekens
-óf twee openingshaakjes, óf een openingshaakje en een variabele.
+Het resultaat van een applicatie begint met twee openingshaakjes of met
+een openingshaakje gevolgd door een variabele.
 \end{lem}
 
 \begin{proof}
-Stel dat we met de applicatieregel $M$ maken. Dan heeft de term de vorm $(PQ)$
-en begint hij dus met een openingshaakje. De eerste deelterm $P$ is zelf
-een term. Volgens \olref{lem:term-start} begint die deelterm met een
-openingshaakje of een variabele.
+Als $M$ het resultaat van een applicatie is, heeft deze term de vorm
+$(PQ)$ en begint hij dus met een openingshaakje. Omdat $P$ een term is,
+begint deze volgens \olref{lem:term-start} met een openingshaakje of een
+variabele.
 \end{proof}
 
 \begin{lem}\ollabel{lem:initial}
-Neem een term en knip aan het einde minstens één teken weg. Wat
-overblijft, is nooit zelf een term.
+Geen echt beginstuk van een term is zelf een term.
 \end{lem}
 
 \begin{prob}
-Bewijs \olref[lam][syn][unq]{lem:initial}. Gebruik daarbij inductie over
-de lengte van de termen.
+Bewijs \olref[lam][syn][unq]{lem:initial} met inductie naar de lengte van
+termen.
 \end{prob}
 
 \begin{prop}[Unieke leesbaarheid] \ollabel{prop:unq}
-Elke term heeft precies één opbouw. Anders gezegd: stel dat je met een
-bepaalde reeks bouwstappen de term $M$ maakt. Dan bestaat er geen andere
-reeks bouwstappen die precies deze term maakt.
+Voor iedere term bestaat precies één vorming. Anders gezegd: als een
+vorming een term $M$ vormt, dan is die vorming de enige vorming die deze
+term kan vormen.
 \end{prop}
 
 \begin{proof}
-  We gebruiken inductie over de opbouw van termen. Daarbij nemen we aan
-  dat de kleinere termen in een bouwstap al elk maar één opbouw hebben.
+  Dit bewijzen we met inductie over de vorming van termen.
   \begin{enumerate}
-    \item In het eerste geval heeft $M$ de vorm
-      $x$, waarbij $x$ een variabele is. Abstracties en applicaties
-      beginnen altijd met haakjes. Die twee bouwregels kunnen $M$ dus
-      niet hebben gemaakt. Voor de opbouw van $M$ blijft maar één stap
-      over: \olref[trm]{defn:term}\olref[trm]{defn:term-var}.
-    \item In het tweede geval heeft $M$ de vorm $(\lambd[x][N])$. Hier is $x$ een variabele
-      en $N$ een term. Regel
-      \olref[trm]{defn:term}\olref[trm]{defn:term-var} kan de term niet
-      hebben gemaakt, want dit is niet één losse variabele. Volgens
-      \olref{lem:app-start} is de term ook geen applicatie. De enige
-      mogelijkheid is dus dat $M$ een abstractie met lichaam~$N$ is.
-      Volgens de inductieaanname heeft $N$ zelf maar één opbouw.
-    \item In het derde geval heeft $M$ de vorm $(PQ)$, waarbij $P$ en $Q$ termen zijn.
-      Voor de term staat een openingshaakje. Regel
-      \olref[trm]{defn:term}\olref[trm]{defn:term-var} kan hem dus niet
-      hebben gemaakt. Volgens \olref{lem:term-start} kan $P$ niet met
-      $\lambd$ beginnen. Daarom kan $(PQ)$ geen abstractie zijn. Stel nu
-      dat er nog een applicatie-opbouw voor $M$ was, bijvoorbeeld met
-      de vorm $(P'Q')$. Dan zou $P$ een echt beginstuk van $P'$ zijn,
-      of andersom. Dat is volgens \olref{lem:initial} onmogelijk. De
-      termen $P$ en $Q$ liggen dus vast. Volgens de inductieaanname
-      hebben ook $P$ en $Q$ elk precies één opbouw.
+    \item $M$ heeft de vorm
+      $x$, waarbij $x$ een variabele is. Omdat de resultaten van
+      abstracties en applicaties altijd met haakjes beginnen, kunnen die
+      regels niet zijn gebruikt om $M$ te vormen. De vorming van $M$
+      moet dus bestaan uit één toepassing van
+      \olref[trm]{defn:term}\olref[trm]{defn:term-var}.
+    \item $M$ heeft de vorm $(\lambd[x][N])$, waarbij $x$ een variabele
+      en $N$ een term is. De term kan niet volgens
+      \olref[trm]{defn:term}\olref[trm]{defn:term-var} zijn gevormd,
+      want de term is geen enkele variabele. Volgens
+      \olref{lem:app-start} is hij evenmin het resultaat van een
+      applicatie. De term $M$ kan dus alleen het resultaat zijn van een
+      abstractie met lichaam~$N$. Volgens de inductiehypothese is de
+      vorming van $N$ zelf uniek.
+    \item $M$ heeft de vorm $(PQ)$, waarbij $P$ en $Q$ termen zijn.
+      Omdat de term met een openingshaakje begint, kan hij niet volgens
+      \olref[trm]{defn:term}\olref[trm]{defn:term-var} zijn gevormd.
+      Volgens \olref{lem:term-start} kan $P$ niet met $\lambd$ beginnen;
+      $(PQ)$ kan dus niet het resultaat van een abstractie zijn. Stel nu
+      dat er nog een manier bestond om $M$ door applicatie te vormen,
+      bijvoorbeeld ook in de vorm $(P'Q')$. Dan zou $P$ een echt
+      beginstuk van $P'$ zijn, of omgekeerd. Dit is volgens
+      \olref{lem:initial} onmogelijk. Bijgevolg zijn $P$ en $Q$
+      eenduidig bepaald. Volgens de inductiehypothese zijn ook de
+      vormingen van $P$ en $Q$ uniek.
   \end{enumerate}
 \end{proof}
 
-De propositie hierboven zegt in gewonere woorden het volgende:
+De bovenstaande propositie kan leesbaarder als volgt worden geformuleerd:
 \begin{prop}
-  Een term $M$ heeft precies een van de volgende vormen. Dit zijn de
-  drie mogelijkheden:
+  Een term $M$ kan slechts een van de volgende vormen hebben:
   \begin{enumerate}
-    \item De eerste vorm is $x$. Hier is $x$ de enige variabele die
-      $M$ vastlegt.
-    \item De tweede vorm is $(\lambd[x][N])$. Hier is $x$ een variabele
-      en $N$ een andere term. Beide liggen door $M$ vast.
-    \item De derde vorm is $(PQ)$. Hier zijn $P$ en $Q$ twee termen die
-      door $M$ vastliggen.
+    \item $x$, waarbij $x$ een door $M$ eenduidig bepaalde variabele is.
+    \item $(\lambd[x][N])$, waarbij $x$ een variabele en $N$ een andere
+      term is; beide zijn eenduidig bepaald door $M$.
+    \item $(PQ)$, waarbij $P$ en $Q$ twee door $M$ eenduidig bepaalde
+      termen zijn.
   \end{enumerate}
 \end{prop}
 

@@ -6,99 +6,96 @@
 
 \begin{document}
 
-\olfileid[nl-gewoon]{tur}{und}{rep}
-\olsection{Turingmachines beschrijven met zinnen uit de logica}
+\olfileid[nl]{tur}{und}{rep}
+\olsection{Turingmachines weergeven}
 
 \begin{explain}
-We willen een turingmachine en haar gedrag weergeven met !!a{sentence} uit
-de logica van de eerste orde. Daarvoor maken we eerst een geschikte
-taal. Die taal heeft twee delen. Met !!{predicate}s beschrijven we een
-momentopname van de machine. Andere uitdrukkingen geven een nummer aan
-iedere uitvoeringsstap (ieder ``moment'') en aan iedere plek op de band.
+Om turingmachines en hun gedrag door !!a{sentence} uit de eerste-ordelogica
+weer te geven, moeten we een geschikte taal definiëren. Die taal bestaat
+uit twee delen: !!{predicate}s om configuraties van de machine te
+beschrijven en uitdrukkingen om uitvoeringsstappen (``momenten'') en
+posities op de band te nummeren.
 
-We voeren twee soorten !!{predicate}s in. Beide hebben twee
-argumentplaatsen. Bij iedere toestand~$q$ hoort !!a{predicate}~$\Obj
-Q_q$. Bij ieder bandsymbool~$\sigma$ hoort !!a{predicate}~$\Obj
-S_\sigma$. De eerste soort vertelt ons de toestand van~$M$ en de plek
-van haar bandkop. De tweede soort vertelt ons wat er op de band staat.
+We voeren twee soorten !!{predicate}s in, beide tweeplaatsig: voor
+iedere toestand~$q$ !!a{predicate}~$\Obj Q_q$, en voor ieder
+bandsymbool~$\sigma$ !!a{predicate}~$\Obj S_\sigma$. Met de eerste
+beschrijven we de toestand van~$M$ en de positie van haar bandkop; met
+de tweede beschrijven we de inhoud van de band.
 
-We moeten ook de plek van de bandkop en het aantal uitgevoerde stappen
-kunnen noemen. Daarvoor hebben we getallen nodig. We gebruiken
-!!a{constant}~$\Obj 0$ voor nul. Daarnaast gebruiken we een
-$1$-plaatsige functie~$\prime$. Dat is de opvolgerfunctie: zij telt er
-één bij op. Volgens afspraak schrijven we haar \emph{na} haar argument
-en laten we de haakjes weg.
+Om de posities van de bandkop en het aantal uitgevoerde stappen uit te
+drukken, moeten we getallen kunnen uitdrukken. Daarvoor gebruiken we
+!!a{constant}~$\Obj 0$ en een $1$-plaatsige functie~$\prime$, de
+opvolgerfunctie. Volgens afspraak schrijven we haar \emph{na} haar
+argument en laten we de haakjes weg.
 
-Bij ieder getal $n$ hoort één vaste term~$\num{n}$. Deze term heet het
-\emph{standaardnummer} voor~$n$ en stelt het getal voor in~$\Lang L_M$.
-$\num{0}$ is $\Obj 0$, $\num{1}$ is $\Obj 0'$, $\num{2}$ is $\Obj
-0''$, enzovoort. Precies geldt:
+Voor ieder getal $n$ is er een canonieke term~$\num{n}$, het
+\emph{standaardnummer} voor~$n$, die dat getal in~$\Lang L_M$
+weergeeft. $\num{0}$ is $\Obj 0$, $\num{1}$ is $\Obj 0'$, $\num{2}$
+is $\Obj 0''$, enzovoort. Formeler:
 \begin{align*}
 \num{0} & = \Obj 0 \\
 \num{n+1} &= \num{n}'
 \end{align*}
-De term $\num{0}$, dus $\Obj 0$, heeft twee rollen. Hij benoemt de
-meest linkse plek op de band. Ook benoemt hij het moment vóór de eerste
-stap: de beginconfiguratie. De term $\num{1}$, dus $\Obj 0'$, benoemt
-het vakje rechts van het meest linkse vakje. Ook benoemt hij het moment
-na de eerste stap. Zo gaan we verder.
+De term $\num{0}$, dus $\Obj 0$, benoemt zowel de meest linkse positie
+op de band als het tijdstip vóór de eerste uitvoeringsstap (de
+beginconfiguratie). De term $\num{1}$, dus $\Obj 0'$, benoemt het vakje
+rechts van het meest linkse vakje en het tijdstip na de eerste
+uitvoeringsstap, enzovoort.
 
-We voeren ook !!a{predicate}~$<$ in. Voor plekken op de band betekent
-dit teken ``links van''. Voor uitvoeringsstappen betekent het ``vóór''.
+We voeren ook !!a{predicate}~$<$ in om zowel de ordening van
+bandposities (dan betekent het ``links van'') als die van
+uitvoeringsstappen (dan betekent het ``vóór'') uit te drukken.
 
-Nu ligt de taal vast. We gaan de ``axioma's'' van $!T(M, w)$ opsommen.
-Deze !!{sentence}s beschrijven samen wat~$M$ bij invoer~$w$ doet. Sommige
-!!{sentence}s geven regels voor $\Obj 0$, $\prime$ en $<$. Andere
-!!{sentence}s beschrijven de situatie bij de start. De laatste soort
-!!{sentence}s beschrijft de nieuwe momentopname nadat $M$ een bepaalde
-instructie uitvoert.
+Wanneer de taal vastligt, sommen we de ``axioma's'' van $!T(M, w)$ op,
+dat wil zeggen de !!{sentence}s die samen het gedrag van~$M$ bij
+invoer~$w$ beschrijven. Er zijn !!{sentence}s die voorwaarden opleggen aan
+$\Obj 0$, $\prime$ en $<$, !!{sentence}s die de invoerconfiguratie
+beschrijven, en !!{sentence}s die beschrijven wat de configuratie van $M$
+is nadat zij een bepaalde instructie heeft uitgevoerd.
 \end{explain}
 
 \begin{defn}
   \ollabel{defn:tm-descr}
-Neem een turingmachine $M = \tuple{Q, \Sigma, q_0, \delta}$. De
-taal~$\Lang L_M$ bestaat uit de volgende tekens:
+Gegeven een turingmachine $M = \tuple{Q, \Sigma, q_0, \delta}$ bestaat
+de taal~$\Lang L_M$ uit:
 \begin{enumerate}
-\item Een !!{predicate} $\Obj Q_q(x, y)$ met twee argumentplaatsen hoort
-  bij iedere toestand~$q \in Q$. De formule
-  $\Obj Q_q(\num{m}, \num{n})$ zegt in gewone woorden: ``na $n$
-  stappen bevindt $M$ zich in toestand~$q$ en leest zij het $m$-de
-  vakje.''
-\item Een !!{predicate} $\Obj S_\sigma(x, y)$ met twee argumentplaatsen
-  hoort bij ieder symbool~$\sigma\in \Sigma$. De formule
-  $\Obj S_\sigma(\num{m}, \num{n})$ zegt: ``na $n$ stappen staat op het
+\item Een tweeplaatsig !!{predicate} $\Obj Q_q(x, y)$ voor iedere
+  toestand~$q \in Q$. Intuïtief drukt $\Obj Q_q(\num{m}, \num{n})$ uit:
+  ``na $n$ stappen bevindt $M$ zich in toestand~$q$ en leest zij het
+  $m$-de vakje.''
+\item Een tweeplaatsig !!{predicate} $\Obj S_\sigma(x, y)$ voor ieder
+  symbool~$\sigma\in \Sigma$. Intuïtief drukt
+  $\Obj S_\sigma(\num{m}, \num{n})$ uit: ``na $n$ stappen bevat het
   $m$-de vakje symbool~$\sigma$.''
 \item Een !!{constant} $\Obj 0$
-\item Een !!{function} $\prime$ met één argumentplaats
-\item Een !!{predicate} $<$ met twee argumentplaatsen
+\item Een éénplaatsige !!{function} $\prime$
+\item Een tweeplaatsig !!{predicate} $<$
 \end{enumerate}
 \end{defn}
 
-De volgende !!{sentence}s beschrijven stap voor stap wat turingmachine~$M$
-doet bij invoer $w = \sigma_{i_1}\dots\sigma_{i_k}$:
+De volgende !!{sentence}s beschrijven de werking van turingmachine~$M$ bij
+invoer $w = \sigma_{i_1}\dots\sigma_{i_k}$:
 \begin{enumerate}
-\item Eerst komen axioma's over getallen en~$<$:
+\item Axioma's die getallen en~$<$ beschrijven:
 \begin{enumerate}
-\item !!a{sentence} zegt dat ieder getal kleiner is dan het volgende getal:
+\item !!a{sentence} die zegt dat ieder getal kleiner is dan zijn opvolger:
 \[
 \lforall[x][x < x']
 \]
-\item !!a{sentence} zegt dat $<$ transitief is. Dus als het eerste getal
-  kleiner is dan het tweede en het tweede kleiner dan het derde, dan
-  is het eerste ook kleiner dan het derde:
+\item !!a{sentence} die waarborgt dat $<$ transitief is:
 \[
 \lforall[x][\lforall[y][\lforall[z][
       ((x < y \land y < z) \lif x < z)]]]
 \]
 \end{enumerate}
-\item Daarna komen axioma's over de situatie bij de start:
+\item Axioma's die de invoerconfiguratie beschrijven:
 \begin{enumerate}
-\item Na $0$~stappen is de machine nog niet begonnen. $M$ bevindt zich
-  dan in de begintoestand~$q_0$ en leest vakje~$1$:
+\item Na $0$~stappen---voordat de machine start---bevindt $M$ zich in
+  de begintoestand~$q_0$ en leest zij vakje~$1$:
 \[
 \Obj Q_{q_0}(\num{1}, \num{0})
 \]
-\item Op de eerste $k+1$ vakjes staan de symbolen $\TMendtape$,
+\item De eerste $k+1$ vakjes bevatten de symbolen $\TMendtape$,
   $\sigma_{i_1}$, \dots, $\sigma_{i_k}$:
 \[
 \Obj S_\TMendtape(\num{0}, \num{0}) \land
@@ -106,42 +103,41 @@ doet bij invoer $w = \sigma_{i_1}\dots\sigma_{i_k}$:
 \dots \land
 \Obj S_{\sigma_{i_k}}(\num{k}, \num{0})
 \]
-\item Alle andere vakjes op de band zijn leeg:
+\item Voor het overige is de band leeg:
 \[
 \lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{0}))]
 \]
 \end{enumerate}
-\item Ten slotte komen axioma's over iedere stap van de ene
-  momentopname naar de volgende:
+\item Axioma's die de overgang van een configuratie naar de volgende
+  beschrijven:
 
-Voor deze axioma's gebruiken we $!A(x, y)$. Dit is de conjunctie, dus
-de en-combinatie, van alle !!{sentence}s van de vorm
+Laat voor het volgende $!A(x, y)$ de conjunctie zijn van alle
+!!{sentence}s van de vorm
 \[
 \lforall[z][
   (((z < x \lor x < z) \land \Obj S_\sigma(z, y))
   \lif \Obj S_\sigma(z, y'))]
 \]
-waarbij $\sigma \in \Sigma$. Met $!A(\num{m},\num{n})$ zeggen we:
-``behalve op vakje~$m$ ziet de band er na $n+1$ stappen hetzelfde uit
-als na $n$ stappen.''
+waarbij $\sigma \in \Sigma$. We gebruiken $!A(\num{m},\num{n})$ om
+uit te drukken: ``afgezien van vakje~$m$ is de band na $n+1$ stappen
+dezelfde als na $n$ stappen.''
 \begin{enumerate}
-\item \ollabel{rep-right} Bij iedere instructie $\delta(q_i, \sigma) =
-  \tuple{q_j, \sigma', \TMright}$ hoort de volgende !!{sentence}:
+\item \ollabel{rep-right} Voor iedere instructie $\delta(q_i, \sigma) =
+  \tuple{q_j, \sigma', \TMright}$ de !!{sentence}:
 \begin{align*}
 & \lforall[x][\lforall[y][(
    (\Obj Q_{q_i}(x, y) \land \Obj S_{\sigma}(x, y)) \lif {}]] \\
 &\qquad   (\Obj Q_{q_j}(x', y') \land \Obj S_{\sigma'}(x, y') \land
 !A(x, y)))
 \end{align*}
-Deze zin beschrijft een stap naar rechts. Na~$y$ stappen bevindt de
-machine zich in toestand~$q_i$. Zij leest vakje~$x$, waarop
-symbool~$\sigma$ staat. Na $y+1$ stappen leest zij vakje~$x+1$ en
-bevindt zij zich in toestand~$q_j$. Op vakje~$x$ staat nu~$\sigma'$.
-Ieder ander vakje dan~$x$ bevat nog hetzelfde symbool als na~$y$
-stappen.
+Dit zegt dat als de machine na~$y$ stappen in toestand~$q_i$ verkeert
+en vakje~$x$ leest, dat symbool~$\sigma$ bevat, zij na $y+1$ stappen
+vakje~$x+1$ leest en in toestand~$q_j$ verkeert, vakje~$x$ nu
+$\sigma'$ bevat, en ieder ander vakje dan~$x$ hetzelfde symbool bevat
+als na~$y$ stappen.
 
-\item \ollabel{rep-left} Bij iedere instructie $\delta(q_i, \sigma) =
-  \tuple{q_j, \sigma', \TMleft}$ hoort de volgende !!{sentence}:
+\item \ollabel{rep-left} Voor iedere instructie $\delta(q_i, \sigma) =
+  \tuple{q_j, \sigma', \TMleft}$ de !!{sentence}:
 \begin{align*}
 & \lforall[x][\lforall[y][
     ((\Obj Q_{q_i}(x', y) \land \Obj S_{\sigma}(x', y)) \lif {}]]\\
@@ -152,22 +148,23 @@ stappen.
 & \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0},
   y') \land !A(\num{0}, y)))
 \end{align*}
-Hier beginnen we niet met ``als de machine vakje~$x$ leest \dots''.
-We beginnen met ``als de machine vakje $x+1$ leest \dots''. Na een stap
-naar links leest zij vakje~$x$. Zij schrijft echter op vakje~$x+1$.
-Deze formulering is nodig omdat onze taal geen aftrekking en geen
-voorgangerfunctie heeft.
+Sta even stil bij de werking hiervan. We beginnen nu niet met ``als zij
+vakje~$x$ leest \dots'', maar met ``als zij vakje $x+1$ leest \dots''.
+Een beweging naar links betekent dat de machine in de volgende stap
+vakje~$x$ leest. Zij schrijft echter op vakje~$x+1$. We formuleren het
+zo omdat we geen aftrekking of voorgangerfunctie hebben.
 
-Getallen van de vorm $x+1$ zijn $1$, $2$, \dots. Deze formule behandelt
-dus nog niet wat er bij vakje~$0$ gebeurt. De machine kan daar niet
-naar links en blijft daarom staan. De tweede conjunctie behandelt dat
-geval. Na $y$ stappen leest de machine vakje~$0$ in toestand $q_i$.
-Op vakje~$0$ staat symbool~$\sigma$. Na $y+1$ stappen leest zij nog
-steeds vakje~$0$, maar nu in toestand~$q_j$. Op vakje~$0$ staat dan
-$\sigma'$. Alle andere vakjes dan vakje~$0$ bevatten nog dezelfde
-symbolen als na $y$~stappen.
-\item \ollabel{rep-stay} Bij iedere instructie $\delta(q_i, \sigma) =
-  \tuple{q_j, \sigma', \TMstay}$ hoort de volgende !!{sentence}:
+Merk op dat getallen van de vorm $x+1$ gelijk zijn aan $1$, $2$,
+\dots. Dit omvat dus niet het geval waarin de machine vakje~$0$ leest
+en naar links moet bewegen. Dat kan uiteraard niet; zij blijft staan.
+Dit bijzondere geval wordt door de tweede conjunctie behandeld. Die
+zegt dat als de machine na $y$ stappen vakje~$0$ in toestand $q_i$
+leest en vakje~$0$ symbool~$\sigma$ bevat, zij na $y+1$ stappen nog
+steeds vakje~$0$ leest en nu in toestand~$q_j$ verkeert, het symbool op
+vakje~$0$ gelijk is aan $\sigma'$, en de andere vakjes dan vakje~$0$
+dezelfde symbolen bevatten als na $y$~stappen.
+\item \ollabel{rep-stay} Voor iedere instructie $\delta(q_i, \sigma) =
+  \tuple{q_j, \sigma', \TMstay}$ de !!{sentence}:
 \begin{align*}
 & \lforall[x][\lforall[y][(
    (\Obj Q_{q_i}(x, y) \land \Obj S_{\sigma}(x, y)) \lif {}]] \\
@@ -177,25 +174,24 @@ symbolen als na $y$~stappen.
 \end{enumerate}
 \end{enumerate}
 Laat $!T(M, w)$ de conjunctie zijn van alle bovenstaande !!{sentence}s
-voor turingmachine~$M$ en invoer~$w$. Deze ene grote en-combinatie legt
-dus de hele berekening vast.
+voor turingmachine~$M$ en invoer~$w$.
 
-We hebben nog !!a{sentence} nodig die zegt dat~$M$ uiteindelijk stopt. Die
-zin moet zeggen: ``na een zeker aantal stappen is de transitiefunctie
-ongedefinieerd.'' Laat $X$~bestaan uit alle paren
+Om uit te drukken dat~$M$ uiteindelijk stopt, hebben we !!a{sentence} nodig
+die zegt: ``na een zeker aantal stappen is de transitiefunctie
+ongedefinieerd.'' Laat $X$~de verzameling zijn van alle paren
 $\tuple{q, \sigma}$ waarvoor~$\delta(q, \sigma)$ ongedefinieerd is.
-Laat $!E(M, w)$ nu de volgende !!{sentence} zijn:
+Laat $!E(M, w)$ dan de volgende !!{sentence} zijn:
 \[
 \lexists[x][\lexists[y][(\bigvee_{\tuple{q, \sigma} \in
       X}(\Obj Q_q(x, y) \land \Obj S_\sigma(x, y)))]]
 \]
 
-Werken we met een turingmachine die een aangewezen stoptoestand~$h$
-heeft, dan is het eenvoudiger. De !!{sentence}~$!E(M, w)$
+Als we een turingmachine met een aangewezen stoptoestand~$h$ gebruiken,
+is het nog eenvoudiger. Dan drukt de !!{sentence}~$!E(M, w)$
 \[
 \lexists[x][\lexists[y][\Obj Q_h(x, y)]]
 \]
-zegt dan dat de machine uiteindelijk stopt.
+uit dat de machine uiteindelijk stopt.
 
 \begin{prop}
 \ollabel{prop:mlessk}
