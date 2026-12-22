@@ -8,7 +8,7 @@ Dezelfde inhoud is er ook [in gewone mensentaal](https://github.com/KokunoYumeto
 
 ## Wat staat erin
 
-318 paragrafen, 651 bladzijden: verzamelingen, functies en relaties, propositielogica, logica van de eerste orde, modeltheorie, berekenbaarheid, turingmachines, onvolledigheid en logica van de tweede orde.
+318 paragrafen, 650 bladzijden: verzamelingen, functies en relaties, propositielogica, logica van de eerste orde, modeltheorie, berekenbaarheid, turingmachines, onvolledigheid en logica van de tweede orde.
 
 Nog niet vertaald: de lambda-calculus, bewijzen en inductie, geschiedenis, alfabetten om op te zoeken, meerwaardige logica, modale logica, toepassingen van modale logica, intuïtionistische logica, als-danzinnen over wat niet zo is (counterfactuals), verzamelingenleer met axioma’s en bewijstheorie. Die delen staan wel in het [Engels](https://builds.openlogicproject.org/) en in [zeventien andere vertalingen](https://kokunoyumeto.github.io/OpenLogic-translations/).
 
