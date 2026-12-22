@@ -14,7 +14,7 @@ In de delen die er al zijn, is niets weggelaten: alle definities, stellingen, be
 
 ## Wat staat erin
 
-366 paragrafen, 804 bladzijden: verzamelingen, functies en relaties, propositielogica, logica van de eerste orde, modeltheorie, berekenbaarheid, turingmachines, onvolledigheid, logica van de tweede orde, de lambda-calculus, bewijzen en inductie, geschiedenis en alfabetten om op te zoeken.
+366 paragrafen, 803 bladzijden: verzamelingen, functies en relaties, propositielogica, logica van de eerste orde, modeltheorie, berekenbaarheid, turingmachines, onvolledigheid, logica van de tweede orde, de lambda-calculus, bewijzen en inductie, geschiedenis en alfabetten om op te zoeken.
 
 Nog niet vertaald: meerwaardige logica, modale logica, toepassingen van modale logica, intuïtionistische logica, als-danzinnen over wat niet zo is (counterfactuals), verzamelingenleer met axioma’s en bewijstheorie. Die delen staan wel in het [Engels](https://builds.openlogicproject.org/) en in [zeventien andere vertalingen](https://kokunoyumeto.github.io/OpenLogic-translations/).
 
