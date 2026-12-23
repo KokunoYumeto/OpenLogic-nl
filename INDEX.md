@@ -19,6 +19,7 @@ Een eerste leerboek over metalogica: verzamelingen, functies en relaties, de log
 
 - [Voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/slc-screen-nl-gewoon.pdf)
 - [Om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/slc-print-nl-gewoon.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/slc-nl-gewoon.epub)
 - [In wetenschappelijk Nederlands (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/slc-screen-nl.pdf)
 - [GitHub](https://github.com/KokunoYumeto/OpenLogic-nl/tree/main/textbooks/sets-logic-computation/)
 
@@ -28,6 +29,7 @@ Een leerboek over de onvolledigheidsstellingen van Gödel en over berekenbaarhei
 
 - [Voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/ic-screen-nl-gewoon.pdf)
 - [Om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/ic-print-nl-gewoon.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/ic-nl-gewoon.epub)
 - [In wetenschappelijk Nederlands (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/ic-screen-nl.pdf)
 - [GitHub](https://github.com/KokunoYumeto/OpenLogic-nl/tree/main/textbooks/incompleteness-computability/)
 
@@ -37,6 +39,7 @@ Een leerboek dat begint bij verzamelingen en de logica van de eerste orde, met d
 
 - [Voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/il-screen-nl-gewoon.pdf)
 - [Om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/il-print-nl-gewoon.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/il-nl-gewoon.epub)
 - [In wetenschappelijk Nederlands (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/il-screen-nl.pdf)
 - [GitHub](https://github.com/KokunoYumeto/OpenLogic-nl/tree/main/textbooks/intermediate-logic/)
 
@@ -46,6 +49,7 @@ Een leerboek dat de verzamelingenleer stap voor stap uit haar axioma's opbouwt, 
 
 - [Voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/settheory-screen-nl-gewoon.pdf)
 - [Om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/settheory-print-nl-gewoon.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/settheory-nl-gewoon.epub)
 - [In wetenschappelijk Nederlands (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/settheory-screen-nl.pdf)
 - [GitHub](https://github.com/KokunoYumeto/OpenLogic-nl/tree/main/textbooks/set-theory/)
 
@@ -55,6 +59,7 @@ Een leerboek over modale logica, de logica van wat moet en wat kan: modellen met
 
 - [Voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/bd-screen-nl-gewoon.pdf)
 - [Om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/bd-print-nl-gewoon.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/bd-nl-gewoon.epub)
 - [In wetenschappelijk Nederlands (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/bd-screen-nl.pdf)
 - [GitHub](https://github.com/KokunoYumeto/OpenLogic-nl/tree/main/textbooks/boxes-and-diamonds/)
 
@@ -64,6 +69,7 @@ Een leerboek over logica's die van de klassieke afwijken of haar uitbreiden: mee
 
 - [Voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/wi-screen-nl-gewoon.pdf)
 - [Om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/wi-print-nl-gewoon.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/wi-nl-gewoon.epub)
 - [In wetenschappelijk Nederlands (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/wi-screen-nl.pdf)
 - [GitHub](https://github.com/KokunoYumeto/OpenLogic-nl/tree/main/textbooks/what-if/)
 
@@ -73,5 +79,6 @@ Een leerboek over bewijstheorie: de sequentencalculus en snede-eliminatie, natuu
 
 - [Voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/spt-screen-nl-gewoon.pdf)
 - [Om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/spt-print-nl-gewoon.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/spt-nl-gewoon.epub)
 - [In wetenschappelijk Nederlands (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/spt-screen-nl.pdf)
 - [GitHub](https://github.com/KokunoYumeto/OpenLogic-nl/tree/main/textbooks/sequents-proofs-types/)
