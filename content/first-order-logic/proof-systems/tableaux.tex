@@ -31,23 +31,26 @@ toegevoegde !!{signed formula}s de uiteinden van de nieuwe takken.
 
 Wanneer een regel op een samengestelde !!{signed formula} wordt
 toegepast, worden !!{signed formula}s toegevoegd die onmiddellijke
-sub-!!{formula}s zijn. Voor elk van beide tekens is er een regel. De
+sub-!!{formula}s zijn\iftag{FOL}{ (of, bij de kwantoren,
+substitutie-instanties daarvan)}{}. De regels komen in paren: voor elk van
+beide tekens is er een regel. De
 regel $\TRule{\True}{\land}$ wordt bijvoorbeeld toegepast op
 $\sFmla{\True}{!A \land !B}$. Daarmee mogen beide !!{signed formula}s
 $\sFmla{\True}{!A}$ en~$\sFmla{\True}{!B}$ worden toegevoegd aan het
 uiteinde van elke tak die $\sFmla{\True}{!A \land !B}$ bevat. Met de
-regel $\TRule{\False}{!A \land !B}$ mag een tak worden gesplitst door
+regel $\TRule{\False}{\land}$ mag een tak worden gesplitst door
 $\sFmla{\False}{!A}$ en $\sFmla{\False}{!B}$ naast elkaar toe te
 voegen. !!^a{tableau} is gesloten als elk van zijn takken een bij
 elkaar horend paar !!{signed formula}s $\sFmla{\True}{!A}$ en
-$\sFmla{\False}{!A}$ bevat.
+$\sFmla{\False}{!A}$\iftag{prvTrue}{, of $\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{, of
+$\sFmla{\True}{\lfalse}$}{} bevat.
 
 De op !!{tableau}s gebaseerde relatie $\Proves$ wordt als volgt
 gedefinieerd: $\Gamma \Proves !A$ dan en slechts dan als er een eindige
 verzameling~$\Gamma_0 = \{!B_1, \dots, !B_n\} \subseteq \Gamma$ bestaat
 waarvoor er een gesloten !!{tableau} is met de aannamen
 \[
-\{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} 
+\{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
 \]
 Het volgende gesloten !!{tableau} laat bijvoorbeeld zien dat $\Proves
 (!A \land !B) \lif !A$:
@@ -55,8 +58,8 @@ Het volgende gesloten !!{tableau} laat bijvoorbeeld zien dat $\Proves
   [\sFmla{\False}{(\formula{A} \land \formula{B}) \lif \formula{A}}, just = \TAss
     [\sFmla{\True}{\formula{A} \land \formula{B}}, just = {\TRule{\False}{\lif}[1]}
       [\sFmla{\False}{\formula{A}}, just = {\TRule{\False}{\lif}[1]}
-        [\sFmla{\True}{\formula{A}}, just = {\TRule{\True}{\lif}[2]}
-          [\sFmla{\True}{\formula{B}}, just = {\TRule{\True}{\lif}[2]}, close]
+        [\sFmla{\True}{\formula{A}}, just = {\TRule{\True}{\land}[2]}
+          [\sFmla{\True}{\formula{B}}, just = {\TRule{\True}{\land}[2]}, close]
         ]
       ]
     ]
@@ -79,11 +82,11 @@ systematische aard lenen !!{tableau}s zich ook voor implementatie op
 een computer. !!^a{tableau} is echter vaak moeilijk te lezen en het
 verband met bewijzen is soms moeilijk te doorzien. De benadering is
 bovendien tamelijk algemeen: voor veel verschillende logica's bestaan
-!!{tableau}systemen. Met !!{tableau}s kunnen ook !!{structure}s worden
-gevonden die gegeven (verzamelingen) !!{sentence}s vervullen. Als de
+!!{tableau}systemen. Met !!{tableau}s kunnen ook
+\iftag{FOL}{!!{structure}s}{!!{valuation}s} worden gevonden die gegeven (verzamelingen) !!{sentence}s vervullen. Als de
 verzameling vervulbaar is, heeft zij geen gesloten !!{tableau}; elk
 !!{tableau} heeft dan dus een open tak. Uit een open tak kan de
-vervullende !!{structure} worden ``afgelezen'', mits op die tak elke
+vervullende \iftag{FOL}{!!{structure}}{!!{valuation}} worden ``afgelezen'', mits op die tak elke
 toepasbare regel is toegepast. Er bestaat ook een zeer nauw verband
 met de sequentencalculus: in wezen is een gesloten !!{tableau} een
 samengeperste !!{derivation} in de sequentencalculus, ondersteboven

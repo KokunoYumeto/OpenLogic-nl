@@ -23,14 +23,18 @@ bewijs van de volledigheidsstelling.
 
 \begin{proof}
 Er zijn eindige verzamelingen $\Gamma_0 = \{!B_1, \dots, !B_n\}$ en
-$\Gamma_1 =\{!C_1, \dots, !C_n\} \subseteq \Gamma$ zodat
+$\Gamma_1
+  =\{!C_1, \dots, !C_m\} \subseteq \Gamma$ zodat
   \begin{align*}
     \{\sFmla{\False}{!A}, &
     \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} \\
     \{\sFmla{\True}{!A}, &
     \sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_m}\}
   \end{align*}
-  gesloten !!{tableau}s hebben. Door de regel \Cut{} op $!A$ toe te
+  gesloten !!{tableau}s hebben. \iftag{FOL}{Net als in het bewijs van
+  \olref[ptn]{prop:transitivity} mogen we aannemen dat geen enkel
+  !!{constant} dat in een ervan als eigenvariabele wordt gebruikt, in de
+  aannamen van het andere voorkomt.}{} Door de regel \Cut{} op $!A$ toe te
   passen, kunnen we deze combineren tot één gesloten !!{tableau} dat
   bewijst dat $\Gamma_0 \cup \Gamma_1$ inconsistent is. Omdat
   $\Gamma_0 \subseteq \Gamma$ en $\Gamma_1 \subseteq \Gamma$, geldt
@@ -57,22 +61,14 @@ omzetten in een gesloten !!{tableau} voor
 \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}.
 \]
 
-Omgekeerd kunnen we een gesloten !!{tableau} voor de laatste
-verzameling omzetten in een gesloten !!{tableau} voor de eerste.
-Daarvoor verwijderen we elke formule die ontstaat door
-\TRule{\True}{\lnot} toe te passen op de eerste aanname
-$\sFmla{\True}{\lnot !A}$, evenals die aanname zelf, en voegen we de
-aanname $\sFmla{\False}{!A}$ toe. Als een tak eerder gesloten was
-omdat hij de conclusie bevatte van \TRule{\True}{\lnot} toegepast op
-$\sFmla{\True}{\lnot !A}$, namelijk $\sFmla{\False}{!A}$, dan is de
-overeenkomstige tak in het nieuwe !!{tableau} eveneens gesloten. Als
-een tak in het oude tableau gesloten was omdat hij zowel de aanname
-$\sFmla{\True}{\lnot !A}$ als $\sFmla{\False}{\lnot !A}$ bevatte,
-kunnen we er een gesloten tak van maken door
-$\TRule{\False}{\lnot}$ toe te passen op
-$\sFmla{\False}{\lnot !A}$ en zo $\sFmla{\True}{!A}$ te verkrijgen.
-Dit sluit de tak, omdat we $\sFmla{\False}{!A}$ als aanname hebben
-toegevoegd.
+Stel omgekeerd dat er een gesloten !!{tableau} voor de laatste
+verzameling is. Begin met de aannamen van de eerste en pas de regel \Cut{}
+toe op~$\lnot !A$. Op de tak met $\sFmla{\True}{\lnot !A}$ zijn alle
+aannamen van het gesloten !!{tableau} beschikbaar. We kunnen daar dus het
+deel ervan onder zijn aannamen toevoegen, en elke tak sluit. Pas op de tak
+met $\sFmla{\False}{\lnot !A}$ de regel $\TRule{\False}{\lnot}$ toe om
+$\sFmla{\True}{!A}$ te verkrijgen. Deze tak is gesloten, omdat
+$\sFmla{\False}{!A}$ een van de aannamen is.
 \end{proof}
 
 \begin{prob}
@@ -93,10 +89,10 @@ $\Gamma \cup \{!A\}$ inconsistent is.
   \]
   een gesloten tableau heeft. Vervang de aanname
   \sFmla{\False}{!A} door \sFmla{\True}{\lnot !A} en voeg na de
-  aannamen de conclusie toe van \TRule{\True}{\lnot}, toegepast op \sFmla{\False}{!A}. Elke !!{sentence} in het !!{tableau} die in het
+  aannamen de conclusie toe van \TRule{\True}{\lnot}, toegepast op \sFmla{\True}{\lnot !A}. Elke !!{sentence} in het !!{tableau} die in het
   oude !!{tableau} met een verwijzing naar regel~$1$ werd
   gerechtvaardigd, wordt nu gerechtvaardigd met een verwijzing naar
-  regel~$n+1$. Als het oude !!{tableau} gesloten was, is het nieuwe dat
+  regel~$n+2$. Als het oude !!{tableau} gesloten was, is het nieuwe dat
   dus ook. Dit bewijst dat $\Gamma$ inconsistent is, want alle aannamen
   behoren tot~$\Gamma$.
 \end{proof}
@@ -123,34 +119,23 @@ $\Gamma \cup \{!A\}$ inconsistent is.
   \Cut{} toe. Hierdoor ontstaan twee takken: de ene begint met
   $\sFmla{\True}{!A}$ en de andere met $\sFmla{\False}{!A}$.  
   
+  \iftag{FOL}{Net als in het bewijs van \olref[ptn]{prop:transitivity} mogen
+  we aannemen dat geen enkel !!{constant} dat in een van de twee gegeven
+  !!{tableau}s als eigenvariabele wordt gebruikt, in de aannamen van het
+  andere voorkomt.}{}
   Voeg aan de linkerkant het deel van het eerste !!{tableau} onder de
   aannamen toe. Elke regeltoepassing blijft hier correct, omdat elke
   aanname van het eerste !!{tableau}, waaronder
   $\sFmla{\True}{!A}$, beschikbaar is. Elke tak onder
   $\sFmla{\True}{!A}$ sluit dus. 
   
-  Voeg aan de rechterkant het deel van het tweede !!{tableau} onder
-  zijn aanname toe, maar verwijder de resultaten van alle toepassingen
-  van~$\TRule{\True}{\lnot}$ op $\sFmla{\True}{\lnot !A}$. De conclusie
-  van $\TRule{\True}{\lnot}$ op $\sFmla{\True}{\lnot !A}$ is
-  $\sFmla{\False}{!A}$. Deze is toch beschikbaar, want zij is de
-  conclusie van de regel \Cut{} aan de rechterkant van het
-  gecombineerde !!{tableau}.
 
-  Als een tak in het tweede tableau gesloten was omdat hij zowel de
-  aanname $\sFmla{\True}{\lnot !A}$ (die in het gecombineerde
-  !!{tableau} niet langer als aanname voorkomt) als
-  $\sFmla{\False}{\lnot !A}$ bevatte, kunnen we
-  $\TRule{\False}{\lnot}$ toepassen op
-  $\sFmla{\False}{\lnot !A}$ en zo $\sFmla{\True}{!A}$ verkrijgen. De
-  overeenkomstige tak in het gecombineerde !!{tableau} sluit nu ook,
-  want hij bevat de rechterconclusie van de regel \Cut{}, namelijk
-  $\sFmla{\False}{!A}$. Als een tak in het tweede !!{tableau} om een
-  andere reden sloot, sluit de overeenkomstige tak in het gecombineerde
-  !!{tableau} eveneens. Elke !!{signed formula} behalve
-  $\sFmla{\True}{\lnot !A}$ die op de tak in het oude, tweede
-  !!{tableau} voorkomt, komt namelijk ook voor op de overeenkomstige tak
-  in het gecombineerde !!{tableau}.
+Pas aan de rechterkant de regel \Cut{} nogmaals toe, nu op~$\lnot
+  !A$. Op de tak met $\sFmla{\True}{\lnot !A}$ zijn alle aannamen van het
+  tweede !!{tableau} beschikbaar. We kunnen daar dus het deel ervan onder
+  zijn aannamen toevoegen, en elke tak sluit. Pas op de tak met
+  $\sFmla{\False}{\lnot !A}$ de regel $\TRule{\False}{\lnot}$ toe om
+  $\sFmla{\True}{!A}$ te verkrijgen. Deze tak is gesloten, omdat hij
+  ook~$\sFmla{\False}{!A}$ bevat.
   \end{proof}
-
 \end{document}

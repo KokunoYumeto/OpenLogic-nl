@@ -81,7 +81,9 @@ moeten dan de volgende twee bovenste sequenten ontstaan:
 \AxiomC{}
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
-\BinaryInf$ \lnot !A \lor !B, !A \fCenter !B $ \RightLabel{\RightR{\Exchange}} \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\BinaryInf$ \lnot !A \lor !B, !A \fCenter !B $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
 \end{prooftree}
@@ -89,7 +91,17 @@ Bedenk dat we van onder naar boven naar beginsequenten toewerken. En
 zo te zien zijn we er al bijna! In de rechtertak zijn nog maar één verzwakking
 en één verwisseling nodig om een beginsequent te bereiken:
 \begin{prooftree}
-\AxiomC{} \UnaryInf$\lnot !A, !A \fCenter !B$ \Axiom$!B \fCenter !B$ \RightLabel{\LeftR{\Weakening}} \UnaryInf$!A, !B \fCenter !B$ \RightLabel{\LeftR{\Exchange}} \UnaryInf$!B, !A \fCenter !B$ \RightLabel{\LeftR{\lor}} \BinaryInf$\lnot !A \lor !B, !A \fCenter !B $ \RightLabel{\RightR{\Exchange}} \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\AxiomC{}
+\UnaryInf$\lnot !A, !A \fCenter !B$
+\Axiom$!B \fCenter !B$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!A, !B \fCenter !B$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!B, !A \fCenter !B$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
 \end{prooftree}
@@ -98,7 +110,19 @@ In de linkertak is het enige logische connectief dat in een !!{sentence} voorkom
 $\lnot$-teken in de !!{sentence}s van het antecedent. We hebben hier
 dus een toepassing van de regel \LeftR{\lnot} nodig.
 \begin{prooftree}
-\AxiomC{} \UnaryInf$ !A \fCenter !B, !A$ \RightLabel{\LeftR{\lnot}} \UnaryInf$\lnot !A, !A \fCenter !B$ \Axiom$!B \fCenter !B$ \RightLabel{\LeftR{\Weakening}} \UnaryInf$!A, !B \fCenter !B$ \RightLabel{\LeftR{\Exchange}} \UnaryInf$!B, !A \fCenter !B$ \RightLabel{\LeftR{\lor}} \BinaryInf$\lnot !A \lor !B, !A \fCenter !B $ \RightLabel{\RightR{\Exchange}} \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\AxiomC{}
+\UnaryInf$ !A \fCenter !B, !A$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A, !A \fCenter !B$
+\Axiom$!B \fCenter !B$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!A, !B \fCenter !B$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!B, !A \fCenter !B$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
 \end{prooftree}
@@ -118,7 +142,9 @@ om ook de linkertak met een beginsequent af te sluiten.
 \RightLabel{\LeftR{\Exchange}}
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
-\BinaryInf$\lnot !A \lor !B, !A \fCenter !B $ \RightLabel{\RightR{\Exchange}} \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
 \end{prooftree}
@@ -147,7 +173,9 @@ even uitstellen:
 \end{prooftree}
 Nu kunnen we kiezen tussen de regels \LeftR{\land} en
 \LeftR{\lor}. Laten we eerst nagaan wat er gebeurt als we
-\LeftR{\land} toepassen. Als bovenste sequent kunnen we dan $!A, \lnot !A \lor !B \Sequent \quad$ of $!B, \lnot !A \lor !B \Sequent \quad$ kiezen. De !!{derivation} is symmetrisch ten
+\LeftR{\land} toepassen. Als bovenste sequent kunnen we dan $!A,
+\lnot !A \lor \lnot !B \Sequent \quad$ of $!B, \lnot !A
+\lor \lnot !B \Sequent \quad$ kiezen. De !!{derivation} is symmetrisch ten
 opzichte van $!A$ en $!B$, dus kiezen we de eerste mogelijkheid:
 \begin{prooftree}
 \AxiomC{}
@@ -313,6 +341,7 @@ Geef !!{derivation}s van de volgende sequenten:
 \item $(!A \lif !B) \lif !A \Sequent !A$.
 \item $\Sequent (!A \lif !B) \lor (!B \lif !C)$.
 \end{enumerate}
-(Bij elk van deze opgaven is de regel $\RightR{\Contraction}$ nodig.)
+(Behalve bij de eerste, de tweede en de vierde opgave is steeds de
+contractieregel nodig.)
 \end{prob}
 \end{document}

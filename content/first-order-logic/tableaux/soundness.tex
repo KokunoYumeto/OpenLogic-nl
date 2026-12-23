@@ -34,8 +34,9 @@ Omdat al deze bewijstheoretische eigenschappen met behulp van een of
 ander gesloten !!{tableau} zijn gedefinieerd, moeten we voor het
 bewijs van (1)--(3) hierboven iets bewijzen over de semantische
 eigenschappen van gesloten !!{tableau}s. We definiëren eerst wat het
-betekent dat !!a{signed formula} in een structuur wordt vervuld. Daarna
-tonen we aan dat geen enkele structuur alle aannamen van een gesloten
+betekent dat !!a{signed formula} in
+\iftag{FOL}{!!a{structure}}{!!a{valuation}} wordt vervuld. Daarna tonen we
+aan dat geen enkele \iftag{FOL}{!!{structure}}{!!{valuation}} alle aannamen van een gesloten
 !!{tableau} vervult. (1)--(3) zijn dan gevolgen van dit
 resultaat.
 \end{explain}
@@ -70,9 +71,11 @@ vervulbaar !!{tableau} op. Daarmee is de stelling bewezen: elk gesloten
 !!{tableau} dat uitsluitend uit aannamen uit~$\Gamma$ bestaat. Als
 $\Gamma$ dus vervulbaar was, zou elk !!{tableau} ervoor vervulbaar
 zijn. Een gesloten !!{tableau} is echter duidelijk niet vervulbaar:
-elke tak bevat zowel $\sFmla{\True}{!A}$ als
-$\sFmla{\False}{!A}$, en geen structuur kan~$!A$ tegelijk wel en niet
-vervullen.
+geen enkele \iftag{FOL}{!!{structure}}{!!{valuation}} kan zowel
+$\sFmla{\True}{!A}$ als $\sFmla{\False}{!A}$ vervullen.
+\iftag{prvTrue}{Evenmin kan zij $\sFmla{\False}{\ltrue}$ vervullen.}{}
+\iftag{prvFalse}{Evenmin kan zij $\sFmla{\True}{\lfalse}$ vervullen.}{}
+Elke gesloten tak is dus onvervulbaar.
 
 Stel dat we een vervulbaar !!{tableau} hebben, d.w.z. !!a{tableau} met
 ten minste één vervulbare tak. De toepassing van een afleidingsregel
@@ -84,8 +87,8 @@ vervulbaar. We hoeven daarom alleen het geval te beschouwen waarin een
 regel op een vervulbare tak wordt toegepast.
 
 Laat $\Gamma$ de verzameling !!{signed formula}s op die tak zijn en
-laat $\sFmla{S}{!A} \in \Gamma$ de !!{signed formula} zijn waarop de
-regel wordt toegepast. Als de regel geen gesplitste tak oplevert,
+laat, behalve bij \Cut, $\sFmla{S}{!A} \in \Gamma$ de !!{signed formula}
+zijn waarop de regel wordt toegepast. Als de regel geen gesplitste tak oplevert,
 moeten we aantonen dat de uitgebreide tak, d.w.z. $\Gamma$ samen met
 de conclusies van de regel, nog steeds vervulbaar is. Als de regel wel
 een gesplitste tak oplevert, moeten we aantonen dat ten minste een van
@@ -131,19 +134,19 @@ opleveren.
 \iftag{FOL}{%
 \item De tak wordt uitgebreid door $\TRule{\True}{\lforall}$ toe te
   passen op $\sFmla{\True}{\lforall[x][!B(x)]} \in \Gamma$. Dit levert
-  op de tak een nieuwe !!{signed formula}~$\sFmla{\True}{!A(t)}$ op.
-  Stel dat $\Sat{M}{\Gamma}$, en in het bijzonder $\Sat{M}{\lforall[x][!A(x)]}$. Volgens
-  \olref[syn][sem]{prop:quant-terms} geldt $\Sat{M}{!A(t)}$.
-  Bijgevolg vervult $\Struct{M}$ de formule $\sFmla{\True}{!A(t)}$.
+  op de tak een nieuwe !!{signed formula}~$\sFmla{\True}{!B(t)}$ op.
+  Stel dat $\Sat{M}{\Gamma}$, en in het bijzonder $\Sat{M}{\lforall[x][!B(x)]}$. Volgens
+  \olref[syn][sem]{prop:quant-terms} geldt $\Sat{M}{!B(t)}$.
+  Bijgevolg vervult $\Struct{M}$ de formule $\sFmla{\True}{!B(t)}$.
 
 \item De tak wordt uitgebreid door $\TRule{\False}{\lforall}$ toe te
   passen op $\sFmla{\False}{\lforall[x][!B(x)]} \in \Gamma$. Dit
-  levert een nieuwe !!{signed formula}~$\sFmla{\False}{!A(a)}$ op,
+  levert een nieuwe !!{signed formula}~$\sFmla{\False}{!B(a)}$ op,
   waarbij $a$ !!a{constant} is dat niet in~$\Gamma$ voorkomt. Omdat
   $\Gamma$ vervulbaar is, bestaat er een $\Struct{M}$ zodat
   $\Sat{M}{\Gamma}$, en in het bijzonder
   $\Sat/{M}{\lforall[x][!B(x)]}$. We moeten aantonen dat
-  $\Gamma \cup \{\sFmla{\False}{!A(a)}\}$ vervulbaar is. Daartoe
+  $\Gamma \cup \{\sFmla{\False}{!B(a)}\}$ vervulbaar is. Daartoe
   definiëren we als volgt een geschikte~$\Struct{M'}$.
 
   Volgens \olref[syn][ass]{prop:sat-quant} geldt
@@ -156,11 +159,11 @@ opleveren.
   in~$\Gamma$ voorkomt.
 
   Volgens \olref[syn][ext]{prop:extensionality} geldt
-  $\Sat/{M'}{!A(x)}[s]$. Volgens
-  \olref[syn][ext]{prop:ext-formulas} geldt $\Sat/{M'}{!A(a)}[s]$.
-  Omdat $!A(a)$ !!a{sentence} is, geldt volgens
+  $\Sat/{M'}{!B(x)}[s]$. Volgens
+  \olref[syn][ext]{prop:ext-formulas} geldt $\Sat/{M'}{!B(a)}[s]$.
+  Omdat $!B(a)$ !!a{sentence} is, geldt volgens
   \olref[syn][ass]{prop:sentence-sat-true} dat
-  $\Sat/{M'}{!A(a)}$, d.w.z. $\Struct{M'}$ vervult $\sFmla{\False}{!A(a)}$.
+  $\Sat/{M'}{!B(a)}$, d.w.z. $\Struct{M'}$ vervult $\sFmla{\False}{!B(a)}$.
 \item De tak wordt uitgebreid door $\TRule{\True}{\lexists}$ toe te
   passen op $\sFmla{\True}{\lexists[x][!B(x)]} \in \Gamma$: opgave.
 \item De tak wordt uitgebreid door $\TRule{\False}{\lexists}$ toe te
