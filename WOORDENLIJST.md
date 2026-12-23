@@ -9,7 +9,7 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | a priori truth | a priori waar: waar zonder dat je er de wereld voor hoeft te bekijken | a priori waar; a-prioriwaarheid | 6 |
 | A-admitting sphere | A-toelatende bol: een bol waarin A ergens waar is | sfeer die A toelaat | eigen |
 | A-world | A-wereld: een wereld waar A waar is | A-wereld | eigen |
-| abelian group | abelse groep: een groep waarin de volgorde van de bewerking niet uitmaakt | abelse groep |  |
+| abelian group | abelse groep: een groep waarin de volgorde van de bewerking niet uitmaakt | abelse groep | 22 |
 | absolute (formula) | absoluut: in de kleine verzameling waar precies als in de hele hiërarchie | absoluut | 39 |
 | absolute infinity; absolutely infinitely many | absoluut oneindig: zo veel dat er geen maat voor is, ook geen oneindig kardinaalgetal | absoluut oneindig (het); absoluut oneindig veel | 3 |
 | absolute truth; absolute falsity | absolute waarheid; absolute onwaarheid: de waarden 1 en 0 | absolute waarheid; absolute onwaarheid | 27 |
@@ -18,7 +18,7 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | absurdity | falsum (absurditeit): het teken ⊥, dat nooit waar is | absurditeit | eigen |
 | accept; reject | accepteren; verwerpen: bij een turingmachine: ja of nee zeggen tegen een invoer | accepteren; verwerpen | 5 |
 | access function | functie die een element uit een paar haalt: Fst geeft het eerste, Snd het tweede | toegangsfunctie | eigen |
-| accessibility relation | toegankelijkheidsrelatie: zegt vanuit welke wereld je welke wereld kunt bereiken | toegankelijkheidsrelatie |  |
+| accessibility relation | toegankelijkheidsrelatie: zegt vanuit welke wereld je welke wereld kunt bereiken | toegankelijkheidsrelatie | 3, 20 |
 | accessible by a from w | voor a toegankelijk vanuit w: voor zover a in w weet, kan dit de echte wereld zijn | voor a toegankelijk vanuit w | 3, 20 |
 | accessible from | toegankelijk vanuit: je kunt er vanuit die wereld komen, er gaat een pijl heen | toegankelijk vanuit | 20, 26 |
 | accessible world | toegankelijke wereld: een wereld waar je vanuit de wereld waar je bent kunt komen | toegankelijke wereld | 20 |
@@ -31,7 +31,7 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | agent symbol | symbool voor een agent: een letter die voor iemand staat die iets kan weten | agentsymbool | eigen |
 | aleph; aleph number | alef: ℵ₀, ℵ₁, ℵ₂, …, de oneindige kardinaalgetallen op volgorde | alef; alefgetal (het) | 27 |
 | alethic modal logic | alethische modale logica: de logica van ‘noodzakelijk waar’ en ‘mogelijk waar’ | alethische modale logica | eigen |
-| alpha-equivalent | α-equivalent: dezelfde lambda-term, op de namen van de gebonden variabelen na | α-equivalent |  |
+| alpha-equivalent | α-equivalent: dezelfde lambda-term, op de namen van de gebonden variabelen na | α-equivalent | 4 |
 | alphabet | alfabet: een verzameling tekens waaruit je rijen maakt | alfabet | 4, 5 |
 | announcement operator | operator voor openbare aankondigingen: het teken [A], ‘nadat A is aangekondigd, geldt …’ | aankondigingsoperator | 36 |
 | antecedent (of a conditional) | als-deel (antecedent): in ‘als A, dan B’ het stuk A | antecedent (het) | 31 |
@@ -90,7 +90,7 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | Bochvar's logic | logica van Bochvar: de zwakke Kleene-logica met een paar tekens erbij; de derde waarde betekent ‘betekenisloos’ | logica van Bochvar | 27 |
 | Boolean operations on relations | booleaanse bewerkingen: niet, en, of en als-dan | booleaanse bewerkingen | 1 |
 | bound variable | gebonden variabele: een variabele op een plaats waar een kwantor haar bindt | gebonden variabele | 4 |
-| bound variable (lambda calculus) | gebonden variabele: een variabele op een plaats waar een λ haar bindt | gebonden variabele |  |
+| bound variable (lambda calculus) | gebonden variabele: een variabele op een plaats waar een λ haar bindt | gebonden variabele | 4 |
 | bound variable; free variable | gebonden variabele; vrije variabele: hoort bij een λ of een kwantor; hoort nergens bij | gebonden variabele; vrije variabele | 27 |
 | bounded minimization | begrensd zoeken: onder een grens naar het kleinste getal zoeken dat voldoet; is er geen, dan komt de grens eruit | begrensde minimalisatie | 1 |
 | bounded quantifier; bounded quantification | begrensde kwantor: ‘voor alle x onder t’ of ‘er is een x onder t’ | begrensde kwantor; begrensde kwantificatie | 1, 10 |
@@ -132,7 +132,7 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | choice set | keuzeverzameling: een verzameling met uit elk van de verzamelingen precies één element | keuzeverzameling | 27, 45 |
 | Church's thesis | these van Church en Turing: wat je met een vast stappenplan kunt berekenen, kun je ook partieel recursief berekenen | these van Church | 1 |
 | Church-Rosser property | Church-Rosser-eigenschap: reduceer je een term op twee manieren, dan kun je daarna altijd weer op dezelfde term uitkomen | Church–Rosser-eigenschap |  |
-| Church–Turing thesis | these van Church en Turing: wat je met een vast stappenplan kunt berekenen, kan ook een turingmachine | Church-Turing-these |  |
+| Church–Turing thesis | these van Church en Turing: wat je met een vast stappenplan kunt berekenen, kan ook een turingmachine | Church-Turing-these | 5 |
 | circular time | tijd die in een kring rondloopt | circulaire tijd | eigen |
 | class of frames | klasse van frames: alle frames van een bepaald soort, bijvoorbeeld alle frames met een reflexieve relatie | frameklasse | 33 |
 | class of models | klasse van modellen: alle modellen van een bepaald soort bij elkaar | klasse van modellen | 3 |
@@ -149,7 +149,7 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | closure (of a set under a function) | afsluiting: de kleinste verzameling waar je met de functie of relatie niet meer uit komt | afsluiting |  |
 | closure (of knowledge) | geslotenheid: weet je p → q, en weet je p, dan weet je ook q | geslotenheid onder implicatie | 3 |
 | coarsest filtration | grofste filtratie: de filtratie met de meeste pijlen | grofste filtratie | eigen |
-| codomain | codomein: de verzameling waar alle waarden van de functie in zitten; niet elk element hoeft een waarde te zijn | codomein |  |
+| codomain | codomein: de verzameling waar alle waarden van de functie in zitten; niet elk element hoeft een waarde te zijn | codomein | 3, 10, 12, 13, 22 |
 | coextensive | dezelfde dingen vallen eronder | coëxtensief | eigen |
 | cofinal | cofinaal: komt steeds weer boven elk element uit | cofinaal | 27 |
 | cofinality | cofinaliteit: hoe lang een rij kleinere getallen minstens moet zijn om voorbij elk kleiner getal te komen | cofinaliteit | 27 |
@@ -161,7 +161,7 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | complete branch | volledige tak: een tak waarop je elke regel die kon al hebt toegepast | volledige tak | eigen |
 | complete computably enumerable set; m-complete c.e. set | complete berekenbaar opsombare verzameling: een van de moeilijkste: elke berekenbaar opsombare verzameling kun je ertoe herleiden | m-complete berekenbaar opsombare verzameling | 1 |
 | complete development | volledige β-ontwikkeling: alles wat je nu in de term kunt reduceren, in één keer reduceren | volledige ontwikkeling | eigen |
-| complete ordered field | volledig geordend lichaam: een geordend lichaam zonder gaten: elke niet-lege verzameling met een bovengrens heeft een kleinste bovengrens | volledig geordend lichaam |  |
+| complete ordered field | volledig geordend lichaam: een geordend lichaam zonder gaten: elke niet-lege verzameling met een bovengrens heeft een kleinste bovengrens | volledig geordend lichaam | 22 |
 | complete theory | volledige theorie: een theorie die van elke zin de zin zelf of de ontkenning bevat | volledige theorie | 1, 26 |
 | complete with respect to | volledig voor een klasse van modellen: alles wat in al die modellen geldt, kun je ook afleiden | volledig met betrekking tot | 3, 34 |
 | complete Σ-consistent set | volledige Σ-consistente verzameling: een verzameling zonder tegenspraak in de logica Σ, met van elke formule de formule zelf of de ontkenning erin | volledige Σ-consistente verzameling | 2 |
@@ -225,7 +225,7 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | contraposition; contrapositive | contrapositie: van ‘als A, dan B’ naar ‘als niet B, dan niet A’ | contrapositie; contrapositief (het) | 2, 7, 13 |
 | converse (of a relation) | omgekeerde: van ‘als A, dan B’ is het ‘als B, dan A’ | omgekeerde (relatie) | 13 |
 | converse well-founded | omgekeerd welgefundeerd: je kunt de pijlen niet eindeloos blijven volgen | omgekeerd welgefundeerd | 32 |
-| conversion | conversie: een term of bewijs met een vaste regel ombouwen tot een andere | conversie |  |
+| conversion | conversie: een term of bewijs met een vaste regel ombouwen tot een andere | conversie | 4 |
 | corollary | gevolg: iets wat meteen uit een stelling volgt | gevolg | 1 |
 | correspond to (formula and property) | corresponderen: een formule hoort bij een eigenschap: ze is geldig op precies de frames die de eigenschap hebben | corresponderen met | 3, 20 |
 | correspondence theory | correspondentietheorie: welke modale formule bij welke eigenschap van de toegankelijkheidsrelatie hoort | correspondentietheorie | 3, 27 |
@@ -276,12 +276,12 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | dense order; density of an order | dichte ordening: tussen elke twee verschillende dingen zit er altijd nog een | dichte ordening; dicht geordend; dichtheid | 22 |
 | denumerable | aftelbaar oneindig: oneindig, maar je kunt de elementen wel in een lijst zetten | aftelbaar oneindig | 12 |
 | deontic logic | deontische logica: logica over wat moet en wat mag | deontische logica | 20 |
-| depth of a formula | diepte: hoe diep de logische tekens van een formule in elkaar zitten | diepte van een formule |  |
+| depth of a formula | diepte: hoe diep de logische tekens van een formule in elkaar zitten | diepte van een formule | 11 |
 | derivability | afleidbaarheid: of je een formule met de regels kunt krijgen | afleidbaarheid | 2 |
 | derivable | afleidbaar: er is een afleiding van | afleidbaar | 2 |
 | derivable rule | afleidbare regel: een regel die je met de andere regels kunt nadoen | afleidbare regel | 3 |
 | derivation | afleiding: een rij of boom van formules of sequenten waarin elke stap een axioma of aanname is, of met een regel volgt | afleiding | 2 |
-| derivation system | afleidingssysteem: een stel regels, en soms axioma's, waarmee je afleidingen maakt | afleidingssysteem |  |
+| derivation system | afleidingssysteem: een stel regels, en soms axioma's, waarmee je afleidingen maakt | afleidingssysteem | 7 |
 | derived rule | afgeleide regel: een regel die je niet hoeft aan te nemen, omdat hij uit de andere volgt | afgeleide regel | 3 |
 | descending sequence of ordinals | dalende rij ordinaalgetallen: elk getal in de rij is kleiner dan het vorige; zo'n rij is altijd eindig | dalende rij ordinaalgetallen | 46 |
 | designated value; designated truth value | aangewezen waarde (aangewezen waarheidswaarde): een waarheidswaarde die meetelt als ‘waar’ | aangewezen waarde; aangewezen waarheidswaarde | eigen |
@@ -313,7 +313,7 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | dynamic epistemic logic | dynamisch-epistemische logica: de logica van hoe kennis verandert als er iets bekend wordt gemaakt | dynamisch-epistemische logica | 27 |
 | dynamic logic | dynamische logica: de logica van wat er verandert als je iets doet of een programma uitvoert | dynamische logica | 26 |
 | effective procedure | effectieve procedure (vast stappenplan): stappen die je echt kunt uitvoeren, zonder na te denken, en die een antwoord geven | effectieve procedure | 1 |
-| eigenvariable | eigenvariabele: de constante of variabele in een kwantorregel die verder nergens in mag voorkomen | eigenvariabele |  |
+| eigenvariable | eigenvariabele: de constante of variabele in een kwantorregel die verder nergens in mag voorkomen | eigenvariabele | 4 |
 | eigenvariable condition | eigenvariabelevoorwaarde: de eis dat de eigenvariabele verder nergens in voorkomt | eigenvariabelevoorwaarde |  |
 | eigenvariable inference | eigenvariabelestap: een stap in een bewijs met een regel die een eigenvariabele heeft | eigenvariabelestap | eigen |
 | element | element: iets wat in een verzameling zit | element | 3 |
@@ -433,7 +433,7 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | height-preserving admissible | hoogtebehoudend toelaatbaar: je kunt de regel missen, en het bewijs wordt er niet hoger door | hoogtebehoudend toelaatbaar | eigen |
 | Herbrand disjunction | herbranddisjunctie: ‘B(t₁) of B(t₂) of …’, met voor x steeds een voorbeeld ingevuld | herbranddisjunctie | 25 |
 | Herbrand's theorem | stelling van Herbrand: is ‘er is een x met B(x)’ bewijsbaar, en staat er geen kwantor in B, dan is er een rijtje voorbeelden waarbij ‘het klopt voor een ervan’ al bewijsbaar is | stelling van Herbrand | 25 |
-| hereditarily finite set | erfelijk eindige verzameling: eindig, met alleen eindige elementen, die zelf weer eindige elementen hebben, enzovoort | erfelijk eindige verzameling |  |
+| hereditarily finite set | erfelijk eindige verzameling: eindig, met alleen eindige elementen, die zelf weer eindige elementen hebben, enzovoort | erfelijk eindige verzameling | 22 |
 | hereditary (property) | erfelijk: geldt het voor alle elementen van een verzameling, dan ook voor de verzameling zelf | erfelijk | 22, 27 |
 | hierarchy (of sets) | hiërarchie: alle verzamelingen, op volgorde van de stap waarin ze worden gevormd | hiërarchie | eigen |
 | higher-order logic | hogere-ordelogica: logica waarin je ook ‘voor alle eigenschappen’, ‘voor alle eigenschappen van eigenschappen’, enzovoort kunt zeggen | hogere-ordelogica | 11 |
@@ -469,7 +469,7 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | induction hypothesis | inductiehypothese: wat je in de inductiestap al mag gebruiken: dat het klopt voor de kleinere gevallen | inductiehypothese | 2 |
 | induction on the height; on the depth | inductie naar de hoogte; inductie naar de diepte: eerst de laagste bewijzen of eenvoudigste formules, en dan steeds een trede hoger | inductie naar de hoogte; naar de diepte | 3 |
 | induction schema | inductieschema: geeft voor elke formule een axioma dat zegt dat je er inductie mee mag doen | inductieschema | 2 |
-| inductive definition | inductieve definitie: zeg wat de eenvoudigste gevallen zijn, en hoe je uit wat je al hebt iets nieuws maakt | inductieve definitie |  |
+| inductive definition | inductieve definitie: zeg wat de eenvoudigste gevallen zijn, en hoe je uit wat je al hebt iets nieuws maakt | inductieve definitie | 7, 8, 21 |
 | inductive step | inductiestap: laten zien dat het ook voor het volgende geval klopt, als het voor de kleinere klopt | inductiestap | 2 |
 | inference | afleidingsstap (stap): één keer een regel toepassen | afleidingsstap | 25 |
 | inference pattern | redeneerpatroon: een vaste manier om van het ene naar het andere te komen | redeneerpatroon | eigen |
@@ -490,7 +490,7 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | instance of a rule | toepassing van een regel: de regel met echte formules erin | instantie van een regel | 4 |
 | instruction set (of a Turing machine) | instructies: alles wat de machine moet doen, voor elke toestand en elk symbool | instructieverzameling | eigen |
 | instruction; transition instruction | instructie: zegt wat de machine schrijft, waar de kop heen gaat en wat de volgende toestand is | instructie; transitie-instructie | 5, 9 |
-| integer division; floor quotient | gehele deling: delen, en alles achter de komma weglaten | gehele deling; quotiënt bij deling met rest |  |
+| integer division; floor quotient | gehele deling: delen, en alles achter de komma weglaten | gehele deling; quotiënt bij deling met rest | 8 |
 | intended semantics | bedoelde semantiek: wat de tekens volgens de makers moeten betekenen | bedoelde semantiek | 11 |
 | intensional logic | intensionele logica: logica waarin je ook naar andere mogelijke werelden kijkt | intensionele logica | 26 |
 | interdefinable | in elkaar uit te drukken: je kunt het ene teken met het andere omschrijven | in elkaar uit te drukken | 27 |
@@ -557,7 +557,7 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | logic of nonsense (Halldén) | logica van de onzin: een logica van Halldén met drie waarden, waarin een zin ook zonder betekenis mag zijn | logica van de onzin | eigen |
 | logic of paradox (LP) | logica van de paradox (LP): een logica met drie waarden, waarin een zin ook waar en onwaar tegelijk mag zijn | logica van de paradox (LP) | eigen |
 | logical closure of knowledge | wat er logisch uit je kennis volgt | logische afsluiting van kennis | 3 |
-| logical consequence | logisch gevolg: een zin die waar is in elke structuur waarin de aannamen waar zijn | logisch gevolg |  |
+| logical consequence | logisch gevolg: een zin die waar is in elke structuur waarin de aannamen waar zijn | logisch gevolg | 2, 11, 20, 22 |
 | logical constant | logisch teken: de verbindingstekens, de kwantoren en =; wat ze betekenen, ligt vast | logische constante | 4 |
 | logical equivalence | logisch equivalent: waar in precies dezelfde structuren | logische equivalentie | 4 |
 | logical rule | logische regel: een regel voor een verbindingsteken of een kwantor | logische regel | 25 |
@@ -594,7 +594,7 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | modal formula | modale formule: een formule waarin ook □ en ◇ mogen staan | modale formule | 20, 32 |
 | modal logic | modale logica: logica met □ en ◇, voor wat noodzakelijk is en wat mogelijk is | modale logica | 24 |
 | modal logic (as a set of formulas) | modale logica: een verzameling modale formules waar alle tautologieën in zitten en die gesloten is onder substitutie en modus ponens | modale logica | 32 |
-| modal operator | modale operator: een teken als □ of ◇, dat van een formule weer een formule maakt | modale operator |  |
+| modal operator | modale operator: een teken als □ of ◇, dat van een formule weer een formule maakt | modale operator | 20 |
 | modal proposition | modale propositie: een bewering over wat mogelijk of noodzakelijk is | modale propositie | 20, 25 |
 | modal schema | modaal schema: een patroon met □ of ◇ waar je elke formule in mag vullen | modaal schema (het) | 26 |
 | modal system | modaal systeem: de kleinste normale modale logica waar bepaalde formules in zitten | modaal systeem (het) | 20, 29 |
@@ -665,7 +665,7 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | one-to-one correspondence | een-op-een-koppeling (bijectie): bij elk element van de ene verzameling hoort precies één element van de andere | een-eenduidige correspondentie | 3 |
 | ontic analysis | ontische uitleg: een uitleg die uitgaat van de vraag wat er is, hier: welke mogelijke werelden | ontische analyse | eigen |
 | ontology | ontologie: een antwoord op de vraag wat er allemaal bestaat | ontologie | 3 |
-| open assumption; undischarged assumption | openstaande aanname; niet opgeheven aanname: een aanname die in de afleiding nog meetelt | openstaande aanname; niet-opgeheven aanname |  |
+| open assumption; undischarged assumption | openstaande aanname; niet opgeheven aanname: een aanname die in de afleiding nog meetelt | openstaande aanname; niet-opgeheven aanname | 4 |
 | open branch | open tak: een tak zonder tegenspraak | open tak | 11 |
 | open future | open toekomst: wat er gaat gebeuren, ligt nog niet vast | open toekomst | eigen |
 | open or undischarged assumption | niet opgeheven aanname; openstaande aanname: een aanname die in de afleiding nog meetelt | openstaande aanname; niet-opgeheven aanname | 1, 2, 4 |
@@ -740,7 +740,7 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | premise | premisse: een zin waar je iets uit afleidt | premisse | 2 |
 | premise (of a rule) | premisse: wat er in een afleidingsregel boven de streep staat | premisse | 25, 40 |
 | prenex form; prenex | prenexvorm (prenex): alle kwantoren staan vooraan | prenexvorm; prenex | 4, 25 |
-| preorder | preorde: een relatie die reflexief en transitief is | preorde |  |
+| preorder | preorde: een relatie die reflexief en transitief is | preorde | 1, 8 |
 | Presburger arithmetic | Presburger-rekenkunde: alles wat waar is over de natuurlijke getallen en wat je zonder vermenigvuldiging kunt opschrijven | Presburger-rekenkunde |  |
 | prime number | priemgetal: een getal groter dan 1 dat alleen door 1 en zichzelf deelbaar is | priemgetal | 6, 10, 12 |
 | prime set of formulas | priemverzameling: consistent, alles wat eruit volgt zit erin, en met A ∨ B ook A of B | priemverzameling van formules | eigen |
@@ -762,10 +762,10 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | proof by cases | bewijs per geval: weet je dat p of q waar is, dan bewijs je r eerst uit p en daarna uit q | bewijs met gevalsonderscheid | eigen |
 | proof search | bewijszoeken: een bewijs vinden van een gegeven sequent of formule | bewijszoeken (het) | 30, 42 |
 | proof search algorithm | bewijszoekalgoritme: een vast stappenplan om een bewijs te zoeken | bewijszoekalgoritme (het) | 30 |
-| proof system | afleidingssysteem: de regels en axioma's waarmee je afleidingen en bewijzen maakt | bewijssysteem |  |
+| proof system | afleidingssysteem: de regels en axioma's waarmee je afleidingen en bewijzen maakt | bewijssysteem | 3, 4, 7 |
 | proof term | bewijsterm: een term waar je het hele bewijs aan kunt aflezen | bewijsterm | 42 |
 | proof theory | bewijstheorie: het deel van de logica dat bewijzen zelf onderzoekt | bewijstheorie | 4 |
-| proof tree | bewijsboom: een bewijs in de vorm van een boom | bewijsboom |  |
+| proof tree | bewijsboom: een bewijs in de vorm van een boom | bewijsboom | 1, 7 |
 | proof-theoretic notion | bewijstheoretisch begrip: gaat over wat je kunt afleiden, en niet over wat waar is | bewijstheoretisch begrip (het) | 25 |
 | proper initial segment; improper initial segment | echt beginstuk; oneigenlijk beginstuk: het begin van een rij, maar niet de hele rij; oneigenlijk is het hele ding zelf | echt beginstuk (het); oneigenlijk beginstuk (het) | 22 |
 | proper part; improper part | echt deel; oneigenlijk deel: een deel dat niet het hele ding is; oneigenlijk is het hele ding zelf | strikt deel; oneigenlijk deel |  |
@@ -790,7 +790,7 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | quantifier axiom | kwantoraxioma: een axioma over ∀ of ∃, bijvoorbeeld dat je voor x een term mag invullen | kwantoraxioma | 10 |
 | quantifier inference; propositional inference | kwantorstap; propositionele stap: een stap in een bewijs met een regel voor ∀ of ∃; een stap met een regel voor ¬, ∧, ∨ of → | kwantorstap; propositionele stap | 25 |
 | quantifier rank | kwantordiepte: het grootste aantal kwantoren dat in de formule in elkaar zit | kwantordiepte | 2 |
-| quantifier-free | kwantorvrij: zonder ∀ en ∃ | kwantorvrij |  |
+| quantifier-free | kwantorvrij: zonder ∀ en ∃ | kwantorvrij | 1, 11 |
 | R-mingle; 3-valued R-mingle | 3-waardige R-Mingle: een logica met drie waarheidswaarden, waarvan er twee zijn aangewezen | R-mingle; driewaardige R-mingle | eigen |
 | range (function) | bereik: de waarden die een functie echt aanneemt | beeld |  |
 | rank (of a set) | rang: het kleinste ordinaalgetal α waarvoor alle elementen van de verzameling in V_α zitten | rang | 22, 39 |
@@ -850,7 +850,7 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | satisfiability | vervulbaarheid: dat er minstens één structuur is waarin alles waar is | vervulbaarheid | 3, 15 |
 | satisfiable | vervulbaar: waar te maken in minstens één structuur | vervulbaar | 3, 15 |
 | satisfiable branch | vervulbare tak: er is een structuur waarin alles klopt wat op de tak staat | vervulbare tak |  |
-| satisfies | vervullen: waar maken | vervult |  |
+| satisfies | vervullen: waar maken | vervult | 11 |
 | schema | schema: een patroon waar je allerlei formules in kunt invullen | schema (het) | 20, 26 |
 | schematic proof; schematic rule | schematisch bewijs: een bewijs met letters waar je elke formule voor mag invullen | schematisch bewijs (het); schematische regel | 26 |
 | Schröder-Bernstein theorem | stelling van Schröder-Bernstein: is A hoogstens zo groot als B, en B hoogstens zo groot als A, dan zijn ze even groot | stelling van Schröder-Bernstein | 27 |
@@ -989,7 +989,7 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | transition function | transitiefunctie: zegt bij elke toestand en elk symbool wat de machine schrijft, waar de kop heen gaat en wat de nieuwe toestand is | transitiefunctie | 5 |
 | transitive | transitief: heeft x de relatie met y, en y met z, dan ook x met z | transitief | 1, 18 |
 | transitive chain; infinite descending chain | oneindige dalende keten: een rij waarin na elk element nog een kleiner element komt, zonder eind | oneindig dalende keten | 3 |
-| transitive closure | transitieve afsluiting: de kleinste transitieve relatie waar R in zit | transitieve afsluiting |  |
+| transitive closure | transitieve afsluiting: de kleinste transitieve relatie waar R in zit | transitieve afsluiting | 22 |
 | transitive closure (of a set) | transitieve afsluiting: de verzameling samen met de elementen van haar elementen, hun elementen, en zo verder | transitieve afsluiting | 22 |
 | transitive set | transitieve verzameling: de elementen van haar elementen zitten er zelf ook in | transitieve verzameling | 22 |
 | translation of proofs | vertaling: een bewijs in het ene systeem omzetten in een bewijs in het andere | vertaling van bewijzen | 25 |
@@ -1052,19 +1052,19 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | universal quantifier | universele kwantor: ∀, voor alle | universele kwantor | 4 |
 | universal relation | universele relatie: elke wereld is vanuit elke wereld toegankelijk | universele relatie | 3 |
 | universal set; set of all sets | verzameling van alle verzamelingen: die kan niet bestaan | universele verzameling; verzameling van alle verzamelingen | 22 |
-| universal Turing machine | universele turingmachine: een turingmachine die elke andere turingmachine kan nadoen | universele turingmachine |  |
+| universal Turing machine | universele turingmachine: een turingmachine die elke andere turingmachine kan nadoen | universele turingmachine | 17 |
 | unknown (truth value) | onbekend: een andere manier om de derde waarheidswaarde te lezen | onbekend | 27 |
 | unsatisfiable | onvervulbaar: in geen enkele structuur waar te maken | onvervulbaar | 2 |
 | untyped lambda calculus | ongetypeerde lambda-calculus: lambda-calculus waarin je alles op alles mag toepassen | ongetypeerde λ-calculus |  |
 | urelement | oerelement: een ding dat zelf geen verzameling is, maar wel in een verzameling kan zitten | oerelement | 14 |
-| urelement; non-set | oerelement (niet-verzameling): een ding dat zelf geen verzameling is, maar wel in een verzameling kan zitten | oerelement (het); niet-verzameling |  |
+| urelement; non-set | oerelement (niet-verzameling): een ding dat zelf geen verzameling is, maar wel in een verzameling kan zitten | oerelement (het); niet-verzameling | 14 |
 | used prefix; new prefix | gebruikt prefix; nieuw prefix: een prefix dat al op de tak staat; een prefix dat nog niet op de tak voorkwam | gebruikt prefix; nieuw prefix | eigen |
 | vacuous quantification | bewering die over niets gaat: ‘alle A's zijn B's’ is waar als er geen A's zijn | lege kwantificatie | eigen |
 | vacuously true | leeg waar: waar omdat er niets is om na te gaan | leeg waar | eigen |
 | valid | geldig: altijd waar, in elke structuur | geldig | 7 |
 | valid in a class of models | geldig in een klasse van modellen: waar in elk model van de klasse | geldig in een klasse van modellen | 3 |
 | valid in a frame | geldig op een frame: waar in elk model dat je op dit frame kunt maken | geldig op een frame | 3, 32 |
-| validity | geldigheid: dat iets in elke structuur waar is | geldigheid |  |
+| validity | geldigheid: dat iets in elke structuur waar is | geldigheid | 3, 4, 6, 7, 13 |
 | valuation | valuatie: zegt van elke propositievariabele of ze waar is, of in welke werelden | valuatie | 2 |
 | valuation into V | valuatie in V: geeft elke propositievariabele een waarheidswaarde uit V | valuatie in V | 25 |
 | value of a closed term | waarde van een gesloten term: het element van het domein waar de term voor staat | waarde van een gesloten term | 11, 23 |
@@ -1085,7 +1085,7 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | weakly directed | zwak gericht: kun je vanuit één wereld bij u en bij v komen, dan is er een wereld die je vanuit allebei bereikt | zwak gericht | eigen |
 | well-founded | welgefundeerd: je kunt niet eindeloos blijven dalen | welgefundeerd | 3 |
 | well-ordered set | welgeordende verzameling: een verzameling met een ordening waarin elk niet-leeg deel een kleinste element heeft | welgeordende verzameling | 22 |
-| well-ordering | welordening: een ordening waarin elk niet-leeg deel een kleinste element heeft | welordening |  |
+| well-ordering | welordening: een ordening waarin elk niet-leeg deel een kleinste element heeft | welordening | 1, 2, 12 |
 | well-ordering (relation or pair) | welordening: een verzameling met een ordening waarin elk niet-leeg deel een kleinste element heeft | welordening | 22, 27 |
 | well-ordering axiom | axioma van Welordening: elke verzameling kun je welordenen | welordeningsaxioma (het) | 22, 27 |
 | well-ordering problem | welordeningsprobleem: de vraag of je elke verzameling kunt welordenen | welordeningsprobleem (het) | eigen |
