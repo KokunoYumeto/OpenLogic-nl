@@ -26,7 +26,7 @@ Hetzelfde boek is er ook [in alledaags Nederlands](https://github.com/KokunoYume
 
 ## Woorden en bronnen
 
-[WOORDENLIJST.md](WOORDENLIJST.md) geeft bij 1.135 Engelse vaktermen het woord in beide versies. Erbij staat uit welk Nederlands boek, dictaat of proefschrift de term komt, of dat hij voor deze vertaling is gevormd. In de literatuurlijst staat bij zes werken ook de Nederlandse uitgave.
+[WOORDENLIJST.md](WOORDENLIJST.md) geeft bij 1.135 Engelse vaktermen het woord in beide versies. Bij 1.042 daarvan staat uit welk Nederlands boek, dictaat of proefschrift de term komt, of dat hij voor deze vertaling is gevormd. In de literatuurlijst staat bij zes werken ook de Nederlandse uitgave.
 
 De vertaling volgt de Engelse tekst, ook waar daar een verschrijving in zit. Verbeteringen van het Engels worden apart voorgesteld aan het [Open Logic Project](https://github.com/OpenLogicProject/OpenLogic/pulls).
 
