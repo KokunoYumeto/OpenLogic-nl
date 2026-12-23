@@ -41,7 +41,7 @@ Voor het alledaagse Nederlands is gekeken naar hoe mensen echt praten, met opgen
 
 ## Woorden en bronnen
 
-[WOORDENLIJST.md](WOORDENLIJST.md) geeft bij 1.106 Engelse vaktermen het woord in beide versies. Bij 1.042 daarvan staat uit welk Nederlands boek, dictaat of proefschrift de term komt, of dat hij voor deze vertaling is gevormd. In de literatuurlijst staat bij zes werken ook de Nederlandse uitgave.
+[WOORDENLIJST.md](WOORDENLIJST.md) geeft bij 1.107 Engelse vaktermen het woord in beide versies. Bij 1.042 daarvan staat uit welk Nederlands boek, dictaat of proefschrift de term komt, of dat hij voor deze vertaling is gevormd. In de literatuurlijst staat bij zes werken ook de Nederlandse uitgave.
 
 De vertaling volgt de Engelse tekst, ook waar daar een verschrijving in zit. Verbeteringen van het Engels worden apart voorgesteld aan het [Open Logic Project](https://github.com/OpenLogicProject/OpenLogic/pulls).
 
@@ -86,7 +86,7 @@ De vertaling is gemaakt door kunstmatige intelligentie (collectie KokunoYumeto) 
 - Nagelezen: Claude Opus 5.6 (Anthropic, effort high); alles zonder het Engels ernaast, om te horen of het gewoon Nederlands is, en van de opnieuw geschreven helft daarna nog een op de vier paragrafen. Daarna zijn de inleidingen, de geschiedenis en de voorwoorden nog eens met het Engels vergeleken, zodat je hoort hoe de schrijvers zelf praten: Claude Opus 5.6 (Anthropic, effort extra high). Ten slotte is alles zin voor zin naast het Engels gelegd, om na te gaan of het hetzelfde zegt: Claude Opus 5.6 (Anthropic, effort high en extra high).
 - De stukjes bij [Voordat je begint](vooraf/README.md), december 2026: Claude Opus 5.6 (Anthropic, effort extra high en max). Ze zijn vrij van rechten (CC0 1.0).
 - De woordenlijst: GPT-5.6 Sol (OpenAI, in Codex, reasoning effort ultra) en Claude Opus 5.6 (Anthropic, effort high). De Nederlandse uitgaven in de literatuurlijst zijn opgezocht door Claude Opus 5.6 (Anthropic, effort high).
-- In overeenstemming gebracht met de huidige Engelse tekst (revisie `8d13b509`), indeling, zetwerk en controle: Claude Opus 5.6 (Anthropic, effort max).
+- In overeenstemming gebracht met de huidige Engelse tekst (revisie `dd0d6454`), indeling, zetwerk en controle: Claude Opus 5.6 (Anthropic, effort max).
 - Coördinatie: Floris Alderliefste.
 
 De eerdere uitgaven staan onder [Releases](https://github.com/KokunoYumeto/OpenLogic-nl/releases); de bestanden van november 2026 staan in de tak [archive/edition-2026-11](https://github.com/KokunoYumeto/OpenLogic-nl/tree/archive/edition-2026-11).

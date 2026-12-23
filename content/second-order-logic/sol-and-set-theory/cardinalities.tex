@@ -18,7 +18,9 @@ van~$\Domain{M}$ zeggen dat ze eindig of oneindig is, en !!{enumerable} of !!{no
 \begin{prop}
 De formule $\fn{Inf}(X) \ident$
 \begin{multline*}
-\lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {} \\\lexists[y][(X(y) \land \lforall[x][(X(x) \lif \eq/[y][u(x)])]])]
+\lexists[u][(\lforall[x][(X(x) \lif X(u(x)))] \land {} \\\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif
+      \eq[x][y])]] \land {} \\\lexists[y][(X(y) \land \lforall[x][(X(x)
+      \lif \eq/[y][u(x)])])])]
 \end{multline*}
 is vervuld bij een toekenning~$s$ precies als $s(X)$ oneindig is.
 \end{prop}
@@ -26,7 +28,10 @@ is vervuld bij een toekenning~$s$ precies als $s(X)$ oneindig is.
 \begin{prop}
 De formule $\fn{Count}(X) \ident $
 \begin{multline*}
-\lexists[z][\lexists[u][(X(z) \land \lforall[x][(X(x) \lif X(u(x)))] \land {} \\\lforall[Y][((Y(z) \land \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X = Y])]])
+\lforall[x][\lnot X(x)] \lor {} \\
+\lexists[z][\lexists[u][(X(z) \land
+    \lforall[x][(X(x) \lif X(u(x)))] \land {} \\ \lforall[Y][((Y(z) \land
+      \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X \subseteq Y)])]]
 \end{multline*}
 is vervuld bij een toekenning~$s$ precies als $s(X)$ !!{enumerable} is.
 \end{prop}
@@ -36,11 +41,11 @@ verzamelingenleer bouwt een hele rekenkunde op van groottes van verzamelingen, e
 zijn de natuurlijke getallen de kardinaalgetallen: die zeggen hoe groot ze zijn. De grootte van de !!{denumerable}s verzamelingen is de eerste oneindige
 grootte, en die heet~$\aleph_0$ (``alef-nul''). De volgende oneindige grootte is~$\aleph_1$. Dat is de kleinste grootte die een verzameling kan hebben zonder
 aftelbaar te zijn (dus zonder grootte~$\aleph_0$ te hebben). ``$X$ heeft grootte $\aleph_0$'' kunnen we definiëren met
-$\fn{Aleph}_0(X) \liff \fn{Inf}(X) \land \fn{Count}(X)$. En $X$ heeft grootte $\aleph_1$ precies als al haar deelverzamelingen eindig zijn of
-grootte~$\aleph_0$ hebben, maar $X$ zelf niet grootte~$\aleph_0$ heeft. Dat kunnen we dus uitdrukken met de formule
-$\fn{Aleph_1}(X) \ident \lforall[Y][(Y \subseteq X \lif
-  (\lnot\fn{Inf}(Y) \lor \fn{Aleph}_0(Y)))] \land \lnot
-\fn{Aleph}_0(X)$. Grootte $\aleph_2$ definieer je net zo, enzovoort.
+$\fn{Aleph}_0(X) \liff \fn{Inf}(X) \land \fn{Count}(X)$. En $X$ heeft grootte $\aleph_1$ precies als $X$ oneindig is, zelf niet grootte~$\aleph_0$ heeft, en elke
+deelverzameling die niet even groot is als~$X$, eindig is of grootte~$\aleph_0$ heeft. Dat kunnen we dus uitdrukken met de formule
+$\fn{Aleph_1}(X) \ident \fn{Inf}(X) \land \lnot\fn{Aleph}_0(X) \land
+\lforall[Y][((Y \subseteq X \land \lnot\cardeq{X}{Y}) \lif
+  (\lnot\fn{Inf}(Y) \lor \fn{Aleph}_0(Y)))]$. Grootte $\aleph_2$ definieer je net zo, enzovoort.
 
 Eén grootte is bijzonder interessant: de zogenaamde grootte van het continuüm. Dat is de grootte van $\Pow{\Nat}$, of, wat op hetzelfde neerkomt, de grootte
 van~$\Real$. Ook dat een verzameling zo groot is als het continuüm, kun je in de tweede-ordelogica uitdrukken, maar daar moeten we iets meer voor doen.

@@ -48,7 +48,7 @@ zegt dat $s(x)$ met $s(R)$ de verzameling $s(Z)$ codeert. De !!{formula}
   \fn{Pow}(Y, R, X) \ident \\
   \lforall[Z][(Z \subseteq X \lif \lexists[x][(Y(x) \land
     \fn{Codes}(x, R, Z))])] \land {} \\ \lforall[x][(Y(x) \lif
-  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)]]
+  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)])]
 \end{multline*}
 zegt dat $s(Y)$ met $s(R)$ de machtsverzameling van~$s(X)$ codeert, dus dat de elementen van $s(Y)$ met $s(R)$ precies de deelverzamelingen van $s(X)$ coderen.
 \end{prop}
@@ -73,7 +73,7 @@ is geldig.
 De machtsverzameling van !!a{denumerable}s verzameling is !!{nonenumerable}, en dus is ze groter dan elke !!{denumerable}s verzameling (want die heeft grootte
 $\aleph_0$). De grootte van $\Pow{\Nat}$ heet de ``grootte van het continuüm'', omdat er evenveel punten op de reële getallenlijn,~$\Real$, liggen. Als het !!{domain}
 groot genoeg is om de machtsverzameling van !!a{denumerable}s verzameling te coderen, dan kunnen we uitdrukken dat een verzameling zo groot is als het continuüm. We
-zeggen dan dat ze even groot is als een verzameling~$Y$ die de machtsverzameling van een verzameling~$X$ van grootte~$\aleph_0$ codeert. (Is het domein niet groot
+zeggen dan dat ze even groot is als een verzameling~$Y$ die de machtsverzameling van een verzameling~$X$ van grootte~$\aleph_0$ codeert, en waarin geen twee !!{element}s dezelfde verzameling coderen. (Is het domein niet groot
 genoeg, dus is er geen deelverzameling even groot als~$\Real$, dan kan er ook geen relatie zijn die~$\Pow{X}$ codeert.)
 \end{explain}
 
@@ -92,13 +92,14 @@ dat $\cardeq{s(Y)}{\Real}$.
 \begin{proof}
   $\fn{Pow}(Y, R, X)$ zegt dat $s(Y)$ met $s(R)$ de machtsverzameling van~$s(X)$ codeert, en $\fn{Aleph}_0(X)$ zegt dat $s(X)$ aftelbaar is. Dus is $s(Y)$ minstens zo
   groot als het continuüm, maar misschien wel groter (als meer elementen van $s(Y)$ dezelfde deelverzameling van~$X$ coderen). Dat sluit het laatste deel van de
-  conjunctie uit, want dat eist dat het verband dat $s(R)$ tussen elementen van $s(Y)$ en deelverzamelingen van $s(Z)$ legt, !!{injective} is.
+  conjunctie uit, want dat eist dat het verband dat $s(R)$ tussen elementen van $s(Y)$ en deelverzamelingen van $s(X)$ legt, !!{injective} is.
 \end{proof}
 
 \begin{prop}
 Er geldt $\cardeq{\Domain{M}}{\Real}$ precies als
 \begin{multline*}
-  \Sat{M}{\lexists[X][\lexists[Y][\lexists[R][(\fn{Aleph}_0(X) \land \fn{Pow}(Y, R, X) \land \\\lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {} \\\lforall[y][(Y(y) \lif \lexists[x][\eq[y][u(x)]])])])]]]}.
+  \Sat{M}{\lexists[Y][(\fn{Cont}(Y) \land {} \\
+          \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land \lforall[x][Y(u(x))])])]}.
         \end{multline*}
   \end{prop}
 

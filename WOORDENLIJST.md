@@ -1,6 +1,6 @@
 # Woordenlijst
 
-De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in elk van beide versies staat. De nummers verwijzen naar de Nederlandse werken onderaan, waarin de wetenschappelijke term zo wordt gebruikt; ze laten zien dat het de gangbare termen zijn. **eigen** betekent dat we in de bekeken werken geen vaste Nederlandse term vonden en er zelf een hebben gevormd. In de kolom voor alledaags Nederlands staat hoe het boek het zegt, met een korte uitleg die voor deze vertaling is geschreven.
+De Nederlandse vaktermen van deze vertaling: 1107 Engelse termen, met wat er in elk van beide versies staat. De nummers verwijzen naar de Nederlandse werken onderaan, waarin de wetenschappelijke term zo wordt gebruikt; ze laten zien dat het de gangbare termen zijn. **eigen** betekent dat we in de bekeken werken geen vaste Nederlandse term vonden en er zelf een hebben gevormd. In de kolom voor alledaags Nederlands staat hoe het boek het zegt, met een korte uitleg die voor deze vertaling is geschreven.
 
 | Engels | in alledaags Nederlands | in wetenschappelijk Nederlands | bron |
 |---|---|---|---|
@@ -919,6 +919,7 @@ De Nederlandse vaktermen van deze vertaling: 1106 Engelse termen, met wat er in 
 | strict conditional | strikte als-dan: het is noodzakelijk dat als A, dan B | strikte implicatie | 11, 25 |
 | strict order | strikte ordening: een ordening waarin niets vóór zichzelf komt, zoals < | strikte ordening | 2 |
 | string | rij tekens (symboolrij): tekens achter elkaar, ook als er niets zinnigs staat | symboolrij | 5, 8 |
+| string (in a programming language) | een stuk tekst | tekenreeks | 27 |
 | stroke; tally mark in unary representation | streepje: zoveel streepjes op de band, zo groot is het getal | streepje; turfstreepje | 9 |
 | strong induction | sterke inductie: je mag gebruiken dat het voor alle kleinere gevallen al klopt | sterke inductie | 13 |
 | strong Kleene logic | sterke Kleene-logica: een logica met een derde waarde, waarin ‘en’ en ‘of’ toch waar of onwaar zijn zodra één deel dat al beslist | sterke Kleene-logica | eigen |

@@ -54,20 +54,21 @@ $\varAssign{s'}{s}{x}$. (Voor tweede-ordevariabelen $X$ en $u$ gaat het net zo.)
 \begin{defn}
   Als $s$ een toekenning voor !!a{structure}~$\Struct M$ is en $m \in \Domain{M}$, dan is $\Subst{s}{m}{x}$ de toekenning die we zo
   definiëren:
-  \[\Subst{s}{m}{y} = \begin{cases}
+  \[\Subst{s}{m}{x}(y) = \begin{cases}
     m & \text{als } y \ident x\\
     s(y) & \text{anders}.
   \end{cases}\]
   Als $X$ een $n$-plaatsige relatie!!{variable} is en $M \subseteq
   \Domain{M}^n$, dan is $\Subst{s}{M}{X}$ de toekenning die we zo definiëren:
-  \[\Subst{s}{M}{y} = \begin{cases} M & \text{als } y \ident X\\
-    s(y) & \text{anders}.
+  \[\Subst{s}{M}{X}(Y) = \begin{cases}
+    M & \text{als } Y \ident X\\
+    s(Y) & \text{anders}.
   \end{cases}\]
   Als $u$ een $n$-plaatsige functie!!{variable} is en $f\colon \Domain{M}^n
   \to \Domain{M}$, dan is $\Subst{s}{f}{u}$ de toekenning die we zo definiëren:
-  \[\Subst{s}{f}{y} = \begin{cases}
-    f & \text{als } y \ident u\\
-    s(y) & \text{anders}.
+  \[\Subst{s}{f}{u}(v) = \begin{cases}
+    f & \text{als } v \ident u\\
+    s(v) & \text{anders}.
   \end{cases}\]
   In alle drie de gevallen mag $y$ elke eerste- of tweede-orde!!{variable} zijn.
 \end{defn}
@@ -100,14 +101,14 @@ Voor tweede-orde!!{formula}s~$!A$ is de definitie van vervulling dezelfde als in
 \begin{ex}
   Neem de !!{formula} $\lforall[z][(\Atom{X}{z} \liff \lnot
     \Atom{Y}{z})]$. Er staan geen tweede-ordekwantoren in, maar wel de tweede-orde!!{variable}s $X$ en~$Y$ (hier allebei
-  eenplaatsig). De eerste-orde!!{sentence} die erbij hoort, $\lforall[z][(\Atom{P}{z} \liff \lnot \Atom{R}{z})]$, zegt: wat onder de
-  betekenis van~$P$ valt, valt niet onder de betekenis van~$R$, en andersom. Wat !!a{predicate}~$P$ in !!a{structure} betekent, staat
+  eenplaatsig). De eerste-orde!!{sentence} die erbij hoort, $\lforall[z][(\Atom{P}{z} \liff \lnot \Atom{R}{z})]$, zegt: elk ding valt onder de
+  betekenis van~$P$ precies als het niet onder de betekenis van~$R$ valt. Wat !!a{predicate}~$P$ in !!a{structure} betekent, staat
   in~$\Assign{P}{M}$. Maar wat tweede-orde!!{variable}s zoals $X$ en~$Y$ betekenen, zegt niet de !!{structure} zelf, maar een
   toekenning. De tweede-orde!!{formula} is geen !!{sentence} (de !!{variable}s $X$ en~$Y$ zijn er vrij in), dus of ze vervuld is,
   kun je alleen zeggen bij !!a{structure}~$\Struct{M}$ samen met een toekenning~$s$.
 
-  Er geldt $\Sat{M}{\lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})]}[s]$ als de !!{element}s van~$s(X)$ geen !!{element}s van~$s(Y)$
-  zijn, en andersom, dus precies als $s(Y) = \Domain{M} \setminus s(X)$. Neem bijvoorbeeld $\Domain{M} = \{1, 2, 3\}$. Er komen geen
+  Er geldt $\Sat{M}{\lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})]}[s]$ precies als elk ding in~$s(X)$ of in~$s(Y)$
+  zit, maar niet in allebei, dus als $s(Y) = \Domain{M} \setminus s(X)$. Neem bijvoorbeeld $\Domain{M} = \{1, 2, 3\}$. Er komen geen
   !!{predicate}s, !!{function}s of !!{constant}s in voor, dus van~$\Struct{M}$ doet alleen het domein ertoe. Voor
   $s_1(X) = \{1, 2\}$ en $s_1(Y) = \{3\}$ geldt dan $\Sat{M}{\lforall[z][(\Atom{X}{z}
       \liff \lnot \Atom{Y}{z})]}[s_1]$.
@@ -161,8 +162,8 @@ Voor tweede-orde!!{formula}s~$!A$ is de definitie van vervulling dezelfde als in
   Laat zien dat je in de tweede-ordelogica met $\lforall$ en~$\lif$ ook de andere verbindingstekens kunt definiëren:
   \begin{enumerate}
     \item Bewijs dat $!A \land !B$ in de tweede-ordelogica equivalent is met
-    $\lforall[X][(!A \lif (!B \lif \lforall[x][X(x)])\lif
-    \lforall[x][X(x)])]$.
+    $\lforall[X][((!A \lif (!B \lif \lforall[x][X(x)])) \lif
+    \lforall[x][X(x)])]$, waarbij de eenplaatsige relatievariabele~$X$ niet vrij in~$!A$ of~$!B$ voorkomt.
     \item Zoek een tweede-ordeformule met alleen $\lforall$ en $\lif$ die equivalent is met $!A \lor !B$.
   \end{enumerate}
 \end{prob}
