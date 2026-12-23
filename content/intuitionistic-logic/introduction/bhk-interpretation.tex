@@ -1,0 +1,162 @@
+% part: intuitionistic-logic
+% chapter: introduction
+% section: bhk-interpretation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{int}{int}{bhk}
+
+\olsection{Wat een constructie moet leveren: de
+  Brouwer--Heyting--Kolmogorov-interpretatie}
+
+\begin{editorial}
+  Het is verwarrend om met de BHK-interpretatie te bewijzen dat
+  intuïtionistische proposities geldig zijn. Dat moet beter worden
+  uitgelegd.
+\end{editorial}
+
+Er is een informele, constructieve uitleg van de intuïtionistische
+verbindingstekens. Die heet meestal de
+Brouwer--Heyting--Kolmogorov-interpretatie, of kortweg de BHK-interpretatie.
+Ze werkt met het begrip ``constructie''. Denk daarbij aan een constructief
+bewijs. (We gebruiken in de BHK-interpretatie niet het woord ``bewijs'', om
+verwarring te voorkomen met !!a{derivation} in een formeel
+!!{derivation}{}ssysteem.) Vanuit dat intuïtieve begrip legt de
+BHK-interpretatie uit wat de intuïtionistische verbindingstekens betekenen.
+
+\begin{enumerate}
+\item We nemen aan dat we weten wat een constructie van een atomaire bewering
+  is.
+\item Een constructie van $!A_1 \land !A_2$ is een paar $\tuple{M_1, M_2}$,
+  waarin $M_1$ een constructie van~$!A_1$ is en $M_2$ een constructie
+  van~$!A_2$.
+\item Een constructie van $!A_1 \lor !A_2$ is een paar $\tuple{s, M}$. Daarin
+  is $s$ gelijk aan~$1$ en is $M$ een constructie van~$!A_1$, of $s$ is
+  gelijk aan~$2$ en $M$ is een constructie van~$!A_2$.
+\item Een constructie van $!A \lif !B$ is een functie die een constructie
+  van~$!A$ omzet in een constructie van~$!B$.
+\item Van~$\lfalse$ (de absurditeit) is er geen constructie.
+\item $\lnot !A$ definiëren we als een andere schrijfwijze voor $!A \lif
+\lfalse$.
+  Een constructie van $\lnot !A$ is dus een functie die een constructie
+  van~$!A$ omzet in een constructie van~$\lfalse$.
+\end{enumerate}
+
+\begin{ex}
+Neem bijvoorbeeld $\lnot \lfalse$. Een constructie daarvan is een functie die,
+als je haar een constructie van $\lfalse$ als invoer geeft, een constructie
+van~$\lfalse$ als uitvoer teruggeeft. Het is duidelijk dat de identieke
+functie~$\Id{}$ zo'n constructie is. Geef haar een constructie~$M$
+van~$\lfalse$, en $\Id{}(M) = M$ is een constructie van~$\lfalse$.
+\end{ex}
+
+In het algemeen betekent $\lnot !A$: ``Een constructie van $!A$ is
+onmogelijk.''
+
+\begin{ex}
+We bewijzen $!A \lif \lnot \lnot !A$ voor een willekeurige propositie~$!A$.
+Voluit staat er $!A \lif ((!A \lif \lfalse) \lif \lfalse)$. De constructie
+moet een functie~$f$ zijn die, als je haar een constructie~$M$ van $!A$ geeft,
+een constructie~$f(M)$ van $(!A \lif \lfalse) \lif \lfalse$ teruggeeft. Hoe
+maakt~$f$ die constructie van $(!A \lif \lfalse) \lif \lfalse$? We moeten een
+functie $g$ definiëren die, als ze een constructie~$h$ van $!A \lif \lfalse$
+als invoer krijgt, een constructie van~$\lfalse$ als uitvoer geeft. Dat kan
+zo: $g$ past de invoer~$h$ toe op de constructie~$M$ van $!A$ (die we eerder
+hebben gekregen). De uitvoer~$h(M)$ van $h$ is een constructie van $\lfalse$.
+Dus is $f(M)(h) = h(M)$ een constructie van~$\lfalse$ als $M$ een constructie
+van~$!A$ is.
+\end{ex}
+
+\begin{ex}
+We geven een constructie van $\lnot(!A \land \lnot !A)$, dus van $(!A
+\land (!A \lif \lfalse)) \lif \lfalse$. Dat is een functie~$f$ die, als ze een
+constructie~$M$ van $!A \land (!A \lif \lfalse)$ als invoer krijgt, een
+constructie van~$\lfalse$ oplevert. Een constructie van een conjunctie
+$!B_1 \land !B_2$ is een paar $\tuple{N_1, N_2}$, waarin $N_1$ een
+constructie van~$!B_1$ is en $N_2$ een constructie van~$!B_2$. We kunnen
+functies $p_1$ en $p_2$ definiëren die uit een constructie van
+$!B_1 \land !B_2$ de constructies van $!B_1$ en van $!B_2$ weer terughalen.
+De functie $p_1$ geeft de eerste, $p_2$ geeft de tweede:
+\begin{align*}
+  p_1(\tuple{N_1, N_2}) &= N_1\\
+  p_2(\tuple{N_1, N_2}) &= N_2
+\end{align*}
+En dit doet $f$. Eerst past ze $p_1$ toe op haar invoer~$M$. Dat levert een
+constructie van~$!A$ op. Daarna past ze $p_2$ toe op~$M$, en dat levert een
+constructie van~$!A \lif \lfalse$ op. Zo'n constructie is zelf weer een
+functie~$p_2(M)$: geef je haar een constructie van~$!A$ als invoer, dan krijg
+je een constructie van~$\lfalse$. Anders gezegd: als we $p_2(M)$ toepassen op
+$p_1(M)$, krijgen we een constructie van~$\lfalse$. We kunnen dus $f(M) =
+p_2(M)(p_1(M))$ definiëren.
+\end{ex}
+
+\begin{ex}
+We geven een constructie van $((!A \land !B) \lif !C) \lif (!A \lif
+(!B \lif !C))$. Dat is een functie $f$ die een constructie~$g$ van
+$(!A \land !B) \lif !C$ omzet in een constructie van $(!A \lif (!B \lif
+!C))$. De constructie $g$ is zelf een functie (van constructies van
+$!A \land !B$ naar constructies van~$!C$). En de uitvoer $f(g)$ is een
+functie~$h_g$ van constructies van $!A$ naar functies van constructies
+van~$!B$ naar constructies van~$!C$.
+
+Goed, dit is verwarrend. We moeten een bepaalde functie $h_g$ maken, die de
+uitvoer van $f$ wordt bij invoer~$g$. De invoer van~$h_g$ is een
+constructie~$M$ van~$!A$. De uitvoer van $h_g(M)$ moet een functie~$k_M$ zijn
+van constructies~$N$ van~$!B$ naar constructies van~$!C$. Neem $k_{g,M}(N) =
+g(\tuple{M, N})$. Bedenk dat $\tuple{M,
+  N}$ een constructie van~$!A \land !B$ is. Dus is $k_{g,M}$ een
+constructie van $!B \lif !C$: ze maakt van constructies~$N$ van~$!B$
+constructies van~$!C$. Neem nu $h_g(M) = k_{g,M}$. Dat is een functie die van
+constructies~$M$ van~$!A$ constructies $k_{g,M}$ van $!B \lif !C$ maakt. Neem
+ten slotte $f(g) = h_g$. Dat is een functie die van constructies $g$ van
+$(!A \land !B) \lif !C$ constructies van $!A \lif (!B \lif !C)$ maakt. Poeh!{}
+\end{ex}
+
+De bewering $!A \lor \lnot !A$ heet de wet van de uitgesloten derde. Voor
+sommige $!A$ kunnen we haar bewijzen (bijvoorbeeld $\lfalse \lor \lnot
+\lfalse$), maar niet in het algemeen. Voor de intuïtionistische disjunctie heb
+je namelijk een constructie van een van de twee leden nodig. Maar er zijn
+beweringen die we op dit moment niet kunnen bewijzen en ook niet kunnen
+weerleggen, zoals het vermoeden van Goldbach. Toch kun je de wet van de
+uitgesloten derde ook niet weerleggen, want $\lnot \lnot (!A \lor \lnot !A)$
+geldt wel.
+
+\begin{ex}
+Om $\lnot \lnot (!A \lor \lnot !A)$ te bewijzen, hebben we een functie~$f$
+nodig die een constructie van $\lnot(!A \lor \lnot !A)$, dus van $(!A
+\lor (!A \lif \lfalse)) \lif \lfalse$, omzet in een constructie
+van~$\lfalse$. Anders gezegd: we hebben een functie $f$ nodig waarvoor $f(g)$
+een constructie van~$\lfalse$ is als $g$ een constructie van $\lnot(!A
+\lor \lnot !A)$ is.
+
+Stel dat $g$ een constructie van $\lnot(!A \lor \lnot !A)$ is, dus een
+functie die een constructie van $!A \lor \lnot !A$ omzet in een constructie
+van~$\lfalse$. Een constructie van $!A \lor \lnot !A$ is een paar $\tuple{s,
+M}$. Daarin is $s = 1$ en is $M$ een constructie van $!A$, of $s = 2$ en $M$
+is een constructie van $\lnot !A$. Neem voor $h_1$ de functie die van een
+constructie~$M_1$ van $!A$ een constructie van $!A \lor \lnot !A$ maakt: ze
+maakt van $M_1$ het paar $\tuple{1, M_1}$. En neem voor $h_2$ de functie die
+van een constructie~$M_2$ van $\lnot !A$ een constructie van $!A \lor \lnot
+!A$ maakt: ze maakt van $M_2$ het paar $\tuple{2, M_2}$.
+
+Neem voor $k$ de functie $\comp{h_1}{g}$. Geef je haar een constructie
+van~$!A$, dan geeft ze een constructie van~$\lfalse$ terug. Ze is dus een
+constructie van~$!A \lif \lfalse$, oftewel van $\lnot !A$. Neem nu voor $l$ de
+functie $\comp{h_2}{g}$. Geef je haar een constructie van $\lnot !A$, dan
+levert ze een constructie van~$\lfalse$. Omdat $k$ een constructie van
+$\lnot !A$ is, is $l(k)$ een constructie van~$\lfalse$.
+
+Alles bij elkaar hebben we beschreven hoe je een constructie~$g$ van
+$\lnot(!A \lor \lnot !A)$ kunt omzetten in een constructie van~$\lfalse$. De
+functie $f$ die van een constructie~$g$ van $\lnot(!A \lor \lnot !A)$ de
+constructie $l(k)$ van~$\lfalse$ maakt, is dus een constructie van
+$\lnot\lnot(!A \lor \lnot !A)$.
+\end{ex}
+
+Je ziet dat het al snel omslachtig en verwarrend wordt om met de
+BHK-interpretatie te laten zien dat !!{formula}s intuïtionistisch geldig zijn.
+Gelukkig zijn er betere !!{derivation}{}ssystemen voor de intuïtionistische
+logica, en ook preciezere manieren om te zeggen wat de formules betekenen.
+\end{document}

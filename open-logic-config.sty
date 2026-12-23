@@ -109,18 +109,19 @@
 \dim_new:N \g__olplocfit_dim
 \seq_new:N \l__olplocfit_seq
 \box_new:N \l__olplocfit_box
+\tl_new:N \l__olplocfit_tl
 \cs_new_protected:Npn \OLPlocfittitle #1#2
   {
     \dim_gzero:N \g__olplocfit_dim
-    \tl_if_in:nnF {#2} { $ }
+    % the words of the title are measured without its formulas ("Representeerbaarheid in $\mathbf{Q}$" ran off the page)
+    \tl_set:Nn \l__olplocfit_tl {#2}
+    \regex_replace_all:nnN { \$ [^\$]* \$ } { } \l__olplocfit_tl
+    \seq_set_split:NnV \l__olplocfit_seq { ~ } \l__olplocfit_tl
+    \seq_map_inline:Nn \l__olplocfit_seq
       {
-        \seq_set_split:Nnn \l__olplocfit_seq { ~ } {#2}
-        \seq_map_inline:Nn \l__olplocfit_seq
-          {
-            \hbox_set:Nn \l__olplocfit_box {##1}
-            \dim_compare:nNnT { \box_wd:N \l__olplocfit_box } > { \g__olplocfit_dim }
-              { \dim_gset:Nn \g__olplocfit_dim { \box_wd:N \l__olplocfit_box } }
-          }
+        \hbox_set:Nn \l__olplocfit_box {##1}
+        \dim_compare:nNnT { \box_wd:N \l__olplocfit_box } > { \g__olplocfit_dim }
+          { \dim_gset:Nn \g__olplocfit_dim { \box_wd:N \l__olplocfit_box } }
       }
     \dim_compare:nNnT { \g__olplocfit_dim } > { \linewidth }
       {
@@ -203,7 +204,6 @@
   \ifin@\expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
     {#1}{\OLP@locbreakdots@{#1}}}
 \ExplSyntaxOn
-\tl_new:N \l__olplocfit_tl
 \cs_new_protected:Npn \OLP@locbreakdots@ #1
   {
     \tl_set:Nn \l__olplocfit_tl {#1}
@@ -225,7 +225,7 @@
 \newif\ifOLP@locwide
 \expandafter\let\expandafter\OLP@localignstar\csname align*\endcsname
 \expandafter\let\expandafter\OLP@locendalignstar\csname endalign*\endcsname
-\renewenvironment{align*}{\collect@body\OLP@localign}{}
+\renewenvironment{align*}{\collect@body\OLP@localign}{\ignorespacesafterend}
 \long\def\OLP@localign#1{\OLP@locin{\intertext}{#1}%
   \ifin@
     \global\OLP@locwidefalse
@@ -255,7 +255,7 @@
   \endgroup}
 \expandafter\let\expandafter\OLP@locmultlinestar\csname multline*\endcsname
 \expandafter\let\expandafter\OLP@locendmultlinestar\csname endmultline*\endcsname
-\renewenvironment{multline*}{\collect@body\OLP@locmultline}{}
+\renewenvironment{multline*}{\collect@body\OLP@locmultline}{\ignorespacesafterend}
 \long\def\OLP@locmultline#1{\OLP@loccheckplain{#1}%
   \ifOLP@locplain\sbox\OLP@locfitbox{$\displaystyle\begin{gathered}#1\end{gathered}$}\fi
   \ifOLP@locplain\ifdim\wd\OLP@locfitbox>\linewidth\else\OLP@locplainfalse
@@ -303,7 +303,7 @@
 % eqnarray*: measured as its three columns, as LaTeX sets them; one wider than the line is scaled down to it
 \expandafter\let\expandafter\OLP@loceqnstar\csname eqnarray*\endcsname
 \expandafter\let\expandafter\OLP@locendeqnstar\csname endeqnarray*\endcsname
-\renewenvironment{eqnarray*}{\collect@body\OLP@loceqnarray}{}
+\renewenvironment{eqnarray*}{\collect@body\OLP@loceqnarray}{\ignorespacesafterend}
 \def\OLP@loceqcr{{\ifnum0=`}\fi\@ifstar\OLP@loceqcr@\OLP@loceqcr@}
 \def\OLP@loceqcr@{\@ifnextchar[\OLP@loceqcr@@{\ifnum0=`{\fi}\cr}}
 \def\OLP@loceqcr@@[#1]{\ifnum0=`{\fi}\cr\noalign{\vskip#1}}
@@ -353,7 +353,7 @@
 \let\OLP@locnalign\align
 \let\OLP@locendnalign\endalign
 \def\align{\collect@body\OLP@locnumalign}
-\def\endalign{\ifOLP@locnumwrap\else\expandafter\OLP@locendnalign\fi}
+\def\endalign{\ifOLP@locnumwrap\ignorespacesafterend\else\expandafter\OLP@locendnalign\fi}
 \long\def\OLP@locnumalignorig#1{\begingroup\let\align\OLP@locnalign\let\endalign\OLP@locendnalign\OLP@locnumwrapfalse
   \begin{align}#1\end{align}\endgroup}
 \long\def\OLP@locnumalign#1{\OLP@locplaintrue
@@ -376,3 +376,13 @@
   \else\OLP@locnumalignorig{#1}\fi
   \OLP@locnumwraptrue}
 \OLPlocfitrestoreat
+
+% the names of the principles about stages (set theory)
+\renewcommand\stageshier{\emph{Stappen-zijn-de-sleutel}}
+\renewcommand\stagesord{\emph{Stappen-zijn-geordend}}
+\renewcommand\stagesacc{\emph{Stappen-stapelen-zich-op}}
+\renewcommand\stagessucc{\emph{Stappen-gaan-door}}
+\renewcommand\stagesinf{\emph{Stappen-bereiken-oneindig}}
+\renewcommand\limofsize{\emph{Beperking-van-grootte}}
+\renewcommand\stagesinex{\emph{Stappen-raken-nooit-op}}
+\renewcommand\stagescofin{\emph{Stappen-zijn-supercofinaal}}

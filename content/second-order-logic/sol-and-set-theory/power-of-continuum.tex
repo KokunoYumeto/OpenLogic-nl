@@ -72,7 +72,7 @@ De !!{formula}
   \fn{Pow}(Y, R, X) \ident \\
   \lforall[Z][(Z \subseteq X \lif \lexists[x][(Y(x) \land
     \fn{Codes}(x, R, Z))])] \land {} \\ \lforall[x][(Y(x) \lif
-  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)])]
+  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)]]
 \end{multline*}
 zegt twee dingen. Ten eerste wordt iedere deelverzameling van~$s(X)$
 met~$s(R)$ door minstens één element van $s(Y)$ gecodeerd. Ten tweede codeert elk
@@ -94,13 +94,10 @@ codeerdomein naar~$X$ zelf.
 De volgende zin legt die bewering vast:
 \begin{multline*}
   \lforall[X][\lforall[Y][\lforall[R][(\fn{Pow}(Y, R, X) \lif \\
-      \lnot \lexists[u][(\lforall[x][\lforall[y][((Y(x) \land Y(y) \land \eq[u(x)][u(y)]) \lif
-            \eq[x][y])]] \land {}\\
+      \lnot \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {}\\
         \lforall[x][(Y(x) \lif X(u(x)))])])]]]
 \end{multline*}
-Hij zegt dat geen functie de verschillende code-elementen uit de
-eerste aangegeven verzameling op verschillende elementen van de
-tweede kan zetten. De zin is geldig.
+Hij zegt dat geen injectieve functie elk code-element uit de verzameling $Y$ op een element van $X$ zet. De zin is geldig.
 \end{prop}
 
 \begin{explain}
@@ -112,11 +109,7 @@ grootte~$\aleph_0$ heeft. De grootte van $\Pow{\Nat}$ heet de
 ``grootte van het continuüm''. Dat is ook de grootte van alle punten
 op de reële getallenlijn,~$\Real$. Als het !!{domain} groot genoeg is
 om de machtsverzameling van !!a{denumerable}s verzameling te coderen,
-kunnen we deze grootte met codes herkennen. We nemen een verzameling
-$Y$ die iedere deelverzameling van een verzameling~$X$ van
-grootte~$\aleph_0$ precies één keer codeert. Een verzameling heeft de
-grootte van het continuüm als zij even groot is als die verzameling
-codes. Is het domein te klein en bevat het geen deelverzameling die
+kunnen we deze grootte met codes herkennen. We nemen een verzameling $Y$ die de machtsverzameling van een verzameling~$X$ van grootte~$\aleph_0$ codeert. Een verzameling heeft de grootte van het continuüm als zij even groot is als zo'n verzameling codes. Is het domein te klein en bevat het geen deelverzameling die
 even groot is als~$\Real$, dan kan ook geen relatie~$\Pow{X}$ coderen.
 \end{explain}
 
@@ -138,12 +131,11 @@ nooit dezelfde deelverzameling coderen.
 \begin{proof}
   De formule $\fn{Pow}(Y, R, X)$ zegt dat $s(Y)$ met~$s(R)$ alle
   deelverzamelingen van~$s(X)$ codeert. De formule
-  $\fn{Aleph}_0(X)$ zegt dat die laatste verzameling aftelbaar
-  oneindig is. Daarom is $s(Y)$ minstens zo groot als de grootte van
+  $\fn{Aleph}_0(X)$ zegt dat die laatste verzameling aftelbaar is. Daarom is $s(Y)$ minstens zo groot als de grootte van
   het continuüm. Zij kan nog groter zijn als meerdere elementen van
   $s(Y)$ dezelfde deelverzameling van~$X$ coderen. De laatste
   voorwaarde sluit dat uit. Zij eist dat de koppeling tussen de
-  elementen van $s(Y)$ en de deelverzamelingen van $s(X)$ via~$s(R)$
+  elementen van $s(Y)$ en de deelverzamelingen van $s(Z)$ via~$s(R)$
   !!{injective} is. Twee verschillende code-elementen mogen dus niet
   dezelfde verzameling aanwijzen.
 \end{proof}
@@ -151,15 +143,9 @@ nooit dezelfde deelverzameling coderen.
 \begin{prop}
 De uitspraak $\cardeq{\Domain{M}}{\Real}$ geldt precies als
 \begin{multline*}
-  \Sat{M}{\lexists[X][\lexists[Y][\lexists[R][(\fn{Aleph}_0(X) \land \fn{Pow}(Y, R, X) \land {} \\
-          \lforall[x][\lforall[y][((Y(x) \land Y(y) \land \lforall[z][(R(x,z) \liff R(y,z))]) \lif \eq[x][y])]] \land {} \\
-          \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {} \\\lforall[x][Y(u(x))])])]]]}.
+  \Sat{M}{\lexists[X][\lexists[Y][\lexists[R][(\fn{Aleph}_0(X) \land \fn{Pow}(Y, R, X) \land \\\lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {} \\\lforall[y][(Y(y) \lif \lexists[x][\eq[y][u(x)]])])])]]]}.
         \end{multline*}
-De formule rechts kiest een aftelbaar oneindige verzameling en een
-verzameling met precies één code voor iedere deelverzameling daarvan.
-De laatste functie geeft ieder domeinelement een verschillende plek
-in die codeverzameling. Andersom zit de codeverzameling al in het
-domein. De twee verzamelingen zijn dus even groot.
+De formule zegt dat er een aftelbaar oneindige verzameling is, en een verzameling die de machtsverzameling daarvan codeert. Ook is er een functie die verschillende domeinelementen verschillende uitkomsten geeft en die elk element van de codeverzameling als uitkomst heeft.
   \end{prop}
 
 \begin{explain}

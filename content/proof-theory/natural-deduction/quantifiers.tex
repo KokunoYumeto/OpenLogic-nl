@@ -1,0 +1,194 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{pt}{nat}{qua}
+
+\olsection{Reguliere \usetoken{p}{proof} en termen vervangen (substitutie)}
+
+De regels voor de kwantoren maken het iets ingewikkelder, want voor
+\Elim{\lexists} en~\Intro{\lforall} geldt een
+``eigenvariabelevoorwaarde''. De meeste problemen daarmee kunnen we
+voorkomen door ervoor te zorgen dat het !!{constant}~$c$ in zo'n stap
+nergens opnieuw wordt gebruikt. Daar hoort deze definitie bij.
+
+\begin{defn}
+Een !!{proof}~$\delta$ in natuurlijke deductie is \emph{regulier} als
+\begin{enumerate}
+  \item geen enkele eigenvariabele~$a$ de eigenvariabele is van meer dan
+  één stap met \Elim{\lexists} of~\Intro{\lforall}, en
+  \item een eigenvariabele~$a$ van een stap met \Elim{\lexists}
+  of~\Intro{\lforall} alleen in één direct deel!!{proof} van die stap
+  voorkomt: bij \Elim{\lexists} in dat van de nevenpremisse, en
+  bij~\Intro{\lforall} in dat van de premisse.
+\end{enumerate}
+\end{defn}
+
+\begin{lem}\ollabel{lem:subst-regular} Stel dat $\delta$ regulier is en
+eindigt in~$!C$. Stel dat $c$ !!a{constant} is dat in~$\delta$ niet als
+eigenvariabele is gebruikt, en dat $t$~een term is waarin geen
+eigenvariabelen van~$\delta$ voorkomen. Vervang in~$\delta$ overal waar $c$
+staat die~$c$ door~$t$. Wat je dan krijgt, $\Subst{\delta}{t}{c}$, is een
+regulier !!{proof}. De eind!!{formula} van $\Subst{\delta}{t}{c}$ is
+$\Subst{!C}{t}{c}$. Als $!A^x$ een openstaande aanname van~$\delta$ is, dan
+is $\Subst{!A}{t}{c}^x$ een openstaande aanname
+van~$\Subst{\delta}{t}{c}$.
+\end{lem}
+
+\begin{proof}
+  Met inductie naar $\pheight{\delta}$. Als $\pheight{\delta} = 0$, dan
+  bestaat $\delta$ alleen uit een aanname~$!A^x$. Dan is
+  $\Subst{\delta}{t}{c}$ gelijk aan~$\Subst{!A}{t}{c}^x$.
+
+  Als $\pheight{\delta} > 0$, onderscheiden we de gevallen naar de laatste stap in~$\delta$. De gevallen voor de regels van de
+  verbindingstekens uit de propositielogica zijn makkelijk, en die laten we aan jou over. Wij bekijken de gevallen waarin $\delta$ eindigt met
+  een kwantorstap.
+  \begin{enumerate}
+    \item Als de laatste stap $\Intro{\lforall}$ is, heeft $\delta$ de vorm
+    \[
+    \AxiomC{}
+    \RightLabel{$\delta'$}
+    \DeduceC{$!A(a,c)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x,c)]$}
+    \DisplayProof
+    \]
+    Volgens de inductiehypothese is $\Subst{\delta'}{t}{c}$ een regulier
+    !!{proof} van $!A(a,t)$. Omdat $a$ een eigenvariabele van~$\delta$ is,
+    komt $a$~niet in~$t$ voor. Daarom is de laatste stap in
+    $\Subst{\delta}{t}{c}$,
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\delta'}{t}{c}$}
+    \DeduceC{$!A(a,t)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x,t)]$}
+    \DisplayProof
+    \]
+    correct. Want $a$ zit niet in $t$, en dus komt~$a$ niet voor in de
+    conclusie en ook niet in een openstaande aanname.
+    \item Als de laatste stap $\Elim{\lforall}$ is, heeft $\delta$ de vorm
+    \[
+    \AxiomC{}
+    \RightLabel{$\delta'$}
+    \DeduceC{$\lforall[x][!A(x,c)]$}
+    \RightLabel{\Elim{\lforall}}
+    \UnaryInfC{$!A(s(c),c)$}
+    \DisplayProof
+    \]
+    Volgens de inductiehypothese is $\Subst{\delta'}{t}{c}$ een regulier
+    !!{proof} van $\lforall[x][!A(x,t)]$. (In de term~$s(c)$ in de conclusie
+    kan~$c$ voorkomen, maar dat hoeft niet.) De laatste stap in
+    $\Subst{\delta}{t}{c}$,
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\delta'}{t}{c}$}
+    \DeduceC{$\lforall[x][!A(x,t)]$}
+    \RightLabel{\Elim{\lforall}}
+    \UnaryInfC{$!A(s(t),t)$}
+    \DisplayProof
+    \]
+    is correct, en $!A(s(t),t) \ident \Subst{!A(s(c),c)}{t}{c}$. Het geval
+    van \Intro{\lexists} gaat net zo.
+  \item Als de laatste stap $\Elim{\lexists}$ is, heeft $\delta$ de vorm
+    \[
+    \AxiomC{}
+    \RightLabel{$\delta_1'$}
+    \DeduceC{$\lexists[x][!A(x,c)]$}
+    \AxiomC{$\Discharge{!A(a,c)}{x}$}
+    \RightLabel{$\delta_2'$}
+    \DeduceC{$!C$}
+    \DischargeRule{\Elim{\lexists}}{x}
+    \BinaryInfC{$!C$}
+    \DisplayProof
+    \]
+    Volgens de inductiehypothese zijn $\Subst{\delta_1'}{t}{c}$ en
+    $\Subst{\delta_2'}{t}{c}$ reguliere !!{proof}s: het eerste van
+    $\lexists[x][!A(x,c)]$, en het tweede van $!C$ uit de openstaande
+    aanname~$!A(a,t)$. Omdat $a$ een eigenvariabele van~$\delta$ is, komt
+    $a$~niet in~$t$ voor. Daarom is de laatste stap in
+    $\Subst{\delta}{t}{c}$,
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\delta'}{t}{c}$}
+    \DeduceC{$!A(a,t)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x,t)]$}
+    \DisplayProof
+    \]
+    correct: $\Subst{!A(x,t)}{a}{x} \ident \Subst{!A(a,c)}{t}{c}$, en $a$
+    komt niet voor in de conclusie~$!C$ en ook niet in een openstaande
+    aanname.
+  \end{enumerate}
+\end{proof}
+
+\begin{prop}\ollabel{prop:regular}
+Als $\delta$ !!a{proof} in \Log{N1c} of \Log{N1i} is, dan is er een regulier
+!!{proof}~$\delta'$ dat net zo in elkaar zit (en dus ook dezelfde
+!!{height} heeft), en dat alleen van $\delta$ verschilt doordat er
+eigenvariabelen zijn vervangen.
+\end{prop}
+
+\begin{proof}
+Alleen in dit bewijs spreken we het volgende af. Een eigenvariabelestap
+in~$\delta$ heet \emph{schoon} als zijn eigenvariabele niet ook de
+eigenvariabele van een andere stap is, en bovendien nergens in~$\delta$
+voorkomt behalve in het directe deel!!{proof} van die stap. Anders heet de
+stap \emph{vuil}. Neem voor $n$ het aantal vuile eigenvariabelestappen
+in~$\delta$. We laten met inductie naar~$n$ zien dat je $\delta$~kunt
+ombouwen tot het reguliere !!{proof}~$\delta'$ dat we zoeken. Als $n=0$, dan
+zijn alle eigenvariabelestappen in~$\delta$ schoon. Dan is $\delta$ al
+regulier en valt er niets te bewijzen. Anders kiezen we een
+eigenvariabelestap die zo hoog mogelijk staat, bijvoorbeeld een stap met
+\Intro{\lforall}. Het deel!!{proof}~$\delta_1$ van~$\delta$ dat in die stap
+eindigt, heeft de vorm
+    \[
+    \AxiomC{}
+    \RightLabel{$\delta_2$}
+    \DeduceC{$!A(c)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x)]$}
+    \DisplayProof
+    \]
+Omdat $c$ een eigenvariabele is, komt $c$ niet voor
+in~$\lforall[x][!A(x)]$ en ook niet in een openstaande aanname. Het bewijs
+$\delta_2$ is regulier, want er staan helemaal geen eigenvariabelestappen
+in. Neem voor $a$ !!a{constant} dat niet in~$\delta$ voorkomt. Volgens
+\olref{lem:subst-regular} is $\Subst{\delta_2}{a}{c}$ een regulier bewijs
+van $!A(a)$. Volgens de eigenvariabelevoorwaarde komt~$c$ in geen enkele
+openstaande aanname van~$\delta_2$ voor, en dus komt~$a$ in geen enkele
+openstaande aanname van~$\Subst{\delta_2}{a}{c}$ voor. Daarom kunnen
+we~$\Intro{\lforall}$ toepassen. Zo krijgen we het bewijs $\delta_1'$:
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\delta_2}{a}{c}$}
+    \DeduceC{$!A(a)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x)]$}
+    \DisplayProof
+    \]
+Zetten we dat in~$\delta$ op de plaats van $\delta_1$, dan hebben we een
+vuile eigenvariabelestap ingeruild voor een schone. Het enige verschil is
+dat de eigenvariabele $c$ is vervangen door~$a$. In het bewijs dat we zo
+krijgen, zitten minder dan $n$ vuile eigenvariabelestappen, en de rest volgt
+uit de inductiehypothese.
+\end{proof}
+
+\begin{prob}
+Beschrijf in het bewijs van \olref{prop:regular} het geval waarin de
+bovenste eigenvariabelestap een~\Elim{\lexists} is.
+\end{prob}
+
+We zullen niet steeds zeggen dat we deze propositie gebruiken, maar we
+nemen vanaf nu aan dat alle !!{proof}s waar we het over hebben, regulier
+zijn. Zijn ze dat niet, dan kunnen we altijd eigenvariabelen vervangen
+zodat ze het wel worden.
+
+\Olref{lem:subst-regular} en \olref{prop:regular} gelden ook voor
+\Log{N2c} en~\Log{N2i}. De bewijzen daarvan zijn een opgave.
+
+\end{document}

@@ -1,0 +1,155 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: sequents
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{pt}{nat}{seq}
+
+\olsection{Natuurlijke deductie met sequenten: \Log{N2c} en~\Log{N2i}}
+
+!!^a{proof}~$\delta$ in \Log{G1c} of \Log{G1i} laat zien dat de
+eind!!{formula}~$!A$ volgt uit de openstaande aannamen. Neem voor $\Gamma$
+de verzameling van de !!{formula}s~$!B$ waarvoor $!B^x$ een openstaande
+aanname in~$\delta$ is. Dan kunnen we dit opschrijven als
+$\delta \Proves \Gamma \Sequent !A$. Dat brengt ons op het idee dat we ook
+voor sequenten een systeem van natuurlijke deductie kunnen maken. In zo'n
+systeem staat in elke sequent van welke openstaande aannamen de !!{formula} rechts afhangt, dat wil zeggen welke aannamen openstaan in het deel!!{proof} dat in die
+sequent eindigt. Dat is natuurlijke deductie met sequenten, of natuurlijke
+deductie ``in sequentenstijl'', en de systemen die we zo krijgen, noemen we
+\Log{N2c} en~\Log{N2i}.
+
+Om \Log{N1} en \Log{N2} nog beter op elkaar te laten passen, nemen we voor
+de verzamelingen~$\Gamma$ links verzamelingen van gelabelde
+!!{formula}s~$x:!B$. De regels in \Log{N1} werken alleen op de !!{formula}s in de premissen, dat wil zeggen op de eind!!{formula}s van de directe deel!!{proof}s.
+Daarom werken de regels van \Log{N2} alleen op het succedent van de
+sequent. De gelabelde formules links in de sequenten kunnen we dus gewoon de
+context noemen.
+
+Bewijzen in \Log{N2} hebben bovenaan geen aannamen staan, maar axioma's van
+de vorm
+\[x:!A \Sequent !A.\]
+De regels komen precies overeen met de regels van \Log{N1}. Ze staan in
+\olref{tab:N2}.
+
+\subfile{rules-N2}
+
+De regels \Intro{\lif}, \Intro{\lnot}, \Elim{\lor} en \Elim{\lexists} mogen
+aannamen opheffen, maar ze hoeven dat niet echt te doen. Dat moeten we
+toestaan, net als in \Log{N1c} en \Log{N1i}. Daarom mag je de
+overeenkomstige regels in \Log{N2c} en~\Log{N2i} ook toepassen als de
+context!!{formula}s $!A$, $!B$ en $!A(a)$ die erbij horen, niet in de
+context van de premisse in kwestie staan.
+
+\begin{prop}
+Als $\delta$ in~\Log{N1c} of \Log{N1i} !!a{proof} van~$!A$ is, dan is er
+in~\Log{N2c} (\Log{N2i}) !!a{proof}~$\delta'$ van $\Gamma \Sequent !A$, waarbij $\Gamma$ de verzameling is van alle~$x:!B$ waarvoor $!B^x$ een openstaande aanname van~$\delta$ is.
+\end{prop}
+
+\begin{proof}
+  Met inductie naar $n=\pheight{\delta}$. Als $n=0$, dan bestaat $\delta$
+  uit één openstaande aanname~$!A^x$. Dan is $\Gamma = \{x:!A\}$, en is
+  $\Gamma \Sequent !A$ een axioma van \Log{N2c} of~\Log{N2i}.
+
+  Als $n>0$, onderscheiden we de gevallen naar de laatste stap in~$\delta$. We doen er maar één, en de rest mag je zelf doen, als oefening.
+
+  Stel dat de laatste stap $\Intro{\lif}$ is. Dan eindigt $\delta$ in
+  \[
+  \AxiomC{$\Discharge{!B}{x}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \DischargeRule{\Intro{\lif}}{x}
+  \UnaryInfC{$!B \lif !C$}
+  \DisplayProof
+  \]
+  Volgens de inductiehypothese is er in~\Log{N2c} (\Log{N2i})
+  !!a{proof}~$\delta_1'$ van $\Gamma' \Sequent !C$, waarin $\Gamma'$ de
+  gelabelde aannamen zijn die in~$\delta_1$ openstaan. Is $!B^x$ een
+  openstaande aanname van $\delta_1$, dan wordt die bij de \Intro{\lif}-stap
+  opgeheven, en zijn de openstaande aannamen van~$\delta$ dus
+  $\Gamma = \Gamma' \setminus \{x:!B\}$. Met andere woorden: $\delta_1'$ is
+  !!a{proof} van~$x:!B, \Gamma \Sequent !C$, en we kunnen voor $\delta'$ dit
+  nemen:
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1'$}
+  \Deduce$x:!B, \Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  Is $!B^x$ geen openstaande aanname van~$\delta_1$, dan heft \Intro{\lif}
+  geen aanname op, en hebben $\delta$ en $\delta_1$ dezelfde openstaande
+  aannamen. In~\Log{N2c} en~\Log{N2i} hoeft de contextformule $x:!B$ niet in
+  de premisse van \Intro{\lif} te staan. Dus kunnen we voor $\delta'$ dit
+  nemen:
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1'$}
+  \Deduce$\Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+
+  De gevallen waarin $\delta$ met een andere regel eindigt, gaan net zo.
+\end{proof}
+
+\begin{prop}
+Als $\delta$ in \Log{N2c} of \Log{N2i} !!a{proof} van
+$\Gamma \Sequent !A$ is, dan is er in \Log{N1c} (\Log{N1i})
+!!a{proof}~$\delta'$ met eind!!{formula}~$!A$ en met een openstaande aanname
+$!B^x$ voor elke $x:!B \in \Gamma$.
+\end{prop}
+
+\begin{proof}
+  Ook dit doen we met inductie, naar de !!{height}~$n$ van~$\delta$. Als
+  $n=0$, dan is $\delta$ een axioma, $x:!A \Sequent !A$. Het
+  !!{proof}~$\delta'$ is dan de aanname~$!A^x$.
+
+  Als $n>0$, onderscheiden we ook nu de gevallen naar de laatste stap in~$\delta$. Is die stap bijvoorbeeld~$\Intro{\lif}$, dan
+  eindigt~$\delta$ in
+  \[
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$x:!B, \Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \quad\text{ of }\quad
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  Volgens de inductiehypothese is er in~\Log{N1c} (\Log{N1i}) !!a{proof}
+  van~$!C$. In het eerste geval is $!B^x$ een openstaande aanname
+  van~$\delta'$, in het tweede geval niet. Voor het !!{proof}~$\delta'$
+  kunnen we in het eerste geval de linker nemen, en in het tweede geval de
+  rechter:
+  \[
+  \bottomAlignProof
+  \AxiomC{$\Discharge{!B}{x}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \DischargeRule{\Intro{\lif}}{x}
+  \UnaryInfC{$!B \lif !C$}
+  \DisplayProof
+  \quad\text{ of }\quad
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \RightLabel{\Intro{\lif}}
+  \UnaryInfC{$!B \lif !C$}
+  \DisplayProof
+  \]
+\end{proof}
+
+\end{document}

@@ -1,0 +1,125 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{fil}{int}
+
+\olsection{Inleiding}
+
+Bij een logica is een belangrijke vraag altijd of ze beslisbaar is: bestaat er
+een effectieve procedure, een vast stappenplan, die antwoord geeft op de vraag
+``is deze !!{formula} geldig?'' De propositielogica is beslisbaar. Of
+!!a{formula} een tautologie is, kunnen we nagaan door een waarheidstabel te
+maken, en de waarheidstabel van een bepaalde !!{formula} is eindig. Maar of een
+modale formule waar is in alle modellen, kunnen we niet zomaar nagaan, want er
+zijn oneindig veel modellen. We kunnen wel een lijst maken van alle eindige
+modellen die er voor een bepaalde formule toe doen. Alleen voor de
+!!{propositional variable}s die echt in de !!{formula} voorkomen, maakt het
+namelijk uit welke deelverzameling van de werelden erbij hoort. Ligt de
+toegankelijkheidsrelatie vast, dan zijn de mogelijkheden voor $V(p)$ gewoon alle
+deelverzamelingen van~$W$, en als $\card{W} = n$, dan zijn dat er $2^n$. Staan er $m$
+!!{propositional variable}s in onze !!{formula}~$!A$, dan zijn er dus
+$2^{nm}$ verschillende modellen met~$n$ werelden. Voor elk model kunnen we nagaan
+of~$!A$ waar is in alle werelden: we rekenen gewoon in elke wereld de
+waarheidswaarde van~$!A$ uit. Natuurlijk moeten we ook alle mogelijke
+toegankelijkheidsrelaties langs, maar ook daarvan zijn er op~$n$ werelden maar
+eindig veel. (Precies gezegd zijn het er evenveel als $W \times W$
+deelverzamelingen heeft, dus $2^{n^2}$.)
+
+Gaat het ons niet om de logica~\Log{K}, maar om een logica die is gedefinieerd
+met een bepaalde klasse van modellen (bijvoorbeeld de reflexieve en transitieve
+modellen)? Dan moeten we ook kunnen nagaan of de toegankelijkheidsrelatie van de
+juiste soort is. Dat kan als de frames waar het om gaat met modale !!{formula}s
+te definiëren zijn (hier door na te gaan of \Ax{T} en \Ax{4} geldig zijn op het
+frame). Het idee is dus: loop alle eindige frames langs, ga van elk frame na of
+het in de klasse zit waar het om gaat, maak dan een lijst van alle mogelijke
+modellen op dat frame, en ga na of $!A$ in elk daarvan waar is. Zo niet, stop
+dan: $!A$ is niet geldig in de klasse van modellen waar het om gaat.
+
+Er is een probleem met dit idee: we weten niet wanneer we mogen ophouden met
+zoeken, en of dat er ooit van komt. Heeft de !!{formula} een eindig tegenmodel,
+dan vindt onze procedure het. Maar heeft ze geen eindig tegenmodel, dan krijgen
+we nooit antwoord. Misschien is de !!{formula} geldig (dan is er helemaal geen
+tegenmodel), en misschien heeft ze alleen een oneindig tegenmodel, waar we nooit
+naar zullen kijken. Dat probleem is opgelost als we kunnen laten zien dat elke
+!!{formula} die een tegenmodel heeft, ook een eindig tegenmodel heeft. Is dat zo,
+dan zeggen we dat de logica de \emph{eindigemodeleigenschap} heeft.
+
+Maar hoe laat je zien dat een logica de eindigemodeleigenschap heeft? Je zou een
+manier kunnen zoeken om van een oneindig (tegen)model van~$!A$ een eindig model
+te maken. Lukt dat, dan geldt: is er een model waarin $!A$ niet waar is, dan is
+$!A$ ook niet waar in het eindige model dat je ervan maakt. Dat eindige model
+komt voor op onze lijst van alle eindige modellen, en zo stellen we van elke
+formule die niet geldig is, uiteindelijk vast dat ze dat niet is. Als de formule
+wel geldig is, stopt onze procedure niet. Maar misschien kunnen we ook nog laten
+zien dat het eindige model dat we krijgen nooit groter is dan een bepaalde
+maximale grootte, en dat die maximale grootte alleen van de !!{formula}~$!A$
+afhangt. Dan weten we tot welke grootte we de eindige modellen moeten nagaan als
+we een tegenmodel zoeken. Hebben we er dan nog geen gevonden, dan is er geen. En
+dan beslist onze procedure echt voor elke !!{formula}~$!A$ de vraag ``is $!A$
+geldig?''
+
+Van een oneindige structuur een eindige maken lukt vaak met de volgende
+aanpak. We ``identificeren'' !!{element}s van de structuur die zich op de punten
+waar het om gaat hetzelfde gedragen: die tellen we als één. Stel dat er
+in~$\mModel{M}$ oneindig veel werelden zijn die zich op die punten hetzelfde
+gedragen. Dan kunnen we misschien \emph{alle} werelden verdelen over eindig veel
+``klassen'' van zulke werelden (en die klassen mogen best oneindig zijn). Met
+andere woorden: we kunnen proberen de verzameling werelden op de juiste manier in
+delen te splitsen, zo dat er maar eindig veel delen zijn, elk met oneindig veel
+werelden. Dan definiëren we een nieuw model~$\mModel{M^*}$
+waarin de delen zelf de werelden zijn. Eindig veel delen in het oude model geven
+eindig veel werelden in het nieuwe model, en dat is dus een eindig model. Het
+deel waar een wereld~$w$ in zit, noemen we~$[w]$. We willen dat
+$\mSat{M}{!A}[w]$ geldt precies als $\mSat{M^*}{!A}[{[w]}]$, want als het oude
+model een tegenmodel voor~$!A$ was, moet het nieuwe dat ook zijn. Daarvoor moeten
+we de verdeling op de juiste manier definiëren, en ook de
+toegankelijkheidsrelatie van~$\mModel{M^*}$.
+
+Hoe dat zou gaan, zie je het best als je eerst doet alsof er geen
+toegankelijkheidsrelatie is. $\mSat{M}{\Box !B}[w]$ geldt precies als er een $v
+\in W$ is met $\mSat{M}{\Box !B}[v]$, en voor $\mModel{M^*}$ is dat net zo, maar
+dan met $[w]$ en $[v]$. Als eerste poging zeggen we dat twee werelden $u$ en $v$
+equivalent zijn (dus in hetzelfde deel zitten) als in allebei dezelfde
+!!{propositional variable}s waar zijn in~$\mModel{M}$: $\mSat{M}{p}[u]$ precies
+als $\mSat{M}{p}[v]$. Neem $V^*(p) = \Setabs{[w]}{\mSat{M}{p}[w]}$. We willen
+laten zien dat $\mSat{M}{!A}[w]$ geldt precies als $\mSat{M^*}{!A}[{[w]}]$. Dat
+zouden we natuurlijk met inductie bewijzen. We beginnen met $!A \equiv p$. Stel
+eerst dat $\mSat{M}{p}[w]$. Dan geldt $[w] \in V^*$ volgens de definitie, en dus
+$\mSat{M^*}{p}[{[w]}]$. Stel nu dat $\mSat{M^*}{p}[{[w]}]$. Dat betekent $[w] \in
+V^*(p)$, dus $\mSat{M}{p}[v]$ voor een of andere $v$ die equivalent is
+met~$w$. Maar ``$w$ is equivalent met $v$'' betekent ``$w$ en $v$ maken dezelfde
+!!{propositional variable}s waar'', dus geldt $\mSat{M}{p}[w]$. Dan de
+inductiestap, bijvoorbeeld voor $!A \ident \lnot !B$. $\mSat{M}{\lnot !B}[w]$
+geldt precies als $\mSat/{M}{!B}[w]$, dus precies als
+$\mSat/{M^*}{!B}[{[w]}]$ (volgens de inductiehypothese), dus precies als
+$\mSat{M^*}{\lnot !B}[{[w]}]$. Voor de andere niet-modale operatoren gaat het net
+zo. En het werkt ook voor $\Box$. Stel dat $\mSat{M^*}{\Box !B}[{[w]}]$. Dat
+betekent dat $\mSat{M^*}{!B}[{[u]}]$ voor elke $[u]$. Volgens de
+inductiehypothese geldt dan $\mSat{M}{!B}[u]$ voor elke $u$, en dus
+$\mSat{M}{\Box !B}[w]$.
+
+In het algemeen moeten we ook de toegankelijkheidsrelatie van $\mModel{M^*}$
+definiëren, en dan wordt het ingewikkelder. We noemen een model~$\mModel{M^*}$
+een \emph{filtratie} als de toegankelijkheidsrelatie~$R^*$ voldoet aan de
+voorwaarden die nodig zijn om het inductiebewijs hierboven te laten werken. Dan is
+$!A$ in elke filtratie~$\mModel{M^*}$ waar in $[w]$ precies als $!A$ in~$\mModel{M}$
+waar is in~$w$. Maar nu moeten we ook laten zien dat er filtraties
+\emph{zijn}: dat we~$R^*$ zo kunnen definiëren dat aan die voorwaarden is
+voldaan. Daarvoor is het niet genoeg dat werelden $u$, $v$ al equivalent zijn als
+ze dezelfde !!{propositional variable}s waar maken. We moeten eisen dat ze
+dezelfde sub!!{formula}s van~$!A$ waar maken. Omdat $!A$ maar eindig veel
+sub!!{formula}s heeft, is de filtratie dan nog steeds zeker eindig. Er is meer dan
+één manier om een filtratie te definiëren. En om ervoor te zorgen dat de
+toegankelijkheidsrelatie van de filtratie de eigenschappen heeft die we nodig
+hebben (reflexief zijn, transitief zijn, enzovoort), moeten we bij de definitie
+van~$R^*$ iets slims bedenken.
+
+
+\end{document}
+
+

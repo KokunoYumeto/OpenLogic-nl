@@ -1,0 +1,128 @@
+% part: proof-theory
+% chapter: propositions-as-types
+% section: proof-terms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{int}{pty}{ter}
+
+\olsection{Bewijstermen}
+
+In \Log{N1i} geven we aannamen een label met variabelen (bijvoorbeeld $!A^x$).
+Dat zijn de opheffingslabels. In \Log{N2i} heeft elke sequent
+$\Gamma \Sequent !A$ links, in de context~$\Gamma$, een lijst van paren van een
+variabele en een !!{formula}. In \Log{N2i} staat dus in elke sequent van
+!!a{proof} niet alleen wat het !!{proof} tot daar heeft bewezen (namelijk
+$!A$), maar ook welke aannamen er op dat punt openstaan (namelijk $\Gamma$).
+Wat als we in elke sequent ook nog opnemen \emph{hoe} $!A$ is bewezen? Daarvoor
+kunnen we een systeem \Log{tN2i} maken waarin \emph{termen als label} dienen.
+De sequenten hebben daarin de vorm $\Gamma \Sequent N : !A$. $\Gamma$~en $!A$
+zijn hetzelfde als eerst: een verzameling paren van de vorm $x: !B$, en de
+!!{formula} die volgens het deel!!{proof} dat in de sequent eindigt, uit de
+aannamen in~$\Gamma$ volgt. $N$~wordt een term waarin het !!{proof} vastligt
+dat in de sequent eindigt.
+
+De termen die we aan de sequenten geven, zijn opgebouwd uit variabelen $x$,
+$y$, \dots, met functiesymbolen die vastleggen welke stappen er tot dan toe
+zijn gezet. Voor elke afleidingsregel hebben we een eigen functiesymbool
+nodig. De functiesymbolen die bij !!{introduction}{}regels horen, heten
+``constructors'', en die bij !!{elimination}{}regels horen, heten
+``destructors''. Elk functiesymbool heeft evenveel argumenten als de regel
+premissen heeft. Voor \Intro{\land} en \Elim{\land}[1] zouden we bijvoorbeeld
+de functiesymbolen $c^\land$ (met 2 plaatsen) en $d^\land_1$ (met 1 plaats)
+kunnen nemen. In \Log{tN2i} worden deze regels dan
+\[
+\Axiom$\Gamma_1 \fCenter N: !A$
+\Axiom$\Gamma_2 \fCenter M: !B$
+\RightLabel{\Intro{\land}}
+\BinaryInf$\Gamma_1, \Gamma_2 \fCenter c^\land(N, m) : !A \land !B $
+\DisplayProof
+\quad
+\Axiom$\Gamma \fCenter N: !A \land !B$
+\RightLabel{\Elim{\land}[1]}
+\UnaryInf$\Gamma \fCenter d^\land_1(N) : !A$
+\DisplayProof
+\]
+Sommige regels heffen een aanname op. Dan staat er in een premisse van de regel
+een gelabelde !!{formula}~$x:!A$ die niet in de context van de conclusie staat.
+Dat moeten we ook in de bewijsterm aangeven. De functiesymbolen bij zulke regels
+\emph{binden} de variabelen die erbij horen. Zo gaat de regel \Intro{\lif} van
+de premisse $x:!A, \Gamma \Sequent !B$ naar $\Gamma \Sequent !A \lif !B$. De
+constructor $c^{\lif}$ heeft één argument, maar moet ook aangeven dat de
+variabele $x$ gebonden wordt. Zo zegt de bewijsterm dat de aanname met
+label~$x$ is opgeheven. Als de bewijsterm van de premisse bijvoorbeeld~$N$ is,
+kunnen we de bewijsterm van de conclusie schrijven als $c^{\lif}([x]N)$, en de
+regel als
+\[
+\Axiom$x:!A, \Gamma \fCenter N: !B$
+\RightLabel{\Intro{\lif}}
+\UnaryInf$\Gamma \fCenter c^{\lif}([x]N) : !A \lif !B$
+\DisplayProof
+\]
+
+Om !!a{proof} helemaal terug te kunnen vinden, hebben we nog iets meer nodig.
+Als de !!{formula}s in de premissen van een regel niet helemaal vastleggen wat
+de !!{formula} in de conclusie is, moeten we die informatie aan de term
+toevoegen. Dat is zo bij \Intro{\lif}, en daarom schrijven we
+$c^{\lif}([x:!A]N)$. Het is ook zo bij \Intro{\lor} en~\FalseInt, en daarom
+gebruiken we functiesymbolen waar die informatie in staat, bijvoorbeeld
+\[
+\Axiom$\Gamma \fCenter N:!A$
+\RightLabel{\Intro{\lor}[1]}
+\UnaryInf$\Gamma \fCenter c^{\lor{!B}}_1:!A \lor !B$
+\DisplayProof
+\quad
+\Axiom$\Gamma \fCenter N:\lfalse$
+\RightLabel{\FalseInt}
+\UnaryInf$\Gamma \fCenter d^\lfalse_{!A}(N):!A$
+\DisplayProof
+\]
+
+Met deze ideeën kun je een systeem van natuurlijke deductie in sequentenstijl
+maken waarin elke sequent de vorm $\Gamma \Sequent N : !A$ heeft, waarbij $N$~een \emph{bewijsterm} is.
+
+Zulke bewijstermen blijken nauw samen te hangen met termen in de zogenoemde
+\emph{getypeerde lambda-calculus}. Om dat te laten zien gebruiken we niet de
+algemene symbolen voor constructors en destructors van hierboven, maar de
+symbolen die in boeken en artikelen over de lambda-calculus staan. Dus in
+plaats van $c^{\lif}([x:!A]N)$ schrijven we
+$\lambd[\typeof{x}{!A}][N]$, in plaats van $d^{\lif}(N,M)$ schrijven we
+$(NM)$, in plaats van $c^\land(N,M)$ schrijven we $\pair{N}{M}$, en in plaats
+van~$d^\land_i(N)$ schrijven we $\proj{i}{N}$.
+
+\begin{defn}
+  Bewijstermen maken we inductief met deze regels:
+  \begin{enumerate}
+  \item Elke variabele $x$ is een bewijsterm (axioma's).
+  \item Als $x$ een variabele is, $!A$ !!a{formula} en $N$ een bewijsterm, dan
+    is $\lambd[\typeof{x}{!A}][N]$ ook een bewijsterm~(\Intro\lif).
+  \item Als $N$ en $M$ bewijstermen zijn, dan is $(NM)$ ook een
+    bewijsterm~(\Elim\lif).
+  \item Als $N$ en $M$ bewijstermen zijn, dan is $\pair{N}{M}$ een
+    bewijsterm~(\Intro\land).
+  \item Als $N$ een bewijsterm is, dan is $\proj{i}{N}$ ook een bewijsterm,
+    waarbij $i$ gelijk is aan $1$ of~$2$~(\Elim\land[i]).
+  \item Als $N$ een bewijsterm is en $!A$ een formule, dan is
+    $\inj[!A]{i}{!M}$ een bewijsterm, waarbij $i$ gelijk is aan $1$
+    of~$2$~(\Intro\lor[i]).
+  \item Als $M$, $N_1$ en $N_2$ bewijstermen zijn, en $x_1$ en $x_2$
+    variabelen, dan is $\dcase{M}{x_1}{N_1}{x_2}{N_2}$ een
+    bewijsterm~(\Elim\lor).
+  \item Als $N$ een bewijsterm is en $!A$ !!a{formula}, dan is
+    $\abort{!A}{N}$ een bewijsterm~(\FalseInt).
+  \end{enumerate}
+\end{defn}
+
+Niet elke bewijsterm is de bewijsterm van !!a{proof}. Zo hoort een term
+$\pair{N}{M}$ bij een bewijs dat eindigt met een~\Intro{\land}-stap. De
+eind!!{formula} daarvan is dus een conjunctie~$!A \land !B$. Die kan niet de
+hoofdpremisse van een regel~\Elim{\lif} zijn, en daarom kan $(\pair{N}{M}P)$
+niet de bewijsterm van een correct bewijs zijn. Alleen de bewijstermen die de
+regels van \Log{tN2ip} volgen, zijn \emph{correcte} bewijstermen. Die regels
+staan in \olref{tab:tN2ip}.
+
+\subfile{rules-tN2}
+
+\end{document}

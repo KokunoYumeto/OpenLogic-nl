@@ -1,0 +1,68 @@
+% Part: counterfactuals
+% Chapter: introduction
+% Section: material-conditional
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{cnt}{int}{mat}
+
+\olsection{De materiële als-dan}
+
+De eenvoudigste als-danzin heeft de vorm ``Als \dots{} dan \dots'', en op
+de puntjes staan weer gewone zinnen. Bijvoorbeeld: ``Als de butler het
+heeft gedaan, dan is de tuinman onschuldig.'' In een eerste cursus
+logica leer je zulke zinnen op te schrijven met het teken~$\lif$. Voor de
+twee delen op de puntjes neem je !!{formula}s, bijvoorbeeld $!A$
+en~$!B$, en de hele zin wordt dan $!A \lif !B$. Het deel na ``als'' heet
+het \emph{antecedent}, het deel na ``dan'' de \emph{consequent}. Wij
+zeggen meestal gewoon: het als-deel en het dan-deel.
+
+Het teken $\lif$ is \emph{waarheidsfunctioneel}. Dat betekent: of
+$!A \lif !B$ waar is ($\True$) of onwaar ($\False$), hangt alleen af van
+de waarheidswaarden van $!A$ en~$!B$. De formule $!A \lif !B$ is waar als
+$!A$~onwaar is of $!B$~waar is, en anders is ze onwaar. Heb je een
+verdeling van waarheidswaarden~$\pAssign v$, dan geldt dus
+$\pSat{v}{!A \lif !B}$ precies als $\pSat/{v}{!A}$ of
+$\pSat{v}{!B}$. Met deze betekenis heet het teken $\lif$ de
+\emph{materiële als-dan}; in veel boeken heet het de materiële
+implicatie.
+
+Uit deze afspraak volgt een aantal eenvoudige feiten. Het eerste is de
+deductiestelling:
+\begin{align}
+  \text{Als } \Gamma, !A \Entails !B \text{ dan } \Gamma \Entails !A \lif !B
+\end{align}
+Of de als-dan waar is, hangt alleen af van de waarheidswaarden van de
+delen: $!A \lif !B$ en $\lnot !A \lor !B$ zeggen precies hetzelfde.
+\begin{align}
+  !A \lif !B & \Entails \lnot !A \lor !B\\
+  \lnot !A \lor !B & \Entails !A \lif !B
+  \intertext{Een als-dan volgt uit het dan-deel, en ook uit de ontkenning van het als-deel:}
+  !B & \Entails !A \lif !B\\
+  \lnot !A & \Entails !A \lif !B
+  \intertext{Als een als-dan onwaar is, dan is het als-deel waar en het dan-deel niet, en omgekeerd. Dus als $!A \lif !B$ onwaar is, is $!A \land \lnot !B$ waar, en andersom:}
+  \lnot(!A \lif !B) & \Entails !A \land \lnot !B\\
+  !A \land \lnot !B & \Entails \lnot(!A \lif !B)
+  \intertext{Modus ponens mag. Uit het als-deel en de hele als-dan samen volgt het dan-deel:}
+  !A, !A \lif !B & \Entails !B
+  \intertext{Twee als-dans met hetzelfde als-deel kun je samennemen:}
+  !A \lif !B,  !A \lif !C & \Entails !A \lif (!B \land !C)
+  \intertext{Het als-deel mag je altijd sterker maken, door er een voorwaarde bij te zetten. De als-dan is, zoals dat heet, \emph{monotoon}:}
+  !A \lif !B & \Entails (!A \land !C) \lif !B
+  \intertext{De als-dan is transitief. Je mag schakels aan elkaar knopen; dat is de kettingregel:}
+  !A \lif !B, !B \lif !C & \Entails !A \lif !C
+  \intertext{Een als-dan mag je omdraaien als je beide delen ontkent. Wat je dan krijgt heet de contrapositie, en die zegt hetzelfde:}
+  !A \lif !B & \Entails \lnot !B \lif \lnot !A\\
+  \lnot !B \lif \lnot !A & \Entails !A \lif !B
+\end{align}
+
+In de wiskunde zijn dit allemaal nuttige stappen waar niets mis mee is.
+Maar bij filosofen en taalkundigen vind je stapels voorbeelden van
+buiten de wiskunde waarin dezelfde stappen fout lijken te gaan. Die
+wekken de indruk dat de materiële als-dan~$\lif$ niet het goede teken is
+voor gewone zinnen met ``als \dots{} dan \dots'', of in elk geval niet
+altijd.
+
+\end{document}

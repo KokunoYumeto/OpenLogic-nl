@@ -1,0 +1,123 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{int}{pty}{int}
+
+\olsection{Inleiding}
+
+De lambda-calculus is een eenvoudig rekenmodel. Je rekent er met termen, en die bouw je op uit variabelen. Als $N$ en $M$ termen zijn, dan is $(NM)$ ook een term (``$N$ toegepast op~$M$''). En als $N$ een term is, dan is $\lambd[x][N]$ dat ook. Komt de variabele~$x$ in $N$ voor, dan is die~$x$ in $\lambd[x][N]$ niet meer vrij: de operator $\lambd[x]$ bindt hem.
+
+Rekenen doe je door iets in te vullen. Heeft een term de vorm $(\lambd[x][N]M)$, dan kun je er $\Subst{N}{M}{x}$ van maken: in~$N$ vervang je elke vrije $x$ door $M$. Dat heet \emph{$\beta$-contraheren}. Je mag het ook doen met een stuk van een term, een deelterm. Krijg je $N'$ uit $N$ door een deelterm te $\beta$-contraheren, dan zeggen we dat $N$ naar~$N'$ \emph{$\beta$-converteert}, en schrijven we $N \redone N'$.
+
+Een berekening in de $\lambd$-calculus is een rij van zulke stappen: $N \redone N_1 \redone N_2 \redone \dots$. Eindigt die rij in een term $N_k$ waarin je geen enkele deelterm meer kunt $\beta$-contraheren, dan heet die term \emph{normaal}, of een normaalvorm van~$N$. Denk bij rekenen in de $\lambd$-calculus dus aan zulke rijen. De berekening stopt als er een normaalvorm uit komt, en die normaalvorm is dan de uitkomst. Dit eenvoudige rekenmodel blijkt Turing-volledig te zijn:
+elke partieel recursieve functie is te berekenen met een term in de
+$\lambd$-calculus.
+
+Haskell Curry en William Howard hebben los van elkaar ontdekt dat natuurlijke
+deductie en de $\lambd$-calculus heel erg op elkaar lijken. Je kunt een term
+$\lambd[x][N]$ zien als een functie: $x$ is het argument, en $N$ zegt hoe je
+de waarde berekent als je $x$ hebt. Met een term $(\lambd[x][N]M)$ pas je dan
+de functie $\lambd[x][N]$ toe op een argument~$M$, en $\beta$-contractie zegt
+hoe je dat uitrekent: vervang $x$ in $N$ door~$M$ (en reken dan verder met de
+term die je krijgt). Denk nu aan functies met een vast domein en een vast
+bereik. Als $A$ het domein van $\lambd[x][N]$ is en~$B$ het bereik, dan moeten
+we ons voorstellen dat er voor de variabele~$x$ alleen argumenten uit~$A$
+mogen worden ingevuld, en dat er uit $N$ waarden uit~$B$ komen. Dus zou
+$(\lambd[x][N]M)$ alleen iets moeten betekenen als $\lambd[x][N]$ een functie
+$A \to B$ is, en $M \in A$. Willen we die informatie aan de $\lambd$-calculus
+toevoegen, dan krijgen we de \emph{getypeerde} $\lambd$-calculus. In de
+getypeerde $\lambd$-calculus is niet elke uitdrukking $(\lambd[x][N]M)$ toegestaan. Toegestaan zijn alleen de uitdrukkingen waarin de ``typen'' van $\lambd[x][N]$ en van $M$ bij elkaar passen. Dan heeft $\lambd[x][N]$ type
+$A \lif B$, en heeft $M$ type~$A$. Het type van $\lambd[x][N]$ is alleen
+$A \to B$ als het type van $x$ gelijk is aan $A$, en het type van $N$ gelijk
+is aan~$B$. In het algemeen is niet elke uitdrukking $(M_1M_2)$ toegestaan.
+Alleen de termen $(M_1M_2)$ zijn toegestaan waarin $M_1$ type $A \to B$ heeft
+en $M_2$ type~$A$ heeft. Is dat zo, dan heeft $(M_1M_2)$ type~$B$.
+
+Deze typeringsregels komen duidelijk overeen met !!{proof}s in natuurlijke deductie. De typen geven we weer met !!{formula}s, en de !!{proof}s zelf met $\lambd$-termen. Zo hoort bij !!a{proof} van $!A \lif !B$ een term
+$\lambd[\typeof{x}{!A}][N]$ met het functietype $!A \lif !B$. De
+afleidingsregels van natuurlijke deductie komen overeen met typeringsregels in
+de getypeerde lambda-calculus. Bijvoorbeeld:
+\begin{prooftree}
+  \AxiomC{$\Discharge{!A}{x}$}
+  \DeduceC{$!B$}
+  \DischargeRule{\Intro\lif}{x}
+  \UnaryInfC{$!A \lif !B$}
+  \DisplayProof\bottomAlignProof
+  \quad\text{komt overeen met}\quad
+  \Axiom$x: !A \fCenter N: !B$
+  \UnaryInf$ \fCenter \lambd[\typeof{x}{!A}][N] : !A \lif !B$
+\end{prooftree}
+De regel rechts betekent: als $x$ type~$!A$ heeft en $N$ type~$!B$ heeft, dan
+heeft $\lambd[\typeof{x}{!A}][N]$ type~$!A \lif !B$.
+
+De regel $\Elim\lif$ komt overeen met de typeringsregel voor samengestelde
+termen:
+\[
+  \AxiomC{$!A \lif !B$}
+  \AxiomC{$!A$}
+  \RightLabel{\Elim\lif}
+  \BinaryInfC{$!B$}
+  \DisplayProof
+  \quad\text{komt overeen met}\quad
+  \Axiom$\fCenter M_1: !A \lif !B$
+  \Axiom$\fCenter M_2: !A$
+  \BinaryInf$ \fCenter (M_1M_2) : !B$
+  \DisplayProof
+\]
+Komt er na een regel \Intro\lif{} meteen een regel \Elim\lif{}, dan kun je het !!{proof} eenvoudiger maken:
+\begin{gather*}
+  \AxiomC{$\Discharge{!A}{x}$}
+  \DeduceC{$!B$}
+  \DischargeRule{\Intro\lif}{x}
+  \UnaryInfC{$!A \lif !B$}
+  \AxiomC{}
+  \DeduceC{$!A$}
+  \RightLabel{\Elim\lif}
+  \BinaryInfC{$!B$}
+  \DisplayProof
+  \quad\redone\quad
+  \AxiomC{}
+  \DeduceC{$!A$}
+  \DeduceC{$!B$}
+  \DisplayProof
+\end{gather*}
+en dat komt overeen met $\beta$-contractie van lambda-termen
+\[
+(\lambd[\typeof{x}{!A}][N]M) \quad\redone\quad
+\Subst{N}{M}{x}.
+\]
+
+Zulke overeenkomsten zijn er ook tussen de regels voor $\land$ en de
+``producttypen'', en tussen de regels voor $\lor$ en de ``somtypen''.
+
+Dit verband tussen termen in de simpel getypeerde lambda-calculus en !!{proof}s in natuurlijke deductie heet de Curry-Howard-correspondentie.
+Je komt het ook tegen als ``bewijzen als programma's'' of ``proposities als
+typen''. !!^{formula}s (proposities) horen bij typen, en bewijzen horen bij
+termen, maar er is nog meer. Dit is het overzicht:
+\begin{center}
+  \begin{tabular}{c c c}
+    logica & programma \\
+    \hline
+    propositie/!!{formula} & type \\
+    bewijs & term \\
+    aanname & variabele \\
+    opgeheven aanname & gebonden variabele \\
+    openstaande aanname & vrije variabele \\
+    $!A \lif !B$ & functietype \\
+    $!A \land !B$ & producttype \\
+    $!A \lor !B$ & somtype \\
+    $\lfalse$ & leeg type \\
+    \hline
+  \end{tabular}
+\end{center}
+
+De Curry-Howard-correspondentie is een van de pijlers onder bewijsassistenten
+(computerprogramma's voor bewijzen) en onder typecheckers voor programma's.
+Want nakijken of een bewijs een propositie echt bewijst (zoals we hierboven deden), komt neer op nakijken of een programma (een term) het type
+heeft dat ervoor is opgegeven.
+\end{document}

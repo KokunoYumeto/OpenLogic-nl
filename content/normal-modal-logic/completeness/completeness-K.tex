@@ -1,0 +1,65 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: completeness-K
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{com}{cmk}
+
+\olsection{Het canonieke model bepaalt de logica, en \Log{K} is volledig}
+
+Nu hebben we alles om met het canonieke model volledigheid te bewijzen. De
+!!{formula}s die waar zijn in het canonieke model voor~$\Sigma$ zijn namelijk
+precies de !!{formula}s die $\Sigma$-!!{derivable} zijn, en daar volgt
+volledigheid uit. Van een model met die eigenschap zeggen we dat het
+$\Sigma$ \emph{bepaalt}.
+
+\begin{defn}
+  Een model $\mModel{M}$ \emph{bepaalt} een normale modale logica~$\Sigma$
+  precies als voor alle !!{formula}s~$!A$ geldt: $\mSat{M}{!A}$ precies als
+  $\Sigma \Proves !A$.
+\end{defn}
+
+\begin{thm}[Bepaaldheid]\ollabel{thm:determination}
+   $\mSat{M^\Sigma}{!A}$ precies als $\Sigma \Proves !A$.
+\end{thm}
+
+\begin{proof}
+  Als $\mSat{M^\Sigma}{!A}$, dan geldt $\mSat{M^\Sigma}{!A}[\Delta]$ voor elke
+  volledige $\Sigma$-consistente verzameling $\Delta$. Volgens het
+  waarheidslemma geldt dus $!A \in \Delta$ voor elke volledige
+  $\Sigma$-consistente verzameling $\Delta$. En dan geldt volgens
+  \olref[lin]{cor:provability-characterization} (met $\Gamma = \emptyset$)
+  dat $\Sigma \Proves !A$.
+
+  Stel nu omgekeerd dat $\Sigma \Proves !A$. Volgens
+  \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-closed} zit~$!A$ dan
+  in elke volledige $\Sigma$-consistente verzameling $\Delta$. Volgens het
+  waarheidslemma geldt dus $\mSat{M^\Sigma}{!A}[\Delta]$ voor elke~$\Delta \in
+  W^\Sigma$, en dat betekent $\mSat{M^\Sigma}{!A}$.
+\end{proof}
+
+Omdat het canonieke model voor \Log{K} het systeem~\Log{K} bepaalt, volgt
+meteen dat~\Log{K} volledig is:
+
+\begin{cor}\ollabel{cor:Kcomplete}
+  De eenvoudigste modale logica \Log{K} is volledig voor de klasse van alle
+  modellen: als $\Entails !A$, dan $\Log{K} \Proves !A$.
+\end{cor}
+
+\begin{proof}
+  We bewijzen de contrapositie. Als $\Log{K} \Proves/ !A$, dan geldt volgens
+  de stelling over bepaaldheid $\mSat/{M^{\Log{K}}}{!A}$, en dus is $!A$ niet
+  geldig.
+\end{proof}
+
+In het algemeen willen we weten of een systeem $\Sigma$ volledig is voor een
+bepaalde klasse van modellen, bijvoorbeeld \Log{KTB4} voor de klasse van
+reflexieve, symmetrische en transitieve modellen. Dan is bepaaldheid alleen
+niet genoeg. We moeten ook laten zien dat het canonieke model voor het
+systeem $\Sigma$ in die klasse zit. Dat volgt niet vanzelf uit de manier
+waarop we het canonieke model hebben gemaakt, en het is ook niet altijd zo!
+
+\end{document}

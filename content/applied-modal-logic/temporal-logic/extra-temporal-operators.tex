@@ -1,0 +1,45 @@
+% Part: applied-modal-logic
+% Chapter: temporal-logic
+% Section: extra-operators
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{aml}{tl}{ext}
+
+\olsection{Nog twee operatoren: sinds en tot}
+
+De operatoren voor verleden en toekomst werken op één formule tegelijk.
+Soms zitten er in een tijdslogica ook operatoren die twee formules
+verbinden, $\Since $ en~$\Until$. Die zijn bedoeld voor ``sinds'' en
+``tot''. We voegen dan $\Since $ en~$\Until$ toe aan de taal van de
+tijdslogica, en aan de definitie van !!{formula} voegen we dit geval toe:
+
+\begin{itemize}
+\item[] Als $!A$ en $!B$ !!{formula}s zijn, dan zijn $(\Since  !A !B)$ en
+  $(\Until !A !B)$ allebei !!{formula}s.
+\end{itemize}
+
+De betekenis van deze operatoren leggen we als volgt vast:
+
+\begin{defn}\ollabel{defn:since-until}
+  Wanneer \emph{!!a{formula}~$!A$ waar is op tijdstip~$t$} in een
+  model~$\mModel M$, leggen we voor deze operatoren zo vast:
+  \begin{enumerate}
+  \item\ollabel{defn:sub:mmodels-since} \indcase{!A}{\Since  !B
+    !C}{$\mSat{M}{\indfrm}[t]$ precies als $\mSat{M}{!B}[t']$ voor
+    minstens één $t' \in T$ met $t' \prec t$, waarbij voor alle $s$ met
+    $t' \prec s \prec t$ geldt dat $\mSat{M}{!C}[s]$}
+   \item\ollabel{defn:sub:mmodels-until} \indcase{!A}{\Until !B
+    !C}{$\mSat{M}{\indfrm}[t]$ precies als $\mSat{M}{!B}[t']$ voor
+    minstens één $t' \in T$ met $t \prec t'$, waarbij voor alle $s$ met
+    $t \prec s \prec t'$ geldt dat $\mSat{M}{!C}[s]$}
+  \end{enumerate}
+\end{defn}
+
+$\Since  !B !C$ lees je als: ``Sinds $!B$ waar was, is $!C$~waar
+geweest.'' En $\Until !B !C$ lees je als: ``Tot $!B$ waar is, zal
+$!C$~waar zijn.''
+
+\end{document}

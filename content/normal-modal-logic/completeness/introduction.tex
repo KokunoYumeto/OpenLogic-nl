@@ -1,0 +1,70 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{com}{int}
+
+\olsection{Inleiding}
+
+Neem een modaal systeem $\Sigma$. De correctheidsstelling zegt: als $\Sigma
+\Proves !A$, dan is $!A$ geldig in elke klasse $\mClass{C}$ van modellen
+waarin alle invullingen van alle !!{formula}s in~$\Sigma$ geldig zijn. Dat
+betekent bijvoorbeeld: als $\Log{K} \Proves !A$, dan is $!A$ waar in alle
+modellen; als $\Log{KT} \Proves !A$, dan is $!A$ waar in alle reflexieve
+modellen; als $\Log{KD} \Proves !A$, dan is $!A$ waar in alle seriële
+modellen, enzovoort.
+
+Volledigheid is het omgekeerde van correctheid. Dat \Log{K} volledig is,
+betekent bijvoorbeeld: als !!a{formula}~$!A$ geldig is, dan $\Proves
+!A$. Volledigheid bewijzen is een stuk lastiger dan correctheid bewijzen.
+Het helpt om eerst naar de contrapositie te kijken: \Log{K} is volledig
+precies als elke !!{formula}~$!A$ met $\Proves/ !A$ een tegenmodel heeft, dus een
+model~$\mModel{M}$ met $\mSat/{M}{!A}$. We kunnen (door $!A$ te ontkennen)
+ook bewijzen dat elke !!{formula}~$!A$ met $\Proves/ \lnot !A$ een model heeft;
+dat komt op hetzelfde neer. Als we zo'n model maken, kunnen we gebruiken
+wat er in $!A$ staat. Dat doen we ook vaak als we een model zoeken voor
+een bepaalde !!{formula}. Zoeken we bijvoorbeeld een tegenmodel voor $p \lif
+\Box q$, dan weten we dat er een wereld in moet zitten waar $p$ waar is en
+$\Box q$ onwaar. En als $\Box q$ onwaar is in een wereld, dan moet er
+vanuit die wereld een wereld toegankelijk zijn waar $q$ onwaar is. Meer dan dit
+hoeven we niet te weten: in welke werelden welke !!{propositional variable}s waar
+zijn, en welke werelden vanuit welke werelden toegankelijk zijn.
+
+Maar bij een volledigheidsbewijs hebben we niet één bepaalde
+!!{formula}~$!A$ waarvoor we een model maken. We willen laten zien dat er een
+model bestaat voor elke $!A$ waarvoor $\Proves/[\Sigma] \lnot !A$. Die eis
+is echt nodig: \emph{als} $\Proves[\Sigma] \lnot !A$, dan is er volgens de
+correctheidsstelling geen model voor~$!A$ (waarin $\Sigma$ waar is). Nu
+geldt $\Proves/[\Sigma] \lnot !A$ precies als $!A$ $\Sigma$-consistent is.
+($\Sigma \Proves/[\Sigma] \lnot !A$ en $!A \Proves/[\Sigma] \lfalse$ zijn namelijk
+equivalent.) We moeten dus een model maken
+voor elke $\Sigma$-consistente !!{formula}.
+
+Dat pakken we als volgt aan. We zoeken een $\Sigma$-consistente verzameling
+!!{formula}s waar~$!A$ in zit, maar ook andere formules, die ons vertellen
+hoe de wereld die $!A$ waar maakt eruit moet zien. Zulke verzamelingen heten
+\emph{volledige} $\Sigma$-consistente verzamelingen. Een model met één
+enkele wereld is niet genoeg om~$!A$ waar te maken: er zijn meer werelden
+nodig, en een toegankelijkheidsrelatie. In de volledige
+$\Sigma$-consistente verzameling waar~$!A$ in zit, zitten ook andere
+!!{formula}s, van de vorm $\Box !B$ en~$\Diamond !C$. In alle toegankelijke
+werelden moet $!B$ waar zijn, en in minstens één ervan moet $!C$ waar zijn.
+Om dat voor elkaar te krijgen, nemen we gewoon \emph{alle} mogelijke
+volledige $\Sigma$-consistente verzamelingen als werelden. De kunst is dan
+om te bepalen wanneer in ons model de ene volledige $\Sigma$-consistente
+verzameling toegankelijk moet zijn vanuit de andere.
+
+We zullen laten zien wat er geldt in het model dat we zo definiëren. Een
+wereld is daar ook een volledige $\Sigma$-consistente verzameling, en $!A$ is
+waar in die wereld precies als $!A$ !!a{element} van die verzameling
+is. Als $!A$ $\Sigma$-consistent is, dan is $!A$ !!a{element} van minstens
+één volledige $\Sigma$-consistente verzameling (dat gaan we bewijzen), en
+dus is er een wereld waar $!A$~waar is. We krijgen zo één model waarin elke
+$\Sigma$-consistente !!{formula}~$!A$ waar is in een of andere wereld. Dat
+ene model is het \emph{canonieke} model voor~$\Sigma$.
+
+\end{document}

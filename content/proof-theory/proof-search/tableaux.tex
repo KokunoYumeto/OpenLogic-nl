@@ -1,0 +1,189 @@
+% Part: proof-theory
+% Chapter: proof-search
+% Section: tableaux
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{pt}{ps}{tab}
+
+\olsection{Tableaus}
+
+Tableausystemen zijn !!{proof}{}systemen die nauw verwant zijn aan
+sequentencalculi. Ze zijn heel geschikt om bewijzen te zoeken, met de hand en ook
+met een computerprogramma. We bouwen hier geen bomen van sequenten: in een
+tableausysteem is !!a{proof} een boom van !!{formula}s. Maar anders dan bij
+natuurlijke deductie zijn de regels een spiegelbeeld van die van de
+sequentencalculus. Een !!{proof} in de vorm van een tableau is in feite een
+zoektocht naar een model, helemaal uitgeschreven. Daarom heten ze ook wel
+\emph{semantische} tableaus, of \emph{waarheidsbomen}.
+
+Een tableau \emph{met tekens} is een boom van !!{formula}s met een teken ervoor. Ze
+hebben de vorm $\sFmla{\True}{!A}$ of $\sFmla{\False}{!A}$. De bomen groeien naar
+beneden. Ze beginnen met !!{formula}s die zeggen wat we willen bewijzen. Willen we
+bijvoorbeeld een sequent $!A, !B \Sequent !C, !D$ bewijzen, dan begint het tableau
+met $\sFmla{\True}{!A}, \sFmla{\True}{!B}, \sFmla{\False}{!C}, \sFmla{\False}{!D}$.
+Want !!a{structure} waarin $!A$ en~$!B$ waar zijn en $!C$ en~$!D$ onwaar, is
+!!a{structure} die laat zien dat $!A, !B \Sequent !C, !D$ niet geldig is.
+
+Een blad van het tableau (een knoop helemaal onderaan) kun je laten doorgroeien met \emph{takregels}. Die zetten extra knopen op dezelfde tak, of ze zetten er
+twee knopen naast elkaar onder. Dan splitst de tak zich in twee nieuwe takken. Je mag
+de regels toepassen op elke !!{formula} met teken die er op dezelfde tak boven staat.
+De takregels van het klassieke tableausysteem \Log{Tc} staan in
+\olref{tab:Tc}.
+
+\subfile{rules-Tc}
+
+Je ziet dat het gewoon de regels van \Log{G3c} zijn, maar dan ondersteboven. De tekens
+$\True$ en $\False$ laten zien aan welke kant van een sequent !!a{formula} de
+hoofdformule is: $\True$ betekent links, en $\False$ betekent rechts.
+
+Een tak van een tableau is \emph{gesloten} als er $\sFmla{\True}{!A}$ en ook
+$\sFmla{\False}{!A}$ op staat, of als er $\sFmla{\True}{\lfalse}$ op staat. Als elke tak
+gesloten is, zeggen we dat het hele tableau gesloten is. Hier zie je bijvoorbeeld een
+gesloten tableau voor
+$!A \lor (!B \land !C) \Sequent (!A \lor !B) \land (!A \lor !C)$. Het begint dus met
+$\sFmla{\True}{!A \lor (!B \land !C)}$ en
+$\sFmla{\False}{(!A \lor !B) \land (!A \lor !C)}$:
+\begin{maxwidth}
+  \begin{tableau}{}
+  [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
+    just=\TAss, checked
+    [\sFmla{\False}{(\formula{A} \lor \formula{B}) \land
+        (\formula{A} \lor \formula{C})}, just=\TAss, checked
+      [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\lor}[1]}
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{B}},
+              just={\TRule{\False}{\lor}[4]}, close]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{C}},
+              just={\TRule{\False}{\lor}[4]}, close]
+          ]
+        ]
+      ]
+      [\sFmla{\True}{\formula{B} \land \formula{C}},
+        just={\TRule{\True}{\lor}[1]}, checked
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\True}{\formula{B}},
+            just={\TRule{\True}{\land}[3]}, move by=2
+            [\sFmla{\True}{\formula{C}},
+              just={\TRule{\True}{\land}[3]}
+              [\sFmla{\False}{\formula{A}},
+                just={\TRule{\False}{\lor}[4]}
+                [\sFmla{\False}{\formula{B}},
+                  just={\TRule{\False}{\lor}[4]},close
+                ]
+              ]
+            ]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\True}{\formula{B}},
+            just={\TRule{\True}{\land}[3]}, move by=2
+              [\sFmla{\True}{\formula{C}},
+                just={\TRule{\True}{\land}[3]}
+                [\sFmla{\False}{\formula{A}},
+                  just={\TRule{\False}{\lor}[4]}
+                  [\sFmla{\False}{\formula{C}},
+                  just={\TRule{\False}{\lor}[4]},close
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+\end{tableau}
+\end{maxwidth}
+
+De vinkjes geven aan dat de overeenkomstige regel op !!a{formula} is toegepast, op alle
+takken daaronder. Het symbool $\otimes$ geeft aan dat een tak gesloten is. De rijen van het tableau zijn genummerd. De nummers achter de regels geven aan op welke
+!!{formula}s met teken de regel is toegepast (namelijk op de !!{formula} die op dezelfde tak in de rij met dat nummer staat).
+
+Met tableaus is een bewijs zoeken makkelijk. We maken een tableau in ronden. In ronde
+$0$ schrijf je gewoon de !!{formula}s waarmee je begint, bovenaan op. In ronde $n+1$ doe
+je voor elk blad het volgende. Zoek de eerste (bovenste) niet-atomaire formule met teken
+die nog niet is afgevinkt, en die niet de vorm $\sFmla{\True}{\lforall}$ of
+$\sFmla{\False}{\lexists}$ heeft. Pas op die formule de takregel toe. Heb je de regel toegepast op elke tak waar die formule met teken op staat, vink
+die formule dan af. (Het voorbeeld hierboven is met dit algoritme gemaakt.)
+
+!!^{formula}s met teken van de vorm $\sFmla{\True}{\lforall}$ en
+$\sFmla{\False}{\lexists}$ vinken we nooit af. Die moeten we dus apart behandelen. Zijn ze
+er, dan moeten we ervoor zorgen dat de regels $\TRule{\True}{\forall}$ en
+$\TRule{\False}{\lexists}$ vroeg of laat worden toegepast voor alle termen die in aanmerking
+komen. Dat lukt bijvoorbeeld als je ze in elke ronde toepast op al zulke formules op elke
+tak (nadat je de bovenste !!{formula} met teken hebt gehad die niet deze vorm heeft). De
+term $t$ die je gebruikt, is de eerste term~$t$ die je kunt maken uit de !!{constant}s die
+al op de tak voorkomen (of uit $\Obj c_0$ als er geen !!{constant} voorkomt) en de
+!!{function}s in de !!{formula}s waarmee je begon, en waarvoor de overeenkomstige
+!!{formula} met teken, $\sFmla{\True}{!B(t)}$ of~$\sFmla{\False}{!B(t)}$, nog niet op de
+tak staat.
+
+Stel dat er met deze manier van zoeken geen gesloten tableau uit komt. Dan zijn er twee
+mogelijkheden. Er kan een eindige open tak zijn waarop alle niet-atomaire !!{formula}s zijn
+afgevinkt, behalve die van de vorm $\sFmla{\True}{\lforall}$ en
+$\sFmla{\False}{\lexists}$, en daarop is de regel dan voor elke beschikbare term toegepast. Of het
+zoeken geeft een oneindige boom die eindig vertakkend is, en daar moet een oneindige tak in
+zitten. Net als in \olref[cpl]{sec} kunnen we dan !!a{structure}~$\Struct{M}$ definiëren
+waarin dit geldt: als $\sFmla{\True}{!A}$ op de tak staat, dan $\Sat{M}{!A}$, en als
+$\sFmla{\False}{!A}$ erop staat, dan $\Sat/{M}{!A}$. (Neem
+$\Theta = \Setabs{!A}{\sFmla{\True}{!A} \text{ op de tak}}$ en
+$\Xi = \Setabs{!A}{\sFmla{\False}{!A} \text{ op de tak}}$.)
+
+Tableaus die je zo hebt gemaakt, kun je makkelijk vertalen naar bewijzen in \Log{G3c}. Je
+geeft dan elke knoop een sequent. Als de formules waarmee je begint, bij een sequent
+$\Gamma \Sequent \Delta$ horen, geef dan elk van die formules het label
+$\Gamma \Sequent \Delta$. Stel dat je een tak uitbreidt door een regel toe te passen op een
+!!{formula} met teken. Is dat $\sFmla{\True}{!A}$, dan krijgt het blad het label
+$!A, \Pi \Sequent \Lambda$. Is het $\sFmla{\False}{!A}$, dan krijgt het blad het label
+$\Pi \Sequent \Lambda, !A$. Waar je in het tableau een regel \TRule{\True}{\star} toepast,
+pas je op de sequent de regel \LeftR{\star} toe (met $!A$ als hoofdformule). Waar je een
+regel \TRule{\False}{\star} toepast, pas je de regel \RightR{\star} toe. De premissen van
+die regel zijn de labels van de overeenkomstige knopen die er in het tableau bij komen. Als een
+tableau sluit met $\sFmla{\True}{!A}$ en $\sFmla{\False}{!A}$, dan is het
+label van het laatste blad een sequent van de vorm $!A, \Pi \Sequent \Lambda, !A$. Sommige
+knopen die in het tableau op elkaar volgen, krijgen dezelfde sequent. Haal zulke dubbele
+weg. Zo levert het tableau hierboven dit !!{proof} op:
+
+\begin{maxwidth}
+$
+\Axiom$!A \fCenter !A, !B$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$!A \fCenter !A \lor !B$
+\Axiom$!A \fCenter !A, !C$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$!A \fCenter !A \lor !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!A \fCenter (!A \lor !B) \land (!A \lor !C)$
+\Axiom$!B, !C \fCenter !A, !B$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$!B, !C \fCenter !A \lor !B$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!B \land !C \fCenter !A \lor !B$
+\Axiom$!B, !C \fCenter !A, !C$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$!B, !C \fCenter !A \lor !C$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!B \land !C \fCenter !A \lor !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!B \land !C \fCenter (!A \lor !B) \land
+(!A \lor !C)$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$!A \lor (!B \land !C) \fCenter (!A \lor !B) \land
+(!A \lor !C)$
+\DisplayProof$
+\end{maxwidth}
+
+\end{document}

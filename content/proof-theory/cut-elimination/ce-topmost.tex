@@ -1,0 +1,642 @@
+% Part: proof-theory
+% Chapter: cut-elimination
+% Section: ce-topmost
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{pt}{cut}{top}
+
+\olsection{De bovenste sneden wegwerken}
+
+\begin{defn}
+Neem !!a{proof}~$\pi$ dat eindigt met de regel \CutCS{},
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+en waarin verder geen \CutCS-stappen zitten. De \emph{snedehoogte}
+van~$\pi$ is $\cheight{\pi} = \pheight{\pi_1} + \pheight{\pi_2}$. De
+\emph{snederang} van~$\pi$ is $\cutrank{\pi} = \depth{!A}$.
+\end{defn}
+
+\begin{lem}\ollabel{lem:cut-adm-G3c}
+De regel \CutCS{} is toelaatbaar in~\Log{G3c}. Met andere woorden: als
+$\pi$ !!a{proof} is dat eindigt met één~\CutCS{} en verder alleen regels
+van~$\Log{G3c}$ gebruikt, dan is er in~\Log{G3c} !!a{proof}~$\pi'$ met
+dezelfde eindsequent.
+\end{lem}
+
+\begin{proof}
+We bewijzen dit met inductie naar twee dingen tegelijk, de snedehoogte en
+de snederang (dubbele inductie). Het !!{proof}~$\pi$ eindigt in:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+
+Het begin van de inductie: $\cheight{\pi} = 0$ en $\cutrank{\pi} = 0$.
+Omdat $\cheight{\pi} = \pheight{\pi_1} + \pheight{\pi_2} = 0$, zijn
+$\Gamma \Sequent \Delta, !A$ en $!A, \Gamma \Sequent \Delta$ allebei
+axioma's. Er zijn twee gevallen: (a)~in een van de twee is $!A$ niet de
+hoofdformule, of (b)~$!A$ is in allebei de hoofdformule. We laten hieronder
+zien dat $\Gamma \Sequent \Delta$ in beide gevallen een axioma moet zijn
+(en daar hebben we de inductiehypothese niet voor nodig).
+
+We onderscheiden nu een aantal mogelijke gevallen. We kijken of $\pi_1$ en
+$\pi_2$ axioma's zijn of eindigen met een afleidingsstap, en of $!A$~in die
+stap de hoofdformule is of niet. Met de gevallen A en~B hebben we het begin
+van de inductie gehad. In de stap van de inductie nemen we aan dat
+$\cheight{\pi} > 0$ of $\cutrank{\pi} > 0$ (of allebei). We mogen dan de
+inductiehypothese gebruiken. Die zegt het volgende. Neem een !!{proof} dat
+eindigt met één~\CutCS{}. Als de snederang $= \cutrank{\pi}$ is en de
+snedehoogte $< \cheight{\pi}$, of als de snederang~$< \cutrank{\pi}$ is,
+dan kun je die laatste~\CutCS{} weghalen. Het geval waarin
+$\cheight{\pi} = 0$ (beide premissen zijn axioma's) valt onder de
+gevallen~A en~B. De gevallen waarin $\cheight{\pi} > 0$ vallen onder de
+gevallen C--D.
+
+\paragraph{Geval A:}
+Er is een $!B$ die in $\Gamma$ én in~$\Delta$ voorkomt. Dan is
+$\Gamma \Sequent \Delta$ een axioma (als $!B$~atomair is), of hij heeft
+volgens \olref[seq][ex]{prop:G3c-axioms} in \Log{G3c} !!a{proof}~$\pi'$
+zonder \CutCS{}. Daarmee hebben we geval~(a) van het begin van de inductie gehad.
+Want als $!A$ niet de hoofdformule is in $\Gamma \Sequent \Delta, !A$, of
+niet in $!A, \Gamma \Sequent \Delta$, en dit zijn axioma's, dan moet er een
+andere, atomaire~$!B$ zijn die in $\Gamma$ én in~$\Delta$ voorkomt. We
+hebben hiermee ook de stap van de inductie gehad voor het geval dat een van
+de premissen een axioma is waarin $!A$ niet de hoofdformule is (ook als de
+andere premisse de conclusie van een regel is).
+
+\paragraph{Geval B:} Beide premissen zijn axioma's, en $!A$ is de
+hoofdformule en dus atomair. Kijk naar de linkerpremisse,
+$\Gamma \Sequent \Delta, !A$. Omdat $!A$ de hoofdformule is, moet $!A$ in
+$\Gamma$ voorkomen (anders zou $\Gamma \Sequent \Delta, !A$ geen axioma
+zijn). Op dezelfde manier moet $!A$ in $\Delta$ voorkomen, want anders zou
+$!A, \Gamma \Sequent \Delta$ geen axioma zijn. Dus $!A$ is atomair en komt
+in $\Gamma$ én in $\Delta$ voor, en daarom is $\Gamma \Sequent \Delta$ een
+axioma. Daarmee hebben we geval~(b) van het begin van de inductie gehad.
+
+\begin{center}
+De gevallen A en B kun je ook op deze manier behandelen:
+\end{center}
+
+\paragraph{Geval A:} Een van de premissen van de snede is een axioma van de
+vorm $!C, \Gamma' \Sequent \Delta', !C$ met $!C$~atomair. Als $!C$ niet de
+snede!!{formula}~$!A$ is, dan moet $!C$ in $\Gamma$ én in~$\Delta$
+voorkomen. Dan is $\Gamma \Sequent \Delta$ een axioma, en dat kunnen we
+als~$\pi'$ nemen. Als $!C \ident !A$ wel de snede!!{formula} is, dan is er
+een van deze twee dingen aan de hand. Is de linkerpremisse een axioma, dan geldt $!A \in \Gamma$ en $\Gamma = \Gamma', !A$. Is de rechterpremisse een
+axioma, dan geldt $!A \in \Delta$ en $\Delta = \Delta', !A$. In het eerste geval
+is $\pi_2$ !!a{proof} van $!A, !A, \Gamma' \Sequent \Delta$, en omdat
+\LeftR{\Contraction} toelaatbaar is
+(\olref[seq][inv]{prop:G3c-cont-adm}), is er !!a{proof} van
+$\Gamma \Sequent \Delta$. In het tweede geval is $\pi_2$ !!a{proof} van
+$\Gamma \Sequent \Delta', !A, !A$, en omdat \RightR{\Contraction}
+toelaatbaar is, krijgen we !!a{proof} van $\Gamma \Sequent \Delta$.
+
+\paragraph{Geval B:} Een van de premissen is een axioma van de
+vorm~$\lfalse, \Gamma' \Sequent \Delta'$. Als de linkerpremisse zo'n axioma is, dan geldt $\lfalse \in \Gamma$, en is $\Gamma \Sequent \Delta$ ook een axioma. Als de rechterpremisse zo'n axioma is, dan geldt $\lfalse \in \Gamma$ (en dan is $\Gamma \Sequent \Delta$ weer een axioma), of
+$!A \ident \lfalse$. In dat laatste geval is $\pi_1$ !!a{proof} van
+$\Gamma \Sequent \Delta, \lfalse$. Daar kunnen we !!a{proof}
+van~$\Gamma \Sequent \Delta$ van maken door in~$\pi_1$ uit het succedent
+van elke sequent één exemplaar van~$\lfalse$ weg te halen. (Als oefening:
+ga dit na met inductie naar~$\pheight{\pi_1}$.)
+
+Stel nu dat geval~A en geval~B allebei niet van toepassing zijn. In de
+gevallen die overblijven, is $\cheight{\pi} > 0$. Minstens een van de
+premissen is dus de conclusie van een afleidingsstap.
+
+\paragraph{Gevallen C en D: sneden naar boven schuiven.}
+Alle mogelijkheden in de gevallen~C en~D volgen hetzelfde patroon. We
+beginnen met !!a{proof} dat eindigt met~\CutCS{}. Een van de premissen komt
+van een regel~$R$ waarin de snede!!{formula}~$!A$ niet de hoofdformule is
+(een andere !!{formula}~$!D$ is dat). In dit !!{proof} komt \CutCS{} na de
+regel~$R$. Schematisch ziet dat er zo uit:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !D, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, \Gamma, \Pi \fCenter \Delta', \Lambda$
+\RightLabel{$R$}
+\UnaryInf$!A, \Gamma \fCenter \Delta', !D$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !D$
+\DisplayProof
+\]
+Dit is alleen het geval waarin $R$~een rechterregel met één premisse is,
+$A$~niet de hoofdformule van~$R$ is, en de !!{formula}~$!D$ die dat
+\emph{wel} is, in het succedent van de rechterpremisse van~\CutCS{}
+staat. Staat $!D$~in het antecedent (dan is $R$ een linkerregel) of in de
+linkerpremisse van~\CutCS, dan ziet het er natuurlijk anders uit. De
+!!{formula}s in $\Pi$ en~$\Lambda$ staan voor de actieve !!{formula}s van
+de regel~$R$.
+
+We draaien deze volgorde nu om, en kijken naar !!a{proof} waarin $R$
+na~\CutCS{} komt:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma, \Pi \fCenter \Delta', !D, \Lambda, !A$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!A, \Gamma, \Pi \fCenter \Delta', !D, \Lambda$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta', !D, \Lambda$
+\RightLabel{$R$}
+\UnaryInf$\Gamma, \fCenter \Delta', !D, !D$
+\DisplayProof
+\]
+Met hoogtebehoudende verzwakking krijgen we $\pi_1'$ uit $\pi_1$, en
+$\pi_3'$ uit $\pi_3$.
+
+\CutCS{} en~$R$ wisselen dus van plaats. Daarom heet dit ``een snede
+langs~$R$ naar boven schuiven''. Het !!{proof} dat eindigt in de
+rechterpremisse van~\CutCS{} wordt er lager van, en dus wordt de
+snedehoogte kleiner. We mogen namelijk aannemen dat de deel!!{proof}s die
+in de nieuwe \CutCS{} eindigen, geen grotere !!{height} hebben dan $\pi_1$
+en $\pi_3$. De snedehoogte is dus kleiner geworden (we hebben rechts één
+stap weggehaald). Nu mogen we de inductiehypothese gebruiken, en die zegt
+dat we de \CutCS-stap kunnen weghalen. Ten slotte halen we het extra
+exemplaar van~$!D$ weg, en dat kan omdat~$\RightR{\Contraction}$
+toelaatbaar is.
+
+\paragraph{Geval C:}
+Minstens een van $\pi_1$ en $\pi_2$ eindigt met een regel~$R$ met één
+premisse, waarin $!A$~niet de hoofdformule is. Er zijn in totaal 18
+gevallen. Welk geval het is, hangt af van twee dingen: of $!A$~in de
+linker- of in de rechterpremisse van~\CutCS{} niet de hoofdformule is, en
+welke van de negen regels met één premisse (\LeftR{\lnot}, \RightR{\lnot},
+\RightR{\lor}, \LeftR{\land}, \RightR{\lif} en de vier regels voor de
+kwantoren) de regel~$R$ is. We bekijken maar twee voorbeelden, waarin
+$!A$~niet de hoofdformule is van de laatste stap van~$\pi_2$, en die stap
+$\RightR{\lif}$ of~\LeftR{\lexists} is. De andere gevallen gaan net zo, en die laten we aan jou over.
+
+Stel dat $\pi$ eindigt in:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !B \lif !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, !B, \Gamma \fCenter \Delta', !C$
+\RightLabel{$\RightR{\lif}$}
+\UnaryInf$!A, \Gamma \fCenter \Delta', !B \lif !C$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !B \lif !C$
+\DisplayProof
+\]
+waarbij $\Delta = \Delta', !B \lif !C$. We passen hoogtebehoudende
+verzwakking (\olref[seq][adm]{prop:weak-G3c-adm}) toe op $\pi_1$. Dan
+krijgen we !!a{proof} $\pi_1'$ van
+$!B, \Gamma \fCenter \Delta', !B \lif !C, !C, !A$ (we verzwakken links met
+$!B$ en rechts met $!C$). Op dezelfde manier passen we
+\olref[seq][adm]{prop:weak-G3c-adm} toe op~$\pi_3$. Dan krijgen we
+!!a{proof}~$\pi_3'$ van
+$!A, !B, \Gamma \fCenter \Delta', !B \lif !C, !C$ (door rechts te
+verzwakken met $!B \lif !C$). We mogen de inductiehypothese gebruiken voor
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta', !B \lif !C, !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!A, !B, \Gamma \fCenter \Delta', !B \lif !C, !C$
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta', !B \lif !C, !C$
+\DisplayProof
+\]
+met $!A$ als snede!!{formula}: dit !!{proof} heeft dezelfde snederang
+als~$\pi$, en een kleinere snedehoogte. Dat geeft ons in \Log{G3c}
+!!a{proof}~$\pi_4$ zonder \CutCS{}
+van~$!B, \Gamma \fCenter \Delta', !B \lif !C, !C$. Pas daar $\RightR{\lif}$
+op toe, en je krijgt !!a{proof} van
+$\Gamma \fCenter \Delta', !B \lif !C, !B \lif !C$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_4$}
+\Deduce$!B, \Gamma \fCenter \Delta', !B \lif !C, !C$
+\RightLabel{$\RightR{\lif}$}
+\UnaryInf$\Gamma \fCenter \Delta', !B \lif !C, !B \lif !C$
+\DisplayProof
+\]
+Om !!a{proof}~$\pi'$ te krijgen van $\Gamma \Sequent \Delta$, dat wil zeggen van $\Gamma \fCenter \Delta', !B \lif !C$, gebruik je
+\olref[seq][inv]{prop:G3c-cont-adm} (dat contractie toelaatbaar is).
+
+Stel nu dat $\pi$ eindigt in:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\lexists[x][!B(x)], \Gamma' \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, !B(c), \Gamma' \fCenter \Delta$
+\RightLabel{$\LeftR{\lexists}$}
+\UnaryInf$!A, \lexists[x][!B(x)], \Gamma' \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma' \fCenter \Delta$
+\DisplayProof
+\]
+Weer gebruiken we de inductiehypothese, nu voor
+\[
+\AxiomC{}
+\RightLabel{$\pi_1[!B(c) \Sequent {}]$}
+\Deduce$\lexists[x][!B(x)], !B(c), \Gamma' \fCenter \Delta, !A$
+\AxiomC{}
+\LeftLabel{$\pi_3[\lexists[x][!B(x)] \Sequent {}]$}
+\Deduce$!A, \lexists[x][!B(x)], !B(c), \Gamma' \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\lexists[x][!B(x)], !B(c), \Gamma' \fCenter \Delta$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$\lexists[x][!B(x)], \lexists[x][!B(x)], \Gamma' \fCenter \Delta$
+\DisplayProof
+\]
+Aan de eigenvariabelevoorwaarde is voldaan. Want de
+eigenvariabelevoorwaarde bij~\LeftR{\lexists} in~$\pi_2$ garandeert dat
+$c$ niet voorkomt in $\lexists[x][!B(x)]$, $\Gamma'$ of~$\Delta$. Gebruik
+ten slotte \olref[seq][inv]{prop:G3c-cont-adm}.
+
+
+\paragraph{Geval D:}
+Minstens een van $\pi_1$ en $\pi_2$ eindigt met een regel~$R$ met twee
+premissen, waarin $!A$ niet de hoofdformule is. Er zijn 6 gevallen. We
+bekijken het geval waarin $!A$ niet de hoofdformule is van de laatste stap
+van~$\pi_2$, en die stap~$\RightR{\land}$ is. De andere gevallen gaan net
+zo.
+
+Neem aan dat $\pi$ eindigt in:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, \Gamma \fCenter \Delta', !B$
+\AxiomC{}
+\RightLabel{$\pi_4$}
+\Deduce$!A, \Gamma \fCenter \Delta', !C$
+\RightLabel{$\RightR{\land}$}
+\BinaryInf$!A, \Gamma \fCenter \Delta', !B \land !C$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+We mogen de inductiehypothese gebruiken voor de !!{proof}s
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !B, !A$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!A, \Gamma \fCenter \Delta', !B \land !C, !B$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !B$
+\DisplayProof
+\]
+en
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta, !B \land !C, !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_4'$}
+\Deduce$!A, \Gamma \fCenter \Delta', !B \land !C, !C$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !C$
+\DisplayProof
+\]
+De \Log{G3c}-!!{proof}s $\pi_1'$ en $\pi_1''$ krijgen we hier uit~$\pi_1$
+met hoogtebehoudende verzwakking (\olref[seq][adm]{prop:weak-G3c-adm}): de
+ene keer verzwakken we rechts met $!B$, de andere keer met $!C$. Ook de
+!!{proof}s $\pi_3'$ en~$\pi_4'$ krijgen we uit $\pi_3$ en~$\pi_4$ met
+hoogtebehoudende verzwakking: $\pi_3'$ uit $\pi_3$ en~$\pi_4'$ uit $\pi_4$
+(door rechts te verzwakken met $!B \land !C$).
+
+De inductiehypothese geeft ons in \Log{G3c} !!{proof}s~$\pi_5$ en~$\pi_6$
+van $\Gamma \fCenter \Delta', !B \land !C, !B$ en van
+$\Gamma \fCenter \Delta', !B \land !C, !C$. Die combineren we met de
+regel~$\RightR{\land}$ tot !!a{proof} van
+$\Gamma \Sequent \Delta', !B \land !C, !B \land !C$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_5$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !B$
+\AxiomC{}
+\RightLabel{$\pi_6$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta, !B \land !C, !B \land !C$
+\DisplayProof
+\]
+Om !!a{proof} te krijgen van $\Gamma \Sequent \Delta$, dat wil zeggen van $\Gamma \fCenter \Delta', !B \land !C$, gebruik je
+\olref[seq][inv]{prop:G3c-cont-adm} (dat contractie toelaatbaar is).
+
+\paragraph{Geval E: sneden reduceren.}
+In het laatste geval eindigen $\pi_1$ en $\pi_2$ allebei met een stap
+waarin $!A$ de hoofdformule is. Er zijn zes gevallen, één voor elk teken
+dat het !!{main operator} van~$!A$ kan zijn.
+
+In elk van die gevallen maken we van een \CutCS{} met
+snede!!{formula}~$!A$ een of meer sneden met sub!!{formula}s van~$!A$. Dat
+zijn de actieve !!{formula}s van de stappen waarvan~$!A$ de hoofdformule
+is. Daarom heten deze gevallen vaak de ``reductie'' of de ``conversie'' van
+de snede.
+
+\begin{enumerate}
+\item Als $!A \ident \lnot !B$, dan eindigt $\pi$ in
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\Gamma \fCenter \Delta, \lnot !B$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !B, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Volgens de inductiehypothese kunnen we \CutCS{} wegwerken uit
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+
+\item
+Als $!A \ident (!B \lor !C)$, dan eindigt $\pi$ in
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta, !B, !C$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lor !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$!B \lor !C, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Neem het !!{proof} dat eindigt met \CutCS,
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta, !B, !C$
+\AxiomC{}
+\RightLabel{$\pi_2'''$}
+\Deduce$!C, \Gamma \fCenter \Delta, !B$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta, !B$
+\DisplayProof
+\]
+waarin we $\pi_2'''$ uit $\pi_2''$ krijgen met hoogtebehoudende
+verzwakking. De snederang daarvan is $< \cutr{\pi}$, want
+$\depth{!C} < \depth{!B \lor !C}$. Uit de inductiehypothese krijgen we dus
+in \Log{G3c} !!a{proof} $\pi_1''$ van $\Gamma \fCenter \Delta, !B$. Het
+!!{proof} dat eindigt met \CutCS,
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+heeft snederang $= \depth{!B} < \depth{!B \lor !C}$. We mogen de
+inductiehypothese dus nog een keer gebruiken, en dan krijgen we !!a{proof}
+$\pi'$ van $\Gamma \fCenter \Delta$.
+
+\item Het geval $!A \ident (!B \land !C)$ is een opgave.
+
+\item Als $!A \ident (!B \lif !C)$, dan eindigt $\pi$ in
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lif !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Het !!{proof} dat eindigt met \CutCS,
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+heeft een lagere snederang dan~$\pi$. Uit de inductiehypothese krijgen we
+!!a{proof}~$\pi_1''$ van $!B, \Gamma \fCenter \Delta$. Neem nu het
+!!{proof} dat eindigt met \CutCS,
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Ook de snederang daarvan is lager dan de snederang van~$\pi$. Uit de
+inductiehypothese krijgen we dus een \Log{G3c}-!!{proof}~$\pi'$ van
+$\Gamma \fCenter \Delta$.
+\item Als $!A \ident \lforall[x][!B(x)]$, dan eindigt $\pi$ in
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta, !B(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B(t), \lforall[x][!B(x)], \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$\lforall[x][!B(x)], \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Volgens de inductiehypothese kunnen we \CutCS{} wegwerken uit
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$!B(t), \Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B(t), \lforall[x][!B(x)], \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B(t), \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+waarin we $\pi_1''$ uit $\pi_1$ (niet uit~$\pi_1'$!) krijgen met
+hoogtebehoudende verzwakking. (Dit !!{proof} heeft dezelfde snederang, maar
+een kleinere snedehoogte.) Dat geeft ons !!a{proof}~$\pi_2''$ van
+$!B(t), \Gamma \fCenter \Delta$.
+
+Het !!{proof}~$\pi_1'$ heeft als eindsequent
+$\Gamma \Sequent \Delta, !B(c)$, waarin $c$~de eigenvariabele is van
+een~$\RightR{\lforall}$-stap. Dus $c$~komt niet voor in~$!B(x)$, $\Gamma$
+of~$\Delta$. We nemen aan dat het !!{proof}~$\pi$ regulier is. Dan is
+$c$~alleen de eigenvariabele van de~$\RightR{\lforall}$-stap die hier
+volgt, en komt $c$ alleen daarboven voor. Met andere woorden: $c$ komt
+alleen in~$\pi_1'$ voor, en is geen eigenvariabele van een stap
+in~$\pi_1'$. Omdat $c$ niet in~$\pi_2$ voorkomt, kan $c$ ook niet in~$t$
+voorkomen. Volgens \olref[seq][qua]{lem:subst-regular} is het
+!!{proof}~$\Subst{\pi_1'}{t}{c}$ !!a{proof} van
+$\Gamma \Sequent \Delta, !B(t)$. Nu gebruiken we de inductiehypothese voor
+het !!{proof}
+\[
+\AxiomC{}
+\RightLabel{$\Subst{\pi_1'}{t}{c}$}
+\Deduce$\Gamma \fCenter \Delta, !B(t)$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!B(t), \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+(Dat mag, want de snede!!{formula} is~$!B(t)$, en dus heeft dit !!{proof}
+een lagere snederang dan~$\pi$.)
+\item Het geval $!A \ident \lexists[x][!B(x)]$ is ook een opgave.
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+Ga in het bewijs van \olref{lem:cut-adm-G3c} dit onderdeel van geval~D na:
+$!A$ is niet de hoofdformule van de laatste stap van~$\pi_1$, en die
+stap is~$\LeftR{\lif}$. (Let op: bij deze opgave hoort ook dat je duidelijk
+zegt wat je moet bewijzen, dat wil zeggen welke vorm $\pi$ in dit geval heeft.)
+\end{prob}
+
+\begin{prob}
+Ga in het bewijs van \olref{lem:cut-adm-G3c} dit onderdeel van geval~D na:
+$!A$ is niet de hoofdformule van de laatste stap van~$\pi_1$, en die
+stap is~$\LeftR{\lforall}$.
+\end{prob}
+
+\begin{prob}
+Ga in het bewijs van \olref{lem:cut-adm-G3c} dit onderdeel van geval~E na:
+$!A$ is de hoofdformule van de laatste stap van $\pi_1$ en ook van die van
+$\pi_2$, en $!A \ident (!B \land !C)$.
+\end{prob}
+
+\begin{prob}
+Ga in het bewijs van \olref{lem:cut-adm-G3c} dit onderdeel van geval~E na:
+$!A$ is de hoofdformule van de laatste stap van $\pi_1$ en ook van die van
+$\pi_2$, en $!A \ident \lexists[x][!B(x)]$.
+\end{prob}
+
+In geval~E gebruiken we de inductiehypothese voor !!a{proof} dat eindigt
+met \CutCS{}. Let op: de snedehoogte daarvan kan groter zijn dan de
+snedehoogte van het bewijs waar we mee begonnen. In het geval waarin
+$!A \ident (!B \lif !C)$ hebben we $\pi$ bijvoorbeeld omgebouwd tot
+!!a{proof} met twee \CutCS-stappen,
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_1''$}
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Van de bovenste \CutCS{}, tussen $\pi_1'$ en $\pi_2''$, zijn de snederang
+en de snedehoogte allebei lager dan die van~$\pi$. Maar bij het
+!!{proof}~$\pi_1''$, dat we uit de inductiehypothese kregen, is de
+snedehoogte niet meer lager dan die van~$\pi$. De snede!!{formula} van de
+onderste \CutCS{} is $!B$, en daarom is de snede\emph{rang} daarvan wel
+lager dan de snederang van~$\pi$.
+
+Met \olref{lem:cut-adm-G3c} weten we dat we één bovenste \CutCS-stap uit
+!!a{proof} kunnen wegwerken. Je kunt ook laten zien dat je elk aantal
+\CutCS-stappen uit !!a{proof} kunt wegwerken. Dan gebruik je het lemma
+steeds opnieuw, voor de bovenste deel!!{proof}s die eindigen met~\CutCS.
+
+\begin{thm}\ollabel{thm:cut-elim-G3c-topmost} Elk !!{proof} $\pi$ in
+$\Log{G3c} + \CutCS$ kun je ombouwen tot !!a{proof} in~\Log{G3c}.
+\end{thm}
+
+\begin{proof}
+  Met inductie naar het aantal \CutCS-stappen~$n$ in~$\pi$. Als $n=0$,
+  hoeven we niets te doen: $\pi$ is al !!a{proof} in~\Log{G3c}. Anders
+  nemen we een deel!!{proof}~$\pi'$ dat eindigt met een bovenste
+  \CutCS-stap. Daarin komt de regel \CutCS{} maar één keer voor, namelijk
+  als laatste stap. Met \olref{lem:cut-adm-G3c} bouwen we het om tot een
+  bewijs~$\pi''$ zonder \CutCS{}, en we vervangen het
+  deel!!{proof}~$\pi'$ door~$\pi''$. Zo krijgen we !!a{proof} met $n-1$
+  \CutCS-stappen, en daarvoor mogen we de inductiehypothese gebruiken.
+\end{proof}
+
+\end{document}

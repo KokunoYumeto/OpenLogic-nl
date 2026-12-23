@@ -1,0 +1,227 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: frame-completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{com}{fra}
+
+\olsection{Volledigheid voor klassen van frames}
+
+De volledigheidsstelling voor \Log{K} kunnen we uitbreiden naar andere modale
+systemen. We hoeven dan alleen te laten zien dat het canonieke model voor zo'n
+logica de bijbehorende frame-eigenschap heeft.
+
+\begin{thm}\ollabel{thm:completeframeprops}
+  Als een normale modale logica $\Sigma$ een van de !!{formula}s links in
+  \olref{tab:correspondencetable} bevat, dan heeft het canonieke model
+  voor~$\Sigma$ de eigenschap die er rechts naast staat.
+\end{thm}
+
+\begin{table}[htp]
+  \centering
+    \begin{tabular}{| l || l |}
+      \hline
+      \emph{Bevat $\Sigma$ {} \dots} & \emph{\dots dan is het canonieke
+        model voor $\Sigma$ \unskip:} \\
+      \hline \hline
+      \Ax{D}:\;\; $\Box!A \lif \Diamond !A$ & \quad serieel; \\
+      \hline
+      \Ax{T}:\;\; $\Box!A \lif !A$ &\quad  reflexief;\\
+      \hline
+      \Ax{B}: \;\;$!A \lif \Box\Diamond!A$ &\quad  symmetrisch; \\
+      \hline
+      \Ax{4}: \;\; $\Box!A \lif \Box\Box!A$ & \quad transitief; \\
+      \hline 
+      \Ax{5}: \;\; $\Diamond !A \lif \Box\Diamond!A$& \quad euclidisch.\\
+      \hline
+    \end{tabular}
+    \caption{De belangrijkste formules en de eigenschappen die erbij horen.}
+    \ollabel{tab:correspondencetable}
+\end{table}
+
+\begin{proof}
+  We nemen ze één voor één.
+
+  Stel dat $\Sigma$ het schema \Ax{D} bevat, en neem een $\Delta \in W^\Sigma$. We
+  moeten
+  laten zien dat er een $\Delta'$ is met $R^\Sigma \Delta\Delta'$. Het is
+  genoeg om te laten zien dat $\Box^{-1}\Delta$ $\Sigma$-consistent is. Dan is
+  er volgens het lemma van Lindenbaum namelijk een volledige
+  $\Sigma$-consistente verzameling $\Delta' \supseteq \Box^{-1}\Delta$, en
+  volgens de definitie van $R^\Sigma$ \iftag{prvBox}{}{en
+    \olref[mod]{lem:box-iff-diamond} }geldt dan $R^\Sigma \Delta\Delta'$. Stel
+  dus dat $\Box^{-1}\Delta$ \emph{niet} $\Sigma$-consistent is, dus dat
+  $\Box^{-1}\Delta \Proves[\Sigma] \lfalse$; we zoeken een
+  tegenspraak. Volgens \olref[mod]{lem:box2} geldt $\Delta \Proves[\Sigma]
+  \Box\lfalse$, en omdat $\Sigma$ het schema \Ax{D} bevat, ook $\Delta \Proves[\Sigma]
+  \Diamond\lfalse$. Maar $\Sigma$ is normaal, dus $\Sigma \Proves
+  \lnot\Diamond \lfalse$ (\olref[prf][nor]{prop:notDiamondBot}). Daarom geldt
+  ook $\Delta \Proves[\Sigma] \lnot\Diamond \lfalse$. Maar dat kan niet,
+  want~$\Delta$ is consistent.
+
+  Stel nu dat $\Sigma$ het schema \Ax{T} bevat, en neem een $\Delta \in W^\Sigma$. We
+  willen laten zien dat $R^\Sigma \Delta\Delta$, dus\iftag{prvBox}{}{,
+    volgens \olref[mod]{lem:box-iff-diamond},} dat $\Box^{-1}\Delta \subseteq
+  \Delta$. Als $\Box!A \in \Delta$, dan geldt volgens \Ax{T} ook $!A \in \Delta$, en
+  dat wilden we laten zien.
+
+  Stel nu dat $\Sigma$ het schema \Ax{B} bevat, en dat $R^\Sigma \Delta\Delta'$ voor
+  $\Delta$, $\Delta' \in W^\Sigma$. We moeten laten zien dat $R^\Sigma
+  \Delta'\Delta$, dus dat\iftag{prvBox}{ $\Box^{-1}\Delta' \subseteq
+    \Delta$. Volgens \olref[mod]{lem:box-iff-diamond} komt dat op hetzelfde
+    neer als}{} $\Diamond\Delta \subseteq \Delta'$. Stel dus dat $!A \in
+  \Delta$. Volgens \Ax{B} geldt dan ook $\Box\Diamond!A \in \Delta$. We hebben
+  aangenomen dat $R^\Sigma \Delta\Delta'$, en daaruit volgt\iftag{prvBox}{}{ met
+  \olref[mod]{lem:box-iff-diamond}} dat $\Box^{-1}\Delta \subseteq
+  \Delta'$. Dus $\Diamond!A \in \Delta'$, zoals we wilden.
+
+  Stel nu dat $\Sigma$ het schema \Ax{4} bevat, en dat $R^\Sigma \Delta_1\Delta_2$ en
+  $R^\Sigma \Delta_2\Delta_3$. We moeten laten zien dat $R^\Sigma
+  \Delta_1\Delta_3$. Uit de aanname\iftag{prvBox}{}{ en
+    \olref[mod]{lem:box-iff-diamond}} volgt zowel $\Box^{-1}\Delta_1 \subseteq
+  \Delta_2$ als $\Box^{-1}\Delta_2 \subseteq \Delta_3$. Voor $R^\Sigma
+  \Delta_1\Delta_3$ hoeven we alleen te laten zien dat $\Box^{-1}\Delta_1
+  \subseteq \Delta_3$. Neem dus een $!B \in \Box^{-1}\Delta_1$, dus met $\Box!B
+  \in \Delta_1$. Volgens \Ax{4} geldt dan ook $\Box\Box!B \in \Delta_1$. Met
+  onze aannames krijgen we eerst $\Box!B \in \Delta_2$, en dan $!B \in \Delta_3$, en
+  dat moesten we laten zien.
+
+  Stel nu dat $\Sigma$ het schema \Ax{5} bevat, en dat $R^\Sigma \Delta_1\Delta_2$ en
+  $R^\Sigma \Delta_1\Delta_3$. We moeten laten zien dat $R^\Sigma
+  \Delta_2\Delta_3$. De eerste aanname geeft $\Box^{-1}\Delta_1 \subseteq
+  \Delta_2$\iftag{prvBox}{}{ volgens \olref[mod]{lem:box-iff-diamond}}. De
+  tweede aanname komt op hetzelfde neer als $\Diamond\Delta_3 \subseteq
+  \Delta_1$\iftag{prvBox}{, volgens \olref[mod]{lem:box-iff-diamond}}{}. Voor
+  $R^\Sigma \Delta_2\Delta_3$\iftag{prvBox}{ hoeven we volgens
+    \olref[mod]{lem:box-iff-diamond} alleen te}{ moeten we} laten zien dat
+  $\Diamond\Delta_3 \subseteq \Delta_2$. Neem dus een $\Diamond!A \in
+  \Diamond\Delta_3$, dus met $!A \in \Delta_3$. Volgens de tweede aanname geldt
+  $\Diamond!A \in \Delta_1$, en volgens \Ax{5} dan ook $\Box\Diamond!A \in
+  \Delta_1$. En nu geeft de eerste aanname $\Diamond!A \in \Delta_2$, zoals we wilden.
+  \end{proof}
+
+Hieruit volgt voor een aantal systemen dat ze volledig zijn. Zo weten we nu dat
+$\Log{S5} = \Log{KT5} = \Log{KTB4}$ volledig is voor de klasse van alle
+reflexieve en euclidische modellen. Dat is dezelfde klasse als die van alle
+reflexieve, symmetrische en transitieve modellen.
+
+\begin{thm}\ollabel{thm:generaldet}
+  Schrijf $\mClass{C}_\Ax{D}$ voor de klasse van alle seriële modellen,
+  $\mClass{C}_\Ax{T}$ voor die van alle reflexieve, $\mClass{C}_\Ax{B}$ voor
+  die van alle symmetrische, $\mClass{C}_\Ax{4}$ voor die van alle transitieve
+  en $\mClass{C}_\Ax{5}$ voor die van alle euclidische modellen. Kies uit de
+  schema's \Ax{D}, \Ax{T}, \Ax{B}, \Ax{4} en \Ax{5} een willekeurig rijtje
+  $!A_1$, \dots, $!A_n$. Dan wordt het systeem $\Log{K}!A_1 \dots !A_n$ bepaald
+  door de klasse van modellen $\mClass{C} = \mClass{C}_{!A_1} \cap \dots
+  \cap \mClass{C}_{!A_n}$.
+\end{thm}
+
+\begin{prop}
+  Neem een normale modale logica $\Sigma$. Dan geldt:
+  \begin{enumerate}
+  \item\ollabel{prop:anotherfive-a}
+    Als $\Sigma$ het schema $\Diamond!A \lif \Box
+    !A$ bevat, dan is het canonieke model voor $\Sigma$ partieel functioneel.
+  \item Als $\Sigma$ het schema $\Diamond!A \liff \Box
+    !A$ bevat, dan is het canonieke model voor $\Sigma$ functioneel.
+  \item Als $\Sigma$ het schema $\Box\Box!A \lif \Box
+    !A$ bevat, dan is het canonieke model voor $\Sigma$ zwak dicht.
+  \end{enumerate}
+(De definities van deze frame-eigenschappen staan in
+  \olref[frd][acc]{tab:anotherfive}.)
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item Stel dat $\Sigma$ het schema $\Diamond !A \lif \Box !A$ bevat. Om te
+    laten zien dat $R^\Sigma$ partieel functioneel is, moeten we het volgende
+    bewijzen: als $R^\Sigma \Delta_1\Delta_2$ en $R^\Sigma \Delta_1\Delta_3$,
+    dan $\Delta_2=\Delta_3$, welke $\Delta_1$, $\Delta_2$, $\Delta_3 \in
+    W^\Sigma$ we ook nemen. Omdat $R^\Sigma \Delta_1\Delta_2$, geldt
+    $\Box^{-1}\Delta_1 \subseteq \Delta_2$, en omdat $R^\Sigma
+    \Delta_1\Delta_3$, geldt ook $\Box^{-1}\Delta_1 \subseteq
+    \Delta_3$\iftag{prvBox}{}{, allebei volgens
+      \olref[mod]{lem:box-iff-diamond}}. We weten dat $\Delta_2=\Delta_3$ als
+    we twee dingen kunnen laten zien: $\Delta_2 \subseteq \Delta_3$ en $\Delta_3
+    \subseteq \Delta_2$. Eerst het eerste. Neem een $!A \in \Delta_2$. Dan
+    geldt $\Diamond!A \in \Delta_1$. Volgens het schema geldt dan ook $\Box!A
+    \in \Delta_1$, want $\Delta_1$ is deductief gesloten. En omdat we hebben
+    aangenomen dat $R^\Sigma \Delta_1\Delta_3$, geldt $!A \in \Delta_3$. Het
+    tweede gaat net zo.
+
+  \item Dit volgt meteen uit onderdeel~\olref{prop:anotherfive-a} en het
+    bewijs in \olref{thm:completeframeprops} dat het canonieke model serieel
+    is.
+
+  \item Stel dat $\Sigma$ het schema $\Box\Box!A \lif \Box!A$ bevat. Om te laten
+    zien dat $R^\Sigma$ zwak dicht is, nemen we aan dat $R^\Sigma
+    \Delta_1\Delta_2$. We moeten laten zien dat er een volledige
+    $\Sigma$-consistente verzameling $\Delta_3$ is met $R^\Sigma
+    \Delta_1\Delta_3$ en $R^\Sigma \Delta_3\Delta_2$. Neem:
+    \[
+    \Gamma = \Box^{-1}\Delta_1 \cup \Diamond\Delta_2.
+    \]
+    We hoeven alleen te laten zien dat $\Gamma$ $\Sigma$-consistent is. Dan
+    kunnen we $\Gamma$ volgens het lemma van Lindenbaum namelijk aanvullen tot
+    een volledige $\Sigma$-consistente verzameling~$\Delta_3$ met
+    $\Box^{-1}\Delta_1 \subseteq \Delta_3$ en $\Diamond\Delta_2 \subseteq
+    \Delta_3$. En dat betekent $R^\Sigma \Delta_1\Delta_3$\iftag{prvBox}{}{
+      (volgens \olref[mod]{lem:box-iff-diamond})} en $R^\Sigma
+    \Delta_3\Delta_2$\iftag{prvBox}{ (volgens
+      \olref[mod]{lem:box-iff-diamond})}{}.
+
+    Stel dat $\Gamma$ niet consistent is; we zoeken een tegenspraak. Dan zijn er
+    !!{formula}s $\Box!A_1$, \dots, $\Box!A_n \in \Delta_1$ en $!B_1$,
+    \dots,~$!B_m \in \Delta_2$ waarvoor
+    \[!A_1, \dots,
+    !A_n, \Diamond!B_1, \dots, \Diamond!B_m \Proves[\Sigma]
+    \lfalse.\]
+    De formule $\Diamond (!B_1 \land \dots \land !B_m) \to (\Diamond!B_1 \land
+    \dots \land \Diamond!B_m)$ is !!{derivable} in elke normale modale
+    logica. Daarom kunnen we als volgt redeneren. Aan het eind blijkt dat~$\Delta_2$
+    niet consistent zou zijn:
+    \begin{align*}
+      !A_1, \dots, !A_n, & \Diamond!B_1, \dots,
+      \Diamond!B_m \Proves[\Sigma] \lfalse \\
+      !A_1, \dots,!A_n & \Proves[\Sigma] (\Diamond!B_1 \land
+      \dots \land \Diamond!B_m) \lif \lfalse\\
+      & \qquad\text{volgens de deductiestelling}\\
+      & \qquad\text{\olref[prf][prp]{prop:derivabilityfacts}\olref[prf][prp]{prop:derivabilityfacts-deduction}, en \Taut} \\
+      !A_1, \dots,!A_n & \Proves[\Sigma]
+      \Diamond(!B_1 \land
+      \dots \land !B_m) \lif \lfalse\\
+      & \qquad \text{want $\Sigma$ is normaal} \\
+      !A_1, \dots,!A_n & \Proves[\Sigma]
+      \lnot\Diamond (!B_1 \land \dots \land !B_m)\\
+      & \qquad\text{volgens \PL} \\
+      !A_1, \dots,!A_n & \Proves[\Sigma]
+      \Box\lnot (!B_1 \land \dots \land !B_m)\\
+      & \qquad\text{$\Box\lnot$ voor $\lnot\Diamond$} \\
+      \Box!A_1, \dots,\Box!A_n
+      & \Proves[\Sigma] \Box\Box \lnot (!B_1 \land \dots \land !B_m)\\
+      & \qquad\text{volgens \olref[mod]{lem:box1}} \\
+      \Box!A_1, \dots,\Box!A_n
+      & \Proves[\Sigma]
+      \Box\lnot (!B_1 \land \dots \land !B_m)\\
+      &\qquad\text{volgens het schema $\Box\Box!A \lif \Box!A$} \\
+      \Delta_1 & \Proves[\Sigma]
+      \Box\lnot (!B_1 \land \dots \land !B_m)\\
+      &\qquad\text{volgens monotoniciteit, \olref[prf][prp]{prop:derivabilityfacts}\olref[prf][prp]{prop:derivabilityfacts-monotonicity}} \\
+      & \Box\lnot (!B_1 \land \dots \land !B_m) \in \Delta_1\\
+      &\qquad\text{want $\Delta_1$ is deductief gesloten}; \\
+      & \lnot (!B_1 \land \dots \land !B_m) \in \Delta_2\\
+      &\qquad \text{want }
+      R^\Sigma \Delta_1\Delta_2. 
+    \end{align*}
+  \end{enumerate}
+\end{proof}
+
+Na deze voorbeelden zou je kunnen denken dat elk systeem~$\Sigma$ van modale
+logica \emph{volledig} is, in deze zin: elke formule die geldig is op elk frame
+waarop alle stellingen van $\Sigma$ geldig zijn, is in $\Sigma$ te
+bewijzen. Helaas zijn er veel systemen die in die zin niet volledig zijn.
+
+\end{document}

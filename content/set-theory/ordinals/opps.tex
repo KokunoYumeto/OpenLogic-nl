@@ -1,0 +1,101 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{sth}{ordinals}{opps}
+\olsection{Opvolgers en limieten}
+
+In de volgende hoofdstukken gebruiken we de ordinaalgetallen heel vaak. Het
+helpt dus om een paar eenvoudige begrippen in te voeren.
+
+\begin{defn}
+De \emph{opvolger} van een ordinaalgetal $\alpha$ is $\ordsucc{\alpha}
+=\alpha \cup \{\alpha\}$. We noemen $\alpha$ een
+\emph{opvolgerordinaalgetal} als $\ordsucc{\beta} = \alpha$ voor een of
+ander ordinaalgetal~$\beta$. We noemen $\alpha$ een
+\emph{limietordinaalgetal} precies als $\alpha$ niet leeg is en ook geen
+opvolgerordinaalgetal is.
+\end{defn}
+\noindent
+Uit het volgende resultaat blijkt dat dit het goede begrip
+\emph{opvolger} is:
+
+\begin{prop}
+Voor elk ordinaalgetal $\alpha$ geldt:
+\begin{enumerate}
+	\item $\alpha \in \ordsucc{\alpha}$;
+	\item $\ordsucc{\alpha}$ is een ordinaalgetal;
+	\item er is geen ordinaalgetal $\beta$ met $\alpha \in \beta \in
+	\ordsucc{\alpha}$.
+	\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Het is meteen duidelijk dat $\alpha \in \alpha \cup \{\alpha\} =
+\ordsucc{\alpha}$. Ook is $\ordsucc{\alpha}$ een transitieve verzameling
+van ordinaalgetallen, en dus een ordinaalgetal, volgens
+\olref[basic]{corordtransitiveord}. En $\alpha \in \beta \in
+\ordsucc{\alpha}$ is onmogelijk, want dan zou $\beta \in \alpha$ of $\beta
+= \alpha$, en dat botst met \olref[basic]{ordordered}.
+\end{proof}
+\noindent
+Hierdoor kunnen we transfiniete inductie ook in een andere vorm gebruiken:
+
+\begin{thm}[Eenvoudige transfiniete inductie]\ollabel{simpletransrecursion}
+Neem een formule $\phi(x)$ waarvoor geldt:
+\begin{enumerate}
+	\item $\phi(\emptyset)$; en
+	\item voor elk ordinaalgetal $\alpha$: als $\phi(\alpha)$, dan
+	$\phi(\ordsucc{\alpha})$; en
+	\item als $\alpha$ een limietordinaalgetal is en $(\forall \beta \in
+	\alpha)\phi(\beta)$, dan $\phi(\alpha)$.
+\end{enumerate}
+Dan geldt $\forall \alpha \phi(\alpha)$.
+\end{thm}
+
+\begin{proof}
+We bewijzen de contrapositie. Stel dus dat er een ordinaalgetal is waarvoor
+$\lnot\phi$ geldt, en neem het kleinste daarvan, $\gamma$. Dan is $\gamma =
+\emptyset$, of $\gamma = \ordsucc{\alpha}$ voor een $\alpha$ met
+$\phi(\alpha)$, of $\gamma$ is een limietordinaalgetal en $(\forall \beta
+\in \gamma)\phi(\beta)$.
+\end{proof}
+\noindent
+Eén laatste stukje notatie komt later nog van pas:
+
+\begin{defn}\ollabel{defsupstrict}
+Als $X$ een verzameling ordinaalgetallen is, dan is $\supstrict(X) =
+\bigcup_{\alpha \in X} \ordsucc{\alpha}$.
+\end{defn}
+\noindent
+Hier staat ``lsub'' voor het Engelse ``least strict upper bound'', de
+kleinste strikte bovengrens.\footnote{In sommige boeken staat
+hiervoor ``$\text{sup}(X)$''. Maar in andere boeken is
+``$\text{sup}(X)$'' de kleinste \emph{niet-strikte} bovengrens, en dat is gewoon
+$\bigcup X$. Als $X$ een grootste element $\alpha$ heeft, zijn dat
+verschillende dingen: de kleinste \emph{strikte} bovengrens is dan
+$\ordsucc{\alpha}$, maar de kleinste \emph{niet-strikte} bovengrens is
+gewoon $\alpha$.} Het volgende resultaat legt uit waarom:
+
+\begin{prop}
+Als $X$ een verzameling ordinaalgetallen is, dan is $\supstrict(X)$ het
+kleinste ordinaalgetal dat groter is dan elk ordinaalgetal in $X$.
+\end{prop}
+
+\begin{proof}
+Neem $Y = \Setabs{\ordsucc{\alpha}}{\alpha \in X}$, zodat $\supstrict(X) =
+\bigcup Y$. Ordinaalgetallen zijn transitief, en elk lid van een
+ordinaalgetal is een ordinaalgetal. Dus is $\supstrict(X)$ een transitieve
+verzameling van ordinaalgetallen, en daarmee een ordinaalgetal, volgens
+\olref[basic]{corordtransitiveord}.
+
+Als $\alpha \in X$, dan $\ordsucc{\alpha} \in Y$, dus $\ordsucc{\alpha}
+\subseteq \bigcup Y = \supstrict(X)$, en dan $\alpha \in \supstrict(X)$. Dus
+is $\supstrict(X)$ strikt groter dan elk ordinaalgetal in $X$.
+
+Omgekeerd: als $\alpha \in \supstrict(X)$, dan $\alpha \in \ordsucc{\beta}
+\in Y$ voor een $\beta \in X$, zodat $\alpha \leq \beta \in X$. Dus is
+$\supstrict(X)$ de \emph{kleinste} strikte bovengrens van $X$.
+\end{proof}
+
+\end{document}

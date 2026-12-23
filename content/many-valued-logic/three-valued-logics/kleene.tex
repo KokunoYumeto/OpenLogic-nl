@@ -1,0 +1,195 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: kleene
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{mvl}{thr}{skl}
+
+\olsection{De logica's van Kleene: als de berekening niet stopt}
+
+Stephen Kleene voerde twee driewaardige logica's in. Hij dacht daarbij aan een
+logica waarin waarheidswaarden de uitkomsten van rekenprocedures zijn. Zo'n
+procedure kan $\True$ of $\False$ opleveren, maar het kan ook zijn dat ze nooit
+stopt. In dat geval is de waarheidswaarde ongedefinieerd, en dat geven we aan met
+de waarheidswaarde~$\Undef$.
+
+Om de negatie van een propositie~$!A$ uit te rekenen, reken je eerst de waarde
+van~$!A$ uit, en geef je daarna het tegenovergestelde van de uitkomst terug. Stopt
+de berekening van $!A$ niet, dan stopt de hele procedure ook niet. De negatie van
+$\Undef$ is dus $\Undef$.
+
+Om een conjunctie $!A \land !B$ uit te rekenen, zijn er twee mogelijkheden. De
+eerste is: reken eerst~$!A$ uit, en dan $!B$. De uitkomst is $\True$ als er bij
+allebei~$\True$ uit komt, en anders $\False$. Stopt een van de twee berekeningen
+niet, dan stopt de hele procedure ook niet. Reken je zo, dan is de conjunctie
+dus ongedefinieerd zodra een van de leden dat is. Voor de disjunctie geldt
+hetzelfde.
+
+Maar als we $!A$ en $!B$ tegelijk kunnen uitrekenen, naast elkaar, dan kan het
+beter. Stopt dan een van de twee procedures met de uitkomst $\False$, dan kunnen
+we ophouden, want het antwoord moet wel onwaar zijn. In dat geval is een
+conjunctie met één onwaar lid dus onwaar, ook als het andere lid ongedefinieerd
+is. En rekenen we zo een disjunctie uit, dan kunnen we ophouden zodra de procedure
+voor een van de twee leden waar heeft teruggegeven, want dan moet de disjunctie
+waar zijn. Nu kunnen we dus weten wat de uitkomst van een samengestelde bewering
+is, ook al is een van de delen ongedefinieerd. Vat je het zo op, dan kun je
+$\Undef$ misschien beter lezen als ``onbekend'' dan als ``ongedefinieerd''.
+
+Uit deze twee manieren om $\Undef$ te lezen komen de sterke en de zwakke logica van
+Kleene voort. De als-dan definiëren we zo dat hij equivalent is met
+$\lnot !A \lor !B$.
+
+\begin{defn}
+De \emph{sterke Kleene-logica}~$\LogKs$ leggen we vast met deze matrix:
+\begin{enumerate}
+  \item De standaardtaal van de propositielogica $\Lang L_0$, met
+  $\lnot$, $\land$, $\lor$, $\lif$.
+  \item De verzameling waarheidswaarden $V = \{\True, \Undef, \False\}$.
+  \item De enige aangewezen waarde is $\True$, dus $V^+ = \{\True\}$.
+  \item De waarheidsfuncties staan in deze tabellen:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogKs]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\False$\\ 
+      $\False$ & $\False$ & $\False$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogKs]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\True$ & $\True$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogKs]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$  \\ 
+      $\False$ & $\True$ & $\True$ & $\True$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+De \emph{zwakke Kleene-logica}~$\LogKw$ leggen we vast met deze matrix:
+\begin{enumerate}
+  \item De standaardtaal van de propositielogica $\Lang L_0$, met
+  $\lnot$, $\land$, $\lor$, $\lif$.
+  \item De verzameling waarheidswaarden $V = \{\True, \Undef, \False\}$.
+  \item De enige aangewezen waarde is $\True$, dus $V^+ = \{\True\}$.
+  \item De waarheidsfuncties staan in deze tabellen:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogKw]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\Undef$\\ 
+      $\False$ & $\False$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogKw]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\True$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogKw]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\Undef$  \\ 
+      $\False$ & $\True$ & $\Undef$ & $\True$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+\begin{prop}
+  $\LogKs$ en $\LogKw$ hebben geen tautologieën.
+\end{prop}
+
+\begin{proof}
+  Als $\pAssign v(p) = \Undef$ voor alle !!{propositional variable}s~$p$,
+  dan krijgt elke formule~$!A$ de waarheidswaarde~$\pValue v(!A) =
+  \Undef$, want in beide logica's geldt
+  \[
+    \tf{\lnot}(\Undef) = \tf{\lor}(\Undef, \Undef) = \tf{\land}(\Undef,
+  \Undef) = \tf{\lif}(\Undef, \Undef) = \Undef
+  \]
+  En in $\LogKs$ en ook in $\LogKw$ is $\Undef \notin V^+$. Bij deze
+  !!{valuation} heeft $!A$ dus geen aangewezen waarde.
+\end{proof}
+
+De zwakke en de sterke Kleene-logica hebben allebei geen tautologieën. Toch is hun
+gevolgrelatie, de relatie ``volgt uit'', niet triviaal.
+
+\begin{prob}
+  Welke van deze gevolgtrekkingen gelden in (a) de sterke en
+  (b) de zwakke Kleene-logica? Geef bij elk een waarheidstabel.
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $p \land q \Entails p$
+    \item $p \Entails p \land p$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+Dmitry Bochvar las $\Undef$ als ``betekenisloos''. Hij probeerde daarmee paradoxen
+op te lossen, zoals de leugenaarsparadox, door af te spreken dat paradoxale zinnen
+de waarde~$\Undef$ krijgen. Hij voerde een logica in die in wezen de zwakke
+Kleene-logica is, uitgebreid met extra verbindingstekens. Twee daarvan zijn de
+``externe negatie'' en de operator ``is ongedefinieerd'':
+\begin{center}
+  \begin{tabular}{c|c} 
+    $\tf{\sim}$ & \\ 
+    \hline  
+    $\True$ & $\False$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\True$ 
+  \end{tabular}
+\quad
+  \begin{tabular}{c|c} 
+    $\tf{+}$ & \\ 
+    \hline  
+    $\True$ & $\False$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\False$ 
+  \end{tabular}
+\end{center}
+
+\begin{prob}
+  Kun je $\sim$ in de logica van Bochvar definiëren met $\lnot$ en~$+$? Zoek dus
+  !!a{formula} met alleen de !!{propositional variable}~$p$ en zonder $\sim$, die
+  altijd dezelfde waarheidswaarde krijgt als~$\mathord{\sim}p$. Geef een
+  waarheidstabel om te laten zien dat je gelijk hebt.
+\end{prob}
+
+
+\end{document}

@@ -1,0 +1,70 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{cnt}{min}{int}
+
+\olsection{Inleiding}
+
+Stalnaker en Lewis hebben allebei uitgelegd hoe je counterfactuals kunt
+begrijpen, zinnen zoals ``als je de lucifer zou afstrijken, dan zou hij
+gaan branden''. Hun vraag was: wanneer is zo'n zin eigenlijk waar? Het
+idee is bij beiden hetzelfde. Kijk naar de mogelijke werelden waarin het
+als-deel waar is, maar die verder zo weinig mogelijk verschillen van de
+wereld zoals die echt is. Is het dan-deel in die werelden waar, dan is de
+counterfactual waar. Stel bijvoorbeeld dat ik een lucifer en een
+luciferdoosje in mijn hand heb. In de echte wereld kijk ik er alleen maar
+naar, en vraag ik me af wat er zou gebeuren als ik de lucifer zou
+afstrijken. Wat is de kleinste verandering waardoor ik hem wél afstrijk?
+Dat ik besluit om het te doen, en het dan doe. Het is de kleinste
+verandering omdat al het andere hetzelfde blijft. Ik spring niet ook nog
+in de lucht, mijn haar vliegt niet in brand door de lucifer, ik verlies
+niet opeens alle kracht in mijn vingers, niemand springt op datzelfde
+moment tevoorschijn om me met een waterpistool nat te spuiten, enzovoort.
+In die andere mogelijkheid gaat de lucifer branden. Dus is het waar dat de
+lucifer zou gaan branden als ik hem zou afstrijken.
+
+Bij dit idee kunnen we een precieze, wiskundige betekenis maken voor een
+logica van counterfactuals. Lewis gebruikte voor de counterfactual het
+teken ``$\boxright$'', Stalnaker gebruikte~``$>$''. Wij gebruiken~$\cif$.
+We voegen het toe aan de propositielogica als een teken dat twee formules
+verbindt. Naast !!{formula}s van de vorm $!A \lif !B$ hebben we dan ook
+!!{formula}s van de vorm~$!A \cif !B$. We gebruiken weer modellen waarin
+!!{formula}s waar of onwaar zijn in een wereld, net als bij de modale
+logica. Of $\mSat{M}{!A \cif !B}[w]$ geldt, hangt af van
+$\mSat{M}{!A}[w']$ en $\mSat{M}{!B}[w']$ voor bepaalde (andere)
+werelden~$w'$. Welke $w'$? Het idee is: van alle werelden waarvoor
+$\mSat{M}{!A}[w']$ geldt, die ene of die paar die het dichtst bij~$w$
+liggen. In het model moet dus
+ook staan welke werelden ``dichterbij'' zijn dan andere.
+
+Lewis bedacht een manier om dit te tekenen die veel duidelijk maakt. Elke
+mogelijke wereld staat in het midden van een aantal bollen die om elkaar
+heen zitten, met andere werelden erin. Wij tekenen de bollen als cirkels
+met hetzelfde middelpunt. De werelden tussen twee bollen liggen allemaal
+even ver van de wereld in het midden. Werelden in een bol verder naar
+binnen zijn dichterbij, en werelden in een bol verder naar buiten zijn
+verder weg.
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.6,-1)}]{90}{1}{30}{4}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\end{center}
+Een wereld waarin~$!A$ waar is, noemen we een $!A$-wereld. De
+dichtstbijzijnde $!A$-werelden zijn de $!A$-werelden $w'$ in de kleinste
+bol om de middelste wereld~$w$ waarin $!A$-werelden zitten (het grijze
+stuk).
+Het idee is dan dat $!A \cif !B$ waar is in~$w$ als $!B$ waar is in alle
+dichtstbijzijnde $!A$-werelden.
+
+\end{document}

@@ -1,0 +1,92 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: proofs-to-terms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{int}{pty}{pt}
+
+\olsection{Van \usetoken{p}{proof} bewijstermen maken}
+
+Van een !!{proof} in natuurlijke deductie een bewijsterm maken, dat wil zeggen !!{proof}s in~\Log{N2i} vertalen naar !!{proof}s in~\Log{tN2i}, is heel makkelijk. Je zet gewoon in elke sequent van het !!{proof} een bewijsterm links van de
+!!{formula} die rechts staat. Dan krijg je sequenten van de vorm
+$\Gamma \Sequent M : !A$. We zeggen dan dat $M$ in context~$\Gamma$ een
+\emph{getuige} is van~$!A$. Welke bewijsterm je moet opschrijven, leggen de
+regels van \Log{tN2i} helemaal vast.
+
+\begin{prop}
+Bij elk !!{proof}~$\delta$ van $\Gamma \Sequent !A$ in \Log{N2i} hoort
+!!a{proof}~$\delta'$ van $\Gamma \Sequent N : !A$ in \Log{tN2i}. Welke
+bewijsterm $N$ is, ligt met~$\delta$ helemaal vast.
+\end{prop}
+
+\begin{proof}
+We doen dit met inductie naar de hoogte van~$\delta$. Als $\delta$ het axioma
+$x:!A \Sequent !A$ is, dan is $\delta'$ het axioma~$x:!A \Sequent x:!A$. Als
+$\delta$ eindigt met een afleidingsregel, dan geeft de inductiehypothese ons
+voor elke premisse een bewijsterm, en ook \Log{tN2i}-!!{proof}s van de sequenten
+met die bewijstermen erin die bij de premissen horen. Daarop passen we de
+overeenkomstige regel van \Log{tN2i} toe. Die \Log{tN2i}-regel legt vast welke
+bewijsterm erbij hoort.
+\end{proof}
+
+\begin{ex}
+  Neem het heel eenvoudige !!{proof} in \Log{N1i} van
+  $(!A \land !B) \lif (!B \land !A)$:
+  \[
+  \AxiomC{$\Discharge{!A\land !B}{x}$}
+  \RightLabel{\Elim\land[2]}
+  \UnaryInfC{$!B$}
+  \AxiomC{$\Discharge{!A\land !B}{x}$}
+  \RightLabel{\Elim\land[1]}
+  \UnaryInfC{$!A$}
+  \RightLabel{\Intro\land}
+  \BinaryInfC{$!B \land !A$}
+  \DischargeRule{\Intro\lif}{x}
+  \UnaryInfC{$(!A \land !B) \lif (!B \land !A)$}
+  \DisplayProof
+  \]
+  In \Log{N2i} ziet het er zo uit:
+  \[
+  \Axiom$x : !A\land !B \fCenter !A\land !B$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter !B$
+  \Axiom$x : !A\land !B \fCenter !A\land !B$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter !A$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter !B \land !A$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter (!A \land !B) \lif (!B \land !A)$
+  \DisplayProof
+  \]
+  We geven de bewijstermen van boven naar beneden. Bij de axioma's is de
+  bewijsterm gewoon de variabele uit de context,~$x$. De bewijstermen bij
+  $\Elim\land[i]$ zijn dan $\proj{2}{x}$ en~$\proj{1}{x}$. Als we
+  \Intro{\land} toepassen, zetten we die twee bewijstermen bij elkaar:
+  $\pair{\proj{2}{x}}{\proj{1}{x}}$. De regel \Intro{\lif} maakt er ten slotte
+  een $\lambd$-abstractie van. Daarbij wordt~$x$ gebonden, en wordt vastgelegd
+  dat $x$ het label van de aanname~$!A \land !B$ was:
+  $\lambd[\typeof{x}{!A \land !B}][\pair{\proj{2}{x}}{\proj{1}{x}}]$. In
+  \Log{tN2i} is het !!{proof} dan:
+  \[
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{2}{x} : !B$
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{1}{x} : !A$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !B \land !A$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!B \land !A)$
+  \DisplayProof
+  \]
+\end{ex}
+
+
+\end{document}

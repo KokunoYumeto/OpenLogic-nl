@@ -1,0 +1,85 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: entailment
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{syn}{ent}
+
+\olsection{Wat volgt waaruit? (logisch gevolg)}
+
+\begin{explain}
+  Nu we weten wanneer een formule waar is in een wereld, kunnen we ook
+  definiëren wanneer de ene !!{formula} uit de andere volgt. $!A$ volgt
+  uit !!a{formula}~$!B$ precies als overal waar $!B$ waar is, ook $!A$ waar is.
+  ``Overal'' betekent hier twee dingen tegelijk: ``in welk model we ook kijken'' en
+  ``in welke wereld van dat model we ook kijken''.
+\end{explain}
+
+\begin{defn}
+  Neem een verzameling !!{formula}s~$\Gamma$ en !!a{formula}~$!A$. Dan
+  \emph{volgt}~$!A$ uit $\Gamma$, in symbolen $\Gamma \Entails !A$,
+  precies als voor elk model $\mModel{M} = \tuple{W, R, V}$ en elke wereld
+  $w \in W$ dit geldt: als $\mSat{M}{!B}[w]$ voor elke $!B \in \Gamma$,
+  dan $\mSat{M}{!A}[w]$. Zit er in $\Gamma$ maar één !!{formula}~$!B$, dan
+  schrijven we $!B \Entails !A$.
+\end{defn}
+
+\begin{ex}
+  Om te laten zien dat de ene !!{formula} uit de andere volgt, moeten we
+  over alle modellen redeneren, met de definitie van $\mSat{M}{}[w]$. Neem
+  bijvoorbeeld $p \lif \Diamond p \Entails \Box\lnot p \lif \lnot p$. Dat
+  kunnen we zo laten zien. Neem een model $\mModel{M} = \tuple{W, R, V}$
+  en een $w \in W$, en stel dat $\mSat{M}{p \lif \Diamond p}[w]$. We
+  moeten laten zien dat $\mSat{M}{\Box\lnot p \lif \lnot p}[w]$. Stel dat
+  het niet zo is. Dan geldt $\mSat{M}{\Box\lnot p}[w]$ en
+  $\mSat/{M}{\lnot p}[w]$. Uit $\mSat/{M}{\lnot p}[w]$ volgt $\mSat{M}{
+    p}[w]$. We hadden aangenomen dat $\mSat{M}{p \lif \Diamond p}[w]$,
+  dus geldt $\mSat{M}{\Diamond p}[w]$. Volgens de definitie van
+  $\mSat{M}{\Diamond p}[w]$ is er dan een $w'$ met $Rww'$ waarvoor
+  $\mSat{M}{p}[w']$. Maar ook $\mSat{M}{\Box \lnot p}[w]$ geldt, dus
+  $\mSat{M}{\lnot p}[w']$, en dat is een tegenspraak.
+
+  Om te laten zien dat $!A$ \emph{niet} uit !!a{formula}~$!B$ volgt,
+  moeten we een tegenvoorbeeld geven: een model
+  $\mModel{M} = \tuple{W, R, V}$ waarin voor een of andere wereld~$w \in
+  W$ wel $\mSat{M}{!B}[w]$ geldt, maar $\mSat/{M}{!A}[w]$. Laten we zo
+  aantonen dat $p \lif \Diamond p \Entails/ \Box p \lif p$. Neem het model
+  in \olref{fig:counterex}. Daar geldt $\mSat{M}{\Diamond p}[w_1]$, en dus
+  $\mSat{M}{p \lif \Diamond p}[w_1]$. Maar $\mSat{M}{\Box p}[w_1]$ geldt
+  ook, terwijl $\mSat/{M}{p}[w_1]$. Dus $\mSat/{M}{\Box p \lif p}[w_1]$.
+  \begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label=right:\mFalse{p}]{$w_1$}; 
+      \node[world] (w2) [label=right:\mTrue{p}, above left=of w1]{$w_2$}; 
+      \node[world] (w3) [label=right:\mTrue{p}, above right=of w1] {$w_3$};
+      \draw[->] (w1) to (w2);
+      \draw[->] (w1) to (w3);
+    \end{tikzpicture}
+  \end{center}
+  \caption{Tegenvoorbeeld voor $p \lif \Diamond p
+  \Entails \Box p \lif p$.}
+  \ollabel{fig:counterex}
+  \end{figure}
+
+  Vaak is een heel eenvoudig tegenvoorbeeld al genoeg. Het model
+  $\mModel{M'} = \{W', R', V'\}$ met $W' = \{w\}$, $R' = \emptyset$ en
+  $V'(p) = \emptyset$ is er ook een. Want omdat $\mSat/{M'}{p}[w]$, geldt
+  $\mSat{M'}{p \lif \Diamond p}[w]$. En omdat er geen werelden
+  toegankelijk zijn vanuit~$w$, geldt $\mSat{M'}{\Box p}[w]$, en dus
+  $\mSat/{M'}{\Box p \lif p}[w]$.
+\end{ex}
+
+\begin{prob}
+  Laat zien dat $\Box (!A \land !B) \Entails \Box !A$.
+\end{prob}
+
+\begin{prob}
+  Laat zien dat $\Box (p \lif q) \Entails/ p \lif \Box q$ en dat $p \lif \Box
+  q \Entails/\Box (p \lif q)$.
+\end{prob}
+
+\end{document}

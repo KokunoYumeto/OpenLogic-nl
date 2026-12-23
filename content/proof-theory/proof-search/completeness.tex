@@ -1,0 +1,164 @@
+% Part: proof-theory
+% Chapter: proof-search
+% Section: completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{pt}{ps}{cpl}
+
+\olsection{Volledigheid}
+
+We laten nu zien dat het bewijszoekalgoritme waterdicht is: als het afbreekt of nooit
+stopt, dan is er geen !!{proof} van de sequent~$\Gamma \Sequent \Delta$ waarmee we
+begonnen. Daarvoor definiëren we !!a{structure}~$\Struct M$ waarin voor elke
+$!A \in \Gamma$ geldt dat $\Sat{M}{!A}$, en voor elke~$!A \in \Delta$ dat
+$\Sat/{M}{!A}$. Met andere woorden: in~$\Struct M$ zijn alle !!{formula}s in~$\Gamma$
+waar en alle !!{formula}s in~$\Delta$ onwaar. Dus is $\Gamma \Sequent \Delta$ niet
+geldig. En omdat \Log{G3c} correct is, heeft $\Gamma \Sequent \Delta$ dan geen
+!!{proof}.
+
+We definiëren $\Struct{M}$ met een paar $\Theta, \Xi$ van !!{formula}s en een
+verzameling~$C$ van !!{constant}s. We halen $\Theta, \Xi$ en~$C$ uit een
+\emph{mislukte tak} van de zoektocht die mislukte (die afbrak of nooit stopte). Een mislukte tak is een rij van sequenten $\Pi_n \Sequent \Lambda_n$ en verzamelingen !!{constant}s~$C_n$, waarbij $\Pi_0 \Sequent \Lambda_0$ de eindsequent $\Gamma \Sequent \Delta$ is. En $\Pi_{n+1} \Sequent \Lambda_{n+1}$ is een premisse van
+$\Pi_n \Sequent \Lambda_n$ die in ronde~$n+1$ is gemaakt, en waarvoor het algoritme
+geen !!{proof} vindt. Zo'n premisse moet er voor elke~$n$ natuurlijk zijn, want
+anders had het algoritme !!a{proof} gevonden. $C_n$ is de verzameling !!{constant}s die
+hoort bij~$\Pi_n \Sequent \Delta_n$.
+
+Als het algoritme afbreekt bij een bovenste sequent met alleen atomaire !!{formula}s,
+dan is de tak die in die sequent eindigt, een mislukte tak. Als het algoritme nooit
+stopt, blijft het steeds grotere bomen maken. Je kunt je voorstellen dat er zo een
+oneindige boom groeit (de boom die je zou hebben nadat het algoritme oneindig veel
+stappen heeft gezet). Die boom is oneindig, maar wel eindig vertakkend: elke knoop heeft
+maar één of twee kinderen---de sequenten die er direct boven staan. Volgens het lemma
+van K\H{o}nig moet elke oneindige boom die eindig vertakkend is, een oneindige tak
+hebben. Zo'n oneindige tak is een mislukte tak in het geval waarin het zoekalgoritme
+eindeloos doorgaat.
+
+Als de rij van de $\Pi_n \Sequent \Lambda_n$ en de $C_n$ een mislukte tak is, neem dan
+$\Theta = \bigcup_n \Pi_n$ en $\Xi = \bigcup_n \Lambda_n$ (waarbij we de indices
+weghalen, en !!{formula}s die vaker voorkomen maar één keer opnemen), en
+$C = \bigcup_n C_n$.
+
+Nu kunnen we~$\Struct{M}$ definiëren.
+\begin{enumerate}
+\item Het domein $\Domain{M}$ is de verzameling van de termen die je kunt maken uit~$C$
+en de !!{function}s in~$\Gamma \Sequent \Delta$, als die er zijn, maar zonder
+!!{variable}s.
+\item Als $c \in \Domain{M}$, dan is $\Assign{c}{M} = c$.
+\item Als $f$ een !!{function} met $m$ plaatsen in $\Gamma \Sequent \Delta$ is, en $t_1$, \dots, $t_m \in \Domain{M}$, dan is $\Assign{f}{M}(t_1, \dots, t_m) = f(t_1, \dots, t_n)$.
+\item Als $R$ een !!{predicate} met $m$ plaatsen in $\Gamma \Sequent \Delta$ is, dan is $\Assign{R}{M} = \Setabs{\tuple{t_1, \dots, t_m} \in
+\Domain{M}^n}{R(t_1, \dots, t_n) \in \Theta}$.
+\end{enumerate}
+$\Struct{M}$ is een \emph{termmodel}. Dat wil zeggen: het domein is een verzameling
+termen, en de interpretatie van de !!{constant}s en !!{function}s is zo gekozen dat
+altijd $\Value{t}{M} = t$. Met de atomaire !!{formula}s in~$\Theta$ definiëren we
+$\Assign{R}{M}$, en wel zo dat altijd geldt: $\Sat{M}{R(t_1, \dots, t_n)}$ precies als
+$R(t_1, \dots, t_n) \in \Theta$.
+
+\begin{lem}\ollabel{lem:truth}
+Voor elke $!A \in \Theta \cup \Xi$ geldt:
+\begin{enumerate}
+  \item Als $!A \in \Theta$, dan $\Sat{M}{!A}$.
+  \item Als $!A \in \Xi$, dan $\Sat/{M}{!A}$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+  Met inductie naar $\depth{!A}$.
+
+Neem eerst aan dat $!A$ atomair is, dat wil zeggen dat $!A \ident \lfalse$ of
+$!A \ident R(t_1, \dots, t_m)$.
+
+Omdat $\Pi_n \Sequent \Lambda_n$ een mislukte tak is, kan er in geen enkele $\Pi_n$ een
+$\lfalse$ staan (anders was $\Pi_n \Sequent \Lambda_n$ een axioma). Volgens de definitie
+van~$\Struct{M}$ geldt $\Sat{M}{R(t_1, \dots, t_m)}$ precies als
+$R(t_1, \dots, t_m) \in \Theta$. Samen geeft dat: als $!A \in \Theta$, dan
+$\Sat{M}{!A}$.
+
+Als $!A$ atomair is en $!A \in \Pi_n$, dan is ook $!A \in \Pi_{n+1}$. En als $!A \in \Lambda_n$, dan is ook $!A \in \Lambda_{n+1}$. (Dat volgt uit de manier waarop het
+bewijszoekalgoritme de volgende sequenten maakt.) Dus als $!A \in \Theta \cap \Xi$, dan
+is er een~$n$ met $!A \in \Pi_n \cap \Lambda_n$. Dan is $\Pi_n \Sequent \Lambda_n$ een
+axioma, maar in de mislukte tak kunnen geen axioma's zitten. Voor atomaire~$!A$ geldt
+dus door de constructie dat $!A \notin \Theta \cap \Xi$. Daarom geldt: als $!A \in \Xi$, dan is $!A \notin \Theta$. En daaruit volgt met de definitie
+van~$\Struct{M}$: als $!A \in \Xi$, dan $\Sat/{M}{!A}$.
+
+Dan de stap van de inductie. Neem aan dat (1) en (2) gelden voor alle !!{formula}s met een
+kleinere !!{depth} dan~$!A$. We bewijzen (1) en (2) voor $!A$ door de gevallen één voor
+één te bekijken.
+
+Let eerst op het volgende. Als $!A^i$ in $\Pi_n \Sequent \Lambda_n$ staat, dan staat
+$!A^i$ ook in $\Pi_{n+1} \Sequent \Lambda_{n+1}$, behalve als $i$ de kleinste index in
+$\Pi_n \Sequent \Lambda_n$ is. In de bovenste sequenten die er per ronde bij komen, wordt
+de kleinste index steeds groter. Dus komen we op een gegeven moment bij een
+$\Pi_n \Sequent \Lambda_n$ waarin $!A^i$ staat en waarin $i$ de kleinste index is. In
+ronde $n+1$ reduceert het algoritme dan~$!A^i$. Met andere woorden: als
+$!A \in \Theta$, dan is er een $n$ met $\Pi_n = \Pi_n', !A^i$, waarbij $i$ de kleinste
+index is. En als $!A \in \Xi$, dan is er een $n$ met $\Lambda_n = \Lambda_n', !A^i$,
+waarbij $i$~de kleinste index is.
+
+\begin{enumerate}
+  \item $!A \in \Theta$ en $!A \ident !B \land !C$. Dan is er een $n$ met
+  $\Pi_n = \Pi_n', (!B \land !C)^i$. $\Pi_{n+1} \Sequent \Lambda_{n+1}$ is de overeenkomstige premisse van~\LeftR{\land}: $\Pi_{n+1} = \Pi_n', !B^k, !C^{k+1}$. Dus geldt $!B, !C \in \Theta$. Volgens de inductiehypothese geldt $\Sat{M}{!B}$ en $\Sat{M}{!C}$.
+  Volgens de definitie van $\Sat{M}{}$ geldt dan $\Sat{M}{!B \land !C}$.
+
+  \item $!A \in \Xi$ en $!A \ident !B \land !C$. Dan is er een $n$ met
+  $\Lambda_n = \Lambda_n', !B \land !C$. $\Pi_{n+1} \Sequent \Lambda_{n+1}$ is een van de
+  twee premissen van~\RightR{\land} met conclusie $\Pi_n \Sequent \Lambda'_n, !B \land !C$. Dan is $\Lambda_{n+1} = \Lambda_n', !B^k$ of
+  $\Lambda_{n+1} = \Lambda_n', !C^k$. Dus geldt $!B \in \Xi$ of $!C \in \Xi$. Volgens de
+  inductiehypothese geldt $\Sat/{M}{!B}$ of $\Sat/{M}{!C}$. Volgens de definitie van
+  $\Sat{M}{}$ geldt dan $\Sat/{M}{!B \land !C}$.
+
+  \item De gevallen $!A \ident \lnot !B$, $!A \ident !B \lor !C$ en
+  $!A \ident !B \lif !C$ gaan net zo. Die mag je zelf doen, als oefening.
+
+  \item $!A \in \Theta$ en $!A \ident \lexists[x][!B(x)]$. Dan is er een $n$ met
+  $\Pi_n = \Pi_n', \lexists[x][!B(x)]^i$. $\Pi_{n+1} \Sequent \Lambda_{n+1}$ is de
+  overeenkomstige premisse van~\LeftR{\lexists}, dus er is een~$c$ met
+  $\Pi_{n+1} = \Pi_n', !B(c)^k$. Dus geldt $!B(c) \in \Theta$ en~$c \in C$. Volgens de
+  inductiehypothese geldt $\Sat{M}{!B(c)}$. Volgens de definitie van $\Sat{M}{}$ geldt dan
+  $\Sat{M}{\lexists[x][!B(x)]}$.
+
+  \item $!A \in \Xi$ en $!A \ident \lexists[x][!B(x)]$. Dan is er een $n$ met
+  $\Lambda_n = \Lambda_n', \lexists[x][!B(x)]^i$. Elke keer dat $\lexists[x][!B(x)]$ wordt
+  gereduceerd, blijft $\lexists[x][!B(x)]$ met een nieuwe index rechts in de sequent van de
+  premisse staan. Staat $\lexists[x][!B(x)]$ dus ergens rechts in een mislukte tak, dan wordt die !!{formula} in die tak rechts oneindig vaak gereduceerd. Op een mislukte tak komt elke term $t \in \Domain{M}$ vroeg of laat aan de beurt als ``de eerste term met alleen constantsymbolen
+  uit~$C_n$ die nog niet is gebruikt om rechts $\lexists[x][!B(x)]$ te reduceren''. Dus is
+  er voor elke $t \in \Domain{M}$ een~$n$ met $!B(t) \in \Lambda_n$, en dus geldt $!B(t) \in \Xi$. Volgens de inductiehypothese geldt $\Sat/{M}{!B(t)}$ voor elke
+  $t \in \Domain{M}$. Volgens de definitie van $\Sat{M}{}$ geldt dan
+  $\Sat/{M}{\lexists[x][!B(x)]}$.
+
+  \item De gevallen met $!A \ident \lforall[x][!B(x)]$ gaan net zo, en die laten we aan jou over.
+\end{enumerate}
+\end{proof}
+
+\begin{cor}\ollabel{cor:complete} Het bewijszoekalgoritme voor \Log{G3c} is volledig: als
+het afbreekt of nooit stopt, dan is de sequent~$\Gamma \Sequent \Delta$ waarmee we begonnen,
+niet geldig, en heeft hij dus geen !!{proof}.
+\end{cor}
+
+\begin{proof}
+  Als het algoritme afbreekt of nooit stopt, dan is er een mislukte tak waarmee we
+  $\Struct{M}$ kunnen definiëren. Volgens \olref{lem:truth} geldt voor elke
+  $!A \in \Gamma$ dat $\Sat{M}{!A}$, en voor elke $!A \in \Delta$ dat $\Sat/{M}{!A}$.
+  (Denk eraan dat $\Pi_0 = \Gamma$ en $\Lambda_0 = \Delta$, zodat
+  $\Gamma \subseteq \Theta$ en $\Delta \subseteq \Xi$.) Dus is $\Gamma \Sequent \Delta$
+  niet geldig. Omdat~\Log{G3c} correct is, heeft $\Gamma \Sequent \Delta$ geen !!{proof}.
+\end{proof}
+
+\begin{cor}
+\Log{G3c} is volledig: als $\Gamma \Sequent \Delta$ geldig is, dan
+$\Log{G3c} \Proves \Gamma \Sequent \Delta$.
+\end{cor}
+
+\begin{proof}
+  We bewijzen de contrapositie. Stel dat
+  $\Log{G3c} \Proves/ \Gamma \Sequent \Delta$. Dan moet het bewijszoekalgoritme afbreken of
+  nooit stoppen, want er is geen !!{proof} te vinden. Volgens \olref{cor:complete} is
+  $\Gamma \Sequent \Delta$ dan niet geldig.
+\end{proof}
+
+
+\end{document}

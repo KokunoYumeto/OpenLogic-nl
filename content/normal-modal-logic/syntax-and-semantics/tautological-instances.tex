@@ -1,0 +1,161 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: tautological-instances
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{syn}{tau}
+
+\olsection{Invullen in een tautologie}
+
+\begin{explain}
+Een modaalvrije formule is een tautologie als ze waar is onder elke
+!!{valuation}, dus hoe je de waarheidswaarden ook verdeelt. Natuurlijk is
+elke tautologie waar in elke wereld van elk model. Maar voor !!{formula}s
+met $\Box$ en~$\Diamond$ erin hebben we niet gezegd wat een tautologie is.
+Is bijvoorbeeld $\Box p \lor \lnot \Box p$ geldig, een invulling van de
+wet van de uitgesloten derde? Daar helpt het begrip \emph{tautologische
+invulling} bij: !!a{formula} die je krijgt door in een (niet-modale)
+tautologie iets in te vullen. Dat elke tautologische invulling geldig is,
+is geen verrassing, maar we moeten het nog wel bewijzen.
+\end{explain}
+
+\begin{defn}
+  Een modale !!{formula}~$!B$ is een \emph{tautologische invulling} (in
+  veel boeken: een tautologische instantie) precies als er een
+  modaalvrije tautologie~$!A$ is met !!{propositional variable}s $p_1$,
+  \dots,~$p_n$, en er !!{formula}s $!D_1$, \dots,~$!D_n$ zijn waarvoor
+  $!B \ident \SSubst{!A}{\subst{!D_1}{p_1}, \dots,
+  \subst{!D_n}{p_n}}$.
+\end{defn}
+
+\begin{lem}\ollabel{lem:valid-taut}
+  Stel dat $!A$ een modaalvrije !!{formula} is met $p_1$, \dots, $p_n$ als
+  !!{propositional variable}s, en neem modale !!{formula}s $!D_1$, \dots,
+  $!D_n$. Neem verder een !!{valuation} $\pAssign{v}$, een model
+  $\mModel{M} = \tuple{W, R, V}$ en een $w \in W$. Het maakt niet uit
+  welke, zolang maar geldt: $\pAssign{v}(p_i) = \True$ precies als
+  $\mSat{M}{!D_i}[w]$. Dan geldt $\pSat{v}{!A}$ precies als
+  $\mSat{M}{\SSubst{!A}{\subst{!D_1}{p_1}, \dots,
+      \subst{!D_n}{p_n}}}[w]$.
+\end{lem}
+
+\begin{proof}
+  Met inductie naar $!A$.
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\pSat/{v}{\lfalse}$ en
+      $\mSat/{M}{\lfalse}[w]$ gelden allebei}.}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\pSat{v}{\ltrue}$ en
+      $\mSat{M}{\ltrue}[w]$ gelden allebei}.}{}
+  \item \indcase{!A}{p_i}{
+    \begin{align*}
+      \pSat{v}{p_i} \Leftrightarrow {} & \pAssign{v}(p_i) = \True \\
+      & \qquad \text{volgens de definitie van $\pSat{v}{p_i}$}\\
+      \Leftrightarrow {} & \mSat{M}{!D_i}[w] \\
+      &\qquad \text{dat hebben we aangenomen}\\
+      \Leftrightarrow {} & \mSat{M}{\SSubst{p_i}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+      &\qquad \text{want $\SSubst{p_i}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \ident !D_i$}.
+      \end{align*}}
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{
+      \begin{align*}
+        \pSat{v}{\lnot !B} \Leftrightarrow {} & \pSat/{v}{!B}\\
+        &\qquad \text{volgens de definitie van $\pSat{v}{}$};\\
+        \Leftrightarrow {} & \mSat/{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{volgens de inductiehypothese}\\
+        \Leftrightarrow {} &
+        \mSat{M}{\SSubst{\lnot !B}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{volgens de definitie van $\pSat{v}{}$}.
+      \end{align*}}}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{
+      \begin{align*}
+        \pSat{v}{!B \land !C} \Leftrightarrow {} &
+        \pSat{v}{!B} \text{ en } \pSat{v}{!C}\\
+        &\qquad \text{volgens de definitie van $\pSat{v}{}$}\\
+        \Leftrightarrow {} &
+        \mSat{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ en } \\
+        & \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{volgens de inductiehypothese}\\
+        \Leftrightarrow{} &
+        \mSat{M}{\SSubst{(!B \land !C)}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{volgens de definitie van $\mSat{M}{}[w]$}.
+      \end{align*}}}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{
+      \begin{align*}
+        \pSat{v}{!B \lor !C} \Leftrightarrow{} &
+        \pSat{v}{!B} \text{ of } \pSat{v}{!C}\\
+        &\qquad \text{volgens de definitie van $\pSat{v}{}$};\\
+        \Leftrightarrow{} & \mSat{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ of }\\
+        & \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{volgens de inductiehypothese}\\
+        \Leftrightarrow{} &
+        \mSat{M}{\SSubst{(!B \lor !C)}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{volgens de definitie van $\mSat{M}{}[w]$}.
+      \end{align*}}}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{
+      \begin{align*}
+        \pSat{v}{!B \lif !C} \Leftrightarrow{} &
+        \pSat/{v}{!B} \text{ of } \pSat{v}{!C}\\
+        &\qquad \text{volgens de definitie van $\pSat{v}{}$}\\
+        \Leftrightarrow{} &
+        \mSat/{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ of }\\
+        & \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{volgens de inductiehypothese}\\
+        \Leftrightarrow{} &
+        \mSat{M}{\SSubst{(!B \lif !C)}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{volgens de definitie van $\mSat{M}{}[w]$}.
+      \end{align*}}}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{
+      \begin{align*}
+        \pSat{v}{!B \lif !C} \Leftrightarrow {} &
+        \text{óf } \pSat{v}{!B} \text{ en } \pSat{v}{!C}\\
+        & \text{óf } \pSat/{v}{!B} \text{ en } \pSat/{v}{!C}\\
+        &\qquad \text{volgens de definitie van $\pSat{v}{}$}\\
+        \Leftrightarrow {} &
+        \text{óf } \mSat{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ en }\\
+        & \qquad \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\ 
+        &  \text{ óf } \mSat/{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ en }\\
+        & \qquad \mSat/{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad\text{volgens de inductiehypothese}\\
+        \Leftrightarrow {} &
+        \mSat{M}{\SSubst{(!B \liff !C)}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{volgens de definitie van $\mSat{M}{}[w]$}.
+      \end{align*}}}{}
+  \end{enumerate}
+  \end{proof}
+
+\begin{prop}\ollabel{prop:valid-taut}
+  Alle tautologische invullingen zijn geldig.
+\end{prop}
+
+\begin{proof}
+  We bewijzen de contrapositie: als een invulling van~$!A$ niet geldig is,
+  dan is $!A$ geen tautologie. Stel dus dat
+  $\mSat/{M}{\SSubst{!A}{\subst{!D_1}{p_1}, \dots,
+  \subst{!D_n}{p_n}}}[w]$ voor een of ander model $\mModel{M}$ en een of
+  andere wereld~$w$. Definieer !!a{valuation} $\pAssign{v}$ met
+  $\pAssign{v}(p_i) = \True$ precies als $\mSat{M}{!D_i}[w]$. (Aan
+  $q \notin \{p_1, \dots, p_n \}$ mag $\pAssign{v}$ elke waarde geven.)
+  Volgens \olref{lem:valid-taut} geldt dan $\pSat/{v}{!A}$, dus $!A$ is
+  geen tautologie.
+\end{proof}
+
+\end{document}

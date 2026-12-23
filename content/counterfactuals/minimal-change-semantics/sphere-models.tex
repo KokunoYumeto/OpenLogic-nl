@@ -1,0 +1,121 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: sphere-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{con}{min}{sph}
+
+\olsection{Bollenmodellen}
+
+We willen precies kunnen zeggen wat counterfactuals betekenen. Een manier
+is om van het verhaal van Lewis een wiskundige structuur te maken. De
+bollen om een wereld~$w$ zijn dan verzamelingen werelden. De bollen zitten
+om elkaar heen. Van twee zulke verzamelingen om~$w$ is de ene dus altijd
+een deelverzameling van de andere. Ze zijn, zoals dat heet, lineair
+geordend.
+
+\begin{defn}
+  Een \emph{bollenmodel} is een drietal~$\mModel{M} = \tuple{W, O, V}$.
+  Hierin is $W$ een niet-lege verzameling werelden, $V\colon \PVar \to
+  \Pow{W}$ een valuatie, en $O\colon W \to \Pow{\Pow{W}}$ een functie die
+  bij elke wereld~$w$ een \emph{systeem van bollen}~$O_w$ geeft. Voor
+  elke $w$ is $O_w$ een verzameling van verzamelingen werelden, en daar
+  gelden deze regels voor:
+  \begin{enumerate}
+  \item $O_w$ is \emph{gecentreerd} op~$w$, dus $w$ zit in het midden:
+    $\{w\} \in O_w$.
+  \item $O_w$ is \emph{genest}, dus de bollen zitten om elkaar heen: voor
+    alle $S_1$, $S_2 \in O_w$ geldt $S_1 \subseteq S_2$ of $S_2
+    \subseteq S_1$. Met andere woorden: $O_w$ is lineair geordend
+    door~$\subseteq$.
+  \item $O_w$ is gesloten onder niet-lege verenigingen: neem je een of
+    meer bollen samen, dan krijg je weer een bol. Dat mogen er ook
+    oneindig veel zijn.
+  \item $O_w$ is gesloten onder niet-lege doorsneden: wat een of meer
+    bollen gemeen hebben, is weer een bol.
+  \end{enumerate}
+\end{defn}
+
+Het idee achter $O_w$ is dat de werelden ``om'' $w$ in lagen liggen: hoe
+verder naar buiten, hoe verder van~$w$. De binnenste bol is alleen $w$
+zelf, dus de verzameling~$\{w\}$. Want $w$ is dichter bij~$w$ dan de
+werelden in elke andere bol. Als $S \subsetneq S'$, dan liggen de
+werelden in $S' \setminus S$ verder van $w$ af dan de werelden in~$S$. Je
+kunt $S' \setminus S$ zien als de ``laag'' tussen $S$ en de werelden
+buiten~$S'$. Let op: bij een bol horen álle werelden binnen de buitenrand.
+Een bol is dus niet alleen zo'n losse laag.
+
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[layerwidth=1.5,scale=.6]\tiny
+  \spheresystem{3}
+  \propositionintersect{0}{3}{60}{6}
+  \path (0,0) node[world] {$w$};
+  \spherepos{-30}{2}{node[world] {$w_2$}}
+  \spherepos{220}{2}{node[world] {$w_3$}}
+  \spherepos{90}{2}{node[world] {$w_1$}}
+  \spherepos[shift={(.1,0)}]{10}{3}{node[world] {$w_5$}}
+  \spherepos[shift={(.1,0)}]{-10}{3}{node[world] {$w_6$}}
+  \spherepos{225}{3}{node[world] {$w_4$}}
+  \spherepos{20}{4}{node[world] {$w_7$}}
+  \path (5,0) node[left] {$p$};
+\end{tikzpicture}
+\caption{Tekening van een bollenmodel}
+\ollabel{fig:sphere-model}
+\end{center}
+\end{figure}
+
+De tekening in \olref{fig:sphere-model} hoort bij het bollenmodel met
+$W = \{w, w_1, \dots, w_7\}$ en $V(p) = \{w_5, w_6, w_7\}$. De binnenste
+bol is $S_1 = \{w\}$. De werelden het dichtst bij $w$ zijn
+$w_1, w_2, w_3$, dus de bol daaromheen is $S_2 = \{w, w_1, w_2, w_3\}$.
+Verder naar buiten liggen $w_4$, $w_5$ en $w_6$, dus de buitenste bol is
+$S_3 = \{w, w_1, \dots, w_6\}$. Het systeem van bollen om $w$ is
+$O_w = \{S_1, S_2, S_3\}$. De wereld~$w_7$ zit in geen enkele bol om~$w$.
+De dichtstbijzijnde werelden waarin $p$~waar is, zijn $w_5$ en~$w_6$. De
+kleinste bol met een $p$-wereld erin is dus~$S_3$.
+
+Nu moeten we nog zeggen wanneer een formule~$!A$ waar is in een
+wereld~$w$ van een bollenmodel~$\mModel M$, dus wanneer
+$\mSat{M}{!A}[w]$ geldt. We nemen de definitie voor modale !!{formula}s en
+voegen er een geval aan toe voor $!B \cif !C$:
+
+\begin{defn}
+  $\mSat{M}{!B \cif !C}[w]$ geldt precies als een van deze twee voorwaarden
+  klopt:
+  \begin{enumerate}
+  \item\ollabel{sphere-vac} Voor elke $u \in \bigcup O_w$ geldt
+    $\mSat/{M}{!B}[u]$.
+  \item\ollabel{sphere-nonvac} Er is een $S \in O_w$ waarvoor geldt:
+    \begin{enumerate}
+      \item $\mSat{M}{!B}[u]$ voor een of andere $u \in
+        S$, en
+      \item voor elke $v \in S$ geldt
+        $\mSat/{M}{!B}[v]$ of $\mSat{M}{!C}[v]$.
+    \end{enumerate}
+  \end{enumerate}
+\end{defn}
+
+Volgens deze definitie geldt $\mSat{M}{!B \cif !C}[w]$ dus in twee
+gevallen. Het eerste: het als-deel~$!B$ is nergens waar in de bollen
+om~$w$. Het tweede: er is een bol~$S$ waarin $!B$ ergens waar is, en in
+alle werelden van die bol is de materiële als-dan $!B \lif !C$ waar. (Een
+bol waarin $!B$ ergens waar is, heet een ``$!B$-toelatende'' bol.)
+Misschien had je op grond van het idee verwacht dat $S$ de
+\emph{binnenste} bol met een $!B$-wereld moet zijn. Dat eisen we in de
+definitie niet. Maar geldt de voorwaarde in~\olref{sphere-nonvac} voor
+een bol~$S$, dan geldt die ook voor alle bollen binnen~$S$, en dus ook
+voor de binnenste.
+
+Er hoeft trouwens niet eens een binnenste bol met een $!B$-wereld te
+\emph{zijn}. Dat eist de definitie van bollenmodellen niet. Er kan een
+oneindige rij bollen zijn, $S_1 \supsetneq S_2 \supsetneq \dots \supsetneq
+\{w\}$, met in elke bol een $!B$-wereld, en dan is er geen binnenste. In
+dat geval geldt $\mSat{M}{!B \cif !C}[w]$ precies als er een~$i$ is
+waarvoor $!B \lif !C$ overal waar is in de bollen $S_i$, $S_{i+1}$,
+\dots
+
+\end{document}

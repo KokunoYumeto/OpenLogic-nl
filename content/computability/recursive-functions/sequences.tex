@@ -148,8 +148,7 @@ zij schakelt ze aaneen. Deze functie is primitief recursief.
 We schrijven voortaan $s \concat t$ in plaats van $\fn{concat}(s,t)$.
 
 Hoe groot kan de getalcode van een rij worden? We willen dat kunnen
-aflezen aan haar lengte en grootste element. Neem eerst een rij $s$ met
-positieve lengte~$k$, waarvan elk element kleiner dan of gelijk aan een
+aflezen aan haar lengte en grootste element. Neem een rij $s$ met lengte~$k$, waarvan elk element kleiner dan of gelijk aan een
 getal~$x$ is. De code $s$ heeft dan hoogstens $k$ priemfactoren. Elke
 priemfactor is hoogstens~$p_{k-1}$ en heeft een exponent van ten hoogste
 $x+1$ in de priemfactorisatie van~$s$. We vervangen elke factor door de
@@ -158,24 +157,20 @@ grootst mogelijke waarde. Als we dus definiëren
 \fn{sequenceBound}(x,k) = p_{k-1}^{k \cdot (x+1)},
 \]
 dan is de getalcode van de beschreven rij~$s$ hoogstens
-$\fn{sequenceBound}(x,k)$. Bij lengte nul werkt de getoonde formule
-niet, omdat er geen laatste priemgetal is. Daar stellen we de grens
-afzonderlijk gelijk aan één.
+$\fn{sequenceBound}(x,k)$.
 
 Met zo'n bovengrens kunnen we nieuwe functies definiëren door maar een
 eindig stuk af te zoeken. Zo kunnen we $\fn{concat}$ ook met begrensd
 zoeken definiëren. We geven eerst een primitief recursieve
 \emph{specificatie}: voorwaarden waaraan de getalcode van de gezochte
 aaneengeschakelde rij moet voldoen. Daarna geven we aan hoe ver we
-hoeven te zoeken. De formule hieronder bedoelt drie eisen tegelijk: de
-lengte klopt, het eerste stuk kopieert de eerste rij en het tweede stuk
-kopieert de tweede rij.
+hoeven te zoeken. Dit werkt:
 \begin{align*}
   \fn{concat}(s,t) = {} & \bmin{v < \fn{sequenceBound}(s+t,\len{s} +
     \len{t})}{} \\
   & \quad(\len{v} = \len{s} + \len{t} \land {}\\
-    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i)} \land {} \\
-      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})
+    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i) \land {} \\
+      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})}
 \end{align*}
 
 

@@ -1,0 +1,60 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{sth}{choice}{tarskiscott}
+\olsection{De truc van Tarski en Scott}
+
+In \olref[cardinals][cardsasords]{defcardinalasordinal} definieerden we kardinaalgetallen als
+ordinaalgetallen. Daarvoor namen we het axioma van Welordening aan. De enige reden daarvoor was dat het de
+``industriestandaard'' is.
+
+Voordat we ingaan op de filosofische kwesties rond Welordening, moet dus duidelijk zijn dat we van die
+industriestandaard \emph{kunnen} afwijken. We kunnen ook een theorie van kardinaalgetallen opbouwen
+\emph{zonder} Welordening aan te nemen. De definities van $\cardeq{A}{B}$, $\cardle{A}{B}$ en
+$\cardless{A}{B}$ uit \olref[sfr][siz][]{chap} kunnen we gewoon blijven gebruiken. We hebben alleen een nieuw
+begrip \emph{kardinaalgetal} nodig.
+
+Een naïeve gedachte is om de machtigheid van $A$ zo te definiëren:
+\[
+	\Setabs{x}{\cardeq{A}{x}}.
+\]
+Vergelijk dat eens met de definitie die Frege gaf van $\# x Fx$, en die we helemaal aan het eind van
+\olref[cardinals][hp]{sec} schetsten. En om redenen waarop we daar al zinspeelden, mislukt deze definitie.
+Elke verzameling met precies één element is gelijkmachtig met $\{\emptyset\}$. Maar in elke opvolgerstap van
+de hiërarchie worden er nieuwe verzamelingen met precies één element gevormd (denk maar aan de verzameling met
+als enige element de vorige stap). Dus bestaat $\Setabs{x}{\cardeq{A}{x}}$ niet, want die verzameling kan geen
+rang hebben.
+
+Om dit probleem heen te komen, gebruiken we een truc van Tarski en Scott:\footnote{Ter herinnering: alle formules mogen parameters hebben (tenzij we uitdrukkelijk iets anders zeggen).}
+
+\begin{defn}[Tarski--Scott]
+Voor elke formule $\phi(x)$ is $[ x : \phi(x)] $ de verzameling van alle $x$ met de laagst mogelijke rang
+waarvoor $\phi(x)$ geldt (of $\emptyset$, als er geen $\phi$'s zijn).
+\end{defn}
+
+We moeten nagaan of deze definitie wel mag. We werken in $\ZF$. Volgens
+\olref[spine][foundation]{zfentailsregularity} bestaat $\setrank{x}$ dan voor elke $x$. Zijn er dingen waarvoor
+$\phi$ geldt, neem dan voor $\alpha$ de laagste rang waarvoor $(\exists x\subseteq V_\alpha)\phi(x)$, zodat
+$(\forall \beta \in \alpha)(\forall x \subseteq V_\beta)\lnot \phi(x)$. Dan kunnen we $[x : \phi(x)]$ met
+Separatie definiëren als $\Setabs{x \in V_{\alpha+1}}{\phi(x)}$.
+
+De truc van Tarski en Scott is daarmee gerechtvaardigd. Nu kunnen we er een begrip machtigheid mee definiëren:
+
+\begin{defn}
+De \textsc{ts}-machtigheid van $A$ is $\text{tsc}(A) = [x : \cardeq{A}{x}]$.
+\end{defn}
+
+Zo'n machtigheid noemen we ook een \textsc{ts}-kardinaalgetal. In de definitie daarvan gebruiken we Welordening niet. Maar ook zonder dat axioma
+kunnen we laten zien dat \emph{\textsc{ts}-kardinaalgetallen} zich ongeveer net zo gedragen als
+\emph{kardinaalgetallen} volgens \olref[cardinals][cardsasords]{defcardinalasordinal}. Neem bijvoorbeeld
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} en
+\olref[card-arithmetic][opps]{lem:SizePowerset2Exp}, en formuleer die opnieuw met
+\textsc{ts}-kardinaalgetallen. Dan gaan de bewijzen in $\ZF$ gewoon door, zonder Welordening aan te nemen.
+
+Nu we het er toch over hebben: met de truc van Tarski en Scott kunnen we ook een theorie van ordinaalgetallen
+opbouwen. Als $\tuple{A, <}$ een welordening is, neem dan $\text{tso}(A, <) = [\tuple{X, R} : \ordeq{\tuple{A,
+<}}{\tuple{X, R}}]$. Meer over deze aanpak van kardinaalgetallen en ordinaalgetallen staat bij
+\citet[hfst.~9--12]{Potter2004}.
+
+\end{document}

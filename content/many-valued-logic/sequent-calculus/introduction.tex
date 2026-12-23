@@ -1,0 +1,79 @@
+% Part: many-valued-logic
+% Chapter: sequent-calculus
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{mvl}{seq}{int}
+
+\olsection{Inleiding}
+
+De sequentencalculus voor de klassieke logica is een doelmatig en eenvoudig
+!!{derivation}{}ssysteem. Ligt een meerwaardige logica vast door een matrix met
+eindig veel waarheidswaarden, dus is $V$ eindig, dan kun je ook daarvoor een
+sequentencalculus maken. Hoe dat moet, zie je als je nagaat wat sequenten in het
+klassieke geval betekenen en welke vorm de afleidingsregels daar hebben.
+
+Bedenk dat je een sequent
+\begin{align*}
+    !A_1, \dots, !A_n & \Sequent !B_1, \dots, !B_n
+\intertext{kunt lezen als de !!{formula}}
+    (!A_1 \land \cdots \land !A_m) & \lif (!B_1 \lor \cdots \lor
+!B_n)
+\end{align*}
+Anders gezegd: !!a{valuation}~$\pAssign{v}$ \emph{vervult} een
+sequent $\Gamma \Sequent \Delta$ precies als $\pValue{v}(!A) = \False$
+voor een of andere $!A \in \Gamma$, of $\pValue{v}(!A) = \True$ voor een of andere
+$!A \in \Delta$. Zo gelezen zijn beginsequenten $!A \Sequent !A$ altijd vervuld,
+want er geldt $\pValue v(!A) = \True$ of $\pValue(!A) =
+\False$.
+
+Hier zijn de afleidingsregels voor de als-dan in~$\Log{LK}$, zonder de bijformules
+$\Gamma$, $\Delta$, de formules waar de regel niets mee doet:
+
+\begin{defish}
+    \Axiom$ \fCenter !A$
+    \Axiom$ !B \fCenter $
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$ !A \lif !B \fCenter $
+    \DisplayProof
+    \hfill
+    \Axiom$ !A \fCenter !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$ \fCenter !A \lif !B $
+    \DisplayProof
+\end{defish}
+
+Passen we deze lezing van een sequent toe, dan zegt de regel $\LeftR{\lif}$: als
+$\pValue v(!A) = \True$ en $\pValue v(!B) = \False$, dan $\pValue v(!A \lif !B) =
+\False$. En de regel $\RightR{\lif}$ zegt: als $\pValue v(!A)
+= \False$ of $\pValue v(!B) = \True$, dan $\pValue v(!A \lif !B) =
+\True$. Bij deze regels geldt de als-dan zelfs in twee richtingen: er mag ook
+``precies als'' staan. Bij de regels $\LeftR{\land}$ en $\RightR{\lor}$ in hun
+gewone vorm zou dat niet zo zijn. Maar er zijn andere versies van die regels waarbij
+het wel zo is:
+
+\begin{defish}
+    \Axiom$!A, !B, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \hfill
+    \Axiom$ \Gamma \fCenter \Delta, !A, !B$
+    \RightLabel{\RightR{\lor}}
+    \UnaryInf$ \Gamma \fCenter \Delta, !A \lor !B$
+    \DisplayProof
+\end{defish}
+
+Pas je dit idee toe op een $n$-waardige logica, dan krijg je een sequentencalculus
+die geen twee posities heeft maar $n$, een voor elke waarheidswaarde. Voor een
+driewaardige logica met $V = \{\False, \Undef, \True\}$ is een sequent een
+uitdrukking $\Gamma \mid \Pi \mid \Delta$. Die wordt vervuld door
+!!a{valuation}~$\pAssign v$ precies als $\pValue{v}(!A) =
+\False$ voor een of andere $!A \in \Gamma$, of $\pValue{v}(!A) = \True$ voor een
+of andere $!A \in \Delta$, of $\pValue{v}(!A) = \Undef$ voor een of andere $!A \in
+\Pi$. Daarom zijn beginsequenten $!A \mid !A \mid !A$ altijd vervuld.
+
+\end{document}

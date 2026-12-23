@@ -12,9 +12,7 @@
 Met begrensde kwantificatie en begrensde minimalisatie kunnen we voor
 veel bekende functies en relaties bewijzen dat ze primitief recursief
 zijn. Neem bijvoorbeeld de uitspraak ``$x$ deelt $y$''. We schrijven
-die als $x \mid y$. De uitspraak $x \mid y$ klopt wanneer $y$ een geheel
-veelvoud is van~$x$. Is de deler niet nul, dan kun je $y$ zonder rest
-door~$x$ delen. Blijft er bij het delen van $y$ door~$x$ een rest $> 0$ over, dan schrijven we
+die als $x \mid y$. De uitspraak $x \mid y$ klopt wanneer je $y$ zonder rest door~$x$ kunt delen, dus wanneer $y$ een geheel veelvoud is van~$x$. Klopt zij niet, en blijft er dus bij het delen van $x$ door~$y$ een rest $> 0$ over, dan schrijven we
 $x \nmid y$. Met andere woorden: $x \mid y$ precies
 wanneer er een~$z$ bestaat waarvoor $x \cdot z = y$. Als zo'n $z$
 bestaat, moet die waarde $\leq y$ zijn. We hoeven dus maar tot die grens
@@ -46,8 +44,7 @@ staat. We beginnen bij nul: $p(0) = 2$, $p(1) = 3$, $p(2) = 5$,
 enzovoort. Voor het gemak schrijven we $p(x)$ vaak als $p_x$; zo is
 $p_0=2$, $p_1=3$, enzovoort.
 
-Stel dat we een functie
-$\fn{nextPrime}(x)$ hebben. Die geeft het eerste priemgetal dat groter
+Stel dat we een functie $\fn{nextPrime(x)}$ hebben. Die geeft het eerste priemgetal dat groter
 is dan~$x$. Met die functie kunnen we $p$ gemakkelijk door primitieve
 recursie definiëren:
 \begin{align*}
@@ -57,19 +54,14 @@ recursie definiëren:
 De waarde $\fn{nextPrime}(x)$ is de kleinste $y$ waarvoor $y > x$ en
 $y$~priem is. Je kunt de getallen dus op volgorde blijven proberen;
 dat is onbegrensd zoeken. Maar dankzij een resultaat van Euclides kan
-het ook met begrensde minimalisatie. Er is namelijk altijd een
-priemgetal dat groter is dan $x$. Dat priemgetal is niet groter dan
-$\fact{x}+1$:
+het ook met begrensde minimalisatie. Er is namelijk altijd een priemgetal tussen $x$ en $\fact{x}+1$:
 \[
-  \fn{nextPrime}(x) =
-  \bmin{y \leq \fact{x}+1}{(y > x \land \fn{Prime}(y))}.
+  \fn{nextPrime(x)} = \bmin{y \leq \fact{x}+1}{(y > x \land \fn{Prime}(y))}.
 \]
 Daarmee zijn $\fn{nextPrime}(x)$ en dus ook $p(x)$ niet alleen
 berekenbaar, maar primitief recursief.
 
-(Waarom werkt die grens van Euclides? Voor nul en één voldoet het
-priemgetal twee meteen. Neem nu een groter natuurlijk getal. Laat
-$p_n$ het grootste priemgetal $\le x$ zijn en vermenigvuldig alle
+(Waarom werkt die grens van Euclides? Laat $p_n$ het grootste priemgetal $\le x$ zijn en vermenigvuldig alle
 priemgetallen tot die grens: $p = p_0\cdot p_1 \cdot \dots \cdot p_n$.
 Dat zijn alle priemgetallen~$\le x$. Er zijn nu twee mogelijkheden.
 Of $p+1$ is zelf priem, of er ligt een priemgetal boven $x$ en

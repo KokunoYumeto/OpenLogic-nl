@@ -1,0 +1,118 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: goedel
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{mvl}{thr}{god}
+
+\olsection{De logica's van G\"odel: dicht bij de intuïtionistische logica}
+
+Kurt G\"odel voerde een rij $n$-waardige logica's in. In elk daarvan zitten alle
+!!{formula}s die in de intuïtionistische logica geldig zijn, en elk daarvan zit
+zelf weer in de klassieke logica. Dit is de eerste interessante:
+
+\begin{defn}\ollabel{defn:goedel}
+De \emph{$3$-waardige G\"odel-logica}~$\LogGod$ leggen we vast met deze matrix:
+\begin{enumerate}
+  \item De standaardtaal van de propositielogica $\Lang L_0$, met
+  $\lfalse$, $\lnot$, $\land$, $\lor$, $\lif$.
+  \item De verzameling waarheidswaarden $V = \{\True, \Undef, \False\}$.
+  \item De enige aangewezen waarde is $\True$, dus $V^+ = \{\True\}$.
+  \item Voor $\lfalse$ geldt $\tf{\lfalse} = \False$. De waarheidsfuncties voor de
+  andere verbindingstekens staan in deze tabellen:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}[\LogGod]$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\False$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogGod]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\False$\\ 
+      $\False$ & $\False$ & $\False$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogGod]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\True$ & $\True$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogGod]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\True$ & $\True$ & $\False$  \\ 
+      $\False$ & $\True$ & $\True$ & $\True$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+Je ziet dat de waarheidstabellen voor $\land$ en~$\lor$ dezelfde zijn als in de
+logica van \L ukasiewicz en in de sterke Kleene-logica. Maar die voor $\lnot$
+en~$\lif$ zijn in elke logica anders. In de G\"odel-logica geldt
+$\tf{\lnot}(\Undef) = \False$. Anders dan in de logica van \L ukasiewicz en in de
+Kleene-logica geldt hier $\tf{\lif}(\Undef, \False) = \False$. En anders dan in
+de Kleene-logica (maar net als in de logica van \L ukasiewicz) geldt
+$\tf{\lif}(\Undef, \Undef) = \True$.
+
+We zeiden al dat er een verband is met de intuïtionistische logica, en inderdaad
+ligt $\LogGod[3]$ daar dichtbij. Alle intuïtionistische waarheden zijn
+tautologieën in~$\LogGod[3]$. En veel klassieke tautologieën die intuïtionistisch
+niet geldig zijn, zijn ook geen tautologieën in~$\LogGod[3]$. Dit zijn bijvoorbeeld
+geen tautologieën:
+\begin{align*}
+  & p \lor \lnot p && (p \lif q) \lif (\lnot p \lor q) \\
+  & \lnot\lnot p \lif p && \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+  & ((p \lif q) \lif p) \lif p && \lnot(p \lif q) \lif (p \land \lnot q)
+\end{align*}
+Maar niet elke tautologie van $\LogGod[3]$ is ook intuïtionistisch geldig. De
+formules $\lnot\lnot p \lor \lnot p$ en $(p \lif q) \lor (q \lif p)$ zijn
+bijvoorbeeld wel een tautologie, maar niet intuïtionistisch geldig.
+
+\begin{prob}
+  Laat met waarheidstabellen zien dat dit tautologieën
+  van~$\LogGod[3]$ zijn:
+  \begin{align*}
+    & \lnot\lnot p \lor \lnot p\\
+    & (p \lif q) \lor (q \lif p) \\
+    & \lnot(p \land q) \lif (\lnot p \lor \lnot q) \\
+    & (p \lif q) \lor (q \lif r) \lor (r \lif s)
+  \end{align*}
+\end{prob}
+
+\begin{prob}
+  Laat met waarheidstabellen zien dat dit geen tautologieën
+  van~$\LogGod[3]$ zijn:
+  \begin{align*}
+    & (p \lif q) \lif (\lnot p \lor q) \\
+    & \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+    & ((p \lif q) \lif p) \lif p \\
+    & \lnot(p \lif q) \lif (p \land \lnot q)
+  \end{align*}
+\end{prob}
+
+\begin{prob}
+  Welke van deze gevolgtrekkingen gelden in de G\"odel-logica? Geef bij elk een
+  waarheidstabel.
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $p \land q \Entails p$
+    \item $p \Entails p \land p$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+\end{document}

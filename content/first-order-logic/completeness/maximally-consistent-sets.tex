@@ -1,0 +1,167 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: maximally-consistent-sets
+
+% Definition of maximally consistent sets. Properties of mcs required
+% for completeness proved are in maximally-consistent-sets.tex in the
+% chapter on the proof system used.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{fol}{com}{mcs}
+\olsection{Maximaal consistente verzamelingen van \usetoken{p}{sentence}}
+
+\begin{defn}[Maximaal consistente verzameling]
+\ollabel{mcs}
+Een verzameling~$\Gamma$ van !!{sentence}s is \emph{maximaal consistent} precies als
+\begin{enumerate}
+\item $\Gamma$ consistent is, en
+\item uit $\Gamma \subsetneq \Gamma'$ volgt dat $\Gamma'$ inconsistent is.
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+Je kunt hetzelfde ook anders definiëren: een verzameling $\Gamma$ van
+zinnen is \emph{maximaal consistent} precies als
+\begin{enumerate}
+\item $\Gamma$ consistent is, en
+\item uit de consistentie van $\Gamma \cup \{ !A \}$ volgt dat $!A \in \Gamma$.
+\end{enumerate}
+Met andere woorden: bij een maximaal consistente verzameling~$\Gamma$ kun je geen
+!!{sentence}s zetten die nog niet in~$\Gamma$ zitten zonder dat de grotere
+verzameling die je krijgt, inconsistent wordt.
+\end{explain}
+
+\begin{explain}
+Maximaal consistente verzamelingen zijn belangrijk in het volledigheidsbewijs. We
+kunnen er namelijk voor zorgen dat elke consistente verzameling !!{sentence}s~$\Gamma$
+in een maximaal consistente verzameling~$\Gamma^*$ zit, en een maximaal
+consistente verzameling bevat van elke !!{sentence}~$!A$ of $!A$ zelf, of de
+negatie $\lnot !A$. Dat geldt in het bijzonder voor atomaire !!{sentence}s. Uit
+een maximaal consistente verzameling in een taal die op de goede manier is
+uitgebreid met !!{constant}s, kunnen we dus !!a{structure} maken waarin de
+betekenis van de !!{predicate}s afhangt van welke atomaire
+!!{sentence}s in~$\Gamma^*$ zitten. Dan is te bewijzen dat deze !!{structure}
+alle !!{sentence}s in~$\Gamma^*$ waar maakt (en dus ook alle zinnen in $\Gamma$).
+Voor dat laatste hebben we nodig dat $\lnot !A \in
+\Gamma^*$ precies als $!A \notin \Gamma^*$, dat $(!A \lor !B) \in \Gamma^*$ precies als $!A
+\in \Gamma^*$ of $!B \in \Gamma^*$, enzovoort.
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:mcs}
+Stel dat $\Gamma$ maximaal consistent is. Dan geldt:
+\begin{enumerate}
+\item \ollabel{prop:mcs-prov-in} Als $\Gamma \Proves !A$, dan $!A \in
+  \Gamma$.
+
+\item \ollabel{prop:mcs-either-or} Voor elke $!A$ geldt $!A \in
+  \Gamma$ of $\lnot !A \in \Gamma$.
+
+\tagitem{prvAnd}{\ollabel{prop:mcs-and} $(!A \land !B) \in \Gamma$
+  precies als zowel $!A \in \Gamma$ als $!B \in \Gamma$.}{}
+
+\tagitem{prvOr}{\ollabel{prop:mcs-or} $(!A \lor !B) \in \Gamma$ precies als
+  $!A \in \Gamma$ of $!B \in \Gamma$.}{}
+
+\tagitem{prvIf}{\ollabel{prop:mcs-if} $(!A \lif !B) \in \Gamma$ precies als
+  $!A \notin \Gamma$ of $!B \in \Gamma$.}{}
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+In alles wat volgt nemen we aan dat $\Gamma$ maximaal
+consistent is.
+\begin{enumerate}
+\item Als $\Gamma \Proves !A$, dan $!A \in \Gamma$.
+
+Stel dat $\Gamma \Proves !A$. En stel dat toch $!A
+\notin \Gamma$. Omdat $\Gamma$ maximaal consistent is, is $\Gamma
+\cup \{!A\}$ dan inconsistent, dus $\Gamma \cup \{!A\} \Proves
+\lfalse$. Volgens
+\tagrefs{prfSC/{fol:seq:prv:prop:provability-contr},prfND/{fol:ntd:prv:prop:provability-contr}}
+is $\Gamma$ inconsistent. Dat is in tegenspraak met de aanname dat
+$\Gamma$ consistent is. Het kan dus niet dat $!A \notin
+\Gamma$, en daarom geldt $!A \in \Gamma$.
+
+\item Voor elke $!A$ geldt $!A \in \Gamma$ of $\lnot !A \in \Gamma$.
+
+Stel dat dat niet zo is, en dat er een~$!A$ is waarvoor $!A \notin \Gamma$ en ook
+$\lnot !A \notin \Gamma$. Omdat $\Gamma$ maximaal consistent is, zijn
+$\Gamma \cup \{!A\}$ en $\Gamma \cup \{\lnot !A\}$ allebei
+inconsistent, dus $\Gamma \cup \{!A\} \Proves \lfalse$ en $\Gamma \cup
+\{\lnot !A\} \Proves \lfalse$. Volgens
+\tagrefs{prfSC/{fol:seq:prv:prop:provability-exhaustive},prfND/{fol:ntd:prv:prop:provability-exhaustive}}
+is $\Gamma$ inconsistent, een tegenspraak. Zo'n !!{sentence}~$!A$ kan er dus
+niet zijn, en voor elke $!A$ geldt $!A \in \Gamma$ of $\lnot !A
+\in \Gamma$.
+
+\tagitem{defAnd}{}{
+\iftag{probAnd}{Opgave.}{
+$(!A \land !B) \in \Gamma$ precies als zowel $!A \in \Gamma$ als $!B \in \Gamma$:
+
+Van links naar rechts: stel dat $(!A \land !B) \in \Gamma$. Dan
+$\Gamma \Proves !A \land !B$. Volgens
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-land-left},prfND/{fol:ntd:ppr:prop:provability-land-left}}
+geldt $\Gamma \Proves !A$ en $\Gamma \Proves !B$. Volgens
+\olref{prop:mcs-prov-in} geldt dan $!A \in \Gamma$ en $!B \in \Gamma$, en dat
+moesten we hebben.
+
+Van rechts naar links: neem aan dat $!A \in \Gamma$ en $!B \in
+\Gamma$. Dan $\Gamma \Proves !A$ en $\Gamma \Proves !B$. Volgens
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-land-right},prfND/{fol:ntd:ppr:prop:provability-land-right}}
+geldt $\Gamma \Proves !A \land !B$. Volgens \olref{prop:mcs-prov-in} geldt dan $(!A \land
+!B) \in \Gamma$.}}
+
+\tagitem{defOr}{}{
+\iftag{probOr}{Opgave.}{
+$(!A \lor !B) \in \Gamma$ precies als $!A \in \Gamma$ of $!B \in \Gamma$.
+
+Van links naar rechts bewijzen we de contrapositie. Stel dat $!A
+\notin \Gamma$ en $!B \notin \Gamma$. We willen laten zien dat $(!A \lor
+!B) \notin \Gamma$. Omdat $\Gamma$ maximaal consistent is, geldt $\Gamma
+\cup \{!A\} \Proves \lfalse$ en $\Gamma \cup \{!B\} \Proves \lfalse$.
+Volgens
+\tagrefs{prfSC/{fol:seq:prv:prop:provability-lor-left},prfND/{fol:ntd:prv:prop:provability-lor-left}}
+is $\Gamma \cup \{(!A \lor !B)\}$ inconsistent. Dus $(!A \lor !B)
+\notin \Gamma$, en dat moesten we hebben.
+
+Van rechts naar links: stel dat $!A \in \Gamma$ of $!B \in
+\Gamma$. Dan $\Gamma \Proves !A$ of $\Gamma \Proves !B$. Volgens
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},prfND/{fol:ntd:ppr:prop:provability-lor}}
+geldt $\Gamma \Proves !A \lor !B$. Volgens \olref{prop:mcs-prov-in} geldt dan $(!A \lor
+!B) \in \Gamma$, en dat moesten we hebben.}}
+
+\tagitem{defIf}{}{
+\iftag{probIf}{Opgave.}{
+$(!A \lif !B) \in \Gamma$ precies als $!A \notin \Gamma$ of $!B \in \Gamma$:
+
+Van links naar rechts: neem aan dat $(!A \lif !B) \in \Gamma$, en stel dat
+toch $!A \in \Gamma$ en $!B \notin \Gamma$. Met deze aannamen
+geldt $\Gamma \Proves !A \lif !B$ en $\Gamma \Proves !A$. Volgens
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-left},prfND/{fol:ntd:ppr:prop:provability-lif-left}}
+geldt $\Gamma \Proves !B$. Maar dan volgt met \olref{prop:mcs-prov-in} dat $!B \in
+\Gamma$, in tegenspraak met de aanname dat $!B \notin \Gamma$.
+
+Van rechts naar links kijken we eerst naar het geval dat $!A \notin
+\Gamma$. Volgens \olref{prop:mcs-either-or} geldt $\lnot !A \in \Gamma$, en
+dus $\Gamma \Proves \lnot !A$. Volgens
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-right},prfND/{fol:ntd:ppr:prop:provability-lif-right}}
+geldt $\Gamma \Proves !A \lif !B$. En weer met \olref{prop:mcs-prov-in} krijgen we
+dat $(!A \lif !B) \in \Gamma$, en dat moesten we hebben.
+
+Nu het geval dat $!B \in \Gamma$. Dan $\Gamma \Proves !B$,
+en volgens
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-right},prfND/{fol:ntd:ppr:prop:provability-lif-right}}
+geldt $\Gamma \Proves !A \lif !B$. Volgens \olref{prop:mcs-prov-in} geldt dan $(!A \lif
+!B) \in \Gamma$.}}
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+Maak het bewijs van \olref[fol][com][mcs]{prop:mcs} af.
+\end{prob}
+
+\end{document}

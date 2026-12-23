@@ -1,0 +1,97 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{sth}{spine}{Valphabasic}
+\olsection{Basiseigenschappen van de stappen}
+
+De definitie van de $V_\alpha$'s is een fundament waar veel op rust. Om dat
+te laten zien, geven we er een paar basisresultaten over. We beginnen met
+een definitie:\footnote{Voor ``potent'' is er geen standaardterm. Deze naam
+komt van \citet{ButtonLT1}.}
+\begin{defn}
+	De verzameling $A$ is \emph{potent} precies als $\forall x((\exists y \in A)x \subseteq y \lif x \in A)$.
+\end{defn}
+\begin{lem}\ollabel{Valphabasicprops}
+Voor elk ordinaalgetal $\alpha$:
+\begin{enumerate}
+	\item\ollabel{Valphatrans} Elke $V_\alpha$ is transitief.
+	\item\ollabel{Valphapotent} Elke $V_\alpha$ is potent.
+	\item\ollabel{Valphacum} Als $\gamma \in \alpha$, dan $V_\gamma
+	\in V_\alpha$ (en dus ook $V_\gamma \subseteq V_\alpha$, volgens
+	\olref{Valphatrans})
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+We bewijzen alle drie de uitspraken tegelijk, met transfiniete inductie. Neem
+voor de inductie aan dat \olref{Valphatrans}--\olref{Valphacum} gelden voor
+elk ordinaalgetal $\beta < \alpha$.
+
+Het geval $\alpha = \emptyset$ is meteen duidelijk.
+
+Stel dat $\alpha = \ordsucc{\beta}$. Voor \olref{Valphacum}: als $\gamma
+\in \alpha$, dan $V_\gamma \subseteq V_\beta$ volgens de aanname, dus
+$V_\gamma \in \Pow{V_\beta} = V_\alpha$. Voor \olref{Valphapotent}: stel
+dat $A \subseteq B \in V_\alpha$, dat wil zeggen $A \subseteq B \subseteq V_\beta$.
+Dan geldt $A \subseteq V_\beta$, dus $A \in V_\alpha$. Voor \olref{Valphatrans}:
+als $x \in A \in V_\alpha$, dan geldt $A \subseteq V_\beta$, en dus $x \in V_\beta$.
+Omdat $V_\beta$ volgens de aanname transitief is, geldt ook $x \subseteq V_\beta$,
+en dus $x \in V_\alpha$.
+
+Stel dat $\alpha$ een limietordinaalgetal is. Voor \olref{Valphacum}: als
+$\gamma \in \alpha$, dan $\gamma \in \ordsucc{\gamma} \in \alpha$, zodat
+$V_\gamma \in V_{\ordsucc{\gamma}}$ volgens de aanname, en dus $V_\gamma
+\in \bigcup_{\beta \in \alpha} V_\beta = V_\alpha$. Voor
+\olref{Valphatrans} en \olref{Valphapotent} hoef je alleen te zien dat een
+vereniging van transitieve verzamelingen transitief is, en een vereniging
+van potente verzamelingen potent.
+\end{proof}
+
+\begin{lem}\ollabel{Valphanotref}
+Voor elk ordinaalgetal $\alpha$ geldt $V_\alpha \notin V_\alpha$.
+\end{lem}
+
+\begin{proof}
+Met transfiniete inductie. Het is duidelijk dat $V_\emptyset \notin
+V_\emptyset$.
+
+Als $V_{\ordsucc{\alpha}} \in V_{\ordsucc{\alpha}} = \Pow{V_\alpha}$, dan
+$V_{\ordsucc{\alpha}} \subseteq V_\alpha$. En omdat $V_\alpha \in
+V_{\ordsucc{\alpha}}$, volgens \olref{Valphabasicprops}, geldt $V_\alpha
+\in V_\alpha$. Anders gezegd: als $V_\alpha \notin V_\alpha$, dan
+$V_{\ordsucc{\alpha}} \notin V_{\ordsucc{\alpha}}$.
+
+Als $\alpha$ een limiet is en $V_\alpha \in V_\alpha = \bigcup_{\beta \in
+\alpha}V_\beta$, dan $V_\alpha \in V_\beta$ voor een $\beta \in \alpha$.
+Maar dan geldt ook $V_\beta \in V_\alpha$, zodat $V_\beta \in V_\beta$, volgens
+\olref{Valphabasicprops} (twee keer). Anders gezegd: als $V_\beta \notin
+V_\beta$ voor alle $\beta \in \alpha$, dan $V_\alpha \notin V_\alpha$.
+\end{proof}
+
+\begin{cor}
+Voor alle ordinaalgetallen $\alpha, \beta$: $\alpha \in \beta$ precies als $V_\alpha \in V_\beta$
+\end{cor}
+
+\begin{proof}
+\Olref{Valphabasicprops} geeft de ene richting. Nu de andere. Stel dat $V_\alpha \in V_\beta$. Dan geldt $\alpha \neq \beta$, volgens \olref{Valphanotref}. En $\beta \notin \alpha$, want anders zou $V_\beta \in V_\alpha$ en dus $V_\beta \in V_\beta$, volgens \olref{Valphabasicprops} (twee keer), en dat botst met \olref{Valphanotref}. Dus $\alpha \in \beta$, volgens Trichotomie.
+\end{proof}
+\noindent
+Door dit alles kunnen we elke $V_\alpha$ zien als de $\alpha$-de stap van
+de hiërarchie. Dat zit zo.
+
+We kunnen onze $V_\alpha$'s zeker zien als dingen die in een
+\emph{iteratief} proces worden gevormd, stap voor stap. Onze
+ordinaalgetallen houden namelijk precies bij hoe vaak we iets herhaald
+hebben. En is de ene stap eerder gevormd dan de andere ($V_\beta \in V_\alpha$,
+dat wil zeggen $\beta \in \alpha$), dan geldt $V_\beta \subseteq
+V_\alpha$. Ons vormingsproces is dus ook \emph{cumulatief}. Ten slotte vormen we
+inderdaad \emph{alle} mogelijke collecties van verzamelingen die er in een
+eerdere stap al waren, want elke opvolgerstap $V_{\ordsucc{\alpha}}$ is de
+machtsverzameling van haar voorganger $V_\alpha$.
+
+Kortom: met $\ZFminus$ hebben we ons beeld van de cumulatief-iteratieve
+hiërarchie van verzamelingen \emph{bijna} helemaal onder woorden gebracht.
+(Al moeten we Vervanging natuurlijk nog wel rechtvaardigen.)
+
+\end{document}

@@ -1,0 +1,62 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{prf}{con}
+
+\olsection{Consistentie}
+
+Consistentie is een belangrijke eigenschap van verzamelingen !!{formula}s.
+Een verzameling !!{formula}s is inconsistent als er een tegenspraak,
+zoals~$\lfalse$, uit !!{derivable} is; anders is ze consistent. De
+!!{formula}s van een inconsistente verzameling kunnen niet allemaal waar
+zijn in dezelfde wereld van een model. Voor de volledigheidsstelling
+bewijzen we het omgekeerde: bij elke consistente verzameling is er een
+wereld in een model waarin ze waar is, namelijk in het ``canonieke model''.
+
+\begin{defn}
+  Een verzameling $\Gamma$ is \emph{consistent} in een systeem~$\Sigma$, of
+  zoals we zullen zeggen: $\Sigma$-consistent, precies als $\Gamma
+  \Proves/[\Sigma] \lfalse$.
+\end{defn}
+
+Zo is de verzameling $\{ \Box(p \lif q), \Box p, \lnot\Box q \}$ wel
+consistent in de propositielogica, maar niet \Log{K}-consistent. En de
+verzameling $\{ \Diamond p, \Box\Diamond p \lif q, \lnot q \}$ is niet
+\Log{K5}-consistent.
+
+\begin{prop}\ollabel{prop:consistencyfacts}
+  Neem een verzameling !!{formula}s $\Gamma$. Dan geldt:
+  \begin{enumerate}
+  \item $\Gamma$ is $\Sigma$-consistent precies als er een of andere
+    !!{formula}~$!A$ is waarvoor $\Gamma \Proves/[\Sigma] !A$.
+  \item \ollabel{prop:consistencyfacts-b}
+    $\Gamma \Proves[\Sigma] !A$ precies als $\Gamma \cup \{
+    \lnot!A \}$ niet $\Sigma$-consistent is.
+  \item \ollabel{prop:consistencyfacts-c}
+    Als $\Gamma$ $\Sigma$-consistent is, dan geldt voor elke !!{formula}
+    $!A$: $\Gamma \cup \{ !A \}$ is $\Sigma$-consistent, of $\Gamma \cup \{
+    \lnot!A \}$ is $\Sigma$-consistent.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  Met klassieke propositielogica volgen deze feiten makkelijk. We laten het
+  zien voor \olref{prop:consistencyfacts-c}, en bewijzen de
+  contrapositie. Stel dat $\Gamma \cup \{ !A \}$ niet $\Sigma$-consistent
+  is, en $\Gamma \cup \{ \lnot!A \}$ ook niet. Volgens
+  \olref{prop:consistencyfacts-b} geldt dan zowel $\Gamma, !A
+  \Proves[\Sigma] \lfalse$ als $\Gamma, \lnot !A \Proves[\Sigma] \lfalse$.
+  Volgens de deductiestelling geldt $\Gamma \Proves[\Sigma] !A \to \lfalse$
+  en $\Gamma \Proves[\Sigma] \lnot!A \lif \lfalse$. Maar $(!A \lif \lfalse)
+  \lif ((\lnot!A \lif \lfalse) \lif \lfalse)$ is een tautologische
+  invulling. Dus geldt volgens
+  \olref[prp]{prop:derivabilityfacts}\olref[prp]{prop:derivabilityfacts-ruleT}
+  dat $\Gamma \Proves[\Sigma] \lfalse$.
+\end{proof}
+
+\end{document}

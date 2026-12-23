@@ -1,0 +1,238 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: normalization
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{int}{pty}{nor}
+
+\olsection{Normalisatie}
+
+In deze paragraaf bewijzen we dat er voor elk bewijs een volgorde van reducties is waarmee je op een normaal bewijs uitkomt. Dat heet de
+\emph{normalisatie-eigenschap}. We gebruiken daarbij dat proposities met typen
+overeenkomen. We laten zien dat je elke bewijsterm tot een normaalvorm kunt
+reduceren. De normalisatie van !!{proof}s in natuurlijke deductie volgt daar
+dan uit.
+
+Eerst definiëren we een paar functies die meten hoe ingewikkeld een term is. De
+\emph{lengte}~$\len{!A}$ van !!a{formula} leggen we zo vast:
+\begin{align*}
+  \len{p} &= 0\\
+  \len{!A \land !B} &= \len{!A} + \len{!B} + 1\\
+  \len{!A \lor !B} &= \len{!A} + \len{!B} + 1 \\
+  \len{!A \lif !B} &= \len{!A} + \len{!B} + 1.
+\end{align*}
+Hoe ingewikkeld een redex~$M$ is, meten we met de
+\emph{snederang}~$\cutrank{M}$:
+\begin{align*}
+  \cutrank{(\lambd[\typeof{x}{!A}][\typeof{N}{!B}])Q} &=
+  \len{!A} + \len{!B} + 1 \\
+  \cutrank{\ande{i}{\andi{\typeof{M}{!A}}{\typeof{N}{!B}}}} &=
+  \len{!A} + \len{!B} + 1 \\
+  \cutrank{\ore{\ori{i}{!A_{i}}{\typeof{M}{!A_i}}}
+    {\typeof{x_1}{!A_1}}{\typeof{N_1}{!C}}
+    {\typeof{x_2}{!A_2}}{\typeof{N_2}{!C}}} &=
+  \len{!A} + \len{!B} + 1
+\end{align*}
+Hoe ingewikkeld een bewijsterm is, meten we met de ingewikkeldste redex erin.
+Als de term normaal is, is dat $0$:
+\[
+  \maxrank{M} = \max \{\cutrank{N} | N \text{ is een deelterm van } M \text{
+    en is een redex}\}
+\]
+
+\begin{lem}\ollabel{lem:subst}
+  Als $\Subst{M}{\typeof{N}{!A}}{\typeof{x}{!A}}$ een redex is en
+  $M \not\ident x$, dan is een van deze gevallen aan de orde:
+  \begin{enumerate}
+  \item $M$ is zelf een redex, of
+  \item $M$ heeft de vorm $\ande{i}{x}$, en $N$ heeft de vorm
+    $\andi{P_1}{P_2}$, of
+  \item $M$ heeft de vorm $\ore{i}{x_1}{P_1}{x_2}{P_2}$, en $N$ heeft de vorm
+    $\ori{i}{}{Q}$, of
+  \item $M$ heeft de vorm $x Q$, en $N$ heeft de vorm $\lambd[x][P]$.
+  \end{enumerate}
+  In het eerste geval is $\cutrank{\Subst{M}{N}{x}} = \cutrank{M}$, in de andere
+  gevallen is $\cutrank{\Subst{M}{N}{x}} = \len{!A}$.
+\end{lem}
+\begin{proof}
+  Met inductie naar~$M$.
+  \begin{enumerate}
+  \item Als $M$ één variabele $y$ is en $y \not\ident x$, dan is
+    $\Subst{y}{N}{x}$ gewoon $y$, en dus geen redex.
+  \item Als $M$ de vorm $\andi{N_1}{N_2}$, $\lambd[x][N]$ of
+    $\ori{i}{!A}{N}$ heeft, dan heeft
+    $\Subst{M}{\typeof{N}{!A}}{\typeof{x}{!A}}$ die vorm ook, en is dus geen
+    redex.
+  \item Als $M$ de vorm $\ande{i}{P}$ heeft, zijn er twee gevallen.
+    \begin{enumerate}
+      \item Als $P$ de vorm $\andi{P_1}{P_2}$ heeft, dan is
+        $M \ident \ande{i}{\andi{P_1}{P_2}}$ een redex, en dan is natuurlijk
+        \[
+        \Subst{M}{N}{x} \ident
+        \ande{i}{\andi{\Subst{P_1}{N}{x}}{\Subst{P_2}{N}{x}}}
+        \]
+        ook een redex. De snederangen zijn gelijk.
+      \item Als $P$ één variabele is, dan moet dat $x$ zijn, want anders wordt
+        het door de substitutie geen redex. En $N$ moet dan de vorm
+        $\andi{P_1}{P_2}$ hebben. Kijk nu naar
+        \[
+        \Subst{M}{N}{x} \ident \Subst{\ande{i}{x}}{\andi{P_1}{P_2}}{x},
+        \]
+        en dat is $\ande{i}{\andi{P_1}{P_2}}$. De snederang daarvan is gelijk
+        aan $\cutrank{x}$, en die is $\len{!A}$.
+    \end{enumerate}
+  \end{enumerate}
+  De gevallen $\ore{N}{x_1}{N_1}{x_2}{N_2}$ en $P Q$ gaan net zo.
+\end{proof}
+
+\begin{lem}
+  Als $M$ contraheert tot $M'$, en $\cutrank{M} > \cutrank{N}$ voor elke echte
+  deelterm $N$ van $M$ die een redex is, dan is $\cutrank{M} > \maxrank{M'}$.
+\end{lem}
+
+\begin{proof}
+  We bekijken de gevallen één voor één.
+  \begin{enumerate}
+  \item Als $M$ de vorm $\ande{i}{\andi{M_1}{M_2}}$ heeft, dan is $M'$ gelijk aan
+    $M_i$. Elke deelterm van $M_i$ is ook een echte deelterm van $M$, en dus
+    klopt de bewering.
+  \item Als $M$ de vorm $(\lambd[\typeof{x}{!A}][N])\typeof{Q}{!A}$ heeft, dan is
+    $M'$ gelijk aan $\Subst{N}{\typeof{Q}{!A}}{\typeof{x}{!A}}$. Neem een redex in
+    $M'$. Er zijn twee mogelijkheden. Er kan in $N$ een overeenkomstige redex met
+    dezelfde snederang zijn, en die is volgens onze aanname kleiner dan
+    $\cutrank{M}$. Of de snederang is gelijk aan $\len{!A}$, en die is volgens de
+    definitie kleiner dan $\cutrank{(\lambd[x^{!A}][N])Q}$.
+  \item Als $M$ de vorm
+    \[
+    \ore{\ori{i}{}{\typeof{N}{!A_i}}}
+        {\typeof{x_1}{!A_1}}{\typeof{N_1}{!C}}
+        {\typeof{x_2}{!A_2}}{\typeof{N_2}{!C}},
+    \]
+    heeft, dan is $M' \ident \Subst{N_i}{N}{\typeof{x_i}{!A_i}}$. Neem een redex
+    in~$M'$. Er zijn twee mogelijkheden. Er kan in $N_i$ een overeenkomstige
+    redex met dezelfde snederang zijn, en die is volgens onze aanname kleiner dan
+    $\cutrank{M}$. Of de snederang is gelijk aan $\len{!A_i}$, en die is volgens
+    de definitie kleiner dan
+    $\cutrank{\ore{\ori{i}{}{\typeof{N}{!A_i}}}
+      {\typeof{x_1}{!A_1}}{\typeof{N_1}{!C}}
+      {\typeof{x_2}{!A_2}}{\typeof{N_2}{!C}}}$.
+  \end{enumerate}
+\end{proof}
+
+\begin{thm}
+  Elke bewijsterm is tot een normaalvorm te reduceren, en elk !!{proof} is tot een normaal !!{proof} te reduceren.
+\end{thm}
+\begin{proof}
+  Het tweede volgt uit het eerste. Het eerste bewijzen we met sterke inductie
+  naar $m=\maxrank{M}$, waarin $M$ een bewijsterm is.
+  \begin{enumerate}
+
+  \item Als $m=0$, dan is $M$ al normaal.
+  \item
+    Anders gaan we verder met inductie naar~$n$, het aantal redexen in $M$ met een
+    snederang gelijk aan~$m$.
+    \begin{enumerate}
+    \item Als $n=1$, kies dan een redex $N$ waarvoor
+      $m = \cutrank{N} > \cutrank{P}$ voor elke echte deelterm $P$ die zelf ook een redex is. Zo'n redex moet er natuurlijk zijn, want elke term heeft maar
+      eindig veel deeltermen.
+
+      Schrijf $N'$ voor het reductum van $N$. Volgens het lemma geldt
+      $\maxrank{N'} < \maxrank{N}$. We zien dus dat $n$, het aantal redexen met
+      $\cutrank=m$, kleiner is geworden. Dus is $m$ kleiner geworden (met $1$ of
+      meer), en mogen we de inductiehypothese voor~$m$ gebruiken.
+    \item Voor de stap van de inductie nemen we aan dat $n>1$. Het gaat ongeveer
+      hetzelfde, alleen wordt $n$ nu kleiner maar niet nul, en dus verandert $m$
+      niet. We gebruiken gewoon de inductiehypothese voor~$n$.
+    \end{enumerate}
+\end{enumerate}
+\end{proof}
+
+Getypeerde $\lambd$-termen zijn te normaliseren. Dat betekent dat elke zo'n term
+\emph{een normaalvorm heeft}. Je kunt het $\beta$-reduceren van een
+$\lambd$-term tot zijn normaalvorm zien als het uitvoeren van een berekening, en
+de normaalvorm als de uitkomst daarvan. Dan betekent dit dat elke berekening in de getypeerde $\lambd$-calculus vroeg of laat stopt en een uitkomst geeft. Bovendien
+garandeert typebehoud dat de uitkomst het juiste type heeft. Stel bijvoorbeeld
+dat $N$ type $!A \lif !B$ heeft. Het is dus een functie die bedoeld is voor
+argumenten van type~$!A$ en die waarden van type~$!B$ geeft. Passen we $N$ toe op
+een term~$M$ van type~$!A$ (de invoer), dan reduceert $(NM)$ tot een term $N'$ (de
+uitvoer), en die heeft gegarandeerd type~$!B$.
+
+Sterker nog: bij termen in de getypeerde $\lambd$-calculus is er niet maar één
+manier om $\beta$-reducties op deeltermen toe te passen waarmee je op een
+normaalvorm uitkomt. \emph{Elke} manier om $\beta$-reducties op deeltermen toe te passen, stopt vroeg of laat bij een normaalvorm. Deze eigenschap heet \emph{sterke
+normalisatie}. Het is dus niet alleen zo dat er een manier is waarop een berekening gegarandeerd ooit stopt en een uitkomst geeft. \emph{Elke} manier
+om de berekening uit te voeren geeft uiteindelijk een uitkomst.
+
+Hoe weten we dat je \emph{dezelfde} uitkomst krijgt als je een berekening op een
+andere manier uitvoert? Tot nu toe weten we alleen (door typebehoud) dat alle
+uitkomsten hetzelfde type hebben. Maar de getypeerde $\lambd$-calculus heeft nog
+een belangrijke eigenschap: ze is \emph{confluent}, of \emph{Church-Rosser}. Als
+$N \red N_1$ en $N \red N_2$, dan is er een term~$N'$ waarvoor $N_1 \red N'$ en
+$N_2 \red N'$. Denk eraan dat $N \red N'$ betekent: je krijgt $N'$ na nul of meer
+$\redone$-reductiestappen. Als $N_1$ in normaalvorm staat, dan is er maar één term
+$N'$ met $N_1 \red N'$, namelijk $N_1$ zelf (met nul $\redone$-reductiestappen).
+Daaruit volgt: als $N_1$ en $N_2$ allebei in normaalvorm staan, dan is $N_1 = N' = N_2$. Met andere woorden: $\red$ is sterk normaliserend, dus elke
+manier om een term te reduceren komt vroeg of laat bij een normaalvorm uit. En $\red$
+is Church-Rosser, dus twee normaalvormen zijn altijd gelijk. Dus een berekening in
+de getypeerde $\lambd$-calculus stopt altijd, en de uitkomst (de normaalvorm) is
+altijd dezelfde, hoe je de berekening ook uitvoert.
+
+Bewijzen dat een relatie confluent is, is meestal moeilijk. Maar deze zwakkere
+voorwaarde kunnen we makkelijk laten zien:
+
+\begin{prop}[Zwakke Church-Rosser-eigenschap]
+Als $N \redone N_1$ en $N \redone N_2$, dan is er een term $N'$ waarvoor
+$N_1 \red N'$ en $N_2 \red N'$.
+\end{prop}
+
+\begin{proof}
+  De term $N_1$ krijg je uit $N$ door de redex $M_1$ te vervangen door zijn
+  reductum, en $N_2$ door de redex $M_2$ te vervangen door zijn reductum. De
+  redexen $M_1$ en $M_2$ zijn deeltermen van $N$, en kunnen elkaar dus niet half
+  overlappen. Dat betekent: de ene is een deelterm van de andere, of ze staan in
+  $N$ op verschillende plaatsen die elkaar niet overlappen. Neem eerst dat laatste
+  geval: $N$ heeft de vorm $N(M_1,M_2)$. Vervang je $M_1$ door zijn reductum
+  $M_1'$, dan krijg je $N_1$, en dat is $N(M_1',M_2)$. Vervang je $M_2$ door zijn
+  reductum $M_2'$, dan krijg je $N_2$, en dat is $N(M_1,M_2')$. Allebei reduceren
+  ze tot $N(M_1',M_2')$. Stel nu, voor het andere geval, dat $M_2$ een deelterm
+  van~$M_1$ is (omgekeerd gaat het net zo). Hoe het dan verdergaat, hangt af van wat voor redex $M_1$ is. Als bijvoorbeeld
+  $M_1 \ident \proj{1}{\pair{O_1}{O_2}}$, dan reduceert $M_1$ tot $O_1$. Als $M_2$
+  een deelterm van $O_1$ is, dan krijg je $O_1'$ als je $M_2$ converteert.
+  Converteer je dus eerst $M_1$ en dan $M_2$, dan krijg je $O_1'$. Maar converteer
+  je eerst $M_2$, dan krijg je $\proj{1}{\pair{O_1'}{O_2}}$, en ook dat reduceert
+  tot~$O_2$.
+\end{proof}
+
+\begin{lem}[Lemma van Newman]
+Als $\red$ sterk normaliserend is en de zwakke Church-Rosser-eigenschap heeft, dan
+is $\red$ confluent.
+\end{lem}
+
+\begin{proof}
+  Omdat $\red$ sterk normaliserend is, komt elke reductierij bij een normaalvorm
+  uit. Er is maar één normaalvorm precies als $\red$ confluent is. Stel dus dat een
+  term $N$ twee verschillende normaalvormen $N'$ en $N''$ heeft, waar je met deze
+  reductierijen uitkomt:
+  \begin{align*}
+  N & = N_1' \redone N_2' \redone \dots \redone N_k' = N' \text{ en}\\
+  N & = N_1'' \redone N_2'' \redone \dots \redone N_l'' = N''
+  \end{align*}
+  (De lengte van de reductierij moet $>0$ zijn, want anders stond $N$ zelf al in
+  normaalvorm.)
+
+  Als $N_1' = N_1''$, dan heeft die term twee verschillende normaalvormen ($N'$ en
+  $N''$). Als $N_1' \neq N_1''$, dan is er vanwege de zwakke Church-Rosser-eigenschap een $N'''$
+  waarvoor $N_1' \red N'''$ en $N_1'' \red N'''$. Omdat $N' \neq N''$, geldt
+  $N''' \neq N'$ of $N''' \neq N''$. Dus heeft $N_1'$ of $N_1''$ twee verschillende
+  normaalvormen. We hebben nu laten zien: als $N$ twee verschillende normaalvormen
+  heeft, dan is er een $N_1$ met $N \redone N_1$, en $N_1$ heeft ook twee
+  verschillende normaalvormen. Zo kunnen we natuurlijk doorgaan, en dan krijgen we
+  $N \redone N_1 \redone N_2 \redone \dots$ Maar dat kan niet, want $\redone$ is
+  sterk normaliserend.
+\end{proof}
+
+
+\end{document}

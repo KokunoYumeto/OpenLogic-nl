@@ -1,0 +1,93 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{axs}{int}
+
+\olsection{Inleiding}
+
+We hebben een semantiek voor de modale basistaal, met modale modellen. En
+we weten wat het betekent dat !!a{formula} geldig is: waar in alle werelden
+van alle modellen. Ze kan ook geldig zijn voor een bepaalde klasse van
+modellen of frames: waar in alle werelden van alle modellen uit die klasse,
+of van alle modellen die op het frame gebaseerd zijn. In de logica zet je
+naast zo'n semantische beschrijving van geldigheid meestal een begrip dat
+over bewijzen gaat: !!{derivability}. Het doel is om !!{derivability} in een
+of ander systeem zo te definiëren dat !!a{formula} !!{derivable} is precies
+als ze geldig is.
+
+De eenvoudigste en oudste !!{derivation}{}ssystemen zijn de
+\emph{axiomatische} !!{derivation}{}ssystemen, ook wel systemen in
+hilbertstijl genoemd. Voor veel modale logica's kun je vrij makkelijk een
+axiomatisch !!{derivation}{}ssysteem maken. Zulke systemen zijn handig als je iets
+over het systeem zelf wilt bewijzen, bijvoorbeeld dat het correct en volledig is.
+Maar het is veel lastiger om er !!{formula}s in te bewijzen
+dan bijvoorbeeld in een systeem voor natuurlijke deductie.
+
+In een axiomatisch !!{derivation}{}ssysteem is !!a{derivation} van
+!!a{formula} een rij !!{formula}s die begint bij bepaalde axioma's, en die
+met een handvol afleidingsregels bij de gezochte !!{formula} uitkomt. We
+willen dat het !!{derivation}{}ssysteem bij de semantiek past. Dus moeten we
+ervoor zorgen dat de !!{derivable}s formules waar zijn in alle modellen (of
+waar in alle modellen waarin alle axioma's waar zijn). Eerst zoeken we uit
+welke eigenschappen een modale logica daarvoor moet hebben. Logica's met die
+eigenschappen heten ``normaal''. Bij normale modale logica's hoef je maar twee
+afleidingsregels aan te nemen: modus ponens en de regel van
+noodzakelijkheid. Als axioma's nemen we alle (invullingen van) tautologieën,
+en verder een aantal modale axioma's; welke dat zijn, hangt af van de modale
+logica waar het om gaat. Zelfs als we alleen de klasse van alle modellen
+interessant vinden, moeten we alle invullingen
+van~$\Ax{K}$\iftag{notprvDiamond}{}{ en~$\Ax{Dual}$} ook als axioma's laten
+tellen. Alleen daarmee krijg je al de kleinste normale modale
+logica~$\Log K$.
+
+\begin{defn}
+De regel \emph{modus ponens} is het afleidingsschema
+\begin{prooftree}
+\AxiomC{$!A$}
+\AxiomC{$!A \lif !B$}
+\RightLabel{\MP}
+\BinaryInfC{$!B$}
+\end{prooftree}
+We zeggen dat !!a{formula}~$!B$ met modus ponens \emph{volgt uit}
+de~!!{formula}s $!A$ en $!C$ precies als $!C \ident !A \lif !B$.
+\end{defn}
+
+\begin{defn}
+De \emph{regel van noodzakelijkheid} is het afleidingsschema
+\begin{prooftree}
+\AxiomC{$!A$}
+\RightLabel{\Nec}
+\UnaryInfC{$\Box !A$}
+\end{prooftree}
+We zeggen dat de !!{formula}~$!B$ met de regel van noodzakelijkheid volgt
+uit de !!{formula} $!A$ precies als $!B \ident \Box !A$.
+\end{defn}
+
+\begin{defn}
+Een \emph{!!{derivation}} uit een verzameling axioma's~$\Sigma$ is een rij
+!!{formula}s $!B_1$, $!B_2$, \dots, $!B_n$, waarin voor elke $!B_i$ een van
+deze dingen geldt:
+\begin{enumerate}
+\item $!B_i$ is een invulling van een tautologie, of
+\item ze is een invulling van !!a{formula} in~$\Sigma$, of
+\item ze volgt met modus ponens uit twee !!{formula}s $!B_j$, $!B_k$ met
+  $j$, $k < i$, of
+\item ze volgt met de regel van noodzakelijkheid uit !!a{formula}~$!B_j$ met
+  $j < i$.
+\end{enumerate}
+Als er zo'n !!{derivation} is met $!B_n \ident !A$, dan zeggen we dat
+$!A$ \emph{!!{derivable} is uit $\Sigma$}, in symbolen $\Sigma \Proves !A$.
+\end{defn}
+
+Met deze definitie zal blijken dat de !!{derivable}s formules samen een
+normale modale logica vormen, en dat elke !!{derivable}s !!{formula} waar is
+in elk model waarin elk axioma waar is. Die eigenschap van !!{derivation}s
+heet \emph{correctheid}. Het omgekeerde, \emph{volledigheid}, is lastiger te
+bewijzen.
+
+\end{document}

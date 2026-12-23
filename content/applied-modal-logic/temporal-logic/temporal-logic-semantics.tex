@@ -1,0 +1,136 @@
+% Part: applied-modal-logic
+% Chapter: temporal-logic
+% Section: temporal-logic-semantics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{aml}{tl}{sem}
+
+\olsection{Betekenisregels voor de tijdslogica (semantiek)}
+
+\begin{defn}
+De basistaal van de tijdslogica bestaat uit:
+\begin{enumerate}
+  \tagitem{prvFalse}{De propositionele constante voor !!{falsity}~$\lfalse$.}{}
+  \tagitem{prvTrue}{De propositionele constante voor !!{truth}~$\ltrue$.}{}
+  \item Een !!{denumerable}s verzameling van !!{propositional variable}s: $\Obj
+    p_0$, $\Obj p_1$, $\Obj p_2$, \dots
+  \item De verbindingstekens van de propositielogica: \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (negatie)}{}
+  \iftag{prvAnd}{\ycomma $\land$ (conjunctie)}{}
+  \iftag{prvOr}{\ycomma $\lor$ (disjunctie)}{}
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}.
+  \item De operatoren voor het verleden, $\Ptemp$ en $\Htemp$.
+  \item De operatoren voor de toekomst, $\Ftemp$ en $\Gtemp$.
+\end{enumerate}
+\end{defn}
+
+Later bespreken we nog andere soorten modale operatoren die we eventueel
+kunnen toevoegen.
+
+\begin{defn}
+De \emph{!!{formula}s} van de taal van de tijdslogica definiëren we stap
+voor stap als volgt:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$ is een atomaire !!{formula}.}{}
+
+\tagitem{prvTrue}{$\ltrue$ is een atomaire !!{formula}.}{}
+
+\item Elke propositievariabele $\Obj p_i$ is een (atomaire) !!{formula}.
+
+\tagitem{prvNot}{Als $!A$ !!a{formula} is, dan is $\lnot !A$
+  !!a{formula}.}{}
+
+\tagitem{prvAnd}{Als $!A$ en $!B$ !!{formula}s zijn, dan is $(!A \land
+  !B)$ !!a{formula}.}{}
+
+\tagitem{prvOr}{Als $!A$ en $!B$ !!{formula}s zijn, dan is $(!A \lor !B)$
+  !!a{formula}.}{}
+
+\tagitem{prvIf}{Als $!A$ en $!B$ !!{formula}s zijn, dan is $(!A \lif !B)$
+  !!a{formula}.}{}
+
+\tagitem{prvIff}{Als $!A$ en $!B$ !!{formula}s zijn, dan is $(!A \liff !B)$
+  !!a{formula}.}{}
+
+\item Als $!A$ !!a{formula} is, dan zijn $\Ptemp  !A$, $\Htemp  !A$,
+  $\Ftemp !A$ en $\Gtemp  !A$ allemaal !!{formula}s.
+
+\tagitem{limitClause}{Niets anders is !!a{formula}.}{}
+\end{enumerate}
+\end{defn}
+
+De betekenis van zulke formules leggen we vast met relationele modellen,
+net als bij andere intensionele logica's.
+
+\begin{defn}
+  Een \emph{model} voor de taal van de tijdslogica is een drietal
+  $\mModel{M} = \tuple{T, \prec, V}$. Daarin is:
+  \begin{enumerate}
+  \item $T$ een niet-lege verzameling. De elementen ervan zien we als
+    tijdstippen.
+  \item $\prec$ een tweeplaatsige relatie op $T$.
+  \item $V$ een functie die aan elke !!{propositional variable}~$p$ een
+    verzameling tijdstippen $V(p)$ toekent.
+  \end{enumerate}
+  Als $t \prec t'$ geldt, zeggen we dat $t$ \emph{voorafgaat} aan~$t'$.
+  Als $t \in V(p)$, zeggen we dat $p$ \emph{waar is op tijdstip}~$t$.
+\end{defn}
+
+Het zal je opvallen dat we voorlopig geen enkele eis stellen aan $\prec$,
+de relatie die zegt welk tijdstip eerder is. Hoe de tijd in een model in
+elkaar zit, is op dit moment dus helemaal vrij. De tijd kan op één lijn
+liggen, zich vertakken, in een kring rondlopen of wat voor vorm dan ook
+hebben.
+
+Net als bij de normale modale logica legt elk model voor de tijdslogica
+vast welke !!{formula}s op welke tijdstippen in dat model waar zijn. We
+zeggen ook hier: ``model $\mModel{M}$ maakt !!{formula}~$!A$ waar op
+tijdstip~$t$'', en we schrijven dat op dezelfde manier op. Om dat begrip
+draait de relationele semantiek. We definiëren het stap voor stap. Voor
+alle operatoren die niet modaal zijn, gaat dat precies zoals bij de
+normale modale logica.
+
+\begin{defn}\ollabel{defn:tmodels}
+  Dat \emph{!!a{formula}~$!A$ waar is op tijdstip~$t$} in een model~$\mModel
+  M$, schrijven we als $\mSat{M}{!A}[t]$. We definiëren het stap voor stap als
+  volgt:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\mSat{M}{\lfalse}[t]$ geldt nooit}.}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\mSat{M}{\ltrue}[t]$ geldt altijd}.}{}
+  \item $\mSat{M}{p}[t]$ precies als $t \in V(p)$
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[t]$ precies als
+    $\mSat/{M}{!B}[t]$}.}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[t]$ precies als
+    $\mSat{M}{!B}[t]$ en $\mSat{M}{!C}[t]$}.}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[t]$ precies als
+    $\mSat{M}{!B}[t]$ of $\mSat{M}{!C}[t]$} (of allebei).}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[t]$ precies als
+    $\mSat/{M}{!B}[t]$ of $\mSat{M}{!C}[t]$}.}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[t]$ precies als
+    $\mSat{M}{!B}[t]$ en $\mSat{M}{!C}[t]$ allebei gelden, of geen van
+    beide: niet $\mSat{M}{!B}[t]$ en ook niet $\mSat{M}{!C}[t]$}.}{}
+  \item\ollabel{defn:sub:mmodels-p}
+    \indcase{!A}{\Ptemp  !B}{$\mSat{M}{\indfrm}[t]$ precies als
+    $\mSat{M}{!B}[t']$ voor minstens één $t' \in T$ met $t' \prec t$}
+\item\ollabel{defn:sub:mmodels-h}
+    \indcase{!A}{\Htemp  !B}{$\mSat{M}{\indfrm}[t]$ precies als
+    $\mSat{M}{!B}[t']$ voor elke $t' \in T$ met $t' \prec t$}
+   \item\ollabel{defn:sub:mmodels-f}
+    \indcase{!A}{\Ftemp  !B}{$\mSat{M}{\indfrm}[t]$ precies als
+    $\mSat{M}{!B}[t']$ voor minstens één $t' \in T$ met $t \prec t'$}
+\item\ollabel{defn:sub:mmodels-g}
+    \indcase{!A}{\Gtemp  !B}{$\mSat{M}{\indfrm}[t]$ precies als
+    $\mSat{M}{!B}[t']$ voor elke $t' \in T$ met $t \prec t'$}
+  \end{enumerate}
+\end{defn}
+
+Misschien zie je aan deze regels al dat de operatoren $\Ptemp$
+en~$\Htemp$ elkaars duale zijn, en de operatoren $\Ftemp$ en $\Gtemp$
+ook. We zouden $\Htemp  !A$ namelijk kunnen definiëren als
+$\lnot \Ptemp \lnot !A$, en met $\Gtemp$ en~$\Ftemp$ gaat het net zo.
+
+\end{document}

@@ -1,0 +1,182 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{sth}{cardinals}{classing}
+\olsection{Eindig, \usetoken{s}{enumerable}, \usetoken{s}{nonenumerable}}
+
+Nu we kennis hebben gemaakt met kardinaalgetallen, is het de moeite waard om even
+stil te staan bij verschillende soorten: eindige, !!{enumerable}s en
+!!{nonenumerable}s kardinaalgetallen.
+
+Uit onze eerste twee resultaten volgt dat de eindige kardinaalgetallen precies de
+eindige ordinaalgetallen zijn. Dat waren onze \emph{natuurlijke getallen}, zoals
+we ze in \olref[z][infinity-again]{defnomega} hebben gedefinieerd:
+
+\begin{prop}\ollabel{finitecardisoequal}
+Neem $n, m \in \omega$. Dan geldt $n = m$ precies als $\cardeq{n}{m}$.
+\end{prop}
+
+\begin{proof}
+\emph{Van links naar rechts} is meteen duidelijk. Nu \emph{van rechts naar
+links}. Stel dat $\cardeq{n}{m}$ en toch $n \neq m$. Volgens Trichotomie geldt $n
+\in m$ of $m \in n$. We mogen aannemen dat $n \in m$ (het andere geval gaat net
+zo). Dan geldt $n \subsetneq m$, en is er !!a{bijection} $f \colon m \to n$. Dus is $m$
+Dedekind-oneindig, en dat botst met
+\olref[z][infinity-again]{naturalnumbersarentinfinite}.
+\end{proof}
+
+\begin{cor}\ollabel{naturalsarecardinals}
+Als $n \in \omega$, dan is $n$ een kardinaalgetal.
+\end{cor}
+
+\begin{proof}
+Dat volgt meteen.
+\end{proof}
+\noindent
+Wat zou het kunnen betekenen dat een kardinaalgetal ``eindig'' of ``oneindig'' is?
+Ook daar kun je verschillende redelijke dingen over zeggen, en ook die komen op
+hetzelfde neer:
+\begin{thm}\ollabel{generalinfinitycharacter}Voor elke verzameling $A$ zijn deze beweringen gelijkwaardig:
+\begin{enumerate}
+	\item\ollabel{card:notinomega} $\card{A} \notin \omega$, dat wil
+zeggen: $A$ is geen natuurlijk getal;
+	\item\ollabel{card:omegaplus} $\omega \leq \card{A}$;
+	\item\ollabel{card:infinite} $A$ is Dedekind-oneindig.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+Dit volgt uit \olref[ord-arithmetic][using-addition]{ordinfinitycharacter},
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} en
+\olref{naturalsarecardinals}.
+\end{proof}
+
+Daarom mogen we nu een \emph{definitie} geven van een paar begrippen die we in
+\olref[sfr][][]{part} nog nogal informeel gebruikten:
+
+\begin{defn}\ollabel{defnfinite}
+We noemen $A$ \emph{eindig} precies als $\card{A}$ een natuurlijk getal is, dat wil zeggen
+als $\card{A} \in \omega$. In alle andere gevallen noemen we $A$ \emph{oneindig}.
+\end{defn}
+\noindent
+Maar let op: deze definitie geven we tegen de achtergrond van $\ZFC$. We hadden
+immers Welordening nodig om zeker te weten dat elke verzameling een machtigheid
+heeft. En zonder Welordening kan er inderdaad een verzameling zijn die niet eindig
+is, maar ook niet Dedekind-oneindig. Op dat soort kwesties komen we terug in
+\olref[choice][]{chap}. Voorlopig blijven we op Welordening steunen.
+
+We gaan van de eindige naar de oneindige kardinaalgetallen. Twee elementaire
+dingen:
+
+\begin{cor}\ollabel{omegaisacardinal}
+$\omega$ is het kleinste oneindige kardinaalgetal.
+\end{cor}
+
+\begin{proof}
+$\omega$ is een kardinaalgetal. Want $\omega$ is Dedekind-oneindig, en als
+$\cardeq{\omega}{n}$ voor een $n \in \omega$, dan zou $n$ ook Dedekind-oneindig
+zijn, en dat botst met \olref[z][infinity-again]{naturalnumbersarentinfinite}.
+Volgens de definitie is $\omega$ dan het kleinste oneindige kardinaalgetal.
+\end{proof}
+
+\begin{cor}
+Elk oneindig kardinaalgetal is een limietordinaalgetal.
+\end{cor}
+
+\begin{proof}
+Neem een oneindig opvolgerordinaalgetal $\alpha$, dus $\alpha = \beta \ordplus 1$
+voor een of andere $\beta$. Volgens \olref[z][infinity-again]{defnomega} is $\beta$
+ook oneindig, dus $\cardeq{\beta}{\beta \ordplus 1}$, volgens
+\olref[ord-arithmetic][using-addition]{ordinfinitycharacter}. Nu $\card{\beta} =
+\card{\beta\ordplus 1} = \card{\alpha}$, volgens
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}, zodat $\alpha \neq
+\card{\alpha}$.
+\end{proof}
+
+Al in \olref[sfr][siz][enm-alt]{defn:enumerable} merkten we op dat we onderscheid
+kunnen maken tussen !!{enumerable}s en !!{nonenumerable}s oneindige verzamelingen.
+Die definitie brengt ons vanzelf hierop:
+
+\begin{prop}
+$A$ is !!{enumerable} precies als $\card{A} \leq \omega$, en $A$ is
+!!{nonenumerable} precies als $\omega < \card{A}$.
+\end{prop}
+
+\begin{proof}
+Volgens Trichotomie zijn deze twee beweringen gelijkwaardig. We hoeven dus alleen
+te bewijzen dat $A$ !!{enumerable} is precies als $\card{A} \leq \omega$. \emph{Van
+rechts naar links}: als $\card{A} \leq \omega$, dan $\cardle{A}{\omega}$, volgens
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} en
+\olref{omegaisacardinal}. \emph{Van links naar rechts}: stel dat $A$
+!!{enumerable} is. Volgens \olref[sfr][siz][enm-alt]{defn:enumerable} zijn er dan
+drie mogelijkheden:
+\begin{enumerate}
+	\item als $A = \emptyset$, dan $\card{A} = 0 \in \omega$, volgens
+	\olref{naturalsarecardinals} en
+	\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
+	\item als $\cardeq{n}{A}$, dan $\card{A} = n \in \omega$, volgens
+	\olref{naturalsarecardinals} en
+	\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
+	\item als $\cardeq{\omega}{A}$, dan $\card{A} = \omega$, volgens \olref{omegaisacardinal}.
+\end{enumerate}
+In alle gevallen geldt dus $\card{A} \leq \omega$.
+\end{proof}
+\noindent
+En $\omega$ heeft een bijzondere plaats. Er zijn wel veel aftelbare
+ordinaalgetallen, maar:
+
+\begin{cor}
+$\omega$ is het enige oneindige kardinaalgetal dat !!{enumerable} is.
+\end{cor}
+
+\begin{proof}
+Neem een oneindig kardinaalgetal $\cardfont{a}$ dat !!{enumerable} is. Omdat
+$\cardfont{a}$ oneindig is, geldt $\omega \leq \cardfont{a}$. Omdat $\cardfont{a}$
+een !!{enumerable} kardinaalgetal is, geldt $\cardfont{a} = \card{\cardfont{a}}
+\leq \omega$. Dus $\cardfont{a} = \omega$, volgens Trichotomie. \end{proof}
+
+Natuurlijk zijn er oneindig veel kardinaalgetallen. Dus zou je kunnen vragen:
+\emph{hoeveel kardinaalgetallen zijn er dan?} De volgende resultaten laten zien dat
+we over die vraag misschien nog eens moeten nadenken.
+
+\begin{prop}\ollabel{unioncardinalscardinal}
+Als elk lid van $X$ een kardinaalgetal is, dan is $\bigcup X$ een kardinaalgetal.
+\end{prop}
+
+\begin{proof}
+Je kunt makkelijk nagaan dat $\bigcup X$ een ordinaalgetal is. Neem een
+ordinaalgetal $\alpha \in \bigcup X$. Dan geldt $\alpha \in \cardfont{b} \in X$ voor een
+of ander kardinaalgetal $\cardfont{b}$. Omdat $\cardfont{b}$ een kardinaalgetal is,
+geldt $\cardless{\alpha}{\cardfont{b}}$. Omdat $\cardfont{b} \subseteq \bigcup X$,
+geldt $\cardle{\cardfont{b}}{\bigcup X}$, en dus $\cardneq{\alpha}{\bigcup X}$. Dit
+geldt voor elke $\alpha$, dus is $\bigcup X$ een kardinaalgetal.
+\end{proof}
+
+\begin{thm}\ollabel{lem:NoLargestCardinal}
+Er is geen grootste kardinaalgetal.
+\end{thm}
+
+\begin{proof}
+Voor elk kardinaalgetal $\cardfont{a}$ volgt uit de stelling van Cantor
+(\olref[sfr][siz][car]{thm:cantor}) en
+\olref[cardinals][cardsasords]{lem:CardinalsExist} dat $\cardfont{a} <
+\card{\Pow{\cardfont{a}}}$.
+\end{proof}
+
+\begin{thm}
+De verzameling van alle kardinaalgetallen bestaat niet.
+\end{thm}
+
+\begin{proof}
+Stel dat het niet zo is, en neem $C = \Setabs{\cardfont{a}}{\cardfont{a} \text{
+is een kardinaalgetal}}$. Nu is $\bigcup C$ een kardinaalgetal, volgens
+\olref{unioncardinalscardinal}, dus is er volgens \olref{lem:NoLargestCardinal} een
+kardinaalgetal $\cardfont{b} > \bigcup C$. Volgens de definitie geldt $\cardfont{b}
+\in C$, dus $\cardfont{b} \subseteq \bigcup{C}$, en dan $\cardfont{b} \leq \bigcup
+C$. Dat is een tegenspraak.
+\end{proof}
+
+Vergelijk dit maar eens met de paradox van Russell, en met die van Burali-Forti. 
+
+\end{document}

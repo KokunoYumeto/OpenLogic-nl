@@ -1,0 +1,265 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: permutations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{pt}{nor}{per}
+
+\olsection{Twee stappen van plaats laten wisselen: permutatieconversies}
+
+Sneden in \Log{N1i} zijn segmenten die eindigen in de hoofdpremisse van een
+!!{elimination}{}regel. In een van de gevallen van het normalisatiebewijs
+maken we de lengte van maximale sneden kleiner, en daarmee ook de snedelengte
+van het !!{proof}. Een snede met lengte $>1$ kan op veel manieren eindigen.
+Dat hangt af van twee dingen: of de laatste~$!A$ in de snede de conclusie van
+\Elim{\lor} of van \Elim{\lexists} is, en van welke !!{elimination}{}stap ze
+de hoofdpremisse is.
+
+Stel bijvoorbeeld dat het om de stappen \Elim{\lor} en \Elim{\land} gaat. Dan
+is $!A \ident !B \lor !C$, en is er een deel!!{proof}~$\delta_1$ dat eindigt
+in:
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B \land !C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!B \land !C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DisplayProof
+\]
+De laatste !!{formula} in de snede, $!A_n$, is de conclusie van~\Elim{\lor}: de onderste $!B \land !C$. De voorlaatste !!{formula} in de
+snede,~$!A_{n-1}$, is een van de nevenpremissen van~\Elim{\lor}.
+
+Om deze snede korter te maken, kunnen we de volgorde van de stappen
+\Elim{\lor} en \Elim{\land} omdraaien (ze ``permuteren''). We zetten
+in~$\delta$ op de plaats van het deelbewijs~$\delta_1$ dus dit:
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B$}
+\DisplayProof
+\]
+De sneden die eerst eindigden in de premisse van de \Elim{\land} onder de
+\Elim{\lor}, eindigen nu in de premisse van een van de
+\Elim{\land}-stappen boven de nevenpremissen van \Elim{\lor}. De lengte van
+elk daarvan is dus~$1$ kleiner geworden.
+
+Bovendien verandert er niets aan een snede die helemaal binnen $\delta_2$,
+$\delta_3$ of $\delta_4$ ligt, of helemaal buiten~$\delta_1$ in~$\delta$. Het
+gaat nog steeds om dezelfde !!{formula}s, en de snede loopt langs dezelfde
+stappen. Ze heeft dus ook dezelfde rang en dezelfde lengte als de
+overeenkomstige snede in~$\delta$. De snederang van het nieuwe !!{proof} is
+dus niet hoger geworden, en de snedelengte van het nieuwe !!{proof} is kleiner
+dan die van het oude !!{proof}.
+
+\begin{prob}
+Na een permutatieconversie is de lengte van minstens één snede~$1$ kleiner.
+Als we \Elim{\land} van plaats laten wisselen met een~\Elim{\lor}, zijn er
+zelfs twee snedesegmenten waarvan de lengte kleiner wordt. In dat geval neemt
+de snedelengte van het !!{proof} dus met minstens~$2$ af. Kan de snedelengte
+van !!a{proof} door één zo'n verwisseling ook met meer dan~$2$ afnemen? Kan
+de snede\emph{rang} afnemen?
+\end{prob}
+
+Als je een !!{elimination}{}regel boven een regel \Elim{\lor} of
+\Elim{\lexists} zet, heet dat een \emph{permutatieconversie}. De patronen voor
+een aantal paren van regels staan in \olref{tab:permutation-conversions}. (De andere zijn een opgave.)
+
+
+{\small
+\begin{longtable}{@{}l@{}}
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DisplayProof
+$\longrightarrow$\\[6ex]
+\quad\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B$}
+\DisplayProof
+\\[10ex]
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B \lif !C$}
+\AxiomC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+$\longrightarrow$\\[6ex]
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\AxiomC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\AxiomC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!C$}
+\DisplayProof
+\\[10ex]
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\DisplayProof
+\quad$\longrightarrow$\\[8ex]
+\quad\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B(t)$}
+\DisplayProof
+\\
+\caption{Een paar permutatieconversies voor \Log{N1i}.
+  \ollabel{tab:permutation-conversions}}
+\end{longtable}
+}
+
+\begin{prob}
+Geef de permutatieconversies voor \Elim{\lor} met daarna \Elim{\lor} of
+\Elim{\lnot}.
+\end{prob}
+
+\begin{prob}
+Geef de permutatieconversies voor \Elim{\lexists} met daarna \Elim{\exists}.
+Leg uit waarom er bij die laatste geen eigenvariabelevoorwaarde wordt
+geschonden.
+\end{prob}
+
+We moeten er wel zeker van zijn dat we met een permutatieconversie niet
+misschien een eigenvariabelevoorwaarde schenden. Neem
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{z}$}
+\RightLabel{$\delta_5$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{z}
+\BinaryInfC{$!C$}
+\DisplayProof
+\]
+Als we dit vervangen door
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{z}$}
+\RightLabel{$\delta_5$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{z}
+\BinaryInfC{$!C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{z}$}
+\RightLabel{$\delta_5$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{z}
+\BinaryInfC{$!C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!C$}
+\DisplayProof
+\]
+dan zou je bang kunnen zijn dat de eigenvariabele~$c$ bijvoorbeeld in~$!D$
+voorkomt. De aanname $!D$ wordt namelijk opgeheven boven de
+oorspronkelijke~$\Elim{\lexists}$. In het oorspronkelijke !!{proof} zit $c$
+dus niet in een aanname die openstaat boven de hoofdpremisse van de
+\Elim{\exists}-stap, en daar is aan de eigenvariabelevoorwaarde voldaan. Maar
+in het nieuwe !!{proof} wordt $!D$~pas na de \Elim{\lexists}-stappen
+opgeheven, en dan zou de eigenvariabelevoorwaarde geschonden zijn. Maar denk
+eraan dat we aannemen dat onze !!{proof}s regulier zijn: elke eigenvariabele
+is de eigenvariabele van maar één stap, en komt in het !!{proof} alleen voor
+boven de nevenpremisse van \Elim{\lexists}. Dus $c$~kan niet in $\delta_3$
+of~$\delta_4$ voorkomen.
+
+Dit voorbeeld laat nog iets anders zien. In het nieuwe !!{proof} zitten twee
+exemplaren van~$\delta_5$. Als er in $\delta_5$ een maximale snede zit, is de
+snedelengte dus \emph{niet} kleiner geworden! We moeten er dus op letten dat
+we een permutatieconversie alleen toepassen als we weten dat er in $\delta_5$
+geen maximale snede zit. Daar zorgen we voor door altijd een \emph{bovenste}
+maximale snede te kiezen. Dat is een maximale snede waarbij in het
+deel!!{proof} (hier~$\delta_1$) geen maximale snede zit die eindigt boven de
+laatste stap van dat deel!!{proof}. Dan kunnen er geen andere maximale sneden
+in~$\delta_5$ zitten (en trouwens ook niet in $\delta_2$, $\delta_3$
+of~$\delta_4$).
+
+\end{document}

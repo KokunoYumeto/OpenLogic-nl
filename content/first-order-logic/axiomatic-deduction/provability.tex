@@ -1,0 +1,299 @@
+% Part: first-order-logic 
+% Chapter: axiomatic-deduction 
+% Section: provability
+
+% verification of properties of provability needed for maximally 
+% consistent sets in the completeness chapter.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[nl-gewoon]{fol}{axd}{prv}}
+      {\olfileid[nl-gewoon]{pl}{axd}{prv}}
+
+\olsection{Eigenschappen van \usetoken{s}{derivability}}
+
+\begin{prop}[Monotoniciteit] Als $\Gamma \subseteq \Delta$ en $\Gamma \Proves !A$,
+dan ook $\Delta \Proves !A$. \end{prop}
+
+\begin{proof} Elke eindige $\Gamma_0 \subseteq \Gamma$ is ook een eindige
+deelverzameling van~$\Delta$. !!^a{derivation} van $\Gamma_0 \Proves !A$ laat dus
+ook zien dat $\Delta \Proves !A$. \end{proof}
+
+\begin{prop}\ollabel{prop:provability} $\Gamma \Proves !A$ precies als
+$\Gamma\cup \{\lnot!A \}$ inconsistent is. \end{prop}
+
+\begin{prop}\ollabel{prop:provability-properties} \begin{enumerate}
+\item \ollabel{prop:provability-contr} Als $\Gamma \Proves !A$ en $\Gamma
+\cup \{ !A\} \Proves \lfalse$, dan is $\Gamma$ inconsistent.
+
+\item \ollabel{prop:provability-lnot} Als $\Gamma \cup \{!A\}
+\Proves \lfalse$, dan $\Gamma \Proves \lnot !A$.
+
+\item \ollabel{prop:provability-exhaustive} Als $\Gamma \cup \{!A\}
+\Proves \lfalse$ en $\Gamma \cup \{\lnot !A\} \Proves
+\lfalse$, dan $\Gamma \Proves \lfalse$.
+
+\tagitem{prvOr}{\ollabel{prop:provability-lor-left} Als $\Gamma \cup \{!A\}
+\Proves \lfalse$ en $\Gamma \cup \{!B\} \Proves
+\lfalse$, dan $\Gamma \cup \{!A \lor !B\} \Proves \lfalse$.}{}
+
+\tagitem{prvOr}{\ollabel{prop:provability-lor-right} Als $\Gamma
+\Proves !A$ of $\Gamma \Proves !B$, dan $\Gamma
+\Proves !A \lor !B$.}{}
+
+\tagitem{prvAnd}{\ollabel{prop:provability-land-left} Als $\Gamma
+\Proves !A \land !B$, dan $\Gamma \Proves !A$ en
+$\Gamma \Proves !B$.}{}
+
+\tagitem{prvAnd}{\ollabel{prop:provability-land-right} Als $\Gamma
+\Proves !A$ en $\Gamma \Proves !B$, dan $\Gamma
+\Proves !A \land !B$.}{}
+
+\tagitem{prvIf}{\ollabel{prop:provability-mp} Als $\Gamma \Proves
+!A$ en $\Gamma \Proves !A \lif !B$, dan $\Gamma
+\Proves !B$.}{}
+
+\tagitem{prvIf}{\ollabel{prop:provability-lif} Als $\Gamma \Proves
+\lnot !A$ of $\Gamma \Proves !B$, dan $\Gamma \Proves
+!A \lif !B$.}{} \end{enumerate} \end{prop}
+
+\begin{proof} 
+\begin{enumerate}
+\item Stel dat $\Gamma_0 \cup \{!A\} \Proves \lfalse$.
+
+\begin{derivation} 
+1. & $\Gamma_0 \cup \{!A\} \Proves \lfalse$ & hyp. \\
+2. & $\Gamma_1 \Proves !A$ & hyp.\\ 
+3. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & snede \\ 
+\end{derivation}
+
+Omdat $\Gamma_0 \subseteq \Gamma$ en $\Gamma_1 \subseteq \Gamma$, geldt
+$\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$, en dus $\Gamma \Proves \lfalse$.
+
+\item We nemen aan dat $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$.
+
+\begin{derivation} 
+1. & $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ & hyp. \\ 
+2. & $\Gamma_0 \Proves \lnot !A \lif \lfalse$ & deductiestelling\\
+3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0\\ 
+4. & $\Gamma_0 \Proves !A$ & MP 2, 3 \\ 
+\end{derivation}
+
+\item We nemen aan dat $\Gamma \cup \{ !A \} \Proves \lfalse$ en dat
+$\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$.
+
+\begin{derivation} 
+1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & hyp. \\
+2. & $\Gamma_0 \Proves !A \lif \lfalse$ & deductiestelling \\ 
+3. & $\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$ & hyp\\ 
+4. & $\Gamma_0 \Proves (!A \lif \lfalse) \lif \lnot !A$ & Ax0\\ 
+5. & $\Gamma_0 \Proves \lnot !A$ & MP 2, 4\\ 
+6. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & snede 3, 5 \\
+\end{derivation}
+
+Omdat $\Gamma_0 \subseteq \Gamma$ en $\Gamma_1 \subseteq \Gamma$, geldt
+$\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$. Dus $\Gamma \Proves \lfalse$.
+
+\tagitem{defOr}{}{
+\iftag{probOr}{Opgave.}{Opgave.}}
+
+\tagitem{defOr}{}{ \iftag{probOr}{Opgave.}{
+We nemen aan dat $\Gamma_0 \Proves !A$.
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves !A$ & hyp \\ 
+2. & $\Gamma_0 \Proves !A \lif (!A \lor !B)$ & Ax0\\ 
+3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
+\end{derivation}
+
+Dus $\Gamma \Proves !A \lor !B$. Als $\Gamma \Proves
+!B$, gaat het bewijs net zo.}}
+
+\tagitem{defAnd}{}{ \iftag{probAnd}{Opgave}{
+Stel dat $\Gamma_0 \Proves !A \land !B$.
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves !A \land !B$ & hyp \\ 
+2. & $\Gamma_0 \Proves (!A\land !B) \lif !A $ & Ax0\\ 
+3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
+\end{derivation}
+
+Dus $\Gamma \Proves !A$. Met net zo'n !!{derivation} laat je zien dat
+$\Gamma \Proves !B$.}}
+
+\tagitem{defAnd}{}{\iftag{probAnd}{Opgave.}{Opgave.}}
+
+\tagitem{defIf}{}{ \iftag{probIf}{Opgave.}{ We
+nemen allebei aan: $\Gamma_0 \Proves !A$ en $\Gamma_0 \Proves !A \lif !B $.
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves !A$ & hyp \\ 
+2. & $\Gamma_0 \Proves !A \lif !B $ & hyp\\ 
+3. & $\Gamma_0 \Proves !B$ & MP 1, 2\\
+\end{derivation}
+
+Omdat $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$, betekent dit dat $\Gamma
+\Proves !B$.}}
+
+\tagitem{defIf}{}{\iftag{probIf}{Opgave.}{Stel
+eerst dat $\Gamma \Proves \lnot !A$.
+    
+\begin{derivation} 
+1. & $\Gamma_0 \Proves \lnot !A$ & hyp \\ 
+2. & $\Gamma_0 \Proves \lnot !A \lif (!A \lif !B) $ & Ax0\\ 
+3. & $\Gamma_0 \Proves !A \lif !B$ & MP 1,
+2\\ \end{derivation}
+
+Voor $\Gamma \Proves !B$ gaat het bewijs net zo:
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves !B$ & hyp \\ 
+2. & $\Gamma_0 \Proves !B \lif (!A \lif !B) $ & Ax0\\ 
+3. & $\Gamma_0 \Proves !A \lif !B$ & MP 1, 2\\
+\end{derivation}}}
+
+\end{enumerate} 
+\end{proof}
+
+\begin{probtag}{probOr,probAnd,probIf} Maak het bewijs van
+\olref[fol][axd][prv]{prop:provability-properties} af. 
+\end{probtag}
+
+\begin{thm}[Generalisatie] \ollabel{thm:Generalization} Als $\Gamma \Proves
+!A$ en $x$ in geen enkele !!{formula} uit $\Gamma$ vrij is, dan $\Gamma
+\Proves \lforall[x][!A]$. 
+\end{thm}
+
+\begin{proof} Met inductie over $\mathsf{Thm}_\Gamma$. Als $!A$ een axioma is,
+dan is $\lforall[x][!A]$ dat ook. Als $!A\in \Gamma$, dan is $x$ niet vrij in $!A$.
+Dan is $!A \lif \lforall[x][!A]$ een axioma (\textbf{Ax3}), en met MP krijgen we
+$\Gamma \Proves \lforall[x][!A]$. Stel nu dat $!A$ met MP volgt, omdat
+$\Gamma \Proves !B$ en $\Gamma \Proves !B \lif !A$. Volgens de
+inductiehypothese geldt $\Gamma \Proves \lforall[x][!B]$ en $\Gamma \Proves
+\lforall[x][( !B \lif !A)]$. Maar volgens \textbf{Ax2} geldt ook
+\[ \Gamma \Proves
+\lforall[x][( !B \lif !A)] \lif (\lforall[x][ !B] \lif \lforall[x][!A]), \]
+en als we MP twee keer toepassen, krijgen we $\Gamma \Proves \lforall[x][!A]$. Dat
+wilden we bewijzen. \end{proof}
+
+\begin{thm}\ollabel{thm:WeakGen} (\emph{Zwakke generalisatie voor constanten})
+Als $\Gamma \Proves !A$ en $c$ !!a{constant} is dat niet in
+$\Gamma$ voorkomt, dan is er een variabele $x$ die niet in $!A$ staat, waarvoor $\Gamma
+\Proves \lforall[x][\Subst{!A}{x}{c}]$. In dat bewijs komt $c$ bovendien niet voor.
+\end{thm}
+
+\begin{proof} Neem een bewijs $!A_1,\ldots,!A_n$ van $!A$ uit $\Gamma$, zodat
+$!A=!A_n$. Kies een variabele $x$ die niet in $!A_1,\ldots,!A_n$ staat, en kijk
+naar de nieuwe rij: $\Subst{!A_1}{x}{c},\ldots,\Subst{!A_n}{x}{c}.$ Zo'n
+rij is een bewijs van $\Subst{!A}{x}{c}$ uit $\Gamma$. Want voor elke
+$i=1,\ldots,n$ geldt: \begin{itemize} \item als $!A$ een axioma is, dan is
+$\Subst{!A_i}{x}{c}$ dat ook; \item als $!A_i \in \Gamma$, dan geldt
+$\Subst{!A_i}{x}{c} = !A_i \in \Gamma$, want $c$ staat niet in $\Gamma$; \item als $!A_i$
+is verkregen uit $!A_j$ en $!A_j \lif !A_i$, dan volgt $\Subst{!A_i}{x}{c}$
+met MP uit $\Subst{!A_j}{x}{c}$ en $\Subst{(!A_j \lif !A_i)}{x}{c}
+= \Subst{!A_j}{x}{c} \lif \Subst{!A_i}{x}{c}$. \end{itemize} Het is duidelijk
+dat het !!{constant} $c$ niet meer voorkomt in de nieuwe rij. Laat nu
+$\Gamma'$ bestaan uit de !!{formula}s uit $\Gamma$ die in de
+!!{derivation} van $\Subst{!A}{x}{c}$ staan. Dan is $x$ in geen enkele
+!!{formula} uit $\Gamma'$ vrij, en $\Gamma' \Proves \Subst{!A}{x}{c}$. Met
+generalisatie (\olref{thm:Generalization}) krijgen we $\Gamma'
+\Proves \lforall[x][\Subst{!A}{x}{c}]$, en dan met monotoniciteit $\Gamma \Proves
+\lforall[x][\Subst{!A}{x}{c}]$. Dat wilden we bewijzen. 
+\end{proof}
+
+\begin{explain}
+In \olref{thm:WeakGen} mag $x$ (helemaal) niet in $!A$ voorkomen. Die eis willen we
+vervangen door zwakkere eisen: $x$ is niet vrij in $!A$, en is wel !!{free for} $c$
+in $!A$. Dat kan natuurlijk door een gebonden !!{variable} te hernoemen, en dus gaan
+we eerst bewijzen dat dat mag.
+\end{explain}
+
+\begin{lem}
+\ollabel{lem:free-for} 
+Als $x$ !!{free for} $c$ is in $!A$ en $y$ niet vrij is in $!A$, dan is $x$
+!!{free for} $y$ in $\Subst{!A}{y}{c}$.
+\end{lem}
+
+\begin{proof} Als $x$ niet !!{free for} $y$ is in $\Subst{!A}{y}{x}$, dan
+staat er in $\Subst{!A}{y}{c}$ ergens een vrije $y$ binnen het bereik van
+een kwantor $\lforall[x]$. Maar volgens de aanname is $y$ niet vrij in $!A$, dus
+elke vrije $y$ komt daar door de substitutie $\Subst{}{y}{c}$. Er staat dus
+ergens een $c$ binnen het bereik van $\lforall[x]$, en dan is $x$ niet
+!!{free for} $c$ in $!A$. 
+\end{proof}
+
+\begin{lem}[Een gebonden variabele hernoemen]
+\ollabel{lem:ChangeBdVar} 
+Als $x$ en $y$ niet vrij zijn in $!A$, en allebei !!{free for} $c$ zijn
+in $!A$, dan $\Proves \lforall[x][\Subst{!A}{x}{c}] \equiv
+\lforall[y][\Subst{!A}{y}{c}]$ (en in het bewijs komt $c$ niet voor).
+\end{lem}
+
+\begin{proof} 
+Volgens de aannamen is $y$ !!{free for} $c$ in $!A$ en is $x$ niet
+vrij in $!A$. Volgens het vorige lemma, \olref{lem:free-for}, is $y$ dus
+!!{free for} $x$ in $\Subst{!A}{x}{c}$. Daaruit volgt dat
+$\lforall[x][\Subst{!A}{x}{c}] \lif \Subst{!A}{x}{c} \Subst{}{y}{x}$
+een axioma is (\textbf{Ax1}). Omdat $x$ niet vrij is in $!A$, geldt
+$\Subst{!A}{x}{c} \Subst{}{y}{x} = \Subst{!A}{y}{c}$, en dus
+\[
+\Proves \lforall[x][\Subst{!A}{x}{c}] \lif \Subst{!A}{y}{c}, 
+\]
+De deductiestelling geeft dan $\lforall[x][\Subst{!A}{x}{c}] \Proves
+\Subst{!A}{y}{c}$. Omdat $y$ niet vrij is in $!A$, is die het ook niet in
+$\lforall[x][\Subst{!A}{x}{c}]$. Met generalisatie krijgen we dus
+$\lforall[x][\Subst{!A}{x}{c}] \Proves \lforall[y][\Subst{!A}{y}{c}]$,
+en met nog een keer de deductiestelling $\Proves
+\lforall[x][\Subst{!A}{x}{c}] \lif \lforall[y][\Subst{!A}{y}{c}]$.
+Het bewijs van $\Proves \lforall[y][\Subst{!A}{y}{c}] \lif \lforall[x]
+[\Subst{!A}{x}{c}]$ is hier precies het spiegelbeeld van, en dus volgt de
+conclusie met Taut.
+\end{proof}
+
+\begin{thm}[Sterke generalisatie voor constanten]
+\ollabel{thm:StrongGen} 
+Als $\Gamma \Proves !A$, het !!{constant} $c$ niet voorkomt in
+$\Gamma$, en $x$ niet vrij is in $!A$ maar wel !!{free for} $c$ in $!A$,
+dan $\Gamma \Proves \lforall[x][\Subst{!A}{x}{c}]$. 
+\end{thm}
+
+\begin{proof} 
+Omdat $\Gamma \Proves !A$ en $c$ niet in $\Gamma$ staat, is er volgens de
+zwakke generalisatie !!a{variable} $y$ die niet in $!A$ staat, waarvoor
+$\Gamma \Proves \lforall[y][\Subst{!A}{y}{c}]$. Omdat $y$ (helemaal) niet in $!A$
+staat, is die niet vrij in $!A$, en ook !!{free for} $c$ in $!A$.
+En volgens de aanname is ook $x$ niet vrij in $!A$, en !!{free for} $c$ in
+$!A$. Dan is voldaan aan de eisen om een gebonden !!{variable} te hernoemen. Dus
+$\Proves \lforall[x][\Subst{!A}{x}{c}] \equiv
+\lforall[y][\Subst{!A}{y}{c}]$, en daaruit volgt $\Gamma \Proves
+\lforall[x][\Subst{!A}{x}{c}]$. 
+\end{proof}
+
+\begin{thm} 
+\ollabel{thm:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll} 
+\tagitem{prvEx}{Als $\Gamma \Proves !A(t)$, dan $\Gamma \Proves
+  \lexists[x][!A(x)]$.}{} 
+\tagitem{prvAll}{Als $\Gamma \Proves \lforall[x][!A(x)]$, dan $\Gamma
+  \Proves !A(t)$.}{}
+\end{tagenumerate} 
+\end{thm}
+
+\begin{proof} 
+\begin{tagenumerate}{prvEx,prvAll} 
+\tagitem{prvEx}{Opgave.}{}
+\tagitem{prvAll} {Stel dat $\Gamma_0 \Proves \lforall[x][!A(x)]$.
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves \lforall[x][!A(x)]$ & hyp. \\
+2. & $\Gamma_0 \Proves \lforall[x][!A(x)] \lif \Subst{!A}{t}{x}$ & Ax1 \\ 
+3. & $\Gamma_0 \Proves \Subst{!A}{t}{x}$ & MP 1, 2 \\ 
+\end{derivation}}{}
+
+\end{tagenumerate} 
+\end{proof}
+
+\end{document}

@@ -1,0 +1,109 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{pt}{nat}{int}
+
+\olsection{Inleiding}
+
+Natuurlijke deductie is een familie van !!{proof}{}systemen. Daarin hoort
+bij elk verbindingsteken en bij elke kwantor een tweetal regels. De ene
+``voert'' het teken ``in'' (een !!{introduction}{}regel) en de andere
+``elimineert'' het, werkt het weg (een !!{elimination}{}regel). Zo heeft
+\Intro{\lif} !!{formula}s van de vorm~$!A \lif !B$ als conclusie, en heeft
+\Elim{\lif} !!{formula}s van de vorm~$!A \lif !B$ als premisse.
+
+De eerste twee versies van natuurlijke deductie zijn in de jaren dertig van
+de twintigste eeuw bedacht, door Gerhard Gentzen en door Stanisław
+Jaśkowski. In de bewijstheorie gaat het meestal over het systeem van
+Gentzen. Uit dat van Jaśkowski zijn de systemen voortgekomen die het meest
+in het onderwijs worden gebruikt. In beide systemen kun je beginnen met
+\emph{aannamen}. Dat zijn !!{formula}s die je niet hoeft te !!{prove}, maar
+die je wel mag gebruiken als je andere !!{formula}s bewijst. Een heel
+!!{proof} kan van zulke aannamen afhangen. En omdat die niet bewezen zijn,
+laat het !!{proof} dan niet zien dat de conclusie (de
+\emph{eind!!{formula}}) geldt, maar alleen dat de conclusie uit de
+aannamen volgt.
+
+Bij sommige afleidingsregels is de conclusie niet meer afhankelijk van een deel van de aannamen. Zo'n regel ``heft'' aannamen ``op''. Neem de regel
+\Intro{\lif}. Die begint met !!a{proof} van de conclusie~$!B$ uit een
+aanname~$!A$, en heeft zelf $!A \lif !B$ als conclusie. Het !!{proof} dat
+eindigt in $!A \lif !B$, hangt niet meer van~$!A$ af: de aanname $!A$ is
+opgeheven. In de systemen van Gentzen zijn !!{proof}s bomen van
+!!{formula}s. De aannamen zijn de bovenste !!{formula}s, en bij regels
+als~\Intro{\lif} staat een label dat aangeeft welke aannamen zijn
+opgeheven. In de systemen van Jaśkowski worden de stukken van het
+!!{proof} die van een aanname afhangen, op een of andere manier apart
+gezet, bijvoorbeeld ingesprongen achter een verticale lijn, of in een
+kader. De aanname~$!A$ die wordt opgeheven, staat dan bovenaan in het kader, het dan-deel $!B$
+staat onderaan, en de conclusie~$!A \lif !B$ van
+\Intro{\lif} staat buiten het kader.
+
+De systemen heten ``natuurlijk'' omdat de afleidingsregels lijken op hoe we
+(of in elk geval wiskundigen) van nature redeneren. Om een
+als-danbewering te bewijzen, nemen we het als-deel aan en gebruiken we dat
+om het dan-deel te bewijzen. Dat is~\Intro{\lif}. Als we een als-danbewering
+$!A \lif !B$ weten en ook het als-deel~$!A$, dan concluderen we~$!B$. Dat
+is~\Elim{\lif}. Om te laten zien dat een conclusie geldt als we een
+disjunctie~$!A \lor !B$ aannemen, bekijken we de gevallen één voor één. Dat
+is~\Elim{\lor}. Om een algemene bewering~$\lforall[x][!A(x)]$ te bewijzen,
+bewijzen we dat $!A(c)$ geldt voor een willekeurige~$c$. Dat
+is~\Intro{\lforall}. Enzovoort.
+
+Dit is bijvoorbeeld een eenvoudig !!{proof} van~$!A \lif (!A \lor !B)$ in
+de natuurlijke deductie zoals Gentzen die deed:
+\[
+\AxiomC{$\Discharge{!A}{x}$}
+\RightLabel{\Intro{\lor}}
+\UnaryInfC{$!A \lor !B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif (!A \lor !B)$}
+\DisplayProof
+\]
+Het begint met de aanname~$!A$. Met \Intro{\lor} leiden we daar~$!A \lor
+!B$ uit af, en dan met \Intro{\lif}~$!A \lif (!A \lor !B)$. De
+\Intro{\lif}-stap heft de aanname~$!A$ op. Dat geeft het label~$x$ aan.
+
+In de bewijstheorie gebruiken we het liefst Gentzens oorspronkelijke
+systemen, die met bomen van !!{formula}s werken. Maar er is een variant die
+ook belangrijk is. !!^a{proof} van~$!A$ uit aannamen~$\Gamma$ laat zien dat $!A$ uit~$\Gamma$ volgt, anders gezegd: dat $\Gamma \Entails !A$. De regels van
+natuurlijke deductie kun je vanzelf lezen als uitspraken over wat waaruit
+volgt. Zo zegt \Intro{\lif}: als $\Gamma + !A \Entails !B$, dan geldt $\Gamma \Entails !A \lif !B$. Dan ligt het voor de hand om de regels ook
+meteen zo op te schrijven. In de premissen en in de conclusie van een regel
+staan dan niet alleen de conclusies, maar ook de aannamen waar ze uit
+volgen. De regels werken dus met sequenten $\Gamma \Sequent !A$. In zo'n
+systeem ziet het eenvoudige bewijs van daarnet er zo uit:
+\[
+\Axiom$x:!A \fCenter !A$
+\RightLabel{\Intro{\lor}}
+\UnaryInf$x:!A \fCenter !A \lor !B$
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInf$\fCenter !A \lif (!A \lor !B)$
+\DisplayProof
+\]
+Je ziet dat het dezelfde regels zijn. Ze werken op de !!{formula} rechts
+van~$\Sequent$. De !!{formula}s links zijn alleen een lijst van de aannamen
+waar die !!{formula} bij elke stap van afhangt.
+
+Alle paren van een !!{introduction}{}regel en een !!{elimination}{}regel
+samen zijn nog niet volledig voor de klassieke logica. We moeten er twee
+regels bij nemen, die met~$\lfalse$ te maken hebben. De eerste is de
+``intuïtionistische absurditeitsregel''~\FalseInt, ook wel ``ex falso
+quodlibet'' genoemd. Die zegt dat je uit $\lfalse$ alles mag afleiden. De
+tweede is de klassieke regel voor het indirecte bewijs~\FalseCl{} (of de
+``klassieke absurditeitsregel''). Die zegt: als we~$\lfalse$ kunnen
+!!{prove} uit~$\lnot !A$, dan hebben we~$!A$ bewezen. Laten we~\FalseCl{}
+weg, dan krijgen we een systeem dat bij de intuïtionistische logica past.
+Laten we ze allebei weg, dan hebben we wat de ``minimale logica'' heet.
+
+Wij bekijken natuurlijke deductie in de stijl van Gentzen voor de klassieke
+en de intuïtionistische logica. Dat zijn de systemen \Log{N1c} en
+\Log{N1i}. De systemen \Log{N2c} en \Log{N2i} zijn de overeenkomstige
+systemen die met sequenten $\Gamma \Sequent !A$ werken en niet met losse
+!!{formula}s~$!A$.
+
+\end{document}

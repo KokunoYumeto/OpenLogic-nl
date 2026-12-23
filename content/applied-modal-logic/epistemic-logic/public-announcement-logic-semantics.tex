@@ -1,0 +1,126 @@
+% Part: applied-modal-logic
+% Chapter: epistemic-logic
+% Section: public-announcement-logic-semantics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{aml}{el}{psm}
+
+\olsection{Betekenisregels voor openbare aankondigingen}
+
+De relationele modellen voor logica's met openbare aankondigingen zijn
+dezelfde als bij de epistemische logica. Maar de betekenisregel voor de
+operator voor openbare aankondigingen is nieuw.
+
+\begin{defn}\ollabel{defn:mmodels} Dat \emph{!!a{formula}~$!A$ waar is
+  in~$w$} in een model~$\mModel M =  \tuple{W, R, V}$, schrijven we als
+  $\mSat{M}{!A}[w]$. We definiëren het stap voor stap als volgt:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\mSat{M}{\lfalse}[w]$ geldt nooit}.}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\mSat{M}{\ltrue}[w]$ geldt altijd}.}{}
+  \item $\mSat{M}{p}[w]$ precies als $w \in V(p)$
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ precies als
+    $\mSat/{M}{!B}[w]$}.}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[w]$ precies als
+    $\mSat{M}{!B}[w]$ en $\mSat{M}{!C}[w]$}.}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[w]$ precies als
+    $\mSat{M}{!B}[w]$ of $\mSat{M}{!C}[w]$} (of allebei).}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[w]$ precies als
+    $\mSat/{M}{!B}[w]$ of $\mSat{M}{!C}[w]$}.}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[w]$ precies als
+    $\mSat{M}{!B}[w]$ en $\mSat{M}{!C}[w]$ allebei gelden, of geen van
+    beide: niet $\mSat{M}{!B}[w]$ en ook niet $\mSat{M}{!C}[w]$}.}{}
+  \item\ollabel{defn:sub:mmodels-box}
+    \indcase{!A}{\Knows_a !B}{$\mSat{M}{\indfrm}[w]$ precies als
+    $\mSat{M}{!B}[w']$ voor alle $w' \in W$ met $R_a ww'$}
+  \item\ollabel{defn:sub:mmodels-pal}
+    \indcase{!A}{[!B] !C}{$\mSat{M}{\indfrm}[w]$ precies als geldt: als
+    $\mSat{M}{!B}[w]$, dan $\mSat{M \mid !B}{!C}[w]$}
+
+
+  Hierin is $\mModel M \mid !B = \tuple{W', R', V'}$ als volgt
+  gedefinieerd:
+  \begin{enumerate}
+    \item $W' = \Setabs{ u \in W}{\mSat{M}{!B}[u]}$. De werelden van
+      $\mModel M \mid !B$ zijn dus de werelden van~$\mModel M$ waarin $!B$
+      waar is.
+    \item $R'_a = R_a \cap (W' \times W')$. Van de toegankelijkheidsrelatie
+      van elke agent houden we gewoon alleen de pijlen over tussen de
+      werelden die in~$W'$ overblijven.
+    \item $V'(p) = \Setabs{ u \in W'}{u \in V(p) }$. Ook welke
+      propositievariabelen in een wereld waar zijn, blijft hetzelfde. Het
+      idee is dat nieuwe informatie niets verandert aan de waarheidswaarde
+      van propositievariabelen.
+  \end{enumerate}
+
+  \end{enumerate}
+\end{defn}
+
+Het bijzondere aan logica's met openbare aankondigingen is dus dit: of
+!!a{formula} in het model~$\mModel M$ waar is, kun je soms alleen te weten
+komen door naar een ander model te kijken dan~$\mModel M$ zelf.
+
+De operator voor aankondigingen heeft bij ons dus de betekenis van een
+$\Box$-operator. Kan !!a{formula}~$!A$ in een wereld niet naar waarheid
+worden aangekondigd, dan geldt $[!A]!B$ daar vanzelf, net zoals alle
+!!{formula}s met $\Box$ gelden in een eindpunt, een wereld waar geen pijl
+uit vertrekt.
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={below left:$p, \lnot q$}]{$w_1$}; 
+      \node[world] (w2) [left=of w1, label={left:$\lnot p, \lnot q$}]{$w_2$}; 
+      \node[world] (w3) [above=of w1, label={right:$p, q$}] {$w_3$};
+      \draw[<->] (w1) to [swap] node {$b$} (w2);
+      \draw[->,loop below] (w1) to node {$a, b$} (w1);
+      \draw[<->] (w1) to [swap] node {$a$} (w3);
+      \draw[->,loop above] (w2) to node {$a, b$} (w2) ;
+      \draw[->,loop above] (w3) to node {$a, b$} (w3) ;
+      
+      \node[world](v1)[right of=w1, xshift=1.25in, label={right:$p, \lnot q$}]{$w'_1$};
+      \node[world](v3)[above of=v1,label={right:$p,q$}]{$w'_3$};
+      \draw[<->] (v1) to node {$a$} (v3);
+      \draw[->,loop below] (v1) to node {$a,b$} (v1);
+      \draw[->,loop above] (v3) to node {$a,b$} (v3) ;
+      
+      \node(m)[below=of w1]{$\mModel M$};
+      \node(m')[below=of v1]{$\mModel M \mid p$}; 
+
+      \draw[-,dotted] (w1) to node {\footnotesize aankondiging van $p$}(v1) ;
+     
+    \end{tikzpicture}
+  \end{center}
+  \caption{Voor en na de openbare aankondiging van $p$.}
+  \ollabel{fig:announcement-example}
+\end{figure}
+
+Je kunt de openbare aankondiging van !!a{formula} zo zien: het model wordt
+kleiner, want alleen de werelden blijven over waarin de !!{formula} waar
+was. \olref{fig:announcement-example} is een voorbeeld van wat er gebeurt
+als je~$p$ openbaar aankondigt. Let er in dat model op dat agent~$b$ door de
+aankondiging te weten komt dat~$p$ waar is. Voor agent~$a$ geldt dat niet,
+want $a$ wist al dat~$p$ waar was.
+
+Preciezer gezegd: $\mSat{M}{\lnot \Knows_b p}[w_1]$, maar $\mSat{M
+\mid p}{\Knows_b p}[w'_1]$. Daaruit volgt dat $\mSat{M}{[p] \Knows_b
+p}[w_1]$. Maar over het gevolg van de aankondiging kunnen we nog sterkere
+dingen zeggen. Er geldt namelijk zelfs dat
+$\mSat{M}{[p]\CKnows_{\{a,b\}} p}[w_1]$. Anders gezegd: nadat $p$ is
+aangekondigd, is het \emph{gemeenschappelijke kennis}.
+
+Geldt dat in het algemeen? Wordt $!A$ \emph{altijd} gemeenschappelijke
+kennis als je~$!A$ naar waarheid aankondigt? Het antwoord is nee, en dat is
+misschien verrassend. Je kunt zelfs !!{formula}s naar waarheid aankondigen
+die niet meer waar zijn zodra ze zijn aangekondigd. Kijk bijvoorbeeld wat er
+gebeurt als je $p \land \lnot \Knows_b p$ aankondigt in~$w_1$
+van \olref{fig:announcement-example}. De modellen $\mModel M \mid p$ en
+$\mModel M \mid (p \land \lnot \Knows_b p)$ zijn namelijk hetzelfde. Maar we
+hebben al gezien dat $\mSat{M \mid p}{\Knows_b
+p}[w'_1]$. Daarom geldt $\mSat{M \mid (p \land \lnot \Knows_b p)}{\lnot
+(p \land \lnot \Knows_b p)}[w'_1]$. Dit is dus !!a{formula} die onwaar wordt
+zodra ze is aangekondigd. 
+
+\end{document}

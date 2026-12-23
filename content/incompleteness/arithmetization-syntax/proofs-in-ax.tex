@@ -51,9 +51,7 @@ elkaar samenhangen. Sommige tests zijn eenvoudig. Is $d$ bijvoorbeeld
 het G\"odelgetal van !!a{derivation}, dan is
 $(d)_{\len{d}-1}$ het G\"odelgetal van haar laatste !!{formula}.
 Andere tests zijn veel lastiger. We geven hier in elk geval de
-hoofdlijnen. Neem de verzameling aannamen als een vaste verzameling
-!!{sentence}s waarvan het lidmaatschap primitief recursief te testen
-is. We willen
+hoofdlijnen. We willen
 laten zien dat de uitspraak ‘$\delta$ is !!a{derivation} van~$!A$
 uit~$\Gamma$’ een primitief-recursieve relatie geeft tussen de
 G\"odelgetallen van $\delta$ en~$!A$.
@@ -96,9 +94,8 @@ de G\"odelgetallen van de !!{formula}s en het G\"odelgetal van de
   $!C$ sub-!!{formula}s van~$!A$. De test voor dit schema is daarom
   \begin{multline*}
   \fn{IsAx}_{!B \lif (!C \lif !B)}(n) \defiff \bexists{b<n}{
-    \bexists{c<n}{(\fn{Sent}(b) \land \fn{Sent}(c) \land {}\\
-  n = \Gn{(} \concat b \concat \Gn{\lif} \concat \Gn{(} \concat c \concat
-  \Gn{\lif} \concat b \concat \Gn{))})}}.
+    \bexists{c<n}{(\fn{Sent}(b) \land \fn{Sent}(c) \land {}}}\\ n = \Gn{(} \concat b \concat \Gn{\lif} \concat \Gn{(} \concat c \concat
+  \Gn{\lif} \concat b \concat \Gn{))}).
   \end{multline*}
   Voor elk ander axiomaschema maken we op dezelfde manier een test.
   De eigenschap $\fn{IsAx}(n)$ betekent vervolgens: minstens één van
@@ -108,9 +105,8 @@ de G\"odelgetallen van de !!{formula}s en het G\"odelgetal van de
   zijn. Op regel~$j$ staat een !!{formula}~$!A$, op regel~$k$ staat
   $!A\lif !B$, en op regel~$i$ staat~$!B$. In codes wordt deze test
   \begin{multline*}
-    \fn{MP}(d,i) \defiff \bexists{j<i}{\bexists{k<i}{(\\
-    (d)_k = \Gn{(} \concat (d)_j
-      \concat \Gn{\lif} \concat (d)_i \concat \Gn{)})}}.
+    \fn{MP}(d,i) \defiff \bexists{j<i}{\bexists{k<i}{}}\\(d)_k = \Gn{(} \concat (d)_j
+      \concat \Gn{\lif} \concat (d)_i \concat \Gn{)}
   \end{multline*}
   Begrensd zoeken, rijen achter elkaar zetten en $=$ zijn allemaal
   primitief recursief. De hele test is dat dus ook.
@@ -129,22 +125,20 @@ de G\"odelgetallen van de !!{formula}s en het G\"odelgetal van de
   \end{enumerate}
   Ook dit is een begrensde rekentest. De G\"odelgetallen van $!B$, $!A(x)$ en
   de variabele term~$x$ zijn kleiner dan de code van de !!{formula}
-  op regel~$i$. Het G\"odelgetal van de constante term~$c$ is kleiner
+  op regel~$i$. Dat van~$a$ is kleiner
   dan het G\"odelgetal van de !!{formula} op de eerdere regel~$j$.
   De volledige test
   is
   \begin{multline*}
     \fn{QR}_1(d,i) \defiff
-    \bexists{j<i}{\bexists{b<(d)_i}{\bexists{x<(d)_i}{
-      \bexists{a<(d)_i}{\bexists{c<(d)_j}{(\\
-    \fn{Var}(x) \land \fn{Const}(c) \land {} \\
+    \bexists{b<(d)_i}{\bexists{x<(d)_i}{ \bexists{a<(d)_i}{\bexists{c<(d)_j}{(}}}}\\ \fn{Var}(x) \land \fn{Const}(c) \land {} \\
     (d)_i = \Gn{(} \concat
     b \concat \Gn{\lif} \concat \Gn{\lforall} \concat x \concat a
     \concat \Gn{)} \land {}\\
     (d)_j = \Gn{(} \concat b \concat
     \Gn{\lif} \concat \fn{Subst}(a,c,x) \concat \Gn{)} \land {}\\
     \fn{Sent}(b) \land \fn{Sent}(\fn{Subst}(a,c,x)) \land {}
-    \bforall{k<\len{b}}{(b)_k\neq(c)_0})}}}}}
+    \bforall{k<\len{b}}{(b)_k\neq(c)_0})
   \end{multline*}
   Let op de twee verschillende soorten codes. Het getal~$c$ is het
   G\"odelgetal van de constante als term. Het getal~$x$ is het
@@ -152,19 +146,15 @@ de G\"odelgetallen van de !!{formula}s en het G\"odelgetal van de
   codes van de losse symbolen. We controleren dat $x$ de enige vrije
   variabele van~$!A(x)$ is door te kijken of
   $\Subst{!A(x)}{c}{x}$ !!a{sentence} is. Om te controleren dat $c$
-  niet in~$!B$ voorkomt, vergelijken we elk symbool van
-  $!B$ met~$(c)_0$. Dat laatste getal is de code van het ene symbool
-  waaruit de constante term bestaat.
+  niet in~$!B$ voorkomt, eisen we dat elk symbool van~$!B$ anders is dan~$c$.
 
   De andere versie van \QR{} blijft als opgave over.
 \item Ten slotte bekijken we de hele rij. Het getal~$d$ is het
-  G\"odelgetal van een correcte !!{derivation} als de rij niet leeg
-  is en elke regel een
+  G\"odelgetal van een correcte !!{derivation} als elke regel een
   axioma is of volgens modus ponens of~\QR{} mag worden gebruikt. Dat
   geeft
   \[
-  \fn{Deriv}(d) \defiff 0<\len{d} \land
-    \bforall{i<\len{d}}{(\fn{IsAx}((d)_i) \lor
+  \fn{Deriv}(d) \defiff \bforall{i<\len{d}}{(\fn{IsAx}((d)_i) \lor
     \fn{MP}(d,i) \lor \fn{QR}(d,i))}
   \]
 \end{enumerate}
@@ -183,12 +173,8 @@ Maak de volgende drie relaties op dezelfde manier als in
 \begin{prop}
 Neem een primitief recursieve verzameling !!{sentence}s~$\Gamma$.
 Dan is ook $\Prf[\Gamma](x,y)$ een primitief-recursieve relatie. Die
-relatie zegt dat $x$ volgens onze vaste codering de code is van
-!!a{derivation}~$\delta$ van~$!A$ uit~$\Gamma$. Dat betekent hier
-niet dat het om de code van zomaar een oorspronkelijke afleiding
-gaat. Het is de code van een afleiding zonder aannamen van een geneste
-implicatie, opgebouwd uit een eindige rij zinnen uit die verzameling
-en de genoemde conclusie. Het getal~$y$ is het G\"odelgetal van~$!A$.
+relatie zegt dat $x$ de code is van
+!!a{derivation}~$\delta$ van~$!A$ uit~$\Gamma$. Het getal~$y$ is het G\"odelgetal van~$!A$.
 \end{prop}
 
 \begin{proof}
@@ -196,10 +182,7 @@ Neem aan dat ‘$y\in\Gamma$’ wordt getest door het primitief
 recursieve predicaat~$R_\Gamma(y)$. We moeten nu laten zien dat
 $\Prf[\Gamma](x,y)$ primitief recursief is. Daarbij geldt
 $\Prf[\Gamma](x,y)$ precies wanneer $y$ het G\"odelgetal van
-!!a{sentence}~$!A$ is en $x$ volgens onze vaste codering een
-!!{derivation} van~$!A$ uit~$\Gamma$ voorstelt. Dat bewijsgetal is
-concreet de code van een afleiding zonder aannamen van de geneste
-implicatie die hoort bij een eindige lijst premissen en deze conclusie.
+!!a{sentence}~$!A$ is en $x$ de code is van !!a{derivation} van~$!A$ uit~$\Gamma$.
 
 Uit de vorige propositie weten we dat $\fn{Deriv}(x)$ primitief
 recursief is. Deze test slaagt precies wanneer $x$ een correcte
@@ -211,13 +194,10 @@ rechtstreeks kunnen uitbreiden met~$\Gamma$, maar met de test
 $\fn{Deriv}$ en de deductiestelling gaat het eenvoudiger. Er geldt
 $\Gamma\Proves !A$ precies dan wanneer er een eindige lijst
 !!{sentence}s $!B_1$, \dots, $!B_n\in\Gamma$ is waarvoor
-$\{!B_1,\dots,!B_n\}\Proves !A$. De deductiestelling zegt vervolgens
-dat dit precies dan geldt wanneer
-$\Proves (!B_1 \lif (!B_2 \lif \cdots (!B_n \lif !A)\cdots))$.
+$\{!B_1,\dots,!B_n\}\Proves !A$. De deductiestelling zegt vervolgens dat dit geldt als $\Proves (!B_1 \lif (!B_2 \lif \cdots (!B_n \lif !A)\cdots))$.
 Ook aan een G\"odelgetal~$z$ kunnen we primitief recursief testen of
 het de code is van !!a{sentence} met precies deze geneste vorm.
-Daarom gebruiken we $x$ hier niet als het G\"odelgetal van een
-willekeurige !!{derivation} van de !!{sentence} met
+Daarom gebruiken we $x$ hier niet als het G\"odelgetal van !!a{derivation} van de !!{sentence} met
 G\"odelgetal~$y$ \emph{uit $\Gamma$}. We gebruiken $x$ als het
 G\"odelgetal van !!a{derivation} van de bijbehorende geneste
 implicatie uit~$\emptyset$.
@@ -225,23 +205,14 @@ implicatie uit~$\emptyset$.
 We hebben nog een functie nodig die zo'n geneste implicatie bouwt.
 De eerste invoer codeert een rij !!{sentence}s; de tweede invoer
 codeert de laatste !!{sentence}. Bij nul stappen beginnen we met die
-laatste zin. Daarna nemen we de leden van de gecodeerde rij van rechts
-naar links. Elk volgend lid zetten we links van de implicatie die al
-is opgebouwd. Daardoor
-komen de leden in de uiteindelijke formule weer in hun oorspronkelijke
-volgorde te staan:
+laatste zin. Daarna nemen we de leden van de gecodeerde rij één voor één. Elk volgend lid zetten we links van de implicatie die al is opgebouwd:
 \begin{align*}
   \fn{hCond}(s,y,0) & = y \\
-  \fn{hCond}(s,y,n+1) & = \Gn{(} \concat
-  (s)_{\len{s}\tsub(n+1)} \concat \Gn{\lif}
-  \concat \fn{hCond}(s,y,n) \concat \Gn{)}\\
+  \fn{hCond}(s,y,n+1) & = \Gn{(} \concat (s)_{n} \concat \Gn{\lif} \concat \fn{Cond}(s,y,n) \concat \Gn{)}\\
   \fn{Cond}(s,y) & = \fn{hCond}(s,y,\len{s})\\
   \intertext{Daarmee kunnen we $\Prf[\Gamma](x,y)$ volledig definiëren:}
-  \Prf[\Gamma](x,y) &\defiff \fn{Sent}(y) \land
-    \bexists{s<\fn{sequenceBound}(x,x)}{(\\
-  &\qquad (x)_{\len{x}-1} = \fn{Cond}(s,y) \land {}\\
-  &\qquad \bforall{i<\len{s}}{R_\Gamma((s)_i)} \land {}\\
-  &\qquad \fn{Deriv}(x))}.
+  \Prf[\Gamma](x,y) &\defiff \bexists{s<\fn{sequenceBound}(x,x)}{(}\\&\qquad (x)_{\len{x}-1} = \fn{Cond}(s,y) \land {}\\
+  &\qquad \bforall{i<\len{s}}{(s)_i \in \Gamma} \land {}\\&\qquad \fn{Deriv}(x)).
 \end{align*}
 Waarom hoeven we maar tot de aangegeven grens naar~$s$ te zoeken?
 Elk getal $(s)_i$ is het G\"odelgetal van een sub-!!{formula} van de

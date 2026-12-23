@@ -1,0 +1,269 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: rules-for-K
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{tab}{rul}
+
+\olsection{Regels voor \Ax{K}}
+
+De regels voor de gewone logische verbindingstekens zijn dezelfde als bij gewone
+propositionele !!{tableau}s met tekens; alleen staan er nu prefixen bij. Pas je zo'n
+regel toe op een !!{formula} met een teken $\sFmla{S}{!A}[\sigma]$, dan krijgen de
+nieuwe !!{formula}s ook het prefix~$\sigma$. Dat is ook logisch. Als bijvoorbeeld
+$!A \land !B$ waar is in (de wereld die wordt aangewezen door)~$\sigma$, dan zijn
+$!A$ en $!B$ waar in~$\sigma$ (en niet in een andere wereld). De propositionele
+regels staan bij elkaar in \olref{tab:prop-rules}.
+
+\begin{table}
+  \[\def\arraystretch{3}\begin{array}{|c|c|}
+    \hline
+    \AxiomC{\sFmla{\True}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\True}{\lnot}}
+    \UnaryInfC{\sFmla{\False}{!A}[\sigma]}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\False}{\lnot}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma]}
+    \DisplayProof
+    \\[1ex]
+    \hline
+    \AxiomC{\sFmla{\True}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\land}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\True}{!B}[\sigma]}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\land}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\False}{!B}[\sigma]$}
+    \DisplayProof
+    \\[2ex]
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lor}}
+    \UnaryInfC{$\sFmla{\True}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\True}{!B}[\sigma]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lor}}
+    \UnaryInfC{\sFmla{\False}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma]}
+    \DisplayProof
+    \\[2ex]
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lif}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma] \quad \mid
+      \quad \sFmla{\True}{!B}[\sigma]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lif}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma]}
+    \DisplayProof
+    \\[2ex]
+    \hline
+  \end{array}\]
+  \caption{!!^{tableau}regels met prefixen voor de logische verbindingstekens}
+  \ollabel{tab:prop-rules}
+\end{table}
+
+Wanneer een tak gesloten is, spreken we net zo af als bij gewone !!{tableau}s. Maar
+nu moeten niet alleen de !!{formula}s gelijk zijn, maar ook de prefixen. Een tak is
+dus gesloten als er voor een of ander prefix $\sigma$ en een of andere
+!!{formula}~$!A$ allebei deze formules op staan:
+\[
+\sFmla{\True}{!A}[\sigma] \quad\text{en}\quad \sFmla{\False}{!A}[\sigma]
+\]
+
+Voor de aannamen gelden ook dezelfde regels als bij gewone !!{tableau}s, met één
+verschil: aannamen krijgen altijd het prefix~$1$. (Het maakt niet uit welk prefix
+we nemen, zolang het maar voor alle aannamen hetzelfde is.) We zeggen dus
+bijvoorbeeld dat
+\[
+!B_1, \dots, !B_n \Proves !A
+\]
+precies als er een gesloten tableau is voor de aannamen
+\[
+\sFmla{\True}{!B_1}[1], \dots, \sFmla{\True}{!B_n}[1],
+\sFmla{\False}{!A}[1].
+\]
+
+Bij de modale operator\iftag{prvBox}{\iftag{prvDiamond}{en~$\Box$
+    en}{~$\Box$}}{}\iftag{prvDiamond}{~$\Diamond$}{} pas je de regel toe op
+!!a{formula} met prefix~$\sigma$, en krijgt de conclusie het prefix
+$\sigma.n$. Maar welke $n$ je mag nemen, hangt ervan af of het teken~$\True$
+of~$\False$ is.
+
+\iftag{prvBox}{De regel $\TRule{\True}{\Box}$ breidt een tak met
+  $\sFmla{\True}{\Box !A}[\sigma]$ uit met
+  $\sFmla{\True}{!A}[\sigma.n]$.\iftag{prvDiamond}{ Net zo:
+    d}{}}{D}\iftag{prvDiamond}{e regel $\TRule{\False}{\Diamond}$ breidt een
+  tak met $\sFmla{\False}{\Diamond !A}[\sigma]$ uit met
+  $\sFmla{\False}{!A}[\sigma.n]$.}{}
+\iftag{notprvBox,notprvDiamond}{Je mag deze regel}{Je mag deze regels} alleen
+toepassen met een prefix~$\sigma.n$ dat \emph{al} voorkomt op de tak die je
+uitbreidt. Zo'n prefix noemen we ``gebruikt'' (op de tak).
+
+\iftag{prvBox}{De regel $\TRule{\False}{\Box}$ breidt een tak met
+  $\sFmla{\False}{\Box !A}[\sigma]$ uit met
+  $\sFmla{\False}{!A}[\sigma.n]$.\iftag{prvDiamond}{ Net zo:
+    d}{}}{D}\iftag{prvDiamond}{e regel $\TRule{\True}{\Diamond}$ breidt een tak
+  met $\sFmla{\True}{\Diamond !A}[\sigma]$ uit met
+  $\sFmla{\True}{!A}[\sigma.n]$.}{}
+\iftag{notprvBox,notprvDiamond}{Maar deze regel}{Maar deze regels} mag je alleen
+toepassen met een prefix~$\sigma.n$ dat nog \emph{niet} voorkomt op de tak die je
+uitbreidt. Zulke prefixen noemen we ``nieuw'' (voor de tak).
+
+De regels staan in \olref{tab:rules-K}.
+
+\begin{table}
+  \begin{center}
+    \def\arraystretch{3}\def\fCenter{}
+    \begin{tabular}{|c|c|}
+    \hline
+    \iftag{prvBox}{
+      \AxiomC{\sFmla{\True}{\Box !A}[\sigma]}
+      \RightLabel{\TRule{\True}{\Box}}
+      \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+      \DisplayProof
+      &
+      \AxiomC{\sFmla{\False}{\Box !A}[\sigma]}
+      \RightLabel{\TRule{\False}{\Box}}
+      \UnaryInfC{\sFmla{\False}{!A}[\sigma.n]}
+      \DisplayProof\\
+      $\sigma.n$ is gebruikt & $\sigma.n$ is nieuw
+      \\[1ex]
+      \hline}{}
+    \iftag{prvDiamond}{
+      \AxiomC{\sFmla{\True}{\Diamond !A}[\sigma]}
+      \RightLabel{\TRule{\True}{\Diamond}}
+      \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+      \DisplayProof
+      &
+      \AxiomC{\sFmla{\False}{\Diamond !A}[\sigma]}
+      \RightLabel{\TRule{\False}{\Diamond}}
+      \UnaryInfC{\sFmla{\False}{!A}[\sigma.n]}
+      \DisplayProof\\
+      $\sigma.n$ is nieuw & $\sigma.n$ is gebruikt
+      \\[1ex]
+      \hline}{}
+    \end{tabular}
+  \end{center}
+  \caption{De modale regels voor \Ax{K}.}
+  \ollabel{tab:rules-K}
+\end{table}
+
+De eis dat het prefix voor
+\iftag{prvBox}{\TRule{\True}{\Box}}{\TRule{\False}{\Diamond}} gebruikt moet zijn, is
+echt nodig. Anders zou dit als een gesloten !!{tableau} tellen:
+\iftag{notprvBox,notprvDiamond}{
+  \iftag{prvBox}{
+  \begin{oltableau}
+    [\pFmla{\True}{\Box \formula{A}}{1}, just = \TAss
+      [\pFmla{\False}{\lnot\Box\lnot \formula{A}}{1}, just = \TAss
+        [\pFmla{\True}{\formula{A}}{1.1}, just = {\TRule{\True}{\Box}[1]}
+          [\pFmla{\True}{\Box\lnot\formula{A}}{1},
+            just ={\TRule{\False}{\lnot}[2]}
+            [\pFmla{\True}{\lnot\formula{A}}{1.1},
+              just = {\TRule{\True}{\Box}[4]}
+              [\pFmla{\False}{\formula{A}}{1.1},
+                  just ={\TRule{\True}{\lnot}[5]}, close]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  }{
+  \begin{oltableau}
+    [\pFmla{\True}{\lnot\Diamond\lnot \formula{A}}{1}, just = \TAss
+      [\pFmla{\False}{\Diamond\formula{A}}{1}, just = \TAss
+        [\pFmla{\False}{\formula{A}}{1.1}, just = {\TRule{\False}{\Diamond}[2]}
+          [\pFmla{\False}{\Diamond\lnot\formula{A}}{1},
+            just ={\TRule{\True}{\lnot}[1]}
+            [\pFmla{\False}{\lnot\formula{A}}{1.1},
+              just = {\TRule{\False}{\Diamond}[4]}
+              [\pFmla{\True}{\formula{A}}{1.1},
+                  just ={\TRule{\True}{\lnot}[5]}, close]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+}}{
+  \begin{oltableau}
+    [\pFmla{\True}{\Box \formula{A}}{1}, just = \TAss
+      [\pFmla{\False}{\Diamond \formula{A}}{1}, just = \TAss
+        [\pFmla{\True}{\formula{A}}{1.1}, just = {\TRule{\True}{\Box}[1]}
+          [\pFmla{\False}{\formula{A}}{1.1},
+            just = {\TRule{\False}{\Diamond}[2]}, close]
+        ]
+      ]
+    ]
+\end{oltableau}}
+
+Maar $\Box \formula{A} \Entails/ \Diamond \formula{A}$, dus dan zou ons
+bewijssysteem niet correct zijn. Ook geldt $\Diamond \formula{A} \Entails/ \Box
+\formula{A}$. Maar zonder de eis dat het prefix voor
+\iftag{prvBox}{\TRule{\False}{\Box}}{\TRule{\True}{\Diamond}} nieuw moet zijn, zou
+dit een gesloten tableau zijn: \iftag{notprvBox,notprvDiamond}{
+  \iftag{prvBox}{
+  \begin{oltableau}
+    [\pFmla{\True}{\lnot\Box\lnot \formula{A}}{1}, just = \TAss
+      [\pFmla{\False}{\Box \formula{A}}{1}, just = \TAss
+        [\pFmla{\False}{\formula{A}}{1.1}, just = {\TRule{\True}{\Box}[2]}
+          [\pFmla{\False}{\Box\lnot\formula{A}}{1},
+            just ={\TRule{\True}{\lnot}[1]}
+            [\pFmla{\False}{\lnot\formula{A}}{1.1},
+              just = {\TRule{\False}{\Box}[4]}
+              [\pFmla{\True}{\formula{A}}{1.1},
+                  just ={\TRule{\False}{\lnot}[5]}, close]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  }{
+  \begin{oltableau}
+    [\pFmla{\True}{\Diamond \formula{A}}{1}, just = \TAss
+      [\pFmla{\False}{\lnot\Diamond\lnot\formula{A}}{1}, just = \TAss
+        [\pFmla{\True}{\formula{A}}{1.1}, just = {\TRule{\True}{\Diamond}[1]}
+          [\pFmla{\True}{\Diamond\lnot\formula{A}}{1},
+            just ={\TRule{\False}{\lnot}[2]}
+            [\pFmla{\True}{\lnot\formula{A}}{1.1},
+              just = {\TRule{\True}{\Diamond}[4]}
+              [\pFmla{\False}{\formula{A}}{1.1},
+                  just ={\TRule{\True}{\lnot}[5]}, close]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+}}{
+  \begin{oltableau}
+    [\pFmla{\True}{\Diamond \formula{A}}{1}, just = \TAss,name=one
+      [\pFmla{\False}{\Box \formula{A}}{1}, just = \TAss, name=two
+        [\pFmla{\True}{\formula{A}}{1.1}, just = {\TRule{\True}{\Diamond}[1]}
+          [\pFmla{\False}{\formula{A}}{1.1},
+            just = {\TRule{\False}{\Box}[2]}, close]
+        ]
+      ]
+    ]
+  \end{oltableau}}
+
+\end{document}

@@ -1,0 +1,208 @@
+% Part: intuitionistic-logic
+% Chapter: tableaux
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{int}{tab}{sou}
+
+\olsection{Correctheid van intuïtionistische \usetoken{p}{tableau}}
+
+\begin{explain}
+  Om te laten zien dat intuïtionistische !!{tableau}s correct zijn, moeten we
+  het volgende laten zien. Als er een gesloten !!{tableau} is voor
+  \[
+  \sFmla{\True}{!B_1}[1], \dots, \sFmla{\True}{!B_n}[1], \sFmla{\False}{!A}[1]
+  \]
+  dan $!B_1, \dots, !B_n \Entails !A$. Het is makkelijker om de contrapositie
+  te bewijzen: als er een model~$\mModel{M}$ is met een wereld~$w$ waarvoor
+  $\mSat{M}{!B_i}[w]$ voor alle $i=1$, \dots,~$n$, maar $\mSat/{M}{!A}[w]$, dan
+  kan geen enkel !!{tableau} ervoor sluiten. Zo'n tegenmodel laat zien dat de
+  aannamen waarmee het !!{tableau} begint, vervulbaar zijn. In het bewijs laten
+  we zien: zijn alle !!{formula}s met prefix op een tak van !!a{tableau} samen
+  vervulbaar, en pas je een regel toe, dan is minstens één van de takken die je
+  krijgt ook vervulbaar. Gesloten takken zijn onvervulbaar. Dus moet elk
+  !!{tableau} voor een vervulbare verzameling !!{formula}s met prefix minstens
+  één open tak hebben.
+
+  Om dit plan in het modale geval uit te voeren, moeten we onze definitie van
+  ``vervulbaar'' uitbreiden naar relationele modellen en prefixen. Als we dat
+  hebben gedaan, wijst het bewijs zich vanzelf.
+\end{explain}
+
+\begin{defn}
+  Neem een verzameling prefixen $P$, dus $P \subseteq (\PosInt)^*
+  \setminus \{\emptyseq\}$, en een model $\mModel{M}$. Een
+  functie~$f\colon P \to W$ is een \emph{interpretatie van}~$P$
+  in~$\mModel{M}$ als voor alle $\sigma$ en $\sigma.n$ die allebei in~$P$
+  zitten, geldt dat $Rf(\sigma)f(\sigma.n)$.
+
+  Is er een interpretatie van de prefixen in~$P$ gegeven, dan kunnen we
+  definiëren:
+  \begin{enumerate}
+  \item Het model $\mModel{M}$ maakt $\sFmla{\True}{!A}[\sigma]$ waar precies als
+    $\mSat{M}{!A}[f(\sigma)]$.
+  \item Het model $\mModel{M}$ maakt $\sFmla{\False}{!A}[\sigma]$ waar precies als
+    $\mSat/{M}{!A}[f(\sigma)]$.
+  \end{enumerate}
+\end{defn}
+
+De relatie $R$ is reflexief en transitief, en $\sigma.{*}$ staat voor $\sigma$,
+$\sigma.n_1$, $\sigma.n_1.n_2$, \dots{} Daarom geldt ook
+$Rf(\sigma)f(\sigma.{*})$.
+
+\begin{defn}
+  Neem een verzameling $\Gamma$ van !!{formula}s met prefix. Laat $P(\Gamma)$
+  de verzameling prefixen zijn die erin voorkomen. Stel dat $f$ een
+  interpretatie van~$P(\Gamma)$ in het model $\mModel{M}$ is. We zeggen dat
+  $\mModel{M}$ de verzameling $\Gamma$ waar maakt bij~$f$,
+  $\mSat{M}{\Gamma}[f]$, als $\mModel{M}$ elke !!{formula} met prefix
+  in~$\Gamma$ waar maakt bij~$f$. De verzameling $\Gamma$ is \emph{vervulbaar}
+  precies als er een model~$\mModel{M}$ en een interpretatie~$f$ van
+  $P(\Gamma)$ zijn waarvoor $\mSat{M}{\Gamma}[f]$.
+\end{defn}
+
+\begin{prop}
+  Als $\Gamma$ voor een of andere !!{formula}~$!A$ en een of ander
+  prefix~$\sigma$ zowel $\sFmla{\True}{!A}[\sigma]$ als
+  $\sFmla{\False}{!A}[\sigma.{*}]$ bevat, of als $\Gamma$ de formule
+  $\sFmla{\True}{\lfalse}[\sigma]$ bevat, dan is $\Gamma$ onvervulbaar.
+\end{prop}
+
+\begin{proof}
+  Er geldt altijd $\mSat/{M}{\lfalse}[f(\sigma)]$. Daarom is een $\Gamma$ die
+  $\sFmla{\True}{\lfalse}$ bevat, onvervulbaar.
+
+  Er kunnen ook geen model~$\mModel{M}$ en interpretatie~$f$ van $P(\Gamma)$
+  zijn die de twee formules uit het eerste geval allebei waar maken. Want stel
+  dat $\mSat{M}{!A}[f(\sigma)]$. Omdat $Rf(\sigma)(\sigma.{*})$, geldt volgens
+  \olref[sem][rel]{prop:true-monotonic} dan $\mSat{M}{!A}[f(\sigma)]$. Dus kan
+  niet tegelijk $\mSat{M}{!A}[f(\sigma)]$ en $\mSat/{M}{!A}[f(\sigma.{*})]$
+  gelden.
+\end{proof}
+
+\begin{thm}[Correctheid]
+  \ollabel{thm:tableau-soundness}
+  Als $\Gamma$ een gesloten !!{tableau} heeft, is $\Gamma$ onvervulbaar.
+\end{thm}
+
+\begin{proof}
+We noemen een tak van !!a{tableau} vervulbaar precies als de verzameling
+!!{formula}s met teken op die tak vervulbaar is. En we noemen !!a{tableau}
+vervulbaar als het minstens één vervulbare tak heeft.
+
+We laten het volgende zien: breid je een vervulbaar !!{tableau} met een van de
+afleidingsregels uit, dan krijg je altijd weer een vervulbaar !!{tableau}.
+Daarmee is de stelling bewezen. Want elk gesloten !!{tableau} ontstaat door
+afleidingsregels toe te passen op het !!{tableau} dat alleen uit aannamen
+uit~$\Gamma$ bestaat. Als $\Gamma$ vervulbaar was, zou dus elk !!{tableau}
+ervoor vervulbaar zijn. Maar een gesloten !!{tableau} is natuurlijk niet
+vervulbaar, want al zijn takken zijn gesloten, en gesloten takken zijn
+onvervulbaar.
+
+Neem een vervulbaar !!{tableau}, dus !!a{tableau} met minstens één vervulbare
+tak. Een afleidingsregel voegt !!{formula}s met teken aan een tak toe, of splitst
+een tak in tweeën. Heeft het !!{tableau} een vervulbare tak die door deze regel
+niet wordt uitgebreid, dan blijft dat een vervulbare tak in het uitgebreide
+!!{tableau}, en is het uitgebreide tableau dus vervulbaar. We hoeven daarom
+alleen te kijken naar het geval waarin je een regel toepast op een vervulbare
+tak.
+
+Laat $\Gamma$ de verzameling !!{formula}s met teken op die tak zijn, en laat
+$\sFmla{S}{!A}[\sigma] \in \Gamma$ de !!{formula} met teken zijn waarop je de
+regel toepast. Splitst de regel de tak niet, dan moeten we laten zien dat de
+uitgebreide tak, dus $\Gamma$ samen met de conclusies van de regel, nog steeds
+vervulbaar is. Splitst de regel de tak wel, dan moeten we laten zien dat
+minstens één van de twee nieuwe takken vervulbaar is.
+\begin{enumerate}
+\item De tak is uitgebreid door $\TRule{\True}{\lnot}$ toe te passen op
+  $\sFmla{\True}{\lnot !B}[\sigma] \in \Gamma$. Op de uitgebreide tak staan dan
+  de !!{formula}s met teken $\Gamma \cup
+  \{\sFmla{\False}{!B}[\sigma.{*}]\}$. Stel dat $\mSat{M}{\Gamma}[f]$. Dan
+  geldt in het bijzonder $\mSat{M}{\lnot !B}[f(\sigma)]$. Dus geldt
+  $\mSat/{M}{!B}[w]$ voor elke $w$ met $Rf(\sigma)w$, en daar hoort
+  $f(\sigma.{*})$ ook bij. Dus maakt $\mModel{M}$ de formule
+  $\sFmla{\False}{!B}[\sigma.{*}]$ waar bij~$f$.
+\item De tak is uitgebreid door $\TRule{\False}{\lnot}$ toe te passen op
+  $\sFmla{\False}{\lnot !B}[\sigma] \in \Gamma$: opgave.
+\item De tak is uitgebreid door $\TRule{\True}{\land}$ toe te passen op
+  $\sFmla{\True}{!B \land !C}[\sigma] \in \Gamma$. Daardoor komen er twee nieuwe
+  !!{formula}s met teken op de tak: $\sFmla{\True}{!B}[\sigma]$ en
+  $\sFmla{\True}{!C}[\sigma]$. Stel dat $\mSat{M}{\Gamma}[f]$, dus in het
+  bijzonder $\mSat{M}{!B \land !C}[f(\sigma)]$. Dan
+  $\mSat{M}{!B}[f(\sigma)]$ en $\mSat{M}{!C}[f(\sigma)]$. Dat betekent dat
+  $\mModel{M}$ zowel $\sFmla{\True}{!B}[\sigma]$ als
+  $\sFmla{\True}{!C}[\sigma]$ waar maakt bij~$f$.
+\item De tak is uitgebreid door $\TRule{\False}{\lor}$ toe te passen op
+  $\sFmla{\False}{!B \lor !C} \in \Gamma$: opgave.
+\item De tak is uitgebreid door $\TRule{\False}{\lif}$ toe te passen op
+  $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$. Daardoor komen er twee
+  nieuwe !!{formula}s met teken op de tak: $\sFmla{\True}{!B}[\sigma.n]$ en
+  $\sFmla{\False}{!C}[\sigma.n]$. Daarbij is $\sigma.n$ een prefix dat nieuw is
+  op de tak, dus $\sigma.n \notin P(\Gamma)$.
+
+  Omdat $\Gamma$ vervulbaar is, zijn er een model~$\mModel{M}$ en een
+  interpretatie~$f$ van $P(\Gamma)$ met $\mSat{M}{\Gamma}[f]$, dus in het
+  bijzonder $\mSat/{M}{!B \lif !C}[f(\sigma)]$. We moeten laten zien dat
+  $\Gamma \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$ vervulbaar is. Daarvoor
+  definiëren we als volgt een interpretatie van $P(\Gamma) \cup \{\sigma.n\}$.
+
+  Omdat $\mSat/{M}{!B \lif !C}[f(\sigma)]$, is er een $w \in W$ met
+  $Rf(\sigma)w$ waarvoor $\mSat{M}{!B}[w]$ en $\mSat/{M}{!C}[w]$. Neem voor
+  $f'$ dezelfde functie als $f$, behalve dat $f'(\sigma.n) = w$. Omdat
+  $f'(\sigma) = f(\sigma)$ en $Rf(\sigma)w$, geldt $Rf'(\sigma)f'(\sigma.n)$.
+  Dus is $f'$ een interpretatie van $P(\Gamma) \cup \{\sigma.n\}$. Natuurlijk
+  geldt $\mSat{M}{!B}[f'(\sigma.n)]$ en $\mSat/{M}{!C}[f'(\sigma.n)]$. En omdat
+  $f(\sigma') = f'(\sigma')$ voor alle prefixen $\sigma' \in P(\Gamma)$, geldt
+  $\mSat{M}{\Gamma}[f']$. Dus maakt $\mModel{M}, f'$ de verzameling $\Gamma
+  \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$ waar.
+\end{enumerate}
+Nu bekijken we de mogelijke afleidingsstappen met twee premissen.
+\begin{enumerate}
+\item De tak is uitgebreid door $\TRule{\False}{\land}$ toe te passen op
+  $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$. Daardoor ontstaan twee
+  takken. De linkertak gaat verder met $\sFmla{\False}{!B}[\sigma]$, de
+  rechtertak met $\sFmla{\False}{!C}[\sigma]$. Stel dat $\mSat{M}{\Gamma}[f]$,
+  dus in het bijzonder $\mSat/{M}{!B \land !C}[f(\sigma)]$. Dan
+  $\mSat/{M}{!B}[f(\sigma)]$ of $\mSat/{M}{!C}[f(\sigma)]$. In het eerste geval
+  maakt $\mModel{M}, f$ de formule $\sFmla{\False}{!B}[\sigma]$ waar, en is de
+  linkertak dus vervulbaar. In het tweede geval maakt $\mModel{M}, f$ de formule
+  $\sFmla{\False}{!C}[\sigma]$ waar, en is de rechtertak dus vervulbaar.
+\item De tak is uitgebreid door $\TRule{\True}{\lor}$ toe te passen op
+    $\sFmla{\True}{!B \lor !C}[\sigma] \in \Gamma$: opgave.
+\item De tak is uitgebreid door $\TRule{\True}{\lif}$ toe te passen op
+    $\sFmla{\True}{!B \lif !C}[\sigma] \in \Gamma$: opgave.
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+Maak het bewijs van \olref[int][tab][sou]{thm:tableau-soundness} af.
+\end{prob}
+
+\begin{cor}
+\ollabel{cor:entailment-soundness}
+Als $\Gamma \Proves !A$, dan $\Gamma \Entails !A$.
+\end{cor}
+
+\begin{proof}
+  Als $\Gamma \Proves !A$, dan zijn er $!B_1$, \dots, $!B_n \in \Gamma$ waarvoor
+  $\Delta = \{\sFmla{\False}{!A}[1], \sFmla{\True}{!B_1}[1],
+  \dots, \sFmla{\True}{!B_n}[1]\}$ een gesloten !!{tableau} heeft. We willen
+  laten zien dat $\Gamma \Entails !A$. Stel dat het niet zo is. Dan zijn er een
+  model~$\mModel{M}$ en een wereld~$w$ waarvoor $\mSat{M}{!B_i}[w]$ voor $i=1$,
+  \dots,~$n$,
+  maar $\mSat/{M}{!A}[w]$. Neem $f(1) = w$. Dan is $f$ een interpretatie
+  van~$P(\Delta)$ in~$\mModel{M}$, en $\mModel{M}$ maakt~$\Delta$ waar
+  bij~$f$. Maar volgens \olref{thm:tableau-soundness} is $\Delta$
+  onvervulbaar, want er is een gesloten !!{tableau} voor. Dat is een
+  tegenspraak. Dus moet toch $\Gamma \Proves !A$ gelden.
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+Als $\Proves !A$, dan is $!A$ waar in alle modellen.
+\end{cor}
+
+\end{document}

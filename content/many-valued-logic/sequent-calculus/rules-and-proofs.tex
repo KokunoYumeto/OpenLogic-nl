@@ -1,0 +1,72 @@
+% Part: many-valued-logic
+% Chapter: sequent-calculus
+% Section: rules-and-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{mvl}{seq}{rul}
+
+\olsection{Regels en \usetoken{p}{derivation}}
+
+Hierna staan $\Gamma, \Delta, \Pi, \Lambda$ voor eindige rijen
+!!{sentence}s.
+
+\begin{defn}[Sequent]
+Een \emph{$n$-zijdige sequent} is een uitdrukking van de vorm
+\[
+\Gamma_1 \nSequent \dots \nSequent \Gamma_n
+\]
+waarin elke $\Gamma_1$ een eindige (misschien lege) rij !!{sentence}s van de
+taal~$\Lang L$ is.
+\end{defn}
+
+\begin{defn}[Beginsequent]
+Een \emph{$n$-zijdige beginsequent} is een $n$-zijdige sequent van de
+vorm $!A \nSequent \dots \nSequent !A$, voor welke !!{sentence} $!A$ van de taal je
+ook neemt.
+
+Heeft de taal een $0$-plaatsig verbindingsteken~$\star$, dus een propositionele
+constante, dan is ook de sequent $\dots \nSequent
+\star \nSequent \dots$ een beginsequent. Daarin staat $\star$ op de positie van de
+waarheidswaarde die bij~$\tf{\star} \in V$ hoort, en zijn de andere posities leeg.
+\end{defn}
+
+Voor elk verbindingsteken van een $n$-waardige logica~$\Log{L}$ is er een logische
+regel voor elke waarheidswaarde die dat verbindingsteken in~$\Log{L}$ kan
+opleveren. !!^{derivation}s in een $n$-zijdige sequentencalculus voor~$\Log{L}$
+zijn bomen van sequenten. Bovenaan staan beginsequenten. Als een sequent onder een of
+meer andere sequenten staat, moet hij daaruit correct volgen met een afleidingsregel
+voor de verbindingstekens van~$\Log{L}$.
+
+\begin{defn}[Stellingen]
+!!^a{sentence}~$!A$ is een \emph{stelling} van een $n$-waardige
+logica~$\Log{L}$ als er !!a{derivation} is van de $n$-zijdige sequent met $!A$ op elke
+positie die bij een aangewezen waarheidswaarde van~$\Log{L}$ hoort. We schrijven
+$\Proves[\Log{L}] !A$ als $!A$ een stelling is, en $\Proves/[\Log{L}] !A$ als dat
+niet zo is.
+\end{defn}
+
+\begin{defn}[!!^{derivability}]
+!!^a{sentence}~$!A$ is in een $n$-waardige logica~$\Log{L}$ \emph{!!{derivable}
+uit} een verzameling !!{sentence}s~$\Gamma$, $\Gamma
+\Proves[\Log{L}] !A$, precies als het volgende geldt: er is een eindige
+deelverzameling~$\Gamma_0 \subseteq \Gamma$ en een rij $\Gamma_0'$ die uit de
+!!{sentence}s in~$\Gamma_0$ bestaat, waarvoor deze sequent !!a{derivation} heeft:
+\[ \Lambda_1 \nSequent \dots \nSequent \Lambda_n \]
+Daarin is $\Lambda_i$ gelijk aan $!A$ als positie $i$ bij een aangewezen
+waarheidswaarde hoort, en anders aan $\Gamma_0'$. Is $!A$ niet !!{derivable} uit
+$\Gamma$, dan schrijven we $\Gamma \Proves/ !A$.
+\end{defn}
+
+De $3$-waardige logica van \L ukasiewicz heeft bijvoorbeeld een $3$-zijdige
+sequentencalculus. In een $3$-zijdige sequent $\Gamma \nSequent \Pi \nSequent
+\Delta$ hoort $\Gamma$ bij~$\False$, $\Delta$ bij~$\True$ en
+$\Pi$ bij~$\Undef$. De axioma's zijn $!A \nSequent !A \nSequent !A$. Omdat
+alleen $\True$ is aangewezen, geldt $\Gamma \Proves[\LogLuk[3]] !A$ precies als de
+sequent $\Gamma \nSequent \Gamma \nSequent !A$ !!a{derivation} heeft.
+(Als $\Undef$ ook was aangewezen, zouden we !!a{derivation} nodig hebben van
+$\Gamma \nSequent !A \nSequent !A$.)
+
+\end{document}

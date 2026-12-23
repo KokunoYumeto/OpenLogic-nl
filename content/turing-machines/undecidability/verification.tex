@@ -46,8 +46,7 @@ $!T(M, w) \Entails !E(M, w)$. De zin $!E(M, w)$ is dus waar in iedere
 !!{structure}~$\Struct{M}$ waarin $!T(M, w)$ waar is. Het domein is
 $\Nat$. De betekenis van elk predicaat $\Obj Q_q$ en~$\Obj S_\sigma$
 lezen we af uit de opeenvolgende momentopnamen van $M$ bij invoer~$w$.
-Zo geldt $\Sat{M}{\Obj Q_q(\num{m}, \num{n})}$ precies als $M$ bij
-invoer~$w$ na $n$ stappen in toestand~$q$ verkeert en vakje~$m$ leest.
+Zo geldt $\Sat{M}{\Obj Q_q(\num{m}, \num{n})}$ precies als $T$ bij invoer~$w$ na $n$ stappen in toestand~$q$ verkeert en vakje~$m$ leest.
 Uit de aanname hebben we $!T(M, w) \Entails !E(M, w)$. Door de manier
 waarop we de structuur hebben gemaakt, geldt $\Sat{M}{!T(M, w)}$.
 Daarom geldt $\Sat{M}{!E(M, w)}$. De uitspraak $\Sat{M}{!E(M, w)}$
@@ -93,22 +92,18 @@ $!E(M, w)$ als logisch gevolg:
 \lexists[x][\lexists[y][(\bigvee_{\tuple{q, \sigma} \in
       X}(\Obj Q_q(x, y) \land \Obj S_\sigma(x, y)))]]
 \]
-want $\Obj Q_{q}(\num{m}, \num{n}) \land \Obj S_{\sigma}(\num{m},
-\num{n}) \Entails \bigvee_{\tuple{q, \sigma} \in X} (\Obj Q_q(\num{m},
-\num{n}) \land \Obj S_{\sigma}(\num{m}, \num{n}))$, omdat
-$\tuple{q,\sigma} \in X$.
+want $\Obj Q_{q'}(\num{m}, \num{n}) \land S_{\sigma'}(\num{m}, \num{n}) \Entails \bigvee_{\tuple{q, \sigma} \in X} (\Obj Q_q(\num{m},
+\num{n}) \land \Obj S_{\sigma}(\num{m}, \num{n}))$, omdat $\tuple{q',\sigma'} \in X$.
 \end{proof}
 
 \begin{explain}
 Als $M$ bij invoer~$w$ stopt, is er dus een~$n$ waarvoor $!C(M, w, n)
-\Entails !E(M,w)$. Neem nu een tijdstip~$n$ dat de berekening bereikt.
-We bewijzen dat $!T(M, w) \Entails !C(M, w, n)$.
+\Entails !E(M,w)$. We bewijzen nu voor ieder tijdstip~$n$ dat $!T(M, w) \Entails !C(M, w, n)$.
 \end{explain}
 
 \begin{lem}
 \ollabel{lem:config}
-Neem een getal~$n$. Als $M$ de eerste $n$ stappen uitvoert en dus niet
-al eerder stopt, dan $!T(M, w) \Entails !C(M, w, n)$.
+Neem een getal~$n$. Als $M$ na $n$ stappen niet is gestopt, dan $!T(M, w) \Entails !C(M, w, n)$.
 \end{lem}
 
 \begin{proof}
@@ -120,7 +115,7 @@ $!T(M,w) \Entails !C(M, w, n)$. We moeten de volgende momentopname
 afleiden. Zolang $!C(M, w, n)$ geen stopconfiguratie beschrijft, willen
 we dus $!T(M, w) \Entails !C(M, w, n+1)$ bewijzen.
 
-Neem $n \ge 0$ en kijk naar de situatie na $n$ stappen. De machine $M$
+Neem $n > 0$ en kijk naar de situatie na $n$ stappen. De machine $M$
 is gestart op~$w$ en staat nu in toestand~$q$; haar kop leest vakje~$m$.
 Omdat $M$ na~$n$ stappen niet stopt, bevat het programma van~$M$ een
 instructie van precies een van de volgende drie vormen:
@@ -208,10 +203,7 @@ een opgave.
 & \lforall[x][\lforall[y][((\Obj Q_{q}(x', y) \land \Obj
     S_{\sigma}(x', y)) \lif {}]]\\
 & \qquad (\Obj Q_{q'}(x, y') \land \Obj
-  S_{\sigma'}(x', y') \land !A(x', y))) \land {}\\
-& \lforall[y][((\Obj Q_{q}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
-    y)) \lif {}]\\
-& \qquad (\Obj Q_{q'}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
+  S_{\sigma'}(x', y') \land !A(x, y))) \land {}\\& \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0}, y)) \lif {}]\\& \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
   \land !A(\num{0}, y)))
 \intertext{Dit hele schema staat als conjunct in $!T(M,w)$. Als $m>0$,
   zetten we $l = m - 1$. Dan is $m = l+1$. Uit de eerste conjunct van
@@ -219,11 +211,10 @@ een opgave.
 & (\Obj Q_{q}(\num{l}', \num{n}) \land \Obj S_{\sigma}(\num{l}', \num{n}))
 \lif {} \\
 & \qquad (\Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{l}',
-\num{n}') \land !A(\num{l}', \num{n}))
+\num{n}') \land !A(\num{l}, \num{n}))
 \intertext{Als $m=0$, zetten we $l=m=0$. Uit de tweede conjunct volgt
   dan de volgende !!{sentence}:}
-& ((\Obj Q_{q}(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\
-& \qquad   (\Obj Q_{q'}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
+& ((\Obj Q_{q_i}(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\& \qquad (\Obj Q_{q_j}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
 !A(\num{0}, \num{n}))) 
 \intertext{In beide gevallen volgt}
 &  \Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{m},
@@ -239,8 +230,7 @@ op dezelfde manier als daarnet. In het eerste geval geldt $\num{l}'
 
 \item Het geval~\olref{stay} is een opgave.
 \end{enumerate}
-We hebben dus voor iedere~$n$ die de machine bereikt voordat of wanneer
-zij stopt, bewezen dat $!T(M, w) \Entails !C(M, w, n)$.
+We hebben dus voor iedere~$n$ bewezen dat $!T(M, w) \Entails !C(M, w, n)$.
 \end{proof}
 
 \begin{prob}
@@ -250,7 +240,7 @@ Werk geval~\olref[tur][und][ver]{stay} uit het bewijs van
 
 \begin{prob}
 Leid $\Obj S_{\sigma_i}(\num{i}, \num{n}')$ af uit
-$\Obj S_{\sigma_i}(\num{i}, \num{n})$ en $!A(\num{m}, \num{n})$. Neem
+$\Obj S_{\sigma_i}(\num{i}, \num{n})$ en $!A(m, n)$. Neem
 daarbij aan dat $i \neq m$, dus dat $i < m$ of $m < i$.
 \end{prob}
 
@@ -270,8 +260,7 @@ Als $M$ bij invoer~$w$ stopt, dan is $!T(M, w) \lif
 \end{lem}
 
 \begin{proof}
-Volgens \olref{lem:config} geldt op elk tijdstip~$n$ dat de machine
-bereikt voordat of wanneer zij stopt: de beschrijving~$!C(M, w, n)$ van
+Volgens \olref{lem:config} geldt op elk tijdstip~$n$: de beschrijving~$!C(M, w, n)$ van
 de configuratie van $M$ op tijdstip~$n$ volgt uit~$!T(M, w)$. Stel
 dat $M$ na $k$ stappen stopt. Haar kop leest dan een vakje~$m$ voor
 zekere~$m \in \Nat$. De zin $!C(M, w, k)$ beschrijft dus een

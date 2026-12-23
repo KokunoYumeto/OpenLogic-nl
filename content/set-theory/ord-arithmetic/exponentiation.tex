@@ -1,0 +1,58 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{sth}{ord-arithmetic}{expo}
+\olsection{Machten van ordinaalgetallen}
+
+Dan het machtsverheffen van ordinaalgetallen. Helaas is daar geen \emph{mooie}
+synthetische definitie voor.
+
+Jawel, er \emph{zijn} expliciete synthetische definities. Hier is er een. Neem
+voor $\text{finfun}(\alpha,\beta)$ de verzameling van alle functies $f \colon
+\alpha \to \beta$ waarvoor $\Setabs{\gamma \in \alpha}{f(\gamma) \neq 0}$
+gelijkmachtig is met een of ander natuurlijk getal. Definieer op
+$\text{finfun}(\alpha,\beta)$ een welordening met: $f \sqsubset g$ precies als
+$f \neq g$ en $f(\gamma_0) < g(\gamma_0)$, waarbij $\gamma_0 =
+\text{max}\Setabs{\gamma \in \alpha}{f(\gamma) \neq g(\gamma)}$. Dan kunnen we
+$\ordexpo{\alpha}{\beta}$ definiëren als $\ordtype{\text{finfun}(\alpha,
+\beta), \sqsubset}$. Potter gebruikt deze expliciete definitie, en legt er
+meteen bij uit:
+\begin{quote}
+	Dat we voor deze ordening kiezen, komt alleen maar doordat we een definitie
+	van machtsverheffen voor ordinaalgetallen willen die aan de juiste
+	recursieve voorwaarde voldoet\ldots, en je kunt je er veel moeilijker iets
+	bij voorstellen dan bij de geordende som of het geordende product.
+	\citep[p.~199]{Potter2004}
+\end{quote}
+Precies. Optellen legden we uit als ``een kopie van $\alpha$ met daarachter een
+kopie van $\beta$'', en vermenigvuldigen als ``een $\beta$-rij van kopieën van
+$\alpha$''. Maar over $\text{finfun}(\alpha, \gamma)$ hebben we niets
+kernachtigs te zeggen. Daarom definiëren we het machtsverheffen van
+ordinaalgetallen gewoon \emph{met} transfiniete recursie, en wel zo:
+
+\begin{defn}\ollabel{ordexporecursion}
+\begin{align*}
+	\ordexpo{\alpha}{0} &= 1\\
+	\ordexpo{\alpha}{\beta\ordplus 1} &=\ordexpo{\alpha}{\beta} \ordtimes \alpha\\
+	\ordexpo{\alpha}{\beta} &= \bigcup_{\delta < \beta}\ordexpo{\alpha}{\delta}& & \text{als $\beta$ een limietordinaalgetal is}
+\end{align*}
+\end{defn}
+
+Als we hier \emph{als} verzamelingentheoretici aan het werk waren, zouden we misschien een paar
+eigenschappen van deze machten willen onderzoeken. Maar wij hebben er niet veel
+aan toe te voegen, behalve het weinig verrassende feit dat machtsverheffen van
+ordinaalgetallen niet commutatief is. Zo is $\ordexpo{2}{\omega} =
+\bigcup_{\delta < \omega}\ordexpo{2}{\delta} = \omega$, maar
+$\ordexpo{\omega}{2} = \omega \ordtimes \omega$. Maar ja, we moesten ook niet
+\emph{verwachten} dat machtsverheffen commutatief was, want dat is het bij
+natuurlijke getallen ook niet: $\ordexpo{2}{3} = 8 < 9 = \ordexpo{3}{2}$.
+
+\begin{prob}
+Bewijs met transfiniete inductie: als we $\ordexpo{\alpha}{\beta} =
+\ordtype{\text{finfun}(\alpha, \beta), \sqsubset}$ nemen, dan krijgen we de
+recursievergelijkingen van
+\olref[sth][ord-arithmetic][expo]{ordexporecursion}.
+\end{prob}
+
+\end{document}

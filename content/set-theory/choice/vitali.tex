@@ -1,0 +1,192 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{sth}{choice}{vitali}
+\olsection{Bijlage: de paradox van Vitali}
+
+Of de constructie van Banach-Tarski aanvaardbaar is of niet, daar krijg je pas echt een gevoel voor als je naar het \emph{bewijs}
+kijkt. Helaas hebben we daar veel meer algebra voor nodig dan we hier kunnen geven. Maar we kunnen wel een paar korte
+opmerkingen maken die wat licht werpen op het bewijs van Banach-Tarski.\footnote{Een veel uitgebreidere behandeling vind je bij
+\cite{Weston2003} of \cite{Wagon2016}.} Daarvoor kijken we naar het volgende resultaat:
+
+\begin{thm}[De paradox van Vitali (in $\ZFC$)]\ollabel{vitaliparadox}
+Elke cirkel kun je opdelen in aftelbaar veel stukken die je (door te draaien en te verschuiven) weer in elkaar kunt zetten tot
+twee kopieën van die cirkel.
+\end{thm}
+
+De paradox van Vitali is veel makkelijker te bewijzen dan de Banach-Tarski-paradox. We noemen hem de ``paradox van Vitali'' omdat
+hij volgt uit de constructie die Vitali in \citeyear{Vitali1905} gaf van een verzameling die niet meetbaar is. Maar wat de
+verzamelingenleer betreft, lijken de bewijzen van de paradox van Vitali en de Banach-Tarski-paradox heel erg op elkaar. Het
+wezenlijke verschil is alleen dat het bij Banach-Tarski om een \emph{eindige} opdeling gaat, en bij de paradox van Vitali om een
+\emph{aftelbaar oneindige}. Zoals \citet{Weston2003} het zegt: de paradox van Vitali ``is zeker lang niet zo opvallend als de
+Banach-Tarski-paradox, maar laat wel zien dat meetkundige paradoxen zelfs in `simpele' situaties kunnen opduiken.''
+
+De paradox van Vitali gaat over een figuur in twee dimensies, een cirkel. We werken dus in het vlak, $\Real^2$. Neem voor
+$\rotationsgroup$ de verzameling van de draaiingen (met de klok mee) van punten rond de oorsprong over een \emph{rationaal} aantal
+radialen in $[0,2\pi)$. Hier zijn een paar algebraïsche feiten over $\rotationsgroup$ (als je niet begrijpt wat het resultaat
+zegt, dan maakt het bewijs dat wel duidelijk):
+
+\begin{lem}\ollabel{rotationsgroupabelian}
+Met samenstelling van functies als bewerking is $\rotationsgroup$ een abelse {groep}.
+\end{lem}
+
+\begin{proof}
+Schrijf $0_{\rotationsgroup}$ voor de draaiing over $0$ radialen. Die is een neutraal element van $\rotationsgroup$: hij verandert
+niets. Want $\comp{0_{\rotationsgroup}}{\rho} = \comp{\rho}{0_{\rotationsgroup}} = \rho$ voor elke $\rho \in \rotationsgroup$.
+
+Elk element heeft een inverse, die de draaiing ongedaan maakt. Als $\rho \in \rotationsgroup$ over $r$ radialen draait, dan draait
+$\rho^{-1} \in \rotationsgroup$ over $2\pi - r$ radialen, zodat $\rho \circ \rho^{-1} = 0_\rotationsgroup$.
+
+Samenstellen is associatief: $\comp{\rho}{(\comp{\sigma}{\tau})} = \comp{(\comp{\rho}{\sigma})}{\tau}$ voor alle $\rho, \sigma,
+\tau \in \rotationsgroup$
+
+Samenstellen is commutatief: $\comp{\rho}{\sigma} = \comp{\sigma}{\rho}$ voor alle $\rho, \sigma \in \rotationsgroup$.
+\end{proof}
+
+We kunnen onze groep $\rotationsgroup$ zelfs in tweeën splitsen, en dan uit elk van de twee helften de hele groep weer terughalen:
+
+\begin{lem}\ollabel{disjointgroup}
+Je kunt $\rotationsgroup$ verdelen in twee disjuncte verzamelingen, $\rotationsgroup_{1}$ en $\rotationsgroup_{2}$, die allebei een basis voor
+$\rotationsgroup$ zijn: uit elk van de twee kun je de hele groep terughalen.
+\end{lem}
+
+\begin{proof}
+Neem voor $\rotationsgroup_{1}$ de draaiingen over een rationaal aantal radialen in $[0, \pi)$, en neem $\rotationsgroup_{2} =
+\rotationsgroup \setminus \rotationsgroup_1$. Met elementaire algebra krijg je $\Setabs{\comp{\rho}{\rho}}{\rho \in
+\rotationsgroup_1} = \rotationsgroup$. Voor $\rotationsgroup_2$ kun je iets dergelijks laten zien.
+\end{proof}
+
+Met dit feit over groepen gaan we \olref{vitaliparadox} bewijzen. Neem voor $\onesphere$ de eenheidscirkel: de verzameling van de punten
+in het vlak die precies afstand~$1$ tot de oorsprong hebben, dat wil zeggen $\Setabs{\tuple{r,s} \in \Real^2}{\sqrt{r^2+s^2}=1}$. We gaan
+$\onesphere$ in stukken verdelen met de volgende relatie op $\onesphere$:
+\[
+	r \sim s \emph{ precies als }(\exists \rho \in \rotationsgroup)\rho(r) = s.
+\]
+Dat wil zeggen: deze relatie verbindt twee punten van $\onesphere$ precies als je van het ene bij het andere kunt komen door over een rationaal aantal radialen rond de oorsprong te draaien. Het zal niemand verbazen:
+
+\begin{lem}
+$\sim$ is een equivalentierelatie.
+\end{lem}
+
+\begin{proof}
+Dat is meteen duidelijk, met \olref{rotationsgroupabelian}.
+\end{proof}
+
+Nu gebruiken we Keuze. Daarmee krijgen we een verzameling, $C$, met precies één lid uit elke equivalentieklasse van $\onesphere$ onder
+$\sim$. We nemen dus een keuzefunctie $f$ op de verzameling van equivalentieklassen,\footnote{Omdat $\rotationsgroup$ !!{enumerable} is,
+is elk !!{element} van $E$ !!{enumerable}. Omdat $\onesphere$ !!{nonenumerable} is, volgt uit \olref{vitalicover} en
+\olref[card-arithmetic][simp]{kappaunionkappasize} dat $E$ !!{nonenumerable} is. We gebruiken hier dus \emph{niet}-aftelbare Keuze.}
+\[
+	E = \Setabs{\equivrep{r}{\sim}}{r \in \onesphere},
+\]
+en nemen $C = \ran{f}$. Voor elke draaiing $\rho \in \rotationsgroup$ bestaat de verzameling $\funimage{\rho}{C}$ uit de punten die je
+krijgt door de draaiing $\rho$ op elk punt van $C$ toe te passen. Uit de volgende twee resultaten blijkt dat die verzamelingen de cirkel
+helemaal bedekken, zonder elkaar te overlappen:
+
+\begin{lem}\ollabel{vitalicover}
+$\onesphere = \bigcup_{\rho \in \rotationsgroup} \funimage{\rho}{C}$.
+\end{lem}
+
+\begin{proof}
+Neem een $s \in \onesphere$. Er is een $r \in C$ waarvoor $r \in \equivrep{s}{\sim}$. Dat wil zeggen: $r \sim s$, en dus $\rho(r) = s$ voor een of
+andere $\rho \in \rotationsgroup$.
+\end{proof}
+
+\begin{lem}\ollabel{vitalinooverlap}
+Als $\rho_1 \neq \rho_2$, dan $\funimage{\rho_1}{C} \cap \funimage{\rho_2}{C} = \emptyset$.
+\end{lem}
+
+\begin{proof}
+Stel dat $s \in \funimage{\rho_{1}}{C} \cap \funimage{\rho_{2}}{C}$. Dan is $s = \rho_{1}(r_{1}) = \rho_{2}(r_{2})$ voor bepaalde $r_{1},
+r_{2} \in C$. Dus $\rho^{-1}_2(\rho_1(r_1)) = r_2$, en $\comp{\rho_1}{\rho^{-1}_2} \in \rotationsgroup$, dus $r_{1} \sim r_{2}$. Dus $r_1 =
+r_2$, want $C$ kiest uit elke equivalentieklasse onder $\sim$ precies één lid. Dus $s = \rho_1(r_1) = \rho_2(r_1)$, en dus $\rho_1 =
+\rho_2$.
+\end{proof}
+
+Nu passen we onze algebraïsche feiten van daarnet toe op de cirkel:
+
+\begin{lem}\ollabel{pseudobanachtarski}
+Je kunt $\onesphere$ verdelen in twee disjuncte verzamelingen, $D_{1}$ en $D_{2}$, en wel zo dat je $D_{1}$ kunt verdelen in aftelbaar veel
+verzamelingen die je kunt draaien tot ze een kopie van $\onesphere$ vormen (en voor $D_{2}$ geldt hetzelfde).
+\end{lem}
+
+\begin{proof}
+Neem $\rotationsgroup_{1}$ en $\rotationsgroup_{2}$ uit \olref{disjointgroup}, en neem:
+\begin{align*}
+	D_{1} &= \bigcup_{\rho \in \rotationsgroup_1} \funimage{\rho}{C} & 
+	D_{2} &= \bigcup_{\rho \in \rotationsgroup_2} \funimage{\rho}{C}
+\end{align*}
+Samen zijn die heel $\onesphere$, volgens \olref{vitalicover}, en $D_1$ en $D_2$ zijn disjunct, volgens \olref{vitalinooverlap}. Zoals we
+$D_1$ hebben gemaakt, kunnen we hem verdelen in aftelbaar veel verzamelingen, namelijk $\funimage{\rho}{C}$ voor elke $\rho \in R_1$. En die
+kunnen we draaien tot ze een kopie van $\onesphere$ vormen, want $\onesphere = \bigcup_{\rho \in \rotationsgroup}\funimage{\rho}{C} =
+\bigcup_{\rho \in \rotationsgroup_1}\funimage{(\comp{\rho}{\rho})}{C}$, volgens \olref{disjointgroup} en \olref{vitalicover}. Voor $D_2$
+geldt dezelfde redenering. \end{proof}\noindent Daaruit volgt meteen de paradox van Vitali. Want we kunnen uit $\onesphere$ \emph{twee}
+kopieën van $\onesphere$ maken. We splitsen $\onesphere$ gewoon in aftelbaar veel stukken (de verschillende verzamelingen
+$\funimage{\rho}{C}$) en die bewegen we dan zonder ze te vervormen (draai elk stuk van $D_1$ gewoon, en verschuif elk stuk van $D_2$ eerst voordat je het
+draait).
+
+Laten we nog eens nagaan hoe het bewijs in elkaar zat. We begonnen met een paar algebraïsche feiten over de groep van draaiingen in het
+vlak. Met die groep verdeelden we $\onesphere$ in equivalentieklassen. En toen kwamen we uit bij een ``paradox'', door met Keuze uit elke
+klasse een element te kiezen.
+
+Precies zo bewijs je ook Banach-Tarski. Het grootste verschil is dat de algebraïsche feiten voor Banach-Tarski een stuk ingewikkelder zijn
+dan die voor de paradox van Vitali. Maar die algebraïsche feiten hebben niets met Keuze te maken. We vatten ze kort samen.
+
+Om Banach-Tarski te bewijzen, beginnen we met iets wat lijkt op \olref{disjointgroup}: elke \emph{vrije groep} kun je in vier stukken
+splitsen (vrij wil zeggen: twee verschillende rijtjes bewerkingen komen nooit op hetzelfde neer, als je tenminste geen bewerking meteen weer terugdraait). Die vier kunnen we als het ware ``verplaatsen'', zodat we twee kopieën van de hele groep terugkrijgen.\footnote{Dat we het met
+\emph{vier} stukken kunnen doen, komt van \cite{Robinson1947}. Een recent bewijs staat bij \citet[stelling 5.2]{Wagon2016}. Dat we zeggen dat
+je de stukken van de groep ``verplaatst'', hebben we van \citet[p.~3]{Weston2003}.} Dan laten we zien dat we met twee bepaalde draaiingen
+rond de oorsprong van $\Real^3$ een vrije groep van draaiingen kunnen voortbrengen, $F$.\footnote{Zie \citet[stelling 2.1]{Wagon2016}.} (Tot
+zover nog geen Keuze.) Nu noemen we punten op het oppervlak van de bol ``gelijksoortig'' precies als je het ene uit het andere kunt krijgen met
+een draaiing uit~$F$. Dan \emph{gebruiken we Keuze} om uit elke equivalentieklasse van ``gelijksoortige'' punten precies één punt te kiezen. We
+passen onze verdeling van $F$ toe op het oppervlak van de bol, net als in \olref{pseudobanachtarski}. Zo splitsen we dat oppervlak in vier
+stukken, die we kunnen ``verplaatsen'' tot we twee kopieën van het boloppervlak hebben. En daarmee is dit bewezen \citep{Hausdorff1914}:
+
+\begin{thm}[De paradox van Hausdorff (in $\ZFC$)]
+Het oppervlak van elke bol kun je opdelen in eindig veel stukken die je (door te draaien en te verschuiven) weer in elkaar kunt zetten tot
+twee disjuncte kopieën van dat boloppervlak.
+\end{thm}
+
+Er zijn nog een paar algebraïsche trucjes nodig om de volledige stelling van Banach-Tarski te krijgen (die niet alleen over het oppervlak van
+de bol gaat, maar ook over de binnenkant). Maar eerlijk gezegd is dat alleen nog de slagroom op de algebraïsche taart. Weston schrijft dan ook:
+\begin{quote}
+  [\ldots] het resultaat over vrije groepen is de \emph{belangrijkste stap} in het bewijs van de Banach-Tarski-paradox. Zo bezien is de
+  Banach-Tarski-paradox niet zozeer een uitspraak over $\Real^3$ als wel een uitspraak over hoe complex de groep is [van verschuivingen en
+  draaiingen in $\Real^3$]. \cite[p.~16]{Weston2003}
+\end{quote}
+Dat wil zeggen: of we een \emph{eindige} opdeling kunnen geven (zoals bij Banach-Tarski) of een \emph{aftelbaar oneindige} (zoals bij de paradox
+van Vitali), dat hangt af van bepaalde feiten uit de groepentheorie, en die zijn in twee dimensies anders dan in drie.
+
+Toegegeven, met deze laatste opmerking bederven we de grap aan het eind van \olref[banach]{sec} een beetje. ``Banach-Tarski'' heeft twee
+dimensies, en moet dus in aftelbaar \emph{oneindig} veel stukken worden verdeeld als je daar ``Banach-Tarski Banach-Tarski'' van wilt leggen. Om
+de grap te redden, moet je in drie dimensies schrijven. Dat mag je zelf doen, als oefening.
+
+Eén laatste opmerking. In \olref[banach]{sec} zeiden we dat de ``stukken'' van de bol die je krijgt niet \emph{meetbaar} kunnen zijn, maar
+``oneindig verstrooide'' puntenwolken moeten zijn waar geen plaatje van te maken is. Hetzelfde geldt voor de stukken die we met Keuze kregen in
+\olref{pseudobanachtarski}. En dat is het uitleggen waard.
+
+Weer moeten we eerst wat achtergrond schetsen (maar het is \emph{alleen} een schets; misschien wil je er een leerboek op naslaan, onder
+\emph{maat}). Een maat definiëren voor een verzameling $X$ betekent: aan elke $E$ in een of andere ``$\sigma$-algebra'' op $X$ een waarde $\mu(E)
+\in \Real$ toekennen. De details doen er hier niet zo toe. Alleen dit is van belang: voor de functie $\mu$ moet het principe van aftelbare
+additiviteit gelden. Dat zegt: de maat van een aftelbare vereniging van disjuncte verzamelingen is de som van hun maten, dat wil zeggen $\mu(\bigcup_{n <
+\omega} X_n) = \sum_{n < \omega}\mu(X_n)$ als de $X_n$'s disjunct zijn. Een verzameling is ``niet meetbaar'' als je er geen geschikte maat aan kunt
+toekennen. We gebruiken nu weer onze $\rotationsgroup$ van daarnet:
+
+\begin{cor}[Vitali]
+Neem een maat $\mu$ waarvoor $\mu(\onesphere) = 1$, en waarvoor $\mu(X) = \mu(Y)$ als $X$ en $Y$ congruent zijn (precies op elkaar te leggen).
+Dan is $\funimage{\rho}{C}$ niet meetbaar, voor alle $\rho \in \rotationsgroup$.
+\end{cor}
+
+\begin{proof}
+Stel dat het niet zo is. Dan is $\mu(\funimage{\sigma}{C}) = r$ voor een $\sigma \in \rotationsgroup$ en een $r \in \Real$. Voor elke $\rho \in C$ zijn
+$\funimage{\rho}{C}$ en $\funimage{\sigma}{C}$ congruent, en dus $\mu(\funimage{\rho}{C}) = r$ voor elke $\rho \in C$. Volgens \olref{vitalicover}
+en \olref{vitalinooverlap} is $\onesphere = \bigcup_{\rho \in \rotationsgroup}\funimage{\rho}{C}$ een aftelbare vereniging van paarsgewijs disjuncte
+verzamelingen. Volgens aftelbare additiviteit is $\mu(\onesphere) = 1$ dus de som van de maten van alle verzamelingen $\funimage{\rho}{C}$:
+\[
+	1 = \mu(\onesphere) = \sum_{\rho \in \rotationsgroup}\mu(\funimage{\rho}{C}) = \sum_{\rho \in \rotationsgroup}r
+\]
+Maar als $r = 0$, dan $\sum_{\rho \in \rotationsgroup}r = 0$, en als $r > 0$, dan $\sum_{\rho \in \rotationsgroup}r = \infty$.
+\end{proof}
+
+\end{document}

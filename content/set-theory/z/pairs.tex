@@ -1,0 +1,71 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{sth}{z}{pairs}
+\olsection{Paren}
+
+Het volgende axioma is dit:
+
+\begin{axiom}[Paren]
+Voor alle verzamelingen $a, b$ bestaat de verzameling $\{a, b\}$.
+\[
+	\forall a \forall b \exists P \forall x (x \in P \liff (x = a \lor x = b))
+\]
+\end{axiom}
+
+Zo kun je dit axioma rechtvaardigen met de iteratieve opvatting. Stel dat
+$a$ beschikbaar is in stap $S$, en $b$ in stap $T$. Noem de laatste van
+die twee stappen, $S$ en $T$, nu $M$. Dan zijn $a$ en $b$ allebei
+beschikbaar in stap $M$. Dus is $\{a,b\}$ een mogelijke collectie, die in
+elke stap na $M$ beschikbaar is.
+
+Maar wacht even!{} Waarom zouden we aannemen dat er na $M$ nog stappen
+\emph{zijn}? Zijn die er niet, dan mislukt onze rechtvaardiging. Om het axioma
+van Paren te rechtvaardigen, moeten we dus nog een principe toevoegen aan het
+verhaal uit \olref[sth][z][story]{sec}, namelijk:
+\begin{enumerate}
+	\item[] \stagessucc. Er is geen laatste stap.
+\end{enumerate}
+Is dit principe gerechtvaardigd? Nergens in het verhaal van Shoenfield
+stond \emph{met zoveel woorden} dat er geen laatste stap is. Strikt
+genomen voegen we hier dus misschien iets aan ons verhaal toe. Maar het
+past goed bij het basisidee dat verzamelingen in stappen worden gevormd.
+We nemen het vanaf nu gewoon aan. En daarom nemen we ook het axioma van
+Paren aan.
+
+Met dit nieuwe axioma op zak kunnen we van een heleboel andere verzamelingen
+bewijzen dat ze bestaan. Bijvoorbeeld:
+
+\begin{prop}\ollabel{prop:pairsconsequences}
+Voor alle verzamelingen $a$ en $b$ bestaan ook deze verzamelingen:
+	\begin{enumerate}
+		\item\ollabel{singleton} $\{a\}$
+		\item\ollabel{binunion} $a \cup b$
+		\item\ollabel{tuples} $\tuple{a, b}$
+	\end{enumerate}
+\end{prop}
+
+\begin{proof}
+\olref{singleton}. Volgens het axioma van Paren bestaat $\{a, a\}$, en dat is $\{a\}$
+volgens Extensionaliteit.
+
+\olref{binunion}. Volgens het axioma van Paren bestaat $\{a, b\}$. Dus bestaat $a \cup b
+= \bigcup \{a, b\}$, volgens Vereniging.
+
+\olref{tuples}. Volgens \olref{singleton} bestaat $\{a\}$. Volgens het axioma van
+Paren bestaat $\{a, b\}$. Dus bestaat $\{\{a\}, \{a, b\}\} = \tuple{a, b}$, weer
+volgens het axioma van Paren.
+\end{proof}
+
+\begin{prob}
+Laat zien dat voor alle verzamelingen $a, b, c$ de verzameling $\{a, b,
+c\}$ bestaat.
+\end{prob}
+
+\begin{prob}
+Laat zien dat voor alle verzamelingen $a_1, \ldots, a_n$ de verzameling
+$\{a_1, \ldots, a_n\}$ bestaat.
+\end{prob}
+
+\end{document}

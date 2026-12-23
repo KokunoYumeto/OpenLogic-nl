@@ -1,0 +1,113 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{sth}{replacement}{absinf}
+\olsection{Vervanging en het ``absoluut oneindige''}
+
+We laten \limofsize{} nu achter ons, en kijken naar een andere familie van
+(intrinsieke) pogingen om Vervanging te rechtvaardigen. Die nemen het idee
+dat verzamelingen in stappen worden gevormd wél serieus.
+
+Toen we het iteratieve proces voor het eerst schetsten, gaven we een paar
+principes die zeggen wat er in elke stap gebeurt. Dat waren \stageshier,
+\stagesord{} en \stagesacc. Later kwamen er principes bij die ons iets
+vertellen over hoeveel stappen er zijn: \stagessucc{} zegt dat het vormen
+van verzamelingen nooit ophoudt, en \stagesinf{} zegt dat er in het proces ook een
+stap met een oneindig rangnummer is.
+
+Het is redelijk om te denken dat die laatste twee voortkomen uit een ruimer
+principe, zoiets als:
+\begin{enumerate}
+	\item[] \stagesinex. Er zijn absoluut oneindig veel stappen; de
+	hiërarchie is zo hoog als ze maar zijn kan.
+\end{enumerate}
+Dat is natuurlijk een informeel principe. Misschien \emph{volgt} het niet
+meteen uit de cumulatief-iteratieve opvatting van verzamelingen. Maar het
+lijkt er in elk geval goed bij te \emph{passen}. Op zijn minst houdt het,
+anders dan \limofsize, vast aan het idee dat verzamelingen stap voor stap
+worden gevormd.
+
+De hoop is nu dat we \stagesinex{} kunnen ombouwen tot een rechtvaardiging
+van Vervanging. Laten we kijken hoe dat zou kunnen.
+
+In \olref[ordinals][idea]{sec} zagen we dat je makkelijk een welordening
+kunt maken die (eigenlijk) isomorf met $\omega+\omega$ zou moeten zijn.
+Anders gezegd: we kunnen ons makkelijk een iteratief proces voorstellen, stap
+voor stap, waarvan het ordetype (eigenlijk) $\omega+\omega$ is. Als we
+\stagesinex{} hebben aangenomen, dan zouden we dus toch ook moeten aannemen
+dat de hiërarchie minstens een $\omega+\omega$-de stap heeft, namelijk
+$V_{\omega+\omega}$. Want zo ver \emph{kan} de hiërarchie toch zeker wel
+doorgaan.
+
+In het algemeen wordt deze gedachte: welke welordening je ook neemt, het
+opbouwen van de iteratieve hiërarchie zou minstens zo ver moeten doorgaan
+als die welordening. En daar kunnen we voor zorgen door
+\olref[ordinals][ordtype]{thmOrdinalRepresentation} gewoon als
+\emph{axioma} te nemen. Dan weten we dat elke welordening isomorf is met een
+Von Neumann-ordinaalgetal. En omdat elk Von Neumann-ordinaalgetal gelijk is
+aan zijn eigen rang, zegt
+\olref[ordinals][ordtype]{thmOrdinalRepresentation} ons dan ook dit: telkens
+als we in onze verzamelingenleer een welordening kunnen beschrijven, moet het
+iteratieve bouwproces verder doorlopen dan die welordening.
+
+Dat idee lijkt zeker uit \stagesinex{} te volgen. Maar helaas: als we uit dit
+idee Vervanging willen halen, dan is er een eenvoudige, technische hindernis.
+Vervanging is echt sterker dan
+\olref[ordinals][ordtype]{thmOrdinalRepresentation}. (Deze opmerking komt van
+\citet[\S13.2]{Potter2004}; we bewijzen dat in \olref[sth][replacement][finiteaxiomatizability]{sec}.)
+
+Het komt erop neer dat, als we \stagesinex{} zo willen opvatten dat Vervanging
+eruit komt, het principe niet \emph{alleen} mag zeggen dat de hiërarchie
+verder doorloopt dan elke welordening. Het moet iets sterkers beweren.
+Daarom stelde \cite{Shoenfield:AST} voor om het idee op een heel natuurlijke
+manier sterker te maken: de hiërarchie is met geen enkele verzameling
+\emph{cofinaal}.\footnote{Het lijkt erop dat G\"odel iets dergelijks heeft
+voorgesteld; zie \citet[p.~223]{Potter2004}. Een bespreking van G\"odel en
+\citeauthor{Shoenfield:AST} vind je bij \citet[90--5]{Incurvati2020}.} Iets
+uitgebreider: als $\tau$ een afbeelding is die verzamelingen naar stappen van
+de hiërarchie stuurt, dan put het beeld van een verzameling $A$ onder $\tau$
+de hiërarchie nooit uit, welke $A$ je ook neemt. Of anders gezegd (als
+schema):
+\begin{enumerate}
+	\item[] \stagescofin. Als $A$ een verzameling is en $\tau(x)$ een stap is
+	voor elke $x \in A$, dan is er een stap die na alle $\tau(x)$ met $x \in
+	A$ komt.
+\end{enumerate}
+Het is duidelijk dat je in $\ZF$ een versie van \stagescofin{} kunt bewijzen,
+als je die op een geschikte manier formaliseert. Omgekeerd kunnen we
+informeel laten zien dat \stagescofin{} Vervanging
+rechtvaardigt.\footnote{Vervanging echt bewijzen met een of andere
+formalisering van \stagescofin\ is lastiger. $\Z$ alleen is namelijk niet
+sterk genoeg om de stappen te definiëren, dus het is niet duidelijk hoe je
+\stagescofin\ moet formaliseren. Eén mogelijkheid is wel om in een of andere
+uitbreiding van $\LT$ te werken, zoals besproken in
+\olref[sth][replacement][extrinsic]{sec}.} Stel dat $(\forall x \in
+A)\lexists![y][\phi(x,y)]$. Neem dan voor elke $x \in A$ als $\sigma(x)$ de
+$y$ waarvoor $\phi(x,y)$, en neem als $\tau(x)$ de stap waarin $\sigma(x)$
+voor het eerst wordt gevormd. Volgens \stagescofin{} is er een stap $V$
+waarvoor $(\forall x \in A)\tau(x)\in V$. Omdat nu elke $\tau(x) \in V$ en
+$\sigma(x) \subseteq \tau(x)$, krijgen we met Separatie $\Setabs{y \in
+V}{(\exists x \in A)\sigma(x) = y} = \Setabs{y}{(\exists x \in
+A)\phi(x,y)}$.
+
+\begin{prob}
+	Formaliseer \stagescofin{} in $\ZF$.
+\end{prob}
+
+Dus \stagescofin{} rechtvaardigt Vervanging. En het is minstens aannemelijk
+dat \stagesinex{} op zijn beurt \stagescofin{} rechtvaardigt. Stel namelijk
+dat \stagescofin{} niet geldt. Dan is de hiërarchie cofinaal met een of andere
+verzameling~$A$. Dat wil zeggen: er is een afbeelding $\tau$ waarbij er voor elke
+stap~$S$ een $x \in A$ is met $S \in \tau(x)$. In dat geval krijgen we wél
+vat op het zogenaamd ``absoluut oneindige'' van de hiërarchie: die wordt
+\emph{uitgeput} door de waarden van $\tau$ op $A$. En dat doet afbreuk aan de
+gedachte dat de hiërarchie ``absoluut oneindig'' is. Met contrapositie:
+uit \stagesinex{} volgt \stagescofin, en dat rechtvaardigt weer
+Vervanging.
+
+Dit is echt een veelbelovende poging om Vervanging intrinsiek te
+rechtvaardigen. Maar of het uiteindelijk werkt of niet, dat moeten we aan jou
+overlaten.
+
+\end{document}

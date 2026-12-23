@@ -1,0 +1,132 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: more-filtrations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{fil}{acc}
+
+\olsection{Filtraties en eigenschappen van de toegankelijkheidsrelatie}
+
+We zagen al: filtraties van universele, seriële en reflexieve modellen zijn zelf
+ook altijd universeel, serieel of reflexief. Maar niet elke filtratie van een
+symmetrisch model is symmetrisch, en niet elke filtratie van een transitief model
+is transitief. Soms kun je een filtratie wel zo definiëren dat ze die eigenschap toch
+heeft. Dan gaan we te werk zoals bij de definitie van de grofste filtratie, maar
+voegen we aan de definitie van~$R^*$ nog voorwaarden toe. Neem een verzameling
+$\Gamma$ die gesloten is onder sub!!{formula}s. In \olref{tab:Cn-filtrations}
+staan relaties~$C_i(u,v)$ tussen werelden $u$, $v$ in een model $\mModel{M}
+=\tuple{W, R, V}$. Met combinaties van die voorwaarden kunnen we $R^*[u][v]$
+definiëren. Spreken we bijvoorbeeld af dat $R^*[u][v]$ geldt precies als de
+voorwaarde $C_1(u,v)$ geldt, dan krijgen we precies de grofste
+filtratie. Spreken we af dat $R^*[u][v]$ geldt precies als $C_1(u,v)$ en $C_2(u,
+v)$ allebei gelden, dan krijgen we een andere filtratie. Die is ``fijner'' dan de
+grofste, want er zijn minder paren werelden die aan $C_1(u,v)$ én $C_2(u,v)$
+voldoen dan aan $C_1(u,v)$ alleen.
+
+\begin{table}[ht]
+  \centering
+  \begin{tabular}{|ll|}
+    \hline
+    \multirow{2}{*}{$C_1(u,v)$:}
+    \iftag{prvBox}{&
+      als $\Box!A \in \Gamma$ en $\mSat{M}{\Box!A}[u]$,
+      dan $\mSat{M}{!A}[v]$;\iftag{prvDiamond}{ en}{}\\}{}
+    \iftag{prvDiamond}{&
+      als $\Diamond!A \in \Gamma$ en $\mSat{M}{!A}[v]$,
+      dan $\mSat{M}{\Diamond!A}[u]$; \\}{}
+    \hline
+    \multirow{2}{*}{$C_2(u,v)$:}
+    \iftag{prvBox}{&
+      als $\Box!A \in \Gamma$ en $\mSat{M}{\Box!A}[v]$,
+      dan $\mSat{M}{!A}[u]$;\iftag{prvDiamond}{ en}{}\\}{}
+    \iftag{prvDiamond}{&
+      als $\Diamond!A \in \Gamma$ en $\mSat{M}{!A}[u]$,
+      dan $\mSat{M}{\Diamond!A}[v]$; \\}{}
+    \hline
+    \multirow{2}{*}{$C_3(u,v)$:}
+    \iftag{prvBox}{&
+      als $\Box!A \in \Gamma$ en $\mSat{M}{\Box!A}[u]$,
+      dan $\mSat{M}{\Box!A}[v]$;\iftag{prvDiamond}{ en}{}\\}{}
+    \iftag{prvDiamond}{&
+      als $\Diamond!A \in \Gamma$ en $\mSat{M}{\Diamond!A}[v]$,
+      dan $\mSat{M}{\Diamond!A}[u]$; \\}{}
+    \hline
+    \multirow{2}{*}{$C_4(u,v)$:}
+    \iftag{prvBox}{&
+      als $\Box!A \in \Gamma$ en $\mSat{M}{\Box!A}[v]$,
+      dan $\mSat{M}{\Box!A}[u]$;\iftag{prvDiamond}{ en}{}\\}{}
+    \iftag{prvDiamond}{&
+      als $\Diamond!A \in \Gamma$ en $\mSat{M}{\Diamond!A}[u]$,
+      dan $\mSat{M}{\Diamond!A}[v]$; \\}{}
+    \hline
+    \end{tabular}
+  \caption{Voorwaarden op mogelijke werelden waarmee je filtraties kunt
+    definiëren.}
+  \ollabel{tab:Cn-filtrations}
+\end{table}
+
+\begin{thm}\ollabel{thm:more-filtrations}
+  Neem een model $\mModel{M} =\tuple{W,R,V}$ en een verzameling $\Gamma$ die
+  gesloten is onder sub!!{formula}s. Definieer $W^*$ en $V^*$ zoals in
+  \olref[fil]{defn:filtration}. Dan geldt:
+  \begin{enumerate}
+  \item Stel dat $R^*[u][v]$ geldt precies als $C_1(u, v) \land C_2(u,v)$. Dan is
+    $R^*$ symmetrisch, en $\mModel{M^*} = \tuple{W^*,R^*,V^*}$ is een filtratie
+    als $\mModel{M}$ symmetrisch is.
+  \item Stel dat $R^*[u][v]$ geldt precies als $C_1(u, v) \land C_3(u,v)$. Dan is
+    $R^*$ transitief, en $\mModel{M^*}=\tuple{W^*,R^*,V^*}$ is een filtratie als
+    $\mModel{M}$ transitief is.
+  \item Stel dat $R^*[u][v]$ geldt precies als $C_1(u, v) \land C_2(u,v)
+    \land C_3(u,v) \land C_4(u,v)$. Dan is $R^*$ symmetrisch en transitief, en
+    $\mModel{M^*}=\tuple{W^*,R^*,V^*}$ is een filtratie als $\mModel{M}$
+    symmetrisch en transitief is.
+  \item Stel dat we $R^*$ zo definiëren: $R^*[u][v]$ geldt precies als $C_1(u,
+    v) \land C_3(u,v) \land C_4(u,v)$. Dan is $R^*$ transitief en euclidisch, en
+    $\mModel{M^*}=\tuple{W^*,R^*,V^*}$ is een filtratie als $\mModel{M}$
+    transitief en euclidisch is.
+  \end{enumerate}
+\end{thm}
+
+\begin{proof}
+  \begin{enumerate}
+    \item Dat $R^*$ symmetrisch is, zie je meteen, want $C_1(u,v)
+      \Leftrightarrow C_2(v,u)$ en $C_2(u,v) \Leftrightarrow C_1(v,u)$. We moeten
+      dus nog laten zien: als $\mModel{M}$ symmetrisch is, dan is $\mModel{M^*}$
+      een filtratie door~$\Gamma$. De voorwaarde $C_1(u,v)$ zorgt ervoor dat aan
+      \iftag{prvBox}{
+        \iftag{prvDiamond}{
+          \olref[fil]{defn:filtration-R2} en
+          \olref[fil]{defn:filtration-R3} van
+          \olref[fil]{defn:filtration}}{
+          \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R2}}}{
+        \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R3}}
+      is voldaan. We hoeven dus alleen
+      \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R1} na te gaan: als
+      $Ruv$, dan $R^*[u][v]$.
+
+      Stel dus dat $Ruv$. Voor $R^*[u][v]$ moeten we laten zien dat $C_1(u,v)$ en
+      $C_2(u,v)$ gelden. Eerst $C_1$: \iftag{prvBox}{als $\Box!A \in\Gamma$ en
+        $\mSat{M}{\Box!A}[u]$, dan geldt ook $\mSat{M}{!A}[v]$ (want
+        $Ruv$).\iftag{prvDiamond}{ Net zo:
+        }{}}{}\iftag{prvDiamond}{als $\Diamond!A \in \Gamma$ en
+        $\mSat{M}{!A}[v]$, dan geldt $\mSat{M}{\Diamond!A}[u]$, want
+        $Ruv$.}{} Dan $C_2$: \iftag{prvBox}{als $\Box!A \in \Gamma$ en
+        $\mSat{M}{\Box!A}[v]$, dan geldt $\mSat{M}{!A}[u]$, want uit $Ruv$ volgt
+        $Rvu$ omdat het model symmetrisch is.\iftag{prvDiamond}{ Net zo:
+        }{}}{}\iftag{prvDiamond}{als $\Diamond!A \in\Gamma$ en
+        $\mSat{M}{!A}[u]$, dan geldt $\mSat{M}{\Diamond!A}[v]$ (want $Rvu$, omdat
+        het model symmetrisch is).}{}
+    \item Opgave.
+    \item Opgave.
+    \item Opgave.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Maak het bewijs van \olref[nml][fil][acc]{thm:more-filtrations} af.
+\end{prob}
+
+\end{document}

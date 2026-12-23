@@ -1,0 +1,197 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{tab}{cpl}
+
+\olsection{Volledigheid voor \Log{K}}
+
+\begin{explain}
+  Om te laten zien dat de methode met !!{tableau}s volledig is, moeten we het volgende
+  laten zien. Als er geen gesloten !!{tableau} is waaruit $\Gamma \Proves !A$ blijkt,
+  dan geldt $\Gamma \Entails/ !A$, dus dan is er een tegenmodel. Maar ``er is geen
+  gesloten !!{tableau}'' betekent: hoe je er ook een probeert te maken, het sluit
+  nooit. De truc is nu dit. Als het op geen enkele manier sluit, dan sluit het ook
+  niet als we het op één bepaalde manier proberen: \emph{systematisch en uitputtend}.
+  En op die manier zou het wél sluiten als er een gesloten !!{tableau}
+  bestaat. Op de open takken van dat ene tableau staat alles wat we nodig hebben om
+  een tegenmodel te definiëren. In het tegenmodel dat een open tak van dit tableau
+  geeft, zijn de werelden alle prefixen die op die tak worden gebruikt, en is
+  !!a{propositional variable}~$p$ waar in $\sigma$ precies als
+  $\sFmla{\True}{p}[\sigma]$ op de tak staat.
+\end{explain}
+
+\begin{defn}
+  Een tak van !!a{tableau} heet volledig als het volgende geldt. Telkens als er een
+  !!{formula} met prefix $\sFmla{S}{!A}[\sigma]$ op staat waarop je een regel kunt
+  toepassen, staat er ook dit op:
+  \begin{enumerate}
+    \item bij een propositionele regel die de tak niet splitst: de !!{formula}s met
+    prefix die de
+      conclusies van de regel zijn;
+    \item bij een propositionele regel die de tak wel splitst: een van de
+    !!{formula}s die de
+      conclusies van de regel zijn;
+    \item bij een modale regel die een nieuw prefix nodig heeft: minstens één mogelijke
+      conclusie;
+    \item bij een modale regel die een gebruikt prefix nodig heeft: de conclusie voor
+      elk prefix dat op de tak voorkomt.
+  \end{enumerate}
+\end{defn}
+
+\begin{explain}
+Staat bijvoorbeeld $\sFmla{\True}{!B \land !C}$ op een volledige tak, dan staan
+$\sFmla{\True}{!B}[\sigma]$ en $\sFmla{\True}{!C}[\sigma]$ er ook op. Staat
+$\sFmla{\True}{!B \lor !C}[\sigma]$ erop, dan staat minstens een van
+$\sFmla{\False}{!B}[\sigma]$ en $\sFmla{\True}{!C}[\sigma]$ er ook op. Staat
+\iftag{prvBox} {$\sFmla{\False}{\Box}[\sigma]$} {$\sFmla{\True}{\Diamond}[\sigma]$}
+erop, dan staat \iftag{prvBox} {$\sFmla{\False}{\Box}[\sigma.n]$}
+{$\sFmla{\True}{\Diamond}[\sigma.n]$} er ook op voor minstens één~$n$. En staat
+\iftag{prvBox} {$\sFmla{\True}{\Box}[\sigma]$} {$\sFmla{\False}{\Diamond}[\sigma]$}
+erop, dan staat \iftag{prvBox} {$\sFmla{\True}{\Box}[\sigma.n]$}
+{$\sFmla{\False}{\Diamond}[\sigma.n]$} er ook op voor elke~$n$ waarvoor $\sigma.n$ op
+de tak wordt gebruikt.
+\end{explain}
+
+\begin{prop}\ollabel{prop:complete-tableau}
+  Voor elke eindige $\Gamma$ is er !!a{tableau} waarvan elke tak volledig is.
+\end{prop}
+
+\begin{proof}
+  Kijk naar een open tak van !!a{tableau} voor~$\Gamma$. Op die tak staan eindig veel
+  !!{formula}s met prefix waarop je een regel zou kunnen toepassen. Loop ze in een
+  vaste volgorde langs (bijvoorbeeld van boven naar beneden). Is bij zo'n !!{formula}
+  met prefix nog niet voldaan aan de voorwaarden (1)--(4), breid de tak dan uit met
+  de regels die je erop kunt toepassen. Soms splitst de tak daarbij. Pas dan
+  bij alle !!{formula}s met prefix die nog over zijn, de regel toe aan het uiteinde van
+  elke tak die is ontstaan. Er zijn maar eindig veel !!{formula}s met prefix, en op de
+  tak worden maar eindig veel prefixen gebruikt. Daarom krijg je zo na een tijd takken
+  (misschien heel veel) die de oorspronkelijke tak uitbreiden. Pas op elk daarvan
+  dezelfde procedure toe, en herhaal dat. Maar zoals we te werk gaan, is elke tak
+  gesloten.
+\end{proof}
+
+\begin{thm}[Volledigheid]
+  \ollabel{thm:tableau-completeness}
+  Als $\Gamma$ geen gesloten !!{tableau} heeft, dan is $\Gamma$ vervulbaar.
+\end{thm}
+
+\begin{proof}
+Volgens de propositie heeft $\Gamma$ !!a{tableau} waarvan elke tak volledig is. Omdat
+$\Gamma$ geen gesloten !!{tableau} heeft, is er dus !!a{tableau} waarvan minstens één
+tak open en volledig is. Schrijf $\Delta$ voor de verzameling !!{formula}s met prefix
+op die tak, en $P(\Delta)$ voor de verzameling prefixen die erin voorkomen.
+
+We definiëren een model~$\mModel{M(\Delta)} = \tuple{P(\Delta), R, V}$. De werelden zijn
+de prefixen die in~$\Delta$ voorkomen, de toegankelijkheidsrelatie is:
+\[
+R\sigma\sigma' \quad \text{precies als} \quad
+\sigma'=\sigma.n \quad \text{voor een of andere~$n$}
+\]
+en verder nemen we
+\[
+V(p) = \Setabs{\sigma}{\sFmla{\True}{p}[\sigma] \in \Delta}.
+\]
+We laten met inductie naar~$!A$ zien: als $\sFmla{\True}{!A}[\sigma] \in \Delta$, dan
+$\mSat{M(\Delta)}{!A}[\sigma]$, en als $\sFmla{\False}{!A}[\sigma] \in \Delta$, dan
+$\mSat/{M(\Delta)}{!A}[\sigma]$.
+
+\begin{enumerate}
+  \item \indcase{!A}{p}{Als $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, dan $\sigma
+    \in V(p)$ (volgens de definitie van~$V$), en dus geldt
+    $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
+
+    Als $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, dan
+    $\sFmla{\True}{\indfrm}[\sigma] \notin \Delta$, want anders zou de tak gesloten
+    zijn. Dus $\sigma \notin V(p)$, en daarom geldt
+    $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}
+  \item \indcase{!A}{\lnot !B}{\iftag{probNot}{Opgave.}{Als
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, dan $\sFmla{\False}{!B}[\sigma] \in
+      \Delta$, want de tak is volledig. Volgens de inductiehypothese geldt
+      $\mSat/{M(\Delta)}{!B}[\sigma]$, en dus $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
+
+      Als $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, dan $\sFmla{\True}{!B}[\sigma]
+      \in \Delta$, want de tak is volledig. Volgens de inductiehypothese geldt
+      $\mSat{M(\Delta)}{!B}[\sigma]$, en dus $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
+  \item \indcase{!A}{!B \land !C}{\iftag{probAnd}{Opgave.}{Als
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, dan $\sFmla{\True}{!B}[\sigma] \in
+      \Delta$ en $\sFmla{\True}{!C}[\sigma] \in \Delta$ allebei, want de tak is
+      volledig. Volgens de inductiehypothese gelden $\mSat{M(\Delta)}{!B}[\sigma]$ en
+      $\mSat{M(\Delta)}{!C}[\sigma]$. Dus geldt $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
+
+      Als $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, dan $\sFmla{\False}{!B}[\sigma]
+      \in \Delta$ of $\sFmla{\False}{!C}[\sigma] \in \Delta$, want de tak is
+      volledig. Volgens de inductiehypothese geldt $\mSat/{M(\Delta)}{!B}[\sigma]$ of
+      $\mSat/{M(\Delta)}{!B}[\sigma]$. Dus geldt
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
+  \item \indcase{!A}{!B \lor !C}{\iftag{probOr}{Opgave.}{Als
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, dan $\sFmla{\True}{!B}[\sigma] \in
+      \Delta$ of $\sFmla{\True}{!C}[\sigma] \in \Delta$, want de tak is
+      volledig. Volgens de inductiehypothese geldt $\mSat{M(\Delta)}{!B}[\sigma]$ of
+      $\mSat{M(\Delta)}{!C}[\sigma]$. Dus geldt $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
+
+      Als $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, dan $\sFmla{\False}{!B}[\sigma]
+      \in \Delta$ en $\sFmla{\False}{!C}[\sigma] \in \Delta$ allebei, want de tak is
+      volledig. Volgens de inductiehypothese gelden $\mSat/{M(\Delta)}{!B}[\sigma]$ en
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ allebei. Dus geldt
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
+  \item \indcase{!A}{!B \lif !C}{\iftag{probIf}{Opgave.}{Als
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, dan $\sFmla{\False}{!B}[\sigma] \in
+      \Delta$ of $\sFmla{\True}{!C}[\sigma] \in \Delta$, want de tak is
+      volledig. Volgens de inductiehypothese geldt $\mSat/{M(\Delta)}{!B}[\sigma]$ of
+      $\mSat{M(\Delta)}{!C}[\sigma]$. Dus geldt $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
+
+      Als $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, dan $\sFmla{\True}{!B}[\sigma]
+      \in \Delta$ en $\sFmla{\False}{!C}[\sigma] \in \Delta$ allebei, want de tak is
+      volledig. Volgens de inductiehypothese gelden $\mSat{M(\Delta)}{!B}[\sigma]$ en
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ allebei. Dus geldt
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
+  \item \indcase{!A}{\Box !B}{\iftag{probBox}{Opgave.}{Stel dat
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$. Omdat de tak volledig is, geldt dan
+      $\sFmla{\True}{!B}[\sigma.n] \in \Delta$ voor elke $\sigma.n$ die op de tak wordt
+      gebruikt, dus voor elke $\sigma' \in P(\Delta)$ met $R\sigma\sigma'$. Volgens de
+      inductiehypothese geldt $\mSat{M(\Delta)}{!B}[\sigma']$ voor elke $\sigma'$ met
+      $R\sigma\sigma'$. Daarom geldt $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
+
+      Stel dat $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$. Omdat de tak volledig is, is
+      er dan een $\sigma.n$ met $\sFmla{\False}{!B}[\sigma.n] \in \Delta$. Volgens de
+      inductiehypothese geldt $\mSat/{M(\Delta)}{!B}[\sigma.n]$. En
+      $R\sigma(\sigma.n)$, dus is er een~$\sigma'$ met
+      $\mSat/{M(\Delta)}{!B}[\sigma']$. Dus geldt
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
+  \item \indcase{!A}{\Diamond !B}{\iftag{probDiamond}{Opgave.}{Stel dat
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$. Omdat de tak volledig is, is er dan
+      een $\sigma.n$ met $\sFmla{\True}{!B}[\sigma.n] \in \Delta$. Volgens de
+      inductiehypothese geldt $\mSat{M(\Delta)}{!B}[\sigma.n]$. En $R\sigma(\sigma.n)$,
+      dus is er een~$\sigma'$ met $\mSat{M(\Delta)}{!B}[\sigma']$. Dus geldt
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
+
+      Stel dat $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$. Omdat de tak volledig is,
+      geldt dan $\sFmla{\False}{!B}[\sigma.n] \in \Delta$ voor elke $\sigma.n$ die op de
+      tak wordt gebruikt, dus voor elke $\sigma' \in P(\Delta)$ met
+      $R\sigma\sigma'$. Volgens de inductiehypothese geldt
+      $\mSat/{M(\Delta)}{!B}[\sigma']$ voor elke $\sigma'$ met $R\sigma\sigma'$. Daarom
+      geldt $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
+\end{enumerate}
+Omdat $\Gamma \subseteq \Delta$, geldt $\mSat{M(\Delta)}{\Gamma}$.
+\end{proof}
+
+\begin{prob}
+Maak het bewijs van \olref[nml][tab][cpl]{thm:tableau-completeness} af.
+\end{prob}
+
+\begin{cor}
+\ollabel{cor:entailment-completeness}
+Als $\Gamma \Entails !A$, dan $\Gamma \Proves !A$.
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:weak-completeness}
+Als $!A$ waar is in alle modellen, dan $\Proves !A$.
+\end{cor}
+
+\end{document}

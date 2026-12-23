@@ -1,0 +1,134 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{sth}{card-arithmetic}{fix}
+\olsection{$\aleph$-dekpunten}
+
+In \olref[spine][]{chap} zeiden we dat Vervanging een rechtvaardiging nodig heeft, omdat de
+hiërarchie er behoorlijk hoog van wordt. Nu we een beetje met kardinaalgetallen hebben gerekend,
+kunnen we een voorbeeldje geven van hoe hoog de hiërarchie is.
+
+Het is duidelijk dat $0 < \aleph_0$, en $1 < \aleph_1$, en $2 < \aleph_2$\ldots{} en het verschil
+in grootte wordt met elke stap zelfs alleen maar \emph{groter}. Je zou dus zomaar denken dat
+$\kappa< \aleph_\kappa$ voor elk ordinaalgetal $\kappa$.
+
+Maar als we $\ZFC$ aannemen, \emph{klopt} dat vermoeden \emph{niet}. We kunnen zelfs bewijzen dat er
+\emph{$\aleph$-dekpunten} zijn, dat wil zeggen kardinaalgetallen $\kappa$ waarvoor $\kappa=\aleph_\kappa$.
+
+\begin{prop}\ollabel{alephfixed}
+Er is een $\aleph$-dekpunt.
+\end{prop}
+
+\begin{proof}
+Definieer met recursie:
+\begin{align*}
+	\kappa_0 &= 0\\
+	\kappa_{n+1} &= \aleph_{\kappa_n}\\
+	\kappa&= \bigcup_{n < \omega}\kappa_n
+\end{align*}
+Nu is $\kappa$ een kardinaalgetal, volgens
+\olref[cardinals][classing]{unioncardinalscardinal}. Maar nu:
+\[
+	\kappa= \bigcup_{n < \omega} \kappa_{n+1} = 
+	\bigcup_{n < \omega}\aleph_{\kappa_n} = 
+	\bigcup_{\alpha < \kappa}\aleph_\alpha = \aleph_\kappa
+\]
+\end{proof}
+
+Boolos schreef ooit een artikel over precies het $\aleph$-dekpunt dat we net hebben gemaakt. Aan het
+begin van dat artikel merkte hij op dat $\kappa$ bestaat, en toen zei hij:
+\begin{quote}
+	[$\kappa$ is] een \emph{behoorlijk groot} getal, in de ogen van wie nog nooit iets met
+	verzamelingenleer te maken heeft gehad, zo groot dat het, lijkt me, twijfel oproept aan de
+	waarheid van iedere theorie die onder meer beweert dat er minstens $\kappa$ objecten zijn.
+	\citep[p.~257]{Boolos2000}
+\end{quote}
+En aan het slot van zijn artikel vroeg hij:
+\begin{quote}
+	[vermoeden] we dat de wielen, hoe het aan het begin van het verhaal ook was, nu we zo ver gekomen
+	zijn los in de lucht draaien, en dat we niet langer luisteren naar een beschrijving van iets wat
+	het geval is?
+	\citep[p.~268]{Boolos2000}
+\end{quote}
+Als we ``iets wat het geval is'' inderdaad ver achter ons hebben gelaten, dan moeten we recht naar
+Vervanging wijzen: die heeft het gedaan. Want dankzij dat axioma werkt ons bewijs. En dan zou Boolos,
+mag je aannemen, moeten terugkomen op iets wat hij een paar decennia eerder beweerde, namelijk dat
+Vervanging ``geen onwenselijke'' gevolgen heeft (zie \olref[replacement][extrinsic]{sec}).
+
+Maar is het nu zo erg dat $\kappa$ bestaat? Misschien helpt het om te denken aan de \emph{paradox van
+Tristram Shandy}, van Russell. Tristram Shandy schrijft zijn leven op in zijn dagboek, maar hij heeft
+een jaar nodig om één dag op te schrijven. Met elk jaar dat voorbijgaat, raakt Tristram verder achter.
+Na één jaar heeft hij maar één dag opgeschreven, en 364 dagen geleefd die nog niet zijn opgeschreven.
+Na twee jaar heeft hij maar twee dagen opgeschreven, en 728 dagen geleefd die nog niet zijn
+opgeschreven. Na drie jaar heeft hij maar drie dagen opgeschreven, en 1092 dagen geleefd die nog niet
+zijn opgeschreven \dots\footnote{Als we schrikkeljaren even vergeten.} Toch krijgt Tristram, als hij
+\emph{onsterfelijk} is, elke dag opgeschreven. Want de $n$-de dag schrijft hij op in het $n$-de jaar
+van zijn leven. En dus zal het dagboek van Tristram ``aan het eind der tijden'' compleet zijn.
+
+En nu: waarom zou dit zo anders zijn dan de gedachte dat $\alpha$ kleiner is dan $\aleph_\alpha$
+(en zelfs steeds hopelozer kleiner), helemaal tot aan $\kappa$, waar we de achterstand hebben ingehaald
+en $\kappa = \aleph_\kappa$?
+
+Dat laten we verder rusten. We gaan ervan uit dat we $\ZFC$ aannemen, en tot slot beleven we nog wat
+meer plezier aan het maken van dekpunten. Uit de volgende drie resultaten blijkt, losjes gezegd, dat er
+een punt is waar de hiërarchie even breed is als hoog (en dan niet een punt waar dat vanzelf spreekt):
+
+\begin{prop}\ollabel{bethfixed}
+Er is een $\beth$-dekpunt, dat wil zeggen een $\kappa$ waarvoor $\kappa= \beth_\kappa$.
+\end{prop}
+
+\begin{proof}
+Net als bij \olref{alephfixed}, met ``$\beth$'' in plaats van ``$\aleph$''.
+\end{proof}
+
+\begin{prop}\ollabel{stagesize}
+$\card{V_{\omega+\alpha}} = \beth_{\alpha}$. Als $\omega \ordtimes
+\omega \leq \alpha$, dan $\card{V_\alpha} = \beth_\alpha$.
+\end{prop}
+
+\begin{proof}
+De eerste bewering volgt met een eenvoudige transfiniete inductie. Daaruit volgt de tweede, want als
+$\omega \ordtimes \omega \leq \alpha$, dan $\omega + \alpha = \alpha$. Om dat laatste te bewijzen,
+gebruiken we feiten over rekenen met ordinaalgetallen uit \olref[ord-arithmetic][]{chap}. Eerst merken we
+op dat $\omega \ordtimes \omega = \omega \ordtimes (1 \ordplus \omega) = (\omega  \ordtimes 1) \ordplus
+(\omega\ordtimes\omega) = \omega \ordplus (\omega \ordtimes \omega)$. Stel nu dat $\omega \ordtimes
+\omega \leq \alpha$, dat wil zeggen $\alpha = (\omega\ordtimes\omega) \ordplus \beta$ voor een of andere $\beta$. Dan geldt
+$\omega \ordplus \alpha = \omega \ordplus ((\omega \ordtimes \omega) \ordplus \beta) = (\omega \ordplus
+(\omega \ordtimes \omega)) \ordplus \beta = (\omega \ordtimes \omega) \ordplus \beta = \alpha$.
+\end{proof}
+
+\begin{cor}
+Er is een $\kappa$ waarvoor $\card{V_\kappa} = \kappa$.
+\end{cor}
+
+\begin{proof}
+Neem een $\beth$-dekpunt $\kappa$, dat we van \olref{bethfixed} krijgen. Het is duidelijk dat $\omega
+\ordtimes \omega < \kappa$. Dus $\card{V_\kappa} = \beth_\kappa= \kappa$, volgens \olref{stagesize}.
+\end{proof}
+
+Onder $V_\kappa$ zijn er evenveel stappen als $V_\kappa$ !!{element}s heeft. Losjes gezegd is $V_\kappa$ dus
+even breed als hoog. Dat heeft veel van Tristram Shandy weg. We gaan van de ene stap naar de volgende door
+\emph{machtsverzamelingen} te nemen, en dan wordt onze hiërarchie met elke stap \emph{veel} groter. Maar
+``uiteindelijk'', dat wil zeggen in stap $\kappa$, is de hiërarchie even breed geworden als hoog, en is het verschil
+ingehaald.
+
+Je zou kunnen vragen: \emph{hoe vaak is de hiërarchie even breed als hoog?} Het antwoord is: \emph{zo vaak als
+er ordinaalgetallen zijn.} Maar dat vraagt wel om wat uitleg.
+
+We definiëren een term $\tau$, en wel zo. Voor elke $A$ nemen we:
+\begin{align*}
+	\tau_0(A) & \defis \card{A}\\
+	\tau_{n+1}(A) & \defis \beth_{\tau_n(A)}\\
+	\tau(A) & \defis \bigcup_{n < \omega}\tau_n(A)
+\intertext{Net als in \olref{bethfixed} is $\tau(A)$ een $\beth$-dekpunt voor elke $A$, en het is meteen duidelijk dat $\card{A} < \tau(A)$. Kijk nu naar deze recursieve definitie:}
+	W_0 &\defis 0\\
+	W_{\alpha + 1} & \defis \tau(W_\alpha)\\
+	W_\alpha & \defis \bigcup_{\beta < \alpha} W_\beta
+	\text{, als $\alpha$ een limiet is}
+\end{align*}
+Zo hebben we iets gedefinieerd voor alle ordinaalgetallen. Losjes gezegd is $W$ dus ``!!a{injection}'' van de
+ordinaalgetallen naar de $\beth$-dekpunten. En precies zoals daarnet is $V_{W_\alpha}$ even breed als hoog,
+voor elke $\alpha$.
+
+\end{document}

@@ -1,0 +1,85 @@
+% Section: truth-in-model
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{syn}{tru}
+
+\olsection{Waar in een model}
+
+Soms willen we weten welke !!{formula}s waar zijn in elke wereld van een
+bepaald model. Daar voeren we een notatie voor in.
+
+\begin{defn}
+  !!^a{formula}~$!A$ is \emph{waar in een model} $M = \tuple{W, R,
+    V}$, geschreven als $\mSat{M}{!A}$, precies als $\mSat{M}{!A}[w]$
+  voor elke $w \in W$.
+\end{defn}
+
+\begin{prop}\ollabel{prop:truthfacts}
+  \begin{enumerate}
+  \item Als $\mSat{M}{!A}$, dan $\mSat/{M}{\lnot !A}$, maar \emph{niet}
+    andersom.
+  \item Als $\mSat{M}{!A \lif !B}$, dan geldt $\mSat{M}{!A}$ alleen als
+    $\mSat{M}{!B}$, maar \emph{niet} andersom.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item Als $\mSat{M}{!A}$, dan is $!A$ waar in alle werelden in $W$. Er
+    is minstens één wereld, want $W \neq \emptyset$. Dus kan
+    $\mSat{M}{\lnot!A}$ niet ook gelden: anders zou $!A$ in een of andere
+    wereld tegelijk waar en onwaar moeten zijn.
+
+    Stel nu omgekeerd dat $\mSat/{M}{\lnot !A}$. Dan is $!A$ waar in een
+    of andere wereld $w \in W$. Maar daaruit volgt niet dat
+    $\mSat{M}{!A}[w]$ voor \emph{elke}~$w \in W$. In het model van
+    \olref[rel]{fig:simple} geldt bijvoorbeeld $\mSat/{M}{\lnot p}$, en
+    ook $\mSat/{M}{p}$.
+  \item Neem aan dat $\mSat{M}{!A \lif !B}$ en $\mSat{M}{!A}$. We willen
+    laten zien dat $\mSat{M}{!B}$, dus nemen we een willekeurige wereld
+    $w \in W$. Dan geldt $\mSat{M}{!A \lif !B}[w]$ en
+    $\mSat{M}{!A}[w]$, dus $\mSat{M}{!B}[w]$. En omdat $w$ willekeurig
+    was, geldt $\mSat{M}{!B}$.
+
+    Andersom klopt het niet. Om dat te laten zien, hebben we een model
+    $\mModel{M}$ nodig waarvoor $\mSat{M}{!A}$ alleen geldt als
+    $\mSat{M}{!B}$, en toch $\mSat/{M}{!A \lif !B}$. Neem weer het model
+    van \olref[rel]{fig:simple}. Daar geldt $\mSat/{M}{p}$. Dus geldt
+    $\mSat{M}{p}$ (leeg waar) alleen als $\mSat{M}{q}$. Maar
+    $\mSat/{M}{p \lif q}$, want in~$w_1$ is $p$ waar en $q$ onwaar.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Neem het volgende model $\mModel{M}$ voor de taal met alleen $p_1$,
+  $p_2$ en $p_3$ als !!{propositional variable}s:
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={[align=right]left:\mTrue{p_1}\\\mFalse{p_2}\\\mFalse{p_3}}]
+            {$w_1$} ; 
+      \node[world] (w2) [label={[align=right]right:\mTrue{p_1}\\\mTrue{p_2}\\\mFalse{p_3}},
+        below right=of w1]  {$w_2$}; 
+      \node[world] (w3) [label={[align=right]right:\mTrue{p_1}\\\mTrue{p_2}\\\mTrue{p_3}},
+        above right=of w2] {$w_3$};
+      \draw[reflexive above] (w3) to (w3); 
+      \draw[->] (w1) to (w2);
+      \draw[->] (w2) to (w3);
+      \draw[->] (w1) to (w3); 
+    \end{tikzpicture}
+  \end{center}
+  Zijn de volgende !!{formula}s en schema's waar in het model
+  $\mModel{M}$, dus waar in elke wereld van $\mModel{M}$? Leg uit waarom.
+  \begin{enumerate}
+  \item $p\lif \Diamond p$ (voor atomaire $p$);
+  \item $!A\lif \Diamond !A$ (voor willekeurige $!A$);
+  \item $\Box p \lif p$ (voor atomaire $p$);
+  \item $\lnot p \lif \Diamond \Box p$ (voor atomaire $p$);
+  \item $\Diamond \Box !A$ (voor willekeurige $!A$);
+  \item $\Box \Diamond p$ (voor atomaire $p$).
+  \end{enumerate}
+\end{prob}
+
+\end{document}

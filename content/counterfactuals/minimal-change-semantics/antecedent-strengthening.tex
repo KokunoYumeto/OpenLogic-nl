@@ -1,0 +1,72 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: antecedent-strengthening
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{cnt}{min}{agg}
+
+\olsection{Het als-deel sterker maken}
+
+``Het als-deel sterker maken'' (versterking van het antecedent) is deze
+stap: $!A \lif !C \Entails (!A \land !B) \lif !C$. Je zet er in het
+als-deel een voorwaarde bij, en de rest blijft hetzelfde. Bij de
+materiële als-dan mag dat, bij counterfactuals niet. Stel dat het waar is
+dat deze lucifer zou gaan branden als ik hem zou afstrijken. (Er is dus
+niets mis met de lucifer of met het strijkvlak, ik zal hem niet breken,
+enzovoort.) Dan is het nog niet waar dat hij zou gaan branden als ik hem
+in de ruimte zou afstrijken. De volgende redenering is dus niet geldig:
+\begin{quote}
+  Als je de lucifer zou afstrijken, dan zou hij gaan branden.
+
+  Dus als je de lucifer in de ruimte zou afstrijken, dan zou hij gaan
+  branden.
+\end{quote}
+
+De uitleg van Lewis en Stalnaker laat zien hoe dat komt. Neem de
+dichtstbijzijnde wereld waarin ik de lucifer afstrijk, en de
+dichtstbijzijnde wereld waarin ik dat in de ruimte doe. De tweede ligt
+veel verder van de echte wereld af dan de eerste. In de eerste gaat de
+lucifer branden, in de tweede niet. En zo hoort het ook.
+
+\begin{ex}
+  In de bollensemantiek is de stap inderdaad niet geldig: $p
+  \cif r \Entails/ (p \land q) \cif r$. Neem het model $\mModel{M}
+  = \tuple{W, O, V}$ met $W = \{w, w_1, w_2\}$, $O_w = \{\{w\}, \{w,
+  w_1\}, \{w, w_1, w_2\}\}$, $V(p) = \{w_1, w_2\}$, $V(q) = \{w_2\}$
+  en $V(r) = \{w_1\}$. In de bol $S = \{w, w_1\}$ zit een $p$-wereld, en
+  $p \lif r$ is waar in alle werelden van die bol. Dus $\mSat{M}{p
+    \cif r}[w]$. In de bol $S' = \{w, w_1, w_2\}$ zit een
+  $(p \land q)$-wereld, maar $\mSat/{M}{(p \land q) \lif r}[w_2]$. Dus
+  $\mSat/{M}{(p \land q) \cif r}[w]$ (zie
+  \olref{fig:antecedent-strengthening}).
+
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[layerwidth=1.5,scale=.6]\tiny
+  \spheresystem{3}
+  \propositionintersect{-10}{3}{30}{5}
+  \begin{scope}
+    \clip plot[smooth,tension=1] coordinates
+          {(0,4.5) (30:.95) (4.5,-3.5)} -- (4.5,4.5) ;
+    \spherefill{2}
+  \end{scope}
+  \draw[proposition] plot[dashed,smooth,tension=1] coordinates
+          {(0,4.5) (30:.95) (4.5,-3.5)} ;
+  \proposition{30}{2}{30}{5}
+  \path (0,0) node[world] {$w$};
+  \spherepos{30}{2}{node[world] {$w_1$}}
+  \spherepos{-10}{3}{node[world] {$w_2$}}
+  \spherepos{-10}{4}{node {$q$}}
+  \spherepos{30}{4}{node {$r$}}
+  \draw (1,4.5) node[below] {$p$};
+\end{tikzpicture}
+\caption{Een tegenvoorbeeld: het als-deel sterker maken gaat mis}
+\ollabel{fig:antecedent-strengthening}
+\end{center}
+\end{figure}
+\end{ex}
+
+\end{document}

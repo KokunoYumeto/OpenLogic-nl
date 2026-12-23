@@ -1,0 +1,48 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: completeness-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{int}{sc}{cpl}
+
+\olsection{De volledigheidsstelling}
+
+\begin{thm}\ollabel{thm:completeness}
+  Als $\Gamma \Entails !A$, dan $\Gamma \Proves !A$.
+\end{thm}
+
+\begin{proof}
+  We bewijzen de contrapositie. Stel dat $\Gamma \Proves/ !A$. Volgens
+  \olref[lin]{lem:lindenbaum} is er dan een priemverzameling~$\Gamma^*
+  \supseteq \Gamma$ met $\Gamma^* \Proves/ !A$. Neem het canonieke
+  model~$\mModel{M(\Gamma^*)}$ voor $\Gamma^*$, zoals in
+  \olref[mod]{defn:canonical-model}. Voor elke $!B \in \Gamma$ geldt $\Gamma^*
+  \Proves !B$. Bedenk dat $\Gamma^*(\emptyseq) = \Gamma^*$. Volgens het
+  waarheidslemma (\olref[tru]{lem:truth}) geldt dan
+  $\mSat{M(\Gamma^*)}{!B}[\emptyseq]$ voor alle $!B \in \Gamma$, en
+  $\mSat/{M(\Gamma^*)}{!A}[\emptyseq]$. Dat laat zien dat $\Gamma
+  \Entails/ !A$.
+\end{proof}
+
+\begin{prob}
+  Laat zien: als $!A$ alleen !!{propositional variable}s, $\lor$ en~$\land$
+  bevat, dan $\Entails/ !A$. Gebruik dat om te besluiten dat je $\lif$ in de
+  intuïtionistische logica niet kunt definiëren met $\lor$ en~$\land$.
+\end{prob}
+
+\begin{prob}
+  Bewijs met de volledigheidsstelling: als $\Proves !A \lor !B$, dan
+  $\Proves !A$ of $\Proves !B$. (Aanwijzing: neem aan dat $\mSat/{M_1}{!A}$ en
+  $\mSat/{M_2}{!B}$, en maak een nieuw model $\mModel{M}$ met
+  $\mSat/{M}{!A \lor !B}$.)
+\end{prob}
+
+\begin{prob}
+  Laat zien: als $\mModel{M}$ een relationeel model met een lineaire ordening
+  is, dan $\mSat{M}{(!A \lif !B)\lor(!B \lif !A)}$.
+\end{prob}
+
+\end{document}

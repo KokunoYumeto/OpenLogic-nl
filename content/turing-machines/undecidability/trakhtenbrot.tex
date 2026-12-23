@@ -38,8 +38,7 @@
   werkelijk, dan hebben we niet al die getallen nodig. We kunnen op
   dezelfde manier een eindig model~$\Struct M'$ bouwen. Neem aan dat
   $M$ bij invoer~$w$ na~$k$ stappen stopt. Voor het domein~$\Domain{M'}$
-  nemen we de verzameling $\{0, \dots, n\}$. Hier is $n$ het grootste
-  van $k+1$ en de lengte van~$w$. Verder leggen we vast dat
+  nemen we de verzameling $\{0, \dots, n\}$. Hier is $n$ het grootste van $k$ en de lengte van~$w$. Verder leggen we vast dat
   \[
     \Assign{\prime}{M'}(x) = 
     \begin{cases}
@@ -74,10 +73,9 @@
 
   \begin{prob}
     Neem een turingmachine $M$ met alleen toestand $q_0$ en alleen
-    instructie $\delta(q_0,\TMblank) =
-    \tuple{q_0,\TMblank,\TMstay}$. Neem
+    instructie $\delta(q_0,\TMblank) = \tuple{q,\TMblank,\TMstay}$. Neem
     $\Domain{M''} = \{0, 1, 2\}$, laat
-    $\Assign{\prime}{M''}(0) = \Assign{\prime}{M''}(1) = 1$ en
+    $\Assign{\prime}{M''}(0) = \Assign{\prime}{M'}(1) = 1$ en
     $\Assign{\prime}{M''}(2) = 2$, en laat
     $\Assign{<}{M''} = \{\tuple{0,1}, \tuple{1,1}, \tuple{2,2}\}$.
     Kies nu $\Assign{\Obj Q_{q_0}}{M''}$, $\Assign{\Obj
@@ -129,7 +127,7 @@ configuratie niet gelijk is aan een eerder nummer.
 & \lforall[x][\lforall[y][
     ((\Obj Q_{q_i}(x', y) \land \Obj S_{\sigma}(x', y)) \lif {}]]\\
 & \qquad   (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x', y') \land
-!A(x', y) \land !B(y'))) \land {}\\
+!A(x, y))) \land {}\\
 & \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
     y)) \lif {}]\\
 & \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0},
@@ -194,14 +192,13 @@ Laat $!T'(M, w)$ de en-combinatie zijn van alle bovenstaande
     \end{cases} \\
     \tuple{x,y} \in \Assign{<}{M'} &\text{precies als $x < y$ of $x = y = n$,}
   \end{align*}
-  Hierbij is $n = \max(k+1,\len{w})$ en is $k$~het kleinste getal
+  Hierbij is $n = \max(k,\len{w})$ en is $k$~het kleinste getal
   waarvoor $M$, begonnen met invoer~$w$, na~$k$ stappen is gestopt. In
   de opgave controleer je dat $\Sat{M'}{!T'(M,w) \land !E(M,w)}$.
 \end{proof}
 
 \begin{prob}
-  Maak het bewijs van \olref[tur][und][tra]{lem:halts-sat} af. Bewijs
-  daarvoor dat $\Sat{M'}{!T'(M,w) \land !E(M,w)}$.
+  Maak het bewijs van \olref[tur][und][tra]{lem:halts-sat} af. Bewijs daarvoor dat $\Sat{M'}{!T(M,w) \land E(M,w)}$.
 \end{prob}
 
 \begin{lem}\ollabel{lem:sat-halts}
@@ -213,16 +210,14 @@ Laat $!T'(M, w)$ de en-combinatie zijn van alle bovenstaande
   We bewijzen de omgekeerde bewering met ontkenningen. Neem aan dat $M$
   bij invoer~$w$ niet stopt. Misschien heeft
   $!T'(M,w) \land !E(M,w)$ helemaal geen model. Dan zijn we meteen
-  klaar. Neem in het andere geval een model~$\Struct{M}$ van
-  $!T'(M,w) \land !E(M, w)$. We moeten laten zien dat dit model
+  klaar. Neem in het andere geval een model~$\Struct{M}$ van $!T(M,w) \land !E(M, w)$. We moeten laten zien dat dit model
   oneindig is.
   
   Net als in \olref[ver]{lem:config} kunnen we het volgende bewijzen.
-  Is $M$ bij invoer~$w$ niet vóór een positieve stap~$n$ gestopt, dan geldt
+  Is $M$ bij invoer~$w$ na~$n$ stappen niet gestopt, dan geldt
   $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$. De machine~$M$
   stopt bij invoer~$w$ nooit. Daarom geldt
-  $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$ voor ieder positief
-  $n \in \Nat$. Uit \olref[rep]{prop:mlessk} volgt ook
+  $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$ voor iedere $n \in \Nat$. Uit \olref[rep]{prop:mlessk} volgt ook
   $!T'(M,w) \Entails \num{k} < \num{n}$ voor ieder~$k < n$. Verder
   geldt $!B(\num{n}) \Entails \num{k} < \num{n} \lif
   \eq/[\num{k}][\num{n}]$. Samen geven deze twee feiten
@@ -235,8 +230,7 @@ Laat $!T'(M, w)$ de en-combinatie zijn van alle bovenstaande
 
 \begin{prob}
   Maak het bewijs van \olref[tur][und][tra]{lem:sat-halts} af. Bewijs
-  dat, als~$M$ bij invoer~$w$ niet vóór een positieve stap~$n$ is
-  gestopt, dan
+  dat, als~$M$ bij invoer~$w$ na~$n$ stappen niet is gestopt, dan
   $!T'(M,w) \Entails !B(\num{n})$.
 \end{prob}
 

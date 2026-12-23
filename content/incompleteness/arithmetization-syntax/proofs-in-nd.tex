@@ -98,9 +98,7 @@ functie $\fn{LastRule}(d) = (d)_{(d)_0 + 3}$ geeft het nummer van de
 regel bij die stap. Andere tests vragen meer werk; hieronder staat hoe
 ze kunnen worden opgebouwd. We willen voor de uitspraak ``$\delta$ is
 !!a{derivation} van~$!A$ uit~$\Gamma$'' laten zien dat zij primitief
-recursief uit de G\"odelgetallen van $\delta$ en~$!A$ kan worden getest. Daarbij
-houden we de hypotheseverzameling vast en nemen we aan dat die
-verzameling primitief recursief is.
+recursief uit de G\"odelgetallen van $\delta$ en~$!A$ kan worden getest.
 \end{explain}
 
 \begin{prop}
@@ -108,7 +106,7 @@ verzameling primitief recursief is.
   \begin{enumerate}
   \item De aanname~$!A$ komt in~$\delta$ voor met label~$n$.
   \item Iedere aanname in~$\delta$ waarop label~$n$ staat, is~$!A$.
-    Als het label positief is, kunnen we dus de aanname~$!A$ met
+    We kunnen dan de aanname~$!A$ met
     label~$n$ in~$\delta$ !!{discharge}.
   \end{enumerate}
 \end{prop}
@@ -187,10 +185,9 @@ verzameling primitief recursief is.
   $(d)_0 = 0$, net als bij een losse aanname. Hij heft geen aanname op,
   dus $n=0$. De !!{formula}~$!A$ onderaan moet wel $\eq[t][t]$ zijn
   voor een gesloten term~$t$. De volgende primitief recursieve test
-  controleert al die punten, inclusief de juiste regelcode:
+  controleert al die punten:
   \begin{multline*}
-    (d)_0 = 0 \land \fn{DischargeLabel}(d) = 0 \land
-    \fn{LastRule}(d) = 15 \land {}\\
+    (d)_0 = 0 \land \fn{DischargeLabel}(d) = 0 \land {}\\
     \bexists{t<d}{(\fn{ClTerm}(t) \land 
       \fn{EndFmla}(d) = {}\\
       \Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)})}.
@@ -199,21 +196,10 @@ verzameling primitief recursief is.
   Bij $\fn{FollowsBy}_{\Intro{\lif}}(d)$ zijn er meer dingen te
   controleren. De !!{formula} onderaan in~$\delta$ moet
   $(!A \lif !B)$ zijn en de enige afleiding direct erboven,
-  $\delta_1$, moet eindigen in~$!B$. In de !!{derivation}~$\delta$
-  geldt bovendien het volgende. Bij een positief label~$n$ moet
-  minstens één aanname van de vorm~$!A$ met dat label voorkomen en
-  moeten alle zo gelabelde aannamen die vorm hebben. Bij label nul
-  wordt geen aanname opgeheven. De primitief recursieve test wordt
+  $\delta_1$, moet eindigen in~$!B$. Bovendien moet elke aanname in~$\delta$ met label~$n$ de vorm~$!A$ hebben. De primitief recursieve test wordt
   daarom
   \begin{multline*}
-    (d)_0 = 1 \land \fn{LastRule}(d) = 5 \land {}\\
-    \bexists{a<d}{(\fn{EndFmla}(d) =
-      (\Gn{(} \concat a \concat \Gn{\lif}
-      \concat \fn{EndFmla}((d)_1) \concat \Gn{)}) \land {}\\
-      [\fn{DischargeLabel}(d) = 0 \lor {}\\
-      (0 < \fn{DischargeLabel}(d) \land
-      \fn{Assum}(a, (d)_1, \fn{DischargeLabel}(d)) \land {}\\
-      \fn{Discharge}(a, (d)_1, \fn{DischargeLabel}(d)))])}
+    (d)_0 = 1 \land {}\\\bexists{a<d}{(\fn{Discharge}(a, (d)_1, \fn{DischargeLabel}(d)) \land {}}\\\fn{EndFmla}(d) = (\Gn{(} \concat a \concat \Gn{\lif} \concat \fn{EndFmla}((d)_1) \concat \Gn{)}))
   \end{multline*}
   Hier is $a$ het G\"odelgetal van~$!A$.
 
@@ -225,8 +211,7 @@ verzameling primitief recursief is.
   $\lexists[x][!A]$. De test
   $\fn{FollowsBy}_{\Intro{\lexists}}(d)$ luidt dus:
   \begin{multline*}
-    (d)_0 = 1 \land \fn{DischargeLabel}(d) = 0 \land
-    \fn{LastRule}(d) = 13 \land {} \\
+    (d)_0 = 1 \land \fn{DischargeLabel}(d) = 0 \land {} \\
     \bexists{a < d}{\bexists{x<d}{\bexists{t<d}{
           (\fn{ClTerm}(t) \land \fn{Var}(x)  \land {}}}}\\
     \fn{Subst}(a,t,x) = \fn{EndFmla}((d)_1) \land
@@ -236,17 +221,15 @@ verzameling primitief recursief is.
   We voegen de tests voor alle regels nu samen. We definiëren
   $\fn{Correct}(d)$ door
   \begin{multline*}
-    \fn{Sent}(\fn{EndFmla}(d)) \land {}\\
-    [(\fn{LastRule}(d) = 1 \land
+    \fn{Sent}(\fn{EndFmla}(d)) \land {}\\(\fn{LastRule}(d) = 1 \land
     \fn{FollowsBy}_{\Intro\land}(d)) \lor \dots \lor {}\\
     (\fn{LastRule}(d) = 16 \land \fn{FollowsBy}_{\Elim\eq}(d)) \lor {}\\
-    \bexists{n<d}{\bexists{x<d}{(d = \tuple{0, x, n})}}].
+    \bexists{n<d}{\bexists{x<d}{(d = \tuple{0, x, n})}}.
   \end{multline*}
   De eerste regel controleert dat de formule onderaan in~$d$ een zin
   is. De regels in het midden behandelen de zestien mogelijke
   afleidingsregels. De laatste regel behandelt het geval waarin $d$
-  alleen uit één aanname bestaat. De blokhaken zorgen dat de zinnentest
-  voor elk van die gevallen geldt.
+  alleen uit één aanname bestaat.
 \end{proof}
 
 \begin{prob}
@@ -294,10 +277,7 @@ verzameling primitief recursief is.
 
 \begin{proof}
   Een bepaald voorkomen van een aanname wordt opgeheven als het
-  label~$n$ draagt en lager in dezelfde sub-!!{derivation} van
-  $\delta$ een regel met hetzelfde positieve opheffingslabel~$n$ komt.
-  Label nul betekent juist dat een voorkomen niet is opgeheven; een
-  regel met label nul heft niets op. De formule~$!A$ is dus een
+  label~$n$ draagt en voorkomt in een sub-!!{derivation} van~$\delta$ die eindigt met een regel met opheffingslabel~$n$. De formule~$!A$ is dus een
   aanname van~$\delta$ die nog openstaat zodra minstens één voorkomen
   ervan in~$\delta$ niet is opgeheven. We moeten daarbij naar de
   afzonderlijke voorkomens kijken: $\delta$ kan zowel opgeheven als
@@ -307,48 +287,14 @@ verzameling primitief recursief is.
   afleidingen op die u onderweg tegenkomt als
   $\delta_0$, \dots, $\delta_k$. Daarbij is $\delta_0=\delta$ en is
   $\delta_k$ de aanname $\Discharge{!A}{n}$ voor een zekere~$n$.
-  Iedere volgende $\delta_{i+1}$ ligt direct boven $\delta_i$. Bij
-  label nul staat de aanname per definitie nog open. Bij een positief
-  label blijft zij open als nergens op dit pad een $\delta_i$ eindigt
-  met een stap met opheffingslabel~$n$. Dan is $!A$ een nog openstaande
+  Iedere volgende $\delta_{i+1}$ ligt direct boven $\delta_i$. Is er zo'n pad waarop geen enkele $\delta_i$ eindigt met een stap met opheffingslabel~$n$, dan is $!A$ een nog openstaande
   aanname van~$\delta$.
 
   De functie $\fn{SubtreeSeq}(d)$ zet de G\"odelgetallen van alle
-  sub-!!{derivation}s van~$\delta$ in één rij. Een rij G\"odelgetallen
-  langs een pad door~$\delta$ komt in die grote rij in dezelfde
-  volgorde terug. We
-  noemen zo'n kortere rij een deelrij en schrijven daarvoor
-  $\fn{Subseq}(s,s')$. De test kiest een even lange rij van geldige,
-  strikt stijgende indexen. Bij elke gekozen index moeten de elementen
-  van de twee rijen gelijk zijn:
-  $
-    \fn{Subseq}(s,s') \defiff
-    \bexists{u<\fn{sequenceBound}(\len{s'},\len{s}+1)+1}{(
-      \len{u}=\len{s} \land
-    \bforall{i<\len{s}}{((u)_i<\len{s'} \land
-      (s)_i=(s')_{(u)_i})} \land
-    \bforall{i<(\len{s}\tsub 1)}{(u)_i<(u)_{i+1}})}.
-  $
-  We hebben ook een test nodig voor één stap omhoog in de boom. De
-  eerste plaats van een afleidingscode bevat het aantal directe
-  subafleidingen; hun codes staan op de daaropvolgende plaatsen.
-  Daarom geldt $\fn{Subderiv}(d, d')$ precies als
-  $\bexists{j<(d')_0}{d = (d')_{j+1}}$. Een pad bevat nooit meer
-  elementen dan het getal dat de hele afleiding codeert; ook elke code
-  op het pad is hoogstens dat getal. De standaardgrens voor gecodeerde
-  rijen geeft dus een primitief recursieve grens voor de hele padrij.
-  Nu kunnen we
+  sub-!!{derivation}s van~$\delta$ in één rij. Iedere rij G\"odelgetallen van sub-!!{derivation}s van~$\delta$ is daar een deelrij van. Of de ene rij een deelrij van de andere is, kunnen we primitief recursief testen. We schrijven daarvoor $\fn{Subseq}(s,s')$, en dat geldt precies als $\bforall{i<\len{s}}{\lexists[j<\len{s'}][(s)_i = (s')_j]}$. Ook of een !!{derivation} een directe sub-!!{derivation} van een andere is, kunnen we primitief recursief testen: $\fn{Subderiv}(d, d')$ geldt precies als $\bexists{j<(d')_0}{d = (d')_j}$. Nu kunnen we
   $\fn{OpenAssum}(z, d)$ schrijven als
   \begin{multline*}
-    \bexists{s<\fn{sequenceBound}(d,d)+1}{(
-      \fn{Subseq}(s, \fn{SubtreeSeq}(d))
-      \land (s)_0 = d \land {} \\
-    \bexists{n<d}{((s)_{\len{s} \tsub 1} = \tuple{0, z, n} \land {}\\
-      \bforall{i<(\len{s} \tsub 1)}{
-        \fn{Subderiv}((s)_{i+1}, (s)_i)} \land {}\\
-      [n=0 \lor (0<n \land
-      \bforall{i<(\len{s} \tsub 1)}{
-        \fn{DischargeLabel}((s)_i) \neq n})])})}.
+    \bexists{s<\fn{SubtreeSeq}(d)}{(\fn{Subseq}(s, \fn{SubtreeSeq}(d)) \land (s)_0 = d \land {}}\\\bexists{n<d}{((s)_{\len{s} \tsub 1} = \tuple{0, z, n} \land {}}\\\bforall{i<(\len{s} \tsub 1)}{(\fn{Subderiv}((s)_{i+1}, (s)_i) \land {}}\\\fn{DischargeLabel}((s)_i) \neq n))).
   \end{multline*}
 \end{proof}
 

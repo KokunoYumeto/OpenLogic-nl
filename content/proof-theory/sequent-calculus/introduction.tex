@@ -1,0 +1,138 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{pt}{seq}{int}
+
+\olsection{Inleiding}
+
+Een sequentencalculus is een !!{proof}{}systeem. De eerste
+sequentencalculi zijn in de jaren dertig van de twintigste eeuw bedacht
+door Gerhard Gentzen. Ze waren niet in de eerste plaats bedoeld als een
+praktische manier om dingen te !!{prove}. Gentzen gebruikte ze om iets
+over de !!{proof}s zelf te kunnen bewijzen: welke bouw ze kunnen hebben
+en welke eigenschappen. En dat is precies het soort vragen waar de
+bewijstheorie over gaat.
+
+Een sequentencalculus werkt met \emph{sequenten}, zoals de naam al zegt,
+en niet met !!{formula}s. Een sequent is een paar: twee rijen of twee
+multisets van !!{formula}s. De systemen waar Gentzen mee begon
+(\Log{LK} en \Log{LJ}) gebruikten rijen. In de bewijstheorie werken we nu
+liever met multisets. Een multiset is net zoiets als een verzameling,
+maar hetzelfde !!{element} mag er vaker dan één keer in zitten. De
+volgorde van de !!{element}s maakt niet uit, net als bij een verzameling.
+Met $\{!A, !A, !B\}$ en $\{!A, !B, !A\}$ schrijf je dus twee keer
+dezelfde multiset op. Maar het is een andere multiset dan
+$\{!A, !B\}$, en ook een andere dan $\{!A, !A, !B, !B\}$, want in die
+twee zitten andere aantallen $!A$ en $!B$.
+
+In de bewijstheorie is het de gewoonte om multisets van !!{formula}s aan
+te geven met Griekse hoofdletters. Schrijven we $\Gamma$, $\Delta$,
+$\Pi$, $\Lambda$ of $\Theta$, dan bedoelen we een multiset van
+!!{formula}s uit de logica waar we op dat moment mee werken. Nog een
+gewoonte: we schrijven niet $\tuple{\Gamma, \Delta}$, maar zetten een
+eigen teken tussen de twee delen van de sequent. Wij
+gebruiken~$\Sequent$.
+
+\begin{defn}[Sequent]
+Een \emph{sequent} is een uitdrukking van de vorm
+\[
+\Gamma \Sequent \Delta
+\]
+waarin $\Gamma$ en $\Delta$ eindige multisets van !!{formula}s zijn. Ze
+mogen ook leeg zijn. $\Gamma$ heet het \emph{antecedent}, en $\Delta$
+heet het \emph{succedent}.
+\end{defn}
+
+Neem voor $!G$ de conjunctie van alle !!{formula}s in~$\Gamma$ (zijn er
+geen, dan nemen we daarvoor~$\ltrue$) en voor $!D$ de disjunctie van alle
+!!{formula}s in~$\Delta$ (zijn er geen, dan nemen we
+daarvoor~$\lfalse$). De sequent $\Gamma \Sequent \Delta$ is dan waar (in
+een !!{structure}~$\Struct{M}$) precies als $!G \lif !D$ waar is. In de
+klassieke logica komt dat op hetzelfde neer als: een van de !!{formula}s
+in~$\Gamma$ is onwaar, of een van de !!{formula}s in~$\Delta$ is waar.
+
+Als $\Gamma$ een multiset van !!{formula}s is, schrijven we
+$\Gamma, !A$ (of $!A, \Gamma$) voor wat je krijgt als je $!A$
+aan~$\Gamma$ toevoegt. Als $\Delta$ ook een multiset van !!{formula}s is,
+dan is $\Gamma, \Delta$ de vereniging van die twee, op de manier van
+multisets: je telt de aantallen op. Zit $!A$ in $\Gamma$ met
+\emph{multipliciteit}~n (er zitten dan $n$ exemplaren van~$!A$ in) en in
+$\Delta$ met multipliciteit~$m$, dan zit $!A$ in $\Gamma, \Delta$ met
+multipliciteit~$n+m$. Is de multiset aan een van de kanten van een
+sequent leeg, dan laten we die plek meestal gewoon open. Zo is
+$\Sequent !A$ de sequent met een leeg antecedent, en met $!A$ in het
+succedent met multipliciteit~$1$.
+
+!!^a{proof} in de sequentencalculus is een boom van sequenten. De
+bovenste sequenten, de beginsequenten, zijn axioma's van het systeem waar
+we het over hebben. En staat een sequent onder een of twee andere
+sequenten, dan moet hij daar met een afleidingsregel van dat systeem
+correct uit volgen. We kijken eerst naar twee verschillende systemen voor
+de klassieke logica, $\Log{G1c}$ en~$\Log{G3c}$. De axioma's en regels
+daarvan staan in
+\zcref{pt:seq:int:tab:G1c,pt:seq:int:tab:G3c}. \oliflabeldef{fol:seq::chap}{ (Het
+systeem \Log{LK}, zoals Gentzen het zelf opschreef, staat in
+\olref[fol][seq][]{chap}.)}{}
+
+\subfile{rules-G1c}
+\subfile{rules-G3c}
+
+De verschillen tussen de twee systemen zijn klein, maar ze zorgen er wel
+voor dat de systemen verschillende bewijstheoretische eigenschappen hebben.
+\Log{G1c} heeft axioma's $!A \Sequent !A$, waar geen andere !!{formula}s
+bij mogen staan. \Log{G3c} heeft axioma's van de vorm
+$!C, \Gamma \Sequent \Delta, !C$. Welke ``bijformules'' daar in $\Gamma$
+en~$\Delta$ staan, maakt niet uit, maar de !!{formula}~$!C$ die aan beide
+kanten staat, moet \emph{atomair} zijn. \Log{G1c} heeft twee versies van
+de regel $\LeftR{\land}$ en ook twee van de regel $\RightR{\lor}$, terwijl
+\Log{G3c} er van allebei maar één heeft. En \Log{G1c} heeft daarnaast nog
+``structurele regels'', die ``contractie'' (\LeftR{\Contraction},
+\RightR{\Contraction}) en ``verzwakking'' (\LeftR{\Weakening},
+\RightR{\Weakening}) heten.
+
+De systemen \Log{G1c} en \Log{G3c} blijken allebei correct en volledig te
+zijn voor de klassieke logica. Met andere woorden: elke sequent die in
+een van deze systemen !!{provable} is, is waar in elke !!{structure}, en
+elke sequent die waar is in elke !!{structure}, heeft !!a{proof}. De
+vraag \emph{of} een sequent !!a{proof} heeft, kun je dus ook met andere
+methoden uit de logica beantwoorden, bijvoorbeeld met die van de
+modeltheorie. En omdat je in beide systemen precies de sequenten kunt
+!!{prove} die in elke !!{structure} waar zijn, kun je er ook precies
+dezelfde sequenten mee bewijzen.
+
+Maar in de bewijstheorie gaat het er niet alleen om \emph{of} iets te
+bewijzen is, maar ook \emph{hoe}. Dan stel je vragen als ``Kun je het
+altijd zonder een bepaalde regel doen?'', ``Kun je deze regel aan het
+systeem toevoegen zonder dat er sequenten bij komen die je kunt
+bewijzen?'' of ``Kun je !!{proof}s in het ene systeem ombouwen tot
+!!{proof}s in het andere?'' Is het antwoord op zo'n vraag ``ja'', dan
+wordt dat vaak bewezen met inductie naar hoe ingewikkeld de !!{proof}s
+zijn, of, wat op hetzelfde neerkomt, met inductie naar de opbouw van de
+!!{proof}s. Dan heb je niet alleen bewezen dat het zo is (bijvoorbeeld:
+als \Log{G1c} een sequent bewijst, dan bewijst \Log{G3c} dezelfde
+sequent), je hebt ook een werkwijze gekregen (bijvoorbeeld om van
+!!{proof}s in~\Log{G1c} !!{proof}s in~\Log{G3c} te maken).
+
+Een van de belangrijkste resultaten in de bewijstheorie is de
+\emph{snede-eliminatiestelling}. Die laat zien dat we de snederegel
+\[
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$!A, \Pi \fCenter \Lambda$
+\RightLabel{\Cut}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
+aan de sequentensystemen kunnen toevoegen, en dat er dan precies dezelfde
+sequenten !!{provable} blijven. Het bewijs levert bovendien een methode
+op. Daarmee maak je van elk !!{proof} waarin de regels van \Log{G1c} (of
+\Log{G3c}) samen met \Cut{} zijn gebruikt, een !!{proof} waarin alleen de
+regels van \Log{G1c} (of \Log{G3c}) voorkomen. Deze werkwijze
+``elimineert'' de regel \Cut{} dus: ze werkt hem weg uit de !!{proof}s
+waarin hij gebruikt is. Vandaar de naam.
+
+\end{document}

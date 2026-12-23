@@ -1,0 +1,107 @@
+% Part: proof-theory
+% Chapter: cut-elimination
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{pt}{cut}{int}
+
+\olsection{Inleiding}
+
+De regel \Cut{}, de snederegel, is deze regel:
+\[
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$!A, \Pi \fCenter \Lambda$
+\RightLabel{\Cut}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
+(De !!{formula}~$!A$ heet de \emph{snedeformule}.)
+
+\Cut{} zat al in de sequentencalculus~\Log{LK} zoals Gentzen die bedacht.
+Gentzens \emph{Hauptsatz} (``hoofdstelling'') zegt dat je elke sequent die
+!!{provable} is in~\Log{LK}, ook kunt bewijzen zonder de regel \Cut{} te
+gebruiken. Met andere woorden: je kunt \Cut{} uit \Log{LK}-bewijzen
+``elimineren'', wegwerken. In onze systemen \Log{G1c} en \Log{G3c} zit
+\Cut{} niet, maar ook daar kun je de vraag stellen. Neem !!{proof}s waarin
+\Cut{} is gebruikt naast de andere regels van \Log{G1c} (of van
+\Log{G3c}). Kun je \Cut{} daaruit wegwerken? Met de termen die we al
+hebben, kun je hetzelfde ook zo vragen: is \Cut{} een toelaatbare regel in
+\Log{G1c} (of in \Log{G3c})?
+
+De snede-eliminatiestelling is misschien wel het belangrijkste en
+beroemdste resultaat uit de bewijstheorie. Om te beginnen laat ze zien dat
+\Log{G1c} en \Log{G3c} zonder een regel kunnen waarvan je op het eerste
+gezicht zou denken dat hij toch echt nodig is. Want als je bewijzen uit de
+praktijk in een formeel systeem wilt opschrijven, merk je dat je iets
+nodig hebt om met hulpstellingen om te gaan, met lemma's. Wiskundigen
+bewijzen graag iets, en beroepen zich daar dan op als ze iets anders
+bewijzen. Eerst zet je bijvoorbeeld het bewijs van een resultaat $L$ (het
+lemma) om in een !!{proof} van een sequent $\Sequent L$. Daarna neem je
+het bewijs van een tweede resultaat~$R$, waarin~$L$ wordt gebruikt, en dat
+zet je om in een !!{proof} van een sequent $L \Sequent R$. Hoe weet je dan
+dat er een bewijs van~$R$ is, dat wil zeggen !!a{proof} van alleen $\Sequent R$? Je
+hebt iets nodig om de twee !!{proof}s te combineren, en met de regel
+\Cut{} zou dat kunnen.
+
+We zeiden al dat \Log{G1c} en \Log{G3c} volledig zijn. Ze bewijzen dus
+elke sequent waarvan je zou verwachten dat hij te bewijzen is: alle
+geldige sequenten. Dat kun je rechtstreeks bewijzen. Maar in de tijd dat
+Gentzen dit schreef, was alleen van axiomatische !!{derivation}{}ssystemen
+bekend dat ze volledig zijn. Om te laten zien dat \Log{LK} volledig is,
+gaf Gentzen een vertaling van !!{derivation}s in het axiomatische systeem
+naar \Log{LK}-!!{proof}s. In die vertaling kon hij \Cut{} niet missen.
+Snede-eliminatie is niet alleen voor de klassieke logica een belangrijk
+resultaat. Ook voor veel andere logica's zijn er sequentencalculi. Bij
+sommige logica's is het moeilijk of onmogelijk om rechtstreeks te bewijzen
+dat hun sequentencalculus volledig is. Dan is een vertaling vanuit een
+ander systeem (met \Cut) de enige manier om dat te laten zien. En dan moet
+je snede-eliminatie met middelen uit de bewijstheorie bewijzen om te weten
+dat je \Cut{} kunt missen, en dat het systeem dus ook zonder \Cut{}
+volledig is.
+
+Snede-eliminatie is ook belangrijk omdat je er andere resultaten mee kunt
+krijgen, die op zichzelf interessant zijn. We zullen er twee bekijken: het
+interpolatielemma van Craig en de stelling van Herbrand.
+
+Wie snede-eliminatie bewijst, laat meestal zien hoe je een !!{proof} met
+\Cut{} erin kunt ombouwen tot een !!{proof} zonder. Dat ombouwen gebeurt
+meestal op één plek tegelijk, ``lokaal''. We nemen een stuk van
+!!a{proof} (meestal een deel!!{proof} dat eindigt met een \Cut-stap) en
+vervangen dat door een ander deel!!{proof} van dezelfde sequent, waarin de
+\Cut-stap weg is of door andere is vervangen. Zulke redeneringen leveren
+algoritmen op die stap voor stap van !!{proof}s met \Cut{} !!{proof}s
+zonder maken. Daardoor weet je meer als je snede-eliminatie ergens voor
+gebruikt. Zo kun je het interpolatielemma ook met modeltheorie bewijzen.
+Dan bewijs je iets van de vorm ``als $!A \lif !B$ geldig is, dan bestaat
+er een interpolant'' (wat een interpolant is, doet er nu nog niet toe).
+Doe je het met bewijstheorie en snede-eliminatie, dan krijg je een
+algoritme: je stopt er !!a{proof} van $!A \lif !B$ in, en er komt een
+interpolant uit. De redenering uit de bewijstheorie is \emph{constructief}
+en die uit de modeltheorie niet.
+
+Er zijn twee veelgebruikte manieren om de snede-eliminatiestelling te
+bewijzen. De ene (die teruggaat op Gentzen) laat zien dat je de bovenste
+sneden in een bewijs kunt weghalen. Daarna haal je steeds bovenste sneden
+weg, tot er geen meer over zijn. De andere (oorspronkelijk van Sch\"utte
+en Tait) kijkt naar de ingewikkeldste sneden in !!a{proof}. Die haalt een voor een de maximale sneden weg: de sneden waarvoor geldt dat geen enkele andere snede een snede!!{formula} met een grotere diepte heeft. Beide
+manieren hebben hun voor- en nadelen. Bij sommige systemen werkt de ene,
+terwijl de andere moeilijk uit te voeren is, of zelfs onmogelijk. Daarom
+beschrijven we ze allebei. We bewijzen snede-eliminatie voor~\Log{G3c}. Alleen werken we daarbij niet \Cut{} zelf weg, maar de \emph{snede met gedeelde context}, \CutCS:
+\[
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$!A, \Gamma \fCenter \Delta$
+\RightLabel{\Cut}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Als je in een sequentencalculus verzwakking en contractie mag gebruiken
+(omdat het gewoon regels zijn, zoals in \Log{G1c}, of omdat het
+toelaatbare regels zijn, zoals in \Log{G3c}), kun je \CutCS{} nabootsen
+met \Cut{}, en andersom. We kiezen \CutCS{} en niet \Cut{}, omdat de
+eerste manier van snede-eliminatie makkelijker te beschrijven is
+voor~\CutCS, en omdat de tweede manier alleen werkt voor~\CutCS.
+
+\end{document}

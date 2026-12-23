@@ -1,0 +1,236 @@
+% Part: proof-theory
+% Chapter: cut-elimination
+% Section: midsequent
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{pt}{cut}{mid}
+
+\olsection{De middensequentstelling en de stelling van Herbrand}
+
+Een belangrijk gevolg van de snede-eliminatiestelling is de
+middensequentstelling. Stel dat er !!a{proof}~$\pi$
+van~$\Gamma \Sequent \Delta$ is waarin elke !!{formula} al haar kwantoren
+vooraan heeft staan. Dan is er volgens die stelling ook
+!!a{proof}~$\pi'$ met daarin een sequent $S \ident \Pi \Sequent \Lambda$
+die alles in tweeën deelt: alle stappen boven $S$ in~$\pi'$ zijn
+propositioneel, en alle stappen onder~$S$ zijn kwantorstappen. Zo'n
+sequent heet de \emph{middensequent}. (We zeggen dat
+!!a{formula}~$!A$ \emph{prenex} is, of in \emph{prenexvorm} staat, als ze
+de vorm
+\[\mathsf{Q}_1x_1\dots\mathsf{Q}_nx_n\,!B(x_1,\dots,x_n)\]
+heeft, waarin elke $\mathsf{Q}_i$ een $\lforall$ of een~$\lexists$ is.) Een
+belangrijk gevolg van de middensequentstelling is weer de stelling van
+Herbrand. Het algemene geval daarvan is wat lastig te beschrijven, maar in grote lijnen zegt ze dit: voor elke !!{provable}s
+!!{sentence}~$!A$ van de eerste-ordelogica is er een tautologie~$!A'$ uit
+de propositielogica waaruit je $!A$ kunt bewijzen. Dit is de versie voor
+!!{sentence}s van de vorm~$\lexists[x][!B(x)]$ waarin $!B$ kwantorvrij is, dat wil zeggen geen kwantoren heeft:
+
+\begin{thm}[Stelling van Herbrand]
+Stel dat $!B(x)$ kwantorvrij is en dat $\Proves \lexists[x][!B(x)]$. Dan
+zijn er termen~$t_1$, \dots, $t_n$ waarvoor
+$\Proves !B(t_1) \lor \dots \lor !B(t_n)$.
+\end{thm}
+
+De !!{formula}~$!B(t_1) \lor \dots \lor !B(t_n)$ heet een
+\emph{herbranddisjunctie} van~$\lexists[x][!B(x)]$. Omdat $!B$ kwantorvrij
+is, is deze disjunctie dat ook. Is ze !!{provable}, dan is er dus een
+snedevrij bewijs van, en dat is dan !!a{proof} met alleen propositionele
+stappen. Daarom is ze een tautologie.
+
+Het moeilijke deel van de stelling van Herbrand is laten zien dat er bij
+elke !!{provable}s !!{formula}~$\lexists[x][!B(x)]$ een
+herbranddisjunctie bestaat. Andersom is het makkelijk: als
+$\lexists[x][!B(x)]$ een herbranddisjunctie heeft, dan is
+$\lexists[x][!B(x)]$ te bewijzen. Uit de herbranddisjunctie volgt zelfs
+$\lexists[x][!B(x)]$. Dit is bijvoorbeeld !!a{proof} in~$\Log{G3c}$ voor
+het geval $n=2$:
+\[
+\Axiom$!B(t_1) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
+\Axiom$!B(t_2) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$!B(t_1) \lor !B(t_2) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$!B(t_1) \lor !B(t_2) \fCenter \lexists[x][!B(x)], !B(t_2)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$!B(t_1) \lor !B(t_2) \fCenter \lexists[x][!B(x)]$
+\DisplayProof
+\]
+
+Hoe haal je nu de herbranddisjunctie uit !!a{proof}~$\pi$
+van~$\Sequent \lexists[x][!B(x)]$? Neem eerst het geval waarin in een
+snedevrij !!{proof}~$\pi$ alle $\RightR{\lexists}$-stappen aan het eind
+staan:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$ \fCenter \lexists[x][!B(x)], !B(t_1), \dots, !B(t_n)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$ \fCenter \lexists[x][!B(x)], !B(t_2), \dots, !B(t_n)$
+\RightLabel{$(n-1) \times \RightR{\lexists}$}
+\Deduce$ \fCenter \lexists[x][!B(x)]$
+\DisplayProof
+\]
+Stel dat dit alle $\RightR{\lexists}$-stappen in~$\pi$ zijn waarin
+$\lexists[x][!B(x)]$ actief is. Dan zitten er in~$\pi_1'$ geen andere
+kwantorstappen. Want in $!B(x)$ zitten verder geen kwantoren, en in de
+eindsequent staan links geen !!{formula}s. Met andere woorden:
+$ \fCenter \lexists[x][!B(x)], !B(t_1), \dots, !B(t_n)$ is de
+middensequent van~$\pi$. Boven de middensequent zijn er geen
+kwantorstappen. Daarom staat $\lexists[x][!B(x)]$ in alle sequenten
+daarboven, en is die formule daar nergens actief en nergens de hoofdformule. We kunnen die dus uit het !!{proof}~$\pi_1$ weghalen, en dan krijgen we
+!!a{proof} van~$\fCenter !B(t_1), \dots, !B(t_n)$. Passen we dan nog
+$n-1$ keer $\RightR{\lor}$ toe, dan krijgen we !!a{proof} van de
+herbranddisjunctie~$\Sequent !B(t_1) \lor \dots \lor !B(t_n)$.
+
+Het probleem is dat we niet mogen aannemen dat een !!{proof} van
+$\Sequent \lexists[x][!B(x)]$ al zijn \RightR{\lexists}-stappen in één blok
+aan het eind heeft, zelfs niet als het snedevrij is. Tussen die
+\RightR{\lexists}-stappen kunnen er andere zitten, waarin een van de
+$!B(t_i)$ de hoofdformule is. Daarom hebben we de middensequentstelling
+nodig.
+
+\begin{thm}[Middensequentstelling]\ollabel{thm:midsequent} Als er een
+  \Log{G3c}-!!{proof}~$\pi$ van $\Gamma \Sequent \Delta$ is waarbij alle
+  !!{formula}s in $\Gamma$ en $\Delta$ prenex zijn, dan is er
+  !!a{proof}~$\pi'$ met daarin een sequent $\Pi \Sequent \Lambda$ waarvoor
+  geldt: alle stappen eronder zijn kwantorstappen, en alle stappen erboven
+  zijn propositionele stappen.
+\end{thm}
+
+\begin{proof}
+  De \emph{orde} van een kwantorstap in~$\pi$ is het aantal propositionele
+  stappen dat eronder staat. De orde~$o(\pi)$ van $\pi$ is de som van de
+  orden van alle kwantorstappen in~$\pi$. Als $o(\pi) = 0$, dan staat er
+  onder geen enkele kwantorstap een propositionele stap, en zijn we klaar.
+  Alle kwantorstappen hebben namelijk één premisse, en dus is er precies
+  één bovenste kwantorstap. De premisse daarvan is de middensequent.
+
+  Als $o(\pi) > 0$, kies dan een onderste kwantorstap met orde $>0$. Omdat
+  de orde $>0$ is, moet er een propositionele stap onder staan. En omdat
+  het een onderste is, kan de conclusie ervan niet de premisse van een
+  kwantorstap zijn. Anders zou er onder die tweede kwantorstap, die lager
+  staat, ook een propositionele stap staan. We onderscheiden nu gevallen (en dat zijn er veel!): welke kwantorstap hebben we, en welke propositionele stap staat daaronder? In de eindsequent staan alleen
+  formules in prenexvorm. Daarom kan de hoofdformule van de kwantorstap
+  niet actief zijn in de propositionele stap die erop volgt. Anders zou er
+  in de hoofdformule van die stap een kwantor binnen het bereik van een
+  verbindingsteken uit de propositielogica staan. Volgens de sub!!{formula}-eigenschap is elke !!{formula} in het !!{proof} een sub!!{formula} van !!a{formula} in de eindsequent, en dat zou dan ook voor deze hoofdformule moeten gelden. Dus is de hoofdformule van de kwantorstap
+  een !!{element} van de context van de propositionele stap daaronder.
+
+  Hier zijn twee voorbeelden:
+
+Stel eerst dat we een $\RightR{\lforall}$ hebben die eindigt in de
+rechterpremisse van $\LeftR{\lif}$. Het deel!!{proof} van~$\pi$ waar het om gaat, is dan~$\pi_1$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma' \fCenter \Delta', \lforall[x][!A(x)], !B$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!C, \Gamma' \fCenter \Delta', !A(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$!C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)]$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)]$
+\DisplayProof
+\]
+We mogen aannemen dat $\pi$ regulier is. Dan komt de eigenvariabele~$c$
+buiten~$\pi_3$ niet voor, en dus ook niet in $!B \lif !C$ of in~$\pi_2$.
+Neem nu het bewijs~$\pi_1'$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma' \fCenter \Delta', \lforall[x][!A(x)], !A(c), !B$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)], !A(c)$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)], !A(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$!B \lif !C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)], \lforall[x][!A(x)]$
+\DisplayProof
+\]
+waarin we $\pi_2'$ uit~$\pi_2$ krijgen door rechts te verzwakken
+met~$!A(c)$. (Daarbij komen er geen stappen bij, en zeker geen kwantorstappen
+die iets aan de orde zouden kunnen veranderen. Ook wordt er in~$\pi_2$ geen
+enkele eigenvariabelevoorwaarde geschonden, want geen van de constantsymbolen in~$!A(c)$ is
+in~$\pi_2$ als eigenvariabele gebruikt.) Aan de
+eigenvariabelevoorwaarde van \RightR{\lforall} is nog steeds voldaan, want
+$c$ komt niet voor in~$!B \lif !C$.
+
+Contractie is toelaatbaar, en zo krijgen we !!a{proof}~$\pi_1''$ van
+$!B \lif !C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)]$. Bij het samentrekken van $\lforall[x][!A(x)]$ met $\RightR{\Contraction}$, en bij het omkeren van $\RightR{\lforall}$ dat daarvoor nodig is, verandert er niets aan de orde van de stappen. Er worden hoogstens stappen weggehaald. In~$\pi_1''$ zitten dus niet meer kwantorstappen dan
+in~$\pi_1$. En onder elke kwantorstap in~$\pi_1''$ staan evenveel
+propositionele stappen als onder de overeenkomstige stap in~$\pi_1$. Er is
+één uitzondering, de laatste \RightR{\lforall}: daar stond in~$\pi$ een
+\LeftR{\lif} onder, en die hebben we in~$\pi_1''$ erboven gezet. Vervang
+$\pi_1$ in $\pi$ door $\pi_1''$. Het !!{proof} dat je dan krijgt, heeft een
+lagere orde, want in elk geval is de orde van de $\RightR{\lforall}$-stap
+(minstens)~$1$ kleiner geworden. Gebruik nu de inductiehypothese.
+
+De gevallen waarin de kwantorstap een \RightR{\lexists} is, zijn nog
+makkelijker. Er is geen contractie nodig, en we hoeven ons geen zorgen te
+maken over een eigenvariabelevoorwaarde. Stel bijvoorbeeld dat er na
+$\RightR{\lexists}$ een $\RightR{\land}$ komt (en dat het deze keer om de
+linkerpremisse gaat). Het deel!!{proof} waar het om gaat, is $\pi_1$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !A(t), !B$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !B$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !B \land !C$
+\DisplayProof
+\]
+Vervang $\pi_1$ in~$\pi$ door $\pi_1'$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !A(t), !B$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !A(t), !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !A(t), !B \land !C$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !B \land !C$
+\DisplayProof
+\]
+waarin we $\pi_3'$ uit $\pi_3$ krijgen door rechts te verzwakken
+met~$!A(t)$. Bij deze verzwakking zetten we alleen rechts in elke sequent
+van~$\pi_3$ een $!A(t)$ erbij. De orde van de kwantorstappen verandert er
+dus niet door. In~$\pi'$ is de orde van elke kwantorstap hetzelfde als
+in~$\pi$, behalve van de \RightR{\lexists}-stap die we van plaats hebben
+laten wisselen met~\RightR{\land}. Daarvan is de orde $1$ kleiner geworden.
+We mogen de inductiehypothese gebruiken.
+\end{proof}
+
+\begin{prob}
+Beschrijf in het bewijs van \olref{thm:midsequent} het geval waarin
+\LeftR{\lexists} eindigt in de premisse van~\RightR{\lif}, en het geval
+waarin \LeftR{\lforall} eindigt in de linkerpremisse van~\LeftR{\lor}.
+\end{prob}
+
+\begin{proof}[Bewijs van de stelling van Herbrand]
+Stel dat $\pi$ eindigt in $\Sequent \lexists[x][!A(x)]$. Met
+\olref{thm:midsequent} kunnen we $\pi$ ombouwen tot !!a{proof}~$\pi'$ met
+een middensequent~$S$, en die moet de vorm
+\[\Sequent
+\lexists[x][!A(x)], !A(t_1), \dots, !A(t_n).\]
+hebben. Omdat alle stappen boven $S$ propositioneel zijn, kan
+$\lexists[x][!A(x)]$ in een stap boven~$S$ niet de hoofdformule zijn. Deze formule is niet atomair, en kan dus ook in een axioma niet de hoofdformule zijn.
+En $\lexists[x][!A(x)]$ kan geen echte subformule van $!A(t_1)$ zijn (denk eraan dat $!A(x)$ kwantorvrij is), en is boven~$S$ dus ook niet actief. Halen we $\lexists[x][!A(x)]$ weg
+uit het deel!!{proof} dat eindigt
+in~$S$, dan krijgen we daarom een correct !!{proof} van
+$\Sequent !A(t_1), \dots, !A(t_n)$. En met $n-1$ stappen
+$\RightR{\lor}$ krijgen we daaruit !!a{proof} van
+$\Sequent !A(t_1) \lor \dots \lor !A(t_n)$.
+\end{proof}
+
+\end{document}

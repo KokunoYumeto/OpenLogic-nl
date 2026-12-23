@@ -1,0 +1,163 @@
+% Part: many-valued-logics
+% Chapter: sequent-calculus
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{mvl}{seq}{prf}
+
+\olsection{Begrippen over formele afleidingen}
+
+\begin{explain}
+We hebben een aantal belangrijke semantische begrippen gedefinieerd
+(geldigheid, semantisch gevolg, vervulbaarheid). Net zo definiëren we nu de
+bijbehorende \emph{bewijstheoretische begrippen}. Daarbij kijken we niet of
+!!{sentence}s waar zijn in !!{structure}s, maar naar de
+!!{derivability} of !!{nonderivability} van bepaalde sequenten. Het was
+een belangrijke ontdekking dat deze begrippen samenvallen. Dat ze dat doen, is
+wat de \emph{correctheids-} en de \emph{volledigheidsstelling} zeggen.
+\end{explain}
+
+\begin{defn}[Stellingen]
+!!^a{sentence}~$!A$ is een \emph{stelling} als er in~$\Log{LK}$ !!a{derivation}
+is van de sequent $\quad \Sequent !A$. We schrijven $\Proves
+!A$ als $!A$ een stelling is, en $\Proves/ !A$ als dat niet zo is.
+\end{defn}
+
+\begin{defn}[!!^{derivability}]
+!!^a{sentence}~$!A$ is \emph{!!{derivable} uit} een verzameling
+!!{sentence}s~$\Gamma$, geschreven $\Gamma \Proves !A$, precies als er een
+eindige deelverzameling~$\Gamma_0 \subseteq \Gamma$ is, en een rij $\Gamma_0'$
+van de !!{sentence}s in~$\Gamma_0$, waarvoor $\Log{LK}$ de sequent
+$\Gamma_0' \Sequent !A$ afleidt. Als $!A$ niet !!{derivable} is uit $\Gamma$,
+schrijven we $\Gamma \Proves/ !A$.
+\end{defn}
+
+Door de regels voor contractie, verzwakking en verwisseling maakt het niet uit in
+welke volgorde en hoe vaak de !!{sentence}s in~$\Gamma_0'$ staan: als de
+sequent $\Gamma_0' \Sequent !A$ !!{derivable} is, dan is
+$\Gamma_0'' \Sequent !A$ het ook, voor elke $\Gamma_0''$ waarin dezelfde
+!!{sentence}s staan als in~$\Gamma_0'$. Neem bijvoorbeeld $\Gamma_0 = \{!B, !C\}$.
+Dan zijn $\Gamma_0' = \tuple{!B, !B, !C}$ en $\Gamma_0'' =
+\tuple{!C, !C, !B}$ allebei rijen waarin alleen de !!{sentence}s
+uit~$\Gamma_0$ staan. Is een sequent met de ene rij !!{derivable}, dan is die met de
+andere het ook. Bijvoorbeeld:
+\begin{prooftree}
+  \AxiomC{}
+  \Deduce$!B, !B, !C \fCenter !A$
+  \RightLabel{\LeftR{\Contraction}}
+  \UnaryInf$!B, !C \fCenter !A$
+  \RightLabel{\LeftR{\Exchange}}
+  \UnaryInf$!C, !B \fCenter !A$
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!C, !C, !B \fCenter !A$
+\end{prooftree}
+Vanaf nu spreken we af: als $\Gamma_0$ een eindige verzameling
+!!{sentence}s is, dan staat $\Gamma_0 \Sequent !A$ voor elke sequent waarvan het
+antecedent een rij !!{sentence}s uit~$\Gamma_0$ is. Zo nodig denken we er stilzwijgend
+contracties, verwisselingen en verzwakkingen bij.
+
+\begin{defn}[Consistentie]
+Een verzameling zinnen~$\Gamma$ is \emph{inconsistent} precies als er een
+eindige deelverzameling~$\Gamma_0 \subseteq \Gamma$ is waarvoor $\Log{LK}$
+de sequent $\Gamma_0 \Sequent \quad$ afleidt. Is $\Gamma$ niet
+inconsistent, dus leidt $\Log{LK}$ voor geen enkele eindige $\Gamma_0 \subseteq \Gamma$
+de sequent $\Gamma_0 \Sequent \quad$ af, dan zeggen we dat $\Gamma$
+\emph{consistent} is.
+\end{defn}
+
+\begin{prop}[Reflexiviteit]
+\ollabel{prop:reflexivity}
+Als $!A \in \Gamma$, dan $\Gamma \Proves !A$.
+\end{prop}
+
+\begin{proof}
+De beginsequent $!A \Sequent !A$ is !!{derivable}, en $\{!A\}
+\subseteq \Gamma$.
+\end{proof}
+  
+\begin{prop}[Monotonie]
+\ollabel{prop:monotonicity}
+Als $\Gamma \subseteq \Delta$ en $\Gamma \Proves !A$, dan $\Delta
+\Proves !A$.
+\end{prop}
+
+\begin{proof}
+Stel dat $\Gamma \Proves !A$, dus dat er een eindige $\Gamma_0
+\subseteq \Gamma$ is waarvoor $\Gamma_0 \Sequent !A$
+!!{derivable} is. Omdat $\Gamma \subseteq \Delta$, is $\Gamma_0$
+ook een eindige deelverzameling van~$\Delta$. De !!{derivation} van $\Gamma_0
+\Sequent !A$ laat dus ook zien dat $\Delta \Proves !A$.
+\end{proof}
+
+\begin{prop}[Transitiviteit]
+\ollabel{prop:transitivity}
+Als $\Gamma \Proves !A$ en $\{!A\} \cup \Delta \Proves
+!B$, dan $\Gamma \cup \Delta \Proves !B$.
+\end{prop}
+
+\begin{proof}
+Als $\Gamma \Proves !A$, dan is er een eindige $\Gamma_0 \subseteq \Gamma$
+en !!a{derivation}~$\pi_0$ van $\Gamma_0 \Sequent !A$. Als $\{!A\}
+\cup \Delta \Proves !B$, dan is er voor een of andere eindige deelverzameling
+$\Delta_0 \subseteq \Delta$ !!a{derivation}~$\pi_1$ van $!A, \Delta_0
+\Sequent !B$. Kijk nu naar deze !!{derivation}:
+\begin{prooftree}
+  \AxiomC{}
+  \RightLabel{$\pi_0$}
+  \Deduce$\Gamma_0 \fCenter !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!A, \Delta_0 \fCenter !B$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma_0, \Delta_0 \fCenter !B$
+\end{prooftree}
+Omdat $\Gamma_0 \cup \Delta_0 \subseteq \Gamma \cup \Delta$, laat die
+zien dat $\Gamma \cup \Delta \Proves !B$.
+\end{proof}
+
+In het bijzonder betekent dit: als $\Gamma \Proves !A$ en $!A
+\Proves !B$, dan $\Gamma \Proves !B$. Ook volgt eruit: als $!A_1,
+\dots, !A_n \Proves !B$ en $\Gamma \Proves !A_i$ voor elke~$i$, dan
+$\Gamma \Proves !B$.
+
+\begin{prop}
+\ollabel{prop:incons}
+$\Gamma$ is inconsistent precies als $\Gamma \Proves {!A}$ voor elke
+  zin~$!A$.
+\end{prop}
+
+\begin{proof}
+Opgave.
+\end{proof}
+
+\begin{prob}
+Bewijs \olref{prop:incons}
+\end{prob}
+
+\begin{prop}[Compactheid]
+  \ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item Als $\Gamma \Proves !A$, dan is er een eindige deelverzameling $\Gamma_0
+    \subseteq \Gamma$ waarvoor $\Gamma_0 \Proves !A$.
+  \item Als elke eindige deelverzameling van~$\Gamma$
+    consistent is, dan is $\Gamma$ consistent.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item Als $\Gamma \Proves !A$, dan is er een eindige deelverzameling
+      $\Gamma_0 \subseteq \Gamma$ waarvoor de sequent $\Gamma_0
+      \Sequent !A$ !!a{derivation} heeft. En dus $\Gamma_0
+      \Proves !A$.
+    \item Als $\Gamma$ inconsistent is, dan is er een eindige
+      deelverzameling~$\Gamma_0 \subseteq \Gamma$ waarvoor $\Log{LK}$
+      de sequent $\Gamma_0 \Sequent \quad$ afleidt. Maar dan is $\Gamma_0$ een
+      eindige deelverzameling van~$\Gamma$ die inconsistent is.
+  \end{enumerate}
+\end{proof}
+
+\end{document}

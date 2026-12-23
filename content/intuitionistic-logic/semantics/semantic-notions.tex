@@ -1,0 +1,75 @@
+% part: intuitionistic-logic
+% chapter: semantics
+% section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{int}{sem}{sem}
+
+\olsection{Semantische begrippen}
+
+\begin{defn}
+  We zeggen dat $!A$ \emph{waar is in het model $\mModel{M} =
+  \tuple{W,R,V}$}, $ \mSat{M}{!A}$, precies als $\mSat{M}{!A}[w]$ voor alle $w
+  \in W$. De formule $!A$ is \emph{geldig}, $\Entails !A$, precies als ze waar
+  is in alle modellen. Uit een verzameling !!{formula}s~$\Gamma$
+  \emph{volgt}~$!A$, $\Gamma \Entails !A$, precies als voor elk
+  model~$\mModel{M}$ en elke~$w$ met $\mSat{M}{\Gamma}[w]$ geldt dat
+  $\mSat{M}{!A}[w]$.
+\end{defn}
+
+\begin{prop}\ollabel{prop:sat-entails}
+  \begin{enumerate}
+  \item\ollabel{prop:sat-entails1} Als $\mSat{M}{\Gamma}[w]$ en
+    $\Gamma \Entails !A$, dan $\mSat{M}{!A}[w]$.
+  \item\ollabel{prop:sat-entails2} Als $\mSat{M}{\Gamma}$ en $\Gamma
+    \Entails !A$, dan $\mSat{M}{!A}$.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item Stel dat $\mSat{M}{\Gamma}$. Omdat $\Gamma \Entails !A$, weten we: als
+    $\mSat{M}{\Gamma}[w]$, dan $\mSat{M}{!A}[w]$. En omdat
+    $\mSat{M}{\Gamma}[u]$ voor elke $u \in W$, geldt ook
+    $\mSat{M}{\Gamma}[w]$. Dus $\mSat{M}{!A}[w]$.
+  \item Dit volgt meteen uit \olref{prop:sat-entails1}.
+  \end{enumerate}
+\end{proof}
+
+
+\begin{defn}\ollabel{defn:restrict}
+  Neem een relationeel model $\mModel{M}$ en een wereld $w \in W$. De
+  \emph{restrictie} $\mModel{M}_w=\tuple{W_w, R_w, V_w}$ van~$\mModel{M}$
+  tot~$w$ is wat je overhoudt als je alleen de werelden neemt die je vanuit~$w$
+  kunt bereiken:
+  \begin{align*}
+    W_w & = \Setabs{u \in W}{Rwu},\\
+    R_w  & = R \cap (W_w)^2, \text{ en}\\
+    V_w(p) & = V(p) \cap W_w.
+  \end{align*}
+\end{defn}
+
+\begin{prop}\ollabel{prop:restrict}
+  $\mSat{M}{!A}[w]$ precies als $\mSat{M_w}{!A}$.
+\end{prop}
+
+\begin{prob}
+  Bewijs \olref[int][sem][sem]{prop:restrict}.
+\end{prob}
+
+\begin{prop}
+  Stel dat voor elk model~$\mModel{M}$ met $\mSat{M}{\Gamma}$ ook
+  $\mSat{M}{!A}$ geldt. Dan $\Gamma \Entails !A$.
+\end{prop}
+
+\begin{proof}
+  Stel dat $\mSat{M}{\Gamma}[w]$. We passen \olref{prop:restrict} toe op
+  elke~$!B \in \Gamma$, en krijgen $\mSat{M_w}{\Gamma}$. Volgens de aanname
+  geldt dan $\mSat{M_w}{!A}$. Nog een keer \olref{prop:restrict} geeft
+  $\mSat{M}{!A}[w]$.
+\end{proof}
+
+\end{document}

@@ -1,0 +1,43 @@
+% bd-print-cover.tex
+
+% make a cover PDF for KDP Crown Quarto booksize.
+
+\documentclass[cover]{../../../../sty/open-logic-book}
+
+\def\olpath{../../../..}
+
+\newcommand*{\ollangid}{nl-gewoon}
+\newcommand*{\ollanguage}{dutch}
+
+\input{\olpath/sty/open-logic.sty}
+
+\input{bd-metadata.tex}
+
+% the width of the spine: the number of pages of the print version
+\IfFileExists{bd-print-nl-gewoon.pdf}{\pdfximage{bd-print-nl-gewoon.pdf}\edef\olpages{\the\pdflastximagepages}}{\PackageError{OpenLogic}{Typeset bd-print.tex first}{}}
+\expandafter\setOLPpagenumber\expandafter{\olpages}
+
+\definecolor{OLPcolor}{RGB}{124,67,110}
+\definecolor{OLPdkcolor}{RGB}{173, 94, 153}
+\definecolor{OLPltcolor}{RGB}{239,189,227}
+
+%\usepackage[x-1a]{pdfx}
+
+% the title in a size at which its longest word fits
+\renewcommand*{\OLPtitlecoverfont}{\fontsize{63pt}{68pt}\sffamily\bfseries}
+
+\begin{document}
+
+\OLPprintcover{\hfill
+\includegraphics[width=.29\textwidth]{\olpath/assets/portraits/barcan-circle.pdf}
+\includegraphics[width=.29\textwidth]{\olpath/assets/portraits/carnap-circle.pdf}\hfill{}
+
+\includegraphics[width=.29\textwidth]{\olpath/assets/portraits/antonelli-circle.pdf}\hfill
+\includegraphics[width=.29\textwidth]{\olpath/assets/portraits/lewis-circle.pdf}\hfill
+\includegraphics[width=.29\textwidth]{\olpath/assets/portraits/prior-circle.pdf}
+
+\hfill\includegraphics[width=.29\textwidth]{\olpath/assets/portraits/heyting-circle.pdf}
+\includegraphics[width=.29\textwidth]{\olpath/assets/portraits/kripke-circle.pdf}\hfill{}
+
+\vspace{-.5cm}}
+\end{document}

@@ -61,7 +61,7 @@ $\Sat{M}{\fn{Inf}}$ precies als
   precies de getuige die we nodig hebben.
 \end{proof}
 
-Een niet-lege verzameling $M$ is !!{enumerable} als we haar
+Een verzameling $M$ is !!{enumerable} als we haar
 !!{element}s zonder herhaling op een lijst kunnen zetten. Die lijst mag
 eindig zijn:
 \[
@@ -75,9 +75,7 @@ $f(m_k) = m_{k+1}$, of $f(m_k) = m_k$ als $m_k$ het laatste
 !!{element} van de lijst is. Zo krijgen we het nodige
 !!{element} en de nodige functie. Andersom geven zo'n $z$ en $f$ de
 lijst $z$, $f(z)$, $f(f(z))$, \dots. Die somt~$M$ op, dus is $M$
-!!{enumerable}. De uitspraak over een beginpunt geldt voor niet-lege
-verzamelingen. Dat is hier genoeg, want een !!{structure} heeft een
-niet-leeg domein. In de tweede-ordelogica kunnen we het bestaan van
+!!{enumerable}. In de tweede-ordelogica kunnen we het bestaan van
 $z$ en~$f$ uitdrukken. Zo krijgen we een !!{sentence} die in
 !!a{structure} precies waar is als de !!{structure} !!{enumerable} is:
 \[
@@ -90,55 +88,9 @@ $z$ en~$f$ uitdrukken. Zo krijgen we een !!{sentence} die in
 $\Sat{M}{\fn{Count}}$ precies als $\Domain{M}$ !!{enumerable} is.
 \end{prop}
 
-\begin{proof}
-Neem eerst aan dat $\Domain{M}$ !!{enumerable} is. Laat $m_0$, $m_1$,
-\dots, een opsomming zijn. We halen alle herhalingen eruit, zodat geen
-$m_k$ tweemaal voorkomt. Voor elk element dat niet als laatste op de
-lijst staat, definiëren we $f(m_k) = m_{k+1}$. Heeft de opsomming een
-laatste element, dan stuurt de functie dat element naar zichzelf. Neem vervolgens
-$s(z) = m_0$ en $s(u) = f$. We moeten aantonen dat
-\[
-\Sat{M}{\lforall[X][((X(z) \land \lforall[x][(X(x) \lif X(u(x)))])
-    \lif \lforall[x][X(x)])]}[s]
-\]
-Kies een willekeurige $N \subseteq \Domain{M}$. Neem aan dat
-$\Sat{M}{(X(z) \land \lforall[x][(X(x) \lif
-X(u(x)))])}[\Subst{s}{N}{X}]$. Dan geldt
-$\Subst{s}{N}{X}(z) \in N$. En als $x \in N$, dan ligt ook
-$(\Subst{s}{N}{X}(u))(x) \in N$. De notatie
-$\varAssign{\Subst{s}{N}{X}}{s}{X}$ zegt dat alleen de waarde van X is
-veranderd. Daarom geldt $m_0 \in N$. Ook volgt uit $x \in N$ dat
-$f(x) \in N$. Zo krijgen we achtereenvolgens $m_0 \in N$,
-$m_1 = f(m_0) \in N$, $m_2 = f(f(m_0)) \in N$, enzovoort. De
-opsomming bevat elk element van het domein. Daarom is
-$N = \Domain{M}$ en geldt
-$\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{N}{X}]$. De keuze
-$N \subseteq \Domain{M}$ was willekeurig. Daarmee hebben we bewezen:
-$\Sat{M}{\fn{Count}}$.
+\begin{proof} Neem eerst aan dat $\Domain{M}$ !!{enumerable} is. Laat $m_0$, $m_1$, \dots, een opsomming zijn. We halen alle herhalingen eruit, zodat geen $m_k$ tweemaal voorkomt. We definiëren $f(m_k) = m_{k+1}$. Neem vervolgens $s(z) = m_0$ en $s(u) = f$. We moeten aantonen dat \[ \Sat{M}{\lforall[X][((X(z) \land \lforall[x][(X(x) \lif X(u(x)))]) \lif \lforall[x][X(x)])]}[s] \] Kies een willekeurige $M \subseteq \Domain{M}$. Neem aan dat $\Sat{M}{(X(z) \land \lforall[x][(X(x) \lif X(u(x)))])}[\Subst{s}{M}{X}]$. Dan geldt $\Subst{s}{M}{X}(z) \in M$. En als $x \in M$, dan ligt ook $(\Subst{s}{M}{X}(u))(x) \in M$. De notatie $\varAssign{\Subst{s}{M}{X}}{s}{X}$ zegt dat alleen de waarde van X is veranderd. Daarom geldt $m_0 \in M$. Ook volgt uit $x \in M$ dat $f(x) \in M$. Zo krijgen we achtereenvolgens $m_0 \in M$, $m_1 = f(m_0) \in M$, $m_2 = f(f(m_0)) \in M$, enzovoort. De opsomming bevat elk element van het domein. Daarom is $M = \Domain{M}$ en geldt $\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{M}{X}]$. De keuze $M \subseteq \Domain{M}$ was willekeurig. Daarmee hebben we bewezen: $\Sat{M}{\fn{Count}}$.
 
-Neem nu aan dat $\Sat{M}{\fn{Count}}$. Dat betekent dat
-\[
-\Sat{M}{\lforall[X][((X(z) \land \lforall[x][(X(x) \lif X(u(x)))])
-    \lif \lforall[x][X(x)])]}[s]
-\]
-voor minstens één~$s$. Neem $m = s(z)$ en $f = s(u)$. Kijk naar de
-verzameling $N = \{m, f(m), f(f(m)), \dots\}$. Deze $N$ is
-!!{enumerable}: de getoonde rij somt haar op, en eventuele herhalingen
-kunnen we weglaten. Uit de aanname volgt
-\[
-\Sat{M}{(X(z) \land \lforall[x][(X(x) \lif X(u(x)))])
-    \lif \lforall[x][X(x)]}[\Subst{s}{N}{X}]
-\]
-Verder geldt $\Sat{M}{X(z)}[\Subst{s}{N}{X}]$, want
-$N \ni m = \Subst{s}{N}{X}(z)$. Ook geldt
-$\Sat{M}{\lforall[x][(X(x) \lif
-X(u(x)))]}[\Subst{s}{N}{X}]$, want als $x \in N$, dan ligt
-$f(x) \in N$. Het antecedent en de hele als-danuitspraak zijn dus waar.
-Daarom is ook het gevolg waar:
-$\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{N}{X}]$. Dit zegt dat
-$N = \Domain{M}$. Het domein $\Domain{M}$ is dus !!{enumerable}, want
-$N$ is dat volgens de definitie.
-\end{proof}
+Neem nu aan dat $\Sat{M}{\fn{Count}}$. Dat betekent dat \[ \Sat{M}{\lforall[X][((X(z) \land \lforall[x][(X(x) \lif X(u(x)))]) \lif \lforall[x][X(x)])]}[s] \] voor minstens één~$s$. Neem $m = s(z)$ en $f = s(u)$. Kijk naar de verzameling $M = \{m, f(m), f(f(m)), \dots\}$. Deze $M$ is !!{enumerable}: de getoonde rij somt haar op. Uit de aanname volgt \[ \Sat{M}{(X(z) \land \lforall[x][(X(x) \lif X(u(x)))]) \lif \lforall[x][X(x)]}[\Subst{s}{M}{X}] \] Verder geldt $\Sat{M}{X(z)}[\Subst{s}{M}{X}]$, want $M \ni m = \Subst{s}{M}{X}(z)$. Ook geldt $\Sat{M}{\lforall[x][(X(x) \lif X(u(x)))]}[\Subst{s}{M}{X}]$, want als $x \in M$, dan ligt $f(x) \in M$. Het antecedent en de hele als-danuitspraak zijn dus waar. Daarom is ook het gevolg waar: $\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{M}{X}]$. Dit zegt dat $M = \Domain{M}$. Het domein $\Domain{M}$ is dus !!{enumerable}, want $M$ is dat volgens de definitie. \end{proof}
 
 \begin{prob}
 De !!{sentence} $\fn{Inf} \land \fn{Count}$ is precies waar in

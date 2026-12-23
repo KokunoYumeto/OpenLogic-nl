@@ -1,0 +1,109 @@
+% Part: counterfactuals
+% Chapter: introduction
+% Section: strict-conditional
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{cnt}{int}{str}
+
+\olsection{De strikte als-dan}
+
+Lewis bedacht een ander teken: de \emph{strikte als-dan}~$\strictif$. Dat
+teken past volgens hem bij ``impliceert'', en de materiële als-dan niet.
+In de modale logica over wat noodzakelijk en wat mogelijk is (de
+alethische modale logica) kun je $!A \strictif !B$ definiëren als
+$\Box(!A \lif !B)$. Een strikte als-dan is dus waar (in een wereld)
+precies als de materiële als-dan met dezelfde delen noodzakelijk is.
+
+Heeft de strikte als-dan last van de paradoxen van de materiële als-dan?
+Een strikte als-dan met een onwaar als-deel kan waar zijn, maar ook
+onwaar. Hetzelfde geldt als het dan-deel waar is. Ook is
+$(!A \strictif !B) \lor (!B \strictif !A)$ niet geldig. En
+$!A \strictif !B$ zegt niet hetzelfde als $\lnot !A \lor !B$. De strikte
+als-dan is dus niet waarheidsfunctioneel.
+
+We hebben:
+\begin{align}
+  !A \strictif !B & \Entails \lnot !A \lor !B
+  \text{ maar:}\\
+  \lnot !A \lor !B & \Entails/ !A \strictif !B\\
+  !B & \Entails/ !A \strictif !B\\
+  \lnot !A & \Entails/ !A \strictif !B\\
+  \lnot(!A \lif !B) & \Entails/ !A \land \lnot !B
+  \text{ maar:}\\
+  !A \land \lnot !B & \Entails \lnot(!A \strictif !B)
+  \intertext{Modus ponens mag bij de strikte als-dan nog steeds:}
+  !A, !A \strictif !B & \Entails !B
+  \intertext{Samennemen kan ook:}
+  !A \strictif !B,  !A \strictif !C & \Entails !A \strictif (!B \land !C)
+  \intertext{Ook bij de strikte als-dan mag je het als-deel sterker maken:}
+  !A \strictif !B & \Entails (!A \land !C) \strictif !B
+  \intertext{De strikte als-dan is ook transitief:}
+  !A \strictif !B, !B \strictif !C & \Entails !A \strictif !C
+  \intertext{En ten slotte zegt een strikte als-dan hetzelfde als de contrapositie ervan:}
+  !A \strictif !B & \Entails \lnot !B \strictif \lnot !A\\
+  \lnot !B \strictif \lnot !A & \Entails !A \strictif !B
+\end{align}
+
+\begin{prob}
+  Sommige van deze gevolgtrekkingen gelden niet voor de strikte als-dan.
+  Geef daar tegenvoorbeelden voor in \Log{S5}, dus voor:
+  \begin{enumerate}
+  \item $\lnot p \Entails/ \Box(p \lif q)$
+  \item $q \Entails/ \Box(p \lif q)$
+  \item $\lnot\Box(p \lif q) \Entails/ p \land \lnot q$
+  \item $\Entails/ \Box(p \lif q) \lor \Box(q \lif p)$
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+  Laat zien dat de andere gevolgtrekkingen wel gelden voor de strikte
+  als-dan. Geef daarvoor bewijzen in \Log{S5} van:
+  \begin{enumerate}
+  \item  $\Box(!A \lif !B) \Entails \lnot !A \lor !B$
+  \item $!A \land \lnot !B \Entails \lnot\Box(!A \lif !B)$
+  \item $!A, \Box(!A \lif !B) \Entails !B$
+  \item $\Box(!A \lif !B), \Box(!A \lif !C) \Entails \Box(!A \lif (!B
+    \land !C))$
+  \item $\Box(!A \lif !B) \Entails \Box((!A \land !C) \lif !B)$
+  \item $\Box(!A \lif !B), \Box(!B \lif !C) \Entails \Box(!A
+    \lif !C)$
+  \item $\Box(!A \lif !B) \Entails \Box(\lnot !B \lif \lnot !A)$
+  \item $\Box(\lnot !B \lif \lnot !A) \Entails \Box(!A \lif !B)$
+  \end{enumerate}
+  \end{prob}
+
+Toch heeft de strikte als-dan eigen ``paradoxen''. Een materiële
+als-dan is waar als het als-deel onwaar is of het dan-deel waar. Een
+strikte als-dan is waar als het als-deel \emph{noodzakelijk} onwaar is of
+het dan-deel noodzakelijk waar. En er is meer. Is een strikte als-dan
+waar, dan is ze noodzakelijk waar. Is ze onwaar, dan is ze noodzakelijk
+onwaar. We hebben dus:
+\begin{align}
+  \Box \lnot !A & \Entails !A \strictif !B\\
+  \Box !B & \Entails !A \strictif !B\\
+  !A \strictif !B& \Entails \Box(!A \strictif !B)\\
+  \lnot(!A \strictif !B) & \Entails \Box\lnot(!A \strictif !B)
+\end{align}
+Lees je $\strictif$ als ``impliceert'', dan is dit geen probleem. Of iets
+logisch uit iets anders volgt, is een wiskundig feit, en zo'n feit had
+niet anders kunnen zijn. Maar misschien wil je $\strictif$ gebruiken als
+logisch teken voor ``als \dots{} dan \dots'' Dan wordt het wel lastig, en
+vooral door de laatste twee. Er zijn toch echt zinnen met ``als \dots{}
+dan \dots'' die toevallig waar zijn, of toevallig onwaar; het had ook
+anders kunnen zijn. Zulke zinnen heten \emph{contingent}. De meeste
+als-danzinnen zijn zelfs zo: niet noodzakelijk en ook niet onmogelijk.
+
+\begin{prob}
+  Geef bewijzen in \Log{S5} van:
+  \begin{enumerate}
+    \item  $\Box \lnot !A \Entails !A \strictif !B$
+    \item $!A \strictif !B \Entails \Box(!A \strictif !B)$
+    \item $\lnot(!A \strictif !B)  \Entails \Box\lnot(!A \strictif !B)$
+  \end{enumerate}
+  Gebruik daarbij de definitie van $\strictif$.
+\end{prob}
+
+\end{document}

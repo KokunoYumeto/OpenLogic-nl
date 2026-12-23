@@ -1,0 +1,124 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: translation-N2i
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{pt}{nat}{tni}
+
+\olsection{Vertalen van \Log{N2} naar \Log{G2}}
+
+\begin{prop}\ollabel{prop:N2-to-G2} Als
+$\Log{N2c}\ (\Log{N2i}) \Proves \Gamma \Sequent !A$, dan
+$\Log{G2c}\ (\Log{N2i}) + \Cut \Proves \Gamma' \Sequent \Delta$, waarbij $\Gamma'$ de multiset van !!{formula}s is die je krijgt als je in $\Gamma$ de labels weghaalt. Verder is $\Delta = \{!A\}$ als $!A$ niet~$\lfalse$ is, en
+$\Delta = \emptyset$ als $!A$ dat wel is.
+\end{prop}
+
+\begin{proof}
+Ook dit bewijs gaat met inductie naar de hoogte van het !!{proof}~$\delta$
+van $\Gamma \Sequent !A$. Als $\delta$ een axioma $x:!A \Sequent !A$ is, dan
+is $\pi$ het overeenkomstige axioma $!A \Sequent !A$, of
+$\lfalse \Sequent \ $ als $!A \ident \lfalse$.
+
+Als $\delta$ eindigt met een afleidingsregel, bekijken we de gevallen één
+voor één:
+\begin{enumerate}
+  \item Stel dat $R$ de regel \Intro{\lif} is met hoofdformule
+  $!B \lif !C$, en dat $x:!B$ wel in de context van de premisse staat maar
+  niet in die van de conclusie. Dan eindigt $\delta$ in
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$x:!B, \Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  De inductiehypothese geeft ons !!a{proof}~$\pi_1$ van
+  $!B, \Gamma' \Sequent !C$ (of van $!B, \Gamma' \Sequent \ $ als
+  $!C \ident \lfalse$). Daaruit krijgen we $\pi$ met~\RightR{\lif} (als
+  $!C \ident \lfalse$, passen we eerst nog \RightR{\Weakening} toe).
+  \item Stel dat $R$ de regel \Intro{\lif} is, maar dat $x:!B$ niet in de
+  context van de premisse staat. Dan eindigt $\delta$ in
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  De inductiehypothese geeft ons !!a{proof}~$\pi_1$ van
+  $\Gamma' \Sequent !C$. Daaruit krijgen we $\pi$ door eerst
+  \LeftR{\Weakening} met~$!B$ toe te passen, en dan~\RightR{\lif}.
+  \item Als $R$ de regel \Elim{\lif} is, dan eindigt $\delta$ in
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma_1 \fCenter !B \lif !A$
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \Deduce$\Gamma_2 \fCenter !B$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$\Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  waarbij $\Gamma = \Gamma_1 \cup \Gamma_2$. De inductiehypothese geeft ons
+  !!{proof}s: $\pi_1$ van $\Gamma_1' \Sequent !B \lif !A$ en $\pi_2$ van
+  $\Gamma_2' \Sequent !B$. Het !!{proof}~$\pi$ dat we krijgen, is
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter !B \lif !A$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$\Gamma_2' \fCenter !B$
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!B \lif !A, \Gamma_2' \fCenter !A$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  De multiset $\Gamma_1' \cup \Gamma_2'$ hoeft niet gelijk te zijn aan
+  $\Gamma' = (\Gamma_1 \cup \Gamma_2)'$. Als bijvoorbeeld $x:!C$ in
+  $\Gamma_1$ én in $\Gamma_2$ zit, dan zitten er in
+  $\Gamma_1' \cup \Gamma_2'$ twee exemplaren van $!C$, maar in
+  $(\Gamma_1 \cup \Gamma_2)'$ zit er maar één. Dat kunnen we goedmaken met
+  een paar geschikte stappen \LeftR{\Contraction}.
+
+  Als $!A \ident \lfalse$, dan geeft de inductiehypothese, toegepast op
+  $\delta_2$, ons !!a{proof} van $\Gamma_2' \Sequent \ $. Daaruit krijgen we
+  het !!{proof}~$\pi$ met een paar geschikte stappen \LeftR{\Weakening} en
+  een \RightR{\Weakening} met~$!A$.
+\item Als $R$ de regel \FalseCl{} is, dan eindigt $\delta$ in
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$x: \lnot !A, \Gamma \fCenter \lfalse$
+  \RightLabel{\FalseCl}
+  \UnaryInf$\Gamma \fCenter !A$
+  \DisplayProof
+  \]
+  Volgens de inductiehypothese is er !!a{proof} $\pi_1$ van
+  $\lnot !A, \Gamma' \Sequent \ $. Voor het !!{proof}~$\pi$ nemen we
+  \[
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\fCenter !A, \lnot !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$x: \lnot !A, \Gamma' \fCenter $
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma' \fCenter !A$
+  \DisplayProof
+  \]
+\end{enumerate}
+Merk op dat alleen de vertaling van \FalseCl{} !!a{proof}~$\pi$ oplevert met
+meer dan één !!{formula} aan de rechterkant. De vertaling van een \Log{N2i}-!!{proof}
+is dus een \Log{G2i}-!!{proof}.
+\end{proof}
+
+\end{document}

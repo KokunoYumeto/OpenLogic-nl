@@ -1,0 +1,169 @@
+% Part: normal-modal-logic
+% Chapter: frame-definability
+% Section: definability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{frd}{def}
+
+\olsection{Welke frames legt een formule vast? (definieerbaarheid)}
+
+Andersom klopte \olref[acc]{thm:soundschemas} niet. Maar vervang ``model''
+door ``frame'', en het klopt wel. Voor de eigenschappen uit
+\olref[acc]{thm:soundschemas} geldt namelijk \emph{wel}: als
+!!a{formula} geldig is op een \emph{frame}, dan heeft de
+toegankelijkheidsrelatie van dat frame de bijbehorende eigenschap. Deze
+!!{formula}s leggen dus precies vast welke frames de bijbehorende
+eigenschap hebben. Dat heet: ze \emph{definiëren} die klasse van frames.
+
+\begin{defn}
+  Is $\mClass{F}$ een klasse van frames, dan zeggen we dat $!A$ de
+  klasse~$\mClass{F}$ \emph{definieert} precies als $\mModel{F} \Entails
+  !A$ geldt voor alle frames~$\mModel{F} \in \mClass{F}$, en voor geen
+  enkel ander frame.
+\end{defn}
+
+Nu gaan we voor frames volledig bewijzen welke formule welke klasse
+definieert.
+
+\begin{thm}\ollabel{thm:fullCorrespondence}
+Als de !!{formula} rechts in \olref[acc]{tab:five} geldig is op een
+frame~$\mModel{F}$, dan heeft $\mModel{F}$ de eigenschap die er links
+naast staat.
+\end{thm}
+
+\begin{proof}
+  \begin{enumerate}
+  \item Stel dat \Ax{D} geldig is op $\mModel{F} = \tuple{W, R}$, dus dat
+    $\mModel{F} \Entails \Box p \lif \Diamond p$. Neem een model
+    $\mModel{M} = \tuple{W, R, V}$ dat gebaseerd is op~$\mModel{F}$, en
+    een $w \in W$. We moeten laten zien dat er een $v$ is met~$Rwv$. Stel
+    dat die er niet is. Dan geldt voor elke~$!A$ zowel
+    $\mSat{M}{\Box !A}$ als $\mSat/{M}{\Diamond !A}[w]$, en dus ook
+    voor~$p$. Maar dan geldt $\mSat/{M}{\Box p \lif \Diamond p}[w]$, en
+    dat botst met de aanname dat $\mModel{F} \Entails \Box p \lif
+    \Diamond p$.
+  \item Stel dat \Ax{T} geldig is op $\mModel{F}$, dus dat $\mModel{F}
+    \Entails \Box p \lif p$. Neem een willekeurige wereld $w \in W$; we
+    moeten laten zien dat $Rww$. Kies $V$ zo dat $u \in V(p)$ precies als
+    $Rwu$. (Voor een $q$ die niet $p$ is, mag je $V(q)$ zelf kiezen,
+    bijvoorbeeld $V(q) = \emptyset$.) Neem $\mModel{M} = \tuple{W, R,
+    V}$. Zo is ervoor gezorgd dat $\mSat{M}{p}[u]$ voor alle $u$ met
+    $Rwu$, en dus dat $\mSat{M}{\Box p}[w]$. Maar we hebben aangenomen dat
+    $\Box p \lif p$ waar is in~$w$, en dus geldt
+    $\mSat{M}{p}[w]$. Volgens de definitie van $V$ kan dat alleen
+    als~$Rww$.
+  \item We bewijzen de contrapositie. Stel dat $\mModel{F}$ niet
+    symmetrisch is; we laten zien dat \Ax{B}, dus $p \lif \Box\Diamond
+    p$, dan niet geldig is op $\mModel{F}= \tuple{W, R}$. Als
+    $\mModel{F}$ niet symmetrisch is, zijn er $u$, $v \in W$ waarvoor $Ruv$ wel geldt
+    en $Rvu$ niet. Definieer $V$ zo dat $w \in V(p)$ precies als $Rvw$ niet geldt (en
+    kies de rest van $V$ zoals je wilt). Neem
+    $\mModel{M} =\tuple{W, R, V}$. Volgens de definitie van $V$ geldt dan
+    $\mSat{M}{p}[w]$ voor alle $w$ waarvoor $Rvw$ niet geldt, en in het
+    bijzonder $\mSat{M}{p}[u]$, want~$Rvu$ geldt niet. Ook geldt $Rvw$
+    precies als $w \notin V(p)$. Er is dus geen enkele~$w$ met $Rvw$ en
+    $\mSat{M}{p}[w]$, zodat $\mSat/{M}{\Diamond p}[v]$. En omdat~$Ruv$,
+    geldt ook $\mSat/{M}{\Box\Diamond p}[u]$. Daaruit volgt
+    $\mSat/{M}{p \lif \Box\Diamond p}[u]$, en dus is $\Ax{B}$ niet geldig
+    op~$\mModel{F}$.
+  \item Stel dat \Ax{4} geldig is op $\mModel{F} = \tuple{W,R}$, dus dat
+    $\mModel{F} \Entails \Box p \lif \Box\Box p$. Neem willekeurige
+    werelden $u$, $v$, $w \in W$ met $Ruv$ en $Rvw$; we moeten laten zien
+    dat $Ruw$. Definieer $V$ zo dat $z \in V(p)$ precies als $Ruz$ (en
+    kies de rest van $V$ zoals je wilt). Neem $\mModel{M} =\tuple{W, R,
+    V}$. Volgens de definitie van $V$ geldt $\mSat{M}{p}[z]$ voor alle
+    $z$ met $Ruz$, en dus $\mSat{M}{\Box p}[u]$. Maar volgens de aanname
+    is \Ax{4}, dus $\Box p \lif \Box \Box p$, waar in $u$, en daarom
+    geldt $\mSat{M}{\Box \Box p}[u]$. Omdat $Ruv$ en $Rvw$, geldt dan
+    $\mSat{M}{p}[w]$. Volgens de definitie van~$V$ kan dat alleen als
+    $Ruw$, en dat wilden we laten zien.
+  \item Ook hier bewijzen we de contrapositie. We nemen aan dat het frame
+    $\mModel{F} = \tuple{W, R}$ niet euclidisch is, en laten zien dat
+    \Ax{5} er niet geldig op is, dus dat $\mModel{F} \Entails/ \Diamond p
+      \lif \Box\Diamond p$. Stel dat er werelden $u$, $v$, $w \in W$ zijn waarvoor
+      $Rwu$ en $Rwv$ wel gelden, maar $Ruv$ niet. Definieer $V$ zo dat voor
+    alle werelden $z$ geldt: $z \in V(p)$ precies als~$Ruz$ \emph{niet}
+    geldt. Neem $\mModel{M} =\tuple{W, R, V}$. Volgens de aanname geldt
+    dan $\mSat{M}{p}[v]$, en omdat $Rwv$ ook $\mSat{M}{\Diamond
+      p}[w]$. Maar er is geen wereld $y$ met $Ruy$ en $\mSat{M}{p}[y]$,
+    dus $\mSat/{M}{\Diamond p}[u]$. Omdat $Rwu$, volgt daaruit
+    $\mSat/{M}{\Box\Diamond p}[w]$. Dus is \Ax{5}, $\Diamond p \lif
+    \Box\Diamond p$, onwaar in~$w$.
+  \end{enumerate}
+\end{proof}
+
+Het bewijs voor \Ax{D} verschilt van de andere: de valuatie~$V$ komt er
+niet in voor. We hebben daar in feite bewezen dat $\mModel{M}$ serieel is
+als $\mSat{M}{\Ax{D}}$. \Ax{D} definieert dus de klasse van seriële
+\emph{modellen}, en niet alleen die van seriële frames.
+
+\begin{cor}\ollabel{prop:D-serial}
+  Elk model waarin \Ax{D} waar is, is serieel.
+\end{cor}
+
+\begin{cor}
+Elke !!{formula} rechts in \olref[acc]{tab:five} definieert de klasse van
+frames met de eigenschap die er links naast staat.
+\end{cor}
+
+\begin{proof}
+  In \olref[acc]{thm:soundschemas} hebben we bewezen: als een model de
+  eigenschap links heeft, dan is de !!{formula} rechts er waar. Heeft een
+  frame~$\mModel{F}$ de eigenschap links, dan is de !!{formula} rechts dus
+  geldig op~$\mModel{F}$. In \olref{thm:fullCorrespondence} hebben we de
+  omgekeerde richting bewezen: is !!a{formula} rechts geldig
+  op~$\mModel{F}$, dan heeft $\mModel{F}$ de eigenschap links.
+\end{proof}
+
+\begin{prob}
+Laat zien: als de !!{formula} rechts in
+\olref[nml][frd][acc]{tab:anotherfive} geldig is op een
+frame~$\mModel{F}$, dan heeft $\mModel{F}$ de eigenschap die er links
+naast staat. Neem daarvoor een frame dat de eigenschap links \emph{niet}
+heeft, en definieer een geschikte~$V$ waarvoor de !!{formula} rechts
+onwaar is in een of andere wereld.
+\end{prob}
+
+Uit \olref{thm:fullCorrespondence} blijkt ook dat je de eigenschappen kunt
+combineren. Zijn bijvoorbeeld \Ax{B} en \Ax{4} allebei geldig
+op~$\mModel{F}$, dan is het frame zowel symmetrisch als transitief,
+enzovoort. Veel belangrijke modale logica's kun je beschrijven als de
+verzameling van !!{formula}s die geldig zijn op alle frames met een
+bepaalde combinatie van eigenschappen. We kunnen zo'n logica dus ook
+beschrijven als de verzameling van !!{formula}s die geldig zijn op alle
+frames waarop de bijbehorende definiërende !!{formula}s geldig zijn. Het
+klassieke systeem \Log{S4} is bijvoorbeeld de verzameling van alle
+!!{formula}s die geldig zijn op alle reflexieve en transitieve frames, dus
+op alle frames waarop \Ax{T} en~\Ax{4} allebei geldig zijn. \Log{S5} is de
+verzameling van alle formules die geldig zijn op alle reflexieve,
+symmetrische en euclidische frames, dus op alle frames waarop \Ax{T},
+\Ax{B} en \Ax{5} alle drie geldig zijn.
+
+Bij een logisch verband tussen eigenschappen van $R$ hoort in het algemeen
+een verband tussen de !!{formula}s die ze definiëren. Zo is elke
+reflexieve relatie serieel. Telkens als \Ax{T} geldig is op een frame, is
+\Ax{D} dat dus ook. (Let op: dit betekent \emph{niet} dat \Ax{D} uit
+\Ax{T} volgt. Het kan zijn dat $\mSat{M}{\Ax{T}}[w]$ geldt, en $\mSat{M}{\Ax{D}}[w]$
+niet.) Een paar van zulke verbanden zetten we op een rij.
+
+\begin{prop}\ollabel{prop:relation-facts}
+  Neem een tweeplaatsige relatie $R$ op een verzameling $W$. Dan geldt:
+  \begin{enumerate}
+  \item Als $R$ reflexief is, dan is $R$ serieel.
+  \item Als $R$ symmetrisch is, dan is $R$ transitief precies als $R$
+    euclidisch is.
+  \item Als $R$ symmetrisch of euclidisch is, dan is $R$ zwak gericht
+    ($R$ heeft de ``ruiteigenschap'').
+  \item Als $R$ euclidisch is, dan is $R$ zwak samenhangend.
+  \item Als $R$ functioneel is, dan is $R$ serieel.
+  \end{enumerate}
+\end{prop}
+
+\begin{prob}
+  Bewijs \olref[nml][frd][def]{prop:relation-facts}.
+\end{prob}
+
+\end{document}

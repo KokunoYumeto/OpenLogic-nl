@@ -1,0 +1,64 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{sth}{z}{power}
+\olsection{Machtsverzamelingen}
+
+We gaan door met nog een axioma:
+
+\begin{axiom}[Machtsverzamelingen]
+Voor elke verzameling $A$ bestaat de verzameling $\Pow{A} = \Setabs{x}{x
+\subseteq A}$.
+\[
+	\forall A \exists P \forall x(x \in P \liff (\forall z \in x)z \in A)
+\]
+\end{axiom}
+
+De rechtvaardiging is tamelijk rechttoe rechtaan. Stel dat $A$ in stap
+$S$ is gevormd. Dan waren alle leden van $A$ al vóór $S$ beschikbaar
+(volgens \stagesacc). Redeneren we zoals bij de rechtvaardiging van
+Separatie, dan zien we dat elke deelverzameling van $A$ uiterlijk in stap
+$S$ is gevormd. In elke stap na $S$ zijn die dus allemaal beschikbaar om
+er één verzameling van te vormen. En we weten dat er zo'n stap is, want
+$S$ is niet de laatste (volgens \stagessucc). Dus bestaat $\Pow{A}$.
+
+Uit het axioma van Machtsverzamelingen volgt iets moois:
+
+\begin{prop}\label{thm:Products}
+Voor alle verzamelingen $A, B$ bestaat het cartesisch product $A \times
+B$.
+\end{prop}
+
+\begin{proof}
+De verzameling $\Pow{\Pow{A \cup B}}$ bestaat volgens het axioma van Machtsverzamelingen
+en \olref[sth][z][pairs]{prop:pairsconsequences}. Volgens Separatie
+bestaat dan ook deze verzameling:
+\[
+	C = \Setabs{z \in \Pow{\Pow{A \cup B}}}{(\exists x \in A)(\exists y \in B) z = \tuple{x, y}}.
+\]
+Neem nu een $x \in A$ en een $y \in B$. De verzameling $\tuple{x, y}$
+bestaat volgens \olref[sth][z][pairs]{prop:pairsconsequences}. En omdat
+$x, y \in A \cup B$, geldt $\{x\}, \{x, y\} \in \Pow{A \cup B}$, en dus
+$\tuple{x,y} \in \Pow{\Pow{A \cup B}}$. Dus $A \times B = C$.
+\end{proof}
+
+In dit bewijs werken de axioma's van Machtsverzamelingen en Separatie samen. Dat is geen
+verrassing. Zonder Separatie zou het axioma van Machtsverzamelingen
+niet erg \emph{machtig} zijn. Separatie vertelt ons namelijk welke
+deelverzamelingen een verzameling heeft, en bepaalt dus hoe ``dik'' elke
+machtsverzameling is.
+
+\begin{prob}
+Laat zien dat voor alle verzamelingen $A, B$ geldt: (i) de verzameling
+van alle relaties met domein $A$ en beeld $B$ bestaat; en (ii) de
+verzameling van alle functies van $A$ naar $B$ bestaat.
+\end{prob}
+
+\begin{prob}
+Neem een verzameling $A$ en een equivalentierelatie $\sim$ op $A$. Bewijs
+dat de verzameling van de equivalentieklassen onder $\sim$ op $A$
+bestaat, met andere woorden, dat $\equivclass{A}{\sim}$ bestaat.
+\end{prob}
+
+\end{document}

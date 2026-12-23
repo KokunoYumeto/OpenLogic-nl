@@ -1,0 +1,109 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: segments
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{pt}{nor}{seg}
+
+\olsection{Segmenten en sneden}
+
+Een !!{introduction}{}regel met daarna een !!{elimination}{}regel is een
+omweg in !!a{proof}, en !!a{proof} normaliseren betekent dat je zulke
+omwegen weghaalt. Maar door \Elim{\lor} en \Elim{\lexists} is het zelfs al
+een beetje ingewikkeld om te zeggen wat een ``omweg die we willen weghalen''
+is. Het probleem is dit. Door die regels staat niet vast dat de
+!!{elimination}{}regel in een omweg \emph{meteen} na de
+!!{introduction}{}regel komt. Er kan een \Elim{\lor} of een \Elim{\lexists}
+tussen zitten, bijvoorbeeld:
+\[
+\AxiomC{}
+\DeduceC{$\lexists[x][!C(x)]$}
+\AxiomC{$\Discharge{!A}{x}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\DischargeRule{\Elim{\lexists}}{y}
+\BinaryInfC{$!A \lif !B$}
+\AxiomC{}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+Er kunnen zelfs willekeurig veel stappen \Elim{\lor} of \Elim{\lexists} tussen de
+\Intro{\lif} en de \Elim{\lif} zitten, bijvoorbeeld:
+\[
+\AxiomC{}
+\DeduceC{$\lexists[x][!C(x)]$}
+\AxiomC{}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!A}{x}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\AxiomC{$\Discharge{!A}{x}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\RightLabel{\Elim{\lor}}
+\TrinaryInfC{$!A \lif !B$}
+\DischargeRule{\Elim{\lexists}}{y}
+\BinaryInfC{$!A \lif !B$}
+\AxiomC{}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+In dit voorbeeld zie je dat dezelfde \Elim{\lif} zelfs bij meer dan één
+omweg kan horen, want hij komt na meer dan één~\Intro{\lif}. Om met al die
+mogelijkheden rekening te houden, beschrijven we omwegen met bepaalde rijtjes
+van plaatsen waar !!a{formula} in een \Log{N1i}-bewijs staat. Zo'n rijtje
+heet een \emph{segment}. In ons voorbeeld is het een rijtje plaatsen waar
+$!A \lif !B$ staat, waarin een nevenpremisse van $\Elim{\lor}$ of
+$\Elim{\lexists}$ op haar conclusie volgt. Er zijn in het voorbeeld twee van
+zulke segmenten, en in elk daarvan staat $!A \lif !B$ drie keer. Dit is de
+officiële definitie.
+
+\begin{defn}
+Een \emph{segment} in een \Log{N1i}-!!{proof}~$\delta$ is een rijtje
+plaatsen $!A_1$, \dots, $!A_n$ waar dezelfde !!{formula}~$!A$ in $\delta$
+staat, en waarvoor geldt:
+\begin{enumerate}
+  \item $!A_1$ is niet de conclusie van \Elim{\lor} of \Elim{\lexists};
+  \item $!A_n$ is geen nevenpremisse van \Elim{\lor} of \Elim{\lexists};
+  \item voor $i = 1$, \dots,~$n-1$ is $!A_i$ een nevenpremisse van
+  \Elim{\lor} of \Elim{\lexists}, en is $!A_{i+1}$ de conclusie van die
+  stap.
+\end{enumerate}
+De \emph{lengte} van dat segment is~$n$.
+\end{defn}
+
+Niet elk segment is iets wat we willen weghalen (een omweg). De segmenten die
+we wel willen weghalen, heten \emph{sneden}.
+
+\begin{defn}
+Een \emph{snede} is een segment waarin $!A_n$ de hoofdpremisse van een
+!!{elimination}{}stap is, en waarvoor een van deze twee dingen geldt:
+$n=1$ en $!A_1 = !A_n$ is de conclusie van een !!{introduction}{}stap of
+van~\FalseInt, of~$n>1$.
+\end{defn}
+
+Let op: zo'n snedesegment hoeft niet te beginnen met de conclusie van een
+!!{introduction}{}regel. Het hoeft alleen maar te eindigen met de
+hoofdpremisse van een !!{elimination}{}regel. Maar een segment met
+lengte~$1$ moet wel de conclusie van een !!{introduction}{}regel zijn om als
+snede te tellen.
+
+\begin{defn}
+De \emph{rang} van een snede is~$\depth{!A}$. De
+\emph{snederang}~$\cutrank{\delta}$ van !!a{proof}~$\delta$ is de hoogste
+rang van de sneden in~$\delta$. Een snede is \emph{maximaal} in~$\delta$ als haar rang gelijk is aan~$\cutrank{\delta}$, anders gezegd: als ze de hoogste rang heeft.
+De \emph{snedelengte} van~$\delta$ is de som van de lengten van alle maximale
+sneden in~$\delta$.
+\end{defn}
+
+\end{document}

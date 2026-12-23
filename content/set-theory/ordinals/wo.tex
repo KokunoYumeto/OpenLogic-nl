@@ -1,0 +1,73 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{sth}{ordinals}{wo}
+\olsection{Welordeningen}
+
+Het belangrijkste begrip is dit:
+
+\begin{defn}
+De relatie $<$ \emph{welordent} $A$ precies als aan deze twee voorwaarden
+is voldaan:
+\begin{enumerate}
+	\item $<$ is samenhangend. Dat wil zeggen: voor alle $a, b \in A$
+	geldt $a < b$ of $a = b$ of $b < a$;
+	\item elke niet-lege deelverzameling van $A$ heeft een $<$-minimaal
+	!!{element}, een element waar niets vóór komt. Dat wil zeggen: als
+	$\emptyset \neq X \subseteq A$, dan $(\exists m \in X)(\forall z \in
+	X)z \nless m$
+\end{enumerate}
+\end{defn}
+
+Je ziet snel dat de drie voorbeelden van net inderdaad welordeningen
+waren.
+
+\begin{prob}
+\Olref[sth][ordinals][idea]{sec} gaf drie voorbeelden van ordeningen van
+de natuurlijke getallen. Ga na dat ze alle drie een welordening zijn.
+\end{prob}
+
+Nu een paar opmerkingen over welordeningen, eenvoudig maar uiterst
+belangrijk.
+
+\begin{prop}\ollabel{wo:strictorder}
+Als $<$ de verzameling $A$ welordent, dan heeft elke niet-lege
+deelverzameling van $A$ precies één $<$-kleinste lid, en is $<$
+irreflexief, asymmetrisch en transitief.
+\end{prop}
+
+\begin{proof}
+Als $X$ een niet-lege deelverzameling van $A$ is, dan heeft $X$ een
+$<$-minimaal !!{element} $m$, dat wil zeggen: $(\forall z \in X)z \nless m$. Omdat $<$
+samenhangend is, geldt $(\forall z \in X)m \leq z$. Dus is $m$ het
+$<$-kleinste !!{element} van $X$.
+
+Irreflexiviteit: neem een $a \in A$. Het $<$-kleinste !!{element} van
+$\{a\}$ is $a$, dus $a \nless a$. Transitiviteit: als $a < b < c$, dan
+geldt $a < c$, want $\{a, b, c\}$ heeft een $<$-kleinste !!{element}.
+Asymmetrie volgt uit irreflexiviteit en transitiviteit.
+\end{proof}
+
+\begin{prop}\ollabel{propwoinduction}
+Als $<$ de verzameling $A$ welordent, dan geldt voor elke formule
+$\phi(x)$:
+\[
+	\text{als }(\forall a \in A)((\forall b < a)\phi(b) \lif 
+		\phi(a))\text{, dan }(\forall a \in A)\phi(a).
+\]
+\end{prop}
+
+\begin{proof}
+We bewijzen de contrapositie. Stel dat $\lnot(\forall a \in A)\phi(a)$.
+Dan is $X = \Setabs{x \in A}{\lnot\phi(x)} \neq \emptyset$. Dus heeft $X$
+een $<$-minimaal !!{element}, $a$. En dan geldt wel $(\forall b < a)\phi(b)$,
+maar ook $\lnot \phi(a)$. \end{proof}\noindent Bij deze laatste eigenschap
+denk je misschien aan het principe van sterke inductie voor de
+natuurlijke getallen: als $(\forall n \in \omega)((\forall m < n)\phi(m)
+\lif \phi(n))$, dan $(\forall n \in \omega)\phi(n)$. Door deze eigenschap
+is welordening een heel \emph{robuust} begrip.\footnote{Ter herinnering:
+alle formules mogen parameters hebben (tenzij we uitdrukkelijk iets anders
+zeggen).} 
+
+\end{document}

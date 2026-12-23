@@ -1,0 +1,114 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{sth}{ord-arithmetic}{using-addition}
+\olsection{Wat je met optellen kunt}
+
+Nu we ordinaalgetallen kunnen optellen, kunnen we van allerlei verzamelingen
+precies uitrekenen welke rang ze hebben (in de betekenis van
+\olref[spine][rank]{defnsetrank}):
+
+\begin{lem}\ollabel{rankcomputation}
+Als $\setrank{A} = \alpha$ en $\setrank{B} = \beta$, dan geldt:
+\begin{enumerate}
+	\item\ollabel{exrankpow} $\setrank{\Pow{A}} = \alpha\ordplus 1$
+	\item\ollabel{exrankpair} $\setrank{\{A, B\}} = \max(\alpha,
+	\beta) \ordplus 1$
+	\item\ollabel{exrankcup} $\setrank{A \cup B} = \max(\alpha,
+	\beta)$
+	\item\ollabel{exranktuple} $\setrank{\tuple{A,B}} = \max(\alpha,
+	\beta) \ordplus  2$
+	\item\ollabel{exranktimes} $\setrank{A \times B} \leq \max(\alpha,
+	\beta) \ordplus  2$
+	\item\ollabel{exrankunion} $\setrank{\bigcup A} = \alpha$ als
+	$\alpha$ leeg is of een limiet; $\setrank{\bigcup A} = \gamma$ als
+	$\alpha = \gamma\ordplus 1$
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+We gebruiken de hele tijd \olref[spine][rank]{ranksupstrict}.
+
+\emph{\olref{exrankpow}.} Als $x \subseteq A$, dan $\setrank{x} \leq
+\setrank{A}$. Dus $\setrank{\Pow{A}} \leq \alpha \ordplus  1$. En omdat in het
+bijzonder $A \in \Pow{A}$, geldt $\setrank{\Pow{A}} = \alpha \ordplus  1$.
+
+\emph{\olref{exrankpair}.} Volgens \olref[spine][rank]{ranksupstrict}.
+
+\emph{\olref{exrankcup}.} Volgens \olref[spine][rank]{ranksupstrict}.
+
+\emph{\olref{exranktuple}.} Volgens \olref{exrankpair}, twee keer.
+
+\emph{\olref{exranktimes}.} Gebruik dat $A \times B \subseteq \Pow{\Pow{A
+\cup B}}$, en pas \olref{exranktuple} toe.
+
+\emph{\olref{exrankunion}.} Als $\alpha = \gamma\ordplus 1$, dan is er een $c
+\in A$ met $\setrank{c} = \gamma$, en geen enkel !!{element} van $A$ heeft
+een hogere rang. Dus $\setrank{\bigcup A} = \gamma$. Als $\alpha$ een
+limietordinaalgetal is, dan heeft $A$ !!{element}s waarvan de rang zo dicht
+bij $\alpha$ komt als je maar wilt (maar wel strikt kleiner dan $\alpha$
+blijft). Dan heeft $\bigcup A$
+ook zulke !!{element}s.
+Dus $\setrank{\bigcup A} = \alpha$.
+\end{proof}
+\noindent
+Zoek zelf eens uit waarom er in \olref{exranktimes} een
+\emph{on}gelijkheid staat.
+
+\begin{prob}
+Geef verzamelingen $A$ en $B$ waarvoor $\setrank{A \times B}=
+\max(\setrank{A}, \setrank{B})$. Geef verzamelingen $A$ en $B$ waarvoor
+$\setrank{A \times B} = \max(\setrank{A}, \setrank{B}) \ordplus  2$. Zijn er
+nog andere rangen mogelijk?
+\end{prob}
+
+Wat zou het kunnen betekenen dat een ordinaalgetal ``eindig'' of ``oneindig'' is? Daar kun je verschillende redelijke dingen over zeggen, en we kunnen nu laten zien dat die op hetzelfde neerkomen:
+
+\begin{lem}\ollabel{ordinfinitycharacter}
+Voor elk ordinaalgetal $\alpha$ zijn deze beweringen gelijkwaardig:
+\begin{enumerate}
+	\item\ollabel{ord:notinomega} $\alpha\notin \omega$, dat wil
+zeggen: $\alpha$ is geen natuurlijk getal
+	\item\ollabel{ord:omegaplus} $\omega \leq \alpha$
+	\item\ollabel{ord:oneplus} $1 \ordplus  \alpha = \alpha$
+	\item\ollabel{ord:plusone} $\alpha \approx \alpha\ordplus 1$,
+dat wil zeggen: $\alpha$ en $\alpha\ordplus 1$ zijn gelijkmachtig
+	\item\ollabel{ord:infinite} $\alpha$ is Dedekind-oneindig
+	\end{enumerate}
+\end{lem}
+\noindent
+We hebben dus vijf manieren om te zeggen wanneer een ordinaalgetal (on)eindig is, en ze zijn bewijsbaar gelijkwaardig.
+
+\begin{proof}
+\emph{\olref{ord:notinomega} $\Rightarrow$ \olref{ord:omegaplus}.} Volgens
+Trichotomie.
+
+\emph{\olref{ord:omegaplus} $\Rightarrow$ \olref{ord:oneplus}.} Neem een
+$\alpha \geq \omega$. Volgens transfiniete inductie is er een kleinste
+ordinaalgetal $\gamma$ (misschien $0$) waarbij er een limietordinaalgetal
+$\beta$ is met $\alpha = \beta \ordplus \gamma$. Nu geldt:
+\[
+	1 \ordplus \alpha =  
+	1 \ordplus (\beta \ordplus \gamma) = 
+	(1 \ordplus \beta) \ordplus \gamma =  
+	\supstrict_{\delta < \beta} (1 \ordplus  \delta) \ordplus  \gamma = 
+	\beta \ordplus  \gamma = 
+	\alpha.
+\]
+\emph{\olref{ord:oneplus} $\Rightarrow$ \olref{ord:plusone}.} Het is duidelijk
+dat er !!a{bijection} $f \colon (\alpha \disjointsum 1) \to (1 \disjointsum
+\alpha)$ is. Als $1 \ordplus \alpha = \alpha$, dan is er een isomorfisme $g
+\colon (1 \disjointsum \alpha) \to \alpha$. Neem nu $\comp{f}{g}$.
+
+\emph{\olref{ord:plusone} $\Rightarrow$ \olref{ord:infinite}.} Als $\alpha
+\approx \alpha \ordplus 1$, dan is er !!a{bijection} $f \colon (\alpha
+\disjointsum 1) \to \alpha$. Definieer $g(\gamma) = f(\gamma, 0)$ voor elke
+$\gamma < \alpha$. Aan deze !!{injection} zie je dat $\alpha$
+Dedekind-oneindig is, want $f(0,1) \in \alpha \setminus \ran{g}$.
+
+\emph{\olref{ord:infinite} $\Rightarrow$ \olref{ord:notinomega}.} Dat is
+\olref[z][infinity-again]{naturalnumbersarentinfinite}.
+\end{proof}
+
+\end{document}

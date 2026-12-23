@@ -1,0 +1,107 @@
+% Part: proof-theory
+% Chapter: proof-search
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{pt}{ps}{int}
+
+\olsection{Inleiding}
+
+De axioma's en afleidingsregels van !!{proof}{}systemen zoals \Log{G3c} of
+\Log{N1i} leggen vast welke bomen van sequenten of !!{formula}s als correcte
+!!{proof}s tellen. Stel dat je zo'n boom van sequenten of !!{formula}s krijgt
+(misschien met extra informatie erbij, zoals welke regel er bij elke stap is
+toegepast, of labels voor de aannamen en voor de regels die ze opheffen). Dan
+kun je met de definities van de axioma's en regels nagaan of die boom een correct
+!!{proof} is. Iets anders, en meestal moeilijker, is !!a{proof} \emph{vinden} van
+een gegeven sequent, of van een gegeven !!{formula} uit gegeven aannamen. Dat is
+het probleem van \emph{bewijszoeken}.
+
+Er is een heel simpele manier om een bewijs te zoeken. Je kunt een !!{formula}
+zien als een rij symbolen uit een eindig alfabet. Sequenten, en bomen van
+sequenten of !!{formula}s, kun je ook zien als rijen van !!{formula}s (misschien
+met speciale haakjes die aangeven waar de boom zich vertakt). Met de axioma's en
+regels kunnen we mechanisch nagaan of een rij symbolen een correct !!{proof}
+voorstelt. Dus kunnen we mechanisch \emph{alle mogelijke} correcte !!{proof}s
+maken: we maken alle rijen van symbolen uit het alfabet waarmee we !!{proof}s
+opschrijven, en gaan voor elke rij na of die een correct !!{proof} voorstelt. De
+simpele manier om te zoeken is dan: maak alle correcte !!{proof}s, tot we er een
+vinden die een !!{proof} van de gegeven sequent is (of van de gegeven !!{formula},
+met alleen openstaande aannamen die gegeven zijn).
+
+Beter is het om te doen wat je vanzelf doet als je met de hand !!a{proof} zoekt.
+Je begint met de eindsequent, kiest !!a{formula}, en past een afleidingsregel
+``van onder naar boven'' toe. Zo krijg je een of meer premissen. Als die !!{proof}s
+hebben, krijg je met de laatste stap eronder !!a{proof} van de gegeven sequent. In
+een systeem van natuurlijke deductie zoek je !!a{proof} op een vergelijkbare manier
+(al is het daar ingewikkelder).
+
+Maar deze manier is niet waterdicht. Als je de verkeerde regel kiest, of de
+!!{formula}s in de verkeerde volgorde neemt, kun je op een doodlopende weg komen.
+Ook ligt niet helemaal vast wat je moet doen. Op elk punt kan er meer dan één
+!!{formula} zijn die je kunt kiezen, of meer dan één regel die je van onder naar
+boven kunt toepassen. Een \emph{bewijszoekalgoritme} is een werkwijze die helemaal
+vastligt, en die !!a{proof} vindt als er een is (anders gezegd: die waterdicht is).
+
+Voor sommige !!{proof}{}systemen zijn er eenvoudigere bewijszoekalgoritmen dan voor
+andere. In sequentensystemen bepaalt het !!{main operator} van !!a{formula}, samen
+met de kant waar de formule staat, links of rechts, welke regel je van onder naar
+boven moet toepassen. Stel dat je !!a{proof} zoekt van
+$\Gamma \Sequent \Delta, !A \land !B$, waarin $!A \land !B$ rechts staat. Dan moet
+je \RightR{\land} van onder naar boven toepassen. Zo krijg je de twee
+overeenkomstige premissen $\Gamma \Sequent \Delta, !A$ en
+$\Gamma \Sequent \Delta, !B$. Maar werk je met \Log{G1c}, dan maakt contractie het
+moeilijker, want die geeft je meer mogelijkheden. Je zou ook \RightR{\Contraction}
+van onder naar boven kunnen toepassen. Dan krijg je de premisse
+$\Gamma \Sequent \Delta, !A \land !B, !A \land !B$. En dan de premisse
+$\Gamma \Sequent \Delta, !A \land !B, !A \land !B, !A \land !B$, en zo verder. In
+\Log{G2c} is het nog erger. Pas je daar de regel \RightR{\land} van onder naar
+boven toe, dan moet je ook nog $\Gamma_1$ en $\Gamma_2$ raden waarvoor
+$\Gamma = \Gamma_1 \cup \Gamma_2$, en $\Delta_1$ en $\Delta_2$ waarvoor
+$\Delta = \Delta_1 \cup \Delta_2$, en dan maar hopen dat het lukt met de premissen
+$\Gamma_1 \Sequent \Delta_1, !A$ en $\Gamma_2 \Sequent \Delta_2, !B$. Als je verkeerd
+raadt, kan de weg verderop doodlopen. Dan moet je terug naar het begin en andere
+$\Gamma_1$, $\Gamma_2$, $\Delta_1$ en $\Delta_2$ kiezen. Is de !!{formula}
+$!A \lor !B$, dan moet je een van de twee mogelijkheden voor \RightR{\lor} kiezen. Zo
+krijg je een van de twee mogelijke premissen: $\Gamma \Sequent \Delta, !A$ of
+$\Gamma \Sequent \Delta, !B$. Ook hier geldt: kies je verkeerd, dan moet je weer
+terug.
+
+Het systeem \Log{G3c} heeft deze problemen niet. Het heeft geen structurele regels,
+en welke afleidingsregel je kiest, wordt bepaald door het !!{main operator} en de
+kant waar de !!{formula} staat. Daarom kun je met \Log{G3c} beter bewijzen zoeken
+dan met \Log{G1c} of \Log{G2c}. Als het zoeken lukt, heb je !!a{proof} in \Log{G3c},
+en dat !!{proof} kun je daarna vertalen naar \Log{G1c} of \Log{G2c} (of zelfs naar
+\Log{N1c}). Stel dus dat we een bewijszoekalgoritme voor \Log{G3c} hebben, en
+algoritmen die \Log{G3c}-!!{proof}s vertalen naar !!{proof}s in andere systemen. Dan
+weten we ook hoe we in die systemen bewijzen kunnen zoeken.
+
+Hoe weten we dat een bewijszoekalgoritme waterdicht is? Daarvoor moeten we laten
+zien: als het algoritme geen !!{proof} vindt, dan kan er ook geen !!{proof} zijn.
+Want kiezen we een slecht algoritme, dan kan het gebeuren dat het geen bewijs vindt
+terwijl er wel een is. Het simpele algoritme heeft dat probleem niet, want dat gaat
+alle mogelijke !!{proof}s langs. Maar een bewijszoekalgoritme moet efficiënt zijn en
+zo weinig mogelijk werk doen.
+
+Het idee waarmee we laten zien dat een bewijszoekalgoritme waterdicht is, is dit: als
+het algoritme mislukt, dan kunnen we uit de manier waarop het mislukt, laten zien dat
+de sequent onmogelijk !!a{proof} kan hebben. En dat laten we zien door te laten zien
+dat de sequent niet geldig is. In klassieke eerste-ordelogica is een sequent
+$\Gamma \Sequent \Delta$ geldig als in elke !!{structure} minstens één !!{formula}
+in $\Gamma$ onwaar is of minstens één !!{formula} in~$\Delta$ waar is. \Log{G3c} is
+\emph{correct}: je kunt er alleen geldige sequenten mee bewijzen. Dat laat je zien
+met inductie naar !!{proof}s. De axioma's zijn duidelijk geldig, en als de premissen
+van een regel geldig zijn, is de conclusie dat ook. Hoe laten we nu zien dat een
+bewijszoekalgoritme waterdicht is? We laten zien: als het zoeken naar !!a{proof} van
+$\Gamma \Sequent \Delta$ mislukt, dan kunnen we !!a{structure} definiëren waarin alle
+!!{formula}s in $\Gamma$ waar zijn en alle !!{formula}s in~$\Delta$ onwaar. Daarmee
+weten we ook dat \Log{G3c} \emph{volledig} is, dat wil zeggen dat er van
+$\Gamma \Sequent \Delta$ een \Log{G3c}-!!{proof} is als $\Gamma \Sequent \Delta$
+geldig is. Want als elke mislukte zoektocht laat zien dat $\Gamma \Sequent \Delta$
+niet geldig is, dan moet elke zoektocht naar een bewijs van een geldige sequent
+slagen.
+
+\end{document}

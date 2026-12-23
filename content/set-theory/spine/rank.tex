@@ -1,0 +1,120 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{sth}{spine}{rank}
+\olsection{Rang}
+
+We hebben de stappen nu gedefinieerd als de $V_\alpha$'s, en we weten dat
+elke verzameling een deelverzameling is van een of andere stap. Daarom
+kunnen we de \emph{rang} van een verzameling definiëren. Losjes gezegd is
+de rang van $A$ het eerste moment waarop $A$ wordt gevormd. Preciezer:
+
+\begin{defn}\ollabel{defnsetrank}
+Voor elke verzameling $A$ is $\setrank{A}$ het kleinste ordinaalgetal $\alpha$ waarvoor $A
+\subseteq V_\alpha$.
+\end{defn}
+\begin{prop}\ollabel{ranksexist}
+	$\setrank{A}$ bestaat, voor elke $A$.
+\end{prop}
+\begin{proof}
+	Dit bewijs is een oefening.
+\end{proof}
+\begin{prob}
+	Bewijs \olref[sth][spine][rank]{ranksexist}.
+\end{prob}
+\noindent
+Omdat de rangen welgeordend zijn, kunnen we een paar belangrijke resultaten
+bewijzen:
+\begin{prop}\ollabel{valphalowerrank}
+Voor elk ordinaalgetal $\alpha$ geldt $V_\alpha = \Setabs{x}{\setrank{x} \in \alpha}$.
+\end{prop}
+
+\begin{proof}
+Als $\setrank{x} \in \alpha$, dan $x \subseteq V_{\setrank{x}} \in
+V_\alpha$, dus $x \in V_\alpha$, want $V_\alpha$ is potent (hier gebruiken
+we \olref[Valphabasic]{Valphabasicprops} meer dan eens). Omgekeerd: als $x \in V_\alpha$, dan $x \subseteq V_\alpha$, dus $\setrank{x} \leq \alpha$. En met een eenvoudige transfiniete inductie zie je dat $x \notin V_\alpha$.
+\end{proof}
+\begin{prob}
+	Schrijf de eenvoudige transfiniete inductie uit \olref[sth][spine][rank]{valphalowerrank} helemaal uit.
+\end{prob}
+
+\begin{prop}\ollabel{rankmemberslower}
+Als $B \in A$, dan $\setrank{B} \in \setrank{A}$.
+\end{prop}
+
+\begin{proof}
+$A \subseteq V_{\setrank{A}} = \Setabs{x}{\setrank{x} \in
+\setrank{A}}$, volgens \olref{valphalowerrank}.
+\end{proof}
+\noindent
+Met dit feit krijgen we een resultaat waarmee we dingen over \emph{alle
+verzamelingen} kunnen bewijzen, met een vorm van inductie:
+
+\begin{thm}[Schema van $\in$-inductie]
+Voor elke formule $\phi$ geldt:
+\[
+	\forall A((\forall x \in A)\phi(x) \lif \phi(A)) \lif \forall A \phi(A).
+\]
+\end{thm}
+
+\begin{proof}
+We bewijzen de contrapositie. Stel dus dat $\lnot \forall A \phi(A)$.
+Volgens transfiniete inductie
+(\olref[ordinals][basic]{ordinductionschema}) is er dan onder de
+verzamelingen waarvoor $\phi$ niet geldt, een met de laagst mogelijke rang.
+Met andere woorden: er is een $A$ met $\lnot \phi(A)$ en $\forall x(\setrank{x} \in
+\setrank{A} \lif \phi(x))$. Als nu $x \in A$, dan $\setrank{x} \in
+\setrank{A}$, volgens \olref{rankmemberslower}, zodat $\phi(x)$. Dus
+$(\forall x \in A)\phi(x) \land \lnot \phi(A)$.
+\end{proof}\noindent Je kunt dit sterke resultaat ook informeel zeggen.
+Noem $\phi$ \emph{erfelijk} precies als geldt: telkens als $\phi$ geldt voor
+elk !!{element} van een verzameling, geldt $\phi$ ook voor de verzameling
+zelf. Dan zegt $\in$-inductie je dit: als $\phi$ erfelijk is, geldt $\phi$
+voor elke verzameling.
+
+Om ons verhaal over rangen (voorlopig) af te ronden, bewijzen we nog een
+paar beweringen die we al een paar keer hebben aangekondigd.
+
+\begin{prop}\ollabel{ranksupstrict}
+$\setrank{A} = \supstrict_{x \in A}\setrank{x}$.
+\end{prop}
+
+\begin{proof}
+Neem $\alpha = \supstrict_{x \in A}\setrank{x}$. Volgens
+\olref{rankmemberslower} geldt $\alpha \leq \setrank{A}$. Maar als $x \in
+A$, dan $\setrank{x} \in \alpha$, zodat $x \in V_\alpha$, volgens
+\olref{valphalowerrank}. Dus $A \subseteq V_\alpha$, en dat wil zeggen dat
+$\setrank{A} \leq \alpha$. Dus $\setrank{A} = \alpha$.
+\end{proof}
+
+\begin{cor}\ollabel{ordsetrankalpha}
+Voor elk ordinaalgetal $\alpha$ geldt $\setrank{\alpha} = \alpha$.
+\end{cor}
+
+\begin{proof}
+Neem voor de transfiniete inductie aan dat $\setrank{\beta} = \beta$ voor
+alle $\beta \in \alpha$. Nu is $\setrank{\alpha} = \supstrict_{\beta \in
+\alpha}\setrank{\beta} = \supstrict_{\beta \in \alpha}\beta = \alpha$,
+volgens \olref{ranksupstrict}.
+\end{proof}
+
+Aan het eind van \olref[foundation]{sec} beloofden we te laten zien dat je
+in $\ZFminus$ ook $\emph{Regulariteit} \Rightarrow
+\emph{Fundering}$ kunt bewijzen. Hier is ten slotte een kort bewijs. (Let
+op: in dit bewijs mogen we het begrip ``rang'' en
+\olref{rankmemberslower} gebruiken. Want zoals we aan het begin van deze
+paragraaf al zeiden, kun je die invoeren met $\ZFminus +
+\text{Regulariteit}$.)
+
+\begin{prop}[in $\ZFminus + \text{Regulariteit}$]\ollabel{zfminusregularityfoundation} Fundering geldt.
+\end{prop}
+
+\begin{proof}
+Neem een $A \neq \emptyset$, en een $B \in A$ met de laagst mogelijke rang.
+Als $c \in B$, dan $\setrank{c} \in \setrank{B}$, volgens
+\olref{rankmemberslower}, en dus $c \notin A$, want zo hebben we $B$
+gekozen.
+\end{proof}
+
+\end{document}

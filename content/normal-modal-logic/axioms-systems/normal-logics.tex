@@ -1,0 +1,123 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: normal-logics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{prf}{nor}
+
+\olsection{Normale modale logica's}
+
+Niet elke verzameling modale !!{formula}s kun je makkelijk beschrijven als
+de !!{formula}s die uit een bepaalde verzameling axioma's af te leiden
+zijn. We willen dat modale logica's zich netjes gedragen. Om te beginnen
+moet alles wat we in de klassieke propositielogica kunnen !!{derive},
+!!{derivable} blijven, ook nu we in de !!{formula}s
+\iftag{prvBox}{$\Box$\iftag{prvDiamond}{
+    en~}{}}{}\iftag{prvDiamond}{$\Diamond$}{} mogen
+gebruiken. Daarom eisen
+we dat een modale logica alle tautologische invullingen bevat, en gesloten
+is onder modus ponens.
+
+\begin{defn}
+  Een \emph{modale logica} is een verzameling~$\Sigma$ van modale
+  !!{formula}s waarvoor geldt:
+  \begin{enumerate}
+  \item $\Sigma$ bevat alle tautologieën, en
+  \item $\Sigma$ is gesloten onder substitutie: als $!A \in \Sigma$ en $!D_1$, \dots,
+  $!D_n$ !!{formula}s zijn, dan
+    \[
+    \SSubst{!A}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \in \Sigma,
+    \]
+    \item $\Sigma$ is gesloten onder \emph{modus ponens}: als $!A$ en $!A
+      \lif !B \in \Sigma$, dan $!B \in \Sigma$.
+  \end{enumerate}
+\end{defn}
+
+We willen voor modale logica's de relationele semantiek kunnen
+gebruiken. Dan moeten we ook eisen dat alle !!{formula}s die in alle modale
+modellen geldig zijn, erin zitten. Het blijkt dat daaraan is voldaan zodra
+alle invullingen van \Ax{K}\iftag{prvDiamond}{ en~\Dual{}}{} !!{derivable}
+zijn, en bij elke !!{derivable}s !!{formula}~$!A$ ook~$\Box !A$ !!{derivable} is. Een
+modale logica die aan deze voorwaarden voldoet, heet
+\emph{normaal}. (Er zijn natuurlijk ook niet-normale modale logica's, maar
+daar passen de gewone relationele modellen niet bij.)
+
+\begin{defn}
+  Een modale logica $\Sigma$ is \emph{normaal} als ze de volgende formules
+  bevat:
+  \begin{align*}
+    \tag{\Ax{K}} & \Box(p \lif q) \lif (\Box p \lif \Box q),
+    \iftag{prvDiamond}{\\
+      \tag{\Dual} & \Diamond p \liff \lnot\Box\lnot p}{}
+  \end{align*}
+  en gesloten is onder \emph{de regel van noodzakelijkheid}: als $!A \in
+  \Sigma$, dan $\Box !A \in \Sigma$.
+\end{defn}
+
+Let op een verschil. Een tautologische gevolgtrekking behoudt \emph{waarheid in een
+wereld}: wat je krijgt uit !!{formula}s die waar zijn in een wereld, is ook waar in
+die wereld. De regel \Nec{} behoudt alleen \emph{waarheid in een model} (en daarmee
+ook geldigheid op een frame
+of in een klasse van frames).
+
+\begin{prop}\ollabel{prop:rk}
+  Elke normale modale logica is gesloten onder de regel \RK,
+  \begin{prooftree}
+    \AxiomC{$!A_1 \lif (!A_2 \lif \cdots (!A_{n-1} \lif !A_n)\cdots)$}
+    \RightLabel{\RK}
+    \UnaryInfC{$\Box!A_1 \lif (\Box!A_2 \lif \cdots (\Box!A_{n-1}
+      \lif \Box!A_n)\cdots).$}
+  \end{prooftree}
+\end{prop}
+
+\begin{proof}
+  Met inductie naar~$n$. Als $n = 1$, dan is de regel gewoon \Nec, en elke
+  normale modale logica is gesloten onder \Nec.
+
+  Stel nu dat het klopt voor $n-1$. We laten zien dat het dan ook klopt
+  voor~$n$.
+
+  Neem aan dat
+  \begin{align*}
+  & !A_1 \lif (!A_2 \lif \cdots (!A_{n-1} \lif !A_n)\cdots) \in \Sigma
+  \intertext{Volgens de inductiehypothese geldt dan}
+  & \Box!A_1 \lif (\Box!A_2 \lif \cdots \Box(!A_{n-1} \lif !A_n)\cdots)
+  \in \Sigma
+  \intertext{Omdat $\Sigma$ een normale modale logica is, zitten er alle invullingen van~$\Ax{K}$ in, en in het bijzonder}
+  & \Box(!A_{n-1} \lif !A_n) \lif (\Box!A_{n-1} \lif \Box!A_n) \in \Sigma
+  \intertext{Met modus ponens en geschikte tautologische invullingen krijgen we}
+  & \Box!A_1 \lif (\Box!A_2 \lif \cdots (\Box!A_{n-1}
+  \lif \Box!A_n)\cdots) \in \Sigma. 
+  \end{align*}
+\end{proof}
+
+\begin{prop}\ollabel{prop:notDiamondBot}
+  Elke normale modale logica $\Sigma$ bevat~$\lnot\Diamond\lfalse$.
+\end{prop}
+
+\begin{prob}
+  Bewijs \olref[nml][prf][nor]{prop:notDiamondBot}.
+\end{prob}
+
+\begin{prop}
+  Neem !!{formula}s $!A_1$, \dots, $!A_n$. Dan is er een kleinste modale
+  logica $\Sigma$ die alle invullingen van $!A_1$, \dots, $!A_n$ bevat.
+\end{prop}
+
+\begin{proof}
+  Gegeven zijn $!A_1$, \dots, $!A_n$. Neem voor $\Sigma$ de doorsnede van
+  alle normale modale logica's die alle invullingen van $!A_1$, \dots,
+  $!A_n$ bevatten. Die doorsnede is niet leeg, want $\Frm[L]$, de
+  verzameling van alle !!{formula}s, is zo'n modale logica.
+\end{proof}
+
+\begin{defn}
+De kleinste normale modale logica die $!A_1$, \dots, $!A_n$ bevat, heet een
+\emph{modaal systeem}, en we schrijven haar als $\Log{K} !A_1 \dots
+!A_n$. De kleinste normale modale logica schrijven we als~\Log{K}.
+\end{defn}
+
+\end{document}

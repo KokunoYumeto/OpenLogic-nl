@@ -121,8 +121,7 @@ $n = \Value{t_1}{N}$ en $m = \Value{t_2}{N}$.
 
 Kijk eerst naar $!A \ident t_1 = t_2$. Volgens
 \olref{lem:q-proves-clterm-id} geldt
-$\Th{Q} \Proves \eq[t_1][\num n]$ en $\Th{Q} \Proves \eq[t_2][\num m]$.
-Als $n = m$, dan $\Th{Q} \Proves \eq[\num n][\num m]$. Door de drie
+$\Th{Q} \Proves \eq[t_1][\num n]$ en $\Th{Q} \Proves \eq[t_2][\num n]$. Als $n = m$, dan $\Th{Q} \Proves \eq[\num n][\num m]$. Door de drie
 gelijkheden aan elkaar te koppelen krijgen we
 $\Th{Q} \Proves \eq[t_1][t_2]$. Als $n \neq m$, dan
 $\Th{Q} \Proves \eq/[\num n][\num m]$. De twee termen kunnen dan ook niet
@@ -136,7 +135,7 @@ Neem eerst aan dat $\Sat{N}{t_1 < t_2}$. Dan bestaat er een $k \in \Nat$
 waarvoor $n + k + 1 = m$. Volgens \olref{lem:q-proves-clterm-id} geldt
 $\Th{Q} \Proves \eq[t_1][\num n]$ en $\Th{Q} \Proves \eq[t_2][\num m]$.
 Het eerste deel van dit lemma geeft bovendien
-$\Th{Q} \Proves \eq[{\num k}' + \num n][\num m]$.
+$\Th{Q} \Proves \eq[\num n + {\num k}'][\num m]$.
 We mogen de gelijke termen nu vervangen. Zo krijgen we
 $\Th{Q} \Proves \eq[{\num k}' + t_1][t_2]$,
 en dus $\Th{Q} \Proves \lexists[z][\eq[z' + t_1][t_2]]$.
@@ -152,10 +151,9 @@ $\Th{Q} \Proves \eq[t_2][\num m]$, volgt $\eq[z' + \num n][\num m]$.
 %
 Voer nu buiten de theorie een inductie over~$m$ uit en gebruik daarbij~$!Q_5$.
 Dat geeft $\eq[z' + \num{n - m}][\Obj 0]$.
-Als $m = n$, dan $\eq[z'][\Obj 0]$. Dat is volgens~$!Q_2$ een
+Als $m = n$, dan $\eq/[z'][\Obj 0]$. Dat is volgens~$!Q_3$ een
 tegenspraak. Als $m < n$, dan krijgen we
-$\eq[(z' + \num{n - m - 1})'][\Obj 0]$, opnieuw door~$!Q_5$. Ook dat is
-volgens~$!Q_2$ een tegenspraak. Onze voorlopige aanname kan dus niet kloppen. Daarom
+$\eq[(z' + \num{n - m - 1})'][\Obj 0]$, opnieuw door~$!Q_5$. Ook dat is volgens~$!Q_3$ een tegenspraak. Onze voorlopige aanname kan dus niet kloppen. Daarom
 $\Th{Q} \Proves \lnot(t_1 < t_2)$.
 \end{proof}
 
@@ -164,9 +162,9 @@ $\Th{Q} \Proves \lnot(t_1 < t_2)$.
 Neem !!a{formula} $!A$, een gesloten term $t$, en stel
 $k=\Value{t}{N}$. Dan geldt:
 \begin{enumerate}
-\item $\Th{Q} \Proves \bforall{x<t}{!A(x)}$ precies dan als
+\item $\Th{Q} \Proves \bforall{x<t}{!A(x)}$ precies als
     $\Th{Q} \Proves !A(\num 0) \land \dots \land !A(\num{k-1})$.
-\item $\Th{Q} \Proves \bexists{x<t}{!A(x)}$ precies dan als
+\item $\Th{Q} \Proves \bexists{x<t}{!A(x)}$ precies als
     $\Th{Q} \Proves !A(\num 0) \lor \dots \lor !A(\num{k-1})$.
 \end{enumerate}
 \end{lem}

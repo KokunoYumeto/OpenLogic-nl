@@ -1,0 +1,189 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: schemas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{syn}{sch}
+
+\olsection{Schema's en geldigheid}
+
+\begin{defn}
+  Een \emph{schema} is een verzameling !!{formula}s die bestaat uit alle
+  invullingen van een bepaalde modale !!{formula}~$!C$, en uit niets
+  anders:
+  \[
+  \Setabs{!B}{\lexists[!D_1], \dots, \lexists[!D_n] \left(!B =
+  \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \right) }.
+  \]
+  De !!{formula}~$!C$ heet de \emph{karakteristieke} !!{formula} van het
+  schema. Er is er maar één, als je niet let op de namen van de
+  !!{propositional variable}s. !!^a{formula}~$!A$ is een \emph{invulling}
+  van een schema als ze in die verzameling zit.
+\end{defn}
+
+Het is handig om een schema aan te geven met de uitdrukking die je krijgt
+als je voor de atomaire delen van~$!C$ de tekens `$!A$', `$!B$',~\dots{}
+invult. (Zo'n uitdrukking hoort bij de metataal: de taal waarin we over
+formules praten.) Dit zijn bijvoorbeeld schema's: `$!A$',
+`$!A \lif \Box!A$', `$!A \lif (!B \lif !A)$'. De karakteristieke
+!!{formula}s die erbij horen zijn $p$, $p \lif \Box p$ en $p \lif (q
+\lif p)$. Het schema `$!A$' staat voor de verzameling van \emph{alle}
+!!{formula}s.
+
+\begin{defn}
+  Een schema is \emph{waar} in een model precies als al zijn invullingen
+  dat zijn. En een schema is \emph{geldig} precies als het waar is in elk
+  model.
+\end{defn}
+
+\begin{prop}\ollabel{prop:Kvalid}
+  Het volgende schema \Ax{K} is geldig:
+  \begin{equation*}
+  \Box(!A \lif !B) \lif (\Box !A \lif \Box !B). \tag{\Ax{K}}
+  \end{equation*}
+\end{prop}
+
+\begin{proof}
+  We moeten laten zien dat alle invullingen van het schema waar zijn in
+  elke wereld van elk model. Neem dus een willekeurig model
+  $\mModel{M} = \tuple{W,R,V}$ en een willekeurige $w \in W$. Hoe laat je
+  zien dat een als-dan waar is in een wereld? Je neemt aan dat het
+  als-deel waar is, en laat zien dat het dan-deel dan ook waar is. Hier
+  nemen we dus aan dat $\mSat{M}{\Box(!A \lif !B)}[w]$ en
+  $\mSat{M}{\Box !A}[w]$, en moeten we laten zien dat
+  $\mSat{M}{\Box !B}[w]$. Neem daarvoor een willekeurige $w'$ met
+  $Rww'$. Volgens de eerste aanname geldt dan
+  $\mSat{M}{!A \lif !B}[w']$, en volgens de tweede
+  $\mSat{M}{!A}[w']$. Daaruit volgt $\mSat{M}{!B}[w']$. En omdat $w'$
+  willekeurig was, geldt $\mSat{M}{\Box !B}[w]$.
+\end{proof}
+
+\begin{prop}\ollabel{prop:Dual-valid}
+  Het volgende schema \Dual{} is geldig:
+  \begin{equation*}
+  \Diamond !A \liff \lnot\Box\lnot !A. \tag{\Dual}
+  \end{equation*}
+\end{prop}
+
+\begin{proof}
+  Opgave.
+\end{proof}
+
+\begin{prob}
+  Bewijs \olref[nml][syn][sch]{prop:Dual-valid}.
+\end{prob}
+
+\begin{prop}\ollabel{prop:soundMP}
+  Als $!A$ en $!A \lif !B$ waar zijn in een wereld van een model, dan is
+  $!B$ dat ook. De geldige !!{formula}s zijn dus gesloten onder modus
+  ponens: wat je met die regel uit geldige !!{formula}s haalt, is zelf
+  ook geldig.
+\end{prop}
+
+\begin{prop}\ollabel{prop:valid-instances}
+  !!^a{formula}~$!A$ is geldig precies als al haar invullingen dat zijn.
+  Met andere woorden: een schema is geldig precies als zijn
+  karakteristieke !!{formula} dat is.
+\end{prop}
+
+\begin{proof}
+  Van rechts naar links is het duidelijk, want $!A$ is een invulling van
+  zichzelf.
+
+  Dan van links naar rechts. We laten eerst het volgende zien. Stel
+  dat $\mModel{M} = \tuple{W, R, V}$ een modaal model is, en dat $!B
+  \ident \SSubst{!A}{\subst{!D_1}{p_1},\dots,\subst{!D_n}{p_n}}$ een
+  invulling van~$!A$ is. Definieer $\mModel{M'} = \tuple{W, R, V'}$ met
+  $V'(p_i) = \Setabs{w}{\mSat{M}{!D_i}[w]}$. Dan geldt voor elke~$w \in
+  W$: $\mSat{M}{!B}[w]$ precies als $\mSat{M'}{!A}[w]$. (Het bewijs mag je
+  zelf doen, als oefening.) Stel nu dat $!A$ geldig was, maar dat een
+  invulling $!B$ van~$!A$ dat niet was. Dan is er een
+  $\mModel{M} = \tuple{W, R, V}$ en een $w \in W$ waarvoor
+  $\mSat/{M}{!B}[w]$. Maar dan geldt volgens wat we net lieten zien
+  $\mSat/{M'}{!A}[w]$, en dus is $!A$ niet geldig. Dat is een tegenspraak.
+\end{proof}
+
+\begin{prob}
+  Bewijs wat er in het bewijs van \olref[nml][syn][sch]{prop:valid-instances}, bij de
+  richting van links naar rechts, wordt beweerd. (Hint:
+  gebruik inductie naar~$!A$.)
+\end{prob}
+
+Let op: het is \emph{niet} zo dat een schema waar is in een model precies
+als zijn karakteristieke formule daar waar is. Van links naar rechts klopt het
+natuurlijk wel: als elke invulling van $!A$ waar is
+in~$\mModel{M}$, dan is $!A$~zelf waar in~$\mModel{M}$. Maar het kan zijn
+dat $!A$ waar is in~$\mModel{M}$, terwijl een of andere invulling
+van~$!A$ onwaar is in een wereld van~$\mModel{M}$. Een heel eenvoudig
+tegenvoorbeeld is~$p$, in een model met maar één wereld~$w$ en
+$V(p) = \{w\}$. Dan is $p$ waar in~$w$. Maar $\lfalse$ is een invulling
+van~$p$, en die is niet waar in~$w$.
+
+\begin{prob}
+  Laat zien dat geen van deze !!{formula}s geldig is:
+  \begin{enumerate}
+    \item[\Ax{D}:] \quad $\Box p \lif \Diamond p$;
+    \item[\Ax{T}:] \quad $\Box p \lif p$;
+    \item[\Ax{B}:] \quad $p \lif \Box\Diamond p$;
+    \item[\Ax{4}:] \quad $\Box p \lif \Box \Box p$;
+    \item[\Ax{5}:] \quad $\Diamond p \lif \Box \Diamond
+      p$.
+  \end{enumerate}
+\end{prob}
+
+\begin{table}[t]
+    \centering
+    \begin{tabular}{| l || l |}
+      \hline
+      {\emph{Geldige schema's}} & {\emph{Ongeldige schema's}} \\
+      \hline\hline
+      $\Box(!A \lif !B) \lif (\Diamond !A \lif \Diamond !B)$
+      & $\Box (!A \lor !B) \lif (\Box !A \lor \Box !B)$ \\
+      $\Diamond (!A \lif !B) \lif (\Box !A \lif \Diamond
+      !B)$
+      & $(\Diamond !A \land \Diamond !B) \lif \Diamond (!A
+      \land !B)$\\
+      $\Box (!A \land !B) \liff (\Box !A \land \Box !B)$
+      & $!A \lif \Box !A$ \\
+      $\Box !A \lif \Box (!B \lif !A)$
+      & $\Box \Diamond !A \lif !B$ \\
+      $\lnot \Diamond !A \lif \Box (!A \lif !B)$
+      & $\Box \Box !A \lif \Box !A$ \\
+      $\Diamond (!A \lor !B) \liff (\Diamond !A \lor
+      \Diamond !B)$
+      & $\Box \Diamond !A \lif \Diamond \Box !A$. \\
+      \hline
+    \end{tabular}
+    \caption{Geldige en (of?) ongeldige schema's.}
+    \ollabel{tab:valid-invalidSchemas}
+\end{table}
+
+\begin{prob}
+  Bewijs dat de schema's in de eerste kolom van
+  \olref[nml][syn][sch]{tab:valid-invalidSchemas} geldig zijn, en die in
+  de tweede kolom niet.
+\end{prob}
+
+\begin{prob}
+  Zoek uit of deze schema's geldig of ongeldig zijn:
+  \begin{enumerate}
+  \item $(\Diamond !A \lif \Box !B) \lif (\Box !A \lif \Box
+    !B)$;
+  \item $\Diamond(!A \lif !B) \lor \Box(!B \lif !A)$.
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+  Zoek voor elk van deze schema's een model $\mModel{M}$ met de
+  eigenschap dat elke invulling van de !!{formula} waar is in
+  $\mModel{M}$:
+  \begin{enumerate}
+  \item $p \lif \Diamond\Diamond p$;
+  \item $\Diamond p \lif \Box p$.
+  \end{enumerate}
+\end{prob}
+
+\end{document}

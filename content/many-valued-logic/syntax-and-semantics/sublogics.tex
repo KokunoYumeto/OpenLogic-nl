@@ -1,0 +1,89 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: sublogics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{mvl}{syn}{sub}
+
+\olsection{Meerwaardige logica's als deellogica's van~$\LogCL$}
+
+De gebruikelijke meerwaardige logica's zijn allemaal zo met matrices
+gedefinieerd dat hun waarheidsfuncties voor argumenten in $\{\True, \False\}$
+hetzelfde geven als de klassieke waarheidsfuncties. Precies gezegd geldt in deze
+logica's: als $x \in \{\True, \False\}$, dan $\tf{\lnot}[\Log L](x) =
+\tf{\lnot}[\LogCL](x)$. En is $\star$ een van de tekens $\land$, $\lor$,
+$\lif$, en $x, y \in \{\True, \False\}$, dan $\tf{\star}[\Log L](x,y) =
+\tf{\star}[\LogCL](x,y)$. Anders gezegd: bekijk je de waarheidsfuncties voor
+$\lnot$, $\land$, $\lor$, $\lif$ alleen op $\{\True,\False\}$, dan zijn het
+precies de klassieke waarheidsfuncties.
+
+\begin{prop}\ollabel{prop:mvl-cl}
+  Stel dat een meerwaardige logica~$\Log L$ de verbindingstekens
+  $\lnot$, $\land$, $\lor$, $\lif$ in haar taal heeft, dat $\True, \False \in
+  V$, en dat haar waarheidsfuncties aan het volgende voldoen:
+  \begin{enumerate}
+    \item\ollabel{prop:not} $\tf{\lnot}[\Log L](x) = \tf{\lnot}[\LogCL](x)$ als $x =
+    \True$ of $x = \False$;
+    \item\ollabel{prop:land} $\tf{\land}[\Log L](x,y) = \tf{\land}[\LogCL](x,y)$,
+    \item\ollabel{prop:lor} $\tf{\lor}[\Log L](x,y) = \tf{\lor}[\LogCL](x,y)$,
+    \item\ollabel{prop:lif} $\tf{\lif}[\Log L](x,y) = \tf{\lif}[\LogCL](x,y)$,
+    als $x, y \in \{\True, \False\}$.
+  \end{enumerate}
+  Dan geldt voor elke valuatie $\pAssign v$ in~$V$ met $\pAssign
+  v(p) \in \{\True,\False\}$ dat $\pValue v[\Log L](!A) = \pValue
+  v[\LogCL](!A)$.
+\end{prop}
+
+\begin{proof}
+  Met inductie naar~$!A$.
+  \begin{enumerate}
+  \item Als $!A \ident p$ atomair is, dan $\pValue v[\Log L](!A) =
+  \pAssign v(p) = \pValue
+  v[\LogCL](!A)$.
+  \item Als $!A \ident \lnot !B$, dan
+  \begin{align*}
+    \pValue v[\Log L](!A) & = \tf{\lnot}[\Log L](\pValue v[\Log L](!B)) & &\text{volgens \olref[val]{defn:pValue}}\\
+    & = \tf{\lnot}[\Log L](\pValue v[\LogCL](!B)) && \text{volgens de inductiehypothese}\\
+    & = \tf{\lnot}[\LogCL](\pValue v[\LogCL](!B)) 
+&&\text{volgens aanname \olref{prop:not},}\\
+&&&\text{omdat $\pValue v[\LogCL](!B) \in \{\True, \False\}$,}\\
+& = \pValue v[\LogCL](!A) &&\text{volgens \olref[val]{defn:pValue}}.
+\end{align*}
+\item Als $!A \ident (!B \land !C)$, dan
+\begin{align*}
+  \pValue v[\Log L](!A) & = \tf{\land}[\Log L](\pValue v[\Log L](!B), \pValue v[\Log L](!C)) & &\text{volgens \olref[val]{defn:pValue}}\\
+  & = \tf{\land}[\Log L](\pValue v[\LogCL](!B),\pValue v[\LogCL](!C)) && \text{volgens de inductiehypothese}\\
+  & = \tf{\land}[\LogCL](\pValue v[\LogCL](!B),\pValue v[\LogCL](!C)) 
+&&\text{volgens aanname \olref{prop:land},}\\
+&&&\text{omdat $\pValue v[\LogCL](!B),\pValue v[\LogCL](!C) \in \{\True, \False\}$,}\\
+& = \pValue v[\LogCL](!A) &&\text{volgens \olref[val]{defn:pValue}}.
+\end{align*}
+\end{enumerate}
+De gevallen $!A \ident (!B \lor !C)$ en $!A \ident (!B \lif !C)$
+gaan net zo.
+\end{proof}
+
+\begin{cor}
+  Als een meerwaardige logica aan de voorwaarden van \olref{prop:mvl-cl}
+  voldoet, en als $\True \in V^+$ en $\False \notin V^+$, dan
+  ${\Entails[\Log L]} \subseteq {\Entails[\LogCL]}$. Dat wil zeggen: als $\Gamma
+  \Entails[\Log L] !B$, dan $\Gamma \Entails[\LogCL] !B$. In het bijzonder is
+  elke tautologie van $\Log L$ ook een klassieke tautologie.
+\end{cor}
+
+\begin{proof}
+  We bewijzen de contrapositie. Stel dat $\Gamma \Entails/[\LogCL] !B$.
+  Dan is er !!a{valuation}~$\pAssign v\colon \PVar \to
+  \{\True, \False\}$ waarvoor $\pValue v[\LogCL](!A) = \True$ voor alle
+  $!A \in \Gamma$, en $\pValue v[\LogCL](!B) = \False$. Omdat $\True,
+  \False \in V$, is de !!{valuation}~$\pAssign v$ ook !!a{valuation}
+  voor~$\Log L$. Volgens \olref{prop:mvl-cl} geldt $\pValue v[\Log L](!A) =
+  \True$ voor alle $!A \in \Gamma$, en $\pValue v[\Log L](!B) = \False$.
+  Omdat $\True \in V^+$ en $\False \notin V^+$, betekent dat $\pAssign v
+  \Entails[\Log L] \Gamma$ en $\pAssign v \Entails/[\Log L] !B$. Dus
+  $\Gamma \Entails/[\Log L] !B$.
+\end{proof}
+\end{document}

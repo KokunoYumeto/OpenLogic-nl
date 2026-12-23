@@ -1,0 +1,146 @@
+% Part: normal-modal-logic
+% Chapter: frame-definability
+% Section: equivalence-S5
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{frd}{es5}
+
+\olsection{Equivalentierelaties en \Log{S5}}
+
+De modale logica \Log{S5} kun je beschrijven als de verzameling van
+!!{formula}s die geldig zijn op alle universele frames: frames waarin elke
+wereld toegankelijk is vanuit elke wereld, ook vanuit zichzelf. Dan staat
+$\Box$ echt voor noodzakelijk en $\Diamond$ voor mogelijk: $\Box !A$ is waar
+als $!A$ waar is in \emph{elke} wereld, en $\Diamond !A$ is waar als $!A$
+waar is in \emph{minstens één} wereld. Je kunt \Log{S5} ook anders
+beschrijven, zo blijkt: als de !!{formula}s die geldig zijn op alle frames
+die reflexief, symmetrisch en transitief zijn, dus waarvan de relatie een
+\emph{equivalentierelatie} is.
+
+\begin{defn}
+  Een tweeplaatsige relatie $R$ op $W$ is een \emph{equivalentierelatie}
+  precies als $R$ reflexief, symmetrisch en transitief is. Een relatie $R$
+  op $W$ is \emph{universeel} precies als $Ruv$ voor alle $u,v \in W$.
+\end{defn}
+
+\Ax{T}, \Ax{B} en \Ax{4} horen bij de reflexieve, de symmetrische en de
+transitieve frames. De frames waarvan de toegankelijkheidsrelatie een
+equivalentierelatie is, zijn dus precies de frames waarop deze drie
+!!{formula}s alle drie geldig zijn. Je kunt de equivalentierelaties ook met
+andere combinaties van !!{formula}s beschrijven. De voorwaarden waarmee we
+equivalentierelaties hebben gedefinieerd, komen namelijk op hetzelfde neer
+als andere combinaties van voorwaarden op~$R$ die we al kennen.
+
+\begin{prop}\ollabel{prop:equivalences}
+  De volgende beweringen zijn equivalent: als er één klopt, kloppen ze
+  allemaal.
+  \begin{enumerate}
+  \item $R$ is een equivalentierelatie;
+  \item $R$ is reflexief en euclidisch;
+  \item $R$ is serieel, symmetrisch en euclidisch;
+  \item $R$ is serieel, symmetrisch en transitief.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  Opgave.
+\end{proof}
+
+\begin{prob}
+  Bewijs \olref[nml][frd][es5]{prop:equivalences} door dit te laten zien:
+  \begin{enumerate}
+  \item Als $R$ symmetrisch en transitief is, dan is $R$ euclidisch.
+  \item Als $R$ reflexief is, dan is $R$ serieel.
+  \item Als $R$ reflexief en euclidisch is, dan is $R$ symmetrisch.
+  \item Als $R$ symmetrisch en euclidisch is, dan is $R$ transitief.
+  \item Als $R$ serieel, symmetrisch en transitief is, dan is $R$
+    reflexief.
+  \end{enumerate}
+  Leg uit waarom dit genoeg is om te bewijzen dat de voorwaarden
+  equivalent zijn.
+\end{prob}
+
+\olref{prop:equivalences} is de semantische tegenhanger van
+\olref[prf][prs]{prop:S5}: ze geeft een andere beschrijving, die op
+hetzelfde neerkomt, van de modale logica van frames waarin $R$ een
+equivalentierelatie is. (Dat is de logica die van oudsher \Log{S5} heet.)
+
+Hoe verhouden universele relaties zich tot equivalentierelaties? Elke
+universele relatie is een equivalentierelatie, maar natuurlijk is niet elke
+equivalentierelatie universeel. Toch zijn de !!{formula}s die geldig zijn
+op alle frames met een universele relatie precies dezelfde als de !!{formula}s die
+geldig zijn op alle frames met een equivalentierelatie.
+
+\begin{prop}
+  Neem een equivalentierelatie $R$, en definieer voor elke $w \in W$ de
+  \emph{equivalentieklasse} van $w$ als de verzameling $[w] = \{w'\in W :
+  Rww'\}$. Dan geldt:
+  \begin{enumerate}
+  \item $w \in [w]$;
+  \item $R$ is universeel op elke equivalentieklasse $[w]$;
+  \item De equivalentieklassen verdelen $W$ in deelverzamelingen die
+    elkaar niet overlappen en die samen heel $W$ bedekken. Zo'n verdeling
+    heet een partitie.
+  \end{enumerate}
+\end{prop}
+
+\begin{prop}\ollabel{prop:S5=univ}
+  !!^a{formula}~$!A$ is geldig op alle frames $\mModel{F} =\tuple{W,R}$
+  waarin $R$ een equivalentierelatie is, precies als ze geldig is op alle
+  frames $\mModel{F} =\tuple{W,R}$ waarin $R$ universeel is. De logica van
+  universele frames is dus gewoon \Log{S5}.
+\end{prop}
+
+\begin{proof}
+  Je ziet meteen dat een universele relatie~$R$ op~$W$ een
+  equivalentierelatie is. Als $!A$ geldig is op alle frames waarin $R$ een
+  equivalentierelatie is, dan is $!A$ dus ook geldig op alle universele
+  frames. Voor de andere richting bewijzen we de contrapositie. Stel dat
+  !!a{formula} $!B$ onwaar is in een wereld $w$ van een model $\mModel{M} =
+  \tuple{W, R, V}$ dat gebaseerd is op een frame $\tuple{W,R}$, waarin $R$
+  een equivalentierelatie op $W$ is. Dus $\mSat/{M}{!B}[w]$. Definieer nu
+  een model $\mModel{M}' = \tuple{W', R', V'}$:
+  \begin{enumerate}
+  \item $W' = [w]$;
+  \item $R'$ is universeel op $W'$;
+  \item $V'(p) = V(p) \cap W'$.
+  \end{enumerate}
+  (De verzameling $W'$ van werelden in $\mModel{M}'$ is dus het grijze stuk
+  in \olref{fig:partition}.) Je ziet makkelijk dat $R$ en $R'$ op $W'$
+  hetzelfde zijn. Met inductie naar !!{formula}s kun je dan laten zien dat
+  voor alle $w' \in W'$ en elke $!A$ geldt: $\mSat{M'}{!A}[w']$ precies als
+  $\mSat{M}{!A}[w']$. (Dat we dat zo kunnen zeggen, komt doordat $W'
+  \subseteq W$.) In het bijzonder geldt $\mSat/{M'}{!B}[w]$. Dus is $!B$
+  onwaar in een wereld van een model dat gebaseerd is op een universeel
+  frame.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[node distance=2cm, auto, thick]
+    \clip [rounded corners] (0,0) -- (6,0) -- (6,4) -- (0,4) --  cycle;
+    \begin{scope}
+      \clip (0,0) -- (2,0)  .. controls (1.5,1.5) and (4.5,1.5)
+      .. (4,4) -- (0,4) -- (0,0) -- cycle;
+      \filldraw[fill=gray!40] (0,4) -- (0,2) .. controls (1.5,1.5)
+      and (4.5,1.5) .. (4.5,0) -- (6,0) -- (6,4) -- (0,4) --  cycle;
+    \end{scope}
+    \draw [name path=line1] (2,0) .. controls (1.5,1.5) and (4.5,1.5) .. (4,4);
+    \draw [name path=line2] (0,2)  .. controls (1.5,1.5) and (4.5,1.5) .. (4.5,0);
+    \path [name intersections={of=line1 and line2}];
+    \draw [rounded corners, use as bounding box, very thick] (0,0)
+    -- (6,0) -- (6,4) -- (0,4) --  cycle; 
+    \node at (2,3) {$[w]$} ;
+    \node at (1,1) {$[u]$} ;
+    \node at (3,0.75) {$[v]$} ;
+    \node at (4.75,2) {$[z]$} ;
+  \end{tikzpicture}
+  \caption{Een partitie van $W$ in equivalentieklassen.}
+  \ollabel{fig:partition}
+\end{figure}
+
+\end{document}
+

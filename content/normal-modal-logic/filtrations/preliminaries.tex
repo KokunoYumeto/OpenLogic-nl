@@ -1,0 +1,71 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: preliminaries
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{fil}{pre}
+
+\olsection{Voorbereiding}
+
+Met filtraties kunnen we laten zien dat onze systemen van modale logica
+beslisbaar zijn. We laten dan zien dat ze de \emph{eindigemodeleigenschap}
+hebben: elke !!{formula} die waar (onwaar) is in een model, is ook waar (onwaar)
+in een \emph{eindig} model. Een filtratie definieer je altijd bij een
+verzameling !!{formula}s die gesloten is onder subformules.
+
+\begin{defn}\ollabel{defn:modallyclosed}
+  Een verzameling $\Gamma$ van !!{formula}s is \emph{gesloten onder subformules}
+  als elke subformule van !!a{formula} in $\Gamma$ er ook in zit. En $\Gamma$ is
+  \emph{modaal gesloten} als $\Gamma$ gesloten is onder subformules en bovendien
+  geldt: als $!A \in \Gamma$, dan $\Box!A, \Diamond!A \in \Gamma$.
+\end{defn}
+
+Neem bijvoorbeeld !!a{formula}~$!A$. De verzameling van al haar sub!!{formula}s is
+gesloten onder sub!!{formula}s. Definiëren we een filtratie van een model door de
+verzameling sub!!{formula}s van~$!A$, dan heeft die de eigenschap die we zoeken:
+ze maakt $!A$ waar (onwaar) precies als het oorspronkelijke model dat doet.
+
+De werelden van een filtratie van~$\mModel{M}$ door~$\Gamma$ zijn de
+equivalentieklassen van de volgende equivalentierelatie.
+
+\begin{defn}
+Neem een model $\mModel{M} =\tuple{W, R, V}$, en stel dat $\Gamma$ gesloten is
+onder sub!!{formula}s. We definiëren een relatie $\equiv$ op $W$, die geldt tussen
+twee werelden als ze dezelfde !!{formula}s uit $\Gamma$ waar maken:
+\[
+u \equiv v \quad \text{precies als } \quad 
+\forall !A \in \Gamma : \mSat{M}{!A}[u] \Leftrightarrow \mSat{M}{!A}[v].
+\]
+De equivalentieklasse~$[w]_\equiv$ van een wereld~$w$, kortweg $[w]$, is de
+verzameling van alle werelden die $\equiv$-equivalent zijn met~$w$:
+\[
+[w] = \Setabs{v}{v \equiv w}.
+\]
+\end{defn}
+
+\begin{prop}
+  Voor elke $\mModel{M}$ en $\Gamma$ is $\equiv$, zoals we die hierboven hebben
+  gedefinieerd, een equivalentierelatie: reflexief, symmetrisch en transitief.
+\end{prop}
+
+\begin{proof}
+  De relatie $\equiv$ is reflexief, want $w$ maakt precies dezelfde !!{formula}s
+  uit~$\Gamma$ waar als $w$ zelf. Ze is symmetrisch, want als $u$ dezelfde
+  !!{formula}s uit~$\Gamma$ waar maakt als $v$, dan maakt $v$ ook dezelfde waar
+  als~$u$. En ze is transitief, want als $u$ dezelfde !!{formula}s uit~$\Gamma$
+  waar maakt als~$v$, en $v$ dezelfde als $w$, dan maakt $u$ dezelfde !!{formula}s
+  uit~$\Gamma$ waar als~$w$.
+\end{proof}
+
+Zoals elke equivalentierelatie verdeelt $\equiv$ de verzameling~$W$ in
+\emph{delen}: deelverzamelingen van~$W$ die elkaar niet overlappen, en die samen
+heel~$W$ bedekken. Elke $w \in W$ is !!a{element} van een van de delen, namelijk
+van~$[w]$, want $w \equiv w$. De delen $[w]$ bedekken dus samen heel~$W$. En ze
+overlappen elkaar niet. Want als $u \in [w]$ en $u \in [v]$, dan geldt $u \equiv w$
+en $u \equiv v$. Omdat de relatie symmetrisch en transitief is, geldt dan $w \equiv
+v$, en dus $[w] = [v]$.
+
+\end{document}

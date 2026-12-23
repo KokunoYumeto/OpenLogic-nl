@@ -1,0 +1,128 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: sequent-natural-deduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{int}{pty}{snd}
+
+\olsection{Natuurlijke deductie met sequenten}
+
+We schrijven $\Gamma \Sequent !A$ als er in natuurlijke deductie
+!!a{derivation} is met $\Gamma$ als openstaande aannamen en $!A$
+als conclusie, of $\Sequent !A$ als $\Gamma$ leeg is.
+
+We schrijven $\Gamma, !A_1, \dots, !A_n$ voor $\Gamma \cup \{!A_1, \dots,
+!A_n\}$, en $\Gamma, \Delta$ voor $\Gamma \cup \Delta$.
+
+Kijk eens wat er gebeurt als $\Gamma \Sequent !A \land !A$, dus als we
+!!a{derivation} hebben met $\Gamma$ als openstaande aannamen en
+$!A \land !A$ als eind!!{formula}. Passen we dan onderaan $\Elim{\land}$ toe,
+dan krijgen we !!a{derivation} met dezelfde openstaande
+aannamen en met $!A$ als conclusie. Met andere woorden: als $\Gamma
+\Sequent !A \land !B$, dan $\Gamma \Sequent !A$.
+\begin{prooftree}
+  \Axiom$\Gamma \fCenter !A \land !B$
+  \RightLabel{$\Elim{\land}$}
+  \UnaryInf$\Gamma \fCenter !A$
+  \DisplayProof\qquad\bottomAlignProof
+  \Axiom$\Gamma \fCenter !A \land !B$
+  \RightLabel{$\Elim{\land}$}
+  \UnaryInf$\Gamma \fCenter !B$
+\end{prooftree}
+Aan het label $\Elim{\land}$ zie je al dat dit te maken heeft met de regel
+van natuurlijke deductie die net zo heet.
+
+Zo gaat het ook als $\Gamma, !A \Sequent !B$, dus als we
+!!a{derivation} hebben met openstaande aannamen $\Gamma, !A$ en
+eind!!{formula}~$!B$. Passen we de regel $\Intro{\lif}$ toe, dan hebben we
+!!a{derivation} met $\Gamma$ als openstaande aannamen en $!A
+\lif !B$ als eind!!{formula}, dus $\Gamma \Sequent !A \lif
+!B$. Je ziet hier duidelijker dan eerst dat er een aanname wordt
+opgeheven.
+\begin{prooftree}
+  \Axiom $\Gamma, !A \fCenter !B$
+  \RightLabel{$\Intro{\lif}$}
+  \UnaryInf $\Gamma \fCenter !A \lif !B$
+\end{prooftree}
+
+Bij de andere regels kunnen we op dezelfde manier conclusies trekken. Helemaal
+uitgeschreven ziet dat er zo uit:
+\begin{gather*}
+  \Axiom $\Gamma \fCenter !A$
+  \Axiom $\Delta \fCenter !B$
+  \RightLabel{$\Intro{\land}$}
+  \BinaryInf $\Gamma,\Delta \fCenter !A \land !B$
+  \DisplayProof\\
+  \Axiom $\Gamma \fCenter !A \land !B$
+  \RightLabel{$\Elim{\land}_1$}
+  \UnaryInf $\Gamma \fCenter !A$
+  \DisplayProof
+  \qquad
+  \Axiom $\Gamma \fCenter !A \land !B$
+  \RightLabel{$\Elim{\land}_2$}
+  \UnaryInf $\Gamma \fCenter !B$
+  \DisplayProof
+  \\
+  \Axiom $\Gamma \fCenter !A$
+  \RightLabel{$\Intro{\lor}_1$}
+  \UnaryInf $\Gamma \fCenter !A \lor !B$
+  \DisplayProof\qquad
+  \Axiom $\Gamma \fCenter !B$
+  \RightLabel{$\Intro{\lor}_2$}
+  \UnaryInf $\Gamma \fCenter !A \lor !B$
+  \DisplayProof\\
+  \Axiom $\Gamma \fCenter !A \lor !B$
+  \Axiom $\Delta, !A \fCenter !C$
+  \Axiom $\Delta', !B \fCenter !C$
+  \RightLabel{$\Elim{\lor}$}
+  \TrinaryInf $\Gamma, \Delta, \Delta' \fCenter !C$
+  \DisplayProof
+  \\
+  \Axiom $\Gamma, !A \fCenter !B$
+  \RightLabel{$\Intro{\lif}$}
+  \UnaryInf $\Gamma \fCenter !A \lif !B$
+  \DisplayProof
+  \qquad
+  \Axiom $\Delta \fCenter !A \lif !B$
+  \Axiom $\Gamma \fCenter !A$
+  \RightLabel{$\Elim{\lif}$}
+  \BinaryInf $\Gamma, \Delta \fCenter !B$
+  \DisplayProof
+  \\
+  \Axiom $\Gamma \fCenter \lfalse$
+  \RightLabel{$\FalseInt$}
+  \UnaryInf $\Gamma \fCenter !A$
+  \DisplayProof
+\end{gather*}
+
+Elke aanname is op zichzelf al !!a{derivation} van $!A$ uit~$!A$, dus
+altijd geldt $!A \Sequent !A$.
+
+\begin{prooftree}
+  \AxiomC{$ $}
+  \UnaryInfC{$!A \fCenter !A$}
+\end{prooftree}
+
+Samen kun je deze regels opvatten als een calculus over de vraag welke
+!!{derivation}s er in natuurlijke deductie bestaan. Je kunt ze ook opvatten als een
+andere schrijfwijze voor natuurlijke deductie, waarin je bij elke stap niet alleen
+de !!{formula} opschrijft die is afgeleid, maar ook de openstaande
+aannamen waaruit ze is afgeleid.
+
+\begin{prooftree}
+  \Axiom$!A \fCenter !A$
+  \UnaryInf $!A \fCenter !A \lor (!A \lif \lfalse)$
+  \Axiom $!B \fCenter !B$
+  \BinaryInf$!A, !B\lif \fCenter \lfalse$
+  \UnaryInf$(!B \fCenter !A \lif \lfalse$
+  \UnaryInf$( !B \fCenter !A \lor (!A \lif \lfalse)$
+  \Axiom$(!B \fCenter !B$
+  \BinaryInf$(!B \fCenter \lfalse$
+  \UnaryInf$\fCenter !B \lif \lfalse$
+\end{prooftree}
+Hier is $!B$ kort voor $(!A \lor (!A \lif \lfalse))\lif \lfalse$.
+
+\end{document}

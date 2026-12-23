@@ -1,0 +1,127 @@
+% Part: many-valued-logic
+% Chapter: infinite-valued-logics
+% Section: goedel
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{mvl}{inf}{god}
+
+\olsection{De logica's van G\"odel}
+
+\begin{editorial}
+  Dit is nog maar een kort begin van een paragraaf over de oneindigwaardige
+  G\"odel-logica.
+\end{editorial}
+
+\begin{defn}\ollabel{def:goedel} De oneindigwaardige
+G\"odel-logica~$\LogGod[\infty]$ leggen we vast met deze matrix:
+\begin{enumerate}
+  \item De standaardtaal van de propositielogica $\Lang L_0$, met
+  $\lfalse$, $\lnot$, $\land$, $\lor$, $\lif$.
+  \item De verzameling waarheidswaarden $V_\infty$.
+  \item De enige aangewezen waarde is $1$, dus $V^+ = \{1\}$.
+  \item De waarheidsfuncties zijn deze functies:
+  \begin{align*}
+    \tf{\lfalse} & = 0\\
+    \tf{\lnot}[\LogGod](x) & = \begin{cases}
+      1 & \text{als } x =0\\
+      0 & \text{anders}
+    \end{cases}\\
+    \tf{\land}[\LogGod](x,y) & = \min(x,y)\\
+    \tf{\lor}[\LogGod](x,y) & = \max(x,y)\\
+    \tf{\lif}[\LogGod](x,y) & = \begin{cases}
+      1 & \text{als } x \le y\\
+      y & \text{anders.}
+    \end{cases}
+    \end{align*}
+\end{enumerate}
+De $m$-waardige G\"odel-logica is net zo gedefinieerd, maar dan met $V = V_m$.
+\end{defn}
+
+\begin{prop}
+  De logica $\LogGod[3]$ uit \olref[thr][god]{defn:goedel}
+  is dezelfde als $\LogGod[3]$ uit \olref{def:goedel}.
+\end{prop}
+
+\begin{proof}
+  Dat zie je als je de waarheidstabellen voor de verbindingstekens in
+  \olref[thr][god]{defn:goedel} vergelijkt met de waarheidstabellen die uit de
+  vergelijkingen in \olref{def:goedel} volgen:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}[\LogGod[3]]$ & \\ 
+      \hline  
+      $1$ & $0$ \\ 
+      $1/2$ & $0$ \\
+      $0$ & $1$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogGod]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1/2$ & $1/2$ & $0$\\ 
+      $0$ & $0$ & $0$ & $0$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogGod]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1$ & $1$ \\ 
+      $1/2$ & $1$ & $1/2$ & $1/2$ \\
+      $0$ & $1$ & $1/2$ & $0$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogGod]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1$ & $1$ & $0$  \\ 
+      $0$ & $1$ & $1$ & $1$ 
+    \end{tabular}
+  \end{center}
+\end{proof}
+
+\begin{prop}\ollabel{prop:god-infty-m}
+  Als $\Gamma \Entails[\LogGod[\infty]] !B$, dan $\Gamma
+  \Entails[\LogGod[m]] !B$ voor alle~$m \ge 2$.
+\end{prop}
+
+\begin{proof}
+  Opgave.
+\end{proof}
+
+\begin{prob}
+  Bewijs \olref[mvl][inf][god]{prop:god-infty-m}.
+\end{prob}
+
+Andersom geldt het ook.
+
+Net als bij $\LogGod[3]$ zijn in $\LogGod[\infty]$ alle intuïtionistisch geldige
+!!{formula}s tautologieën. En dezelfde voorbeelden van formules die geen
+tautologie zijn, zijn ook in~$\LogGod[\infty]$ geen tautologie:
+\begin{align*}
+  & p \lor \lnot p && (p \lif q) \lif (\lnot p \lor q) \\
+  & \lnot\lnot p \lif p && \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+  & ((p \lif q) \lif p) \lif p && \lnot(p \lif q) \lif (p \land \lnot q)
+\end{align*}
+De formule $(p \lif q) \lor (q \lif p)$ was ons voorbeeld van !!a{formula} die
+intuïtionistisch niet geldig is, maar toch een tautologie van~$\LogGod[3]$. Ook
+in~$\LogGod[\infty]$ is ze een tautologie. Je kunt $\LogGod[\infty]$ zelfs
+beschrijven als de intuïtionistische logica met het schema $(!A \lif !B) \lor
+(!B \lif !A)$ erbij. Dat heeft Michael Dummett laten zien. Daarom heet
+$\LogGod[\infty]$ vaak de G\"odel--Dummett-logica~$\Log{LC}$.
+
+\begin{prob}
+  Laat zien dat $(p \lif q) \lor (q \lif p)$ een
+  tautologie van~$\LogGod[\infty]$ is.
+\end{prob}
+
+\begin{prob}
+  Laat zien dat $(p \lif q) \lor (q \lif r) \lor (r \lif s)$, een tautologie van
+  $\LogGod[3]$, geen tautologie is van~$\LogGod[\infty]$.
+\end{prob}
+
+\end{document}

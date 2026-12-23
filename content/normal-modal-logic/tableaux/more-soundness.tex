@@ -1,0 +1,224 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: more-soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{tab}{msn}
+
+\olsection{De extra regels zijn ook correct}
+
+We noemen een regel correct voor een klasse van modellen als het volgende geldt: is
+een tak van !!a{tableau} vervulbaar in een model uit die klasse, dan is de tak die je
+krijgt door de regel toe te passen ook vervulbaar in een model uit die klasse.
+
+\begin{prop}
+  \ollabel{prop:soundness-T}
+  \iftag{prvBox}{\Ax{T}$\Box$}{}
+  \iftag{notprvBox,notprvDiamond}{}{ en }
+  \iftag{prvDiamond}{\Ax{T}$\Diamond$}{}
+  \iftag{notprvBox,notprvDiamond}{is}{zijn}
+  correct voor reflexieve modellen.
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{De tak wordt uitgebreid door T$\Box$ toe te passen op
+  $\sFmla{\True}{\Box !B}[\sigma] \in \Gamma$:
+  \iftag{probBox}{opgave.}{dat geeft een nieuwe formule met
+  teken~$\sFmla{\True}{!B}[\sigma]$ op de tak. Stel dat
+    $\mSat{M}{\Gamma}[f]$. Dan geldt in het bijzonder $\mSat{M}{\Box
+      !B}[f(\sigma)]$. Omdat $R$ reflexief is, weten we dat
+    $Rf(\sigma)f(\sigma)$. Dus geldt $\mSat{M}{!B}[f(\sigma)]$, en dat betekent dat
+    $\mModel{M}, f$ de formule $\sFmla{\True}{!B}[\sigma]$ waar maakt.}}{}
+\tagitem{prvDiamond}{De tak wordt uitgebreid door T$\Diamond$ toe te passen op
+  $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$:
+  \iftag{probDiamond}{opgave.}{dat geeft een nieuwe formule met
+  teken~$\sFmla{\False}{!B}[\sigma]$ op de tak. Stel dat
+    $\mSat{M}{\Gamma}[f]$. Dan geldt in het bijzonder $\mSat/{M}{\Diamond
+      !B}[f(\sigma)]$. Omdat $R$ reflexief is, weten we dat
+    $Rf(\sigma)f(\sigma)$. Dus geldt $\mSat/{M}{!B}[f(\sigma)]$, en dat betekent dat
+    $\mModel{M}, f$ de formule $\sFmla{\False}{!B}[\sigma]$ waar maakt.}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  Maak het bewijs van \olref[nml][tab][msn]{prop:soundness-T} af.
+\end{prob}
+\tagendprob
+
+\begin{prop}
+  \ollabel{prop:soundness-D}
+  \iftag{prvBox}{\Ax{D}$\Box$}{}
+  \iftag{notprvBox,notprvDiamond}{}{ en }
+  \iftag{prvDiamond}{\Ax{D}$\Diamond$}{}
+  \iftag{notprvBox,notprvDiamond}{is}{zijn}
+  correct voor seriële modellen.
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{De tak wordt uitgebreid door D$\Box$ toe te passen op
+  $\sFmla{\True}{\Box !B}[\sigma] \in \Gamma$:
+  \iftag{probBox}{opgave.}{dat geeft een nieuwe formule met
+  teken~$\sFmla{\True}{\Diamond !B}[\sigma]$ op de tak. Stel dat
+    $\mSat{M}{\Gamma}[f]$. Dan geldt in het bijzonder $\mSat{M}{\Box
+      !B}[f(\sigma)]$. Omdat $R$ serieel is, is er een $w \in W$ met
+    $Rf(\sigma)w$. Dan geldt $\mSat{M}{!B}[w]$, en dus ook $\mSat{M}{\Diamond
+      !B}[f(\sigma)]$. Dus maakt $\mModel{M}, f$
+    de formule $\sFmla{\True}{\Diamond!B}[\sigma]$ waar.}}{}
+\tagitem{prvDiamond}{De tak wordt uitgebreid door D$\Diamond$ toe te passen op
+  $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$:
+  \iftag{probDiamond}{opgave.}{dat geeft een nieuwe formule met
+  teken~$\sFmla{\False}{\Box !B}[\sigma]$ op de tak. Stel dat
+    $\mSat{M}{\Gamma}[f]$. Dan geldt in het bijzonder $\mSat/{M}{\Diamond
+      !B}[f(\sigma)]$. Omdat $R$ serieel is, is er een $w \in W$ met
+    $Rf(\sigma)w$. Dan geldt $\mSat/{M}{!B}[w]$, en dus ook $\mSat/{M}{\Box
+      !B}[f(\sigma)]$. Dus maakt $\mModel{M}, f$
+    de formule $\sFmla{\False}{\Box!B}[\sigma]$ waar.}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  Maak het bewijs van \olref[nml][tab][msn]{prop:soundness-D} af.
+\end{prob}
+\tagendprob
+
+\begin{prop}
+  \ollabel{prop:soundness-B}
+  \iftag{prvBox}{\Ax{B}$\Box$}{}
+  \iftag{notprvBox,notprvDiamond}{}{ en }
+  \iftag{prvDiamond}{\Ax{B}$\Diamond$}{}
+  \iftag{notprvBox,notprvDiamond}{is}{zijn}
+  correct voor symmetrische modellen.
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{De tak wordt uitgebreid door B$\Box$ toe te passen op
+  $\sFmla{\True}{\Box !B}[\sigma.n] \in \Gamma$:
+  \iftag{probBox}{opgave.}{dat geeft een nieuwe formule met
+  teken~$\sFmla{\True}{!B}[\sigma]$ op de tak. Stel dat
+    $\mSat{M}{\Gamma}[f]$. Dan geldt in het bijzonder $\mSat{M}{\Box
+      !B}[f(\sigma.n)]$. Omdat $f$ een interpretatie van de prefixen op de tak
+    in~$\mModel{M}$ is, weten we dat $Rf(\sigma)f(\sigma.n)$. En omdat $R$
+    symmetrisch is, geldt $Rf(\sigma.n)f(\sigma)$. Uit $\mSat{M}{\Box
+      !B}[f(\sigma.n)]$ volgt dus $\mSat{M}{!B}[f(\sigma)]$. Daarom maakt
+    $\mModel{M}, f$ de formule $\sFmla{\True}{!B}[\sigma]$ waar.}}{}
+\tagitem{prvDiamond}{De tak wordt uitgebreid door B$\Diamond$ toe te passen op
+  $\sFmla{\False}{\Diamond !B}[\sigma.n] \in \Gamma$:
+  \iftag{probDiamond}{opgave.}{dat geeft een nieuwe formule met
+  teken~$\sFmla{\False}{!B}[\sigma]$ op de tak. Stel dat
+    $\mSat{M}{\Gamma}[f]$. Dan geldt in het bijzonder $\mSat/{M}{\Diamond
+      !B}[f(\sigma.n)]$. Omdat $f$ een interpretatie van de prefixen op de tak
+    in~$\mModel{M}$ is, weten we dat $Rf(\sigma)f(\sigma.n)$. En omdat $R$
+    symmetrisch is, geldt $Rf(\sigma.n)f(\sigma)$. Uit $\mSat/{M}{\Diamond
+      !B}[f(\sigma.n)]$ volgt dus $\mSat/{M}{!B}[f(\sigma)]$. Daarom maakt
+    $\mModel{M}, f$ de formule $\sFmla{\False}{!B}[\sigma]$ waar.}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  Maak het bewijs van \olref[nml][tab][msn]{prop:soundness-B} af.
+\end{prob}
+\tagendprob
+
+\begin{prop}
+  \ollabel{prop:soundness-4}
+  \iftag{prvBox}{\Ax{4}$\Box$}{}
+  \iftag{notprvBox,notprvDiamond}{}{ en }
+  \iftag{prvDiamond}{\Ax{4}$\Diamond$}{}
+  \iftag{notprvBox,notprvDiamond}{is}{zijn}
+  correct voor transitieve modellen.
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{De tak wordt uitgebreid door 4$\Box$ toe te passen op
+  $\sFmla{\True}{\Box !B}[\sigma] \in \Gamma$:
+  \iftag{probBox}{opgave.}{dat geeft een nieuwe formule met
+  teken~$\sFmla{\True}{\Box!B}[\sigma.n]$ op de tak. Stel dat
+    $\mSat{M}{\Gamma}[f]$. Dan geldt in het bijzonder $\mSat{M}{\Box
+      !B}[f(\sigma)]$. Omdat $f$ een interpretatie van de prefixen op de tak
+    in~$\mModel{M}$ is, en $\sigma.n$ gebruikt moet zijn, weten we dat
+    $Rf(\sigma)f(\sigma.n)$. Neem nu een willekeurige wereld $w$ met
+    $Rf(\sigma.n)w$. Omdat $R$ transitief is, geldt $Rf(\sigma)w$. Uit
+    $\mSat{M}{\Box !B}[f(\sigma)]$ volgt dan $\mSat{M}{!B}[w]$. Dus geldt
+    $\mSat{M}{\Box !B}[f(\sigma.n)]$, en maakt $\mModel{M}, f$ de formule
+    $\sFmla{\True}{\Box
+      !B}[\sigma.n]$ waar.}}{}
+\tagitem{prvDiamond}{De tak wordt uitgebreid door 4$\Diamond$ toe te passen op
+  $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$:
+  \iftag{probDiamond}{opgave.}{dat geeft een nieuwe formule met
+  teken~$\sFmla{\False}{\Diamond!B}[\sigma.n]$ op de tak. Stel dat
+    $\mSat{M}{\Gamma}[f]$. Dan geldt in het bijzonder $\mSat/{M}{\Diamond
+      !B}[f(\sigma)]$. Omdat $f$ een interpretatie van de prefixen op de tak
+    in~$\mModel{M}$ is, en $\sigma.n$ gebruikt moet zijn, weten we dat
+    $Rf(\sigma)f(\sigma.n)$. Neem nu een willekeurige wereld $w$ met
+    $Rf(\sigma.n)w$. Omdat $R$ transitief is, geldt $Rf(\sigma)w$. Uit
+    $\mSat/{M}{\Diamond !B}[f(\sigma)]$ volgt dan $\mSat/{M}{!B}[w]$. Dus geldt
+    $\mSat/{M}{\Diamond !B}[f(\sigma.n)]$, en maakt $\mModel{M}, f$
+    de formule $\sFmla{\False}{\Diamond !B}[\sigma.n]$ waar.}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  Maak het bewijs van \olref[nml][tab][msn]{prop:soundness-4} af.
+\end{prob}
+\tagendprob
+
+\begin{prop}
+  \ollabel{prop:soundness-4r}
+  \iftag{prvBox}{\Ax{4r}$\Box$}{}
+  \iftag{notprvBox,notprvDiamond}{}{ en }
+  \iftag{prvDiamond}{\Ax{4r}$\Diamond$}{}
+  \iftag{notprvBox,notprvDiamond}{is}{zijn}
+  correct voor euclidische modellen.
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{De tak wordt uitgebreid door 4r$\Box$ toe te passen op
+  $\sFmla{\True}{\Box !B}[\sigma.n] \in \Gamma$:
+  \iftag{probBox}{opgave.}{dat geeft een nieuwe formule met
+  teken~$\sFmla{\True}{\Box!B}[\sigma]$ op de tak. Stel dat
+    $\mSat{M}{\Gamma}[f]$. Dan geldt in het bijzonder $\mSat{M}{\Box
+      !B}[f(\sigma.n)]$. Omdat $f$ een interpretatie van de prefixen op de tak
+    in~$\mModel{M}$ is, weten we dat $Rf(\sigma)f(\sigma.n)$. Neem nu een
+    willekeurige wereld $w$ met $Rf(\sigma)w$. Omdat $R$ euclidisch is, geldt
+    $Rf(\sigma.n)w$. Uit $\mSat{M}{\Box !B}[f(\sigma).n]$ volgt dan
+    $\mSat{M}{!B}[w]$. Dus geldt $\mSat{M}{\Box !B}[f(\sigma)]$, en maakt
+    $\mModel{M}, f$ de formule $\sFmla{\True}{\Box !B}[\sigma]$ waar.}}{}
+\tagitem{prvDiamond}{De tak wordt uitgebreid door 4r$\Diamond$ toe te passen op
+  $\sFmla{\False}{\Diamond !B}[\sigma.n] \in \Gamma$:
+  \iftag{probDiamond}{opgave.}{dat geeft een nieuwe formule met
+  teken~$\sFmla{\True}{\Box!B}[\sigma]$ op de tak. Stel dat
+    $\mSat{M}{\Gamma}[f]$. Dan geldt in het bijzonder $\mSat/{M}{\Diamond
+      !B}[f(\sigma.n)]$. Omdat $f$ een interpretatie van de prefixen op de tak
+    in~$\mModel{M}$ is, weten we dat $Rf(\sigma)f(\sigma.n)$. Neem nu een
+    willekeurige wereld $w$ met $Rf(\sigma)w$. Omdat $R$ euclidisch is, geldt
+    $Rf(\sigma.n)w$. Uit $\mSat/{M}{\Diamond !B}[f(\sigma.n)]$ volgt dan
+    $\mSat/{M}{!B}[w]$. Dus geldt $\mSat/{M}{\Diamond !B}[f(\sigma)]$, en maakt
+    $\mModel{M}, f$ de formule $\sFmla{\False}{\Diamond !B}[\sigma]$ waar.}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  Maak het bewijs van \olref[nml][tab][msn]{prop:soundness-4r} af.
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:soundness-logics} De !!{tableau}systemen uit
+\olref[mru]{tab:logics-rules} zijn correct, elk voor de klasse van modellen die erbij
+hoort.
+\end{cor}
+
+\end{document}

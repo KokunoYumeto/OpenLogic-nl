@@ -152,3 +152,19 @@
 
 % de aanhalingstekens van het Nederlands
 \RequirePackage{csquotes}
+
+% Werken die ook in het Nederlands zijn verschenen: de vertaling staat bij het oorspronkelijke werk
+% (bib/open-logic-nl-gewoon.bib)
+\DeclareSourcemap{\maps[datatype=bibtex]{%
+  \map{
+    \step[fieldsource=entrykey, match=\regexp{\A(Frege1884|Hodges2014|Hume1740|Russell1967|Russell1968|Russell1969)\Z}, final]
+    \step[fieldset=related, fieldvalue={$1-nl}]
+    \step[fieldset=relatedtype, fieldvalue={translationas}]}
+  \map{
+    \step[fieldsource=entrykey, match=\regexp{\AFrege1953\Z}, final]
+    \step[fieldset=related, fieldvalue={Frege1884-nl}]
+    \step[fieldset=relatedtype, fieldvalue={translationas}]}
+  \map{\step[fieldsource=publisher, match=\regexp{\AAllen\s+and\s+Unwin\Z}, replace=\regexp{{Allen\x20and\x20Unwin}}]}
+}}
+\DefineBibliographyStrings{dutch}{%
+  translationas = {Nederlandse vertaling:}}

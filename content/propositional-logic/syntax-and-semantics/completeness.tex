@@ -1,0 +1,122 @@
+% Part: propositional-logic
+% Chapter: propositional-logic 
+% Section: completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{pl}{prp}{com}
+
+\olsection{De volledigheid van de propositielogica}
+
+\begin{defn}
+\ollabel{def:MaxCon}
+Een verzameling $\Gamma$ van !!{formula}s is \emph{maximaal consistent} als ze
+consistent is, en als voor elke consistente verzameling $\Delta$ met $\Gamma
+\subseteq \Delta$ geldt dat $\Gamma = \Delta$.
+\end{defn}
+
+\begin{lem}[Waarheidslemma]
+  \ollabel{lem:truth}
+Stel dat $\Gamma$ maximaal consistent is. Dan geldt:
+\begin{enumerate}
+\item \ollabel{lem:truth-1} $!A \in \Gamma$ precies als $\lnot !A
+  \notin \Gamma$;
+\item \ollabel{lem:truth-2} $\Gamma \Proves !A$ precies als $!A \in \Gamma$; 
+\item \ollabel{lem:truth-3} $!A \lif !B \in \Gamma$ precies als
+  $!A \notin \Gamma$ of $!B \in \Gamma$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+\begin{enumerate}
+\item Stel dat $!A \in \Gamma$. Als ook $\lnot !A \in \Gamma$, dan is
+  $\Gamma$ inconsistent. En als $!A$ en $\lnot!A$ geen van beide in
+  $\Gamma$ zitten, dan is volgens \olref[pl][axd][prv]{prop:provability-exhaustive} een van de twee verzamelingen $\Gamma\cup\{!A\}$ en
+  $\Gamma \cup \{\lnot !A\}$ consistent, en dat betekent dat $\Gamma$
+  niet maximaal is. De andere richting gaat op dezelfde manier.
+\item Als $!A \in \Gamma$, dan natuurlijk $\Gamma \Proves !A$. Stel nu
+  omgekeerd dat $\Gamma \Proves !A$. Als $!A \notin \Gamma$, dan volgt
+  uit \olref{lem:truth-1} dat $\lnot !A \in \Gamma$. Dus $\Gamma \Proves
+  !A$ en $\Gamma \Proves \lnot !A$, een tegenspraak.
+\item Opgave.
+\end{enumerate}
+\end{proof}
+
+Van links naar rechts zegt \olref{lem:truth}\olref{lem:truth-2} dat
+$\Gamma$ \emph{deductief gesloten} is: als $\Gamma \Proves !A$, dan $!A
+\in \Gamma$, voor alle~$!A$.
+
+\begin{prob}
+  Maak het bewijs van \olref{lem:truth} af.
+\end{prob}
+
+\begin{thm}[Volledigheid] 
+\ollabel{thm:completeness} 
+Als $\Gamma$ consistent is, dan is $\Gamma$ vervulbaar.
+\end{thm}
+
+\begin{proof}
+Laat $!A_0$, $!A_1$,~\dots{} een lijst zijn waarin alle
+!!{formula}s van de taal staan. We definiëren recursief een stijgende
+rij verzamelingen !!{formula}s $\Gamma_0$, $\Gamma_1$,~\dots, en wel
+zo:
+\begin{align*}
+\Gamma_0 & = \Gamma\\
+\Gamma_{n+1} &  =
+\begin{cases}
+  \Gamma_n \cup \{!A_n\} & \text{als $\Gamma_n \cup \{!A_n\}$ consistent is;}\\
+  \Gamma_n \cup \{\lnot !A_n\} & \text{anders}.
+\end{cases}
+\end{align*}
+Daarna definiëren we:
+\[
+\Gamma^* = \bigcup_{0\le n}\Gamma_n.
+\]
+Nu bewijzen we één voor één de volgende
+feiten:
+\begin{enumerate}
+\item Voor elke $n$ is de verzameling $\Gamma_n$ consistent (met inductie naar
+  $n$, en met \olref[pl][axd][prv]{prop:provability-exhaustive});
+\item $\Gamma^*$ is consistent;
+\item $\Gamma^*$ is maximaal.
+\end{enumerate}
+Definieer dan een valuatie $v$ door te zeggen dat $v(p_i) = \True$ precies als
+$p_i \in \Gamma^*$. Met inductie over $!A$ laat je daarna zien dat ook bij
+ingewikkelder !!{sentence}s in $\Gamma^*$ zitten op hetzelfde neerkomt als waar zijn
+volgens $v$: $\overline{v}(!A) = \True$ precies als
+$!A \in \Gamma^*$. In het bijzonder vervult $v$ de verzameling $\Gamma^*$, en
+omdat $\Gamma \subseteq \Gamma^*$, is dus ook $\Gamma$ vervulbaar. Dat wilden we
+bewijzen.
+\end{proof}
+
+\begin{cor}
+Als $\Gamma \Entails !A$, dan $\Gamma \Proves !A$.
+\end{cor}
+
+\begin{proof}
+Als $\Gamma\Proves/ !A$, dan is $\Gamma \cup \{\lnot !A\}$ consistent,
+volgens \olref[pl][axd][prv]{prop:prov-incons}. Volgens de volledigheidsstelling is $\Gamma \cup
+\{\lnot !A\}$ dan vervulbaar, en dus $\Gamma \Entails/ !A$.
+\end{proof}
+
+\begin{prop}[Compactheidsstelling]
+\ollabel{prop:compactness}
+$\Gamma$ is vervulbaar precies als elke \emph{eindige} deelverzameling
+$\Gamma_0$ van $\Gamma$ vervulbaar is.
+\end{prop}
+
+\begin{proof}
+$\Gamma$ is onvervulbaar precies als ze inconsistent is, en dat is zo
+  precies als een of andere eindige deelverzameling $\Gamma_0$ van $\Gamma$
+  inconsistent is, en dat is zo precies als een of andere eindige deelverzameling
+  $\Gamma_0$ van $\Gamma$ onvervulbaar is.
+\end{proof}
+
+\begin{cor}
+$\Gamma \Entails !A$ precies als er een eindige deelverzameling
+$\Gamma_0$ van $\Gamma$ is waarvoor $\Gamma_0 \Entails !A$.
+\end{cor}
+
+\end{document}

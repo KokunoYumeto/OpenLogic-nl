@@ -1,0 +1,109 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{sth}{ord-arithmetic}{mult}
+
+\olsection{Ordinaalgetallen vermenigvuldigen}
+
+Nu het vermenigvuldigen van ordinaalgetallen. Dat pakken we ongeveer net zo
+aan als het optellen. Stel dat we $\alpha$ met~$\beta$ willen vermenigvuldigen.
+Dan kun je denken aan een rechthoekig rooster met breedte $\alpha$ en hoogte
+$\beta$. Het product van $\alpha$ en $\beta$ krijg je door een rij helemaal af
+te lopen, dan de volgende rij af te lopen\ldots{} tot je het hele rooster bent
+doorgelopen. Anders gezegd: je krijgt het product van $\alpha$ en $\beta$ door
+\emph{elk} element van $\beta$ te vervangen door een kopie van $\alpha$.
+
+Om dat formeel te maken, nemen we gewoon de omgekeerd lexicografische ordening
+op het cartesisch product van $\alpha$ en $\beta$:
+
+\begin{defn}
+Voor alle ordinaalgetallen $\alpha, \beta$ is hun product $\alpha \ordtimes \beta = \ordtype{\alpha \times \beta, \rlexless}$.
+\end{defn}
+\noindent
+Weer moeten we nagaan dat deze definitie in orde is:
+
+\begin{lem}\ollabel{ordtimeslessiswo}
+$\tuple{\alpha \times \beta, \rlexless}$ is een welordening, voor alle
+ordinaalgetallen $\alpha$ en $\beta$.
+\end{lem}
+
+\begin{proof}
+Precies zoals bij \olref[add]{ordsumlessiswo}.
+\end{proof}
+\noindent
+En het is niet moeilijk te bewijzen dat vermenigvuldigen zo werkt:
+
+\begin{lem}\ollabel{ordtimesrecursion}
+Voor alle ordinaalgetallen $\alpha, \beta$ geldt:
+\begin{align*}
+	\alpha \ordtimes 0 &= 0\\
+	\alpha \ordtimes (\beta \ordplus 1) &= 
+		(\alpha \ordtimes \beta) \ordplus \alpha\\
+	\alpha  \ordtimes \beta &= 
+		\supstrict_{\delta < \beta}(\alpha \ordtimes \delta) && 
+		\text{als $\beta$ een limietordinaalgetal is}.
+\end{align*}
+\end{lem}
+
+\begin{proof}
+Dat mag je zelf doen, als oefening.
+\end{proof}
+
+Net als bij het optellen hadden we het vermenigvuldigen van ordinaalgetallen
+ook met deze recursievergelijkingen kunnen definiëren, in plaats van met een
+rechtstreekse definitie. En net als bij het optellen komt een deel van het
+gedrag je bekend voor:
+
+\begin{lem}\ollabel{ordinalmultiplicationisnice}
+Als $\alpha, \beta, \gamma$ ordinaalgetallen zijn, dan geldt:
+\begin{enumerate}
+	\item\ollabel{ordtimes1} als $\alpha \neq 0$ en $\beta < \gamma$,
+	dan $\alpha \ordtimes \beta < \alpha \ordtimes \gamma$;
+	\item\ollabel{ordtimes2} als $\alpha \neq 0$ en $\alpha \ordtimes
+	\beta = \alpha\ordtimes\gamma$, dan $\beta = \gamma$;
+	\item\ollabel{ordtimes3}  $\alpha \ordtimes (\beta \ordtimes
+	\gamma) = (\alpha \ordtimes \beta) \ordtimes \gamma$;
+	\item\ollabel{ordtimes4}  Als $\alpha \leq \beta$, dan $\alpha
+	\ordtimes \gamma \leq \beta \ordtimes \gamma$;
+	\item\ollabel{ordtimes5}  $\alpha \ordtimes (\beta \ordplus
+	\gamma) = (\alpha \ordtimes \beta )\ordplus (\alpha\ordtimes
+	\gamma)$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Dat mag je zelf doen, als oefening.
+\end{proof}
+
+Je kunt nog meer resultaten bewijzen (of opzoeken), zoveel als je hartje
+begeert. Maar na \olref[ord-arithmetic][add]{ordsumnotcommute} zou dit geen
+verrassing moeten zijn:
+
+\begin{prop}
+Het vermenigvuldigen van ordinaalgetallen is niet commutatief: $2 \ordtimes \omega  =
+\omega < \omega \ordtimes 2$
+\end{prop}
+
+\begin{proof}
+$2 \ordtimes \omega = \supstrict_{n < \omega}(2\ordtimes  n) = \omega \in \supstrict_{n < \omega}(\omega \ordplus n) = \omega \ordplus \omega = \omega \ordtimes 2$.
+\end{proof}
+\noindent
+Ook nu is het idee erachter tamelijk eenvoudig. Om $2 \ordtimes \omega$ te
+berekenen, vervang je elk natuurlijk getal door twee dingen. Je zou hetzelfde
+ordetype krijgen als je gewoon alle ``halve'' getallen tussen de natuurlijke
+getallen zou zetten, met andere woorden, als je de gewone ordening van
+$\Setabs{\nicefrac{n}{2}}{n \in \omega}$ zou nemen. En zo gezegd is het
+duidelijk dat het ordetype hetzelfde is als dat van $\omega$ zelf. Maar om
+$\omega \ordtimes 2$ te berekenen, leg je twee kopieën van $\omega$ achter
+elkaar.
+
+\begin{prob}
+Bewijs
+\olref[sth][ord-arithmetic][mult]{ordtimeslessiswo},
+\olref[sth][ord-arithmetic][mult]{ordtimesrecursion}
+en
+\olref[sth][ord-arithmetic][mult]{ordinalmultiplicationisnice}.
+\end{prob}
+
+\end{document}

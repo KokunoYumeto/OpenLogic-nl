@@ -1,0 +1,179 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: filtrations-def
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{fil}{fil}
+
+\olsection{Wat een filtratie is}
+
+We definiëren niet ``de'' filtratie van $\mModel{M}$ door $\Gamma$, maar
+zeggen wanneer een model~$\mModel{M^*}$ telt als een filtratie
+van~$\mModel{M}$. Alle filtraties hebben dezelfde verzameling werelden~$W^*$
+en dezelfde valuatie~$V^*$. Maar de toegankelijkheidsrelatie~$R^*$ kan bij
+verschillende filtraties anders zijn. Wel moet $R^*$ aan een aantal voorwaarden
+voldoen om als filtratie te tellen. Dat zijn precies de voorwaarden die we
+nodig hebben om het hoofdresultaat te bewijzen: $\mSat{M}{!A}[w]$ geldt
+precies als $\mSat{M^*}{!A}[{[w]}]$, zolang $!A \in \Gamma$.
+
+\begin{defn}\ollabel{defn:filtration}
+  Neem een verzameling $\Gamma$ die gesloten is onder subformules, en een
+  model $\mModel{M} = \tuple{W, R, V}$. Een \emph{filtratie van $\mModel{M}$
+  door $\Gamma$} is een model $\mModel{M^*} = \tuple{W^*,R^*,V^*}$ waarvoor
+  geldt:
+  \begin{enumerate}
+  \item $W^* = \Setabs{[w]}{w \in W}$;
+  \item \ollabel{defn:filtration-R}
+    Voor alle $u,v \in W$:
+    \begin{enumerate}
+    \item \ollabel{defn:filtration-R1}
+      Als $Ruv$, dan $R^*[u][v]$;
+    \tagitem{prvBox}{\ollabel{defn:filtration-R2}
+      Als $R^*[u][v]$, dan geldt voor elke $\Box !A \in \Gamma$: als
+      $\mSat{M}{\Box!A}[u]$, dan $\mSat{M}{!A}[v]$}{};
+    \tagitem{prvDiamond}{\ollabel{defn:filtration-R3}
+      Als $R^*[u][v]$, dan geldt voor elke $\Diamond !A \in \Gamma$: als
+      $\mSat{M}{!A}[v]$, dan $\mSat{M}{\Diamond!A}[u]$.}{}
+    \end{enumerate}
+  \item $V^*(p) = \Setabs{[u]}{u \in V(p)}$.
+  \end{enumerate}
+\end{defn}
+
+Het is goed om even stil te staan bij wat $V^*(p)$ is: de verzameling van de
+equivalentieklassen~$[w]$ van alle werelden~$w$ waarin $p$ waar is
+in~$\mModel{M}$. Als $w \in V(p)$, dan geldt volgens die definitie $[w] \in
+V^*(p)$. Maar andersom hoeft dat niet: als $[w] \in V^*(p)$, dan hoeft $w \in
+V(p)$ niet te gelden. Als $[w] \in V^*(p)$, weten we alleen zeker dat $[w] =
+[u]$ voor \emph{een of andere}~$u \in V(p)$. En $[w] = [u]$ betekent natuurlijk
+$w \equiv u$. Uit $[w] \in V^*(p)$ mogen we dus (alleen) concluderen dat $w
+\equiv u$ voor een of andere $u \in V(p)$.
+
+\begin{thm}\ollabel{thm:filtrations}
+  Als $\mModel{M^*}$ een filtratie van $\mModel{M}$ door $\Gamma$ is, dan
+  geldt voor elke $!A \in \Gamma$ en elke $w \in W$: $\mSat{M}{!A}[w]$ precies
+  als $\mSat{M^*}{!A}[{[w]}]$.
+\end{thm}
+
+\begin{proof}
+  Met inductie naar $!A$. We gebruiken daarbij dat $\Gamma$ gesloten is onder
+  subformules. Omdat $!A \in \Gamma$ en $\Gamma$ gesloten is onder
+  sub!!{formula}s, zitten alle sub!!{formula}s van~$!A$ namelijk ook in~$\Gamma$.
+  In elke inductiestap mogen we de inductiehypothese dus gebruiken voor de sub!!{formula}s van~$!A$.
+  \begin{enumerate}
+    \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\mSat{M}{\indfrm}[w]$ geldt
+        niet, en $\mSat{M^*}{\indfrm}[{[w]}]$ ook niet.}}{}
+    \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\mSat{M}{\indfrm}[w]$ en
+        $\mSat{M^*}{\indfrm}[{[w]}]$ gelden allebei.}}{}
+    \item \indcase{!A}{p}{Van links naar rechts zie je het meteen:
+      $\mSat{M}{\indfrm}[w]$ geldt alleen als $w \in V(p)$, en dan geldt $[w]
+      \in V^*(p)$, dus $\mSat{M^*}{\indfrm}[{[w]}]$. Stel nu omgekeerd dat
+      $\mSat{M^*}{\indfrm}[{[w]}]$, dus dat $[w] \in V^*(p)$. Dan is er een $v
+      \in V(p)$ met $w \equiv v$. Natuurlijk geldt dan ook
+      $\mSat{M}{p}[v]$. Omdat $w \equiv v$, maken $w$ en $v$ dezelfde
+      !!{formula}s uit~$\Gamma$ waar. We hebben aangenomen dat $p \in \Gamma$,
+      en $\mSat{M}{p}[v]$ geldt, dus geldt ook $\mSat{M}{\indfrm}[w]$.}
+
+    \tagitem{prvNot}{\indcase{!A}{\lnot !B}
+         {\iftag{probNot}{Opgave.}
+         {$\mSat{M}{\indfrm}[w]$ geldt precies als $\mSat/{M}{!B}[w]$. Volgens
+          de inductiehypothese geldt $\mSat/{M}{!B}[w]$ precies als
+          $\mSat/{M^*}{!B}[{[w]}]$. En $\mSat/{M^*}{!B}[{[w]}]$ geldt precies
+          als $\mSat{M^*}{\indfrm}[{[w]}]$.}}}{}
+
+    \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}
+          {\iftag{probAnd}{Opgave.}
+          {$\mSat{M}{\indfrm}[w]$ geldt precies als $\mSat{M}{!B}[w]$ en
+          $\mSat{M}{!C}[w]$. Volgens de inductiehypothese geldt
+          $\mSat{M}{!B}[w]$ precies als $\mSat{M^*}{!B}[{[w]}]$, en
+          $\mSat{M}{!C}[w]$ precies als $\mSat{M^*}{!C}[{[w]}]$. En
+          $\mSat{M^*}{\indfrm}[{[w]}]$ geldt precies als
+          $\mSat{M^*}{!B}[{[w]}]$ en $\mSat{M^*}{!C}[{[w]}]$.}}}{}
+
+    \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}
+          {\iftag{probOr}{Opgave.}
+          {$\mSat{M}{\indfrm}[w]$ geldt precies als $\mSat{M}{!B}[w]$ of
+          $\mSat{M}{!C}[w]$. Volgens de inductiehypothese geldt
+          $\mSat{M}{!B}[w]$ precies als $\mSat{M^*}{!B}[{[w]}]$, en
+          $\mSat{M}{!C}[w]$ precies als $\mSat{M^*}{!C}[{[w]}]$. En
+          $\mSat{M^*}{\indfrm}[{[w]}]$ geldt precies als
+          $\mSat{M^*}{!B}[{[w]}]$ of $\mSat{M^*}{!C}[{[w]}]$.}}}{}
+
+    \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}
+          {\iftag{probIf}{Opgave.}
+          {$\mSat{M}{\indfrm}[w]$ geldt precies als $\mSat/{M}{!B}[w]$ of
+          $\mSat{M}{!C}[w]$. Volgens de inductiehypothese geldt
+          $\mSat{M}{!B}[w]$ precies als $\mSat{M^*}{!B}[{[w]}]$, en
+          $\mSat{M}{!C}[w]$ precies als $\mSat{M^*}{!C}[{[w]}]$. En
+          $\mSat{M^*}{\indfrm}[{[w]}]$ geldt precies als
+          $\mSat/{M^*}{!B}[{[w]}]$ of $\mSat{M^*}{!C}[{[w]}]$.}}}{}
+
+    \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}
+          {\iftag{probIff}{Opgave.}
+          {$\mSat{M}{\indfrm}[w]$ geldt precies als $\mSat{M}{!B}[w]$ en
+          $\mSat{M}{!C}[w]$, of $\mSat/{M}{!B}[w]$ en
+          $\mSat/{M}{!C}[w]$. Volgens de inductiehypothese geldt
+          $\mSat{M}{!B}[w]$ precies als $\mSat{M^*}{!B}[{[w]}]$, en
+          $\mSat{M}{!C}[w]$ precies als $\mSat{M^*}{!C}[{[w]}]$. En
+          $\mSat{M^*}{\indfrm}[{[w]}]$ geldt precies als
+          $\mSat{M^*}{!B}[{[w]}]$ en $\mSat{M^*}{!C}[{[w]}]$, of
+          $\mSat/{M^*}{!B}[{[w]}]$ en $\mSat/{M^*}{!C}[{[w]}]$.}}}{}
+
+    \tagitem{prvBox}{\indcase{!A}{\Box !B}
+          {\iftag{probBox}{Opgave.}
+          {Stel dat $\mSat{M}{\indfrm}[w]$. We willen laten zien dat
+          $\mSat{M^*}{\indfrm}[{[w]}]$. Neem dus een $v$ met
+          $R^*[w][v]$. Volgens
+          \olref{defn:filtration}\olref{defn:filtration-R2} geldt dan
+          $\mSat{M}{!B}[v]$, en volgens de inductiehypothese
+          $\mSat{M^*}{!B}[{[v]}]$. Omdat $v$ willekeurig was, volgt daaruit
+          $\mSat{M^*}{\indfrm}[{[w]}]$.
+
+          Stel nu omgekeerd dat $\mSat{M^*}{\indfrm}[{[w]}]$, en neem een
+          willekeurige $v$ met $Rwv$. Volgens
+          \olref{defn:filtration}\olref{defn:filtration-R1} geldt dan
+          $R^*[w][v]$, en dus $\mSat{M^*}{!B}[{[v]}]$. Volgens de
+          inductiehypothese geldt $\mSat{M}{!B}[v]$, en omdat $v$ willekeurig
+          was, geldt $\mSat{M}{\indfrm}[w]$.}}}{}
+
+    \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}
+          {\iftag{probDiamond}{Opgave.}
+          {Stel dat $\mSat{M}{\indfrm}[w]$. Dan is er een $v \in W$ met $Rwv$
+          en $\mSat{M}{!B}[v]$. Volgens de inductiehypothese geldt
+          $\mSat{M^*}{!B}[{[v]}]$, en volgens
+          \olref{defn:filtration}\olref{defn:filtration-R1} geldt
+          $R^*[w][v]$. Dus geldt $\mSat{M^*}{\indfrm}[{[w]}]$.
+
+          Stel nu dat $\mSat{M^*}{\indfrm}[{[w]}]$. Dan is er een $[v] \in
+          W^*$ met $R^*[w][v]$ en $\mSat{M^*}{!B}[{[v]}]$. Volgens de
+          inductiehypothese geldt $\mSat{M}{!B}[v]$. Volgens
+          \olref{defn:filtration}\olref{defn:filtration-R3} geldt dan
+          $\mSat{M}{\indfrm}[w]$.}}}{}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Maak het bewijs van \olref[nml][fil][fil]{thm:filtrations} af.
+\end{prob}
+
+Wat klopt voor waar zijn in de werelden van een model, klopt ook voor waar zijn
+in een model, en voor geldig zijn in een klasse van modellen.
+
+\begin{cor}
+  Neem een verzameling $\Gamma$ die gesloten is onder subformules. Dan geldt:
+  \begin{enumerate}
+  \item Als $\mModel{M^*}$ een filtratie van $\mModel{M}$ door $\Gamma$ is,
+    dan geldt voor elke $!A \in \Gamma$: $\mSat{M}{!A}$ precies als
+    $\mSat{M^*}{!A}$.
+  \item Als $\mClass{C}$ een klasse van modellen is, en $\Gamma(\mClass{C})$
+    de klasse van $\Gamma$-filtraties van modellen in $\mClass{C}$, dan is
+    elke !!{formula}~$!A \in \Gamma$ geldig in $\mClass{C}$ precies als ze
+    geldig is in $\Gamma(\mClass{C})$.
+  \end{enumerate}
+\end{cor}
+
+
+
+\end{document}

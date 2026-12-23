@@ -1,0 +1,207 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: translation-G2i
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{pt}{nat}{tgi}
+
+\olsection{Vertalen van \Log{G2i} naar \Log{N2i}}
+
+In \Log{G2i} is het antecedent van een sequent een multiset~$\Gamma$ van
+!!{formula}s. In \Log{N2i} is het een verzameling~$\Gamma'$ van gelabelde
+formules, waarin elk label maar één keer voorkomt. We spreken af dat een
+verzameling~$\Gamma'$ van gelabelde !!{formula}s \emph{hoort bij} de
+multiset~$\Gamma$ als voor elke !!{formula}~$!A$ dit klopt: het aantal
+!!{element}s van~$\Gamma'$ van de vorm $x : !A$ is kleiner dan of gelijk
+aan de multipliciteit van~$!A$ in~$\Gamma$ (het aantal exemplaren van~$!A$ in~$\Gamma$).
+
+\begin{prop}\ollabel{prop:G2i-to-N2i}
+Als $\Log{G2i} + \Cut \Proves \Gamma \Sequent \Delta$, dan
+$\Log{N2i} \Proves \Gamma' \Sequent !C$, waarbij $!C \ident \lfalse$ als $\Delta$ leeg is, en anders $\Delta = \{!A\}$. Verder hoort $\Gamma'$ bij~$\Gamma$.
+\end{prop}
+
+\begin{proof}
+  We laten zien: als $\pi$ in \Log{G2ci} !!a{proof} van
+  $\Gamma \Sequent \Delta$ is, dan is er een~$\Gamma'$ die bij~$\Gamma$
+  hoort, en !!a{proof}~$\delta$ van~$\Gamma' \Sequent !C$ in~\Log{N2i}. Dat
+  doen we met inductie naar $n = \pheight{\pi}$.
+
+  Als $n = 0$, dan is $\pi$ een axioma. Is het het axioma
+  $\lfalse \Sequent \quad$, dan is $\delta$ het axioma
+  $x:\lfalse \Sequent \lfalse$. Dan is $\Gamma' = \{x:\lfalse\}$ en $!C \ident \lfalse$. Is $\pi$ een axioma van de vorm $!A \Sequent !A$, dan
+  is $\delta$ het axioma $x: !A \Sequent !A$.
+
+  Als $n>0$, dan eindigt $\pi$ met een regel~$R$. De inductiehypothese
+  garandeert dat er in~\Log{N2c} !!{proof}s zijn van sequenten die bij de
+  premissen van die regel horen. We mogen aannemen dat alle opheffingslabels
+  in die bewijzen verschillend zijn. Ook mogen we aannemen dat een label $x$
+  dat ergens wordt opgeheven, alleen voorkomt boven de stap die het opheft.
+  (Zo nodig geven we andere labels.) Daarna laten we zien hoe je deze
+  !!{proof}s kunt combineren tot een bewijs van een geschikte
+  $\Gamma' \Sequent !C$. Dat doen we voor elke regel~$R$ apart.
+
+  \begin{enumerate}
+    \item Als $R$ de regel \RightR{\Weakening} is, dan eindigt $\pi$ in
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma \fCenter$
+    \RightLabel{\RightR{\Weakening}}
+    \UnaryInf$\Gamma \fCenter !A$
+    \DisplayProof
+    \]
+    De inductiehypothese, toegepast op $\pi_1$, geeft !!a{proof}
+    van~$\Gamma' \Sequent \lfalse$. Met $\FalseInt$ krijgen we daaruit
+    !!a{proof} van $\Gamma' \Sequent !A$.
+    \item Als $R$ de regel \LeftR{\Weakening} is, dan eindigt $\pi$ in
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma \fCenter \Delta$
+    \RightLabel{\RightR{\Weakening}}
+    \UnaryInf$!A, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \]
+    De inductiehypothese, toegepast op $\pi_1$, geeft !!a{proof}
+    van~$\Gamma' \Sequent !C$. Dat nemen we als $\delta$. Want als $\Gamma'$
+    bij $\Gamma$ hoort, dan hoort $\Gamma'$ ook bij $!A, \Gamma$. Het aantal
+    $x : !A$ in $\Gamma'$ is namelijk niet groter dan het aantal exemplaren
+    van~$!A$ in $\Gamma$, en dus ook niet groter dan het aantal exemplaren
+    van $!A$ in $\Gamma \cup \{!A\}$.
+    \item Als $R$ de regel \LeftR{\Contraction} is, dan eindigt $\pi$ in
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$!A, !A, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\Contraction}}
+    \UnaryInf$!A, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \]
+    De inductiehypothese, toegepast op $\pi_1$, geeft !!a{proof}
+    van~$\Pi, \Gamma' \Sequent !C$, waarin
+    $\Pi \subseteq \{x : !A, y:!A\}$. Als $\Pi = \{x : !A, y:!A\}$, vervang
+    dan in~$\pi_1$ alle gelabelde !!{formula}s $y:!A$ door $x:!A$. Omdat
+    $x$~voorkomt in de context van de eindsequent van~$\pi_1$, mogen we
+    aannemen dat geen enkele stap in~$\pi_1$ !!a{formula} van de
+    vorm~$x:!B$ opheft. Er is dus geen $x:!B$ aan de linkerkant van een
+    sequent in~$\pi_1$ actief. Daarom is wat we krijgen nog steeds
+    !!a{proof} in~\Log{N2i}.
+    \item Als $R$ de regel $\RightR{\lif}$ is, dan eindigt $\pi$ in
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$!A, \Gamma \fCenter !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\Gamma \fCenter !A \lif !B$
+    \DisplayProof
+    \]
+    Volgens de inductiehypothese is er !!a{proof}~$\delta_1$ van
+    $x: !A, \Gamma' \Sequent !B$ of van $\Gamma' \Sequent !B$, waarin
+    $\Gamma'$ bij~$\Gamma$ hoort. We kunnen voor $\delta_1$ het bewijs
+    $\delta$ nemen met daarna nog een stap \Intro{\lif}.
+    \item Als $R$ de regel \LeftR{\lif} is, dan eindigt $\pi$ in
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma_1 \fCenter !A$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$!B, \Gamma_2 \fCenter \Delta$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, \Gamma_1, \Gamma_2 \fCenter \Delta$
+    \DisplayProof
+    \]
+    De inductiehypothese geeft ons !!{proof}s: $\delta_1$ van
+    $\Gamma_1' \Sequent !A$, en $\delta_2$ van
+    $x: !B, \Gamma_2' \Sequent !C$ of van $\Gamma_2' \Sequent !C$. Heeft
+    $\delta_2$ die laatste vorm, dan kan $\delta_2$ zelf dienen
+    als~$\delta$. Anders kunnen we alle formules en opheffingslabels in~$\pi_1$ andere labels geven, zodat
+    geen enkel label in $\delta_1$ én in~$\delta_2$ voorkomt. Dan hoort
+    $\Gamma_1' \cup \Gamma_2'$ bij $\Gamma_1 \cup \Gamma_2$. Omdat $x:!B$ in
+    de eindsequent van~$\delta_2$ voorkomt, kan $x:!B$ in~$\delta_2$ niet
+    actief zijn in een stap met opheffingslabel~$x$. Vervang in~$\delta_2$
+    elk axioma $x:!B \Sequent !B$ door het !!{proof}~$\delta_3$
+    \[
+    \Axiom$x: !A \lif !B \fCenter !A \lif !B$
+    \AxiomC{}
+    \RightLabel{$\delta_1$}
+    \Deduce$\Gamma_1' \fCenter !A$
+    \RightLabel{\Elim{\lif}}
+    \BinaryInf$x: !A \lif !B \fCenter !B$
+    \DisplayProof
+    \]
+    en in~$\delta_2$ overal $x:!B$ door $x:!A \lif !B$. Wat je dan krijgt,
+    $\Subst{\delta_2}{\delta_3}{x:!B}$, is !!a{proof} van
+    $x:!A \lif !B, \Gamma_1', \Gamma_2' \Sequent !C$.
+    \item Als $R$ de regel \RightR{\land} is, dan eindigt $\pi$ in
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma_1 \fCenter !A$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\Gamma_2 \fCenter !B$
+    \RightLabel{\RightR{\land}}
+    \BinaryInf$\Gamma_1, \Gamma_2 \fCenter !A \land !B$
+    \DisplayProof
+    \]
+    De inductiehypothese geeft ons een bewijs $\delta_1$ van
+    $\Gamma_1' \Sequent !A$ en een bewijs $\delta_2$ van
+    $\Gamma_2' \Sequent !A$. We kunnen alle formules en opheffingslabels
+    in~$\pi_2$ andere labels geven, zodat geen enkel label in $\delta_1$ én
+    in $\delta_2$ voorkomt. Dan hoort $\Gamma_1' \cup \Gamma_2'$ bij
+    $\Gamma_1 \cup \Gamma_2$. We krijgen !!a{proof}~$\delta$ door
+    $\Intro{\land}$ toe te passen op de eindsequenten van $\delta_1$
+    en~$\delta_2$.
+    \item Als $R$ de regel $\LeftR{\land}$ is, dan eindigt $\pi$
+    bijvoorbeeld in
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$!A, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \]
+    Volgens de inductiehypothese is er !!a{proof}~$\delta_1$ van
+    $x: !A, \Gamma' \Sequent !C$ of van $\Gamma' \Sequent !C$, waarin
+    $\Gamma'$ bij~$\Gamma$ hoort. In het tweede geval kunnen we voor
+    $\delta_1$ gewoon $\delta$ nemen. In het eerste geval komt $x:!A$ in de
+    eindsequent voor, en daarom is $x:!A$ in~$\delta_1$ in geen enkele stap
+    met opheffingslabel~$x$ actief. Vervang elk axioma $x:!A \Sequent !A$
+    door het !!{proof}~$\delta_2$
+    \[
+    \Axiom$x: !A \land !B \fCenter !A \land !B$
+    \RightLabel{\Elim{\land}}
+    \UnaryInf$x: !A \land !B \fCenter !A$
+    \DisplayProof
+    \]
+    en overal $x:!A$ door $x:!A \land !B$. Neem dus
+    $\Subst{\delta_1}{\delta_2}{x:!A}$. Dat is !!a{proof} van
+    $x:!A \land !B, \Gamma' \Sequent !C$.
+    \item Als $R$ de regel \Cut{} is, dan eindigt $\pi$ in
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma_1 \fCenter !A$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$!A, \Gamma_2 \fCenter \Delta$
+    \RightLabel{\Cut}
+    \BinaryInf$\Gamma_1, \Gamma_2 \fCenter \Delta$
+    \DisplayProof
+    \]
+    De inductiehypothese geeft ons een bewijs $\delta_1$ van
+    $\Gamma_1' \Sequent !A$, en een bewijs $\delta_2$ van
+    $x:!A, \Gamma_2' \Sequent !C$ of van $\Gamma_2' \Sequent !C$. In dat
+    laatste geval nemen we $\delta_2$ als~$\delta$. Anders vervangen we in
+    $\delta_2$ elk axioma $x:!A \Sequent !A$ door $\delta_1$. Dan krijgen we
+    als~$\delta$ het !!{proof}~$\Subst{\delta_2}{\delta_1}{x:!A}$ van
+    $\Gamma_1', \Gamma_2' \Sequent !C$.
+  \end{enumerate}
+\end{proof}
+
+\end{document}

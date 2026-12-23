@@ -1,0 +1,131 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{sth}{card-arithmetic}{ch}
+
+\olsection{De continuümhypothese}
+
+Het vorige resultaat geeft (terecht) een hint: machtsverheffen van kardinaalgetallen
+zou tamelijk \emph{makkelijk} zijn als we zeker wisten dat oneindige kardinaalgetallen ``zich
+netjes gedragen'' bij machten van $2$, dat wil zeggen
+(volgens \olref[opps]{lem:SizePowerset2Exp}) bij het nemen van machtsverzamelingen. Maar we
+mogen er niet van uitgaan dat oneindige kardinaalgetallen zich bij machtsverzamelingen
+\emph{echt} netjes gedragen.
+
+Om dat uit te leggen, voeren we eerst wat handige notatie in.
+
+\begin{defn}
+Laat $\cardsucc{\cardfont{a}}$ het kleinste kardinaalgetal zijn dat strikt groter is dan
+$\cardfont{a}$. Dan definiëren we twee oneindige rijen:
+\begin{align*}
+	\aleph_{0} &\defis \omega & 		
+	\beth_{0} &\defis \omega\\
+	\aleph_{\alpha \ordplus 1} &\defis \cardsucc{(\aleph_{\alpha})} &
+	\beth_{\alpha+1} &\defis \cardexpo{2}{\beth_{\alpha}}\\
+	\aleph_{\alpha} &\defis \bigcup_{\beta< \alpha} \aleph_{\beta} &
+	\beth_{\alpha} &\defis \bigcup_{\beta < \alpha}\beth_{\beta} & \text{als $\alpha$ een limietordinaalgetal is}.
+	\end{align*}
+\end{defn}
+
+De definitie van $\cardsucc{\cardfont{a}}$ is in orde. Want volgens
+\olref[cardinals][classing]{lem:NoLargestCardinal} is er voor elk kardinaalgetal
+$\cardfont{a}$ een kardinaalgetal dat groter is dan $\cardfont{a}$, en transfiniete
+inductie zorgt ervoor dat er een \emph{kleinste} kardinaalgetal is dat groter is dan
+$\cardfont{a}$. De rest van de definitie van $\cardfont{a}$ gaat met transfiniete
+recursie.
+
+De notatie met ``$\aleph$'' komt van Cantor. Dit is de \emph{alef}, de eerste letter van
+het Hebreeuwse alfabet, en ook de eerste letter van het Hebreeuwse woord voor
+``oneindig''. De notatie met ``$\beth$'' komt van Peirce. Dit is de \emph{beet}, de tweede
+letter van het Hebreeuwse alfabet.\footnote{Peirce gebruikte deze notatie in een brief aan
+Cantor van december 1900. Helaas gaf Peirce daarin ook een slecht argument dat
+$\beth_\alpha$ niet bestaat voor $\alpha \geq \omega$.} Met deze notaties krijgen we
+oneindige kardinaalgetallen.
+
+\begin{prop}
+$\aleph_\alpha$ en $\beth_\alpha$ zijn kardinaalgetallen, voor elk ordinaalgetal $\alpha$.
+\end{prop}
+
+\begin{proof}
+Beide resultaten volgen met een eenvoudige transfiniete inductie. $\aleph_0 = \beth_0 =
+\omega$ is een kardinaalgetal, volgens \olref[cardinals][classing]{omegaisacardinal}. Stel
+dat $\aleph_\alpha$ en $\beth_\alpha$ allebei kardinaalgetallen zijn. Dan zijn
+$\aleph_{\alpha+1}$ en $\beth_{\alpha+1}$ uitdrukkelijk als kardinaalgetallen gedefinieerd.
+En de vereniging van een verzameling kardinaalgetallen is een kardinaalgetal, volgens
+\olref[cardinals][classing]{unioncardinalscardinal}.
+\end{proof}
+\noindent
+Bovendien is elk oneindig kardinaalgetal een $\aleph$:
+
+\begin{prop}
+Als $\cardfont{a}$ een oneindig kardinaalgetal is, dan $\cardfont{a} = \aleph_\gamma$ voor
+precies één $\gamma$.
+\end{prop}
+
+\begin{proof}
+Met transfiniete inductie naar de kardinaalgetallen. Neem voor de inductie aan dat als
+$\cardfont{b} < \cardfont{a}$, dan $\cardfont{b} = \aleph_{\gamma_\cardfont{b}}$. Als
+$\cardfont{a} = \cardsucc{\cardfont{b}}$ voor een of andere $\cardfont{b}$, dan $\cardfont{a}
+= \cardsucc{(\aleph_{\gamma_\cardfont{b}})}= \aleph_{\gamma_\cardfont{b}+1}$. Stel dat
+$\cardfont{a}$ van geen enkel kardinaalgetal de opvolger is. Omdat kardinaalgetallen
+ordinaalgetallen zijn, geldt dan $\cardfont{a} = \bigcup_{\cardfont{b} < \cardfont{a}}
+\cardfont{b} = \bigcup_{\cardfont{b} < \cardfont{a}}{\aleph_{\gamma_\cardfont{b}}}$, dus
+$\cardfont{a} = \aleph_\gamma$ met $\gamma = \bigcup_{\cardfont{b} <
+\cardfont{a}}\gamma_\cardfont{b}$.
+\end{proof}
+
+Elk oneindig kardinaalgetal is dus een $\aleph$. Dan ga je je afvragen: is elk oneindig
+kardinaalgetal ook een~$\beth$? \emph{Was} dat zo, dan zouden de oneindige kardinaalgetallen
+zich zeker ``netjes gedragen'' bij het nemen van machtsverzamelingen. Dan zou namelijk dit
+gelden:
+
+\begin{defish}
+\emph{Gegeneraliseerde continuümhypothese} (GCH). $\aleph_\alpha  = \beth_\alpha$, voor alle $\alpha$.
+\end{defish}
+
+En als GCH geldt, kunnen we het machtsverheffen van kardinaalgetallen flink
+vereenvoudigen. We kunnen dan laten zien dat de waarde van
+$\cardexpo{\cardfont{a}}{\cardfont{b}}$ klem zit als $\cardfont{b} < \cardfont{a}$, want
+$\cardfont{a}\leq \cardexpo{\cardfont{a}}{\cardfont{b}} \leq \cardsucc{\cardfont{a}}$. En dan
+kunnen we ook nog precies zeggen wanneer het de ene van de twee is en wanneer de andere ($\cardfont{a} =
+\cardexpo{\cardfont{a}}{\cardfont{b}}$ of $\cardexpo{\cardfont{a}}{\cardfont{b}} =
+\cardsucc{\cardfont{a}}$).\footnote{Waar het van afhangt, is de \emph{cofinaliteit}.}
+
+Maar GCH is een \emph{hypothese}, geen \emph{stelling}. \citet{Godel1938} bewees zelfs dit: als
+$\ZFC$ consistent is, dan is $\ZFC + \text{GCH}$ dat ook. Maar later bleek dat we net zo goed
+$\lnot$GCH aan $\ZFC$ kunnen toevoegen. Neem het eenvoudigste \emph{geval} van GCH waar iets aan
+te beleven valt, namelijk:
+
+\begin{defish}
+\emph{Continuümhypothese} (CH). $\aleph_1 = \beth_1$.
+\end{defish}
+
+\citet{Cohen1963} bewees: als $\ZFC$ consistent is, dan is $\ZFC + \lnot\text{CH}$ dat ook. De
+continuümhypothese is dus onafhankelijk van $\ZFC$: met $\ZFC$ kun je die niet bewijzen en ook
+niet weerleggen.
+
+De continuümhypothese heet zo omdat ``het continuüm'' een andere naam is voor de reële
+getallenlijn, $\Real$. Volgens \olref[opps]{continuumis2aleph0} is $\card{\Real} = \beth_1$. De
+continuümhypothese zegt dus dat er geen kardinaalgetal ligt tussen de machtigheid van de
+natuurlijke getallen, $\aleph_0 = \beth_0$, en die van het continuüm, $\beth_1$.
+
+(G)CH is dus \emph{onafhankelijk} van $\ZFC$. Wat moeten we dan zeggen over de vraag of ze
+\emph{waar} is? Daar valt \emph{heel veel} over te zeggen. Er is de laatste tijd zelfs veel
+vruchtbaar werk in de verzamelingenleer gedaan om juist deze kwesties te onderzoeken. Maar twee
+korte dingen zijn zeker het benadrukken waard.
+
+Ten eerste. Uit deze formele resultaten over onafhankelijkheid volgt niet \emph{meteen} dat er
+\emph{niets vaststaat} over de waarheid van GCH of CH. Misschien moeten we immers gewoon nog
+axioma's toevoegen die we natuurlijk vinden, en die de zaak in de ene of de andere richting
+beslissen. G\"odel zelf vond dat dat het juiste antwoord was.
+
+Ten tweede. Dat CH onafhankelijk is van $\ZFC$, is zeker \emph{opvallend}, maar \emph{ongelooflijk}
+(in de letterlijke zin) is het zeker niet. Het punt is gewoon dit: voor zover $\ZFC$ ons iets
+vertelt, kan de stap van een kardinaalgetal naar zijn opvolger met een minder bot stuk
+gereedschap gaan dan met het nemen van machtsverzamelingen.
+
+Tot zover die twee opmerkingen. Wie meer wil weten, moet nu te rade gaan bij de verschillende
+filosofen en wiskundigen die hier zelf partij in zijn.\footnote{Al kun je misschien het best beginnen met \citet[\S15.6]{Potter2004}.}
+
+\end{document}

@@ -1,0 +1,172 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{sth}{card-arithmetic}{opps}
+\olsection{De basisbewerkingen definiëren}
+
+Bij kardinaalgetallen hoeven we de volgorde niet bij te houden. Daarom is
+rekenen met kardinaalgetallen een stuk makkelijker te definiëren dan rekenen
+met ordinaalgetallen. We definiëren optellen, vermenigvuldigen en
+machtsverheffen in één keer.
+
+\begin{defn}
+Als $\cardfont{a}$ en $\cardfont{b}$ kardinaalgetallen zijn:
+\begin{align*}
+	\cardfont{a} \cardplus \cardfont{b} &\defis 
+	\card{\cardfont{a} \disjointsum \cardfont{b}}\\
+	\cardfont{a} \cardtimes \cardfont{b} &\defis 
+	\card{\cardfont{a} \times \cardfont{b}}\\
+	\cardexpo{\cardfont{a}}{\cardfont{b}} &\defis 
+	\card{\funfromto{\cardfont{b}}{\cardfont{a}}}
+\end{align*}
+waarbij $\funfromto{X}{Y} = \Setabs{f}{f \text{ is een functie } X \to Y}$.
+(Je kunt makkelijk laten zien dat $\funfromto{X}{Y}$ bestaat voor alle
+verzamelingen $X$ en $Y$; dat is een oefening.)
+\end{defn}
+
+\begin{prob}
+Bewijs in $\Zminus$ dat $\funfromto{X}{Y}$ bestaat voor alle verzamelingen $X$
+en~$Y$. Werk nu in $\ZF$, en bereken $\setrank{\funfromto{X}{Y}}$ uit
+$\setrank{X}$ en $\setrank{Y}$, zoals in
+\olref[sth][ord-arithmetic][using-addition]{rankcomputation}.
+\end{prob}
+
+Misschien helpt het om deze definitie uit te leggen. Eerst het optellen. Daarvoor
+gebruiken we het begrip disjuncte som, $\disjointsum$, zoals gedefinieerd in
+\olref[ord-arithmetic][add]{defdissum}. Je ziet snel dat deze definitie in
+eindige gevallen het goede antwoord geeft. Dan het vermenigvuldigen. Volgens
+\olref[sfr][set][pai]{cardnmprod} heeft $A \times B$ precies $n \cdot m$ leden
+als $A$ er $n$ heeft en $B$ er $m$ heeft. Onze definitie trekt dat idee gewoon
+door naar het transfiniete. En bij het machtsverheffen
+gaat het net zo. In
+bepaalde opzichten lijkt transfiniet rekenen met kardinaalgetallen zelfs veel
+meer op ``gewoon'' rekenen dan transfiniet rekenen met ordinaalgetallen:
+
+\begin{prop}\ollabel{cardplustimescommute}
+$\cardplus$ en $\cardtimes$ zijn commutatief en associatief.
+\end{prop}
+
+\begin{proof}
+Eerst commutativiteit. Volgens
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} hoeven we alleen op te
+merken dat $\cardeq{(\cardfont{a} \disjointsum \cardfont{b})}{(\cardfont{b}
+\disjointsum \cardfont{a})}$ en $\cardeq{(\cardfont{a} \times
+\cardfont{b})}{(\cardfont{b} \times \cardfont{a})}$. Associativiteit mag je
+zelf bewijzen.
+\end{proof}
+
+\begin{prob}
+Bewijs dat $\cardplus$ en $\cardtimes$ associatief zijn.
+\end{prob}
+
+\begin{prop}\ollabel{cardopsmonotone}
+Neem kardinaalgetallen $\cardfont{a}, \cardfont{b}, \cardfont{c}$.
+\begin{enumerate}
+	\item\ollabel{cardopsmonotone1} Als $\cardfont{b} \leq \cardfont{c}$,
+	dan $\cardfont{a} \cardplus \cardfont{b} \leq \cardfont{a}
+	\cardplus \cardfont{c}$ en $\cardfont{a} \cardtimes \cardfont{b}
+	\leq \cardfont{a} \cardtimes \cardfont{c}$.
+	\item\ollabel{cardopsmonotone2} Als $2 \leq \cardfont{b} \leq
+	\cardfont{a}$, dan $\cardfont{a} \cardplus \cardfont{b} \leq
+	\cardfont{a} \cardtimes \cardfont{b}$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Eerst \olref{cardopsmonotone1}. Stel dat $\cardfont{b} \leq \cardfont{c}$. Omdat
+kardinaalgetallen ordinaalgetallen zijn, geldt $\cardfont{b} \subseteq
+\cardfont{c}$. Dus $\cardfont{a} \disjointsum \cardfont{b} \subseteq \cardfont{a}
+\disjointsum \cardfont{c}$ en $\cardfont{a} \times \cardfont{b} \subseteq
+\cardfont{a} \times \cardfont{c}$. De bewering volgt dan uit
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
+
+Nu \olref{cardopsmonotone2}. Stel dat $2 \leq \cardfont{b} \leq \cardfont{a}$.
+Volgens \olref{cardopsmonotone1} geldt $\cardfont{a} \cardplus \cardfont{b} \leq
+\cardfont{a} \cardplus \cardfont{a}$. Omdat $2 = \{0, 1\}$, is $\cardfont{a}
+\disjointsum \cardfont{a} = \cardfont{a} \times 2$, zodat $\cardfont{a} \cardplus
+\cardfont{a} = \cardfont{a} \cardtimes 2$. En ten slotte $\cardfont{a} \cardtimes 2 \leq \cardfont{a} \cardtimes
+\cardfont{b}$, weer volgens \olref{cardopsmonotone1}.
+\end{proof}
+
+\begin{prop}
+$A$ is oneindig precies als $\card{A} \cardplus 1 = 1 \cardplus \card{A} = \card{A}$.
+\end{prop}
+
+\begin{proof}
+Net als in \olref[cardinals][classing]{generalinfinitycharacter} volgt dit uit
+\olref[ord-arithmetic][using-addition]{ordinfinitycharacter} en
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
+\end{proof}
+
+Zo zie je waarom we verschillende tekens nodig hebben voor het optellen en
+vermenigvuldigen van ordinaalgetallen en van kardinaalgetallen: het zijn echt
+\emph{verschillende} bewerkingen. Uit de volgende twee resultaten blijkt dat ook
+het machtsverheffen bij ordinaalgetallen iets anders is dan bij kardinaalgetallen.
+(Uit \olref[z][infinity-again]{defnomega} volgt, zoals je nog weet, dat $2 = \{0,
+1\}$.)
+
+\begin{lem}\ollabel{lem:SizePowerset2Exp}
+$\card{\Pow{A}} = \cardexpo{2}{\card{A}}$, voor elke $A$.
+\end{lem}
+
+\begin{proof}
+Neem voor elke deelverzameling $B \subseteq A$ de functie $\chi_B \in \funfromto{A}{2}$ met:
+\begin{align*}
+	\chi_{B}(x) &\defis
+	\begin{cases}
+		1 & \text{als }x\in B\\
+		0 & \text{anders.}
+	\end{cases}
+\end{align*}
+Neem nu $f(B) = \chi_B$. Dat geeft !!a{bijection} $f \colon \Pow{A} \to
+\funfromto{A}{2}$. Dus $\cardeq{\Pow{A}}{\funfromto{A}{2}}$. En dan
+geldt $\cardeq{\Pow{A}}{\funfromto{\card{A}}{2}}$, zodat $\card{\Pow{A}} =
+\card{\funfromto{\card{A}}{2}} = 2^{\card{A}}$.
+\end{proof}
+
+In dit vlotte bewijs zit in feite alles wat we in \olref[sfr][siz][red-alt]{sec}
+bespraken. Daar lieten we zien hoe je ``$\Pow{\omega}$ is niet aftelbaar'' kunt
+``terugbrengen'' tot ``de verzameling van oneindige rijtjes nullen en enen,
+$\Bin^\omega$, is niet aftelbaar''. Eigenlijk is $\Bin^{\omega}$ gewoon
+$\funfromto{\omega}{2}$. En uit het bewijs hierboven blijkt dat de redenering van
+\olref[sfr][siz][red-alt]{sec} ook werkt als je een willekeurige verzameling~$A$
+neemt in plaats van~$\omega$. Het resultaat levert ook snel een feit op over het
+machtsverheffen van kardinaalgetallen:
+
+\begin{cor}\ollabel{cantorcor}
+$\cardfont{a} < \cardexpo{2}{\cardfont{a}}$ voor elk kardinaalgetal~$\cardfont{a}$.
+\end{cor}
+
+\begin{proof}
+Dit volgt uit de stelling van Cantor (\olref[sfr][siz][car]{thm:cantor}) en
+\olref{lem:SizePowerset2Exp}.
+\end{proof}
+\noindent
+Dus $\omega < \cardexpo{2}{\omega}$. Maar let op: dit gaat over het machtsverheffen
+van \emph{kardinaalgetallen}. Bij het machtsverheffen van \emph{ordinaalgetallen}
+is het anders, want daar is $\omega = \ordexpo{2}{\omega}$ (zie
+\olref[ord-arithmetic][expo]{sec}).
+
+Nu we het toch over het machtsverheffen van kardinaalgetallen hebben, kunnen we ook
+iets preciezer zeggen op welke ``manier'' $\Real$ !!{nonenumerable} is.
+
+\begin{thm}\ollabel{continuumis2aleph0}
+$\card{\Real} = \cardexpo{2}{\omega}$
+\end{thm}
+
+\begin{proof}[Bewijs in grote lijnen]
+Dit kun je op allerlei manieren bewijzen. De meest directe is om te laten zien dat
+$\cardle{\Pow{\omega}}{\Real}$ en $\cardle{\Real}{\Pow{\omega}}$. Met
+Schr\"oder-Bernstein volgt dan $\cardeq{\Real}{\Pow{\omega}}$, en met
+\olref[card-arithmetic][opps]{lem:SizePowerset2Exp} volgt $\card{\Real} =
+\cardexpo{2}{\omega}$. De injecties $f \colon \Pow{\omega} \to \Real$ en $g \colon
+\Real \to \Pow{\omega}$ mag je zelf definiëren, als (leerzame) oefening.
+\end{proof}
+
+\begin{prob}
+Maak het bewijs van \olref[sth][card-arithmetic][opps]{continuumis2aleph0} af, door te
+laten zien dat $\cardle{\Pow{\omega}}{\Real}$ en $\cardle{\Real}{\Pow{\omega}}$.
+\end{prob}
+
+\end{document}

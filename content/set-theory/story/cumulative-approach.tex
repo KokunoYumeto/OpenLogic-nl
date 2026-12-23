@@ -1,0 +1,86 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{sth}{story}{approach}
+\olsection{De cumulatief-iteratieve aanpak}
+
+Hoe gaan we verzamelingen over stappen verdelen? Hier staat het iets
+uitgebreider:
+\begin{quote}
+	Verzamelingen worden in \emph{stappen} gevormd. Voor elke stap $S$
+	zijn er bepaalde stappen die \emph{vóór} $S$ komen. In stap $S$ wordt
+	van elke collectie die bestaat uit verzamelingen die in stappen vóór
+	$S$ zijn gevormd, een verzameling gevormd. Er zijn geen andere
+	verzamelingen dan de verzamelingen die in de stappen worden gevormd.
+	\citep[p.~323]{Shoenfield:AST}
+\end{quote}
+Dit is een schets van de \emph{cumulatief-iteratieve opvatting van
+verzamelingen}: ze ontstaan stap voor stap, en wat er al was, blijft
+erbij. Op die opvatting rust de formele verzamelingenleer van
+\olref[sth][][]{part}.
+
+Laten we dit wat uitgebreider bekijken. Zoals Shoenfield het beschrijft,
+vormen we in elke stap nieuwe verzamelingen uit de {verzamelingen} die we
+uit eerdere stappen al hadden. In dat beeld zijn er bij de eerste stap,
+stap $0$, geen \emph{eerdere} stappen, en dus hebben we dan zeker geen
+verzamelingen uit eerdere stappen.\footnote{Waarom zouden we aannemen
+dat er een eerste stap \emph{is}? Zie de voetnoot bij \stagesord{} in
+\olref[z][story]{sec}.} We vormen dus maar één verzameling: de
+verzameling zonder !!{element}s, $\emptyset$. In stap $1$ hebben we
+precies één verzameling uit eerdere stappen, dus komt er maar één nieuwe
+bij: $\{\emptyset\}$. In stap $2$ hebben we twee verzamelingen uit
+eerdere stappen, en vormen we twee nieuwe verzamelingen:
+$\{\{\emptyset\}\}$ en $\{\emptyset, \{\emptyset\}\}$. In stap $3$ hebben
+we vier verzamelingen uit eerdere stappen, dus vormen we twaalf nieuwe
+verzamelingen\ldots{} Volgens de cumulatief-iteratieve opvatting zien de
+verzamelingen er samen dus ongeveer zo uit (de getallen geven de stappen
+aan):
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+	\tikzset{cut_here/.style={densely dotted}}
+	\draw (-4,6) -- (-1, 0)-- (2,6); 
+	\draw[cut_here] (-5,8)--(-4,6);
+	\draw[cut_here] (2,6)--(3,8);
+	\draw(-1.5, 1)--(-0.5, 1);
+	\draw(-2, 2)--(0, 2);
+	\draw(-2.5, 3)--(0.5,3);
+	\draw(-3, 4)--(1, 4);
+	\draw(-3.5, 5)--(1.5, 5);
+	\draw(-4, 6)--(2, 6);
+	\node[label] at (0, 0) {\small 0};
+	\node[label] at (0.5, 1) {\small 1};
+	\node[label] at (1, 2) {\small 2};
+	\node[label] at (1.5, 3) {\small 3};
+	\node[label] at (2, 4) {\small 4};
+	\node[label] at (2.5, 5) {\small 5};
+	\node[label] at (3, 6) {\small 6};
+	\end{tikzpicture}
+\end{center}
+Dus: waarom zouden we dit verhaal omarmen?
+
+Eén reden is dat het een mooi verhaal is, waar je goed mee kunt werken.
+Het verhaal dat het meest voor de hand lag, Naïeve Comprehensie, is
+gesneuveld. We kunnen wel iets moois gebruiken.
+
+Maar het verhaal is niet \emph{alleen} mooi. We hebben een goede reden
+om te geloven dat elke verzamelingenleer die op dit verhaal is gebouwd,
+\emph{consistent} is. Dat zit zo.
+
+Volgens de cumulatief-iteratieve opvatting vormen we verzamelingen in
+stappen, en hun !!{element}s moeten dingen zijn die er \emph{al} waren.
+Voor elke stap~$S$ kunnen we dus deze verzameling vormen:
+\[
+	R_S = \Setabs{x}{x \notin x \text{ en $x$ was er al vóór $S$}}
+\]
+De redenering van de paradox van Russell laat nu zien dat $R_S$ er zelf
+vóór stap $S$ nog niet was. En dat is geen tegenspraak. Sterker nog:
+wie de cumulatief-iteratieve opvatting van verzamelingen aanhangt, had
+niet eens mogen \emph{verwachten} dat we de Russellverzameling zelf
+konden vormen. Dat zou namelijk de verzameling moeten zijn van alle
+verzamelingen zonder zichzelf als lid die er ``ooit zullen zijn''.
+Kortom: dat we de Russellverzameling (bewijsbaar) niet kunnen vormen, is
+met het cumulatief-iteratieve verhaal in de hand niet \emph{verrassend}.
+Het is wat we zouden \emph{voorspellen}. 
+
+\end{document}

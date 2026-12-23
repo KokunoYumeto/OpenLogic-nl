@@ -10,22 +10,21 @@
 \olsection{Functies die \printtoken{s}{lambda definable} zijn, blijven dat na primitieve recursie}
 
 Bij primitieve recursie is er meer werk nodig. Daarom gaan we stap voor
-stap te werk. Neem aan dat we al de termen $G'$ en $H'$
-hebben. De eerste !!{lambda define}s de functie~$g$ en de tweede de
+stap te werk. Neem aan dat we al de termen $G$ en $H$ hebben. De eerste !!{lambda define}s de functie~$g$ en de tweede de
 functie~$h$.
-We zoeken een term $F$ die de nieuwe functie~$f$ !!{lambda define}s.
+We zoeken een term $H$ die de nieuwe functie~$f$ !!{lambda define}s.
 De nieuwe functie wordt door de volgende twee regels vastgelegd:
 \begin{align*}
 f(0, \vec z) & = g(\vec z) \\
-f(x+1, \vec z) & = h(x, f(x,\vec z), \vec z).
+f(x+1, \vec z) & = h(z, f(x,\vec z), \vec z).
 \end{align*}
 De eerste regel geeft de beginwaarde. De tweede regel maakt de volgende
 waarde uit het huidige getal, de vorige waarde en dezelfde extra
 invoeren. In het algemeen hebben we lambda-termen $G'$ en~$H'$ en zoeken we een
 term~$F$ waarvoor geldt:
 \begin{align*}
-F(\num{0}, \vec z) & \equiv G'(\vec z) \\
-F(\overline{n+1}, \vec z) & \equiv H'(\num{n}, F(\num{n}, \vec z), \vec z)
+F(\num{0}, \vec z) & \equiv G(\vec z) \\
+F(\overline{n+1}, \vec z) & \equiv H(\num{n}, F(\num{n}, \vec z), \vec z)
 \end{align*}
 De twee regels gelden voor ieder natuurlijk getal~$n$. De termen $G'$ en~$H'$
 !!{lambda define} de functies $g$ en~$h$. Vullen we daarom de
@@ -39,7 +38,7 @@ F(\num 0) & \equiv G \\
 F(\overline {n+1}) & \equiv H(\num{n},F(\num{n}))
 \intertext{voor ieder natuurlijk getal~$n$. Daarbij is}
 G & = \lambd[\vec z][G'(\vec z)] \text{ en}\\
-H(u,v) & = \lambd[\vec z][H'(u,v(\vec z),\vec z)].
+H(u,v) & = \lambd[\vec z][H'(u,v(u,\vec z),\vec z)].
 \end{align*}
 De eerste nieuwe term bewaart de extra invoeren. De tweede maakt van de
 vorige uitkomstfunctie de volgende. Zo worden de extra parameters
@@ -145,8 +144,7 @@ F(\num{n+1}) & \red (\num{n+1}(T, \tuple{\num 0, G}))_1 \\
 & \equiv (\tuple{\num{n+1}, H(\num{n}, F(\num{n}))})_1 \\
 & \equiv H(\num{n}, F(\num{n})).
 \end{align*}
-Van de tweede naar de derde regel gebruiken we de inductieaanname: na de
-eerdere stappen staat daar het bijbehorende paar. Nu volgt de eerste
+In de voorlaatste regel gebruiken we de inductieaanname. Nu volgt de eerste
 afleiding.
 \begin{align*}
 \num{n+1} (T, \tuple{\num 0, G}) &

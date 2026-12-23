@@ -1,0 +1,168 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{sth}{ordinals}{iso}
+\olsection{Orde-isomorfismen: dezelfde volgorde, andere dingen}
+
+\emph{Hoe} robuust is het begrip welordening dan? Om dat uit te leggen,
+hebben we eerst een manier nodig om welordeningen met elkaar te
+vergelijken.
+
+\begin{defn}
+Een \emph{welordening} is een paar $\tuple{A, <}$ waarbij $<$ de
+verzameling $A$ welordent. De welordeningen $\tuple{A, <}$ en $\tuple{B,
+\lessdot}$ zijn \emph{orde-isomorf} {precies als} er !!a{bijection} $f
+\colon A \to B$ is waarvoor geldt: $x < y$ precies als $f(x) \lessdot
+f(y)$. We schrijven dan $\ordeq{\tuple{A, <}}{\tuple{B, \lessdot}}$, en
+noemen $f$ een \emph{orde-isomorfisme}.
+\end{defn}
+\noindent
+Vanaf nu zeggen we kortweg ``isomorfisme'' in plaats van
+``orde-isomorfisme''. Je kunt isomorfismen zien als !!{bijection}s die de
+structuur heel laten. Hier zijn een paar eenvoudige feiten over
+isomorfismen.
+
+\begin{lem}\ollabel{isoscompose}
+Als je isomorfismen na elkaar uitvoert, krijg je weer een isomorfisme. Dat
+wil zeggen: als $f \colon A \to B$ en $g \colon B \to C$ isomorfismen
+zijn, dan is $(g \circ f) \colon A \to C$ een isomorfisme.
+\end{lem}
+\begin{prob}
+	Bewijs \olref[sth][ordinals][iso]{isoscompose}.
+\end{prob}
+\begin{proof}
+Dat mag je zelf doen, als oefening.
+\end{proof}
+\begin{cor}\ollabel{ordisoisequiv}
+	$\ordeq{X}{Y}$ is een equivalentierelatie.
+\end{cor}
+\begin{prop}\ollabel{ordisounique}
+Als $\tuple{A, <}$ en $\tuple{B, \lessdot}$ isomorfe welordeningen zijn,
+dan is er precies één isomorfisme tussen die twee.
+\end{prop}
+
+\begin{proof}
+Neem twee isomorfismen $f$ en $g$, allebei $A \to B$. We laten met inductie
+zien dat ze gelijk zijn, en wel met \olref[wo]{propwoinduction}. Neem een
+$a\in A$, en stel (voor de inductie) dat $(\forall b < a)f(b) = g(b)$.
+Neem een $x \in B$.
+
+Als $x \lessdot f(a)$, dan $f^{-1}(x) < a$, en dus $g(f^{-1}(x)) \lessdot
+g(a)$. Hier gebruiken we dat $f$ en $g$ isomorfismen zijn. Maar omdat
+$f^{-1}(x) < a$, geldt volgens onze aanname $x =f(f^{-1}(x)) =
+g(f^{-1}(x))$. Dus $x \lessdot g(a)$. Op dezelfde manier: als $x \lessdot
+g(a)$, dan $x \lessdot f(a)$.
+
+Dit geldt in het algemeen, dus $(\forall x \in B)(x \lessdot f(a) \liff x
+\lessdot g(a))$. Daaruit volgt $f(a) = g(a)$, volgens
+\olref[sfr][rel][ord]{prop:extensionality-strictlinearorders}. Dus
+$(\forall a \in A)f(a) = g(a)$, volgens \olref[wo]{propwoinduction}.
+\end{proof}\noindent
+Dat geeft al een beetje een idee van hoe robuust welordeningen zijn. Maar
+om er verder over te kunnen praten, hebben we wat meer notatie nodig.
+
+\begin{defn}
+Neem een welordening $\tuple{A, <}$ met $a \in A$, en neem $A_a =
+\Setabs{x \in A}{x < a}$: alles in $A$ wat vóór $a$ komt. We noemen
+$A_a$ een echt \emph{beginstuk} van $A$ (en $A$ zelf mag ook meetellen, als
+oneigenlijk beginstuk van $A$). De relatie $<_a$ is de beperking van $<$
+tot het beginstuk: $\funrestrictionto{\mathord{<}}{A_a^2}$.
+\end{defn}
+\noindent
+Met deze notatie kunnen we formuleren en bewijzen dat een welordening nooit
+isomorf is met een van haar echte beginstukken.
+
+\begin{lem}\ollabel{wellordnotinitial}
+Als $\tuple{A, <}$ een welordening is met $a \in A$, dan
+$\ordneq{\tuple{A, <}}{\tuple{A_a, <_a}}$
+\end{lem}
+
+\begin{proof}
+Stel dat het niet zo is, en dat $f \colon A \to A_a$ een isomorfisme is.
+Omdat $f$ een bijectie is en $A_a \subsetneq A$, is er
+volgens \olref[wo]{wo:strictorder} een $<$-kleinste !!{element}
+$b \in A$ waarvoor $b \neq f(b)$. We laten zien dat $(\forall x
+\in A)(x<b \liff x < f(b))$. Volgens
+\olref[sfr][rel][ord]{prop:extensionality-strictlinearorders} volgt daar
+dan uit dat $b = f(b)$, en dat kan niet.
+
+Stel dat $x < b$. Dan geldt $x = f(x)$, want zo hebben we $b$ gekozen. En $f(x)
+< f(b)$, want $f$ is een isomorfisme. Dus $x < f(b)$.
+
+Stel dat $x < f(b)$. Dan geldt $f^{-1}(x) < b$, want $f$ is een isomorfisme, en
+dus $f^{-1}(x) = x$, want zo hebben we $b$ gekozen. Dus $x < b$.
+\end{proof}
+
+Ons volgende resultaat laat ruw gezegd zien dat een ``beginstuk'' van een
+isomorfisme ook een isomorfisme is:
+
+\begin{lem}\ollabel{wellordinitialsegment}
+Neem welordeningen $\tuple{A, <}$ en $\tuple{B, \lessdot}$. Als $f \colon
+A \to B$ een isomorfisme is en $a \in A$, dan is
+$\funrestrictionto{f}{A_{a}} : A_a \to B_{f(a)}$ een isomorfisme.
+\end{lem}
+
+\begin{proof}
+Omdat $f$ een isomorfisme is:
+\begin{align*}
+	\funimage{f}{A_a} &= \funimage{f}{\Setabs{x \in A}{x < a}}\\
+	&= \funimage{f}{\Setabs{f^{-1}(y) \in A}{f^{-1}(y) < a}} \\
+	&= \Setabs{y \in B}{y \lessdot f(a)} \\
+	&=B_{f(a)} 
+\end{align*}
+En $\funrestrictionto{f}{A_a}$ laat de volgorde heel, omdat $f$ dat doet.
+\end{proof}
+
+De volgende twee resultaten laten zien dat je welordeningen altijd met
+elkaar kunt vergelijken:
+
+\begin{lem}\ollabel{lemordsegments}
+Neem welordeningen $\tuple{A, <}$ en $\tuple{B, \lessdot}$. Als
+$\ordeq{\tuple{A_{a_1}, <_{a_1}}}{\tuple{B_{b_1}, \lessdot_{b_1}}}$
+en $\ordeq{\tuple{A_{{a_2}}, <_{a_2}}}{\tuple{B_{{b_2}},
+\lessdot_{b_2}}}$, dan ${a_1}  < {a_2} \text{ precies als }{b_1} \lessdot
+{b_2}$
+\end{lem}
+
+\begin{proof}
+We bewijzen het \emph{van links naar rechts}; de andere richting gaat net
+zo. Stel dat zowel $\ordeq{\tuple{A_{a_1}, <_{a_1}}}{\tuple{B_{b_1},
+\lessdot_{b_1}}}$ als $\ordeq{\tuple{A_{{a_2}},
+<_{a_2}}}{\tuple{B_{{b_2}}, \lessdot_{b_2}}}$, en laat $f \colon A_{{a_2}}
+\to B_{{b_2}}$ ons isomorfisme zijn. Stel dat ${a_1} < {a_2}$. Dan
+geldt $\ordeq{\tuple{A_{a_1}, <_{a_1}}}{\tuple{B_{f({a_1})},
+\lessdot_{f({a_1})}}}$, volgens \olref{wellordinitialsegment}. Dus
+$\ordeq{\tuple{B_{b_1}, \lessdot_{b_1}}}{\tuple{B_{f({a_1})},
+\lessdot_{f({a_1})}}}$, en dan ${b_1} = f({a_1})$, volgens
+\olref{wellordnotinitial}. Dus ${b_1} \lessdot {b_2}$, want het domein
+van $f$ is $B_{{b_2}}$.
+\end{proof}
+
+\begin{thm}\ollabel{thm:woalwayscomparable}
+Van elke twee welordeningen is de ene isomorf met een beginstuk van de
+andere (en dat hoeft geen echt beginstuk te zijn).
+\end{thm}
+
+\begin{proof}
+Neem welordeningen $\tuple{A, <}$ en $\tuple{B, \lessdot}$. Met Separatie
+nemen we
+\[
+	f = \Setabs{\tuple{a, b} \in A \times B}{
+		\ordeq{\tuple{A_a, <_a}}{\tuple{B_b, \lessdot_b}}}.
+\]
+Volgens \olref{lemordsegments} geldt $a_1 < a_2$ precies als $b_1 \lessdot
+b_2$, voor alle $\tuple{a_1, b_1}, \tuple{a_2, b_2} \in f$. Dus is $f
+\colon \dom{f} \to \ran{f}$ een isomorfisme.
+
+Als $a_2 \in \dom{f}$ en $a_1 < a_2$, dan $a_1 \in \dom{f}$, volgens
+\olref{wellordinitialsegment}. Dus is $\dom{f}$ een beginstuk van $A$. Op
+dezelfde manier is $\ran{f}$ een beginstuk van $B$. Stel nu, om een
+tegenspraak te krijgen, dat het allebei \emph{echte} beginstukken zijn.
+Neem dan voor $a$ het $<$-kleinste !!{element} van $A \setminus \dom{f}$, zodat
+$\dom{f} = A_a$, en neem voor $b$ het $\lessdot$-kleinste !!{element}
+van $B \setminus \ran{f}$, zodat $\ran{f} = B_b$. Dan is $f \colon A_a \to
+B_b$ een isomorfisme, en dus $\tuple{a, b} \in f$. Dat is een tegenspraak.
+\end{proof}
+
+\end{document}

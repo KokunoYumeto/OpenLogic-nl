@@ -1,0 +1,99 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{syn}{sub}
+
+\olsection{Alles tegelijk invullen: simultane substitutie}
+
+Neem !!a{formula}~$!A$ en vervang !!a{propositional variable} overal waar
+die in~$!A$ voorkomt door een andere !!{formula}. Wat je dan krijgt, heet
+een \emph{invulling} van~$!A$; in veel boeken heet het een instantie. We
+zullen het vaak over invullingen van !!{formula}s hebben, zowel bij
+geldigheid als bij !!{derivability}. Daarom is het handig om het begrip
+precies vast te leggen.
+
+\begin{defn}\ollabel{def:subst-inst}
+  Neem een modale !!{formula}~$!A$ waarvan alle !!{propositional
+    variable}s in het rijtje $p_1$, \dots, $p_n$ staan, en neem ook
+  $!D_1$, \dots, $!D_n$, die zelf modale !!{formula}s zijn. Dan is
+  $\SSubst{!A}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$ wat je
+  krijgt als je in~$!A$ voor alle $p_i$ tegelijk de bijbehorende $!D_i$
+  invult. Precies gezegd is dit een definitie met inductie naar~$!A$:
+  \begin{enumerate}
+    \tagitem{prvFalse}{\indcase{!A}{\lfalse}{
+        $\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ is $\lfalse$.}}{}
+    \tagitem{prvTrue}{\indcase{!A}{\ltrue}{
+        $\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ is $\ltrue$.}}{}
+    \item \indcase{!A}{q}{$\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+        \subst{!D_n}{p_n}}$ is $q$, zolang $q \not\ident p_i$ voor $i
+      = 1$, \dots,~$n$.}
+    \item \indcase{!A}{p_i}{$\SSubst{\indfrm}{\subst{!D_1}{p_1},
+        \dots, \subst{!D_n}{p_n}}$ is $!D_i$.}
+    \tagitem{prvNot}{\indcase{!A}{\lnot !B}{
+        $\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$ is
+        $\lnot \SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$.}}{}
+    \tagitem{prvAnd}{\indcase{!A}{(!B \land
+        !C)}{$\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ is
+        \[(\SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \land
+          \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}).\]}}{}
+    \tagitem{prvOr}{\indcase{!A}{(!B \lor
+          !C)}{$\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ is
+        \[(\SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \lor
+          \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}).\]}}{}
+    \tagitem{prvIf}{\indcase{!A}{(!B \lif
+          !C)}{$\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ is
+        \[(\SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \lif
+          \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}).\]}}{}
+    \tagitem{prvIff}{\indcase{!A}{(!B \liff
+          !C)}{$\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ is
+        \[(\SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \liff
+          \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}).\]}}{}
+    \item \indcase{!A}{\Box !B}{
+        $\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$ is
+        $\Box
+        \SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}.$}
+    \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{
+        $\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$ is
+        $\Diamond
+        \SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}.$}}{}
+  \end{enumerate}
+  De !!{formula} $\SSubst{!A}{\subst{!D_1}{p_1}, \dots,
+    \subst{!D_n}{p_n}}$ heet een \emph{substitutie-instantie} van~$!A$.
+  Wij zeggen meestal gewoon: een invulling van~$!A$.
+\end{defn}
+
+\begin{ex}
+  Stel dat $!A$ de formule $p_1 \lif \Box(p_1 \land p_2)$ is, $!D_1$ de
+  formule $\Diamond(p_2 \lif p_3)$ en $!D_2$ de formule $\lnot\Box p_1$.
+  Dan is $\SSubst{!A}{\subst{!D_1}{p_1}, \subst{!D_2}{p_2}}$
+  \begin{align*}
+    \Diamond(p_2 \lif p_3) &
+    \lif \Box(\Diamond(p_2 \lif p_3) \land \lnot\Box p_1)
+    \intertext{terwijl $\SSubst{!A}{\subst{!D_2}{p_1}, \subst{!D_1}{p_2}}$ dit is:}
+    \lnot\Box p_1 &
+    \lif \Box(\lnot\Box p_1 \land \Diamond(p_2 \lif p_3))
+    \intertext{Alles tegelijk invullen is in het algemeen dus niet hetzelfde als na elkaar invullen. Vergelijk $\SSubst{!A}{\subst{!D_1}{p_1}, \subst{!D_2}{p_2}}$ hierboven maar eens met $\Subst{(\Subst{!A}{!D_1}{p_1})}{!D_2}{p_2}$. Dat is:}
+    \Diamond(p_2 \lif p_3) & \Subst{\lif \Box(\Diamond(p_2 \lif p_3) \land p_2)}{\lnot\Box p_1}{p_2}, \text{ dus}\\
+    \Diamond(\lnot\Box p_1 \lif p_3) &
+    \lif \Box(\Diamond(\lnot\Box p_1
+    \lif p_3) \land \lnot\Box p_1)\\
+    \intertext{En vergelijk het met $\Subst{(\Subst{!A}{!D_2}{p_2})}{!D_1}{p_1}$:}
+    p_1 & \lif \Subst{\Box(p_1 \land \lnot\Box p_1)}{\Diamond(p_2 \lif p_3)}{p_1}, \text{ dus}\\
+    \Diamond(p_2 \lif p_3) &
+    \lif \Box(\Diamond(p_2
+    \lif p_3) \land \lnot\Box\Diamond(p_2 \lif p_3)).
+  \end{align*}
+\end{ex}
+
+\end{document}

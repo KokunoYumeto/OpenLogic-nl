@@ -1,0 +1,114 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: true-false
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{con}{min}{tf}
+
+\olsection{Wanneer is een counterfactual waar en wanneer onwaar?}
+
+Een counterfactual $!A \cif !B$ is waar als de dichtstbijzijnde
+$!A$-werelden allemaal $!B$-werelden zijn, zoals in \olref{fig:true}. Dat
+is het gewone geval, waarin er echt iets na te gaan is.
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.6,-1)}]{90}{1}{30}{4}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\caption{Een counterfactual die waar is, en niet leeg waar}
+\ollabel{fig:true}
+\end{center}
+\end{figure}
+Een counterfactual is ook waar in $w$ als er in de bollen om~$w$ helemaal
+geen $!A$-wereld zit. Dan is er niets na te gaan, en heet de
+counterfactual \emph{leeg} waar (zie \olref{fig:vacuous}).
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \proposition{0}{6.5}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.2,-1)}]{90}{1}{30}{4}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \spherepos{0}{7}{node {$\formula{A}$}}
+\end{tikzpicture}
+\caption{Een counterfactual die leeg waar is}
+\ollabel{fig:vacuous}
+\end{center}
+\end{figure}
+
+Een counterfactual kan op twee manieren onwaar zijn. De eerste manier: van
+de dichtstbijzijnde $!A$-werelden zijn sommige wel $!B$-werelden, maar niet
+allemaal. Dan is $!A \cif \lnot !B$ ook onwaar (zie \olref{fig:false}).
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.6,0)}]{90}{1}{30}{3}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\caption{Een onware counterfactual, en ook het tegendeel is onwaar}
+\ollabel{fig:false}
+\end{center}
+\end{figure}
+De tweede manier: geen enkele van de dichtstbijzijnde $!A$-werelden is een
+$!B$-wereld. Dan is $!A \cif !B$ onwaar. Maar nu zijn alle
+dichtstbijzijnde $!A$-werelden $\lnot !B$-werelden, en dus is
+$!A \cif \lnot !B$ waar (zie \olref{fig:false-opposite}).
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(-1,0)}]{90}{1}{30}{3}}
+  \path (-1,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\caption{Een onware counterfactual, maar het tegendeel is waar}
+\ollabel{fig:false-opposite}
+\end{center}
+\end{figure}
+
+Een strikte als-dan is nooit toevallig waar of onwaar. Een counterfactual
+kan dat wel zijn: counterfactuals kunnen contingent zijn. Kijk naar het
+bollenmodel in \olref{fig:contingent}. De $!A$-werelden het dichtst
+bij~$u$ zijn allemaal $!B$-werelden, dus $\mSat{M}{!A \cif !B}[u]$. Maar
+onder de $!A$-werelden het dichtst bij~$v$ zijn er die geen
+$!B$-wereld zijn, dus $\mSat/{M}{!A \cif !B}[v]$.
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.6]\small
+  \spheresystem{7}
+  \spheresystem[shift={(0:3.1)},dashed]{4}
+  \propositionintersect{45}{4}{40}{4.5}
+  \begin{scope}
+    \clip \propositionplot{45}{4}{40}{4.5} ;
+    \spherelayer[shift={(0:3.1)}]{3}
+  \end{scope}
+  \proposition[shift={(1.4,-.5)}]{90}{1}{35}{5}
+  \path (0,0) node {$u$};
+  \path (0:3.1) node {$v$};
+  \spherepos{35}{9}{node {$\formula{A}$}}
+  \spherepos{80}{9}{node {$\formula{B}$}}
+\end{tikzpicture}
+\end{center}
+\caption{Een contingente counterfactual}
+\ollabel{fig:contingent}
+\end{figure}
+\end{document}

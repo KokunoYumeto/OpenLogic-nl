@@ -1,42 +1,49 @@
-# Open Logic in gewone mensentaal
+# Open Logic in alledaags Nederlands
 
-Een vrij leerboek over logica en over wat computers wel en niet kunnen uitrekenen, in Nederlands dat je gewoon kunt lezen. Het is de vertaling van het [Open Logic Text](https://openlogicproject.org/), dat aan universiteiten wordt gebruikt.
+Een vrij leerboek over logica en over wat computers wel en niet kunnen uitrekenen, in het Nederlands waarin mensen met elkaar praten. Het is de vertaling van het [Open Logic Text](https://openlogicproject.org/), dat aan universiteiten wordt gebruikt.
 
-In de delen die er al zijn, is niets weggelaten: alle definities, stellingen, bewijzen en opgaven staan erin, met dezelfde formules. Je hoeft alleen geen academische taal te kennen om eraan te beginnen: de tekst gebruikt gewone woorden, en de vaktermen die je nodig hebt, blijven staan en worden uitgelegd.
+Het hele boek staat erin: alle definities, stellingen, bewijzen, voorbeelden en opgaven, met dezelfde formules. De vaktermen leer je onderweg: eerst lees je waar het over gaat, dan hoe het heet.
 
-**[Download het boek als PDF](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl-gewoon.pdf)**, [als EPUB voor een e-reader](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl-gewoon.epub) of [als webpagina’s](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-html-nl-gewoon.zip) (pak het ZIP-bestand uit en begin bij `index.html`).
+**[Download het boek als PDF](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl-gewoon.pdf)** (1.209 bladzijden)
 
-**Studieboeken** (elk een keuze uit de tekst, met een voorwoord en samenvattingen):
+## Studieboeken
 
-- _[Verzamelingen, logica, berekening](textbooks/sets-logic-computation)_, de vertaling van _Sets, Logic, Computation_ van Richard Zach: [voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/slc-screen-nl-gewoon.pdf), [om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/slc-print-nl-gewoon.pdf), [EPUB](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/slc-nl-gewoon.epub), [webpagina’s (ZIP)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/slc-html-nl-gewoon.zip).
-- _[Onvolledigheid en berekenbaarheid](textbooks/incompleteness-computability)_, de vertaling van _Incompleteness and Computability_ van Richard Zach: [voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/ic-screen-nl-gewoon.pdf), [om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/ic-print-nl-gewoon.pdf), [EPUB](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/ic-nl-gewoon.epub), [webpagina’s (ZIP)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/ic-html-nl-gewoon.zip).
-- _[Logica voor gevorderden](textbooks/intermediate-logic)_, de vertaling van _Intermediate Logic_ van Michael Hallett en Richard Zach: [voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/il-screen-nl-gewoon.pdf), [om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/il-print-nl-gewoon.pdf), [EPUB](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/il-nl-gewoon.epub), [webpagina’s (ZIP)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/il-html-nl-gewoon.zip).
+Zeven boeken, elk een keuze uit de tekst, met een eigen voorwoord:
+
+- _[Verzamelingen, logica, berekening](textbooks/sets-logic-computation)_, de vertaling van _Sets, Logic, Computation_ van Richard Zach: [voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/slc-screen-nl-gewoon.pdf), [om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/slc-print-nl-gewoon.pdf), [omslag voor de gedrukte versie (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/slc-print-cover-nl-gewoon.pdf).
+- _[Onvolledigheid en berekenbaarheid](textbooks/incompleteness-computability)_, de vertaling van _Incompleteness and Computability_ van Richard Zach: [voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/ic-screen-nl-gewoon.pdf), [om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/ic-print-nl-gewoon.pdf), [omslag voor de gedrukte versie (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/ic-print-cover-nl-gewoon.pdf).
+- _[Logica voor gevorderden](textbooks/intermediate-logic)_, de vertaling van _Intermediate Logic_ van Michael Hallett en Richard Zach: [voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/il-screen-nl-gewoon.pdf), [om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/il-print-nl-gewoon.pdf), [omslag voor de gedrukte versie (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/il-print-cover-nl-gewoon.pdf).
+- _[Verzamelingenleer](textbooks/set-theory)_, de vertaling van _Set Theory_ van Tim Button: [voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/settheory-screen-nl-gewoon.pdf), [om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/settheory-print-nl-gewoon.pdf), [omslag voor de gedrukte versie (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/settheory-print-cover-nl-gewoon.pdf).
+- _[Vierkantjes en ruitjes](textbooks/boxes-and-diamonds)_, de vertaling van _Boxes and Diamonds_ van Richard Zach: [voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/bd-screen-nl-gewoon.pdf), [om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/bd-print-nl-gewoon.pdf), [omslag voor de gedrukte versie (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/bd-print-cover-nl-gewoon.pdf).
+- _[Wat als?](textbooks/what-if)_, de vertaling van _What If?_ van Audrey Yap en Richard Zach: [voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/wi-screen-nl-gewoon.pdf), [om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/wi-print-nl-gewoon.pdf), [omslag voor de gedrukte versie (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/wi-print-cover-nl-gewoon.pdf).
+- _[Sequenten, bewijzen, typen](textbooks/sequents-proofs-types)_, de vertaling van _Sequents, Proofs, Types_ van Richard Zach: [voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/spt-screen-nl-gewoon.pdf), [om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/spt-print-nl-gewoon.pdf), [omslag voor de gedrukte versie (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/spt-print-cover-nl-gewoon.pdf).
 
 ## Wat staat erin
 
-366 paragrafen, 803 bladzijden: verzamelingen, functies en relaties, propositielogica, logica van de eerste orde, modeltheorie, berekenbaarheid, turingmachines, onvolledigheid, logica van de tweede orde, de lambda-calculus, bewijzen en inductie, geschiedenis en alfabetten om op te zoeken.
-
-Nog niet vertaald: meerwaardige logica, modale logica, toepassingen van modale logica, intuïtionistische logica, als-danzinnen over wat niet zo is (counterfactuals), verzamelingenleer met axioma’s en bewijstheorie. Die delen staan wel in het [Engels](https://builds.openlogicproject.org/) en in [zeventien andere vertalingen](https://kokunoyumeto.github.io/OpenLogic-translations/).
+De logica zelf: propositielogica, de logica van de eerste en van de tweede orde, modeltheorie en bewijstheorie. Andere logica's: modale logica en wat je ermee kunt zeggen over tijd en kennis, intuïtionistische logica, meerwaardige logica en counterfactuals, de als-danzinnen over wat had kunnen gebeuren. Verzamelingen, relaties en functies, en de verzamelingenleer die uit axioma's wordt opgebouwd. Berekenen: recursieve functies, turingmachines, de lambda-calculus en de onvolledigheidsstellingen van Gödel. En verder: bewijzen schrijven, inductie, een stuk geschiedenis met korte levensverhalen, en de alfabetten die je tegenkomt.
 
 ## Twee versies
 
-| | gewone mensentaal | wetenschappelijk Nederlands |
-|---|---|---|
-| voor wie | wie de inhoud wil begrijpen zonder door academische taal heen te moeten | wie de gebruikelijke taal van Nederlandse logicadictaten wil |
-| bronnen | deze pagina (`main`) | [tak `nl`](https://github.com/KokunoYumeto/OpenLogic-nl/tree/nl) |
-| PDF | [downloaden](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl-gewoon.pdf) | [downloaden](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl.pdf) |
-| EPUB | [downloaden](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl-gewoon.epub) | [downloaden](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl.epub) |
-| webpagina’s (ZIP) | [downloaden](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-html-nl-gewoon.zip) | [downloaden](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-html-nl.zip) |
+Het Open Logic Text is er in twee soorten Nederlands. De inhoud en de formules zijn dezelfde.
 
-Voor de gewone versie is gekeken naar hoe mensen echt praten, met opgenomen gesprekken (het [IFADV-corpus](https://www.fon.hum.uva.nl/IFA-SpokenLanguageCorpora/IFADVcorpus/)) en met de woorden uit filmondertitels (SUBTLEX-NL, van Keuleers, Brysbaert en New, 2010).
+| | alledaags Nederlands | wetenschappelijk Nederlands |
+|---|---|---|
+| de taal | zoals mensen met elkaar praten | zoals Nederlandse logicadictaten |
+| bronnen | deze pagina (`main`) | [tak `nl`](https://github.com/KokunoYumeto/OpenLogic-nl/tree/nl) |
+| het hele boek | [PDF](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl-gewoon.pdf) | [PDF](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl.pdf) |
+| zeven studieboeken | hierboven | [op de tak `nl`](https://github.com/KokunoYumeto/OpenLogic-nl/tree/nl#studieboeken) |
+
+Voor het alledaagse Nederlands is gekeken naar hoe mensen echt praten, met opgenomen gesprekken (het [IFADV-corpus](https://www.fon.hum.uva.nl/IFA-SpokenLanguageCorpora/IFADVcorpus/)) en met de woorden uit filmondertitels (SUBTLEX-NL, van Keuleers, Brysbaert en New, 2010).
 
 ## Woorden en bronnen
 
-[WOORDENLIJST.md](WOORDENLIJST.md) geeft van ruim 500 Engelse vaktermen de Nederlandse term en de Nederlandse leerboeken en dictaten waar die term vandaan komt. Op enkele plaatsen verbetert de vertaling een verschrijving in het Engels; die staan in [CORRECTIONS.md](CORRECTIONS.md).
+[WOORDENLIJST.md](WOORDENLIJST.md) geeft bij 1.135 Engelse vaktermen het woord in beide versies. Erbij staat uit welk Nederlands boek, dictaat of proefschrift de term komt, of dat hij voor deze vertaling is gevormd. In de literatuurlijst staat bij zes werken ook de Nederlandse uitgave.
+
+De vertaling volgt de Engelse tekst, ook waar daar een verschrijving in zit. Verbeteringen van het Engels worden apart voorgesteld aan het [Open Logic Project](https://github.com/OpenLogicProject/OpenLogic/pulls).
 
 ## Zelf een PDF maken
 
-Deze repository heeft de indeling van de vertalingen van OpenLogic ([LOCALIZATION.md](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/LOCALIZATION.md)). Je zet haar als `locale/nl-gewoon` in een kopie van OpenLogic. Je hebt een recente TeX-installatie met latexmk nodig.
+Deze repository heeft de indeling van de vertalingen van OpenLogic ([LOCALIZATION.md](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/LOCALIZATION.md)). Zet haar als `locale/nl-gewoon` in een kopie van OpenLogic. Nodig is een recente TeX-installatie met latexmk.
 
 ```sh
 git clone https://github.com/OpenLogicProject/OpenLogic
@@ -56,7 +63,7 @@ cd content/first-order-logic/completeness
 latexmk -r ../../../latexmkrc completeness
 ```
 
-*In English:* Open Logic Text in everyday Dutch: the complete content with the same formulas, for readers who do not know the academic register; the branch `nl` holds the version in academic Dutch. This repository has the layout of an OpenLogic localization: clone it as `locale/nl-gewoon` of an OpenLogic checkout and run `latexmk` (pdfLaTeX) on the complete text or on any section, chapter or part.
+*In English:* Open Logic Text in everyday Dutch, complete, with the same definitions, theorems, proofs, problems and formulas as the English; the branch `nl` holds the version in academic Dutch. This repository has the layout of an OpenLogic localization: clone it as `locale/nl-gewoon` of an OpenLogic checkout and run `latexmk` (pdfLaTeX) on the complete text or on any section, chapter or part.
 
 ## Verbeteren
 
@@ -66,11 +73,17 @@ Verbeteringen zijn welkom als *pull request* op de bestanden in `content/`. Zou 
 
 De oorspronkelijke tekst is van het [Open Logic Project](https://openlogicproject.org/) en iedereen die eraan heeft meegeschreven. In de bestanden in `content/` staat van elk deel waar het vandaan komt.
 
-De vertaling is gemaakt door kunstmatige intelligentie (collectie KokunoYumeto) en is niet door een mens nagekeken. GPT-5.6 Sol (OpenAI, in Codex, reasoning effort ultra) vertaalde van september tot november 2026 365 bestanden, met de woorden, de regels voor gewone taal en de bronnen. Claude Opus 5.6 (Anthropic, effort max) bracht op 22 december 2026 de tekst in overeenstemming met de huidige Engelse tekst (revisie `7e5e3e66`), verbeterde woordvormen in de hele vertaling, schreef de delen over de lambda-calculus (de laatste twee hoofdstukken), bewijzen en inductie, de geschiedenis en de alfabetten, en de voorwoorden, samenvattingen en woordenlijsten van de studieboeken en maakte deze indeling en de PDF. Daarna is de hele tekst nagelezen door Claude Opus 5.6 (effort high); dat gaf ruim driehonderd verbeteringen.
+De vertaling is gemaakt door kunstmatige intelligentie (collectie KokunoYumeto) en is niet door een mens nagekeken.
 
-HTML en EPUB: gemaakt met olp2web, een programma van GPT-6 Astra (OpenAI, in ChatGPT Pro mode), later uitgebreid door GPT-6.3 Astra (reasoning effort max) en Claude Opus 5.6 (Anthropic, effort max). De beschrijvingen van de afbeeldingen zijn van GPT-6 Astra (ChatGPT Pro mode), enkele verbeterd door GPT-6.3 Astra (reasoning effort max); Claude Opus 5.6 (effort max) heeft ze aangevuld en vertaald. Geen mens heeft dit nagekeken, en het is nog niet met een schermlezer geprobeerd.
+- GPT-5.6 Sol (OpenAI, in Codex, reasoning effort ultra), september tot november 2026: de eerste helft van het boek, met de woorden, de regels voor gewone taal en de bronnen daarvan.
+- Claude Opus 5.6 (Anthropic, effort extra high), december 2026: modale logica en haar toepassingen, intuïtionistische en meerwaardige logica, verzamelingenleer en bewijstheorie, en de teksten die alleen in *Verzamelingenleer*, *Vierkantjes en ruitjes*, *Wat als?* en *Sequenten, bewijzen, typen* staan.
+- Claude Opus 5.6 (Anthropic, effort max), december 2026: counterfactuals, de laatste twee hoofdstukken over de lambda-calculus, bewijzen en inductie, de geschiedenis en de alfabetten, en de teksten die alleen in *Verzamelingen, logica, berekening*, *Onvolledigheid en berekenbaarheid* en *Logica voor gevorderden* staan.
+- Nagelezen: Claude Opus 5.6 (Anthropic, effort high); de nieuwe hoofdstukken zonder het Engels ernaast, om te horen of het gewoon Nederlands is. Daarna zijn de inleidingen, de geschiedenis en de voorwoorden nog eens met het Engels vergeleken, zodat je hoort hoe de schrijvers zelf praten: Claude Opus 5.6 (Anthropic, effort extra high).
+- De woordenlijst: GPT-5.6 Sol (OpenAI, in Codex, reasoning effort ultra) en Claude Opus 5.6 (Anthropic, effort high). De Nederlandse uitgaven in de literatuurlijst zijn opgezocht door Claude Opus 5.6 (Anthropic, effort high).
+- In overeenstemming gebracht met de huidige Engelse tekst (revisie `8d13b509`), indeling, zetwerk en controle: Claude Opus 5.6 (Anthropic, effort max).
+- Coördinatie: Floris Alderliefste.
 
-De eerdere uitgaven, met 128 tot 192 bestanden, staan onder [Releases](https://github.com/KokunoYumeto/OpenLogic-nl/releases). De bestanden daarvan staan in de tak [archive/edition-2026-11](https://github.com/KokunoYumeto/OpenLogic-nl/tree/archive/edition-2026-11).
+De eerdere uitgaven staan onder [Releases](https://github.com/KokunoYumeto/OpenLogic-nl/releases); de bestanden van november 2026 staan in de tak [archive/edition-2026-11](https://github.com/KokunoYumeto/OpenLogic-nl/tree/archive/edition-2026-11).
 
 De tekst valt onder de licentie [Creative Commons Naamsvermelding 4.0 Internationaal](https://creativecommons.org/licenses/by/4.0/deed.nl). Voor de [foto's](https://github.com/OpenLogicProject/photos) gelden eigen voorwaarden; die staan achter in het boek.
 

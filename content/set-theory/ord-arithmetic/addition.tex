@@ -1,0 +1,200 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{sth}{ord-arithmetic}{add}
+\olsection{Ordinaalgetallen optellen}
+
+Stel dat we $\alpha$ en $\beta$ willen optellen. Dan kunnen we gewoon een
+{kopie} van $\beta$ direct achter een kopie van $\alpha$ zetten. (We moeten
+wel \emph{kopieën} nemen, want volgens
+\olref[ordinals][basic]{ordinalsaresubsets} is $\alpha \subseteq \beta$ of
+$\beta \subseteq \alpha$.) Je doorloopt dan als het ware eerst een
+$\alpha$-rij van stappen, \emph{en daarna} een $\beta$-rij. De rij die je zo
+krijgt, is welgeordend. Volgens
+\olref[ordinals][ordtype]{thmOrdinalRepresentation} is ze dus isomorf met een
+(en maar één) ordinaalgetal. Dat ordinaalgetal kun je zien als de \emph{som}
+van $\alpha$ en $\beta$.
+
+Dat is het idee achter het optellen van ordinaalgetallen. Om het streng te
+definiëren, beginnen we met het maken van \emph{kopieën} van verzamelingen. We
+gebruiken daarvoor twee willekeurige labels, $0$ en $1$, om bij te houden
+welk object waarvandaan kwam:
+
+\begin{defn}\ollabel{defdissum}
+De \emph{disjuncte som} van $A$ en $B$ is $A \disjointsum B = (A\times
+\{0\}) \cup (B \times \{1\})$.
+\end{defn}
+
+Dan definiëren we een ordening van paren ordinaalgetallen:
+
+\begin{defn}
+Voor alle ordinaalgetallen $\alpha_1, \alpha_2, \beta_1, \beta_2$ spreken we
+af:
+\begin{align*}
+	\tuple{\alpha_1, \alpha_2} \rlexless \tuple{\beta_1, \beta_2}\text{ precies als }& 
+	\text{ofwel $\alpha_2 \in \beta_2$}\\
+	& \text{ofwel zowel $\alpha_2 = \beta_2$ als $\alpha_1 \in \beta_1$}
+\end{align*}
+\end{defn}
+
+Dit is een \emph{omgekeerd lexicografische} ordening: je ordent als in een
+woordenboek, maar dan eerst op het tweede element, en daarna pas op het
+eerste. We wilden $\alpha \ordplus \beta$ definiëren als het ordetype van een
+kopie van $\alpha$ met daarachter een kopie van $\beta$. Dat lukt nu zo:
+
+\begin{defn}\ollabel{defordplus}
+Voor alle ordinaalgetallen $\alpha$, $\beta$ is hun som $\alpha \ordplus
+\beta = \ordtype{\alpha \disjointsum \beta, \rlexless}$.
+\end{defn}
+\noindent
+We zijn hier niet al te streng met de notatie. Strikt genomen moeten we ``$\Setabs{\tuple{x,y}\in (\alpha\disjointsum\beta)^2}{x \rlexless y}$'' schrijven in plaats van ``$\rlexless$''. Maar om het kort te houden, blijven we het in het vervolg zo doen.
+
+Samen met \olref[ordinals][ordtype]{thmOrdinalRepresentation} laat het
+volgende resultaat zien dat onze definitie in orde is:
+
+\begin{lem}\ollabel{ordsumlessiswo}
+$\tuple{\alpha \disjointsum \beta, \rlexless}$ is een welordening, voor alle
+ordinaalgetallen $\alpha$ en $\beta$.
+\end{lem}
+
+\begin{proof}
+Het is duidelijk dat $\rlexless$ samenhangend is op $\alpha \disjointsum
+\beta$. Om te laten zien dat de relatie welgefundeerd is, nemen we een
+niet-lege $X \subseteq \alpha \disjointsum \beta$. Neem de deelverzameling $Y$
+van $X$ waarin de tweede coördinaat zo klein mogelijk is: $Y = \Setabs{\tuple{\gamma, i} \in X}{(\forall \tuple{\delta, j} \in X)i \leq j}$. Kies nu het element van $Y$ met de kleinste eerste coördinaat.
+\end{proof}
+\noindent
+We hebben dus een mooie, expliciete definitie van het optellen van
+ordinaalgetallen. Hier is een feit dat niemand zal verbazen (we weten nog dat
+$1 = \{0\}$, volgens \olref[z][infinity-again]{defnomega}):
+\begin{prop}
+$\alpha \ordplus  1 = \ordsucc{\alpha}$, voor elk ordinaalgetal $\alpha$.
+\end{prop}
+
+\begin{proof}
+Neem het isomorfisme $f$ van $\ordsucc{\alpha} = \alpha \cup \{\alpha\}$ naar
+$\alpha\disjointsum1 = (\alpha \times \{0\}) \cup (\{0\} \times \{1\})$ met
+$f(\gamma) = \tuple{\gamma, 0}$ voor $\gamma \in \alpha$, en $f(\alpha) =
+\tuple{0, 1}$.
+\end{proof}
+\noindent
+Ook kun je makkelijk laten zien dat optellen aan bepaalde recursieve regels
+voldoet:
+
+\begin{lem}\ollabel{ordadditionrecursion}
+Voor alle ordinaalgetallen $\alpha, \beta$ geldt:
+\begin{align*}
+	\alpha\ordplus 0 &= \alpha\\
+	\alpha \ordplus  (\beta\ordplus 1) &= (\alpha \ordplus  \beta) \ordplus  1\\
+	\alpha  \ordplus  \beta &= \supstrict_{\delta < \beta}(\alpha \ordplus  \delta) && \text{als $\beta $ een limietordinaalgetal is}
+\end{align*}
+\end{lem}
+
+\begin{proof}
+We gaan de gevallen één voor één na. Eerst:
+\begin{align*}
+	\alpha \ordplus  0 
+	& = \ordtype{(\alpha \times \{0\}) \cup (0 \times \{1\}), \rlexless} \\
+	&= \ordtype{\alpha \times \{0\}, \rlexless}\\
+	&= \alpha\\
+	\alpha \ordplus (\beta \ordplus  1) 
+	&= \ordtype{(\alpha\times \{0\}) \cup (\ordsucc{\beta}\times \{1\}), \rlexless} \\
+	&= \ordtype{(\alpha\times \{0\}) \cup (\beta \times \{1\}), \rlexless} \ordplus 1\\
+	&= (\alpha \ordplus  \beta) \ordplus  1
+\end{align*}
+Neem nu een limiet $\beta \neq \emptyset$. Als $\delta < \beta$, dan ook
+$\delta\ordplus 1 < \beta$, dus $\alpha \ordplus  \delta$ is een echt
+beginstuk van $\alpha \ordplus  \beta$. Dus is $\alpha \ordplus  \beta$ een
+strikte bovengrens van $X = \Setabs{\alpha \ordplus  \delta}{\delta < \beta}$.
+Verder: als $\alpha \leq \gamma < \alpha \ordplus  \beta$, dan is het duidelijk
+dat $\gamma = \alpha \ordplus \delta$ voor een $\delta < \beta$. Dus $\alpha
+\ordplus  \beta = \supstrict_{\delta< \beta}(\alpha\ordplus \delta)$.
+\end{proof}
+
+Maar nu iets opvallends. Om het optellen van ordinaalgetallen te definiëren,
+hadden we \emph{in plaats daarvan} ook gewoon de stelling over transfiniete
+recursie kunnen gebruiken. Dan hadden we de recursievergelijkingen
+vastgelegd, precies zoals ze in \olref{ordadditionrecursion} staan (alleen met
+``$\ordsucc{\beta}$'' in plaats van ``$\beta \ordplus 1$'').
+
+Er zijn dus twee verschillende manieren om bewerkingen op de ordinaalgetallen
+te definiëren. We kunnen ze \emph{synthetisch} definiëren: we bouwen expliciet
+een welgeordende verzameling en kijken naar het ordetype ervan. Of we kunnen
+ze \emph{recursief} definiëren: we leggen gewoon de recursievergelijkingen
+vast. Als je het goed doet, komt er hetzelfde uit. Want volgens
+\olref[ordinals][ordtype]{thmOrdinalRepresentation} is er steeds maar
+\emph{één} ordinaalgetal dat aan die recursievergelijkingen voldoet.
+
+In veel opzichten gaat het optellen van ordinaalgetallen net als dat van
+natuurlijke getallen. Zo kunnen we dit bewijzen:
+
+\begin{lem}\ollabel{ordinaladditionisnice}
+Als $\alpha, \beta, \gamma$ ordinaalgetallen zijn, dan geldt:
+\begin{enumerate}
+	\item\ollabel{ordaddition1} als $\beta < \gamma$, dan $\alpha
+	\ordplus  \beta < \alpha \ordplus  \gamma$
+	\item\ollabel{ordaddition2} als $\alpha \ordplus  \beta =
+	\alpha\ordplus \gamma$, dan $\beta = \gamma$
+	\item\ollabel{ordaddition3}  $\alpha \ordplus  (\beta \ordplus
+	\gamma) = (\alpha \ordplus  \beta) \ordplus \gamma$; anders gezegd: optellen
+is associatief, de haakjes maken niet uit
+	\item\ollabel{ordaddition4}  Als $\alpha \leq \beta$, dan $\alpha
+	\ordplus  \gamma \leq \beta \ordplus \gamma$
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+We bewijzen \olref{ordaddition3}; de rest is een oefening. Het
+bewijs gaat met eenvoudige transfiniete inductie naar $\gamma$, en we
+gebruiken \olref{ordadditionrecursion}. Als $\gamma = 0$:
+\[
+(\alpha \ordplus  \beta) \ordplus  0 = \alpha \ordplus  \beta  = \alpha \ordplus  (\beta \ordplus  0)
+\]
+Stel dat $\gamma = \delta\ordplus 1$, en neem voor de inductie aan dat
+$(\alpha \ordplus  \beta) \ordplus  \delta = \alpha \ordplus  (\beta \ordplus
+\delta)$. Dan gebruiken we \olref{ordadditionrecursion} drie keer:
+\begin{align*}
+	(\alpha \ordplus  \beta) \ordplus  (\delta \ordplus  1) & = ((\alpha \ordplus  \beta) \ordplus  \delta)\ordplus 1\\
+	& = (\alpha \ordplus  (\beta \ordplus  \delta)) \ordplus  1\\
+	& = \alpha \ordplus  ((\beta \ordplus  \delta)\ordplus 1)\\
+	& = \alpha \ordplus  (\beta \ordplus  (\delta\ordplus 1))
+\end{align*}
+Stel dat $\gamma$ een limietordinaalgetal is, en neem voor de inductie aan
+dat als $\delta \in \gamma$, dan $(\alpha \ordplus  \beta) \ordplus  \delta =
+\alpha \ordplus  (\beta \ordplus  \delta)$. Dan:
+\begin{align*}
+	(\alpha \ordplus  \beta) \ordplus  \gamma & = \supstrict_{\delta < \gamma}((\alpha \ordplus  \beta) \ordplus  \delta) \\
+	&= \supstrict_{\delta < \gamma}(\alpha \ordplus  (\beta \ordplus  \delta))\\
+	&= \alpha \ordplus  \supstrict_{\delta < \gamma}(\beta \ordplus  \delta)\\
+	& = \alpha \ordplus  (\beta \ordplus  \gamma)
+\end{align*}
+\end{proof}
+
+\begin{prob}
+Bewijs de rest van
+\olref[sth][ord-arithmetic][add]{ordinaladditionisnice}.
+\end{prob}
+
+Tot zover komt het optellen van ordinaalgetallen je vast heel bekend voor. Maar op één cruciaal punt is het \emph{niet} zoals het optellen van natuurlijke getallen.
+
+\begin{prop}\ollabel{ordsumnotcommute}
+Het optellen van ordinaalgetallen is {niet} commutatief: de volgorde maakt
+uit. Er geldt $1 \ordplus  \omega = \omega < \omega \ordplus  1$.
+\end{prop}
+
+\begin{proof}
+Er geldt $1 \ordplus  \omega = \supstrict_{n < \omega} (1 \ordplus n) =
+\omega \in \omega \cup \{\omega\} = \ordsucc{\omega} = \omega \ordplus  1$.
+\end{proof}
+\noindent
+Misschien kijk je daar in het begin van op, maar \emph{dat is nergens voor
+nodig}. Denk je aan $1 \ordplus  \omega$, dan denk je aan het ordetype dat je
+krijgt door een extra element \emph{vóór} alle natuurlijke getallen te zetten.
+Redeneer zoals bij Hilberts hotel in \olref[sfr][infinite][hilbert]{sec}, en
+je voelt wel aan dat zo'n extra eerste element voor het ordetype van het
+geheel niets zou moeten uitmaken. Maar denk je aan $\omega \ordplus  1$, dan
+denk je aan het ordetype dat je krijgt door een extra element \emph{na} alle
+natuurlijke getallen te zetten. En dat is heel andere koek!
+
+\end{document}

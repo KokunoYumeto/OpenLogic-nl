@@ -104,7 +104,7 @@ volgende stap is aantonen dat we uit zo'n getal primitief recursief de
 belangrijke delen en eigenschappen van de afleiding kunnen vinden.
 Sommige dingen kunnen we meteen uit het tupel aflezen. Als $p$ het G\"odelgetal
 van !!a{derivation} is, geeft
-$\fn{EndSequent}(p) = (p)_{(p)_0+1}$ het G\"odelgetal van de eindsequent.
+$\fn{EndSeq}(p) = (p)_{(p)_0+1}$ het G\"odelgetal van de eindsequent.
 $\fn{LastRule}(p) = (p)_{(p)_0+2}$ geeft de code van de laatst gebruikte
 regel. De eigenschap $\fn{Sequent}(s)$ definiëren we door
 \[
@@ -114,9 +114,7 @@ Zij geldt voor $s$ precies wanneer het getal $s$ het G\"odelgetal van een sequen
 zinnen is. De eerste eis zegt in woorden dat de code een linker-
 en een rechterkant heeft. Daarna worden die twee rijen samengevoegd en
 wordt elk element als zin gecontroleerd. Andere controles vragen meer
-werk; hieronder geven we daarvan een schets. Daarbij nemen we de
-verzameling zinnen waaruit de hypothesen mogen komen als vast en
-primitief recursief. We willen laten zien dat ``$\pi$ is
+werk; hieronder geven we daarvan een schets. We willen laten zien dat ``$\pi$ is
 !!a{derivation} van~$!A$ uit~$\Gamma$'' een primitief recursieve
 relatie is van de G\"odelgetallen van $\pi$ en~$!A$.
 \end{explain}
@@ -131,15 +129,14 @@ relatie is van de G\"odelgetallen van $\pi$ en~$!A$.
   Een sequent $\Gamma \Sequent \Delta$ kan op twee manieren een
   initiële sequent zijn. In het eerste geval bestaat er
   !!a{sentence}~$!A$ en is $\Gamma \Sequent \Delta$ gelijk aan
-  $!A \Sequent !A$. In het tweede geval bestaat er een gesloten
-  term~$t$ en is $\Gamma \Sequent \Delta$ gelijk aan
+  $!A \Sequent !A$. In het tweede geval bestaat er een term~$t$ en is $\Gamma \Sequent \Delta$ gelijk aan
   $\emptyset \Sequent \eq[t][t]$. Met $\fn{InitSeq}(s)$ testen we dit
   rechtstreeks op de G\"odelgetallen. De eigenschap geldt precies als
   \begin{align*}
   \bexists{x < s}{} (\fn{Sent}(x) & \land
   s = \tuple{\tuple{x},\tuple{x}})
   \lor {}\\
-  \bexists{t<s}{} (\fn{ClTerm}(t) & \land
+  \bexists{t<s}{} (\fn{Term}(t) & \land
   s = \tuple{0, \tuple{\Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)}}}).
   \end{align*}
 
@@ -195,16 +192,13 @@ $\RightR\land$, met code~$10$.
 
 De laatste stap van~$\pi$ is precies dan een correcte toepassing van
 $\RightR\lexists$ als er
-rijen $\Gamma$ en $\Delta$, !!a{formula}~$!A$, een variabele~$x$ en
-een gesloten term~$t$ zijn. De eindsequent van $\pi$ moet dan
+rijen $\Gamma$ en $\Delta$, !!a{formula}~$!A$, een variabele~$x$ en een term~$t$ zijn. De eindsequent van $\pi$ moet dan
 $\Gamma \Sequent \Delta, \lexists[x][!A]$ zijn. Die van de directe
 deelafleiding $\pi_1$ moet $\Gamma \Sequent \Delta,
 \Subst{!A}{t}{x}$ zijn. Op de G\"odelgetallen wordt dat de volgende test:
 $\fn{FollowsBy}_{\RightR\lexists}(p)$ geldt precies als
 \begin{align*}
-  & \bexists{g<p}{\bexists{d<p}{\bexists{a<p}{\bexists{x<p}{\bexists{t<p}{\quad}}}}}\\
-  & \qquad \fn{ClTerm}(t) \land \fn{Var}(x) \land {}\\
-  & \qquad \fn{EndSequent}(p) =
+  & \bexists{g<p}{\bexists{d<p}{\bexists{a<p}{\bexists{x<p}{\bexists{t<p}{\quad}}}}}\\& \qquad \fn{EndSequent}(p) =
   \tuple{
     g,
     d \concat \tuple{\Gn{\lexists} \concat x \concat a}
@@ -225,7 +219,7 @@ afzonderlijke regels:
   (\fn{LastRule}(p) = 20 \land \fn{FollowsBy}_{\eq}(p)) \lor {}\\
   (p)_0 = 0 \land \fn{InitSeq}(\fn{EndSequent}(p))]
 \end{multline*}
-De eerste regel controleert dat de eindsequent van~$p$ echt een
+De eerste regel controleert dat de eindsequent van~$d$ echt een
 sequent van !!{sentence}s is. De laatste regel behandelt een code~$p$
 die alleen uit een initiële sequent bestaat.
 \end{proof}
@@ -257,8 +251,7 @@ die alleen uit een initiële sequent bestaat.
   !!^a{derivation}~$\pi$ is correct als elke stap een regel correct
   toepast. Dat is hetzelfde als eisen dat elke deelafleiding met een
   correcte laatste stap eindigt. De codes van al die deelafleidingen
-  staan in één rij. Daarom geldt
-  $\fn{Deriv}(p)$ precies als
+  staan in één rij. Daarom geldt $\fn{Deriv}(d)$ precies als
   \[
   \bforall{i<\len{\fn{SubtreeSeq}(p)}}{\fn{Correct}((\fn{SubtreeSeq}(p))_i)}.
   \]
@@ -289,8 +282,7 @@ $\fn{EndSequent}(x)$ de code van de eindsequent van~$\pi$. Het deel
 $(\fn{EndSequent}(x))_0$ codeert de linkerkant en het deel
 $(\fn{EndSequent}(x))_1$ de rechterkant. De rechterkant van de
 eindsequent van~$\pi$ is precies de ene zin~$!A$ als
-$\len{(\fn{EndSequent}(x))_1} = 1 \land ((\fn{EndSequent}(x))_1)_0 =
-y$. De linkerkant van de eindsequent van $\pi$ is vanzelf een eindige
+$\len{(\fn{EndSequent}(x))_1} = 1 \land ((\fn{EndSequent}(x))_1)_0 = x$. De linkerkant van de eindsequent van $\pi$ is vanzelf een eindige
 rij. We hoeven alleen uit te drukken dat elke zin daarin tot~$\Gamma$
 behoort. Daarom definiëren we $\Prf[\Gamma](x, y)$ door
 \begin{align*}

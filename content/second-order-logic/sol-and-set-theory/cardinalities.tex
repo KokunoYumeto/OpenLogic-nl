@@ -23,38 +23,19 @@ deelverzameling eindig of oneindig, !!{enumerable} of
 \begin{prop}
 De formule $\fn{Inf}(X) \ident$
 \begin{multline*}
-\lexists[u][(\lforall[x][(X(x) \lif X(u(x)))] \land {} \\
-  \lforall[x][\lforall[y][((X(x) \land X(y) \land
-    \eq[u(x)][u(y)]) \lif \eq[x][y])]] \land {} \\
-  \lexists[y][(X(y) \land \lforall[x][(X(x)
-    \lif \eq/[y][u(x)])])])]
+\lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {} \\\lexists[y][(X(y) \land \lforall[x][(X(x) \lif \eq/[y][u(x)])]])]
 \end{multline*}
-zegt dat er een functie met drie eigenschappen bestaat. Zij blijft
-binnen de aangegeven verzameling. Verschillende elementen daarvan
-krijgen verschillende uitkomsten. Toch wordt minstens één element
-van de verzameling nooit als uitkomst bereikt. Dat kan precies bij een
-oneindige verzameling. Bij een toekenning~$s$ is de formule daarom
-precies dan waar als $s(X)$ oneindig is.
+zegt dat er een functie met twee eigenschappen bestaat. Verschillende invoeren krijgen verschillende uitkomsten. En minstens één element van de aangegeven verzameling is niet de uitkomst van een element van die verzameling. Bij een toekenning~$s$ is de formule precies dan waar als $s(X)$ oneindig is.
 \end{prop}
 
 \begin{prop}
 De formule $\fn{Count}(X) \ident $
 \begin{multline*}
-\lnot\lexists[x][X(x)] \lor
-\lexists[z][\lexists[u][(X(z) \land
-  \lforall[x][(X(x) \lif X(u(x)))] \land {} \\
-  \lforall[Y][(((Y \subseteq X \land Y(z)) \land
-    \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X = Y)])]]
+\lexists[z][\lexists[u][(X(z) \land \lforall[x][(X(x) \lif X(u(x)))] \land {} \\\lforall[Y][((Y(z) \land \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X = Y])]])
 \end{multline*}
-laat eerst toe dat de aangegeven verzameling leeg is. Is zij niet
-leeg, dan kiezen we een beginpunt en een functie die binnen de
-verzameling blijft. Vanuit het beginpunt passen we die functie steeds
-opnieuw toe. De laatste voorwaarde zegt dat geen kleiner deel van de
-verzameling het beginpunt kan bevatten en tegelijk gesloten kan zijn
-onder deze volgende stap. De herhaalde stappen bereiken dus alle
-elementen. Bij een toekenning~$s$ is de formule precies dan waar als
+kiest in de aangegeven verzameling een beginpunt, en een functie die binnen de verzameling blijft. Vanuit het beginpunt passen we die functie steeds opnieuw toe. De laatste voorwaarde gaat over elke verzameling die het beginpunt bevat en gesloten is onder deze volgende stap: zij is gelijk aan de aangegeven verzameling. De herhaalde stappen bereiken dus alle elementen. Bij een toekenning~$s$ is de formule precies dan waar als
 $s(X)$ !!{enumerable} is. Volgens deze definitie zijn de elementen dan
-in een lijst te zetten. Die lijst mag ook eindig of leeg zijn.
+in een lijst te zetten. Die lijst mag ook eindig zijn.
 \end{prop}
 
 De stelling van Cantor laat zien dat er !!{nonenumerable}s
@@ -72,15 +53,7 @@ verzameling die niet in een lijst past, dus niet de grootte
 $\aleph_0$ heeft. We leggen ``$X$ heeft grootte $\aleph_0$'' vast met
 $\fn{Aleph}_0(X) \liff \fn{Inf}(X) \land \fn{Count}(X)$. Die formule
 zegt dat de aangegeven verzameling zowel oneindig als in een lijst te
-zetten is. Voor de verzameling $X$ gelden twee voorwaarden om
-grootte $\aleph_1$ te hebben. Ten eerste past de hele verzameling niet
-in een lijst. Ten tweede is ieder deel ervan dat ook niet in een lijst
-past, even groot
-als de hele verzameling. Een deel dat wel in een lijst past, is eindig
-of heeft grootte~$\aleph_0$. De hele verzameling heeft niet zelf
-grootte $\aleph_0$. Dit staat in de formule $\fn{Aleph_1}(X) \ident
-\lnot\fn{Count}(X) \land \lforall[Y][((Y \subseteq X \land
-\lnot\fn{Count}(Y)) \lif \cardeq{X}{Y})]$. Daarna komt grootte
+zetten is. De verzameling $X$ heeft grootte $\aleph_1$ precies als twee dingen gelden. Al haar deelverzamelingen zijn eindig of hebben grootte~$\aleph_0$. En zelf heeft zij niet grootte~$\aleph_0$. Dit staat in de formule $\fn{Aleph_1}(X) \ident \lforall[Y][(Y \subseteq X \lif (\lnot\fn{Inf}(Y) \lor \fn{Aleph}_0(Y)))] \land \lnot \fn{Aleph}_0(X)$. Daarna komt grootte
 $\aleph_2$; die wordt op dezelfde manier beschreven, enzovoort.
 
 Eén grootte krijgt een eigen naam: de grootte van het continuüm. Dat

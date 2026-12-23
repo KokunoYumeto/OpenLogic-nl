@@ -1,0 +1,241 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: modalities-ccs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{com}{mod}
+
+\olsection{Modaliteiten en volledige consistente verzamelingen}
+
+\begin{explain}
+We gaan bij een normale modale logica~$\Sigma$ een
+model~$\mModel{M^\Sigma}$ maken met als werelden de volledige
+$\Sigma$-consistente verzamelingen~$\Delta$. Daarvoor moeten we ook een
+toegankelijkheidsrelatie~$R^\Sigma$ tussen die ``werelden'' definiëren. We
+willen de toegankelijkheidsrelatie (en de valuatie $V^\Sigma$) zo definiëren
+dat $\mSat{M^\Sigma}{!A}[\Delta]$ geldt precies als $!A \in \Delta$. Hoe
+pakken we dat aan?
+
+Ligt de toegankelijkheidsrelatie eenmaal vast, dan volgt uit de definitie van
+waarheid in een wereld dat
+\iftag{prvBox}{$\mSat{M^\Sigma}{\Box!A}[\Delta]$ geldt precies als
+  $\mSat{M^\Sigma}{!A}[\Delta']$ voor alle $\Delta'$ met
+  $R^\Sigma\Delta\Delta'$}{$\mSat{M^\Sigma}{\Diamond!A}[\Delta]$ geldt
+  precies als $\mSat{M^\Sigma}{!A}[\Delta']$ voor minstens één $\Delta'$ met
+  $R^\Sigma\Delta\Delta'$}. Om te bewijzen dat
+$\mSat{M^\Sigma}{!A}[\Delta]$ geldt precies als $!A \in \Delta$, moet dat in
+het bijzonder kloppen voor !!{formula}s die met een modale operator beginnen:
+\iftag{prvBox}{$\mSat{M^\Sigma}{\Box!A}[\Delta]$ precies als $\Box !A
+  \in \Delta$}{$\mSat{M^\Sigma}{\Diamond!A}[\Delta]$ precies als $\Diamond !A
+  \in \Delta$}. Leggen we die eis naast de definitie van waarheid in een
+wereld voor \iftag{prvBox}{$\Box !A$}{$\Diamond !A$}, dan krijgen we:
+\[
+\iftag{prvBox}{
+  \Box!A \in \Delta \text{ precies als } !A \in \Delta' \text{
+    voor alle $\Delta'$ met } R^\Sigma\Delta\Delta'}{
+  \Diamond!A \in \Delta \text{ precies als } !A \in \Delta' \text{ voor minstens één } \Delta' \text{ met } R^\Sigma\Delta\Delta'}
+\]
+\iftag{prvBox}{Kijk eerst van links naar rechts. Dan staat er: als $\Box !A
+  \in \Delta$, dan $!A \in \Delta'$, voor elke $!A$ en elke $\Delta'$ met
+  $R^\Sigma\Delta\Delta'$. Spreken we af dat $R^\Sigma\Delta\Delta'$ geldt
+  precies als $!A \in \Delta'$ voor alle $\Box!A \in \Delta$, dan klopt
+  dat. De voorwaarde rechts van ``precies als'' kunnen we korter schrijven:
+  $\Setabs{!A}{\Box!A \in \Delta} \subseteq \Delta'$.}{Kijk eerst van rechts
+  naar links. Dan staat er: als $!A \in \Delta'$, dan $\Diamond!A \in
+  \Delta$, voor elke $!A$ en elke $\Delta'$ met
+  $R^\Sigma\Delta\Delta'$. Spreken we af dat $R^\Sigma\Delta\Delta'$ geldt zodra
+  $\Diamond!A \in \Delta$ voor alle $!A \in \Delta'$, dan klopt
+  dat. De voorwaarde rechts van ``precies als'' kunnen we korter schrijven:
+  $\Setabs{\Diamond!A}{!A \in \Delta'} \subseteq \Delta$.}
+
+De vraag is dus: zorgt deze definitie van $R^\Sigma$ er echt voor dat
+\iftag{prvBox}{$\Box !A \in \Delta$ geldt precies als
+  $\mSat{M^\Sigma}{\Box !A}[\Delta]$? \iftag{prvDiamond}{En zorgt ze er ook
+    voor dat }{}}{}\iftag{prvDiamond}{$\Diamond !A \in \Delta$ geldt precies
+  als $\mSat{M^\Sigma}{\Diamond !A}[\Delta]$?}{} Dat laten we zien met de
+volgende resultaten.
+\end{explain}
+
+\begin{defn}
+  Is $\Gamma$ een verzameling !!{formula}s, dan schrijven we
+  \begin{align*}
+    \Box\Gamma & = \Setabs{\Box !B}{!B \in \Gamma}\\
+    \Diamond\Gamma & = \Setabs{\Diamond !B}{!B \in \Gamma}\\
+    \intertext{en}
+    \Box^{-1}\Gamma & = \Setabs{!B}{\Box !B \in \Gamma}\\
+    \Diamond^{-1}\Gamma & = \Setabs{!B}{\Diamond !B \in \Gamma}\\
+  \end{align*}
+\end{defn}
+
+Met andere woorden: $\Box\Gamma$ is $\Gamma$ met een $\Box$ voor elke
+!!{formula} in~$\Gamma$. En voor $\Box^{-1}\Gamma$ neem je alle !!{formula}s
+van~$\Gamma$ die met een $\Box$ beginnen, en haal je die $\Box$ vooraan
+weg. Op zichzelf is deze definitie niet zo belangrijk, maar ze maakt de
+notatie een stuk eenvoudiger.
+
+Er geldt trouwens $\Box\Box^{-1}\Gamma \subseteq \Gamma$, want
+\[
+\Box\Box^{-1}\Gamma = \Setabs{\Box!B}{\Box!B \in \Gamma}
+\]
+Dat zijn dus gewoon alle !!{formula}s van~$\Gamma$ die met~$\Box$ beginnen.
+
+\begin{lem}\ollabel{lem:box1}
+  Als $\Gamma \Proves[\Sigma] !A$, dan $\Box\Gamma \Proves[\Sigma] \Box
+  !A$.
+\end{lem}
+
+\begin{proof}
+  Als $\Gamma \Proves[\Sigma] !A$, dan zijn er $!B_1$, \dots, $!B_k
+  \in \Gamma$ waarvoor $\Sigma \Proves !B_1 \lif (!B_2 \lif \cdots
+  (!B_n \lif !A)\cdots)$. Omdat $\Sigma$ normaal is, geldt volgens regel
+  \RK{} dat $\Sigma \Proves \Box!B_1 \lif (\Box!B_2 \lif \cdots (\Box!B_n
+  \lif \Box!A)\cdots)$, en natuurlijk geldt $\Box!B_1$, \dots, $\Box!B_k \in
+  \Box\Gamma$. Volgens de definitie geldt dus $\Box\Gamma \Proves[\Sigma]
+  \Box !A$.
+\end{proof}
+
+\begin{lem}\ollabel{lem:box2}
+  Als $\Box^{-1} \Gamma \Proves[\Sigma] !A$, dan $\Gamma
+  \Proves[\Sigma] \Box!A$.
+\end{lem}
+
+\begin{proof}
+  Stel dat $\Box^{-1}\Gamma \Proves[\Sigma] !A$. Volgens
+  \olref{lem:box1} geldt dan $\Box\Box^{-1}\Gamma \Proves \Box!A$. Maar
+  $\Box\Box^{-1}\Gamma \subseteq \Gamma$, dus volgens monotoniciteit geldt
+  ook $\Gamma \Proves[\Sigma] \Box!A$.
+\end{proof}
+
+\iftag{prvBox}{
+
+\begin{prop}\ollabel{prop:box}
+  Neem een volledige $\Sigma$-consistente verzameling $\Gamma$. Dan geldt
+  $\Box !A \in \Gamma$ precies als $!A \in \Delta$ voor elke volledige
+  $\Sigma$-consistente verzameling $\Delta$ met $\Box^{-1} \Gamma \subseteq
+  \Delta$.
+\end{prop}
+
+\begin{proof}
+  Neem een volledige $\Sigma$-consistente verzameling $\Gamma$. Van links
+  naar rechts is het makkelijk. Stel dat $\Box !A \in \Gamma$ en dat
+  $\Box^{-1}\Gamma \subseteq \Delta$. Omdat $\Box!A \in \Gamma$, geldt $!A
+  \in \Box^{-1}\Gamma \subseteq \Delta$, dus $!A \in \Delta$.
+
+  Van rechts naar links bewijzen we de contrapositie. Stel dat $\Box!A \notin
+  \Gamma$. Omdat $\Gamma$ een volledige $\Sigma$-consistente verzameling is,
+  is $\Gamma$ deductief gesloten, en dus geldt $\Gamma \Proves/[\Sigma] \Box
+  !A$. Volgens \olref{lem:box2} geldt dan $\Box^{-1}\Gamma \Proves/[\Sigma]
+  !A$. Volgens
+  \olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-b}
+  is $\Box^{-1}\Gamma \cup \{ \lnot!A \}$ dus $\Sigma$-consistent. Volgens
+  het lemma van Lindenbaum is er een volledige $\Sigma$-consistente
+  verzameling~$\Delta$ met $\Box^{-1}\Gamma \cup \{ \lnot!A \} \subseteq
+  \Delta$. Omdat die consistent is, geldt $!A \notin \Delta$.
+\end{proof}
+}{
+
+\begin{prop}\ollabel{prop:diamond}
+  Neem een volledige $\Sigma$-consistente verzameling $\Gamma$. Dan geldt
+  $\Diamond !A \in \Gamma$ precies als $!A \in \Delta$ voor een of andere
+  volledige $\Sigma$-consistente verzameling $\Delta$ met $\Diamond\Delta
+  \subseteq \Gamma$.
+\end{prop}
+
+\begin{proof}
+  Neem een volledige $\Sigma$-consistente verzameling $\Gamma$. Van rechts
+  naar links is het makkelijk. Neem een volledige $\Sigma$-consistente
+  verzameling $\Delta$ met $\Diamond\Delta \subseteq \Gamma$ en $!A \in
+  \Delta$. Dan geldt $\Diamond!A \in \Diamond\Delta \subseteq \Gamma$, dus
+  $\Diamond!A \in \Gamma$.
+
+  Nu van links naar rechts. Neem aan dat $\Diamond !A \in \Gamma$. We moeten
+  laten zien dat er een volledige $\Sigma$-consistente verzameling $\Delta$
+  is met $!A \in \Delta$ en $\Diamond\Delta \subseteq \Gamma$. Omdat
+  $\Diamond !A \in \Gamma$ en $\Gamma$ $\Sigma$-consistent is, geldt
+  $\Box\lnot !A \notin \Gamma$. En omdat $\Gamma$ een volledige
+  $\Sigma$-consistente verzameling is, is $\Gamma$ deductief gesloten, dus
+  $\Gamma \Proves/[\Sigma] \Box\lnot !A$. Volgens \olref{lem:box2} geldt dan
+  $\Box^{-1}\Gamma \Proves/[\Sigma] \lnot !A$. Volgens
+  \olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-b}
+  is $\Box^{-1}\Gamma \cup \{ !A \}$ dus $\Sigma$-consistent. Volgens het
+  lemma van Lindenbaum is er een volledige $\Sigma$-consistente
+  verzameling~$\Delta$ met $\Box^{-1}\Gamma \cup \{ !A \} \subseteq
+  \Delta$. Dan geldt natuurlijk $!A \in \Delta$. Nu moeten we nog nagaan dat
+  $\Diamond\Delta \subseteq \Gamma$. Stel dat het niet zo is. Dan is er een
+  $!B \in \Delta$ met $\Diamond !B \notin \Gamma$. Omdat $\Gamma$ een
+  volledige $\Sigma$-consistente verzameling is, geldt dan $\Box\lnot !B \in
+  \Gamma$. Maar dan geldt ook $\lnot !B \in \Box^{-1}\Gamma \subseteq
+  \Delta$, en dan zou $\Delta$ inconsistent zijn.
+\end{proof}
+}
+
+\begin{lem}\ollabel{lem:box-iff-diamond}
+  Neem twee volledige $\Sigma$-consistente verzamelingen $\Gamma$ en
+  $\Delta$. Dan geldt $\Box^{-1}\Gamma \subseteq \Delta$ precies als
+  $\Diamond\Delta \subseteq \Gamma$.
+\end{lem}
+
+\begin{proof}
+  Van links naar rechts. Neem aan dat $\Box^{-1}\Gamma \subseteq \Delta$, en
+  stel dat $\Diamond!A \in \Diamond\Delta$ (dus $!A \in \Delta$). We willen
+  laten zien dat $\Diamond!A \in \Gamma$. Daarvoor is het genoeg om te laten
+  zien dat $\Box\lnot!A \notin \Gamma$, want $\Gamma$ is volledig, en dan
+  geldt dus $\lnot\Box\lnot !A \in \Gamma$. Stel nu dat $\Box\lnot!A \in
+  \Gamma$. Volgens onze aanname geldt dan $\lnot!A \in \Delta$, en dat kan
+  niet: $\Delta$ is consistent, en $!A \in \Delta$. Dus $\Box\lnot!A \notin
+  \Gamma$, en dat moesten we laten zien.
+
+  Van rechts naar links. Neem aan dat $\Diamond\Delta \subseteq \Gamma$. We
+  bewijzen de contrapositie: we nemen aan dat $!A \notin \Delta$, en laten
+  zien dat $\Box!A \notin \Gamma$. Als $!A \notin \Delta$, dan geldt $\lnot!A
+  \in \Delta$, want $\Delta$ is volledig. Volgens onze aanname geldt dan
+  $\Diamond\lnot!A \in \Gamma$. Maar in een normale modale logica is
+  $\Diamond\lnot!A$ equivalent met $\lnot\Box !A$. Zit die laatste formule in
+  $\Gamma$, dan geldt $\Box!A \notin\Gamma$, want $\Gamma$ is consistent. Dat
+  moesten we laten zien.
+\end{proof}
+
+\iftag{prvBox}{
+  \iftag{prvDiamond}{
+
+\begin{prop}\ollabel{prop:diamond}
+  Neem een volledige $\Sigma$-consistente verzameling $\Gamma$. Dan geldt
+  $\Diamond !A \in \Gamma$ precies als $!A \in \Delta$ voor een of andere
+  volledige $\Sigma$-consistente verzameling $\Delta$ met $\Diamond\Delta
+  \subseteq \Gamma$.
+\end{prop}
+
+\begin{proof}
+Neem een volledige $\Sigma$-consistente verzameling $\Gamma$. Volgens \Dual{}
+geldt $\Diamond!A \in \Gamma$ precies als $\lnot\Box\lnot !A \in \Gamma$, want
+$\Gamma$ is deductief gesloten. Volgens
+\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lnot} geldt
+$\lnot\Box\lnot !A \in \Gamma$ precies als $\Box\lnot !A \notin \Gamma$, want
+$\Gamma$ is een volledige $\Sigma$-consistente verzameling. Volgens
+\olref{prop:box} geldt $\Box\lnot !A \notin \Gamma$ precies als $\lnot!A
+\notin \Delta$ voor een of andere volledige $\Sigma$-consistente verzameling
+$\Delta$ met $\Box^{-1}\Gamma \subseteq \Delta$. Kijk nu naar zo'n~$\Delta$.
+Volgens \olref{lem:box-iff-diamond} geldt $\Box^{-1}\Gamma \subseteq \Delta$
+precies als $\Diamond\Delta \subseteq \Gamma$. En volgens
+\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lnot} geldt $\lnot !A
+\notin \Delta$ precies als $!A \in \Delta$. Dus geldt $\Diamond!A \in \Gamma$
+precies als $!A \in \Delta$ voor een of andere volledige $\Sigma$-consistente
+verzameling $\Delta$ met $\Diamond\Delta \subseteq \Gamma$.
+\end{proof}
+
+}{}}{}
+
+\begin{prob}
+  Neem een volledige $\Sigma$-consistente verzameling $\Gamma$. Laat zien dat
+  \iftag{prvBox}{$\Diamond !A \in \Gamma$ geldt precies als er een volledige
+    $\Sigma$-consistente verzameling $\Delta$ is met $\Box^{-1}\Gamma
+    \subseteq \Delta$ en $!A \in \Delta$.}{$\Box !A \in \Gamma$ geldt precies
+    als $!A \in \Delta$ voor elke volledige $\Sigma$-consistente verzameling
+    $\Delta$ met $\Box^{-1} \Gamma \subseteq \Delta$.} \emph{Doe dat zonder
+    \olref[nml][com][mod]{lem:box-iff-diamond} te gebruiken}.
+\end{prob}
+
+\end{document}

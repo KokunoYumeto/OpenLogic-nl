@@ -1,0 +1,57 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl-gewoon]{nml}{prf}{snd}
+
+\olsection{Correctheid: wat je afleidt, klopt ook}
+
+!!^a{derivation}{}ssysteem heet correct als alles wat je ermee kunt
+!!{derive} geldig is. Bij modale systemen mogen we in !!{derivation}s niet
+alleen \Ax{K} gebruiken, maar ook invullingen van bepaalde !!{formula}s
+$!A_1$, \dots,~$!A_n$. Dan willen we dat elke !!{derivable}s formule waar is
+in elk model waarin $!A_1$, \dots, $!A_n$ waar zijn.
+
+\begin{thm}[Correctheidsstelling]\ollabel{thm:soundness}
+  Stel dat elke invulling van $!A_1$ geldig is in de klasse van modellen
+  $\mClass{C}_1$, en zo verder tot en met $!A_n$, waarvan elke invulling geldig is in
+  de klasse van modellen $\mClass{C}_n$. Als dan
+  $\Log{K}!A_1\dots !A_n \Proves !B$, dan is $!B$ geldig in de klasse van
+  modellen $\mClass{C}_1 \cap \dots \cap \mClass{C}_n$.
+\end{thm}
+
+\begin{proof}
+  Met inductie naar de lengte van bewijzen. Om het kort te houden, schrijven
+  we $\mClass{C} = \mClass{C}_1 \cap \dots \cap \mClass{C}_n$.
+  \begin{enumerate}
+  \item Het begin van de inductie. Heeft $!B$ een bewijs van lengte~$1$, dan
+    is $!B$ een tautologische invulling, een invulling
+    van~\Ax{K}\iftag{prvDiamond}{ of van~\Dual{},}{} of een invulling van
+    een van $!A_1$, \dots,~$!A_n$. In het eerste geval is $!B$ geldig in
+    $\mClass{C}$, want volgens \olref[syn][tau]{prop:valid-taut} zijn
+    tautologische invullingen geldig in \emph{elke} klasse van modellen. In
+    het tweede geval gaat het net zo, maar nu met
+    \olref[syn][sch]{prop:Kvalid}\iftag{prvDiamond}{ en
+      \olref[syn][sch]{prop:Dual-valid}}{}. In het derde geval is $!B$
+    geldig in een $\mClass{C}_i$. En omdat $\mClass{C} \subseteq
+    \mClass{C}_i$, is $!B$ volgens \olref[syn][val]{prop:subset-class} dan
+    ook geldig in $\mClass{C}$.
+  \item De inductiestap. Stel dat $!B$ een bewijs heeft van lengte
+    $k>1$. Is $!B$ een tautologische invulling of een invulling van een van
+    $!A_1$, \dots, $!A_n$, dan gaat het net als in het begin van de
+    inductie. Stel dus dat we $!B$ met \MP{} hebben gekregen uit de eerdere
+    !!{formula}s $!C \lif !B$ en $!C$. Dan hebben $!C \lif !B$ en $!C$
+    bewijzen van lengte $<k$, en volgens de inductiehypothese zijn ze
+    geldig in~$\mClass{C}$. Volgens \olref[syn][sch]{prop:soundMP} is $!B$
+    dan ook geldig in $\mClass{C}$. Stel ten slotte dat we $!B$ met \Nec{}
+    hebben gekregen uit $!C$ (dus $!B = \Box!C$). Volgens de
+    inductiehypothese is $!C$ geldig in $\mClass{C}$, en volgens
+    \olref[syn][val]{prop:Nec-rule} is~$!B$ dat dan ook.
+  \end{enumerate}
+\end{proof}
+
+\end{document}
