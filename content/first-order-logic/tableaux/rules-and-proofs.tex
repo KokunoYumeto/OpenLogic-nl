@@ -13,7 +13,8 @@
 \olsection{Regels en \printtoken{p}{tableau}}
 
 !!^a{tableau} zet systematisch op een rij op welke manieren !!a{sentence}
-waar of onwaar kan zijn in !!a{structure}. De bouwstenen van een tableau
+waar of onwaar kan zijn in
+\iftag{FOL}{!!a{structure}}{!!a{valuation}}. De bouwstenen van een tableau
 zijn !!{signed formula}s: !!{sentence}s met een teken voor waar of onwaar
 ervoor, $\True$ of~$\False$. Die !!{formula}s staan in een boom die naar
 beneden groeit.
@@ -26,8 +27,7 @@ beneden groeit.
   \]
 \end{defn}
 We kunnen $\sFmla{\True}{!A}$ lezen als ``$!A$ zou waar kunnen zijn''
-en $\sFmla{\False}{!A}$ als ``$!A$ zou onwaar kunnen zijn'' (in een of
-andere !!{structure}).
+en $\sFmla{\False}{!A}$ als ``$!A$ zou onwaar kunnen zijn'' (in een of andere \iftag{FOL}{!!{structure}}{!!{valuation}}).
 
 Elke !!{signed formula} in de boom is een \emph{aanname} (die staan
 helemaal bovenaan in de boom), of ze is met een van de afleidingsregels
@@ -40,19 +40,20 @@ niet direct boven te staan: elke !!{signed formula} op de tak mag, van de
 wortel tot de plaats waar je de regel toepast, en vaak moet je er ook echt
 een van verder terug nemen.
 
-Een tak is \emph{gesloten} als er zowel $\sFmla{\True}{!A}$ als
-$\sFmla{\False}{!A}$ op staat, en !!a{tableau} is gesloten als elke tak
+Een tak is \emph{gesloten} als er zowel $\sFmla{\True}{!A}$ als $\sFmla{\False}{!A}$ op
+staat\iftag{prvTrue}{, of $\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{, of
+$\sFmla{\True}{\lfalse}$}{}, en !!a{tableau} is gesloten als elke tak
 gesloten is. Zie een tak maar als één manier waarop alle formules erop
-samen zouden kunnen kloppen. Omdat $\sFmla{\True}{!A}$ en
-$\sFmla{\False}{!A}$ niet samen kunnen kloppen, valt de mogelijkheid die
+samen zouden kunnen kloppen. Omdat $\sFmla{\True}{!A}$ en $\sFmla{\False}{!A}$ niet samen kunnen
+kloppen\iftag{prvFalse}{, en $\lfalse$ niet waar kan zijn}{}\iftag{prvTrue}{, en
+$\ltrue$ niet onwaar}{}, valt de mogelijkheid die
 een gesloten tak beschrijft dus af. En bij een gesloten !!{tableau} vallen
 ze allemaal af: het kan dan niet dat alle aannamen van de vorm
 $\sFmla{\True}{!A}$ waar zijn en tegelijk alle aannamen van de
 vorm~$\sFmla{\False}{!A}$ onwaar.
 
-Een gesloten !!{tableau} \emph{voor $!A$} is een gesloten !!{tableau} met
-$\sFmla{\False}{!A}$ als wortel. Bestaat er zo'n gesloten !!{tableau}, dan
-zijn alle manieren waarop $!A$ onwaar zou kunnen zijn uitgesloten. En dan
-moet $!A$ dus waar zijn in elke !!{structure}.
+Een gesloten !!{tableau} \emph{voor $!A$} is een gesloten !!{tableau} met $\sFmla{\False}{!A}$ als enige aanname. Bestaat er zo'n gesloten !!{tableau}, dan
+zijn alle manieren waarop $!A$ onwaar zou kunnen zijn uitgesloten. En dan moet $!A$ dus waar zijn in elke
+\iftag{FOL}{!!{structure}}{!!{valuation}}.
 
 \end{document}

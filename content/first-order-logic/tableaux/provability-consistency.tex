@@ -23,14 +23,19 @@ bewijs van de volledigheidsstelling.
 
 \begin{proof}
 Er zijn eindige verzamelingen $\Gamma_0 = \{!B_1, \dots, !B_n\}$ en
-$\Gamma_1 =\{!C_1, \dots, !C_n\} \subseteq \Gamma$ waarvoor
+$\Gamma_1
+  =\{!C_1, \dots, !C_m\} \subseteq \Gamma$ waarvoor
   \begin{align*}
     \{\sFmla{\False}{!A}, &
     \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} \\
     \{\sFmla{\True}{!A}, &
     \sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_m}\}
   \end{align*}
-  gesloten !!{tableau}s hebben. Met de regel \Cut{} op $!A$ kunnen we die
+  gesloten !!{tableau}s hebben. \iftag{FOL}{Net als in het bewijs van
+  \olref[ptn]{prop:transitivity} mogen we ervan uitgaan dat geen enkel
+  !!{constant} dat in een ervan als eigenvariabele wordt gebruikt, in de
+  aannamen van het andere voorkomt.}{} Met de regel \Cut{} op $!A$ kunnen we
+  die
   samenvoegen tot één gesloten !!{tableau}, en dat laat zien dat $\Gamma_0
   \cup \Gamma_1$ inconsistent is. Omdat $\Gamma_0 \subseteq \Gamma$ en
   $\Gamma_1 \subseteq \Gamma$, is ook $\Gamma_0 \cup \Gamma_1 \subseteq
@@ -57,21 +62,14 @@ Met de regel $\TRule{\True}{\lnot}$ kunnen we daar een gesloten
 \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}.
 \]
 
-En dan van rechts naar links. Is er een gesloten !!{tableau} voor die
-laatste verzameling, dan maken we daar een gesloten !!{tableau} voor de
-eerste van. We halen elke formule weg die ontstaan is door
-\TRule{\True}{\lnot} toe te passen op de eerste
-aanname~$\sFmla{\True}{\lnot !A}$, en die aanname zelf ook, en we zetten de
-aanname $\sFmla{\False}{!A}$ erbij. Waarom is het nieuwe !!{tableau} dan
-gesloten? Was een tak eerst gesloten omdat de conclusie van \TRule{\True}{\lnot},
-toegepast op $\sFmla{\True}{\lnot !A}$, erop stond, dat wil zeggen
-$\sFmla{\False}{!A}$, dan is de bijbehorende tak in het nieuwe
-!!{tableau} ook gesloten. En was een tak in het oude tableau gesloten
-omdat de aanname $\sFmla{\True}{\lnot !A}$ erop stond en ook
-$\sFmla{\False}{\lnot !A}$, dan kunnen we er een gesloten tak van maken
-door $\TRule{\False}{\lnot}$ toe te passen op $\sFmla{\False}{\lnot !A}$.
-Dat geeft $\sFmla{\True}{!A}$, en daarmee gaat de tak dicht, want
-$\sFmla{\False}{!A}$ hebben we als aanname toegevoegd.
+En dan van rechts naar links. Stel dat er een gesloten !!{tableau} is voor die laatste verzameling. We
+beginnen met de aannamen van de eerste, en passen de regel \Cut{} toe
+op~$\lnot !A$. Op de tak met $\sFmla{\True}{\lnot !A}$ hebben we alle aannamen
+van het gesloten !!{tableau}. Daar zetten we dus alles onder wat er in dat
+!!{tableau} onder de aannamen staat, en dan sluit elke tak. Op de tak met
+$\sFmla{\False}{\lnot !A}$ passen we $\TRule{\False}{\lnot}$ toe, en dat geeft
+$\sFmla{\True}{!A}$. Ook die tak is gesloten, want $\sFmla{\False}{!A}$ is een
+van de aannamen.
 \end{proof}
 
 \begin{prob}
@@ -92,10 +90,10 @@ inconsistent is.
   \]
   een gesloten tableau heeft. We vervangen de aanname \sFmla{\False}{!A}
   door \sFmla{\True}{\lnot !A}, en zetten na de aannamen de conclusie van
-  \TRule{\True}{\lnot}, toegepast op \sFmla{\False}{!A}. Elke
+  \TRule{\True}{\lnot}, toegepast op \sFmla{\True}{\lnot !A}. Elke
   !!{sentence} in het !!{tableau} waar in het oude !!{tableau} een
   verwijzing naar rij~$1$ bij hoorde, krijgt nu een verwijzing naar
-  rij~$n+1$. Was het oude !!{tableau} gesloten, dan is het nieuwe dat dus
+  rij~$n+2$. Was het oude !!{tableau} gesloten, dan is het nieuwe dat dus
   ook. Het laat zien dat $\Gamma$ inconsistent is, want alle aannamen
   zitten in~$\Gamma$.
 \end{proof}
@@ -121,30 +119,22 @@ inconsistent is.
   passen we de regel \Cut{} toe. Dat levert twee takken op. De ene begint
   met $\sFmla{\True}{!A}$, de andere met $\sFmla{\False}{!A}$.  
   
-  Aan de linkerkant zetten we het deel van het eerste !!{tableau} dat
-  onder de aannamen staat. Elke regel is hier nog steeds correct
+  \iftag{FOL}{Net als in het bewijs van \olref[ptn]{prop:transitivity} mogen
+  we ervan uitgaan dat geen enkel !!{constant} dat in een van de twee gegeven
+  !!{tableau}s als eigenvariabele wordt gebruikt, in de aannamen van het
+  andere voorkomt.}{}
+  Aan de linkerkant zetten we het deel van het eerste !!{tableau} dat onder
+  de aannamen staat. Elke regel is hier nog steeds correct
   toegepast, want alle aannamen van het eerste !!{tableau} zijn er, ook
   $\sFmla{\True}{!A}$. Dus sluit elke tak onder $\sFmla{\True}{!A}$. 
   
-  Aan de rechterkant zetten we het deel van het tweede !!{tableau} dat
-  onder de aannamen staat, maar zonder wat er is ontstaan door
-  $\TRule{\True}{\lnot}$ op $\sFmla{\True}{\lnot !A}$ toe te passen. De
-  conclusie van $\TRule{\True}{\lnot}$ op $\sFmla{\True}{\lnot !A}$ is
-  $\sFmla{\False}{!A}$, en die hebben we toch, want dat is de conclusie
-  van de regel \Cut{} aan de rechterkant van het samengestelde
-  !!{tableau}.
-  Als een tak in het tweede tableau gesloten was omdat de aanname
-  $\sFmla{\True}{\lnot !A}$ erop stond (die in het samengestelde
-  !!{tableau} geen aanname meer is) en ook $\sFmla{\False}{\lnot !A}$, dan
-  kunnen we $\TRule{\False}{\lnot}$ toepassen op $\sFmla{\False}{\lnot
-  !A}$, en dat geeft $\sFmla{\True}{!A}$. Dan sluit de bijbehorende tak in
-  het samengestelde !!{tableau} ook, want daar staat de rechterconclusie
-  van de regel \Cut{} op, $\sFmla{\False}{!A}$. En als een tak in het
-  tweede !!{tableau} om een andere reden sloot, dan sluit de bijbehorende
-  tak in het samengestelde !!{tableau} ook, want alle !!{signed formula}s
-  behalve $\sFmla{\True}{\lnot !A}$ die in het oude, tweede !!{tableau} op
-  de tak stonden, staan ook op de bijbehorende tak in het samengestelde
-  !!{tableau}.
-  \end{proof}
 
+Aan de rechterkant passen we de regel \Cut{} nog een keer toe, nu
+  op~$\lnot !A$. Op de tak met $\sFmla{\True}{\lnot !A}$ hebben we alle
+  aannamen van het tweede !!{tableau}. Daar zetten we dus het deel van dat
+  !!{tableau} onder dat onder de aannamen staat, en dan sluit elke tak. Op de
+  tak met $\sFmla{\False}{\lnot !A}$ passen we $\TRule{\False}{\lnot}$ toe, en
+  dat geeft $\sFmla{\True}{!A}$. Die tak is gesloten, want
+  ook~$\sFmla{\False}{!A}$ staat erop.
+  \end{proof}
 \end{document}
