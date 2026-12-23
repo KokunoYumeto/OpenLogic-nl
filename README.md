@@ -4,7 +4,7 @@ Een vrij leerboek over logica en over wat computers wel en niet kunnen uitrekene
 
 Het hele boek staat erin: alle definities, stellingen, bewijzen, voorbeelden en opgaven, met dezelfde formules. De vaktermen leer je onderweg: eerst lees je waar het over gaat, dan hoe het heet.
 
-**[Download het boek als PDF](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl-gewoon.pdf)** (1.209 bladzijden)
+**[Download het boek als PDF](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl-gewoon.pdf)** (1.174 bladzijden)
 
 ## Studieboeken
 
