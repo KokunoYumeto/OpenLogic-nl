@@ -9,46 +9,33 @@
 \olfileid[nl-gewoon]{lam}{syn}{trm}
 \olsection{Lambda-termen: de uitdrukkingen waarmee we werken}
 
-Een lambda-term bouw je stap voor stap op. Daarvoor hebben we oneindig
-veel variabelen $\Obj{v_0}$, $\Obj{v_1}$, \dots, het symbool~``$\lambd$''
-en haakjes. Met $x$, $y$, $z$, \dots{} duiden we variabelen aan. Met
-$M$, $N$, $P$, \dots{} duiden we hele termen aan.
+De termen van de lambda-calculus bouwen we stap voor stap op, uit een oneindige voorraad variabelen
+$\Obj{v_0}$, $\Obj{v_1}$, \dots, het symbool~``$\lambd$'', en haakjes. Met $x$, $y$, $z$, \dots{} duiden we
+variabelen aan, en met $M$, $N$, $P$, \dots{} termen.
 
 \begin{defn}[Termen] \ollabel{defn:term}
-De \emph{termen} van de lambda-calculus zijn precies de uitdrukkingen die je
-met bouwregels kunt maken. Gebruik daarvoor de volgende regels:
+De verzameling \emph{termen} van de lambda-calculus definiëren we inductief:
 \begin{enumerate}
-  \item \ollabel{defn:term-var} Elke variabele $x$ is zelf een term $x$.
-  \item \ollabel{defn:term-abs} Neem een variabele $x$ en een term $M$.
-    Dan is $(\lambd[x][M])$ ook een term.
-  \item \ollabel{defn:term-app} Neem twee termen $M$ en $N$. Dan is ook
-    $(MN)$ een term.
+  \item \ollabel{defn:term-var} Als $x$ een variabele is, dan is $x$ een term.
+  \item \ollabel{defn:term-abs} Als $x$ een variabele is en $M$ een term, dan is $(\lambd[x][M])$ een term.
+  \item \ollabel{defn:term-app} Als $M$ en $N$ allebei termen zijn, dan is $(MN)$ een term.
 \end{enumerate}
 \end{defn}
 
-Met regel \olref{defn:term-abs} maak je een term
-$(\lambd[x][M])$. Dit heet een \emph{lambda-abstractie}: je bindt de
-variabele $x$ als invoerplaats in $\lambd[x]$. Die invoerplaats heet de
-\emph{!!{parameter}}. Met regel \olref{defn:term-app} maak je een term
-$(MN)$. Dit heet een \emph{applicatie}: je geeft de eerste term de
-tweede term als invoer.
+Een term $(\lambd[x][M])$ die je met \olref{defn:term-abs} maakt, noemen we het resultaat van een
+\emph{abstractie}, en de $x$ in $\lambd[x]$ heet de \emph{!!{parameter}}. Een term $(MN)$ die je met
+\olref{defn:term-app} maakt, is het resultaat van een \emph{applicatie}.
 
-Volgens deze definitie zet je overal haakjes. Dat levert al snel veel
-haakjes op. Kijk bijvoorbeeld naar de term
-$(\lambd[x][((\lambd[x][x])(\lambd[x][(xx)]))])$. Later spreken we af
-welke haakjes we mogen weglaten. De officiële definitie heeft wel een
-voordeel: met \olref{defn:term} kun je stap voor stap terugvinden hoe je
-een term maakt. Neem nogmaals de term
-$(\lambd[x][((\lambd[x][x])(\lambd[x][(xx)]))])$. De laatste bouwstap
-is een abstractie; de !!{parameter} is~$x$. Vóór die laatste stap stond
-de term $((\lambd[x][x])(\lambd[x][(xx)]))$. Dat is een applicatie van
-twee termen. Voor elk van die twee termen gebruik je op zijn beurt een
-abstractie. Zo kun je steeds verder teruggaan.
+De termen die we zo krijgen, staan vol haakjes. Dat wordt al gauw onhandig: kijk maar naar de term
+$(\lambd[x][((\lambd[x][x])(\lambd[x][(xx)]))])$. We zullen afspreken wanneer je haakjes mag weglaten. Maar met
+de officiële definitie zie je wel makkelijk hoe een term volgens \olref{defn:term} is opgebouwd. Zo moet de
+laatste stap bij het maken van de term $(\lambd[x][((\lambd[x][x])(\lambd[x][(xx)]))])$ een abstractie zijn, met
+$x$ als !!{parameter}. Die abstractie begint bij de term $((\lambd[x][x])(\lambd[x][(xx)]))$, en dat is een
+applicatie van twee termen. Die twee termen zijn elk weer het resultaat van een abstractie, enzovoort.
 
 \begin{prob}
-Beschrijf stap voor stap hoe je
-$(\lambd[g][((\lambd[x][(g (x x))])
-  (\lambd[x][(g (x x))]))])$ met de bouwregels maakt.
+Beschrijf hoe $(\lambd[g][((\lambd[x][(g (x x))])
+  (\lambd[x][(g (x x))]))])$ is opgebouwd.
 \end{prob}
 
 \end{document}

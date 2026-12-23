@@ -8,82 +8,60 @@
 
 \olfileid[nl-gewoon]{fol}{mat}{exr}
 
-\olsection{Relaties met formules beschrijven in \article{structure}
+\olsection{Relaties uitdrukken in \article{structure}
   \printtoken{s}{structure}}
 
 \begin{explain}
-Met !!{formula}s kun je eigenschappen en relaties in
-!!a{structure}~$\Struct M$ beschrijven. Daarbij gebruik je alleen de
-basistekens van de taal~$\Lang L$ van~$\Struct M$. Concreet werkt dat
-zo. Het !!{domain} van $\Struct M$ is een verzameling objecten. De
-!!{constant}s, !!{function}s en !!{predicate}s krijgen in~$\Struct M$
-een betekenis: het zijn bepaalde objecten in~$\Domain M$, functies
-op~$\Domain M$ en relaties op~$\Domain M$. Stel bijvoorbeeld dat
-$\Obj A^2_0$ in $\Lang L$ staat. Dan koppelt $\Struct M$ dit teken aan
-de relatie~$R = \Assign{{\Obj A^2_0}}{M}$. De formule
-$\Atom{\Obj A^2_0}{\Obj v_1, \Obj v_2}$ \emph{drukt precies die
-relatie uit}. Dat betekent het volgende. Stel dat een bedeling~$s$
-de variabele $\Obj v_1$ koppelt aan $a \in \Domain{M}$ en $\Obj v_2$
-aan $b \in \Domain M$. Dan geldt
+Een van de belangrijkste dingen die je met !!{formula}s kunt doen, is eigenschappen en relaties in !!a{structure}~$\Struct M$ uitdrukken
+in de grondbegrippen van de taal~$\Lang L$ van~$\Struct M$. Daarmee bedoelen we het volgende. Het !!{domain} van $\Struct M$ is een
+verzameling objecten. De !!{constant}s, !!{function}s en !!{predicate}s zijn in~$\Struct M$ geïnterpreteerd als objecten in~$\Domain M$,
+functies op~$\Domain M$ en relaties op~$\Domain M$. Zit bijvoorbeeld $\Obj A^2_0$ in $\Lang L$, dan geeft $\Struct M$ daaraan een
+relatie~$R = \Assign{{\Obj A^2_0}}{M}$. En dan \emph{drukt} de formule $\Atom{\Obj A^2_0}{\Obj v_1, \Obj v_2}$ precies die relatie
+\emph{uit}, in deze zin: geeft een toekenning~$s$ aan $\Obj v_1$ het object $a \in \Domain{M}$ en aan $\Obj v_2$ het object
+$b \in \Domain M$, dan geldt
 \[
 Rab \text{\quad precies als\quad} \Sat{M}{\Atom{\Obj A^2_0}{\Obj v_1, \Obj v_2}}[s].
 \]
-De bedeling is hier echt nodig. We kunnen niet gewoon zeggen ``$Rab$
-precies als $\Sat{M}{\Atom{\Obj A^2_0}{a, b}}$''. De dingen
-$a$ en $b$ zijn namelijk geen tekens van onze taal. Het zijn
-!!{element}s van~$\Domain{M}$.
+Let op dat we hier niet zonder toekenningen kunnen. We kunnen niet gewoon zeggen ``$Rab$ precies als
+$\Sat{M}{\Atom{\Obj A^2_0}{a, b}}$'', want $a$ en $b$ zijn geen tekens van onze taal. Het zijn !!{element}s van~$\Domain{M}$.
 
-We hebben niet alleen atomaire !!{formula}s. Met logische connectieven
-en kwantoren kunnen we ze tot ingewikkeldere !!{formula}s combineren.
-Zo'n formule kan een relatie beschrijven die niet rechtstreeks
-in~$\Struct M$ is ingebouwd. We willen weten hoe dat werkt en precies
-welke relaties je in !!a{structure} kunt definiëren.
+We hebben niet alleen atomaire !!{formula}s, we kunnen ze ook combineren met de verbindingstekens en de kwantoren. Met zulke
+ingewikkelder !!{formula}s kun je ook andere relaties definiëren, die niet rechtstreeks in~$\Struct M$ zijn ingebouwd. We willen weten
+hoe dat gaat, en vooral welke relaties we in !!a{structure} kunnen definiëren.
 \end{explain}
 
 \begin{defn}
-Neem een !!{formula} $!A(\Obj v_1,\dots, \Obj v_n)$ van $\Lang L$
-waarin alleen $\Obj v_1$,\dots, $\Obj v_n$ vrij voorkomen. Neem ook
-!!a{structure}~$\Struct M$ voor~$\Lang L$. We zeggen dat
-$!A(\Obj v_1,\dots, \Obj v_n)$ de relatie~$R \subseteq
-\Domain M^n$ \emph{uitdrukt} precies als
+Neem !!a{formula} $!A(\Obj v_1,\dots, \Obj v_n)$ van $\Lang L$ waarin alleen $\Obj v_1$,\dots, $\Obj v_n$ vrij voorkomen, en
+!!a{structure}~$\Struct M$ voor~$\Lang L$. We zeggen dat $!A(\Obj v_1,\dots, \Obj v_n)$ \emph{de relatie}~$R \subseteq \Domain M^n$
+\emph{uitdrukt} precies als
 \[
 Ra_1\dots a_n \text{\quad precies als\quad} \Sat{M}{\Atom{!A}{\Obj
     v_1,\dots, \Obj v_n}}[s]
 \]
-voor iedere bedeling~$s$ waarvoor $s(\Obj v_i) = a_i$ ($i = 1,
-\dots, n$). De formule is dus precies waar bij de rijen objecten die in
-de relatie zitten.
+voor elke toekenning~$s$ met $s(\Obj v_i) = a_i$ ($i = 1, \dots, n$).
 \end{defn}
 
 \begin{ex}
-Kijk naar het standaardmodel van de rekenkunde~$\Struct N$. De
-!!{formula} $\Obj v_1 < \Obj v_2 \lor \eq[\Obj v_1][\Obj v_2]$
-drukt de relatie~$\le$ op~$\Nat$ uit. De !!{formula}
-$\eq[\Obj v_2][\Obj v_1']$ drukt de opvolgerrelatie uit. Dat is de
-relatie $R \subseteq \Nat^2$ waarvoor $Rnm$ geldt als $m$ de opvolger
-van~$n$ is. De formule $\eq[\Obj v_1][\Obj v_2']$ drukt juist de
-voorgangerrelatie uit. Ook kun je dezelfde relatie op meer dan één
-manier beschrijven. De !!{formula}s
+In het standaardmodel van de rekenkunde~$\Struct N$ drukt de !!{formula} $\Obj v_1 < \Obj v_2 \lor \eq[\Obj v_1][\Obj v_2]$ de
+relatie~$\le$ op~$\Nat$ uit. De !!{formula} $\eq[\Obj v_2][\Obj v_1']$ drukt de opvolgerrelatie uit, dus de relatie
+$R \subseteq \Nat^2$ waarbij $Rnm$ geldt als $m$ de opvolger van~$n$ is. De formule $\eq[\Obj v_1][\Obj v_2']$ drukt de
+voorgangerrelatie uit. En de !!{formula}s
 $\lexists[\Obj v_3][(\eq/[\Obj v_3][\Obj 0] \land
   \eq[\Obj v_2][(\Obj v_1 + \Obj v_3)])]$ en $\lexists[\Obj
   v_3][\eq[(\Obj v_1 + {\Obj v_3}')][\Obj v_2]]$ drukken allebei de relatie
-$\Obj <$ uit. Het predicaatsymbool~$<$ is daarom niet echt nodig in de
-taal van de rekenkunde: we kunnen het met andere tekens definiëren.
+$\Obj <$ uit. Het predicaatsymbool~$<$ is in de taal van de rekenkunde dus eigenlijk overbodig: je kunt het definiëren.
 \end{ex}
 
 \begin{explain}
-Dit idee werkt niet alleen in één bepaalde !!{structure}. Het is juist
-algemeen nuttig wanneer we met een taal één bedoeld model of meerdere
-bedoelde modellen beschrijven, dus wanneer we een theorie geven. Zo'n
-theorie gebruikt vaak maar een paar !!{predicate}s als basistekens. In
-het domein waarover de theorie gaat, spelen meestal nog veel andere
-relaties een rol. Kunnen we die andere relaties steeds beschrijven met
-de relaties achter de basis-!!{predicate}s? Dan zeggen we dat we ze in
-de taal kunnen \emph{definiëren}.
+Dit idee is niet alleen interessant bij bepaalde !!{structure}s, maar altijd als we met een taal een of meer bedoelde modellen
+beschrijven, dus als we met theorieën bezig zijn. In zo'n theorie zitten vaak maar een paar !!{predicate}s als basistekens, maar in het
+domein dat we ermee beschrijven, spelen vaak nog veel meer relaties een belangrijke rol. Kun je die andere relaties systematisch
+uitdrukken met de relaties die bij de basis-!!{predicate}s van de taal horen, dan zeggen we dat we ze in de taal kunnen
+\emph{definiëren}.
 \end{explain}
 
 \begin{prob}
-Zoek !!{formula}s in $\Lang L_A$ die de volgende relaties beschrijven:
+Zoek !!{formula}s in $\Lang L_A$ die de volgende relaties definiëren:
 \begin{enumerate}
 \item $n$ ligt tussen $i$ en $j$;
 \item $n$ deelt $m$ (dus $m$ is een veelvoud van $n$);
@@ -94,34 +72,27 @@ Zoek !!{formula}s in $\Lang L_A$ die de volgende relaties beschrijven:
 
 \begin{prob}
 Stel dat de formule $!A(\Obj v_1, \Obj v_2)$ de relatie $R \subseteq
-\Domain M^2$ in !!a{structure}~$\Struct M$ uitdrukt. Zoek formules voor
-de volgende relaties:
+\Domain M^2$ in !!a{structure}~$\Struct M$ uitdrukt. Zoek formules die de volgende relaties uitdrukken:
 \begin{enumerate}
-\item de inverse $R^{-1}$ van $R$, die elk geordend paar omdraait;
-\item de samenstelling $R \mid R$, waarbij je de relatie twee keer
-  achter elkaar volgt;
+\item de inverse $R^{-1}$ van $R$;
+\item het relatieve product $R \mid R$;
 \end{enumerate}
-Kun je ook $R^+$ uitdrukken? Dat is de transitieve afsluiting van~$R$:
-de kleinste transitieve relatie die de oorspronkelijke relatie bevat.
+Kun je ook een manier vinden om $R^+$ uit te drukken, de transitieve afsluiting van~$R$?
 \end{prob}
 
 \begin{prob}
-Neem een taal $\Lang{L}$ met alleen het tweeplaatsige predicaatsymbool
-$<$. Er zijn dus geen andere !!{constant}s, !!{function}s of
-!!{predicate}s---behalve natuurlijk~$\eq$. Neem de structuur
-$\Struct{N}$ waarvoor $\Domain{N} = \Nat$ en
-$\Assign{<}{N} = \Setabs{\tuple{n,m}}{n < m}$. Bewijs nu het volgende:
+Neem de taal $\Lang{L}$ met alleen het tweeplaatsige predicaatsymbool $<$ (dus zonder andere !!{constant}s, !!{function}s of
+!!{predicate}s, behalve natuurlijk~$\eq$). Neem de structuur $\Struct{N}$ met $\Domain{N} = \Nat$ en
+$\Assign{<}{N} = \Setabs{\tuple{n,m}}{n < m}$. Bewijs het volgende:
 \begin{enumerate}
 \item $\{ 0 \}$ is definieerbaar in $\Struct{N}$;
 \item $\{ 1 \}$ is definieerbaar in $\Struct{N}$;
 \item $\{ 2 \}$ is definieerbaar in $\Struct{N}$;
-\item voor iedere $n \in \Nat$ is de verzameling $\{ n \}$
-  definieerbaar in $\Struct{N}$;
-\item iedere eindige deelverzameling van $\Domain{N}$ is definieerbaar
+\item voor elke $n \in \Nat$ is de verzameling $\{ n \}$ definieerbaar in $\Struct{N}$;
+\item elke eindige deelverzameling van $\Domain{N}$ is definieerbaar
   in $\Struct{N}$;
-\item iedere co-eindige deelverzameling van $\Domain{N}$ is
-  definieerbaar in $\Struct{N}$. Hierbij is een $X \subseteq \Nat$
-  co-eindig precies als $\Nat \setminus X$ eindig is.
+\item elke co-eindige deelverzameling van $\Domain{N}$ is definieerbaar in $\Struct{N}$ (een $X \subseteq \Nat$ is co-eindig precies als
+  $\Nat \setminus X$ eindig is).
 \end{enumerate}
 \end{prob}
 

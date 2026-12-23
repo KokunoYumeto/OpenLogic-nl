@@ -8,85 +8,48 @@
 
 \olfileid[nl-gewoon]{inc}{inp}{prc}
 
-\olsection{\usetoken{S}{derivability} in $\Th{PA}$: wat de theorie over bewijzen kan afleiden}
+\olsection{De \usetoken{s}{derivability}{}svoorwaarden voor $\Th{PA}$}
 
-De Peano-rekenkunde, of $\Th{PA}$, krijg je door aan $\Th{Q}$
-inductieaxioma's voor alle !!{formula}s toe te voegen. Dat betekent dat
-je aan $\Th{Q}$ axioma's van deze vorm toevoegt:
+De Peano-rekenkunde, of $\Th{PA}$, is de theorie die je krijgt als je aan $\Th{Q}$ inductieaxioma's voor alle !!{formula}s toevoegt, dus
+axioma's van de vorm
 \[
 (!A(0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif \lforall[x][!A(x)]
 \]
-voor elke !!{formula}~$!A$. Links van de buitenste pijl staat dat de
-formule voor nul geldt en bij de stap van een getal naar zijn opvolger
-behouden blijft. Rechts staat dat de formule dan voor elk getal geldt.
-Het woord \emph{schema} is hier belangrijk.
-Het is één vast patroon dat voor elke formule een ander axioma oplevert.
-Er zijn dus oneindig veel van die axioma's, en $\Th{PA}$ is {\em niet}
-met eindig veel axioma's te geven. Toch kan een algoritme voor elke
-tekenreeks bepalen of zij een ingevuld geval van zo'n inductieaxioma is.
-Daarom is de verzameling axioma's van $\Th{PA}$ berekenbaar. $\Th{PA}$
-kan veel meer bewijzen dan~$\Th{Q}$. Met een gewone basisstap en
-inductiestap kun je er bijvoorbeeld gemakkelijk in bewijzen dat de
-volgorde bij optellen en vermenigvuldigen niet uitmaakt. Ook de meeste
-redeneringen over getallen en combinatoriek die maar eindig veel stappen
-en gegevens gebruiken, kunnen in~$\Th{PA}$ worden uitgevoerd.
+voor elke !!{formula}~$!A$. Let op: dit is eigenlijk een \emph{schema}, en dat wil zeggen: oneindig veel axioma's. (En het blijkt dat je $\Th{PA}$ {\em niet} met
+eindig veel axioma's kunt vastleggen.) Toch kun je van elke rij tekens nagaan of het een invulling van een inductieaxioma is, en dus is de verzameling axioma's
+van $\Th{PA}$ berekenbaar. $\Th{PA}$ is een veel steviger theorie dan~$\Th{Q}$. Zo kun je makkelijk bewijzen dat het bij optellen en vermenigvuldigen niet uitmaakt in
+welke volgorde je het doet, met gewone inductie. De meeste finitaire redeneringen uit de getaltheorie en de combinatoriek kun je zelfs in~$\Th{PA}$ uitvoeren.
 
-Van de axioma's van $\Th{PA}$ kan een algoritme bepalen of een gegeven
-tekenreeks ertoe behoort. Daardoor kan een algoritme ook controleren of
-$\Prf[\Th{PA}](x,y)$ geldt: of het eerste getal een afleiding codeert van
-de formule met het tweede getal als code. Deze berekenbare relatie legt
-!!{derivability} vast. Zij kan al in~$\Th{Q}$, en dus ook in~$\Th{PA}$,
-door een formule worden weergegeven. We noemen die formule
-$\OPrf[\Th{PA}](x,y)$. Laat $\OProv[\Th{PA}](y)$ de formule
-$\lexists[x][\Prf[\Th{PA}](x,y)]$ zijn. Deze formule zegt in gewone
-woorden: ``de formule met getalcode~$y$ is !!{derivable} uit de axioma's
-van $\Th{PA}$.'' Alleen de axioma's van $\Th{Q}$ zijn nu niet genoeg.
-De theorie moet sterk genoeg zijn om zelf enkele basisfeiten over deze
-!!{derivability}{}sformule af te leiden. We hebben precies de volgende
-feiten nodig:
+Omdat $\Th{PA}$ berekenbare axioma's heeft, is het !!{derivability}{}spredicaat $\Prf[\Th{PA}](x,y)$ berekenbaar, en wordt het dus in~$\Th{Q}$ gerepresenteerd (en in
+$\Th{PA}$ ook). De formule die dat doet, noemen we net als eerder $\OPrf[\Th{PA}](x,y)$. Laat $\OProv[\Th{PA}](y)$ de formule
+$\lexists[x][\Prf[\Th{PA}](x,y)]$ zijn, die je kunt lezen als: ``$y$ is !!{derivable} uit de axioma's van $\Th{PA}$''. Waarom hebben we net iets meer nodig dan de
+axioma's van $\Th{Q}$? Omdat onze theorie sterk genoeg moet zijn om een paar eenvoudige feiten over dit !!{derivability}{}spredicaat te !!{derive}. En wel deze:
 \begin{enumerate}
-\item[P1.] Als $\Th{PA} \Proves !A$, dan $\Th{PA} \Proves
-  \OProv[\Th{PA}](\gn{!A})$. Heeft de genoemde formule werkelijk een
-  afleiding in de theorie, dan kan de theorie dus zelf bewijzen dat er
-  een getalcode voor zo'n afleiding bestaat.
-\item[P2.] Voor alle !!{formula}s $!A$ en $!B$ geldt het volgende.
+\item[P1.] Als $\Th{PA} \Proves !A$, dan $\Th{PA} \Proves \OProv[\Th{PA}](\gn{!A})$.
+\item[P2.] Voor alle !!{formula}s $!A$ en $!B$ geldt
   \[
   \Th{PA} \Proves \OProv[\Th{PA}](\gn{!A \lif !B}) \lif
   (\OProv[\Th{PA}](\gn{!A}) \lif \OProv[\Th{PA}](\gn{!B})).
   \]
-  In woorden: een bewijsbare als--dan-formule met bewijsbare linkerkant
-  geeft een bewijsbare rechterkant.
-\item[P3.] Voor iedere !!{formula}~$!A$ geldt het volgende.
+\item[P3.] Voor elke !!{formula}~$!A$ geldt
   \[
   \Th{PA} \Proves \OProv[\Th{PA}](\gn{!A})
   \lif \OProv[\Th{PA}](\gn{\OProv[\Th{PA}](\gn{!A})}).
   \]
-  In woorden: de bewijsbaarheid van een formule is zelf weer bewijsbaar.
 \end{enumerate}
-Om deze drie eigenschappen echt te controleren, moet je de
-!!{formula} $\OProv[\Th{PA}](y)$ precies opbouwen. Daarna moet je met de
-axioma's van $\Th{PA}$ de nodige formele !!{derivation}s beschrijven.
-Voorwaarden (1) en~(2) zijn niet moeilijk. Vooral voorwaarde~(3) kost
-werk. (Bedenk maar eens welk werk daarvoor nodig is \dots) Al die
-details uitschrijven zou langdradig en weinig interessant zijn. We
-vragen je daarom hier aan te nemen dat $\Th{PA}$ de drie eigenschappen
-hierboven heeft. Een redelijke keuze van $\OProv[\Th{PA}](y)$ heeft ook
-de volgende eigenschap:
+Je kunt maar op één manier nagaan of deze drie eigenschappen gelden: de !!{formula} $\OProv[\Th{PA}](y)$ zorgvuldig opschrijven, en met de axioma's van $\Th{PA}$ de
+formele !!{derivation}s beschrijven waar het om gaat. Voorwaarden (1) en~(2) zijn makkelijk. Het is voorwaarde~(3) die echt werk kost. (Bedenk maar eens wat voor
+werk \dots) De details uitwerken zou lang duren en niet erg boeiend zijn, dus vragen we je hier om van ons aan te nemen dat $\Th{PA}$ de drie eigenschappen heeft. Een
+redelijke keuze van $\OProv[\Th{PA}](y)$ voldoet ook aan
 \begin{enumerate}
-\item[P4.] Als $\Th{PA} \Proves \OProv[\Th{PA}](\gn{!A})$, dan
-  $\Th{PA} \Proves !A$.
+\item[P4.] Als $\Th{PA} \Proves \OProv[\Th{PA}](\gn{!A})$, dan $\Th{PA} \Proves !A$.
 \end{enumerate}
-Dus als de theorie bewijst dat de genoemde formule bewijsbaar is, dan is
-er ook echt een bewijs van die formule in de theorie. Deze vierde
-eigenschap hebben we verder niet nodig.
+Maar dat feit hebben we niet nodig.
 
 \begin{digress}
-Terzijde: G\"odel was hier net zo lui als wij nu. Aan het eind van zijn
-artikel uit 1931 schetst hij het bewijs van de tweede
-onvolledigheidsstelling. Hij belooft de details in een later artikel te
-geven, maar is daar nooit aan toegekomen. Iedereen die de redenering
-begreep, geloofde dat de details konden worden uitgewerkt. Daarom hoefde
-hij ze niet meer zelf in te vullen.
+G\"odel was trouwens net zo lui als wij nu. Aan het eind van het artikel uit 1931 schetst hij het bewijs van de tweede onvolledigheidsstelling, en belooft hij de
+details in een later artikel. Dat is er nooit van gekomen. Iedereen die de redenering begreep, geloofde toch wel dat het zo kon, dus hoefde hij de details niet meer in
+te vullen.
 \end{digress}
 
 \end{document}

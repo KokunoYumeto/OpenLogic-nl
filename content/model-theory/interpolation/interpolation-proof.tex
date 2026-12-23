@@ -12,199 +12,122 @@
 
 \begin{thm}[De interpolatiestelling van Craig]
 \ollabel{thm:interpol} 
-Als $\Entails !A \lif !B$, is er !!a{sentence} $!C$ die als tussenstap
-werkt: $\Entails !A \lif !C$ en $\Entails !C \lif !B$. Bovendien komt
-elk !!{constant}, !!{function} en elk !!{predicate} (behalve $\eq$) dat
-in $!C$ staat zowel in $!A$ als in~$!B$ voor. De !!{sentence} $!C$
-heet een \emph{interpolant} van $!A$ en~$!B$.
+Als $\Entails !A \lif !B$, dan is er !!a{sentence} $!C$ waarvoor $\Entails !A \lif !C$ en $\Entails !C \lif !B$, en waarbij elk !!{constant},
+elk !!{function} en elk !!{predicate} (behalve $\eq$) in $!C$ ook in $!A$ én in~$!B$ voorkomt. De !!{sentence} $!C$ heet een
+\emph{interpolant} van $!A$ en~$!B$.
 \end{thm}
 
 \begin{proof}
-Neem voor $\Lang{L}_1$ de taal van $!A$ en voor $\Lang{L}_2$ de taal
-van $!B$. Hun gemeenschappelijke deel is $\Lang{L}_0 = \Lang{L}_1 \cap
-\Lang{L}_2$. Voor elke $i \in \{0, 1, 2 \}$ maken we $\Lang{L}'_i$
-uit $\Lang{L}_i$ door oneindig veel nieuwe !!{constant}s toe te voegen:
-$\Obj c_0, \Obj c_1, \Obj c_2, \dots$. 
+Noem de taal van $!A$ nu $\Lang{L}_1$, en die van $!B$ noemen we $\Lang{L}_2$. Neem $\Lang{L}_0 = \Lang{L}_1 \cap \Lang{L}_2$. En maak voor
+elke $i \in \{0, 1, 2 \}$ uit $\Lang{L}_i$ de taal $\Lang{L}'_i$, door er de oneindig vele nieuwe !!{constant}s
+$\Obj c_0, \Obj c_1, \Obj c_2, \dots$ aan toe te voegen.
 
-Als $!A$ niet waar te maken is, is $\lexists[x][\eq/[x][x]]$ een
-interpolant. Als $\lnot !B$ niet waar te maken is (zodat $!B$ geldig
-is), is $\lexists[x][\eq[x][x]]$ een interpolant. We hoeven dus alleen
-nog het geval te bekijken waarin zowel $!A$ als $\lnot !B$ waar te
-maken is.
+Als $!A$ onvervulbaar is, dan is $\lexists[x][\eq/[x][x]]$ een interpolant. Als $\lnot !B$ onvervulbaar is (en $!B$ dus geldig), dan is
+$\lexists[x][\eq[x][x]]$ een interpolant. We mogen dus ook aannemen dat $!A$ en $\lnot !B$ allebei vervulbaar zijn.
 
-We bewijzen de contrapositie van de interpolatiestelling. Neem daarom
-aan dat er geen interpolant voor $!A$ en $!B$ bestaat. Dat betekent
-precies dat $\{!A\}$ en $\{\lnot !B\}$ in $\Lang{L}_0$ onscheidbaar
-zijn.
+We bewijzen de contrapositie van de interpolatiestelling. Stel dus dat er geen interpolant voor $!A$ en $!B$ is. Met andere woorden: stel dat
+$\{!A\}$ en $\{\lnot !B\}$ onscheidbaar zijn in $\Lang{L}_0$.
 
-We maken het paar $(\{ !A \}, \{\lnot!B\})$ stap voor stap groter, tot
-we een maximaal onscheidbaar paar $(\Gamma^*, \Delta^*)$ krijgen. Zet
-$!A_0$, $!A_1$, $!A_2$, \dots in een lijst met alle !!{sentence}s van
-$\Lang{L}_1$, en zet $!B_0$, $!B_1$, $!B_2$, \dots in een tweede lijst
-met alle !!{sentence}s van~$\Lang{L}_2$. We bouwen twee rijen
-verzamelingen !!{sentence}s $(\Gamma_n, \Delta_n)$, voor $n \ge 0$.
-De verzamelingen worden bij elke stap alleen groter. Begin met
-$\Gamma_0 = \{ !A\}$ en $\Delta_0 = \{\lnot !B \}$. Zijn $(\Gamma_n,
-\Delta_n)$ al bepaald,
-dan maken we $\Gamma_{n+1}$ en $\Delta_{n+1}$ zo:
+Ons doel is om het paar $(\{ !A \}, \{\lnot!B\})$ uit te breiden tot een maximaal onscheidbaar paar $(\Gamma^*, \Delta^*)$. Neem een opsomming
+$!A_0$, $!A_1$, $!A_2$, \dots{} van de !!{sentence}s van $\Lang{L}_1$, en een opsomming $!B_0$, $!B_1$, $!B_2$, \dots{} van de !!{sentence}s
+van~$\Lang{L}_2$. We definiëren twee rijen verzamelingen !!{sentence}s $(\Gamma_n, \Delta_n)$, voor $n \ge 0$, die steeds groter worden. We
+beginnen met $\Gamma_0 = \{ !A\}$ en $\Delta_0 = \{\lnot !B \}$. Zijn $(\Gamma_n, \Delta_n)$ al gedefinieerd, dan definiëren we $\Gamma_{n+1}$ en
+$\Delta_{n+1}$ zo:
 \begin{enumerate}
-\item Kijk eerst of $\Gamma_n \cup \{!A_n \}$ en $\Delta_n$ in
-  $\Lang{L}'_0$ onscheidbaar blijven. Zo ja, dan voegen we $!A_n$ aan
-  $\Gamma_{n+1}$ toe. Stel bovendien dat $!A_n$ een existentiële
-  !!{formula} $\lexists[x][!S]$ is. Kies dan een nieuw !!{constant}
-  $c$ dat niet voorkomt in $\Gamma_n$, $\Delta_n$, $!A_n$ of $!B_n$,
-  en voeg de getuige $\Subst{!S}{c}{x}$ toe aan $\Gamma_{n+1}$.
-\item Kijk daarna of $\Gamma_{n+1}$ en $\Delta_n \cup \{!B_n \}$ in
-  $\Lang{L}'_0$ onscheidbaar blijven. Zo ja, dan voegen we $!B_n$ aan
-  $\Delta_{n+1}$ toe. Stel bovendien dat $!B_n$ een existentiële
-  !!{formula} $\lexists[x][!S]$ is. Kies dan een nieuw !!{constant}
-  $c$ dat niet voorkomt in $\Gamma_{n+1}$, $\Delta_n$, $!A_n$ of
-  $!B_n$, en voeg de getuige $\Subst{!S}{c}{x}$ toe aan
-  $\Delta_{n+1}$.
+\item Zijn $\Gamma_n \cup \{!A_n \}$ en $\Delta_n$ onscheidbaar in $\Lang{L}'_0$, doe dan $!A_n$ in $\Gamma_{n+1}$. En is $!A_n$ een existentiële
+  !!{formula} $\lexists[x][!S]$, neem dan een nieuw !!{constant} $c$ dat niet voorkomt in $\Gamma_n$, $\Delta_n$, $!A_n$ of $!B_n$, en doe ook
+  $\Subst{!S}{c}{x}$ in $\Gamma_{n+1}$.
+\item Zijn $\Gamma_{n+1}$ en $\Delta_n \cup \{!B_n \}$ onscheidbaar in $\Lang{L}'_0$, doe dan $!B_n$ in $\Delta_{n+1}$. En is $!B_n$ een existentiële
+  !!{formula} $\lexists[x][!S]$, neem dan een nieuw !!{constant} $c$ dat niet voorkomt in $\Gamma_{n+1}$, $\Delta_n$, $!A_n$ of $!B_n$, en doe ook
+  $\Subst{!S}{c}{x}$ in $\Delta_{n+1}$.
 \end{enumerate}
-Neem ten slotte de vereniging van alle stappen:
+Ten slotte definiëren we:
 \begin{align*}
   \Gamma^* & = \bigcup_{n\ge 0} \Gamma_n, & 
   \Delta^* & = \bigcup_{n\ge 0} \Delta_n.
 \end{align*}
-Met één inductiebewijs naar $n$ bewijzen we nu deze twee uitspraken
-tegelijk:
+Nu kunnen we deze twee beweringen bewijzen, allebei tegelijk met inductie naar $n$:
 \begin{enumerate}
 \item\ollabel{part-a} $\Gamma_n$ en $\Delta_n$ zijn onscheidbaar in
   $\Lang{L}'_0$;
 \item\ollabel{part-b} $\Gamma_{n+1}$ en $\Delta_n$ zijn onscheidbaar in
     $\Lang{L}'_0$.
 \end{enumerate}
-Het begin van het bewijs voor \olref{part-a} volgt uit
-\olref[sep]{lem:sep1}. Voor \olref{part-b} zijn er drie gevallen:
+Het begin van de inductie voor \olref{part-a} krijgen we van \olref[sep]{lem:sep1}. Bij \olref{part-b} moeten we drie gevallen onderscheiden:
 \begin{enumerate}
-\item Stel dat $\Gamma_0 \cup \{!A_0 \}$ en $\Delta_0$ scheidbaar zijn.
-  Dan is $\Gamma_1 = \Gamma_0$, zodat \olref{part-b} hier gewoon
-  \olref{part-a} is;
-\item Stel dat $\Gamma_1 = \Gamma_0 \cup\{ !A_0\}$. Dan zijn
-  $\Gamma_1$ en $\Delta_0$ door de manier waarop we ze hebben gebouwd
+\item Zijn $\Gamma_0 \cup \{!A_0 \}$ en $\Delta_0$ te scheiden, dan is $\Gamma_1 = \Gamma_0$, en dan is \olref{part-b} gewoon \olref{part-a};
+\item Is $\Gamma_1 = \Gamma_0 \cup\{ !A_0\}$, dan zijn $\Gamma_1$ en $\Delta_0$ onscheidbaar, want zo hebben we ze gemaakt.
+\item Dan blijft het geval over dat $!A_0$ existentieel is, dus dat
+  $\Gamma_1 = \Gamma_0 \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$. Zoals we ze hebben gemaakt, zijn $\Gamma_0 \cup \{ \lexists[x][!S]\}$ en
+  $\Delta_0$ onscheidbaar. Volgens \olref[sep]{lem:sep2} zijn dan ook $\Gamma_0 \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ en $\Delta_0$
   onscheidbaar.
-\item Er blijft nog één geval over. Dan is $!A_0$ existentieel en geldt
-  $\Gamma_1 = \Gamma_0 \cup \{ \lexists[x][!S], \Subst{!S}{c}{x}
-  \}$. De constructie zegt dat $\Gamma_0 \cup \{ \lexists[x][!S]\}$
-  en $\Delta_0$ onscheidbaar zijn. Volgens \olref[sep]{lem:sep2} blijven
-  ook $\Gamma_0 \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ en
-  $\Delta_0$ onscheidbaar.
 \end{enumerate}
-Daarmee hebben we het begin van de inductie voor \olref{part-a} en
-\olref{part-b}. Nu doen we de inductiestap. Kijk eerst naar
-\olref{part-a}. Als $\Delta_{n+1} = \Delta_n \cup \{ !B_n \}$, zijn
-$\Gamma_{n+1}$ en $\Delta_{n+1}$ door de constructie onscheidbaar. Dat
-blijft zo wanneer $!B_n$ existentieel is, dankzij
-\olref[sep]{lem:sep2}. Als $\Delta_{n+1} = \Delta_n$ (omdat
-$\Gamma_{n+1}$ en $\Delta_n \cup \{!B_n\}$ scheidbaar zijn), gebruiken
-we de inductieaanname voor \olref{part-b}. Kijk nu naar de inductiestap
-voor \olref{part-b}. Als $\Gamma_{n+2} = \Gamma_{n+1} \cup
-\{!A_{n+1} \}$, zijn $\Gamma_{n+2}$ en $\Delta_{n+1}$ door de
-constructie onscheidbaar. Ook hier dekt \olref[sep]{lem:sep2} het geval
-waarin $!A_{n+1}$ existentieel is. Als $\Gamma_{n+2} = \Gamma_{n+1}$,
-gebruiken we het inductiegeval voor \olref{part-a} dat we net hebben
-bewezen. Daarmee zijn \olref{part-a} en \olref{part-b} bewezen. 
+Daarmee is het begin van de inductie voor \olref{part-a} en \olref{part-b} klaar. Nu de inductiestap, eerst die van \olref{part-a}. Is
+$\Delta_{n+1} = \Delta_n \cup \{ !B_n \}$, dan zijn $\Gamma_{n+1}$ en $\Delta_{n+1}$ onscheidbaar, want zo hebben we ze gemaakt (ook als $!B_n$
+existentieel is, volgens \olref[sep]{lem:sep2}). Is $\Delta_{n+1} = \Delta_n$ (omdat $\Gamma_{n+1}$ en $\Delta_n \cup \{!B_n\}$ te scheiden
+zijn), dan gebruiken we de inductiehypothese voor \olref{part-b}. Dan de inductiestap van \olref{part-b}. Is
+$\Gamma_{n+2} = \Gamma_{n+1} \cup \{!A_{n+1} \}$, dan zijn $\Gamma_{n+2}$ en $\Delta_{n+1}$ onscheidbaar, want zo hebben we ze gemaakt (ook als
+$!A_{n+1}$ existentieel is, volgens \olref[sep]{lem:sep2}). En is $\Gamma_{n+2} = \Gamma_{n+1}$, dan gebruiken we de inductiestap van
+\olref{part-a} die we net hebben bewezen. Daarmee is de inductie voor \olref{part-a} en \olref{part-b} rond. 
 
-Dus zijn $\Gamma^*$ en $\Delta^*$ onscheidbaar. Anders zouden eindig
-veel zinnen volgens de compactheid al genoeg zijn om ze te scheiden.
-Die zinnen zitten vanaf een bepaalde $n \ge 0$ allemaal in
-$\Gamma_n$ en $\Delta_n$. Dat zou in strijd zijn met
-\olref{part-a}. In het bijzonder zijn $\Gamma^*$ en $\Delta^*$
-consistent. Was de eerste verzameling inconsistent, dan zou
-$\lexists[x][\eq/[x][x]]$ de twee verzamelingen scheiden. Was de tweede
-inconsistent, dan zou $\lforall[x][\eq[x][x]]$ dat doen.
+Dus zijn $\Gamma^*$ en $\Delta^*$ onscheidbaar. Want zo niet, dan zouden volgens de compactheidsstelling $\Gamma_n$ en $\Delta_n$ al te scheiden
+zijn voor een of andere $n \ge 0$, en dat is in tegenspraak met \olref{part-a}. En dan zijn $\Gamma^*$ en $\Delta^*$ ook consistent, want
+was de eerste of de tweede inconsistent, dan werden ze gescheiden door $\lexists[x][\eq/[x][x]]$ of door $\lforall[x][\eq[x][x]]$.
 
-We laten nu zien dat $\Gamma^*$ maximaal consistent is in
-$\Lang{L}'_1$ en dat hetzelfde geldt voor $\Delta^*$ in
-$\Lang{L}'_2$. Maximaal consistent betekent hier dat de verzameling
-voor elke zin een kant kiest. Stel voor de eerste verzameling dat
-$!A_n \notin \Gamma^*$ en $\lnot !A_n \notin \Gamma^*$, voor een
-$n \ge 0$.
-Uit $!A_n \notin \Gamma^*$ volgt dat $\Gamma_n \cup \{!A_n \}$
-scheidbaar is van $\Delta_n$. Er is dus een $!C \in \Lang{L}'_0$
-waarvoor deze twee gevolgtrekkingen gelden:
+Nu laten we zien dat $\Gamma^*$ maximaal consistent is in $\Lang{L}'_1$ (dat wil zeggen dat ze voor elke zin een kant kiest), en $\Delta^*$ net
+zo in $\Lang{L}'_2$. Eerst $\Gamma^*$. Stel dat $!A_n \notin \Gamma^*$ en $\lnot !A_n \notin \Gamma^*$, voor een of andere $n \ge 0$. Als
+$!A_n \notin \Gamma^*$, dan is $\Gamma_n \cup \{!A_n \}$ te scheiden van $\Delta_n$, en dus is er een $!C \in \Lang{L}'_0$ waarvoor allebei deze
+dingen gelden:
 \begin{align*}
   \Gamma^* & \Entails !A_n \lif !C, & 
   \Delta^* & \Entails \lnot !C.
 \end{align*}
-Op dezelfde manier levert $\lnot !A_n \notin \Gamma^*$ een
-$!C' \in \Lang{L}'_0$ op waarvoor deze twee gevolgtrekkingen gelden:
+Net zo is er, als $\lnot !A_n \notin \Gamma^*$, een $!C' \in \Lang{L}'_0$ waarvoor allebei deze dingen gelden:
 \begin{align*}
   \Gamma^* & \Entails \lnot !A_n \lif !C', & 
   \Delta^* & \Entails \lnot !C'.
 \end{align*}
-Uit de propositielogica volgt nu $\Gamma^* \Entails !C \lor !C'$ en
-$\Delta^* \Entails \lnot (!C \lor !C')$. De zin $!C \lor !C'$ zou
-$\Gamma^*$ en $\Delta^*$ dus scheiden. Zo'n zin kan niet bestaan. Met
-hetzelfde argument blijkt dat $\Delta^*$ maximaal is. 
+Met propositielogica krijgen we dan $\Gamma^* \Entails !C \lor !C'$ en $\Delta^* \Entails \lnot (!C \lor !C')$, dus scheidt $!C \lor !C'$ de
+verzamelingen $\Gamma^*$ en $\Delta^*$. Met net zo'n redenering krijg je dat $\Delta^*$ maximaal is. 
 
-We moeten ook laten zien dat $\Gamma^* \cap \Delta^*$ maximaal
-consistent is in $\Lang{L}'_0$. De doorsnede is consistent, want beide
-verzamelingen zijn consistent. Neem voor de maximaliteit een
-$!S \in \Lang{L}'_0$. De verzameling $\Gamma^*$ is maximaal in
-$\Lang{L'_1} \supseteq \Lang{L'_0}$ en $\Delta^*$ is maximaal in
-$\Lang{L'_2} \supseteq \Lang{L'_0}$. Daarom geldt $!S \in \Gamma^*$
-of $\lnot !S \in \Gamma^*$, en geldt $!S \in \Delta^*$ of
-$\lnot !S \in \Delta^*$. Als $!S \in \Gamma^*$ en
-$\lnot !S \in \Delta^*$, zou $!S$ de verzamelingen $\Gamma^*$ en
-$\Delta^*$ scheiden. Als $\lnot !S \in \Gamma^*$ en $!S \in
-\Delta^*$, zouden $\Gamma^*$ en $\Delta^*$ door $\lnot !S$ worden
-gescheiden. Dus geldt $!S \in \Gamma^* \cap \Delta^*$ of
-$\lnot !S \in \Gamma^* \cap \Delta^*$. Daarmee is
-$\Gamma^* \cap \Delta^*$ maximaal. 
+Ten slotte laten we zien dat $\Gamma^* \cap \Delta^*$ maximaal consistent is in $\Lang{L}'_0$. Consistent is ze natuurlijk, want ze is de doorsnede
+van consistente verzamelingen. Neem, om te laten zien dat ze maximaal is, een $!S \in \Lang{L}'_0$. Nu is $\Gamma^*$ maximaal in
+$\Lang{L'_1} \supseteq \Lang{L'_0}$, en net zo is $\Delta^*$ maximaal in $\Lang{L'_2} \supseteq \Lang{L'_0}$. Dus is $!S \in \Gamma^*$ of
+$\lnot !S \in \Gamma^*$, en ook is $!S \in \Delta^*$ of $\lnot !S \in \Delta^*$. Als $!S \in \Gamma^*$ en $\lnot !S \in \Delta^*$, dan zou $!S$ de
+verzamelingen $\Gamma^*$ en $\Delta^*$ scheiden. En als $\lnot !S \in \Gamma^*$ en $!S \in \Delta^*$, dan werden $\Gamma^*$ en $\Delta^*$ gescheiden
+door $\lnot !S$. Dus is $!S \in \Gamma^* \cap \Delta^*$ of $\lnot !S \in \Gamma^* \cap \Delta^*$, en dus is $\Gamma^* \cap \Delta^*$ maximaal. 
 
-Omdat $\Gamma^*$ maximaal consistent is, geeft de constructie uit het
-volledigheidsbewijs een model $\Struct{M}'_1$. Het !!{domain}
-$\Domain{M'_1}$ bestaat precies uit de elementen $\Assign{c}{M'_1}$ die
-de !!{constant}s interpreteren, net als in het bewijs van de
-volledigheidsstelling (\olref[fol][com][cth]{thm:completeness}). Op
-dezelfde manier heeft $\Delta^*$ een model $\Struct{M}'_2$. Het
-!!{domain} $\Domain{M'_2}$ daarvan bestaat uit de interpretaties
-$\Assign{c}{M'_2}$ van de !!{constant}s.
+Omdat $\Gamma^*$ maximaal consistent is, heeft ze een model $\Struct{M}'_1$ waarvan het !!{domain} $\Domain{M'_1}$ precies uit de elementen
+$\Assign{c}{M'_1}$ bestaat, dus uit de interpretaties van de !!{constant}s, net als in het bewijs van de volledigheidsstelling
+(\olref[fol][com][cth]{thm:completeness}). Net zo heeft $\Delta^*$ een model $\Struct{M}'_2$ waarvan het !!{domain} $\Domain{M'_2}$ uit de
+interpretaties $\Assign{c}{M'_2}$ van de !!{constant}s bestaat.
 
-Laat $\Struct{M_1}$ uit $\Struct{M'_1}$ ontstaan door de interpretaties weg
-te laten van de !!{constant}s, !!{function}s en !!{predicate}s in
-$\Lang{L'_1} \setminus \Lang{L'_0}$. Maak $\Struct{M_2}$ op dezelfde
-manier. Definieer vervolgens $h \colon M_1 \to M_2$ door
-$h(\Assign{c}{M'_1}) = \Assign{c}{M'_2}$. Dit is een isomorfisme in
-$\Lang{L}'_0$. De reden is dat $\Gamma^* \cap \Delta^*$, zoals we net
-hebben bewezen, maximaal consistent is in $\Lang{L}'_0$. Elke
-$\Lang{L}'_0$-!!{sentence} staat daardoor in zowel $\Gamma^*$ als
-$\Delta^*$, of in geen van beide. Voor een predicaat zien we dat
-rechtstreeks in de keten
-$\Assign{c}{M'_1} \in \Assign{P}{M'_1}$ precies als
-$\Atom{P}{c} \in \Gamma^*$, precies als
-$\Atom{P}{c} \in \Delta^*$, precies als
-$\Assign{c}{M'_2} \in \Assign{P}{M'_2}$. De andere voorwaarden voor
-een isomorfisme bewijzen we op dezelfde manier.
+Maak van $\Struct{M'_1}$ de structuur $\Struct{M_1}$ door de interpretaties weg te laten van de !!{constant}s, !!{function}s en !!{predicate}s in
+$\Lang{L'_1} \setminus \Lang{L'_0}$, en maak $\Struct{M_2}$ net zo. Dan is de afbeelding $h \colon M_1 \to M_2$ met
+$h(\Assign{c}{M'_1}) = \Assign{c}{M'_2}$ een isomorfisme in $\Lang{L}'_0$, want $\Gamma^* \cap \Delta^*$ is maximaal consistent in $\Lang{L}'_0$,
+zoals we net zagen. Elke $\Lang{L}'_0$-!!{sentence} zit dan namelijk in $\Gamma^*$ en in $\Delta^*$, of in geen van beide. Dus geldt
+$\Assign{c}{M'_1} \in \Assign{P}{M'_1}$ precies als $\Atom{P}{c} \in \Gamma^*$, precies als $\Atom{P}{c} \in \Delta^*$, precies als
+$\Assign{c}{M'_2} \in \Assign{P}{M'_2}$. Dat ook aan de andere voorwaarden voor een isomorfisme is voldaan, laat je op dezelfde manier zien.
 
-Nu voegen we de twee kanten samen tot één model $\Struct{M}$ voor de
-!!{language} $\Lang{L_1} \cup \Lang{L_2}$:
+Nu definiëren we één model $\Struct{M}$ voor de !!{language} $\Lang{L_1} \cup \Lang{L_2}$, en wel zo:
 \begin{enumerate}
-\item Voor het !!{domain} $\Domain{M}$ nemen we $\Domain{M_2}$, dus de
+\item Het !!{domain} $\Domain{M}$ is gewoon $\Domain{M_2}$, dus de
   verzameling van alle elementen $\Assign{c}{M'_2}$; 
-\item Staat !!a{predicate}~$P$ in $\Lang{L_2} \setminus
-  \Lang{L_1}$, dan nemen we $\Assign{P}{M} = \Assign{P}{M'_2}$;
-\item Staat een predicaat $P$ in $\Lang{L}_1\setminus \Lang{L}_2$,
-  dan nemen we $\Assign{P}{M} = h(\Assign{P}{M'_2})$. Dat betekent:
-  $\tuple{\Assign{c_1}{M'_2}, \dots, \Assign{c_n}{M'_2}} \in
+\item Zit !!a{predicate}~$P$ in $\Lang{L_2} \setminus
+  \Lang{L_1}$, dan is $\Assign{P}{M} = \Assign{P}{M'_2}$;
+\item Zit een predicaat $P$ in $\Lang{L}_1\setminus \Lang{L}_2$, dan is
+  $\Assign{P}{M} = h(\Assign{P}{M'_2})$, dus er geldt $\tuple{\Assign{c_1}{M'_2}, \dots, \Assign{c_n}{M'_2}} \in
   \Assign{P}{M}$ precies als
   $\tuple{\Assign{c_1}{M'_1}, \dots, \Assign{c_n}{M'_1}} \in
   \Assign{P}{M'_1}$.
-\item Staat !!a{predicate} $P$ in $\Lang{L}_0$, dan geldt
-  $\Assign{P}{M} = \Assign{P}{M'_2} = h(\Assign{P}{M'_1})$. 
-\item Met de !!{function}s van $\Lang{L}_1 \cup \Lang{L}_2$, ook de
-  !!{constant}s, doen we hetzelfde.
+\item Zit !!a{predicate} $P$ in $\Lang{L}_0$, dan is $\Assign{P}{M} = \Assign{P}{M'_2} = h(\Assign{P}{M'_1})$. 
+\item Bij de !!{function}s van $\Lang{L}_1 \cup \Lang{L}_2$, en ook bij de !!{constant}s, gaat het net zo.
 \end{enumerate}
 
-Ten slotte bewijzen we met inductie naar !!{formula}s dat $\Struct{M}$
-overeenkomt met $\Struct{M'_1}$ op alle !!{formula}s van
-$\Lang{L'_1}$, en met $\Struct{M'_2}$ op alle !!{formula}s van
-$\Lang{L'_2}$. In het bijzonder geldt $\Struct{M} \Entails
-\Gamma^* \cup \Delta^*$. Daaruit volgen $\Struct{M} \Entails !A$ en
-$\Struct{M} \Entails \lnot!B$, en dus $\not\Entails !A \lif !B$.
-Daarmee is de interpolatiestelling van Craig bewezen.
+Ten slotte laat je met inductie naar !!{formula}s zien dat $\Struct{M}$ het over alle !!{formula}s van $\Lang{L'_1}$ eens is met $\Struct{M'_1}$, en
+over alle !!{formula}s van $\Lang{L'_2}$ met $\Struct{M'_2}$. Dus geldt $\Struct{M} \Entails \Gamma^* \cup \Delta^*$, en dan ook
+$\Struct{M} \Entails !A$ en $\Struct{M} \Entails \lnot!B$. Dus $\not\Entails !A \lif !B$. En daarmee is de interpolatiestelling van Craig
+bewezen.
 \end{proof}
 
 \end{document}

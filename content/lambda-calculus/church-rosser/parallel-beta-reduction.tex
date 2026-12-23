@@ -14,7 +14,7 @@ We voeren nu \emph{parallelle $\beta$-reductie} in, en
 bewijzen dat die de Church--Rosser-eigenschap heeft.
 
 \begin{defn}[parallelle $\beta$-reductie, $\bredpar$] \ollabel{defn:bredpar}
-  Parallelle reductie ($\bredpar$) van termen is als volgt inductief gedefinieerd:
+  Parallelle reductie ($\bredpar$) van termen definiëren we inductief:
   \begin{enumerate}
     \item \ollabel{defn:bredpar1} $x \bredpar x$.
     \item \ollabel{defn:bredpar2} Als $N \xrightarrow{\beta} N'$, dan $\lambd[x][N] \bredpar
@@ -27,19 +27,19 @@ bewijzen dat die de Church--Rosser-eigenschap heeft.
 \end{defn}
 
 Met parallelle $\beta$-reductie kunnen we in één stap zoveel redexen in een term herschrijven als we
-willen. Er is wel een verschil met $\beta$-reductie. We kunnen alleen redexen herschrijven die al in
+willen. Er is wel een verschil met $\beta$-reductie: we kunnen alleen redexen herschrijven die al in
 de term stonden, en geen redexen die pas door deze parallelle stap ontstaan. Neem bijvoorbeeld de
 term $(\lambd[f][fx])(\lambd[y][y])$. Met één parallelle stap kun je die alleen reduceren tot
 zichzelf of tot $(\lambd[y][y])x$, en niet meteen verder tot~$x$. Met gewone $\beta$-reductie kom je
-wel bij~$x$. Maar de redex die je daarvoor nodig hebt, is er pas na één parallelle stap. Met een
-tweede parallelle stap kom je dus wel bij~$x$.
+wel bij~$x$, maar de redex die je daarvoor nodig hebt, is er pas na één parallelle stap. Zet je een
+tweede parallelle stap, dan kom je dus wel bij~$x$.
 
 \begin{thm}\ollabel{thm:refl}
   $M \bredpar M$.
 \end{thm}
 
 \begin{proof}
-  Oefening.
+  Opgave.
 \end{proof}
 
 \begin{prob}
@@ -47,8 +47,8 @@ tweede parallelle stap kom je dus wel bij~$x$.
 \end{prob}
 
 \begin{defn}[volledige $\beta$-ontwikkeling]\ollabel{defn:bcd}
-  De \emph{volledige $\beta$-ontwikkeling}~$\bcd{M}$ van $M$ is als volgt
-  inductief gedefinieerd:
+  De \emph{volledige $\beta$-ontwikkeling}~$\bcd{M}$ van $M$ definiëren we
+  inductief:
   \begin{align}
     \bcd{x} &= x \ollabel{defn:bcd1} \\
     \bcd{(\lambd[x][N])} &= \lambd[x][\bcd{N}] \ollabel{defn:bcd2}\\
@@ -60,24 +60,24 @@ tweede parallelle stap kom je dus wel bij~$x$.
 
 De volledige $\beta$-ontwikkeling van een term is, zoals de naam al zegt, een
 ``volledige parallelle reductie''. Bij een parallelle $\beta$-reductie mogen we een redex ook laten
-staan. Bij de volledige ontwikkeling mag dat niet: we moeten ze allemaal herschrijven. Daarom is de
+staan, maar bij de volledige ontwikkeling niet: daar moeten we ze allemaal herschrijven. Daarom is de
 volledige ontwikkeling van $(\lambd[f][fx])(\lambd[y][y])$ de term $(\lambd[y][y])x$, en niet de
 term zelf.
 
 \begin{editorial}
-  Er is een probleem met deze definitie. We hebben nog niet uitgelegd hoe je functies op
+  Er is een probleem met deze definitie: we hebben nog niet uitgelegd hoe je functies op
   ($\lambd$-)termen recursief definieert. Dat moet nog gebeuren.
 \end{editorial}
 
 \begin{lem}\ollabel{lem:comp}
-  Als $M \bredpar M'$ en $R \bredpar R'$, dan $\Subst{M}{R}{y}
+  In $M$ en in de term die je erin invult, mag je tegelijk reduceren: als $M \bredpar M'$ en $R \bredpar R'$, dan $\Subst{M}{R}{y}
   \bredpar \Subst{M'}{R'}{y}$.
 \end{lem}
 
 \begin{proof}
-  Met inductie over de !!{derivation} van $M \bredpar M'$.
+  Met inductie naar de !!{derivation} van $M \bredpar M'$.
   \begin{enumerate}
-    \item De laatste stap is \olref{defn:bredpar1}: oefening.
+    \item De laatste stap is \olref{defn:bredpar1}: opgave.
     \item De laatste stap is \olref{defn:bredpar2}. Dan is $M$ gelijk aan
       $\lambd[x][N]$ en $M'$ aan $\lambd[x][N']$,
       met $N \bredpar N'$. We willen bewijzen dat
@@ -85,7 +85,7 @@ term zelf.
       \Subst{(\lambd[x][N'])}{R'}{y}$, dus dat
       $\lambd[x][\Subst{N}{R}{y}] \bredpar \lambd[x][\Subst{N'}{R}{y}]$. Dat volgt meteen uit
       \olref{defn:bredpar2} en de inductiehypothese.
-    \item De laatste stap is \olref{defn:bredpar3}: oefening.
+    \item De laatste stap is \olref{defn:bredpar3}: opgave.
     \item De laatste stap is \olref{defn:bredpar4}. Dan is $M$ gelijk aan
       $(\lambd[x][N])Q$ en $M'$ aan $\Subst{N'}{Q'}{x}$. We willen
       bewijzen dat $\Subst{((\lambd[x][N])Q)}{R}{y} \bredpar
@@ -101,12 +101,12 @@ term zelf.
 \end{prob}
 
 \begin{lem}\ollabel{lem:cont}
-  Als $M \bredpar M'$, dan $M' \bredpar \bcd{M}$.
+  Wat je met één parallelle stap ook van $M$ maakt, met nog een parallelle stap kom je bij de volledige ontwikkeling: als $M \bredpar M'$, dan $M' \bredpar \bcd{M}$.
 \end{lem}
 \begin{proof}
-  Met inductie over de !!{derivation} van $M \bredpar M'$.
+  Met inductie naar de !!{derivation} van $M \bredpar M'$.
   \begin{enumerate}
-    \item De laatste regel is \olref{defn:bredpar1}: oefening.
+    \item De laatste regel is \olref{defn:bredpar1}: opgave.
     \item De laatste regel is \olref{defn:bredpar2}. Dan is $M$ gelijk aan
       $\lambd[x][N]$ en $M'$ aan $\lambd[x][N']$, met
       $N \bredpar N'$. We willen laten zien dat $\lambd[x][N'] \bredpar

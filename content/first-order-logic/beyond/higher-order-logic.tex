@@ -8,39 +8,37 @@
 
 \olfileid[nl-gewoon]{fol}{byd}{hol}
 
-\olsection{Logica van een steeds hogere orde}
+\olsection{Hogere-ordelogica}
 
 Met tweede-ordelogica konden we binnen de formele taal spreken over
-verzamelingen van objecten uit het eerste-orde!!{domain}. Waarom zouden we daar ophouden? In derde-ordelogica zouden we bijvoorbeeld moeten kunnen werken met verzamelingen van zulke verzamelingen. We kunnen dan misschien ook
-verzamelingen toelaten waarin zowel objecten als verzamelingen objecten zitten.
-Met vierde-ordelogica kunnen we weer over verzamelingen van dat soort dingen
-spreken. Je raadt het al: dit kunnen we zo vaak herhalen als we willen.
+verzamelingen van objecten uit het eerste-orde!!{domain}. Waarom zouden we daar ophouden? In derde-ordelogica zouden we bijvoorbeeld moeten kunnen werken met verzamelingen van verzamelingen van objecten, of misschien zelfs met
+verzamelingen waar zowel objecten als verzamelingen van objecten in zitten. En
+met vierde-ordelogica kunnen we het dan weer over verzamelingen van dát soort
+dingen hebben. Je raadt het al: zo kun je eindeloos doorgaan.
 
-In de praktijk kiezen logici bij de formulering van hogere-ordelogica vaak
-voor functies in plaats van relaties. Als we functies en relaties op de
-gebruikelijke manier met elkaar vereenzelvigen, maakt dat geen wezenlijk
-verschil. Begin met enkele basale ``soorten'' $A$, $B$, $C$,~\dots. Vanaf nu
-noemen we zo'n soort een ``type''. Nieuwe typen maken we met de volgende regel:
+In de praktijk wordt hogere-ordelogica vaak geformuleerd met functies in
+plaats van relaties. (Je kunt het een op een natuurlijke manier als het ander
+zien, dus veel maakt dat niet uit.) We beginnen met een paar ``soorten'' $A$,
+$B$, $C$,~\dots{} (die we vanaf nu ``typen'' noemen), en maken er nieuwe bij
+met deze afspraak:
 \begin{quote}
 Als $\sigma$ en $\tau$ eindige typen zijn, dan is ook $\sigma \to \tau$ een
 eindig type.
 \end{quote}
-Een type is hier een syntactisch label. Het label zegt wat voor object iets is
-en welke plaats het in ons !!{domain} krijgt. Het type $\sigma \to \tau$ hoort
-bij functies die een object van type~$\sigma$ als invoer nemen en een object
-van type~$\tau$ als uitvoer geven. Neem bijvoorbeeld een type $\Omega$ voor de
-waarheidswaarden ``waar'' en ``onwaar'', en een type $\Nat$ voor de natuurlijke
-getallen. Een object van type $\Nat \to \Omega$ geeft bij elk natuurlijk getal
-een waarheidswaarde. We kunnen zo'n object dus zien als een unaire relatie, of
-als een deelverzameling van $\Nat$. Een object van type $\Nat \to \Nat$ is een
-functie van natuurlijke getallen naar natuurlijke getallen. Een object van
-type $(\Nat \to \Nat) \to \Nat$ neemt zelf zo'n functie als invoer en levert
-een natuurlijk getal als uitvoer. Zo'n functie van een hoger type heet een
-``functionaal''.
+Typen kun je zien als ``etiketten'' in de syntaxis, waarmee we de objecten die
+we in ons !!{domain} willen hebben in groepen verdelen. Het etiket $\sigma \to
+\tau$ is voor functies waar je een object van type~$\sigma$ in stopt en waar
+een object van type~$\tau$ uit komt. We kunnen bijvoorbeeld een type $\Omega$
+van waarheidswaarden nemen, ``waar'' en ``onwaar'', en een type $\Nat$ van
+natuurlijke getallen. Een object van type $\Nat \to \Omega$ zegt dan bij elk
+natuurlijk getal ``waar'' of ``onwaar'', en zo'n object kun je dus zien als een
+eenplaatsige relatie, of als een deelverzameling van $\Nat$. Objecten van type
+$\Nat \to \Nat$ zijn functies van natuurlijke getallen naar natuurlijke
+getallen. En objecten van type $(\Nat \to \Nat) \to \Nat$ zijn
+``functionalen'': functies van een hoger type, waar je een functie in stopt en
+waar een getal uit komt.
 
-We kunnen hogere-ordelogica zien als meersoortige logica: voor elk type is er
-dan een eigen soort. Maar meestal is het duidelijker om de syntaxis van de logica met hogere typen gewoon van de grond af op te bouwen. We definiëren eerst inductief de
-eindige typen:
+Net als tweede-ordelogica kun je hogere-ordelogica zien als een meersoortige logica, met een eigen soort voor elk type object dat we willen hebben. Maar meestal is het duidelijker om de syntaxis van de logica met hogere typen gewoon van de grond af op te bouwen. Zo kunnen we de verzameling van eindige typen inductief definiëren:
 \begin{enumerate}
 \item $\Nat$ is een eindig type.
 \item Als $\sigma$ en $\tau$ eindige typen zijn, dan is ook $\sigma
@@ -48,11 +46,10 @@ eindige typen:
 \item Als $\sigma$ en $\tau$ eindige typen zijn, dan is ook $\sigma \times
   \tau$ een eindig type.
 \end{enumerate}
-De bedoeling van deze drie regels is als volgt. $\Nat$ is het type van de
-natuurlijke getallen. $\sigma \to \tau$ is het type van functies van
-$\sigma$ naar $\tau$. $\sigma \times \tau$ is het type van paren: het eerste
-object komt uit $\sigma$ en het tweede uit $\tau$. Daarna definiëren we
-inductief welke termen er zijn:
+De bedoeling is dat $\Nat$ het type van de natuurlijke getallen is, $\sigma \to
+\tau$ het type van de functies van $\sigma$ naar $\tau$, en $\sigma \times
+\tau$ het type van paren objecten, een uit $\sigma$ en een uit $\tau$. Dan
+kunnen we ook een verzameling termen inductief definiëren:
 \begin{enumerate}
 \item Voor elk type $\sigma$ is er een voorraad variabelen $x$, $y$,
   $z$, \dots van type $\sigma$
@@ -71,51 +68,50 @@ inductief welke termen er zijn:
 \item Als $s$ een term van type~$\sigma \times \tau$ is, dan is $p_1(s)$ een
   term van type~$\sigma$ en $p_2(s)$ een term van type~$\tau$.
 \end{enumerate}
-De term $\Obj{R}_{st}$ staat voor een recursief gedefinieerde functie. De
-eerste regel geeft de beginwaarde en de tweede regel maakt elke volgende
-waarde uit de vorige:
+De bedoeling is dat $\Obj{R}_{st}$ de functie is die recursief is gedefinieerd
+door
 \begin{align*}
 \Obj{R}_{st}(0) & = s \\
 \Obj{R}_{st}(x+1) & = t(x, R_{st}(x)).
 \end{align*}
-De term $\tuple{s, t}$ staat voor het paar met $s$ als eerste component en
-$t$ als tweede component. De termen $p_1(s)$ en~$p_2(s)$ zijn de
-``projecties'': de eerste haalt het eerste element uit~$s$ en de tweede het
-tweede. Ten slotte staat $\lambd[x][s]$ voor de functie~$f$ die voldoet aan
+Verder staat $\tuple{s, t}$ voor het paar met~$s$ op de eerste plaats en~$t$
+op de tweede, en staan $p_1(s)$ en~$p_2(s)$ voor het eerste en het tweede
+element van~$s$ (de ``projecties''). En $\lambd[x][s]$, ten slotte, staat voor
+de functie~$f$ die is gedefinieerd door
 \[
 f(x) = s
 \]
 voor elke~$x$ van type~$\sigma$. Regel (6) geeft ons dus een vorm van
-comprehensie: we kunnen functies met termen definiëren. !!^{formula}s beginnen
-met identiteitsuitspraken $\eq[s][t]$ tussen termen van hetzelfde type.
-Daaruit bouwen we verdere !!{formula}s met de gewone propositionele
-connectieven en met kwantoren voor hogere typen. Als axioma's nemen we de
-basisvergelijkingen die het gedrag van de hierboven ingevoerde termen
-vastleggen. Daar voegen we de gewone logicaregels voor kwantoren en
-!!{identity} aan toe.
+comprehensie: we kunnen er functies mee definiëren met behulp van termen.
+!!^{formula}s bouwen we op uit gelijkheden $\eq[s][t]$ tussen termen van
+hetzelfde type, met de gewone verbindingstekens en met kwantoren over hogere
+typen. Als axioma's van het systeem kunnen we dan de vergelijkingen nemen die
+zeggen hoe de termen van hierboven zich gedragen, samen met de gewone
+logicaregels voor kwantoren en gelijkheid.
 
-We kunnen aan het systeem van eindige typen ook een type $\Omega$ voor
-waarheidswaarden toevoegen. Dan hebben we extra axioma's nodig die vastleggen
-hoe dat type werkt. Wie het slim aanpakt, raakt de complexe !!{formula}s zelfs helemaal kwijt en vervangt ze door termen van type $\Omega$!{} Daarna passen we het
-bewijssysteem daarop aan. Wat zo ontstaat, is in wezen de
-\emph{eenvoudige typentheorie} die Alonzo Church in de jaren dertig opstelde.
+Voeg je aan het systeem van eindige typen nog een type $\Omega$ van
+waarheidswaarden toe, dan heb je ook axioma's nodig die zeggen hoe je dat
+gebruikt. Wie het slim aanpakt, raakt de complexe !!{formula}s zelfs helemaal kwijt en vervangt ze door termen van type $\Omega$!{} Het afleidingssysteem kun je
+daar dan op aanpassen. Wat je zo krijgt, is in wezen de \emph{eenvoudige
+typentheorie} die Alonzo Church in de jaren dertig van de vorige eeuw opzette.
 
-Ook voor logica met hogere typen kunnen we verschillende semantieken kiezen.
-In de volledige versie loopt een variabele van type $\sigma \to \tau$ over
-de verzameling van
-\emph{alle} functies van objecten van type~$\sigma$ naar objecten van
-type~$\tau$. Zoals je misschien al verwachtte, is deze semantiek te sterk voor een volledig en effectief !!{derivation}{}ssysteem. Er is ook een zwakkere semantiek. Een
-!!{structure} bevat daarin verzamelingen elementen $T_\tau$, één voor elk
-type $\tau$. De !!{structure} bevat bovendien de passende bewerkingen voor het
-toepassen van functies, het nemen van projecties enzovoort. Als al deze
-onderdelen goed worden uitgewerkt, krijgen we volledigheidsstellingen voor de
-hierboven beschreven soorten !!{derivation}{}ssystemen.
+Net als bij de tweede-ordelogica zijn er verschillende soorten semantiek die je
+kunt kiezen. In de volle versie lopen variabelen van type $\sigma \to \tau$
+over de verzameling van \emph{alle} functies van de objecten van type~$\sigma$
+naar de objecten van type~$\tau$. Zoals je misschien al verwachtte, is
+deze semantiek te sterk: een !!{derivation}{}ssysteem dat er volledig voor is
+en met een vast stappenplan te controleren, bestaat niet. Maar je kunt ook een
+zwakkere semantiek nemen, waarin !!a{structure} bestaat uit verzamelingen
+$T_\tau$ van elementen, een voor elk type $\tau$, met de bijbehorende
+bewerkingen: functies toepassen, projecties nemen, enzovoort. Werk je de details
+goed uit, dan krijg je volledigheidsstellingen voor het soort
+!!{derivation}{}ssystemen dat we hierboven hebben beschreven.
 
-Logica met hogere typen is aantrekkelijk, omdat ze een raamwerk biedt waarin je een flink deel van de wiskunde op een natuurlijke manier kunt onderbrengen: begin met $\Nat$, en je kunt de reële getallen definiëren, continue functies, enzovoort. Ze is ook bijzonder aantrekkelijk bij intuïtionistische logica. De typen hebben daar een
-duidelijke ``constructieve'' uitleg: ze geven aan wat voor constructies als
-objecten gelden. We kunnen zelfs constructieve semantieken voor hogere typen
-ontwikkelen. Die zijn gebaseerd op intuïtionistische logica in plaats van op
-klassieke logica. Ze maken de constructieve uitleg helder en zijn in veel
-opzichten interessanter dan de klassieke versies.
+Logica met hogere typen is aantrekkelijk, omdat ze een raamwerk biedt waarin je een flink deel van de wiskunde op een natuurlijke manier kunt onderbrengen: begin met $\Nat$, en je kunt de reële getallen definiëren, continue functies, enzovoort. En bij intuïtionistische logica is ze helemaal aantrekkelijk, omdat de typen
+daar een duidelijke ``constructieve'' uitleg hebben. Je kunt zelfs constructieve
+versies maken van de semantiek voor hogere typen (gebaseerd op
+intuïtionistische logica, en niet op klassieke). Die maken die constructieve
+uitleg mooi helder, en zijn in veel opzichten interessanter dan hun klassieke
+tegenhangers.
 
 \end{document}

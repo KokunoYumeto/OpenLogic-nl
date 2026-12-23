@@ -11,35 +11,35 @@
 \olsection{\usetoken{P}{derivation} met kwantoren}
 
 \begin{ex}
-Bij kwantoren moeten we erop letten dat we de
-eigenvariabelevoorwaarde niet schenden. Deze voorwaarde bepaalt dat een
-nieuw gekozen symbool niet al op de verboden plaatsen mag voorkomen.
-Soms moeten we daarom de volgorde van bepaalde inferenties aanpassen.
-Het helpt om de regels met deze voorwaarde het eerst te behandelen. In
-het voltooide bewijs staan die regels lager.
+Als er kwantoren meedoen, moeten we ervoor zorgen dat we de
+eigenvariabelevoorwaarde niet schenden, en daarvoor moeten we soms wat
+schuiven met de volgorde van de stappen. Over het algemeen helpt het om
+de regels waar de eigenvariabelevoorwaarde bij hoort als eerste te doen
+(in het bewijs dat er uiteindelijk uitkomt, staan ze dan lager).
 
-We bekijken hoe we !!a{derivation} maken van de !!{formula}
+Laten we eens kijken hoe we !!a{derivation} zouden geven van de
+!!{formula}
 $\lexists[x][\lnot !A(x)] \lif \lnot \lforall[x][!A(x)]$.
-Zoals altijd beginnen we met:
+Zoals altijd beginnen we met
 \begin{prooftree}
 \AxiomC{}
 \UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
 \end{prooftree}
-Eerst schrijven we op wat we nodig hebben om de laatste stap met de
-regel \Intro{\lif} te verantwoorden.
+Eerst schrijven we op wat we nodig hebben om die laatste stap met de
+regel \Intro{\lif} te kunnen zetten.
 \begin{prooftree}
 \AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
 \DeduceC{$\lnot \lforall[x][!A(x)]$}
 \DischargeRule{\Intro{\lif}}{1}
 \UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
 \end{prooftree}
-Er is geen duidelijke regel die we meteen op
-$\lnot \lforall[x][!A(x)]$ kunnen toepassen. Daarom zetten we de
-!!{derivation} zo op dat we \Elim{\lexists} kunnen gebruiken. Nu
-moeten we op de eigenvariabelevoorwaarde letten. We kiezen een
-constante die niet voorkomt in $\lexists[x][!A(x)]$ of in een aanname
-waarvan deze formule afhangt. (Er komen hier geen !!{constant}s voor,
-dus elke keuze is goed.)
+Er is niet duidelijk een regel die we op $\lnot \lforall[x][!A(x)]$
+kunnen toepassen. Daarom zetten we de !!{derivation} nu zo op dat we de
+regel \Elim{\lexists} kunnen gebruiken. Hier moeten we op de
+eigenvariabelevoorwaarde letten, en een constante kiezen die niet
+voorkomt in $\lexists[x][!A(x)]$ en ook niet in een aanname waar die van
+afhangt. (Er komen hier trouwens helemaal geen !!{constant}s voor, dus
+elke keuze is goed.)
 \begin{prooftree}
 \AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
 \AxiomC{$\Discharge{\lnot !A(a)}{2}$}
@@ -49,12 +49,11 @@ dus elke keuze is goed.)
 \DischargeRule{\Intro{\lif}}{1}
 \UnaryInfC{$\lexists[x][\lnot !A(x)] \lif \lnot \lforall[x][!A(x)]$}
 \end{prooftree}
-Om $\lnot \lforall[x][!A(x)]$ af te leiden, proberen we
-\Intro{\lnot}. Daarvoor moeten we een tegenspraak afleiden. We mogen
-$\lforall[x][!A(x)]$ daarbij als extra aanname gebruiken. De
-tegenspraak mag ook afhangen van de aanname $\lnot !A(a)$. De
-\Elim{\lexists}-inferentie zal die aanname later opheffen. We zetten
-de afleiding zo op:
+Om $\lnot \lforall[x][!A(x)]$ af te leiden, proberen we de regel
+\Intro{\lnot}. Dan moeten we een tegenspraak afleiden, en daar mogen we
+$\lforall[x][!A(x)]$ als extra aanname bij gebruiken. Natuurlijk mag in
+die tegenspraak ook de aanname $\lnot !A(a)$ meedoen, want die wordt door
+de stap met \Elim{\lexists} opgeheven. We zetten het zo op:
 \begin{prooftree}
 \AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
 \AxiomC{$\Discharge{\lnot !A(a)}{2}, \Discharge{\lforall[x][!A(x)]}{3}$}
@@ -66,10 +65,11 @@ de afleiding zo op:
 \DischargeRule{\Intro{\lif}}{1}
 \UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
 \end{prooftree}
-We zijn bijna bij een tegenspraak. De gemakkelijkste regel is
-\Elim{\lforall}; daarvoor geldt geen eigenvariabelevoorwaarde. We
-mogen de universeel gekwantificeerde~$x$ door elke term vervangen.
-Daarom gebruiken we opnieuw~$a$, zodat we een tegenspraak krijgen.
+Het lijkt erop dat we dicht bij een tegenspraak zijn. De makkelijkste
+regel om toe te passen is \Elim{\lforall}, want daar hoort geen
+eigenvariabelevoorwaarde bij. Voor de universeel gekwantificeerde~$x$ mogen we elke term invullen die
+we willen. Het beste kunnen we dan~$a$
+blijven gebruiken, want zo komen we bij een tegenspraak uit.
 \begin{prooftree}
 \AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
 \AxiomC{$\Discharge{\lnot !A(a)}{2}$}
@@ -86,19 +86,21 @@ Daarom gebruiken we opnieuw~$a$, zodat we een tegenspraak krijgen.
 \UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
 \end{prooftree}
 
-Vooral bij kwantoren moeten we nu nog eens controleren of de
-eigenvariabelevoorwaarde nergens is geschonden. De enige toegepaste
-regel met die voorwaarde was \Elim{\exists}. De eigenvariabele~$a$
-komt niet voor in een aanname waarvan de betreffende formule afhangt.
-Dit is dus een correcte !!{derivation}.
+Op dit punt is het belangrijk om nog eens na te gaan of de
+eigenvariabelevoorwaarde niet geschonden is, zeker als er kwantoren
+meedoen. De enige regel die we hebben toegepast en waar die voorwaarde bij
+hoort, was \Elim{\exists}, en de eigenvariabele~$a$ komt niet voor in een
+aanname waar die stap van afhangt. Dit is dus een correcte
+!!{derivation}.
 \end{ex}
 
 \begin{ex}
 Soms leiden we !!a{formula} af uit andere !!{formula}s. Dan kunnen er
-aannamen overblijven die niet zijn opgeheven. We moeten zowel die
-aannamen als het einddoel blijven bijhouden.
+aannamen overblijven die niet zijn opgeheven. Het is belangrijk om bij te
+houden welke aannamen we hebben, en ook waar we naartoe willen.
 
-We bekijken hoe we !!a{derivation} maken van de !!{formula}
+Laten we eens kijken hoe we !!a{derivation} zouden geven van de
+!!{formula}
 $\lexists[x][!C(x,b)]$ uit de aannamen $\lexists[x][(!A(x) 
 \land !B(x))]$ en $\lforall[x][(!B(x) \lif !C(x,b))]$.
 Zoals altijd schrijven we de conclusie onderaan.
@@ -107,11 +109,11 @@ Zoals altijd schrijven we de conclusie onderaan.
 \UnaryInfC{$\lexists[x][!C(x,b)]$}
 \end{prooftree}
 
-We hebben twee uitgangsformules. Om de eerste te gebruiken, zoeken we
-!!a{derivation} van $\lexists[x][!C(x, b)]$ uit
-$\lexists[x][(!A(x) \land !B(x))]$. Daarvoor gebruiken we
-\Elim{\lexists}. Bij die regel hoort een eigenvariabelevoorwaarde, dus
-we passen hem als eerste toe. Dat geeft:
+We hebben twee premissen om mee te werken. Om de eerste te gebruiken, dus
+om !!a{derivation} van $\lexists[x][!C(x, b)]$ uit
+$\lexists[x][(!A(x) \land !B(x))]$ te vinden, nemen we de regel
+\Elim{\lexists}. Daar hoort een eigenvariabelevoorwaarde bij, dus die
+regel passen we als eerste toe. Dan krijgen we dit:
 \begin{prooftree}
 \AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
 \AxiomC{$\Discharge{!A(a) \land !B(a)}{1}$}
@@ -119,8 +121,8 @@ we passen hem als eerste toe. Dat geeft:
 \DischargeRule{\Elim{\lexists}}{1}
 \BinaryInfC{$\lexists[x][!C(x,b)]$}
 \end{prooftree}
-In beide aannamen komt~$!B$ voor. Daarom is het nuttig nu
-\Elim{\land} toe te passen en~$!B(a)$ apart te verkrijgen.
+De twee aannamen waar we mee werken, hebben $!B$ gemeen. Het kan nu handig
+zijn om met \Elim{\land} de formule~$!B(a)$ los te maken.
 \begin{prooftree}
 \AxiomC{$\lexists[x][(!A(x) \land !B(x)])$}
 \AxiomC{$\Discharge{!A(a) 
@@ -132,11 +134,11 @@ In beide aannamen komt~$!B$ voor. Daarom is het nuttig nu
 \BinaryInfC{$\lexists[x][!C(x,b)]$}
 \end{prooftree}
 
-De tweede aanname is~$\lforall[x][(!B(x) \lif !C(x,b))]$. Hier geldt
-geen eigenvariabelevoorwaarde. Met \Elim{\lforall} mogen we dus voor
-$x$ het !!{constant}~$a$ invullen. Zo krijgen we
-$!B(a) \lif !C(a, b)$. We hebben nu zowel $!B(a) \lif !C(a,b)$ als
-$!B(a)$. De volgende stap is eenvoudig: pas \Elim{\lif} toe.
+De tweede aanname waar we mee moeten werken, is~$\lforall[x][(!B(x) \lif
+  !C(x,b))]$. Er is geen eigenvariabelevoorwaarde, dus we kunnen met
+\Elim{\lforall} het !!{constant}~$a$ voor $x$ invullen, en dan krijgen we
+$!B(a) \lif !C(a, b)$. We hebben nu $!B(a) \lif !C(a,b)$ én $!B(a)$. De
+volgende zet ligt dan voor de hand: we passen de regel \Elim{\lif} toe.
 \begin{prooftree}
 \AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
 \AxiomC{$\lforall[x][(!B(x) \lif !C(x,b))]$}
@@ -153,8 +155,8 @@ $!B(a)$. De volgende stap is eenvoudig: pas \Elim{\lif} toe.
 \insertBetweenHyps{\hspace{-5em}}
 \BinaryInfC{$\lexists[x][!C(x,b)]$}
 \end{prooftree}
-We zijn er bijna!{} Nog één toepassing van \Intro{\lexists} en we
-hebben ons doel bereikt.
+We zijn er zo dichtbij!{} Nog één keer \Intro{\lexists}, en we hebben ons
+doel bereikt.
 \begin{prooftree}
 \AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
 \AxiomC{$\lforall[x][(!B(x) \lif !C(x,b))]$}
@@ -172,34 +174,34 @@ hebben ons doel bereikt.
 \insertBetweenHyps{\hspace{-5em}}
 \BinaryInfC{$\lexists[x][!C(x,b)]$}
 \end{prooftree}
-Bij elke stap hebben we gecontroleerd dat de
-eigenvariabelevoorwaarden niet werden geschonden. Daarom weten we dat
-dit een correcte !!{derivation} is.
+Bij elke stap hebben we ervoor gezorgd dat de eigenvariabelevoorwaarden
+niet werden geschonden, dus we kunnen erop vertrouwen dat dit een correcte
+!!{derivation} is.
 \end{ex}
 
 \begin{ex}
 Geef !!a{derivation} van de !!{formula}
 $\lnot\lforall[x][!A(x)]$ uit de aannamen $\lforall[x][!A(x)] 
 \lif \lexists[y][!B(y)]$ en $\lnot\lexists[y][!B(y)]$.
-Zoals altijd schrijven we de beoogde !!{formula} onderaan.
+Zoals altijd schrijven we de !!{formula} die we willen hebben onderaan.
 \begin{prooftree}
 \AxiomC{}
 \UnaryInfC{$\lnot\lforall[x][!A(x)]$}
 \end{prooftree}
-De laatste regel van de !!{derivation} is een ontkenning. Daarom
-proberen we \Intro{\lnot}. We moeten dan uitzoeken hoe we een
-tegenspraak kunnen !!{derive}.
+Op de laatste regel van de !!{derivation} staat een negatie, dus laten we
+\Intro{\lnot} proberen. Dan moeten we uitzoeken hoe we een tegenspraak
+kunnen afleiden.
 \begin{prooftree}
 \AxiomC{$\Discharge{\lforall[x][!A(x)]}{1}$}
 \DeduceC{$\lfalse$}
 \DischargeRule{\Intro{\lnot}}{1}
 \UnaryInfC{$\lnot\lforall[x][!A(x)]$}
 \end{prooftree}
-Tot zover gaat het goed. We kunnen \Elim{\lforall} gebruiken, maar het
-is niet duidelijk of dat ons dichter bij het doel brengt. Daarom
-gebruiken we een van de aannamen.
-$\lforall[x][!A(x)] \lif \lexists[y][!B(y)]$ maakt samen met
-$\lforall[x][!A(x)]$ een toepassing van \Elim{\lif} mogelijk.
+Tot zover gaat het goed. We kunnen \Elim{\lforall} gebruiken, maar het is
+niet duidelijk of dat ons dichter bij het doel brengt. Laten we in plaats
+daarvan een van onze aannamen gebruiken. Met
+$\lforall[x][!A(x)] \lif \lexists[y][!B(y)]$ en $\lforall[x][!A(x)]$
+samen kunnen we de regel \Elim{\lif} toepassen.
 \begin{prooftree}
 \AxiomC{$\lforall[x][!A(x)] \lif \lexists[y][!B(y)]$}
 \AxiomC{$\Discharge{\lforall[x][!A(x)]}{1}$}
@@ -209,8 +211,8 @@ $\lforall[x][!A(x)]$ een toepassing van \Elim{\lif} mogelijk.
 \DischargeRule{\Intro{\lnot}}{1}
 \UnaryInfC{$\lnot\lforall[x][!A(x)]$}
 \end{prooftree}
-Er blijft nog één aanname over. Daarmee bereiken we via
-\Elim{\lnot} een tegenspraak.
+Nu is er nog één aanname over om mee te werken, en het ziet ernaar uit
+dat we daarmee, via \Elim{\lnot}, bij een tegenspraak uitkomen.
 \begin{prooftree}
 \AxiomC{$\lnot\lexists[y][!B(y)]$}
 \AxiomC{$\lforall[x][!A(x)] \lif \lexists[y][!B(y)]$}
@@ -246,6 +248,7 @@ Geef !!{derivation}s die het volgende laten zien:
 \item $(\lforall[x][!A(x)] \lif !B) \Proves \lexists[y][(!A(y) \lif !B)]$.
 \item $\Proves \lexists[x][(!A(x) \lif \lforall[y][!A(y)])]$.
 \end{enumerate}
-(Hiervoor is steeds de regel $\FalseCl$ nodig.)
+(Bij al deze opgaven heb je de regel $\FalseCl$ nodig.)
 \end{prob}
+
 \end{document}

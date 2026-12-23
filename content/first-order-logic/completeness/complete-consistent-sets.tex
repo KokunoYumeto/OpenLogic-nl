@@ -17,45 +17,42 @@
 \olsection{Volledige en consistente verzamelingen van \printtoken{p}{sentence}}
 
 \begin{defn}[Volledige verzameling]
-\ollabel{def:complete-set} Een verzameling~$\Gamma$ van !!{sentence}s heet
-\emph{!!{complete}} precies als voor elke !!{sentence}~$!A$ minstens een
-van deze twee mogelijkheden geldt: $!A \in \Gamma$ of
-$\lnot !A \in \Gamma$.
+\ollabel{def:complete-set} Een verzameling~$\Gamma$ van !!{sentence}s is
+\emph{!!{complete}} precies als voor elke !!{sentence}~$!A$ geldt: $!A \in
+\Gamma$ of $\lnot !A \in \Gamma$.
 \end{defn}
 
 \begin{explain}
-Een !!{complete}s verzameling zinnen laat geen enkele vraag open. Neem
-een willekeurige !!{sentence}~$!A$. De verzameling~$\Gamma$ ``zegt'' dan
-of $!A$ waar of onwaar is. Zulke verzamelingen zijn niet alleen nodig
-voor het bewijs van de volledigheidsstelling. Een theorie die !!{complete}
-is en met axioma's kan worden vastgelegd, is bijvoorbeeld altijd
-beslisbaar.
+Een !!{complete}s verzameling zinnen laat geen enkele vraag open. Welke
+!!{sentence}~$!A$ je ook neemt, $\Gamma$ ``zegt'' of $!A$ waar of onwaar
+is. Zulke verzamelingen zijn niet alleen belangrijk voor het bewijs van de
+volledigheidsstelling. Een theorie die !!{complete} en axiomatiseerbaar
+is, is bijvoorbeeld altijd beslisbaar.
 \end{explain}
 
 \begin{explain}
-In het volledigheidsbewijs gebruiken we verzamelingen die zowel
-!!{complete} als consistent zijn. Elke consistente verzameling
-!!{sentence}s~$\Gamma$ kan namelijk worden opgenomen in een grotere
-verzameling~$\Gamma^*$ die volledig én consistent is. Voor elke
-!!{sentence}~$!A$ bevat zo'n verzameling ofwel $!A$ ofwel haar ontkenning
-$\lnot !A$, maar niet beide. Dit geldt dus ook voor
-\iftag{FOL}{atomaire !!{sentence}s}{propositievariabelen}. Uit
-!!a{complete}s consistente verzameling\iftag{FOL}{ in een taal die we op
-de juiste manier hebben uitgebreid met !!{constant}s}{} kunnen we daarom
-\iftag{FOL}{!!a{structure}}{!!a{valuation}} bouwen. Welke
-\iftag{FOL}{betekenis de !!{predicate}s krijgen}{waarheidswaarde de
-propositievariabelen krijgen}, laten we afhangen van de
-\iftag{FOL}{atomaire !!{sentence}s}{!!{propositional variable}s} in~$\Gamma^*$. Daarna bewijzen we dat deze
-\iftag{FOL}{!!{structure}}{!!{valuation}} alle !!{sentence}s in~$\Gamma^*$ waar maakt, en daarmee ook alle zinnen in~$\Gamma$. Voor dat
-bewijs hebben we onder meer nodig dat $\lnot !A \in \Gamma^*$ precies
-als $!A \notin \Gamma^*$, en dat $(!A \lor !B) \in \Gamma^*$ precies
-als $!A \in \Gamma^*$ of $!B \in \Gamma^*$. Voor de andere
-verbindingswoorden hebben we soortgelijke regels nodig.
+In het bewijs van de volledigheidsstelling breiden we elke consistente
+verzameling !!{sentence}s~$\Gamma$ uit tot een consistente
+verzameling~$\Gamma^*$ die ook !!{complete} is, in de zin van deze definitie
+dus. Dat kan altijd, en we hebben er veel aan. Want
+van elke !!{sentence}~$!A$ zit dan óf $!A$ zelf in~$\Gamma^*$, óf de
+negatie~$\lnot !A$, maar nooit allebei, en dat geldt ook voor de
+\iftag{FOL}{atomaire !!{sentence}s}{propositievariabelen}. Zo'n verzameling
+zegt ons dus van elke \iftag{FOL}{atomaire
+!!{sentence}}{!!{propositional variable}} of hij waar moet zijn, en daar
+kunnen we \iftag{FOL}{!!a{structure}}{!!a{valuation}} naar maken: wat er
+in~$\Gamma^*$ zit, bepaalt \iftag{FOL}{de betekenis van de
+!!{predicate}s}{de waarheidswaarde van de propositievariabelen}\iftag{FOL}{
+(als we de taal tenminste eerst op de juiste manier met !!{constant}s
+hebben uitgebreid)}{}. En dan blijken alle !!{sentence}s in~$\Gamma^*$ waar
+te zijn in die \iftag{FOL}{!!{structure}}{!!{valuation}}, en dus ook alle
+zinnen in~$\Gamma$. Om dat laatste te bewijzen, hebben we nodig dat $\lnot !A
+\in \Gamma^*$ precies als $!A \notin \Gamma^*$, dat $(!A \lor !B) \in
+\Gamma^*$ precies als $!A \in \Gamma^*$ of $!B \in \Gamma^*$, enzovoort.
 \end{explain}
 
-Hierna gebruiken we vaak zonder het er telkens bij te zeggen dat
-$\Proves$ reflexief, monotoon en transitief is (zie
-\iftag{FOL}{%
+Hierna gebruiken we vaak dat $\Proves$ reflexief, monotoon en transitief
+is, zonder het er telkens bij te zeggen (zie \iftag{FOL}{%
   \tagrefs{prfSC/{fol:seq:ptn:sec},prfND/{fol:ntd:ptn:sec},prfAX/{fol:axd:ptn:sec},prfTab/{fol:tab:ptn:sec}}}{%
   \tagrefs{prfSC/{pl:seq:ptn:sec},prfND/{pl:ntd:ptn:sec},prfAX/{pl:axd:ptn:sec},prfTab/{pl:tab:ptn:sec}}}).
 
@@ -63,11 +60,11 @@ $\Proves$ reflexief, monotoon en transitief is (zie
 \ollabel{prop:ccs}
 Stel dat $\Gamma$ !!{complete} en consistent is. Dan geldt:
 \begin{enumerate}
-\item \ollabel{prop:ccs-prov-in} Als $\Gamma \Proves !A$, dan
+\item \ollabel{prop:ccs-prov-in} Als $\Gamma \Proves !A$, dan is
   $!A \in \Gamma$.
 
 \tagitem{prvAnd}{\ollabel{prop:ccs-and} $!A \land !B \in \Gamma$
-  precies als zowel $!A \in \Gamma$ als $!B \in \Gamma$.}{}
+  precies als $!A \in \Gamma$ en $!B \in \Gamma$ allebei gelden.}{}
 
 \tagitem{prvOr}{\ollabel{prop:ccs-or} $!A \lor !B \in \Gamma$ precies
   als $!A \in \Gamma$ of $!B \in \Gamma$.}{}
@@ -78,13 +75,13 @@ Stel dat $\Gamma$ !!{complete} en consistent is. Dan geldt:
 \end{prop}
 
 \begin{proof}
-In de rest van dit bewijs nemen we steeds aan dat $\Gamma$ !!{complete}
-en consistent is.
+In dit hele bewijs nemen we aan dat $\Gamma$ !!{complete} en consistent
+is.
 \begin{enumerate}
-\item Als $\Gamma \Proves !A$, dan $!A \in \Gamma$.
+\item Als $\Gamma \Proves !A$, dan is $!A \in \Gamma$.
 
-Stel dat $\Gamma \Proves !A$. Neem nu aan dat $!A \notin \Gamma$.
-Omdat $\Gamma$ !!{complete} is, geldt dan $\lnot !A \in \Gamma$. Volgens
+Stel dat $\Gamma \Proves !A$, en stel dat toch $!A \notin \Gamma$. Omdat
+$\Gamma$ !!{complete} is, is dan $\lnot !A \in \Gamma$. Volgens
 \iftag{FOL}{%
   \tagrefs{prfSC/{fol:seq:prv:prop:explicit-inc},
     prfND/{fol:ntd:prv:prop:explicit-inc},
@@ -94,16 +91,16 @@ Omdat $\Gamma$ !!{complete} is, geldt dan $\lnot !A \in \Gamma$. Volgens
     prfND/{pl:ntd:prv:prop:explicit-inc},
     prfAX/{pl:axd:prv:prop:explicit-inc},
     prfTab/{pl:tab:prv:prop:explicit-inc}}}
-zou $\Gamma$ inconsistent zijn. Maar we hebben juist aangenomen dat
-$\Gamma$ consistent is. Onze extra aanname kan dus niet kloppen:
-$!A \notin \Gamma$ is onmogelijk, zodat $!A \in \Gamma$.
+is $\Gamma$ dan inconsistent. Maar dat botst met de aanname dat $\Gamma$
+consistent is. Het kan dus niet zo zijn dat $!A \notin \Gamma$, en dus is
+$!A \in \Gamma$.
 
 \tagitem{defAnd}{}{%
 \iftag{probAnd}{Opgave.}{%
-$!A \land !B \in \Gamma$ precies als zowel $!A \in \Gamma$ als
-$!B \in \Gamma$:
+$!A \land !B \in \Gamma$ precies als $!A \in \Gamma$ en $!B \in \Gamma$
+allebei gelden:
 
-Eerst van links naar rechts. Stel dat $!A \land !B \in \Gamma$. Uit
+Eerst van links naar rechts. Stel dat $!A \land !B \in \Gamma$. Volgens
 \iftag{FOL}{%
   \tagrefs{prfSC/{fol:seq:ppr:prop:provability-land},
     prfND/{fol:ntd:ppr:prop:provability-land},
@@ -113,12 +110,12 @@ Eerst van links naar rechts. Stel dat $!A \land !B \in \Gamma$. Uit
     prfND/{pl:ntd:ppr:prop:provability-land},
     prfAX/{pl:axd:ppr:prop:provability-land},
     prfTab/{pl:tab:ppr:prop:provability-land}}}, onderdeel~(1),
-volgt dan $\Gamma \Proves !A$ en $\Gamma \Proves !B$. Volgens
-\olref{prop:ccs-prov-in} geldt dus $!A \in \Gamma$ en
-$!B \in \Gamma$. Dat is wat we moesten aantonen.
+geldt dan $\Gamma \Proves !A$ en $\Gamma \Proves !B$. Volgens
+\olref{prop:ccs-prov-in} is dan $!A \in \Gamma$ en $!B \in \Gamma$, en dat
+moesten we hebben.
 
-Nu van rechts naar links. Neem $!A \in \Gamma$ en $!B \in \Gamma$
-aan. Uit
+Nu van rechts naar links. Stel dat $!A \in \Gamma$ en $!B \in \Gamma$.
+Volgens
 \iftag{FOL}{%
   \tagrefs{prfSC/{fol:seq:ppr:prop:provability-land},
     prfND/{fol:ntd:ppr:prop:provability-land},
@@ -128,16 +125,15 @@ aan. Uit
     prfND/{pl:ntd:ppr:prop:provability-land},
     prfAX/{pl:axd:ppr:prop:provability-land},
     prfTab/{pl:tab:ppr:prop:provability-land}}}, onderdeel~(2),
-volgt $\Gamma \Proves !A \land !B$. Volgens
-\olref{prop:ccs-prov-in} geldt dus $!A \land !B \in \Gamma$.}}
+geldt dan $\Gamma \Proves !A \land !B$. Volgens
+\olref{prop:ccs-prov-in} is dan $!A \land !B \in \Gamma$.}}
 
 \tagitem{defOr}{}{%
 \iftag{probOr}{Opgave.}{%
-Eerst bewijzen we: als $!A \lor !B \in \Gamma$, dan geldt
-$!A \in \Gamma$ of $!B \in \Gamma$. Stel dat
-$!A \lor !B \in \Gamma$, maar dat $!A \notin \Gamma$ en
-$!B \notin \Gamma$. Omdat $\Gamma$ !!{complete} is, geldt
-$\lnot !A \in \Gamma$ en $\lnot !B \in \Gamma$. Uit
+Eerst laten we zien: als $!A \lor !B \in \Gamma$, dan is $!A \in \Gamma$
+of $!B \in \Gamma$. Stel dat $!A \lor !B \in \Gamma$, maar dat $!A \notin
+\Gamma$ en $!B \notin \Gamma$. Omdat $\Gamma$ !!{complete} is, is dan
+$\lnot !A \in \Gamma$ en $\lnot !B \in \Gamma$. Volgens
 \iftag{FOL}{%
   \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},
     prfND/{fol:ntd:ppr:prop:provability-lor},
@@ -147,11 +143,11 @@ $\lnot !A \in \Gamma$ en $\lnot !B \in \Gamma$. Uit
     prfND/{pl:ntd:ppr:prop:provability-lor},
     prfAX/{pl:axd:ppr:prop:provability-lor},
     prfTab/{pl:tab:ppr:prop:provability-lor}}},
-onderdeel~(1), volgt dan dat $\Gamma$ inconsistent is. Dat kan niet.
-Dus geldt $!A \in \Gamma$ of $!B \in \Gamma$.
+onderdeel~(1), is $\Gamma$ dan inconsistent, en dat is een tegenspraak.
+Er moet dus wel gelden dat $!A \in \Gamma$ of $!B \in \Gamma$.
 
-Voor de andere richting nemen we aan dat $!A \in \Gamma$ of
-$!B \in \Gamma$. Uit
+Dan de andere richting. Stel dat $!A \in \Gamma$ of $!B \in \Gamma$.
+Volgens
 \iftag{FOL}{%
   \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},
     prfND/{fol:ntd:ppr:prop:provability-lor},
@@ -161,15 +157,15 @@ $!B \in \Gamma$. Uit
     prfND/{pl:ntd:ppr:prop:provability-lor},
     prfAX/{pl:axd:ppr:prop:provability-lor},
     prfTab/{pl:tab:ppr:prop:provability-lor}}}, onderdeel~(2),
-volgt $\Gamma \Proves !A \lor !B$. Volgens
-\olref{prop:ccs-prov-in} geldt dus $!A \lor !B \in \Gamma$.}}
+geldt dan $\Gamma \Proves !A \lor !B$. Volgens
+\olref{prop:ccs-prov-in} is dan $!A \lor !B \in \Gamma$, en dat moesten we
+hebben.}}
 
 \tagitem{defIf}{}{%
 \iftag{probIf}{Opgave.}{%
-Eerst van links naar rechts. Stel dat $!A \lif !B \in \Gamma$. Neem
-nu voor een tegenspraak aan dat $!A \in \Gamma$ en
-$!B \notin \Gamma$. We hebben dan $!A \lif !B \in \Gamma$ en
-$!A \in \Gamma$. Uit
+Eerst van links naar rechts. Stel dat $!A \lif !B \in \Gamma$, en stel dat
+toch $!A \in \Gamma$ en $!B \notin \Gamma$. Dan hebben we dus $!A \lif !B
+\in \Gamma$ en $!A \in \Gamma$. Volgens
 \iftag{FOL}{%
   \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif},
     prfND/{fol:ntd:ppr:prop:provability-lif},
@@ -179,11 +175,11 @@ $!A \in \Gamma$. Uit
     prfND/{pl:ntd:ppr:prop:provability-lif},
     prfAX/{pl:axd:ppr:prop:provability-lif},
     prfTab/{pl:tab:ppr:prop:provability-lif}}}, onderdeel~(1),
-volgt $\Gamma \Proves !B$. Volgens \olref{prop:ccs-prov-in} geldt dan
-$!B \in \Gamma$. Dat botst met onze aanname dat $!B \notin \Gamma$.
+geldt dan $\Gamma \Proves !B$. Maar volgens \olref{prop:ccs-prov-in} is
+dan $!B \in \Gamma$, en dat botst met de aanname dat $!B \notin \Gamma$.
 
-Nu van rechts naar links. Bekijk eerst het geval $!A \notin \Gamma$.
-Omdat $\Gamma$ !!{complete} is, geldt dan $\lnot !A \in \Gamma$. Uit
+Nu van rechts naar links. Neem eerst het geval dat $!A \notin \Gamma$.
+Omdat $\Gamma$ !!{complete} is, is dan $\lnot !A \in \Gamma$. Volgens
 \iftag{FOL}{%
   \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif},
     prfND/{fol:ntd:ppr:prop:provability-lif},
@@ -193,10 +189,11 @@ Omdat $\Gamma$ !!{complete} is, geldt dan $\lnot !A \in \Gamma$. Uit
     prfND/{pl:ntd:ppr:prop:provability-lif},
     prfAX/{pl:axd:ppr:prop:provability-lif},
     prfTab/{pl:tab:ppr:prop:provability-lif}}}, onderdeel~(2),
-volgt $\Gamma \Proves !A \lif !B$. Volgens
-\olref{prop:ccs-prov-in} geldt dus $!A \lif !B \in \Gamma$.
+geldt dan $\Gamma \Proves !A \lif !B$. En dan krijgen we, weer met
+\olref{prop:ccs-prov-in}, dat $!A \lif !B \in \Gamma$, en dat moesten we
+hebben.
 
-Bekijk ten slotte het geval $!B \in \Gamma$. Uit
+Neem nu het geval dat $!B \in \Gamma$. Volgens
 \iftag{FOL}{%
   \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif},
     prfND/{fol:ntd:ppr:prop:provability-lif},
@@ -206,8 +203,8 @@ Bekijk ten slotte het geval $!B \in \Gamma$. Uit
     prfND/{pl:ntd:ppr:prop:provability-lif},
     prfTab/{pl:tab:ppr:prop:provability-lif},
     prfAX/{pl:axd:ppr:prop:provability-lif}}},
-opnieuw onderdeel~(2), volgt $\Gamma \Proves !A \lif !B$. Volgens
-\olref{prop:ccs-prov-in} geldt dus $!A \lif !B \in \Gamma$.}}
+weer onderdeel~(2), geldt dan $\Gamma \Proves !A \lif !B$. Volgens
+\olref{prop:ccs-prov-in} is dan $!A \lif !B \in \Gamma$.}}
 \end{enumerate}
 \end{proof}
 

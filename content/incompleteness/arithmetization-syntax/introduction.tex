@@ -9,77 +9,74 @@
 \olfileid[nl-gewoon]{inc}{art}{int}
 \olsection{Waarom we syntaxis met getallen coderen}
 
-We willen berekenbaarheid en logica met elkaar verbinden. Daarvoor
-moeten we kunnen rekenen met de dingen waarmee de logica werkt:
-symbolen, termen, !!{formula}s en !!{derivation}s. We moeten ook
-bewerkingen daarop en hun eigenschappen en onderlinge verbanden kunnen
-behandelen. Bij sommige berekeningsmodellen kan dat rechtstreeks. Die
-werken met berekenbare functies en relaties op symbolen, rijen symbolen
-en andere dingen die daaruit zijn opgebouwd. Dat kan doordat elk
-syntactisch object eindig is en de gebruikte symbolen uit
-!!a{enumerable}s verzameling komen. Maar niet elk berekeningsmodel werkt
-met symbolen. Het model van de recursieve functies werkt alleen met
-getallen en met functies en relaties op getallen. Ook willen we
-syntaxis kunnen behandelen binnen theorieën die in de taal van de
-rekenkunde zijn geschreven. Daarom gaan we syntaxis \emph{met getallen
-coderen}. Een syntactisch object krijgt een getal, een bewerking daarop
-wordt een functie op natuurlijke getallen en een verband tussen zulke
-objecten wordt een relatie op natuurlijke getallen. Dit idee gaat
-terug op Leibniz.
+Willen we berekenbaarheid en logica met elkaar verbinden, dan moeten we met de
+dingen uit de logica (tekens, termen, !!{formula}s, !!{derivation}s) kunnen
+rekenen, en ook met hun eigenschappen, hun relaties en wat je ermee kunt doen. Dat
+kan rechtstreeks, met berekenbare functies en relaties op tekens, op rijen
+tekens en op andere dingen die daaruit zijn opgebouwd. In sommige
+rekenmodellen gaat dat ook, want alles in de syntaxis van de logica is eindig, en
+opgebouwd uit !!{enumerable}s verzamelingen tekens. Maar andere modellen, zoals de
+recursieve functies, kennen alleen getallen, en functies en relaties op
+getallen. En uiteindelijk willen we ook binnen bepaalde theorieën met
+syntaxis kunnen werken, namelijk in theorieën in de taal van de rekenkunde, en die
+gaat alleen over getallen.
+Daarom gaan we de syntaxis \emph{met getallen coderen} (aritmetiseren): de
+dingen uit de syntaxis worden getallen, wat je ermee doet wordt een functie
+op getallen, en hun relaties worden relaties tussen getallen. Het idee om
+syntactische dingen een getal te geven, gaat terug op Leibniz.
 
-De eerste stap is vrij eenvoudig: we geven elk symbool een getal als
-``code''. Sommige soorten symbolen zijn lastiger, want er zijn
-oneindig veel !!{variable}s en voor elke plaatsigheid~$n$---elk mogelijk
-aantal invoerplaatsen---ook oneindig veel !!{function}s. Maar natuurlijk kunnen we de codes volgens een vast systeem kiezen,
-zodat bijvoorbeeld $\Obj v_2$ en $\Obj v_3$ verschillende codes
-krijgen. Een hele rij symbolen, zoals termen en !!{formula}s, coderen
-is lastiger. We kunnen echter eerst een rij getallen met machten van
-priemgetallen coderen. Daarna vervangen we ieder symbool door zijn code
-en coderen we de zo verkregen getallenrij. Dezelfde aanpak werkt voor
-rijen en andere rangschikkingen van !!{formula}s, waaronder
-!!{derivation}s. Het hele uitgebreide stelsel heet
-``G\"odelnummering''. Het getal dat een term, !!{formula} of
-!!{derivation} krijgt, heet zijn G\"odelgetal.
+Tekens een getal geven als ``code'' is nog vrij eenvoudig. Een paar
+tekens zijn wat lastiger, want er zijn bijvoorbeeld oneindig veel
+!!{variable}s, en zelfs oneindig veel $n$-plaatsige !!{function}s voor
+elke~$n$. Maar natuurlijk kun je de getallen systematisch zo uitdelen dat
+bijvoorbeeld $\Obj v_2$ en $\Obj v_3$ verschillende codes krijgen. Rijen
+tekens (zoals termen en !!{formula}s) zijn een groter probleem. Maar als
+we met rijen getallen kunnen werken en daarvoor alleen rekenkunde nodig
+hebben (bijvoorbeeld door ze te coderen met machten van priemgetallen), dan
+kunnen we de codes van losse tekens uitbreiden tot codes van rijen
+tekens, en dan verder tot rijen of andere samenstellingen van
+!!{formula}s, zoals !!{derivation}s. Deze uitgebreide codering heet
+``G\"odelnummering''. Elke term, elke !!{formula} en elke !!{derivation}
+krijgt een G\"odelgetal.
 
-We kiezen de codering van rijen zo dat berekenbare functies met de
-codes kunnen werken. Daardoor kunnen we ook met G\"odelgetallen
-rekenen. Alle functies die we daarvoor nodig hebben, zullen primitief
-recursief zijn. Uit de code van een rij kunnen we bijvoorbeeld met een
-primitief recursieve functie de lengte en het $i$-de element berekenen.
-Is die code het G\"odelgetal van !!a{formula}~$!A$, dan krijgen we zo
-ook de lengte van die !!{formula} en de code van het $i$-de symbool in
-die !!{formula}, uitgaande van het G\"odelgetal van~$!A$. Het kost meer
-werk om te bewijzen dat ook de test ``is dit getal het G\"odelgetal
-van een welgevormde term of van een correcte !!{derivation}?'' primitief
-recursief is. Toch kan dat, want de betrokken rijen---termen,
-!!{formula}s en !!{derivation}s---zijn inductief gedefinieerd: vaste
-opbouwregels bepalen stap voor stap welke rijen meetellen.
+We coderen een rij tekens dus als de rij van hun codes, en we kiezen een
+codering van rijen waar berekenbare functies mee overweg kunnen. Dan kunnen
+berekenbare functies ook met G\"odelgetallen overweg. In de praktijk zijn
+alle functies die we nodig hebben primitief recursief. Zo kun je uit de code
+van een rij primitief recursief uitrekenen hoe lang de rij is, en wat het
+$i$-de element is. Is de code van de rij bijvoorbeeld het G\"odelgetal van
+!!a{formula}~$!A$, dan zien we meteen dat je uit het G\"odelgetal van~$!A$
+ook kunt uitrekenen hoe lang !!a{formula} is, en wat (de code van) het
+$i$-de teken erin is. Iets lastiger is het om te bewijzen dat bijvoorbeeld
+ook de eigenschap ``het G\"odelgetal zijn van een goed gevormde term, of van
+een correcte !!{derivation}'' primitief recursief is. Toch lukt dat, omdat de
+rijen waar het om gaat (termen, !!{formula}s, !!{derivation}s) inductief zijn
+gedefinieerd.
 
-Neem als voorbeeld substitutie. Als $!A$ een formule, $x$ een variabele
-en $t$ een term is, dan betekent $\Subst{!A}{t}{x}$ dat we elk vrij
-voorkomen van~$x$ in~$!A$ door~$t$ vervangen. Stel dat $!A$, $x$ en
-$t$ de G\"odelgetallen $k$, $l$ en $m$ hebben, in die volgorde. Ons
-codesysteem geeft dan ook een G\"odelgetal aan $\Subst{!A}{t}{x}$,
-zeg~$n$. De koppeling van $k$, $l$ en $m$ aan $n$ is de rekenkundige
-tegenhanger van substitutie. Op het niveau van de syntaxis stuurt de
-substitutiebewerking $!A$, $x$ en $t$ naar $\Subst{!A}{t}{x}$. Op het
-niveau van de codes doet de bijbehorende functie hetzelfde: zij stuurt
-de G\"odelgetallen $k$, $l$ en $m$ naar het G\"odelgetal~$n$. We
-zullen zien dat deze functie primitief recursief is.
+Neem substitutie als voorbeeld. Als $!A$ een formule is, $x$ een variabele en
+$t$ een term, dan krijg je $\Subst{!A}{t}{x}$ door~$x$ in~$!A$ overal waar
+die vrij voorkomt te vervangen door~$t$. Stel nu dat $!A$, $x$ en $t$ een
+G\"odelgetal hebben gekregen, zeg $k$, $l$ en $m$. Dan krijgt
+$\Subst{!A}{t}{x}$ op dezelfde manier ook een G\"odelgetal, zeg~$n$. De
+functie die van $k$, $l$ en $m$ het getal $n$ maakt, is de rekenkundige
+tegenhanger van substitutie. Substitutie maakt van $!A$, $x$ en $t$ de
+formule $\Subst{!A}{t}{x}$, en de gecodeerde substitutie maakt van de
+G\"odelgetallen $k$, $l$ en $m$ het G\"odelgetal~$n$. We zullen zien dat die
+functie primitief recursief is.
 
-Deze codering van syntaxis is meer dan een abstract idee. De taal van
-de rekenkunde is niet gemaakt om over een taal te ``spreken.'' Toch
-bleek dat zij dankzij getalcodes ingewikkelde eigenschappen van
-uitdrukkingen kan vastleggen. Dan is het nog maar een kleine stap naar de vraag wat een theorie in die taal, zoals de rekenkunde van Peano, over haar eigen taal kan \emph{bewijzen} (bijvoorbeeld of !!{sentence}s bewijsbaar of waar zijn). Dat brengt ons bij de beroemde
-stellingen van G\"odel over wat niet te bewijzen is en van Tarski over
-de ondefinieerbaarheid van waarheid: in de taal van de rekenkunde kan
-niet één formule voor elke gecodeerde rekenkundige zin precies
-vastleggen of die zin waar is. Maar de truc om syntaxis met getallen te coderen is ook belangrijk in de berekenbaarheidstheorie. Die helpt ons vast te stellen wat een theorie
-in beginsel kan berekenen en hoe verschillende berekeningsmodellen zich
-tot elkaar verhouden. We kunnen ook andere dingen en eigenschappen met
-getallen coderen. Zo kunnen we de momentopnamen van de band, toestand
-en kop van een turingmachine---de configuraties---en haar berekeningen
-coderen. Daardoor kunnen recursieve functies bijvoorbeeld een
-berekening van een turingmachine nabootsen.
+Syntaxis met getallen coderen is niet alleen leuk om over na te denken. Al
+was het toen wel een echte ontdekking dat talen zoals die van de rekenkunde,
+die niets in huis hebben om over talen te ``praten'', uiteindelijk toch
+ingewikkelde eigenschappen van uitdrukkingen kunnen vastleggen. Dan is het nog maar een kleine stap naar de vraag wat een theorie in die taal, zoals de rekenkunde van Peano, over haar eigen taal kan \emph{bewijzen} (bijvoorbeeld of !!{sentence}s bewijsbaar of waar zijn). Zo komen we bij de beroemde stellingen
+over wat niet kan, van G\"odel (over onbewijsbaarheid) en van Tarski (dat
+waarheid niet te definiëren is). Maar de truc om syntaxis met getallen te
+coderen is ook nodig om belangrijke resultaten uit de
+berekenbaarheidstheorie te bewijzen, bijvoorbeeld over hoeveel een theorie
+kan berekenen, of over hoe verschillende modellen van berekenbaarheid zich
+tot elkaar verhouden. En het is een voorbeeld van hoe je ook andere dingen en
+eigenschappen met getallen kunt coderen. Zo kun je configuraties en
+berekeningen (van turingmachines bijvoorbeeld) net zo goed met getallen
+coderen, en dan kun je berekeningen in het ene model (turingmachines, zeg)
+nabootsen in het andere (recursieve functies, zeg).
 
 \end{document}

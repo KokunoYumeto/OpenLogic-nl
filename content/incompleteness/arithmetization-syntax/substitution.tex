@@ -9,25 +9,20 @@
 \olfileid[nl-gewoon]{inc}{art}{sub}
 \olsection{Een term invullen (substitutie)}
 
-Bij substitutie vervangen we alle vrije voorkomens van
-!!a{variable}~$u$ in !!a{formula}~$!A$ door een term~$t$. Het
-resultaat schrijven we als $\Subst{!A}{t}{u}$. Dezelfde bewerking kan
-met de G\"odelgetallen van !!{variable}s, !!{formula}s en termen
-worden uitgevoerd. Op die codes is zij primitief recursief.
+Je weet nog wat substitutie is: we vervangen !!a{variable}~$u$ in
+!!a{formula}~$!A$ overal waar die vrij voorkomt door een term~$t$, en schrijven
+$\Subst{!A}{t}{u}$. Doe je dat met de G\"odelgetallen van !!{variable}s,
+!!{formula}s en termen, dan is die bewerking primitief recursief.
 
 \begin{prop}\ollabel{prop:subst-primrec}
-Er is een primitief recursieve functie $\fn{Subst}(x, y, z)$. Zij
-krijgt achtereenvolgens de code van de formule, de term en de
-variabele, en geeft de code van de formule na het invullen:
+Er is een primitief recursieve functie $\fn{Subst}(x, y, z)$ waarvoor geldt:
 \[
 \fn{Subst}(\Gn{!A}, \Gn{t}, \Gn{u}) = \Gn{\Subst{!A}{t}{u}}.
 \]
 \end{prop}
 
 \begin{proof}
-De hulpfunctie $\fn{hSubst}$ bouwt de nieuwe rij symbolen van links
-naar rechts op. Na een aantal plaatsen bevat zij het resultaat tot
-daar. We definiëren haar met primitieve recursie:
+We definiëren eerst een functie $\fn{hSubst}$, met primitieve recursie:
 \begin{multline*}
 \begin{aligned}
 \fn{hSubst}(x, y, z, 0) & = \emptyseq \\
@@ -38,20 +33,15 @@ daar. We definiëren haar met primitieve recursie:
 \fn{append}(\fn{hSubst}(x, y, z, i), (x)_{i}) & \text{anders.}
 \end{cases}
 \end{multline*}
-Bij een vrij voorkomen voegen we dus de code van de hele term toe. Op
-iedere andere plaats nemen we het oorspronkelijke symbool over. Zodra
-alle plaatsen zijn behandeld, is de vervanging klaar. Daarom
-definiëren we $\fn{Subst}(x, y, z)$ als
+Dan kunnen we $\fn{Subst}(x, y, z)$ definiëren als
 $\fn{hSubst}(x, y, z, \len{x})$.
 \end{proof}
 
 \begin{prop}
 \ollabel{prop:free-for}
-De relatie $\fn{FreeFor}(x, y, z)$ is primitief recursief. Zij geldt
-precies als de term met G\"odelgetal~$y$ !!{free for} de variabele met
-G\"odelgetal~$z$ in de formule met G\"odelgetal~$x$ is. Dat wil zeggen
-dat we de term kunnen invullen zonder dat een variabele uit die term
-daardoor gebonden raakt.
+De relatie $\fn{FreeFor}(x, y, z)$, die geldt precies als de term met
+G\"odelgetal~$y$ !!{free for} de variabele met G\"odelgetal~$z$ is in de
+formule met G\"odelgetal~$x$, is primitief recursief.
 \end{prop}
 
 \begin{proof} Opgave. \end{proof}

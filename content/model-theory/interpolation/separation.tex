@@ -10,22 +10,18 @@
 
 \olsection{Het scheiden van \printtoken{p}{sentence}}
 
-Voor het bewijs van de interpolatiestelling hebben we eerst wat voorbereiding
-nodig. Een interpolant voor $!A$ en $!B$ is !!a{sentence}~$!C$ waarvoor
-$!A \Entails !C$ en $!C \Entails !B$. Met contrapositie kun je de tweede eis
-ook schrijven als $\lnot !B \Entails \lnot !C$. Een !!{sentence}~$!C$ met
-deze eigenschap \emph{scheidt} $!A$ en $\lnot !B$. Een interpolant voor $!A$
-en $!B$ zoeken is dus hetzelfde als !!a{sentence} zoeken die $!A$ en
-$\lnot !B$ scheidt. We gebruiken dadelijk een ruimere versie van dit idee:
-een zin die twee \emph{verzamelingen} !!{sentence}s scheidt.
+Voordat we aan het bewijs van de interpolatiestelling kunnen beginnen, is er wat voorwerk nodig. Een interpolant voor $!A$ en $!B$ is
+!!a{sentence}~$!C$ waarvoor $!A \Entails !C$ en $!C \Entails !B$. Door contrapositie geldt dat laatste precies als
+$\lnot !B \Entails \lnot !C$. Van !!a{sentence}~$!C$ met deze eigenschap zeggen we dat hij $!A$ en $\lnot !B$ \emph{scheidt}. Een interpolant
+voor $!A$ en $!B$ zoeken is dus hetzelfde als !!a{sentence} zoeken die $!A$ en $\lnot !B$ scheidt. Zoals zo vaak is het handig om het wat
+algemener te bekijken, met een zin die twee \emph{verzamelingen} !!{sentence}s scheidt.
 
 \begin{defn}
 Een zin $!C$ \emph{scheidt} de verzamelingen zinnen $\Gamma$ en $\Delta$
-precies als $\Gamma \Entails !C$ en $\Delta \Entails \lnot !C$. Bestaat zo'n
-!!{sentence} niet, dan zijn $\Gamma$ en $\Delta$ \emph{onscheidbaar}.
+precies als $\Gamma \Entails !C$ en $\Delta \Entails \lnot !C$. Is er zo'n !!{sentence} niet, dan zijn $\Gamma$ en $\Delta$ \emph{onscheidbaar}.
 \end{defn}
 
-Hieronder zie je hoe de verzamelingen modellen van $\Gamma$, $\Delta$ en
+Hieronder zie je hoe de klassen van modellen van $\Gamma$, $\Delta$ en
 $!C$ in elkaar liggen:
 \begin{figure}[h]
   \centering
@@ -45,75 +41,53 @@ $!C$ in elkaar liggen:
 
 
 \begin{lem}\ollabel{lem:sep1}
-Laat $\Lang{L}_0$ de taal zijn met alle !!{constant}s, !!{function}s en
-!!{predicate}s (behalve $\doteq$) die \emph{zowel} in $\Gamma$ als in $\Delta$
-voorkomen. Maak daaruit $\Lang{L}'_0$ door oneindig veel nieuwe
-!!{constant}s $\Obj c_n$ voor $n \ge 0$ toe te voegen. Als $\Gamma$ en
-$\Delta$ in $\Lang{L}_0$ onscheidbaar zijn, blijven ze dat ook in
-$\Lang{L}'_0$.
+Neem voor $\Lang{L}_0$ de taal met alle !!{constant}s, !!{function}s en !!{predicate}s (behalve $\doteq$) die \emph{zowel} in $\Gamma$ als in
+$\Delta$ voorkomen, en maak daar $\Lang{L}'_0$ van door er oneindig veel nieuwe !!{constant}s $\Obj c_n$ met $n \ge 0$ aan toe te voegen. Zijn
+$\Gamma$ en $\Delta$ onscheidbaar in $\Lang{L}_0$, dan zijn ze dat ook in $\Lang{L}'_0$.
 \end{lem}
 
 \begin{proof}
-We bewijzen dit uit het ongerijmde. Neem dus aan dat $\Gamma$ en $\Delta$ in
-$\Lang{L}'_0$ toch worden gescheiden. Dan geldt $\Gamma \Entails
-\Subst{!C}{c}{x}$ en $\Delta \Entails \lnot \Subst{!C}{c}{x}$ voor een $!C \in
-\Lang{L}_0$. Hier is $c$ een nieuw !!{constant}. Als $!C$ meer dan één
-zo'n nieuw !!{constant} bevat, werkt hetzelfde argument. Door de
-compactheidsstelling zijn al \emph{eindige} deelverzamelingen $\Gamma_0$ van
-$\Gamma$ en $\Delta_0$ van $\Delta$ genoeg: $\Gamma_0 \Entails
-\Subst{!C}{c}{x}$ en $\Delta_0 \Entails \lnot \Subst{!C}{c}{x}$. Laat $!G$
-de conjunctie van alle !!{formula}s in $\Gamma_0$ zijn, dus die formules
-samengevoegd met `en'. Laat $!H$ op dezelfde manier de conjunctie van alle
-!!{formula}s in $\Delta_0$ zijn. Dan geldt
+We bewijzen dit indirect. Stel, om een tegenspraak te krijgen, dat $\Gamma$ en $\Delta$ in $\Lang{L}'_0$ wel te scheiden zijn. Dan geldt
+$\Gamma \Entails \Subst{!C}{c}{x}$ en $\Delta \Entails \lnot \Subst{!C}{c}{x}$ voor een of andere $!C \in \Lang{L}_0$ (waarbij $c$ een nieuw
+!!{constant} is; zitten er in $!C$ meer dan één van die nieuwe !!{constant}s, dan gaat het net zo). Volgens de compactheidsstelling zijn er
+\emph{eindige} deelverzamelingen $\Gamma_0$ van $\Gamma$ en $\Delta_0$ van $\Delta$ waarvoor al $\Gamma_0 \Entails \Subst{!C}{c}{x}$ en
+$\Delta_0 \Entails \lnot \Subst{!C}{c}{x}$. Noem de conjunctie van alle !!{formula}s in $\Gamma_0$ nu $!G$, en die van alle !!{formula}s in
+$\Delta_0$ noemen we $!H$. Dan geldt
 \begin{align*}
   !G & \Entails \Subst{!C}{c}{x}, & !H  \Entails \lnot \Subst{!C}{c}{x}.
 \end{align*}
-Kijk eerst naar de gevolgtrekking links. Met de generalisatieregel krijgen we
-$!G \Entails \lforall[x][!C]$. Draai de gevolgtrekking rechts met
-contrapositie om. Dat geeft $\Subst{!C}{c}{x} \Entails \lnot !H$, en daaruit
-volgt ook $\lforall[x][!C] \Entails \lnot \delta$. Nogmaals contrapositie
-geeft $!H \Entails \lnot \lforall[x][!C]$. Ten slotte gebruiken we
-monotoniciteit: een gevolgtrekking blijft geldig als er premissen bijkomen.
-Daarom geldt
+Uit het eerste krijgen we door generalisatie $!G \Entails \lforall[x][!C]$, en uit het tweede door contrapositie
+$\Subst{!C}{c}{x} \Entails \lnot !H$, en dus ook $\lforall[x][!C] \Entails \lnot \delta$. Nog een keer contrapositie geeft
+$!H \Entails \lnot \lforall[x][!C]$. En door monotoniciteit geldt dan
 \begin{align*}
   \Gamma &\Entails \lforall[x][!C], & 
   \Delta & \Entails \lnot \lforall[x][!C],
 \end{align*}
-en dus scheidt $\lforall[x][!C]$ de verzamelingen $\Gamma$ en $\Delta$ in
+dus scheidt $\lforall[x][!C]$ de verzamelingen $\Gamma$ en $\Delta$ in
 $\Lang{L}_0$.
 \end{proof}
 
 \begin{lem}\ollabel{lem:sep2}
-Neem aan dat $\Gamma \cup \{ \lexists[x][!S] \}$ en $\Delta$
-onscheidbaar zijn. Laat $c$ een nieuw !!{constant} zijn dat niet voorkomt in
-$\Gamma$, $\Delta$ of $!S$. Dan zijn ook $\Gamma \cup \{
+Stel dat $\Gamma \cup \{ \lexists[x][!S] \}$ en $\Delta$ onscheidbaar zijn, en dat $c$ een nieuw !!{constant} is dat niet in $\Gamma$,
+$\Delta$ of $!S$ voorkomt. Dan zijn ook $\Gamma \cup \{
 \lexists[x][!S], \Subst{!S}{c}{x} \}$ en $\Delta$ onscheidbaar.
 \end{lem}
 
 \begin{proof}
-Neem voor een tegenspraak aan dat $!C$ de verzamelingen $\Gamma \cup \{
-\lexists[x][!S], \Subst{!S}{c}{x}\}$ en $\Delta$ scheidt. Neem tegelijk aan
-dat $\Gamma \cup \{\lexists[x][!S] \}$ en $\Delta$ onscheidbaar zijn. Er
-zijn twee gevallen:
+Stel, om een tegenspraak te krijgen, dat $!C$ de verzamelingen $\Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x}\}$ en $\Delta$ scheidt, terwijl
+$\Gamma \cup \{\lexists[x][!S] \}$ en $\Delta$ onscheidbaar zijn. We onderscheiden twee gevallen:
 \begin{enumerate}
-\item $c$ komt niet voor in $!C$. Dan is $\Gamma \cup
-  \{\lexists[x][!S], \lnot!C \}$ vervulbaar. Anders zou $!C$ de
-  verzamelingen $\Gamma \cup \{\lexists[x][!S] \}$ en $\Delta$ namelijk
-  scheiden. De verzameling blijft vervulbaar als $\Subst{!S}{c}{x}$ wordt
-  toegevoegd. Daarom scheidt $!C$ de verzamelingen $\Gamma \cup \{
-  \lexists[x][!S], \Subst{!S}{c}{x} \}$ en $\Delta$ toch niet.
-\item $c$ komt wel voor in $!C$. Dan heeft $!C$ de vorm
-  $\Subst{!C}{c}{x}$. We hebben dus
+\item $c$ komt niet voor in $!C$. Dan is $\Gamma \cup \{\lexists[x][!S], \lnot!C \}$ vervulbaar (anders zou $!C$ de verzamelingen
+  $\Gamma \cup \{\lexists[x][!S] \}$ en $\Delta$ scheiden). Dat blijft zo als je $\Subst{!S}{c}{x}$ toevoegt, dus scheidt $!C$ de verzamelingen
+  $\Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ en $\Delta$ toch niet, en dat is een tegenspraak.
+\item $c$ komt wel voor in $!C$. Dan heeft $!C$ de vorm $\Subst{!C}{c}{x}$, en geldt
   \[
   \Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x}\} \Entails \Subst{!C}{c}{x},
   \]
-  en daaruit volgt met de deductiestelling en generalisatie $\Gamma,
-  \lexists[x][!S] \Entails \lforall[x][(!S \lif !C)]$. Uiteindelijk krijgen
-  we $\Gamma \cup \{ \lexists[x][!S] \} \Entails \lexists[x][!C]$.
-  Anderzijds geldt $\Delta \Entails \lnot \Subst{!C}{c}{x}$. Generalisatie
-  geeft dus $\Delta \Entails \lnot \lexists[x][!C]$. De verzamelingen
-  $\Gamma \cup \{\lexists[x][!S] \}$ en $\Delta$ zijn daarmee scheidbaar.
-  Dat is de gezochte tegenspraak.
+  en dus, door de deductiestelling en generalisatie, $\Gamma, \lexists[x][!S] \Entails \lforall[x][(!S \lif !C)]$, en uiteindelijk
+$\Gamma \cup \{ \lexists[x][!S] \} \Entails \lexists[x][!C]$. Aan de andere kant geldt $\Delta \Entails \lnot \Subst{!C}{c}{x}$, en dus door
+generalisatie $\Delta \Entails \lnot \lexists[x][!C]$. Dus zijn $\Gamma \cup \{\lexists[x][!S] \}$ en $\Delta$ te scheiden, en dat is een
+tegenspraak.
 \end{enumerate}
 \end{proof}
 

@@ -10,19 +10,16 @@
 \olsection{Functies omkeren}
 
 \begin{explain}
-Je kunt een functie zien als iets dat een invoer naar een uitvoer
-stuurt. Dan ligt één vraag voor de hand: kan dat ook ``omgekeerd''?
-Bijvoorbeeld: de opvolgerfunctie $f(x) = x + 1$ kun je omkeren. De
-functie $g(y) = y - 1$ maakt dan ``ongedaan'' wat $f$ doet.
+Een functie zien we als een afbeelding. Dan ligt één vraag voor de hand: kun je zo'n
+afbeelding ook ``omkeren''? De opvolgerfunctie $f(x) = x + 1$ bijvoorbeeld kun je
+omkeren, want de functie $g(y) = y - 1$ maakt ``ongedaan'' wat $f$ doet.
 
-Maar je moet wel opletten. De definitie van~$g$ geeft een functie
-$\Int \to \Int$, maar geen \emph{functie} $\Nat \to \Nat$, want
-$g(0) \notin \Nat$. Zelfs bij zo'n eenvoudig voorbeeld is dus niet
-meteen duidelijk of je een functie kunt omkeren. Dat kan afhangen van
-het domein en codomein: van de verzameling waaruit de invoer komt en de
-verzameling waarin de uitvoer moet liggen.
+Maar we moeten oppassen. De definitie van~$g$ geeft wel een functie
+$\Int \to \Int$, maar geen \emph{functie} $\Nat \to \Nat$, want $g(0) \notin \Nat$.
+Zelfs in zo'n eenvoudig geval is dus niet meteen duidelijk of je een functie kunt
+omkeren. Het kan afhangen van het domein en het codomein.
 
-Daarvoor gebruiken we het begrip inverse van een functie.
+Om dat preciezer te zeggen, gebruiken we het begrip inverse van een functie.
 \end{explain}
 
 \begin{defn}
@@ -35,31 +32,28 @@ Als $f$ een inverse~$g$ heeft, schrijven we vaak $f^{-1}$ in plaats
 van~$g$.
 
 \begin{explain}
-Nu zoeken we uit wanneer een functie een inverse heeft. Voor
-$f\colon A \to B$ lijkt $g\colon B \to A$ een goede keuze. We zouden
-deze functie als volgt willen ``definiëren'':
+Wanneer heeft een functie een inverse? Een goede kandidaat voor een inverse
+van $f\colon A \to B$ is de functie $g\colon B \to A$, ``gedefinieerd'' door
 \[
 g(y) = \text{``de'' $x$ waarvoor $f(x) = y$.}
 \]
-De aanhalingstekens rond ``definiëren'' (en rond ``de'') verraden al
-dat dit nog geen echte definitie is. Dit werkt namelijk niet altijd.
-Om hiermee een functie te bepalen, moet er precies één~$x$ zijn
-waarvoor $f(x) = y$. De uitvoer van~$g$ moet maar op één manier zijn
-vastgelegd. Ook moet er voor elke $y \in B$ een uitvoer zijn. Als er
-$x_1$ en $x_2 \in A$ zijn met $x_1 \neq x_2$ maar $f(x_1) = f(x_2)$,
-dan heeft $g(y)$ geen unieke waarde voor $y = f(x_1) = f(x_2)$. En als
-er helemaal geen~$x$ is waarvoor $f(x) = y$, dan is $g(y)$ helemaal
-niet vastgelegd. Kortom, $g$ is alleen zo te definiëren als $f$ zowel
-!!{injective} is (verschillende invoeren krijgen verschillende
-uitvoeren) als !!{surjective} (elke mogelijke uitvoer wordt bereikt).
+Maar de aanhalingstekens rond ``gedefinieerd'' (en rond ``de'') verraden al
+dat dit geen definitie is. Of ze werkt in elk geval lang niet altijd. Om
+van~$g$ een functie te maken, mag er namelijk maar één~$x$ zijn waarvoor $f(x)
+= y$, want anders weet je niet wat de uitvoer van~$g$ is. En er moet er ook
+één zijn, bij elke $y \in B$. Dat kan dus op twee manieren misgaan. Als er
+$x_1$ en $x_2 \in A$ zijn met $x_1 \neq x_2$ maar $f(x_1) = f(x_2)$, dan ligt
+$g(y)$ niet vast voor $y = f(x_1) = f(x_2)$. En is er helemaal geen~$x$
+waarvoor $f(x) = y$, dan is er voor $g(y)$ helemaal niets vastgelegd. Kortom:
+om $g$ zo te kunnen definiëren, moet $f$~zowel !!{injective} als
+!!{surjective} zijn.
 
-We nemen dit stap voor stap en splitsen de vraag in twee delen. Neem
-een functie~$f\colon A \to B$. Wanneer bestaat er een functie
-$g\colon B \to A$ waarvoor $g(f(x)) = x$? Zo'n $g$ ``maakt ongedaan''
-wat $f$ doet en heet een \emph{linksinverse} van~$f$. En wanneer bestaat
-er een functie $h\colon B \to A$ waarvoor $f(h(y)) = y$? Zo'n $h$
-heet een \emph{rechtsinverse} van~$f$: $f$ ``maakt ongedaan'' wat
-$h$~doet.
+Rustig aan. We splitsen de vraag in tweeën. Ten eerste: als we een
+functie~$f\colon A \to B$ hebben, wanneer is er dan een functie $g\colon B \to A$
+waarvoor $g(f(x)) = x$? Zo'n $g$ ``maakt ongedaan'' wat $f$ doet, en heet een
+\emph{linksinverse} van~$f$. En ten tweede: wanneer is er een functie
+$h\colon B \to A$ waarvoor $f(h(y)) = y$? Zo'n $h$ heet een \emph{rechtsinverse}
+van~$f$. Dan maakt $f$ ``ongedaan'' wat $h$~doet.
 \end{explain}
 
 \begin{prop}
@@ -69,28 +63,26 @@ voor alle $x \in A$.
 \end{prop}
 
 \begin{proof}
-Stel dat $f\colon A \to B$ !!{injective} is en dat $A \neq \emptyset$. Neem een $y \in B$. Als
-$y \in \ran{f}$, dan is er een $x \in A$ waarvoor $f(x) = y$. Omdat
-$f$ !!{injective} is, is er maar één zo'n~$x \in A$. We kunnen dus
-$g(y) = x$ nemen. Anders gezegd: $g(y)$ is ``de'' $x \in A$ waarvoor
-$f(x) = y$. Als $y \notin \ran{f}$, mogen we die naar elk
-willekeurig~$a \in A$ sturen. We kiezen daarom een $a \in A$ en leggen
-$g\colon B \to A$ zo vast:
+Stel dat $f\colon A \to B$ !!{injective} is en dat $A \neq \emptyset$. Neem
+een $y \in B$. Waar moet $g$ die naartoe sturen? Als $y \in \ran{f}$, dan is
+er een $x \in A$ waarvoor $f(x) = y$, en omdat $f$ !!{injective} is, is er
+maar één zo'n~$x \in A$. Dan ligt het voor de hand: $g(y) = x$, dus $g(y)$ is
+``de'' $x \in A$ waarvoor $f(x) = y$. Als $y \notin \ran{f}$, dan maakt het
+niet uit, en mag $y$ naar elke~$a \in A$. We kiezen dus een $a \in A$, en
+definiëren $g\colon B \to A$ zo:
 \[
 g(y) = \begin{cases}
     x & \text{als $f(x) = y$}\\
     a & \text{als $y \notin \ran{f}$.}
 \end{cases}
 \]
-De functie is nu voor elke $y \in B$ vastgelegd: als zo'n $y \in \ran{f}$
-ligt, is er precies één $x \in A$ waarvoor $f(x) = y$. Uit de
-definitie volgt dat als $y = f(x)$, dan $g(y) = x$, en dus
+Die is voor elke $y \in B$ gedefinieerd, want bij elke $y \in \ran{f}$ is er precies één
+$x \in A$ waarvoor $f(x) = y$. En volgens de definitie is $g(y) = x$ als $y = f(x)$, dus
 $g(f(x)) = x$.
 \end{proof}
 
 \begin{prob}
-Laat zien dat als $f\colon A \to B$ een linksinverse~$g$ heeft,
-$f$~!!{injective} is.
+Laat zien: als $f\colon A \to B$ een linksinverse~$g$ heeft, dan is $f$~!!{injective}.
 \end{prob}
 
 \begin{prop}
@@ -102,44 +94,40 @@ $f$~!!{injective} is.
 \begin{proof}
 Stel dat $f\colon A \to B$ !!{surjective} is. Neem een $y \in B$.
 Omdat $f$~!!{surjective} is, is er een $x_y \in A$ met $f(x_y) = y$.
-We kunnen dus $h(y) = x_y$ nemen. Dat betekent: voor elke $y \in B$
+We kunnen dan definiëren: $h(y) = x_y$. Met andere woorden: voor elke $y \in B$
 kiezen we een $x \in A$ waarvoor $f(x) = y$. Omdat $f$~!!{surjective}
 is, valt er altijd minstens één te kiezen.\footnote{Omdat $f$
 !!{surjective} is, is voor elke~$y \in B$ de verzameling
-$\Setabs{x}{f(x) = y}$ niet leeg. Voor onze definitie van~$h$ moeten
-we uit elk van deze verzamelingen één $x$ kiezen. Het spreekt niet
-vanzelf dat dit altijd kan. We nemen die mogelijkheid gewoon als een
-axioma aan. Anders gezegd: deze stelling gebruikt het zogeheten
-keuzeaxioma. Dit is een punt waarop we
-\oliflabeldef{sth:choice::chap}{terugkomen in \olref[sth][choice][]{chap}}{hier niet verder ingaan}.
-Maar in veel concrete gevallen is het keuzeaxioma niet nodig,
-bijvoorbeeld als $A = \Nat$ of eindig is, of als $f$ !!{bijective} is.
+$\Setabs{x}{f(x) = y}$ niet leeg. Voor onze definitie van~$h$ moeten we uit elk van die verzamelingen één $x$ kiezen. Dat dit altijd kan, spreekt helemaal niet vanzelf. Dat we zo mogen kiezen, nemen we gewoon aan, als
+axioma. Anders gezegd: deze stelling gebruikt het zogenoemde keuzeaxioma.
+\oliflabeldef{sth:choice::chap}{Daar komen we in \olref[sth][choice][]{chap} op terug}{Daar gaan we hier niet op in}.
+Maar in veel gevallen heb je het keuzeaxioma niet nodig, bijvoorbeeld als $A = \Nat$ of
+eindig is, of als $f$ !!{bijective} is.
 (Als $f$ !!{bijective} is, heeft voor elke $y \in B$ de verzameling
 $\Setabs{x}{f(x) = y}$ precies één !!{element}.
 Er valt dan dus niets te kiezen.)}
-Volgens de definitie geldt: als $x = h(y)$, dan $f(x) = y$. Dus voor
+Volgens de definitie geldt: als $x = h(y)$, dan is $f(x) = y$. Dus voor
 elke $y \in B$ geldt $f(h(y)) = y$.
 \end{proof}
 
 \begin{prob}
-Laat zien dat als $f\colon A \to B$ een rechtsinverse~$h$ heeft,
-$f$~!!{surjective} is.
+Laat zien: als $f\colon A \to B$ een rechtsinverse~$h$ heeft, dan is $f$~!!{surjective}.
 \end{prob}
 
 \begin{explain}
-  Als we de ideeën uit het vorige bewijs samenvoegen, zien we dat elke
-  !!{bijection} een inverse heeft. Er is dus één functie die tegelijk
-  linksinverse en rechtsinverse van~$f$ is.
+  Voegen we de ideeën uit deze bewijzen samen, dan zien we dat elke
+!!{bijection} een inverse heeft: er is één functie die tegelijk linksinverse
+en rechtsinverse van~$f$ is.
 \end{explain}
 
 \begin{prop}\ollabel{prop:bijection-inverse}
 Als $f\colon A \to B$ !!{bijective} is, dan bestaat er een
-functie~$f^{-1}\colon B \to A$ waarvoor voor alle $x \in A$ geldt:
-$f^{-1}(f(x)) = x$, en voor alle $y \in B$: $f(f^{-1}(y)) = y$.
+functie~$f^{-1}\colon B \to A$ waarvoor $f^{-1}(f(x)) = x$ voor alle $x \in A$, en $f(f^{-1}(y)) = y$ voor alle
+$y \in B$.
 \end{prop}
 
 \begin{proof}
-Oefening.
+Opgave.
 \end{proof}
 
 \begin{prob}
@@ -150,22 +138,21 @@ $f(f^{-1}(y)) = y$ voor alle $x \in A$ en $y \in B$.
 \end{prob}
 
 \begin{explain}
-Je kunt ook in iets meer gevallen aan een inverse komen. In
-\olref[kin]{sec} zagen we dat elke functie $f$ een !!{surjection} $f'
-\colon A \to \ran{f}$ oplevert door $f'(x) = f(x)$ te nemen voor alle
-$x \in A$. Als $f$~!!{injective} is, dan is $f'$~!!{bijective}.
-Volgens \olref{prop:bijection-inverse} heeft deze functie dus een
-unieke inverse. We zijn dan een klein beetje slordig met de notatie en
-noemen de inverse van $f'$ soms gewoon ``de inverse van~$f$.''
+Het kan ook iets algemener. In \olref[kin]{sec} zagen we dat elke functie $f$
+!!a{surjection} $f' \colon A \to \ran{f}$ geeft, door $f'(x) = f(x)$ te nemen voor alle
+$x \in A$. Is $f$~!!{injective}, dan is $f'$~natuurlijk !!{bijective}, en dan heeft ze
+volgens \olref{prop:bijection-inverse} precies één inverse. Met een heel klein beetje
+misbruik van de notatie noemen we die inverse van $f'$ soms gewoon ``de inverse
+van~$f$''.
 \end{explain}
 
 \begin{prop}\ollabel{prop:left-right}%
-  Laat zien dat als $f\colon A \to B$ een linksinverse~$g$ en een
-  rechtsinverse~$h$ heeft, dan $h = g$.
+  Als $f\colon A \to B$ een linksinverse~$g$ en een rechtsinverse~$h$ heeft, dan is
+  $h = g$.
 \end{prop}
 
 \begin{proof}
-  Oefening.
+  Opgave.
 \end{proof}
 
 \begin{prob}
@@ -173,7 +160,7 @@ noemen de inverse van $f'$ soms gewoon ``de inverse van~$f$.''
 \end{prob}
 
 \begin{prop}\ollabel{prop:inverse-unique}
-Een functie~$f$ kan nooit meer dan één inverse hebben.
+Elke functie~$f$ heeft hoogstens één inverse.
 \end{prop}
 
 \begin{proof}

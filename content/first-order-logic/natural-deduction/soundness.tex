@@ -13,58 +13,56 @@
 \olsection{Correctheid}
 
 \begin{explain}
-!!^a{derivation}{}ssysteem, zoals natuurlijke deductie, is
-\emph{correct} als het alleen dingen kan !!{derive} die werkelijk
-volgen. Correctheid geeft dus een veiligheidsgarantie voor
-!!{derivation}{}ssystemen. Welke precieze eigenschap we nodig hebben,
-hangt van de situatie af. We willen bijvoorbeeld weten dat
+!!^a{derivation}{}ssysteem, zoals natuurlijke deductie, is \emph{correct}
+als het niets kan afleiden wat niet echt volgt. Correctheid is dus een
+soort veiligheidsgarantie voor !!{derivation}{}ssystemen. Voor elk van de bewijstheoretische begrippen willen we zoiets weten,
+bijvoorbeeld dat
 \begin{enumerate}
-\item elke !!{derivable}s !!{sentence}
-  \iftag{FOL}{geldig}{onder elke valuatie waar} is;
-\item als !!a{sentence} !!{derivable} is uit andere zinnen, hij daar
-  ook logisch uit volgt;
-\item als een verzameling !!{sentence}s inconsistent is, zij niet waar
-  te maken is.
+\item elke !!{derivable}s !!{sentence} \iftag{FOL}{geldig}{een
+  tautologie} is;
+\item !!a{sentence} die !!{derivable} is uit een aantal andere, er ook
+  logisch uit volgt;
+\item een verzameling !!{sentence}s die inconsistent is, niet vervulbaar
+  is.
 \end{enumerate}
-Dit zijn belangrijke eigenschappen van !!a{derivation}{}ssysteem. Als
-een ervan niet geldt, kan het systeem te veel !!{derive} en deugt het
-niet. Daarom is het heel belangrijk om de correctheid van
-!!a{derivation}{}ssysteem te bewijzen.
+Dat zijn belangrijke eigenschappen. Geldt een ervan niet, dan deugt het
+!!{derivation}{}ssysteem niet, want dan leidt het te veel af. Daarom is er
+haast niets zo belangrijk als bewijzen dat !!a{derivation}{}ssysteem
+correct is.
 \end{explain}
 
 \begin{thm}[Correctheid]
 \ollabel{thm:soundness}
 Als $!A$ !!{derivable} is uit de !!{undischarged} aannamen
-$\Gamma$, dan $\Gamma \Entails !A$.
+$\Gamma$, dan geldt $\Gamma \Entails !A$.
 \end{thm}
 
 \begin{proof}
-Laat $\delta$ !!a{derivation} van $!A$ zijn. We gebruiken inductie
-over het aantal inferenties in~$\delta$.
+Laat $\delta$ !!a{derivation} van $!A$ zijn. We gebruiken inductie naar
+het aantal afleidingsstappen in~$\delta$.
 
-In de inductiebasis is het aantal inferenties~$0$. Dan bestaat
-$\delta$ alleen uit één !!{sentence}~$!A$: een aanname. Die aanname is
-!!{undischarged}. Alleen een inferentie kan een aanname
-!!{discharge}, en hier zijn geen inferenties. Elke
+Voor het begin van de inductie laten we zien dat het klopt als het aantal
+stappen~$0$ is. Dan bestaat $\delta$ uit maar één !!{sentence}~$!A$, en
+dat is dus een aanname. Die aanname is !!{undischarged}, want aannamen
+kunnen alleen door afleidingsstappen worden !!{discharged}, en die zijn er
+niet. Elke
 \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
-die alle !!{undischarged} aannamen van het bewijs waar maakt, maakt
-daarom ook~$!A$ waar.
+die alle !!{undischarged} aannamen van het bewijs vervult, vervult dus
+ook~$!A$.
 
-Nu komt de inductiestap. Neem aan dat $\delta$~$n$ inferenties bevat.
-De uitgangsformule of uitgangsformules van de onderste inferentie
-worden afgeleid met deel-!!{derivation}s. Elk daarvan heeft minder
-dan~$n$ inferenties. De inductiehypothese zegt dat de uitgangsformules
-van de onderste inferentie volgen uit de !!{undischarged} aannamen van
-de deel-!!{derivation}s die daar eindigen. We moeten laten zien dat de
-conclusie~$!A$ volgt uit de !!{undischarged} aannamen van het hele
-bewijs.
+Dan de inductiestap. Stel dat er in $\delta$~$n$ stappen zitten. De
+premisse of premissen van de onderste stap zijn afgeleid met
+deel!!{derivation}s waar minder dan~$n$ stappen in zitten. De
+inductiehypothese is dat ze volgen uit de !!{undischarged} aannamen van die
+deel!!{derivation}s, en we moeten laten zien dat de conclusie~$!A$ volgt uit
+de !!{undischarged} aannamen van het hele bewijs.
 
-We behandelen elk mogelijk soort onderste inferentie apart. Eerst
-komen de inferenties met maar één uitgangsformule.
+We gaan de mogelijke onderste stappen een voor een na, te beginnen met die
+met maar één premisse.
 
 \begin{enumerate}
-\item Stel dat de laatste inferentie \Intro{\lnot} is. De
-  !!{derivation} heeft dan deze vorm:
+\item Stel dat de laatste stap \Intro{\lnot} is. De !!{derivation} ziet
+  er dan zo uit:
   \begin{prooftree}
     \AxiomC{$\Gamma, \Discharge{!A}{n}$}
     \RightLabel{$\delta_1$}
@@ -72,24 +70,21 @@ komen de inferenties met maar één uitgangsformule.
     \DischargeRule{\Intro{\lnot}}{n}
     \UnaryInfC{$\lnot !A$}
   \end{prooftree}
-  Volgens de inductiehypothese volgt $\lfalse$ uit de
-  !!{undischarged} aannamen $\Gamma \cup \{!A\}$ van~$\delta_1$.
-  Neem
+  Volgens de inductiehypothese volgt $\lfalse$ uit de !!{undischarged}
+  aannamen $\Gamma \cup \{!A\}$ van~$\delta_1$. Neem
 \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}.
-  We moeten laten zien: als
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, dan
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !A}$. Neem voor een bewijs via
-  tegenspraak aan dat $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, maar
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lnot !A}$. Dit laatste betekent
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Dan zou
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma \cup \{!A\}}$ gelden. Dat is
-  in strijd met de inductiehypothese. Dus
+  We moeten laten zien: als $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, dan
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !A}$. Stel dat het niet zo is:
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, maar
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lnot !A}$, dat wil zeggen:
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Dan zou gelden dat
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma \cup \{!A\}}$, en dat botst met
+  onze inductiehypothese. Dus
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !A}$.
 
-\item De laatste inferentie is \Elim{\land}. Er zijn twee
-  mogelijkheden: we mogen $!A$ of $!B$ uit de uitgangsformule
-  $!A \land !B$ afleiden. Bekijk de eerste mogelijkheid. De
-  !!{derivation}~$\delta$ ziet er zo uit:
+\item De laatste stap is \Elim{\land}. Dan zijn er twee varianten: uit de
+  premisse $!A \land !B$ kan $!A$ zijn afgeleid, of $!B$. We nemen het
+  eerste geval. De !!{derivation}~$\delta$ ziet er dan zo uit:
   \begin{prooftree}
     \AxiomC{$\Gamma$}
     \RightLabel{$\delta_1$}
@@ -101,19 +96,19 @@ komen de inferenties met maar één uitgangsformule.
   !!{undischarged} aannamen~$\Gamma$ van~$\delta_1$. Neem
   !!a{structure}~\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}. We moeten
   laten zien: als $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, dan
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Neem aan dat
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$. De inductiehypothese
-  ($\Gamma \Entails !A \land !B$) geeft
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$. Per definitie geldt
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$ precies als zowel
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ als
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$. (De mogelijkheid waarin $!B$
-  uit $!A \land !B$ wordt afgeleid, werkt op dezelfde manier.)
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Stel dat
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$. Dankzij onze inductiehypothese
+  ($\Gamma \Entails !A \land !B$) weten we dan dat
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$. En volgens de definitie
+  geldt $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$ precies als
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ en
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ allebei gelden. (Het geval waarin
+  $!B$ uit $!A \land !B$ is afgeleid, gaat net zo.)
   
-\item De laatste inferentie is \Intro{\lor}. Er zijn twee
-  mogelijkheden: we mogen $!A \lor !B$ afleiden uit de
-  uitgangsformule~$!A$ of uit~$!B$. Bekijk de eerste mogelijkheid. De
-  !!{derivation} heeft deze vorm:
+\item De laatste stap is \Intro{\lor}. Weer zijn er twee varianten:
+  $!A \lor !B$ kan zijn afgeleid uit de premisse~$!A$ of uit de
+  premisse~$!B$. We nemen het eerste geval. De !!{derivation} ziet er dan
+  zo uit:
   \begin{prooftree}
     \AxiomC{$\Gamma$}
     \RightLabel{$\delta_1$}
@@ -124,18 +119,16 @@ komen de inferenties met maar één uitgangsformule.
   Volgens de inductiehypothese volgt $!A$ uit de !!{undischarged}
   aannamen~$\Gamma$ van~$\delta_1$. Neem
 \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}.
-  We moeten laten zien: als
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, dan
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$. Neem aan dat
+  We moeten laten zien: als $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, dan
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$. Stel dat
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$. Dan geldt
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ wegens
-  $\Gamma \Entails !A$ (de inductiehypothese). Daarom geldt ook
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$. (De mogelijkheid
-  waarin $!A \lor !B$ uit~$!B$ wordt afgeleid, werkt op dezelfde
-  manier.)
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, want $\Gamma \Entails !A$ (dat is
+  de inductiehypothese). En dan moet ook
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$ gelden. (Het geval waarin
+  $!A \lor !B$ uit~$!B$ is afgeleid, gaat net zo.)
   
-\item De laatste inferentie is \Intro{\lif}. We leiden $!A \lif !B$
-  af uit een deelbewijs met aanname~$!A$ en conclusie~$!B$. Dus:
+\item De laatste stap is \Intro{\lif}. Dan is $!A \lif !B$ afgeleid uit
+  een deelbewijs met aanname~$!A$ en conclusie~$!B$:
   \begin{prooftree}
     \AxiomC{$\Gamma, \Discharge{!A}{n}$}
     \RightLabel{$\delta_1$}
@@ -144,23 +137,23 @@ komen de inferenties met maar één uitgangsformule.
     \UnaryInfC{$!A \lif !B$}
   \end{prooftree}
   Volgens de inductiehypothese volgt $!B$ uit de !!{undischarged}
-  aannamen van~$\delta_1$. Dus $\Gamma \cup \{!A\} \Entails
-  !B$. Neem
+  aannamen van~$\delta_1$, met andere woorden: $\Gamma \cup \{!A\}
+  \Entails !B$. Neem
 \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}.
-  De !!{undischarged} aannamen van~$\delta$ staan alleen in $\Gamma$,
-  want de laatste inferentie heft $!A$ op. We moeten dus laten zien
-  dat $\Gamma \Entails !A \lif !B$. Neem voor een bewijs via
-  tegenspraak aan dat er een
-  \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
-  is waarvoor $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ maar
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$. Dan
+  De !!{undischarged} aannamen van~$\delta$ zijn alleen die
+  uit~$\Gamma$, want $!A$ is bij de laatste stap !!{discharged}. We moeten
+  dus laten zien dat $\Gamma \Entails !A \lif !B$. Stel dat het niet zo
+  is. Dan is er
+  \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
+  waarvoor $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, maar
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$. Dan geldt dus
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ en
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$. Volgens de hypothese volgt
-  $!B$ echter uit $\Gamma \cup \{!A\}$, dus
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$. Maar volgens de hypothese is
+  $!B$ een logisch gevolg van $\Gamma \cup \{!A\}$, en dus geldt
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$. Dat is een tegenspraak. Dus
   $\Gamma \Entails !A \lif !B$.
 
-\item De laatste inferentie is \FalseInt. Hier eindigt $\delta$ zo:
+\item De laatste stap is \FalseInt. Dan eindigt $\delta$ zo:
   \begin{prooftree}
     \AxiomC{$\Gamma$}
     \RightLabel{$\delta_1$}
@@ -168,20 +161,18 @@ komen de inferenties met maar één uitgangsformule.
     \RightLabel{\FalseInt}
     \UnaryInfC{$!A$}
   \end{prooftree}
-  Volgens de inductiehypothese is $\Gamma \Entails \lfalse$. We
-  moeten laten zien dat $\Gamma \Entails !A$. Stel dat dit niet zo is.
-  Dan is er een~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ waarvoor
+  Volgens de inductiehypothese geldt $\Gamma \Entails \lfalse$. We moeten
+  laten zien dat $\Gamma \Entails !A$. Stel dat het niet zo is. Dan is er
+  een~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ waarvoor
     $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ en
     $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$. Maar
-    $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$ geldt altijd. Dit zou
-    dus betekenen dat $\Gamma \Entails/ \lfalse$, in strijd met de
-    inductiehypothese.
+    $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$ geldt altijd, dus dan zou
+    $\Gamma \Entails/ \lfalse$, en dat botst met de inductiehypothese.
 
-\item De laatste inferentie is \FalseCl. Oefening.
+\item De laatste stap is \FalseCl. Opgave.
 
 \iftag{FOL}{
-\item De laatste inferentie is \Intro{\lforall}. Dan heeft $\delta$
-  deze vorm:
+\item De laatste stap is \Intro{\lforall}. Dan ziet $\delta$ er zo uit:
   \begin{prooftree}
     \AxiomC{$\Gamma$}
     \RightLabel{$\delta_1$}
@@ -189,44 +180,40 @@ komen de inferenties met maar één uitgangsformule.
     \RightLabel{\Intro{\lforall}}
     \UnaryInfC{$\lforall[x][!A(x)]$}
   \end{prooftree}
-  Volgens de inductiehypothese volgt de uitgangsformule $!A(a)$ uit de
-  !!{undischarged} aannamen $\Gamma$. Neem een structuur
-  $\Struct{M}$ die aan $\Sat{M}{\Gamma}$ voldoet. We moeten laten zien
-  dat $\Sat{M}{\lforall[x][!A(x)]}$. Omdat
-  $\lforall[x][!A(x)]$ !!a{sentence} is, moeten we voor elke
-  variabelentoekenning~$s$ laten zien dat $\Sat{M}{!A(x)}[s]$
-  (\olref[syn][ass]{prop:sat-quant}). $\Gamma$ bestaat alleen uit
-  zinnen. Daarom geldt $\Sat{M}{!B}[s]$ voor elke
-  $!B \in \Gamma$, volgens
-  \olref[syn][sat]{defn:satisfaction}. Laat $\Struct{M'}$ gelijk zijn
-  aan $\Struct{M}$, behalve dat $\Assign{a}{M'} = s(x)$. Omdat $a$
-  niet in~$\Gamma$ voorkomt, geldt $\Sat{M'}{\Gamma}$ volgens
-  \olref[syn][ext]{cor:extensionality-sent}. Uit
-  $\Gamma \Entails !A(a)$ volgt $\Sat{M'}{!A(a)}$. Omdat $!A(a)$
-  !!a{sentence} is, geldt $\Sat{M'}{!A(a)}[s]$ volgens
-  \olref[syn][ass]{prop:sentence-sat-true}.
-  $\Sat{M'}{!A(x)}[s]$ geldt precies als $\Sat{M'}{!A(a)}$, volgens
-  \olref[syn][ext]{prop:ext-formulas} (bedenk dat $!A(a)$ gewoon
+  Volgens de inductiehypothese is de premisse $!A(a)$ een logisch gevolg
+  van de !!{undischarged} aannamen $\Gamma$. Neem een structuur
+  $\Struct{M}$ waarvoor $\Sat{M}{\Gamma}$. We moeten laten zien dat
+  $\Sat{M}{\lforall[x][!A(x)]}$. Nu is $\lforall[x][!A(x)]$ !!a{sentence}, dus dat betekent dat we voor
+  elke toekenning~$s$ moeten laten zien dat $\Sat{M}{!A(x)}[s]$
+  (\olref[syn][ass]{prop:sat-quant}). $\Gamma$ bestaat helemaal uit
+  zinnen, dus geldt $\Sat{M}{!B}[s]$ voor alle $!B \in \Gamma$ volgens
+  \olref[syn][sat]{defn:satisfaction}. Laat $\Struct{M'}$ dezelfde
+  structuur zijn als $\Struct{M}$, behalve dat $\Assign{a}{M'} = s(x)$.
+  Omdat $a$ niet in~$\Gamma$ voorkomt, geldt $\Sat{M'}{\Gamma}$ volgens
+  \olref[syn][ext]{cor:extensionality-sent}. En omdat $\Gamma \Entails
+  !A(a)$, geldt dan $\Sat{M'}{!A(a)}$. Nu is $!A(a)$ !!a{sentence}, dus
+  $\Sat{M'}{!A(a)}[s]$ volgens
+  \olref[syn][ass]{prop:sentence-sat-true}. $\Sat{M'}{!A(x)}[s]$ geldt
+  precies als $\Sat{M'}{!A(a)}$, volgens
+  \olref[syn][ext]{prop:ext-formulas} (denk eraan dat $!A(a)$ gewoon
   $\Subst{!A(x)}{a}{x}$ is). Dus $\Sat{M'}{!A(x)}[s]$. Omdat $a$ niet
-  voorkomt in~$!A(x)$, volgt uit
-  \olref[syn][ext]{prop:extensionality} dat
-  $\Sat{M}{!A(x)}[s]$. De variabelentoekenning $s$ was willekeurig.
-  Dus $\Sat{M}{\lforall[x][!A(x)]}$.
+  in~$!A(x)$ voorkomt, volgt met \olref[syn][ext]{prop:extensionality}
+  dat $\Sat{M}{!A(x)}[s]$. Maar $s$ was een willekeurige toekenning, dus
+  $\Sat{M}{\lforall[x][!A(x)]}$.
   
-\item De laatste inferentie is \Intro{\lexists}. Oefening.
+\item De laatste stap is \Intro{\lexists}. Opgave.
 
-\item De laatste inferentie is \Elim{\forall}. Oefening.
+\item De laatste stap is \Elim{\forall}. Opgave.
 }{}
 \end{enumerate}
 
-Nu bekijken we de mogelijke inferenties met meer dan één
-uitgangsformule: \Elim{\lor}, \Intro{\land},
-\iftag{FOL}{\Elim{\lif} en \Elim{\lexists}}{en \Elim{\lif}}.
+Nu de stappen die meer dan één premisse kunnen hebben: \Elim{\lor},
+\Intro{\land}, \iftag{FOL}{\Elim{\lif} en \Elim{\lexists}}{en
+  \Elim{\lif}}.
 \begin{enumerate}
 
-\item De laatste inferentie is \Intro{\land}. We leiden
-  $!A \land !B$ af uit de uitgangsformules $!A$ en $!B$.
-  $\delta$ heeft deze vorm:
+\item De laatste stap is \Intro{\land}. Dan is $!A \land !B$ afgeleid uit
+  de premissen $!A$ en $!B$, en $\delta$ ziet er zo uit:
   \begin{prooftree}
     \AxiomC{$\Gamma_1$}
     \RightLabel{$\delta_1$}
@@ -238,27 +225,23 @@ uitgangsformule: \Elim{\lor}, \Intro{\land},
     \BinaryInfC{$!A \land !B$}
   \end{prooftree}
   Volgens de inductiehypothese volgt $!A$ uit de !!{undischarged}
-  aannamen~$\Gamma_1$ van~$\delta_1$. Ook volgt $!B$ uit de
-  !!{undischarged} aannamen~$\Gamma_2$ van~$\delta_2$. De
-  !!{undischarged} aannamen van~$\delta$ zijn $\Gamma_1 \cup
-  \Gamma_2$. Daarom moeten we laten zien dat
-  $\Gamma_1 \cup \Gamma_2 \Entails !A \land !B$. Neem
+  aannamen~$\Gamma_1$ van~$\delta_1$, en $!B$ uit de !!{undischarged}
+  aannamen~$\Gamma_2$ van~$\delta_2$. De !!{undischarged} aannamen
+  van~$\delta$ zijn $\Gamma_1 \cup \Gamma_2$, dus we moeten laten zien
+  dat $\Gamma_1 \cup \Gamma_2 \Entails !A \land !B$. Neem
   \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
-  waarvoor
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$. Uit
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1}$ volgt
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, want
-  $\Gamma_1 \Entails !A$. En uit
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_2}$ volgt
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$, want
-  $\Gamma_2 \Entails !B$. Samen geeft dit
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$.
+  waarvoor $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$.
+  Omdat $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1}$, moet ook
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ gelden, want $\Gamma_1 \Entails
+  !A$. En omdat $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_2}$, geldt
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$, want $\Gamma_2 \Entails !B$.
+  Samen geeft dat $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$.
   
-\item De laatste inferentie is \Elim{\lor}. Oefening.
+\item De laatste stap is \Elim{\lor}. Opgave.
 
-\item De laatste inferentie is \Elim{\lif}. We leiden $!B$ af uit de
-  uitgangsformules $!A \lif !B$ en~$!A$. De !!{derivation}~$\delta$
-  ziet er zo uit:
+\item De laatste stap is \Elim{\lif}. Dan is $!B$ afgeleid uit de
+  premissen $!A \lif !B$ en~$!A$. De !!{derivation}~$\delta$ ziet er zo
+  uit:
   \begin{prooftree}
     \AxiomC{$\Gamma_1$}
     \RightLabel{$\delta_1$}
@@ -269,28 +252,26 @@ uitgangsformule: \Elim{\lor}, \Intro{\land},
     \RightLabel{\Elim{\lif}}
     \BinaryInfC{$!B$}
   \end{prooftree}
-  Volgens de inductiehypothese volgt $!A \lif !B$ uit de
-  !!{undischarged} aannamen~$\Gamma_1$ van~$\delta_1$. Ook volgt $!A$
-  uit de !!{undischarged} aannamen~$\Gamma_2$ van~$\delta_2$.
-  Neem
+  Volgens de inductiehypothese volgt $!A \lif !B$ uit de !!{undischarged}
+  aannamen~$\Gamma_1$ van~$\delta_1$, en $!A$ uit de !!{undischarged}
+  aannamen~$\Gamma_2$ van~$\delta_2$. Neem
 \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}.
   We moeten laten zien: als
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$, dan
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$. Neem aan dat
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$. Uit
-  $\Gamma_1 \Entails !A \lif !B$ volgt
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$. Uit
-  $\Gamma_2 \Entails !A$ volgt
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Dit betekent
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$. (Als namelijk
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$, dan zou uit
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ volgen dat
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$. Dat is in
-  tegenspraak met~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$.)
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$. Stel dat
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$. Omdat
+  $\Gamma_1 \Entails !A \lif !B$, geldt
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$. Omdat
+  $\Gamma_2 \Entails !A$, geldt $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. En
+  dan geldt ook $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$. (Want als
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$, dan zou, omdat
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, ook gelden dat
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$, en dat botst
+  met~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$.)
 
-\item De laatste inferentie is \Elim{\lnot}. Oefening.
+\item De laatste stap is \Elim{\lnot}. Opgave.
   
-\tagitem{FOL}{De laatste inferentie is \Elim{\lexists}. Oefening.}{}
+\tagitem{FOL}{De laatste stap is \Elim{\lexists}. Opgave.}{}
 \end{enumerate}
 \end{proof}
 
@@ -308,27 +289,25 @@ Maak het bewijs van \olref[pl][ntd][sou]{thm:soundness} af.
 
 \begin{cor}
 \ollabel{cor:weak-soundness}
-Als $\Proves !A$, dan is $!A$
-\iftag{FOL}{geldig}{onder elke valuatie waar}.
+Als $\Proves !A$, dan is $!A$ \iftag{FOL}{geldig}{een tautologie}.
 \end{cor}
 
 \begin{cor}
 \ollabel{cor:consistency-soundness}
-Als $\Gamma$ waar te maken is, dan is zij consistent.
+Als $\Gamma$ vervulbaar is, dan is $\Gamma$ consistent.
 \end{cor}
 
 \begin{proof}
-We bewijzen de tegengestelde uitspraak met omgekeerde richting, de
-contrapositie. Neem aan dat $\Gamma$ niet consistent is. Dan
-$\Gamma \Proves \lfalse$. Er is dus !!a{derivation} van $\lfalse$ uit
-!!{undischarged} aannamen in~$\Gamma$. Volgens
+We bewijzen de contrapositie. Stel dat $\Gamma$ niet consistent is. Dan
+geldt $\Gamma \Proves \lfalse$, dat wil zeggen: er is !!a{derivation} van
+$\lfalse$ uit !!{undischarged} aannamen in~$\Gamma$. Volgens
 \olref{thm:soundness} moet elke
 \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
-die $\Gamma$ waar maakt, ook $\lfalse$ waar maken. Maar
-$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$ voor elke
-\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$},
-dus geen enkele \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} kan
-$\Gamma$ waar maken. Met andere woorden: $\Gamma$ is niet waar te
-maken.
+die $\Gamma$ vervult, ook $\lfalse$ vervullen. Maar
+$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$ geldt voor elke
+\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}, dus
+geen enkele \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} kan $\Gamma$
+vervullen, en $\Gamma$ is niet vervulbaar.
 \end{proof}
+
 \end{document}

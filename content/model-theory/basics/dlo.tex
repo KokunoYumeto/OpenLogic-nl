@@ -10,81 +10,58 @@
 \section{Dichte lineaire ordeningen: altijd ruimte ertussen}
 
 \begin{defn}
-  Een \emph{dichte lineaire ordening zonder eindpunten} is een !!{structure}
-  $\Struct{M}$ met één manier om twee elementen te vergelijken. De
-  !!{language} heeft daarvoor één tweeplaatsig !!{predicate}~$<$. De
-  structuur moet de volgende zinnen waar maken:
+  Een \emph{dichte lineaire ordening zonder eindpunten} is !!a{structure} $\Struct{M}$ voor de !!{language} met één tweeplaatsig
+!!{predicate}~$<$, waarin deze zinnen waar zijn:
   \begin{enumerate}
   \item $\lforall[x][\lnot x < x]$: niets staat vóór zichzelf;
-  \item $\lforall[x][\lforall[y][\lforall[z][(x < y \lif (y < z \lif x
-    <z ))]]]$: de volgorde loopt door;
+  \item $\lforall[x][\lforall[y][\lforall[z][(x < y \lif (y < z \lif x <z ))]]]$: staat $x$ vóór $y$ en $y$ vóór $z$, dan staat $x$ vóór $z$;
   \item $\lforall[x][\lforall[y][(x< y \lor \eq[x][y] \lor y < x)]]$:
-    twee elementen zijn gelijk of het ene staat vóór het andere;
+    elke twee elementen zijn gelijk, of het ene staat vóór het andere;
   \item $\lforall[x][\lexists[y][x < y]]$: na elk element komt nog een element;
   \item $\lforall[x][\lexists[y][y < x]]$: vóór elk element komt nog een element;
   \item $\lforall[x][\lforall[y][(x < y \lif \lexists[z][(x < z \land
-        z < y))]]]$: tussen twee elementen die na elkaar staan, zit nog een element.
+        z < y))]]]$: tussen twee elementen zit altijd nog een element.
  \end{enumerate}
 \end{defn}
 
 \begin{thm}\ollabel{thm:cantorQ}
-  Neem twee !!{enumerable}s dichte lineaire ordeningen zonder
-  eindpunten. Ze zijn isomorf: de elementen kunnen zo aan elkaar worden
-  gekoppeld dat de hele ordening hetzelfde blijft.
+  Elke twee !!{enumerable}s dichte lineaire ordeningen zonder eindpunten zijn isomorf.
 \end{thm}
 
 \begin{proof}
-  Neem $\Struct{M_1}$ en $\Struct{M_2}$ als twee !!{enumerable}s dichte lineaire
-  ordeningen zonder eindpunten. Schrijf ${<_1} = \Assign{<}{M_1}$ en ${<_2} =
-  \Assign{<}{M_2}$. Laat $\PIso{I}$ de verzameling zijn van alle partiële
-  isomorfismen tussen de twee ordeningen. De verzameling $\PIso{I}$ is niet leeg, want
-  in elk geval $\emptyset \in \PIso{I}$. We laten zien dat je elk van die
-  gedeeltelijk ingevulde koppelingen aan beide kanten kunt uitbreiden: $\PIso{I}$
-  voldoet aan de heen-en-weereigenschap. Dan geldt $\Struct{M_1} \iso[p] \Struct{M_2}$
-  en volgt de stelling uit \olref[pis]{thm:p-isom1}.
+  Neem twee !!{enumerable}s dichte lineaire ordeningen zonder eindpunten, $\Struct{M_1}$ en $\Struct{M_2}$, met
+${<_1} = \Assign{<}{M_1}$ en ${<_2} = \Assign{<}{M_2}$, en noem de verzameling van alle partiële isomorfismen tussen die twee $\PIso{I}$.
+Leeg is $\PIso{I}$ niet, want in elk geval is $\emptyset \in \PIso{I}$. We laten zien dat $\PIso{I}$ de heen-en-weereigenschap heeft. Dan
+geldt $\Struct{M_1} \iso[p] \Struct{M_2}$, en volgt de stelling uit \olref[pis]{thm:p-isom1}.
 
-  Eerst de heen-regel voor $\PIso{I}$. Neem $p \in
-  \PIso{I}$ en schrijf $p(a_i) = b_i$ voor $i = 1$, \dots,~$n$.
-  We mogen de elementen zo nummeren dat $a_1 <_1 a_2 <_1 \cdots <_1
-  a_n$. Neem nu een $a \in \Domain{M_1}$. Als $a = a_i$ voor een of
-  andere~$i$, dan voldoet $q = p$. Anders zoeken we op de volgende
-  manier een passende $b \in \Domain{M_2}$:
+  Eerst laten we zien dat $\PIso{I}$ de Heen-eigenschap heeft. Neem een $p \in \PIso{I}$, zeg met $p(a_i) = b_i$ voor
+$i = 1$, \dots,~$n$. We mogen aannemen dat $a_1 <_1 a_2 <_1 \cdots <_1 a_n$. Neem nu een $a \in \Domain{M_1}$. Is $a = a_i$ voor een of
+andere~$i$, dan voldoet $q = p$. Zo niet, dan vinden we op deze manier een $b \in \Domain{M_2}$:
   \begin{enumerate}
-  \item als $p = \emptyset$, kies een willekeurige $b \in \Domain{M_2}$;
-  \item als $a <_1 a_1$, kies $b \in \Domain{M_2}$ zo dat $b <_2
-    b_1$;
-  \item als $a_n <_1 a$, kies $b \in \Domain{M_2}$ zo dat $b_n <_2 b$;
- \item als $a_i <_1 a <_1 a_{i+1}$ voor een bepaalde $i$, kies dan $b \in
-   \Domain{M_2}$ zo dat $b_i <_2 b <_2 b_{i+1}$.
+  \item als $p = \emptyset$, neem dan een willekeurige $b \in \Domain{M_2}$;
+  \item als $a <_1 a_1$, neem dan een $b \in \Domain{M_2}$ waarvoor $b <_2 b_1$;
+  \item als $a_n <_1 a$, neem dan een $b \in \Domain{M_2}$ waarvoor $b_n <_2 b$;
+ \item als $a_i <_1 a <_1 a_{i+1}$ voor een of andere $i$, neem dan een
+  $b \in \Domain{M_2}$ waarvoor $b_i <_2 b <_2 b_{i+1}$.
   \end{enumerate}
-  Zo'n $b$ is altijd te vinden. Dat volgt precies uit het feit dat
-  $\Struct{M_2}$ dicht is en geen eerste of laatste element heeft. Neem nu
-  $q = p \cup \{ \langle a, b \rangle \}$. Dan is $q \in \PIso{I}$ de
-  uitbreiding van $p$ die we zochten. Daarmee is de heen-regel bewezen.
-  De weer-regel werkt op dezelfde manier, met de twee ordeningen omgewisseld.
-  Dus $\Struct{M_1} \iso[p] \Struct{M_2}$; volgens
-  \olref[pis]{thm:p-isom1} volgt $\Struct{M_1} \iso \Struct{M_2}$.
+  Een $b$ met de eigenschap die we willen, is altijd te vinden, want $\Struct{M_2}$ is een dichte lineaire ordening zonder eindpunten.
+Definieer $q = p \cup \{ \langle a, b \rangle \}$. Dan is $q \in \PIso{I}$ de uitbreiding van $p$ die we zochten. Daarmee is de
+Heen-eigenschap bewezen. Bij de Weer-eigenschap gaat het net zo. Dus $\Struct{M_1} \iso[p] \Struct{M_2}$, en volgens
+\olref[pis]{thm:p-isom1} geldt dan $\Struct{M_1} \iso \Struct{M_2}$.
 \end{proof}
 
 \begin{prob}
-  Maak het bewijs van \olref[mod][bas][dlo]{thm:cantorQ} af. Controleer
-  daarvoor dat $\PIso{I}$ ook aan de weer-regel voldoet.
+  Maak het bewijs van \olref[mod][bas][dlo]{thm:cantorQ} af door na te gaan
+dat $\PIso{I}$ de Weer-eigenschap heeft.
 \end{prob}
 
 \begin{rem}
-  Neem om het even welke !!{enumerable}s dichte lineaire ordening zonder
-  eindpunten, en noem die $\Struct{S}$. Volgens \olref{thm:cantorQ} geldt
-  $\Struct{S} \iso \Struct{Q}$. Hier is
-  $\Struct{Q} = (\Rat, <)$ de !!{enumerable}s dichte lineaire ordening met
-  de verzameling $\Rat$ van de rationale getallen als domein. Kijk nu opnieuw
-  naar de !!{structure}~$\Struct{R} = (\Real, <)$ uit
-  \olref[thm]{remark:R}. We zagen dat er !!a{enumerable}s
-  !!{structure}~$\Struct{S}$ bestaat waarvoor $\Struct{R} \elemequiv
-  \Struct{S}$. Die $\Struct{S}$ is !!a{enumerable}s dichte lineaire ordening
-  zonder eindpunten. Daarom is zij isomorf (en dus ook elementair equivalent)
-  met de !!{structure}~$\Struct{Q}$. Elementaire equivalentie
-  is transitief. Daarom $\Struct{R} \elemequiv \Struct{Q}$. (We hadden dit
-  ook rechtstreeks kunnen bewijzen: met hetzelfde heen-en-weerargument krijg
-  je $\Struct{R} \iso[p] \Struct{Q}$.)
+  Is $\Struct{S}$ een willekeurige !!{enumerable}s dichte lineaire ordening zonder eindpunten, dan geldt (volgens \olref{thm:cantorQ})
+$\Struct{S} \iso \Struct{Q}$, waarbij $\Struct{Q} = (\Rat, <)$ de !!{enumerable}s dichte lineaire ordening is met als domein de verzameling
+$\Rat$ van de rationale getallen. Kijk nu nog eens naar de !!{structure}~$\Struct{R} = (\Real, <)$ uit \olref[thm]{remark:R}. We zagen dat er
+!!a{enumerable}s !!{structure}~$\Struct{S}$ is waarvoor $\Struct{R} \elemequiv \Struct{S}$. Maar die $\Struct{S}$ is !!a{enumerable}s
+dichte lineaire ordening zonder eindpunten, en dus is ze isomorf (en daarmee elementair equivalent) met de !!{structure}~$\Struct{Q}$.
+Elementaire equivalentie is transitief, dus geldt $\Struct{R} \elemequiv \Struct{Q}$. (We hadden dat ook rechtstreeks kunnen laten zien,
+door met hetzelfde heen-en-weerargument $\Struct{R} \iso[p] \Struct{Q}$ te bewijzen.)
 \end{rem}
 \end{document}

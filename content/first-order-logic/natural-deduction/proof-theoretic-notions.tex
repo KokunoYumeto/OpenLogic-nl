@@ -13,60 +13,57 @@
 \olsection{Begrippen over formele afleidingen}
 
 \begin{editorial}
-In deze paragraaf verzamelen we de definities van de relatie
-``is afleidbaar uit'' en van consistentie voor natuurlijke deductie.
+In deze paragraaf staan de definities van de relatie ``is afleidbaar
+uit'' en van consistentie voor natuurlijke deductie bij elkaar.
 \end{editorial}
 
 \begin{explain}
-We hebben al belangrijke begrippen over betekenis gedefinieerd:
-geldigheid, logisch gevolg en de vraag of iets waar te maken is. Nu
-definiëren we de bijbehorende \emph{bewijstheoretische begrippen},
-dus begrippen over formele afleidingen. Daarbij vragen we niet of
-!!{sentence}s waar zijn in !!{structure}s. We vragen of bepaalde
-!!{sentence}s wel of niet !!{derivable} zijn uit andere. De ontdekking
-dat de twee soorten begrippen samenvallen, was belangrijk. De
-\emph{correctheidsstelling} en de \emph{volledigheidsstelling} zeggen
-dat zij
-inderdaad samenvallen.
+We hebben al een aantal belangrijke semantische begrippen gedefinieerd:
+geldigheid, logisch gevolg en vervulbaarheid. Nu definiëren we de
+\emph{bewijstheoretische begrippen} die daarbij horen. Daarvoor kijken we
+niet of !!{sentence}s waar zijn in !!{structure}s, maar of bepaalde
+!!{sentence}s wel of niet !!{derivable} zijn uit andere. Het was een
+belangrijke ontdekking dat die twee manieren steeds hetzelfde antwoord
+geven. Dat ze dat doen, is wat de \emph{correctheidsstelling} en de
+\emph{volledigheidsstelling} zeggen.
 \end{explain}
 
-
 \begin{defn}[Stellingen]
-!!^a{sentence}~$!A$ is een \emph{stelling} als er in de natuurlijke
-deductie !!a{derivation} van~$!A$ bestaat waarin alle aannamen zijn
-!!{discharged}. We schrijven $\Proves !A$ als $!A$ een stelling is.
-Als dat niet zo is, schrijven we $\Proves/ !A$.
+!!^a{sentence}~$!A$ is een \emph{stelling} als er in natuurlijke deductie
+!!a{derivation} van~$!A$ is waarin alle aannamen zijn !!{discharged}. We
+schrijven $\Proves !A$ als $!A$ een stelling is, en $\Proves/ !A$ als dat
+niet zo is.
 \end{defn}
 
 \begin{defn}[!!^{derivability}]
 !!^a{sentence} $!A$ is \emph{!!{derivable} uit} een verzameling
-!!{sentence}s~$\Gamma$, genoteerd als $\Gamma \Proves !A$, als er
-!!a{derivation} met conclusie~$!A$ bestaat. Elke aanname in die
-!!{derivation} moet ofwel !!{discharged} zijn, ofwel in~$\Gamma$
-staan. Als $!A$ niet !!{derivable} is uit $\Gamma$, schrijven we
-$\Gamma \Proves/ !A$.
+!!{sentence}s~$\Gamma$, geschreven $\Gamma \Proves !A$, als er
+!!a{derivation} is met conclusie~$!A$ waarin elke aanname is
+!!{discharged} of in~$\Gamma$ zit. Is $!A$ niet !!{derivable} uit
+$\Gamma$, dan schrijven we $\Gamma \Proves/ !A$.
 \end{defn}
 
 \begin{defn}[Consistentie]
-Een verzameling !!{sentence}s~$\Gamma$ is \emph{inconsistent} precies
-als $\Gamma \Proves \lfalse$. Als $\Gamma$ niet inconsistent is, dus als
-$\Gamma \Proves/ \lfalse$, dan noemen we haar \emph{consistent}.
+Een verzameling !!{sentence}s~$\Gamma$ is \emph{inconsistent} precies als
+$\Gamma \Proves \lfalse$. Is $\Gamma$ niet inconsistent, met andere
+woorden, is $\Gamma \Proves/ \lfalse$, dan noemen we $\Gamma$
+\emph{consistent}.
 \end{defn}
 
-\begin{prop}[Reflexiviteit]
+\begin{prop}[Reflexiviteit: wat is aangenomen, volgt ook]
 \ollabel{prop:reflexivity}
-Als $!A \in \Gamma$, dan $\Gamma \Proves !A$.
+Als $!A \in \Gamma$, dan geldt $\Gamma \Proves !A$.
 \end{prop}
 
 \begin{proof}
-De aanname $!A$ op zichzelf is al !!a{derivation} van~$!A$. De enige
-!!{undischarged} aanname is $!A$, en die staat in~$\Gamma$.
+De aanname $!A$ op zichzelf is !!a{derivation} van~$!A$ waarin elke
+!!{undischarged} aanname (dat is alleen $!A$) in~$\Gamma$ zit.
 \end{proof}
   
 
-\begin{prop}[Monotonie]
+\begin{prop}[Monotoniciteit: extra aannamen mogen erbij]
 \ollabel{prop:monotonicity}
-Als $\Gamma \subseteq \Delta$ en $\Gamma \Proves !A$, dan $\Delta
+Als $\Gamma \subseteq \Delta$ en $\Gamma \Proves !A$, dan geldt $\Delta
 \Proves !A$.
 \end{prop}
 
@@ -75,18 +72,18 @@ Elke !!{derivation} van $!A$ uit $\Gamma$ is ook !!a{derivation} van
 $!A$ uit~$\Delta$.
 \end{proof}
 
-\begin{prop}[Transitiviteit]
+\begin{prop}[Transitiviteit: afleidingen achter elkaar zetten]
 \ollabel{prop:transitivity}
 Als $\Gamma \Proves !A$ en $\{!A\} \cup \Delta \Proves
-!B$, dan $\Gamma \cup \Delta \Proves !B$.
+!B$, dan geldt $\Gamma \cup \Delta \Proves !B$.
 \end{prop}
 
 \begin{proof}
-Uit $\Gamma \Proves !A$ volgt dat er !!a{derivation}~$\delta_0$
-van~$!A$ bestaat. Alle !!{undischarged} aannamen daarvan staan
-in~$\Gamma$. Uit $\{!A\} \cup \Delta \Proves !B$ volgt dat er
-!!a{derivation}~$\delta_1$ van~$!B$ bestaat. Alle !!{undischarged}
-aannamen daarvan staan in~$\{!A\} \cup \Delta$. Kijk nu naar:
+Als $\Gamma \Proves !A$, dan is er !!a{derivation}~$\delta_0$ van~$!A$
+waarvan alle !!{undischarged} aannamen in~$\Gamma$ zitten. Als $\{!A\}
+\cup \Delta \Proves !B$, dan is er !!a{derivation}~$\delta_1$ van~$!B$
+waarvan alle !!{undischarged} aannamen in~$\{!A\} \cup \Delta$ zitten.
+Kijk nu eens naar deze !!{derivation}:
 \begin{prooftree}
   \AxiomC{$\Delta, \Discharge{!A}{1}$}
   \RightLabel{$\delta_1$}
@@ -99,20 +96,18 @@ aannamen daarvan staan in~$\{!A\} \cup \Delta$. Kijk nu naar:
   \RightLabel{\Elim{\lif}}
   \BinaryInfC{$!B$}
 \end{prooftree}
-Alle !!{undischarged} aannamen staan nu in $\Gamma \cup
-\Delta$. Dit toont dus $\Gamma \cup \Delta \Proves !B$ aan.
+De !!{undischarged} aannamen zitten nu allemaal in $\Gamma \cup \Delta$,
+dus hiermee hebben we laten zien dat $\Gamma \cup \Delta \Proves !B$.
 \end{proof}
 
-Als $\Gamma = \{!A_1, !A_2, \ldots, !A_k\}$ een eindige verzameling
-is, mogen we de korte vorm
-$!A_1,!A_2,\ldots,!A_k \Proves !B$ gebruiken voor
-$\Gamma \Proves !B$. In het bijzonder betekent
-$!A \Proves !B$ dat $\{!A\} \Proves !B$.
+Als $\Gamma = \{!A_1, !A_2, \ldots, !A_k\}$ een eindige verzameling is,
+mogen we voor $\Gamma \Proves !B$ ook korter $!A_1,!A_2,\ldots,!A_k
+\Proves !B$ schrijven. Zo betekent $!A \Proves !B$ dat $\{!A\} \Proves !B$.
 
-Merk op: als $\Gamma \Proves !A$ en $!A
-\Proves !B$, dan $\Gamma \Proves !B$. Daaruit volgt ook het volgende.
-Als $!A_1, \dots, !A_n \Proves !B$ en $\Gamma \Proves !A_i$ voor
-elke~$i$, dan $\Gamma \Proves !B$.
+Je ziet meteen ook: als $\Gamma \Proves !A$ en $!A
+\Proves !B$, dan geldt $\Gamma \Proves !B$. Daar volgt ook uit: als $!A_1,
+\dots, !A_n \Proves !B$, en $\Gamma \Proves !A_i$ voor elke~$i$, dan geldt
+$\Gamma \Proves !B$.
 
 \begin{prop}
 \ollabel{prop:incons}
@@ -121,14 +116,13 @@ De volgende uitspraken zijn equivalent.
       \item \( \Gamma \) is inconsistent.
       \item \( \Gamma \Proves {!A} \) geldt voor elke
         !!{sentence}~\( {!A} \).
-      \item Zowel \( \Gamma \Proves {!A} \) als
-        \( \Gamma \Proves \lnot {!A} \) geldt voor minstens één
-        !!{sentence}~\( {!A} \).
+      \item \( \Gamma \Proves {!A} \) en \( \Gamma \Proves \lnot {!A} \)
+        gelden allebei voor een of andere !!{sentence}~\( {!A} \).
     \end{enumerate}
 \end{prop}
 
 \begin{proof}
-Oefening.
+Opgave.
 \end{proof}
 
 \tagprob{FOL}
@@ -143,27 +137,27 @@ Bewijs \olref[pl][ntd][ptn]{prop:incons}
 \end{prob}
 \tagendprob
 
-\begin{prop}[Compactheid]
+\begin{prop}[Compactheid: eindige delen zijn genoeg]
   \ollabel{prop:proves-compact}
   \begin{enumerate}
-  \item Als $\Gamma \Proves !A$, dan is er een eindige
-    deelverzameling $\Gamma_0 \subseteq \Gamma$ waarvoor
-    $\Gamma_0 \Proves !A$.
-  \item Als elke eindige deelverzameling van~$\Gamma$ consistent is,
-    dan is $\Gamma$ consistent.
+  \item Als $\Gamma \Proves !A$, dan is er een eindige deelverzameling
+    $\Gamma_0 \subseteq \Gamma$ waarvoor $\Gamma_0 \Proves !A$ geldt.
+  \item Als elke eindige deelverzameling van~$\Gamma$ consistent is, dan
+    is $\Gamma$ consistent.
   \end{enumerate}
 \end{prop}
 
 \begin{proof}
   \begin{enumerate}
-    \item Als $\Gamma \Proves !A$, is er !!a{derivation}~$\delta$
-      van~$!A$ uit~$\Gamma$. Laat $\Gamma_0$ bestaan uit de
+    \item Als $\Gamma \Proves !A$, dan is er !!a{derivation}~$\delta$
+      van~$!A$ uit~$\Gamma$. Neem voor $\Gamma_0$ de verzameling van alle
       !!{undischarged} aannamen van~$\delta$. Elke !!{derivation} is
-      eindig. Daarom kan $\Gamma_0$ maar eindig veel !!{sentence}s
-      bevatten. Dus is $\delta$ !!a{derivation} van~$!A$ uit een
+      eindig, dus in $\Gamma_0$ kunnen maar eindig veel !!{sentence}s
+      zitten. $\delta$ is dus !!a{derivation} van~$!A$ uit een
       eindige~$\Gamma_0 \subseteq \Gamma$.
-    \item Dit is de contrapositie van (1) in het bijzondere geval
+    \item Dit is de contrapositie van (1) voor het bijzondere geval dat
       $!A \ident \lfalse$.
   \end{enumerate}
 \end{proof}
+
 \end{document}

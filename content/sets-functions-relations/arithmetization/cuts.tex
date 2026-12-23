@@ -8,74 +8,77 @@
 
 \olfileid[nl-gewoon]{sfr}{arith}{cuts}
 \olsection{Van $\Rat$ naar $\Real$}
-De volledigheidseigenschap zegt eigenlijk dat elk punt $\alpha$ op de
-getallenlijn die lijn netjes in twee helften verdeelt. De onderste
-helft heeft $\alpha$ als kleinste bovengrens; de bovenste helft heeft
-$\alpha$ als grootste ondergrens. Om de reële getallen uit de rationale getallen te \emph{maken}, stelde Dedekind voor om de reële getallen gewoon op te vatten als de \emph{sneden} die de rationale getallen in tweeën delen. Zo stellen we $\sqrt{2}$ gelijk aan de \emph{snede} tussen de
-rationale getallen $< \sqrt{2}$ en de rationale getallen $> \sqrt{2}$.
-Laten we dit even netjes maken. Als we de rationale getallen in twee
-helften delen, is de \emph{onderste} helft genoeg om te weten welke
-verdeling we hebben gemaakt. Dus, nu precies, dit is onze definitie:
+
+In wezen zegt de volledigheidseigenschap dat elk punt $\alpha$ op de reële lijn die lijn netjes in twee
+helften verdeelt: een helft waarvan $\alpha$ de kleinste bovengrens is, en een helft waarvan $\alpha$ de
+grootste ondergrens is. Om de reële getallen te \emph{bouwen} uit de rationale, stelde Dedekind voor om de
+reële getallen gewoon te zien als de \emph{sneden} die de rationale getallen in tweeën delen. Zo stellen we
+$\sqrt{2}$ gelijk aan de \emph{snede} die de rationale getallen $< \sqrt{2}$ scheidt van de rationale
+getallen $> \sqrt{2}$.
+
+Laten we dit even netjes maken. Knip je de rationale getallen in twee helften,
+dan weet je al hoe er geknipt is als je alleen de \emph{onderste} helft kent.
+De precieze definitie wordt dus:
+
 \begin{defn}[Snede]
-Een \emph{snede} $\alpha$ is een deel van de rationale getallen dat
-niet leeg is en ook niet alle rationale getallen bevat. Als er een
-getal in zit, zitten alle kleinere rationale getallen er ook in. Er is
-geen grootste getal in de snede. Precies opgeschreven is $\alpha$ dus
-een snede als:
+Een \emph{snede} $\alpha$ is een beginstuk van de rationale getallen dat niet leeg is, dat niet alles is, en
+dat geen grootste element heeft. Dat wil zeggen: $\alpha$ is een snede precies als
 \begin{enumerate}
-	\item \emph{er iets in zit, maar niet alles}: $\emptyset \neq \alpha \subsetneq \Rat$
-	\item \emph{alle kleinere getallen er ook in zitten}: voor alle $p,q \in \Rat$ geldt: als $p < q \in \alpha$, dan $p \in \alpha$
-	\item \emph{er geen grootste getal is}: voor elke $p \in \alpha$ is er een $q \in \alpha$ waarvoor $p < q$
+	\item \emph{niet leeg, niet alles}: $\emptyset \neq \alpha \subsetneq \Rat$
+	\item \emph{een beginstuk}: voor alle $p,q \in \Rat$ geldt: als $p < q \in \alpha$, dan is $p \in \alpha$
+	\item \emph{geen grootste}: bij elke $p \in \alpha$ is er een $q \in \alpha$ waarvoor $p < q$
 \end{enumerate}
-De verzameling $\Real$ bestaat dan uit alle sneden.
+En $\Real$ is dan de verzameling van de sneden.
 \end{defn}
-We kunnen nu dus zeggen dat $\sqrt{2} = \Setabs{p \in \Rat}{p^2 < 2\text{ of }p < 0}$. We moeten nog wel controleren dat dit echt een
-\emph{snede} is. Dat doen we pas in \olref[check]{sec}.
-Nu we weten wat onze getallen zijn, moeten we vastleggen hoe de
-eenvoudige functies en relaties voor die getallen werken. We beginnen met een makkelijke:
+
+Nu kunnen we dus zeggen dat $\sqrt{2} = \Setabs{p \in \Rat}{p^2 < 2\text{ of }p < 0}$. We moeten
+natuurlijk wel nagaan dat dit een snede \emph{is}, maar dat bewaren we voor \olref[check]{sec}.
+
+De dingen zelf hebben we nu, en net als eerder moeten we er dan nog de
+basisfuncties en -relaties op definiëren. Een makkelijke eerst:
 \begin{align*}
 	\alpha \leq \beta \text{ precies als }\alpha \subseteq \beta
 \end{align*}
-Met deze regel voor de volgorde kunnen we het belangrijkste resultaat
-\emph{formuleren}: de verzameling sneden heeft de
-volledigheidseigenschap. Dat betekent hier het volgende. Als $S$ een
-niet-lege verzameling sneden is
-en een bovengrens heeft, dan heeft $S$ ook een kleinste bovengrens.
-Volledig uitgeschreven: er is een snede $\lambda$ die een bovengrens
-van $S$ is, oftewel\ $(\forall \alpha \in S)\alpha \subseteq
-\lambda$. Bovendien is $\lambda$ de kleinste snede die dat doet,
-oftewel\ $(\forall \beta \in \Real)((\forall \alpha \in S)\alpha \subseteq \beta \lif \lambda \subseteq \beta)$. Dit
-is het bewijs:
+Nu er een ordening is, kunnen we het belangrijkste resultaat
+\emph{formuleren}: de verzameling van de sneden heeft de
+volledigheidseigenschap. Voluit: als $S$ een niet-lege verzameling sneden is
+met een bovengrens, dan heeft $S$ een kleinste bovengrens. Nog preciezer: er
+is een snede $\lambda$ die een bovengrens van $S$ is, dus $(\forall \alpha \in S)\alpha \subseteq \lambda$, en
+$\lambda$ is de kleinste snede die dat is, dus $(\forall \beta \in \Real)((\forall \alpha \in S)\alpha \subseteq
+\beta \lif \lambda \subseteq \beta)$. En dit is het bewijs:
+
 \begin{thm}\ollabel{realcompleteness}
-De verzameling sneden heeft de volledigheidseigenschap.
+De verzameling van de sneden heeft de volledigheidseigenschap.
 \end{thm}
+
 \begin{proof}
-Neem een willekeurige niet-lege verzameling sneden $S$ met een
-bovengrens. Stel $\lambda = \bigcup S$.
+Neem een niet-lege verzameling $S$ van sneden met een bovengrens, en neem $\lambda = \bigcup S$.
 %\Setabs{p \in \Rat}{(\exists \alpha \in S)p \in \alpha}$$
-We laten eerst zien dat $\lambda$ een snede is:
+Is $\lambda$ wel een snede? Ja:
 \begin{enumerate}
-\item $S$ is niet leeg. Daarom zit er minstens één snede in
-$S$, zodat $\emptyset \neq \lambda$. Alles wat in $S$ zit, is een snede,
-dus $\lambda \subseteq \Rat$. Omdat $S$ een bovengrens heeft, is er
-een rationaal getal $p \in \Rat$ dat in geen enkele snede $\alpha \in S$
-zit. Daarom
-is $p\notin \lambda$ en dus $\lambda \subsetneq \Rat$.
-\item Neem aan dat $p < q \in \lambda$. Dan is er een snede $\alpha \in S$
-waarvoor $q \in \alpha$. Omdat $\alpha$ een snede is, geldt
-$p \in \alpha$. Dus $p \in \lambda$.
-\item Neem aan dat $p \in \lambda$. Dan is er een snede $\alpha \in S$
-waarvoor $p \in \alpha$. Omdat $\alpha$ een snede is, is er een
-$q \in \alpha$ waarvoor $p < q$. Dus $q \in \lambda$.
+\item Omdat $S$ niet leeg is, zit er minstens één snede in $S$, dus $\emptyset \neq \lambda$. Omdat $S$ een
+verzameling sneden is, is $\lambda \subseteq \Rat$. En omdat $S$ een bovengrens heeft, is er een $p \in \Rat$
+dat in geen enkele snede $\alpha \in S$ zit. Dus $p\notin \lambda$, en daarmee $\lambda \subsetneq \Rat$.
+\item Stel dat $p < q \in \lambda$. Dan is er een $\alpha \in S$ met $q \in \alpha$. Omdat $\alpha$ een snede
+is, is $p \in \alpha$. Dus $p \in \lambda$.
+\item Stel dat $p \in \lambda$. Dan is er een $\alpha \in S$ met $p \in \alpha$. Omdat $\alpha$ een snede is,
+is er een $q \in \alpha$ waarvoor $p < q$. En $q \in \lambda$.
 \end{enumerate}
-Daarmee is de bewering bewezen. Verder is het duidelijk dat $(\forall \alpha \in S)\alpha
-\subseteq \bigcup S = \lambda$, oftewel\ $\lambda$ is een bovengrens van $S$. Neem nu aan dat $\beta \in \mathbb{R}$ ook een bovengrens is, oftewel\ $(\forall \alpha \in S)\alpha \subseteq \beta$. Kies een willekeurige $p \in \Rat$. Als $p \in \lambda$, dan is er een $\alpha \in S$ met $p \in \alpha$, en dus geldt ook $p \in \beta$. Dit geldt voor elk rationaal getal, zodat $\lambda \subseteq \beta$. Daarom is $\lambda$ de \emph{kleinste} bovengrens van $S$.
+Dat is dus in orde. Bovendien is natuurlijk $(\forall \alpha \in S)\alpha \subseteq \bigcup S = \lambda$, dus
+$\lambda$ is een bovengrens van $S$. Stel nu dat $\beta \in \mathbb{R}$ ook een bovengrens is, dus dat
+$(\forall \alpha \in S)\alpha \subseteq \beta$. Neem een $p \in \Rat$. Als $p \in \lambda$, dan is er een
+$\alpha \in S$ met $p \in \alpha$, en dus is ook $p \in \beta$. Dat geldt voor elke $p$, dus
+$\lambda \subseteq \beta$. En dus is $\lambda$ de \emph{kleinste} bovengrens van $S$.
 \end{proof}
-We hebben nu dus een heel stel dingen die aan de volledigheidseigenschap voldoen. Je kunt dat ook zo zeggen: er zitten geen ``gaten'' in onze sneden. (Dus: als we nog eens ``sneden'' zouden maken, maar nu in de reële getallen in plaats van in de rationale, dan kwamen daar geen interessante nieuwe dingen uit.)
-Nu moeten we vastleggen hoe de bewerkingen op de reële getallen werken.
-Eerst nemen we de rationale getallen op in de reële getallen. We
-spreken af dat $p_\Real = \Setabs{q \in \Rat}{q < p}$ voor elke
-$p \in \Rat$. Daarna definiëren we:
+
+Nu hebben we dus een stel dingen die samen de volledigheidseigenschap hebben. Je kunt het ook zo zeggen: er
+zitten geen ``gaten'' in onze sneden. (Dus: als we nog eens ``sneden'' gingen maken, maar dan in de reële getallen
+in plaats van in de rationale, dan leverde dat geen interessante nieuwe dingen op.)
+
+Nu nog een paar bewerkingen op de reële getallen. Om te beginnen geven we de
+rationale getallen een plek in de reële: voor elke $p \in \Rat$ spreken we af
+dat
+$p_\Real = \Setabs{q \in \Rat}{q < p}$. Dan definiëren we:
 \begin{align*}
 	\alpha + \beta &= \Setabs{p + q}{p \in \alpha \land q \in \beta}\\
 %	\alpha - \beta &\defis \Setabs{p - q}{p \in \alpha \land q \in \Rat \setminus \beta}\\
@@ -84,12 +87,11 @@ $p \in \Rat$. Daarna definiëren we:
 %	\alpha \div \beta &\defis
 %	\Setabs{\nicefrac{p}{q}}{p \in \alpha \land q \in \Rat \setminus \beta}  & \text{if }\alpha \geq 0_\Real, \beta > 0_\Real
 \end{align*}
-Voor de andere gevallen van
-vermenigvuldiging spreken we eerst het volgende af:
+Voor de andere gevallen van vermenigvuldigen nemen we eerst
 \begin{align*}
 	-\alpha &= \Setabs{p - q}{p < 0 \land q \notin \alpha}
 \end{align*}
-Daarna spreken we af:
+en dan spreken we af:
 \begin{align*}
 	\alpha \times \beta &\defis
 	\begin{cases}
@@ -98,8 +100,9 @@ Daarna spreken we af:
 		\mathord{-}(\alpha \times \mathord{-}\beta) &\text{als }\alpha > 0_\Real \text{ en }\beta < 0_\Real
 	\end{cases}
 \end{align*}
-We moeten nog controleren dat elk van deze regels altijd een snede
-oplevert. Daarna moeten we laten zien dat de zo gemaakte sneden precies
-doen wat ze horen te doen. Dat is niet moeilijk, maar het bewijs is wel
-lang. Ook dit behandelen we in \olref[check]{sec}.
+Klaar zijn we dan nog niet. Komt er bij elk van die definities wel altijd een
+snede uit? En doen de sneden, zo gedefinieerd, precies wat ze horen te doen?
+Dat laten zien is makkelijk, maar wel een lang verhaal, en we bewaren het
+allemaal voor \olref[check]{sec}.
+
 \end{document}

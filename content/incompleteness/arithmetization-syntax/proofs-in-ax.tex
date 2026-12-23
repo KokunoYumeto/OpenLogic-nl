@@ -10,30 +10,27 @@
 \olsection{Axiomatische \printtoken{p}{derivation}}
 
 \begin{explain}
-Om met axiomatische !!{derivation}s te kunnen rekenen, geven we elke
-!!{derivation} één getal als code. Zo'n !!{derivation} is gewoon een
-rij !!{formula}s. Eerst krijgt elke !!{formula} in de rij een code.
-Daarna geven we de hele rij van die codes zelf weer één code. Dat
-laatste getal gebruiken we als de code van de !!{derivation}.
+We willen axiomatische !!{derivation}s met getallen coderen, en dat is hier makkelijk. Zo'n
+!!{derivation} is gewoon een rij !!{formula}s, dus als code nemen we de code van de rij
+codes van die !!{formula}s.
 \end{explain}
 
 \begin{defn}
-Neem een axiomatische !!{derivation}~$\delta$ die achtereenvolgens uit
-de !!{formula}s $!A_1$, \dots,~$!A_n$ bestaat. De code
-$\Gn{\delta}$ van die !!{derivation} is dan
+Als $\delta$ een axiomatische !!{derivation} is die bestaat uit de !!{formula}s
+$!A_1$, \dots,~$!A_n$, dan is $\Gn{\delta}$
 \[
 \tuple{\Gn{!A_1}, \dots, \Gn{!A_n}}.
 \]
 \end{defn}
 
 \begin{ex}
-  Kijk naar deze zeer eenvoudige !!{derivation}:
+  Neem deze heel eenvoudige !!{derivation}:
   \begin{derivation}
   1. & $!B \lif (!B \lor !A)$ \\
   2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\
   3. & $!A  \lif (!B \lif (!B \lor !A))$
   \end{derivation}
-  Deze !!{derivation} krijgt het volgende G\"odelgetal:
+  Het G\"odelgetal van deze !!{derivation} is
   \begin{align*}
   \openTuple\,
     & \Gn{!B \lif (!B \lor !A)}, \\
@@ -43,92 +40,74 @@ $\Gn{\delta}$ van die !!{derivation} is dan
 \end{ex}
 
 \begin{explain}
-We hebben nu afgesproken welk getal bij een !!{derivation} hoort. Met
-die codes moeten we ook primitief recursief kunnen werken. We willen
-dus met primitief-recursieve rekentests kunnen vaststellen welke
-eigenschappen de gecodeerde !!{derivation}s hebben en hoe ze met
-elkaar samenhangen. Sommige tests zijn eenvoudig. Is $d$ bijvoorbeeld
-het G\"odelgetal van !!a{derivation}, dan is
-$(d)_{\len{d}-1}$ het G\"odelgetal van haar laatste !!{formula}.
-Andere tests zijn veel lastiger. We geven hier in elk geval de
-hoofdlijnen. We willen
-laten zien dat de uitspraak ‘$\delta$ is !!a{derivation} van~$!A$
-uit~$\Gamma$’ een primitief-recursieve relatie geeft tussen de
-G\"odelgetallen van $\delta$ en~$!A$.
+Nu elke !!{derivation} een code heeft, willen we aan die code ook kunnen aflezen wat er
+voor ons toe doet, en dat moet primitief recursief gaan. Soms is dat eenvoudig. Als $d$ het
+G\"odelgetal van !!a{derivation} is, dan geeft $(d)_{\len{d}-1}$ ons het G\"odelgetal van de
+eind!!{formula}. Andere dingen zijn veel lastiger, maar we schetsen in elk geval hoe het
+moet. Waar we naartoe willen, is dat de relatie ``$\delta$ is !!a{derivation}
+van~$!A$ uit~$\Gamma$'' primitief recursief is in de G\"odelgetallen van $\delta$
+en~$!A$.
 \end{explain}
 
 \begin{prop}
 \ollabel{prop:followsby}
-De volgende vier dingen kunnen we primitief recursief testen:
+De volgende relaties zijn primitief recursief:
 \begin{enumerate}
 \item $!A$ is een axioma.
-\item De formule op regel~$i$ van $\delta$ mag daar volgens modus
-  ponens staan.
-\item De formule op regel~$i$ van $\delta$ mag daar volgens \QR{}
-  staan.
+\item De $i$-de regel in $\delta$ mag er staan volgens modus ponens.
+\item De $i$-de regel in $\delta$ mag er staan volgens \QR.
 \item $\delta$ is een correcte !!{derivation}.
 \end{enumerate}
 \end{prop}
 
 \begin{proof}
-We moeten voor elk geval een primitief-recursieve test maken die alleen
-de G\"odelgetallen van de !!{formula}s en het G\"odelgetal van de
-!!{derivation} gebruikt.
+We moeten laten zien dat de bijbehorende relaties tussen G\"odelgetallen van
+!!{formula}s en G\"odelgetallen van !!{derivation}s primitief recursief zijn.
 \begin{enumerate}
-\item We beginnen met een vaste, eindige lijst axiomaschema's. Een
-  axiomaschema is een patroon voor axioma's. De !!{formula}~$!A$ is
-  een axioma als zij in een van die patronen past. Zo'n $!A$ moet dus
-  de vorm van een van de schema's hebben. Omdat de lijst
-  eindig is, kunnen we de patronen één voor één testen. Neem
-  bijvoorbeeld het schema
+\item We hebben een gegeven lijst axiomaschema's, en $!A$ is een axioma als ze de
+  vorm van een van die schema's heeft. De lijst schema's is eindig, dus we hoeven
+  alleen te laten zien dat we voor elk schema primitief recursief kunnen testen of
+  $!A$ die vorm heeft. Neem bijvoorbeeld het axiomaschema
   \[
   !B \lif (!C \lif !B).
   \]
-  De !!{formula}~$!A$ past in dit schema als er !!{formula}s $!B$ en
-  $!C$ zijn waarmee we $!A$ als volgt kunnen opbouwen. We zetten
-  achtereenvolgens $($, $!B$, $\lif$, $($, $!C$, $\lif$, $!B$ en
-  $))$ achter elkaar. Deze opbouw kunnen we ook aan het G\"odelgetal~$n$
-  van~$!A$ herkennen. Rijen achter elkaar zetten is namelijk
-  primitief recursief. Bovendien zijn de G\"odelgetallen van $!B$ en
-  $!C$ kleiner dan dat van~$!A$: zodra het patroon past, zijn $!B$ en
-  $!C$ sub-!!{formula}s van~$!A$. De test voor dit schema is daarom
+  $!A$ is een invulling van dit schema als er !!{formula}s $!B$ en $!C$ zijn waarbij
+  je $!A$ krijgt door `$($', $!B$, `$\lif$', `$($', $!C$, `$\lif$', $!B$ en~`$))$'
+  achter elkaar te zetten. Die eigenschap kunnen we testen aan het G\"odelgetal $n$
+  van~$!A$. Rijen achter elkaar zetten is namelijk primitief recursief, en de
+  G\"odelgetallen van $!B$ en $!C$ moeten kleiner zijn dan het G\"odelgetal
+  van~$!A$, want als de relatie geldt, zijn $!B$ en $!C$ allebei sub!!{formula}s
+  van~$!A$. We kunnen dus definiëren:
   \begin{multline*}
   \fn{IsAx}_{!B \lif (!C \lif !B)}(n) \defiff \bexists{b<n}{
     \bexists{c<n}{(\fn{Sent}(b) \land \fn{Sent}(c) \land {}}}\\ n = \Gn{(} \concat b \concat \Gn{\lif} \concat \Gn{(} \concat c \concat
   \Gn{\lif} \concat b \concat \Gn{))}).
   \end{multline*}
-  Voor elk ander axiomaschema maken we op dezelfde manier een test.
-  De eigenschap $\fn{IsAx}(n)$ betekent vervolgens: minstens één van
-  die tests slaagt, dus $n$ is het G\"odelgetal van een axioma.
-\item De regel met nummer~$i$ in~$\delta$ mag precies dan volgens
-  modus ponens worden gebruikt als er eerdere regels $j$ en $k<i$
-  zijn. Op regel~$j$ staat een !!{formula}~$!A$, op regel~$k$ staat
-  $!A\lif !B$, en op regel~$i$ staat~$!B$. In codes wordt deze test
+  Hebben we zo'n definitie voor elk axiomaschema, dan is hun disjunctie de definitie
+  van de eigenschap $\fn{IsAx}(n)$: ``$n$~is het G\"odelgetal van een axioma''.
+\item De $i$-de regel in $\delta$ mag er staan volgens modus ponens precies als er
+  regels $j$ en $k < i$ zijn waarbij de !!{sentence} op regel~$j$ een of andere
+  formule $!A$ is, de zin op regel~$k$ $!A \lif !B$ is, en de zin op regel~$i$~$!B$.
   \begin{multline*}
     \fn{MP}(d,i) \defiff \bexists{j<i}{\bexists{k<i}{}}\\(d)_k = \Gn{(} \concat (d)_j
       \concat \Gn{\lif} \concat (d)_i \concat \Gn{)}
   \end{multline*}
-  Begrensd zoeken, rijen achter elkaar zetten en $=$ zijn allemaal
-  primitief recursief. De hele test is dat dus ook.
-\item Bij de regel \QR{} in~$\delta$ vergelijken we de huidige regel met één
-  eerdere regel. De huidige regel moet de vorm
-  $!B\lif\lforall[x][!A(x)]$ hebben. Op een eerdere regel moet
-  $!B\lif !A(c)$ staan voor een !!{constant}~$c$, en $c$ mag niet
-  in~$!B$ voorkomen. Volledig uitgeschreven zoeken we dus naar
+  Begrensde kwantoren, rijen achter elkaar zetten en $=$ zijn primitief recursief,
+  dus dit definieert een primitief recursieve relatie.
+\item Een regel in $\delta$ mag er staan volgens \QR{} als die van de vorm
+  $!B \lif \lforall[x][!A(x)]$ is, er een eerdere regel $!B \lif !A(c)$ is voor een of
+  ander !!{constant}~$c$, en $c$ niet in~$!B$ voorkomt. Dat is zo precies als
   \begin{enumerate}
-  \item !!a{sentence}~$!B$;
-  \item !!a{formula}~$!A(x)$ waarvan $x$ de enige vrije variabele is;
-  \item op regel~$i$ de !!{formula}~$!B\lif\lforall[x][!A(x)]$;
-  \item een regel $j<i$ met
-    $!B\lif\Subst{!A}{c}{x}$ voor een constante~$c$; en
-  \item de extra voorwaarde dat deze constante niet in~$!B$ voorkomt.
+  \item er !!a{sentence}~$!B$ is, en
+  \item !!a{formula}~$!A(x)$ met alleen de variabele~$x$ vrij, en
+  \item op regel $i$ staat $!B \lif \lforall[x][!A(x)]$, en
+  \item op een of andere regel $j < i$ staat $!B \lif \Subst{!A}{c}{x}$, voor een
+    constante~$c$
+  \item die niet in~$!B$ voorkomt.
   \end{enumerate}
-  Ook dit is een begrensde rekentest. De G\"odelgetallen van $!B$, $!A(x)$ en
-  de variabele term~$x$ zijn kleiner dan de code van de !!{formula}
-  op regel~$i$. Dat van~$a$ is kleiner
-  dan het G\"odelgetal van de !!{formula} op de eerdere regel~$j$.
-  De volledige test
-  is
+  Dat is allemaal primitief recursief te testen, want de G\"odelgetallen van $!B$,
+  $!A(x)$ en $x$ zijn kleiner dan het G\"odelgetal van de formule op regel~$i$, en dat
+  van $a$ is kleiner dan het G\"odelgetal van de formule op regel~$j$:
   \begin{multline*}
     \fn{QR}_1(d,i) \defiff
     \bexists{b<(d)_i}{\bexists{x<(d)_i}{ \bexists{a<(d)_i}{\bexists{c<(d)_j}{(}}}}\\ \fn{Var}(x) \land \fn{Const}(c) \land {} \\
@@ -140,19 +119,15 @@ de G\"odelgetallen van de !!{formula}s en het G\"odelgetal van de
     \fn{Sent}(b) \land \fn{Sent}(\fn{Subst}(a,c,x)) \land {}
     \bforall{k<\len{b}}{(b)_k\neq(c)_0})
   \end{multline*}
-  Let op de twee verschillende soorten codes. Het getal~$c$ is het
-  G\"odelgetal van de constante als term. Het getal~$x$ is het
-  G\"odelgetal van de variabele als term. Het zijn dus niet meteen de
-  codes van de losse symbolen. We controleren dat $x$ de enige vrije
-  variabele van~$!A(x)$ is door te kijken of
-  $\Subst{!A(x)}{c}{x}$ !!a{sentence} is. Om te controleren dat $c$
-  niet in~$!B$ voorkomt, eisen we dat elk symbool van~$!B$ anders is dan~$c$.
+  We nemen hier aan dat $c$ en $x$ de G\"odelgetallen zijn van de variabele en de
+  constante als termen (en dus niet hun tekencodes). Dat $x$ de enige vrije
+  variabele van~$!A(x)$ is, testen we door te kijken of $\Subst{!A(x)}{c}{x}$
+  !!a{sentence} is. En om zeker te weten dat $c$ niet in $!B$ voorkomt, eisen we dat
+  elk teken van~$!B$ verschilt van~$c$.
 
-  De andere versie van \QR{} blijft als opgave over.
-\item Ten slotte bekijken we de hele rij. Het getal~$d$ is het
-  G\"odelgetal van een correcte !!{derivation} als elke regel een
-  axioma is of volgens modus ponens of~\QR{} mag worden gebruikt. Dat
-  geeft
+  De andere versie van \QR{} mag je zelf doen, als oefening.
+\item $d$ is het G\"odelgetal van een correcte !!{derivation} precies als elke regel
+  erin een axioma is, of er mag staan volgens modus ponens of~\QR. Dus:
   \[
   \fn{Deriv}(d) \defiff \bforall{i<\len{d}}{(\fn{IsAx}((d)_i) \lor
     \fn{MP}(d,i) \lor \fn{QR}(d,i))}
@@ -161,7 +136,7 @@ de G\"odelgetallen van de !!{formula}s en het G\"odelgetal van de
 \end{proof}
 
 \begin{prob}
-Maak de volgende drie relaties op dezelfde manier als in
+Definieer de volgende relaties zoals in
 \olref[inc][art][pax]{prop:followsby}:
 \begin{enumerate}
 \item $\fn{IsAx}_{!A \lif (!B \lif (!A \land !B))}(n)$,
@@ -171,55 +146,49 @@ Maak de volgende drie relaties op dezelfde manier als in
 \end{prob}
 
 \begin{prop}
-Neem een primitief recursieve verzameling !!{sentence}s~$\Gamma$.
-Dan is ook $\Prf[\Gamma](x,y)$ een primitief-recursieve relatie. Die
-relatie zegt dat $x$ de code is van
-!!a{derivation}~$\delta$ van~$!A$ uit~$\Gamma$. Het getal~$y$ is het G\"odelgetal van~$!A$.
+Stel dat $\Gamma$ een primitief recursieve verzameling !!{sentence}s is. Dan is de
+relatie $\Prf[\Gamma](x, y)$ primitief recursief, die zegt: ``$x$ is de code van
+!!a{derivation}~$\delta$ van $!A$ uit~$\Gamma$, en $y$ is het G\"odelgetal
+van~$!A$''.
 \end{prop}
 
 \begin{proof}
-Neem aan dat ‘$y\in\Gamma$’ wordt getest door het primitief
-recursieve predicaat~$R_\Gamma(y)$. We moeten nu laten zien dat
-$\Prf[\Gamma](x,y)$ primitief recursief is. Daarbij geldt
-$\Prf[\Gamma](x,y)$ precies wanneer $y$ het G\"odelgetal van
-!!a{sentence}~$!A$ is en $x$ de code is van !!a{derivation} van~$!A$ uit~$\Gamma$.
+Stel dat ``$y \in \Gamma$'' wordt gegeven door het primitief recursieve
+predicaat~$R_\Gamma(y)$. We moeten laten zien dat de relatie $\Prf[\Gamma](x, y)$
+primitief recursief is, waarbij $\Prf[\Gamma](x, y)$ geldt precies als $y$ het
+G\"odelgetal van !!a{sentence}~$!A$ is en $x$~de code van !!a{derivation} van~$!A$
+uit $\Gamma$.
 
-Uit de vorige propositie weten we dat $\fn{Deriv}(x)$ primitief
-recursief is. Deze test slaagt precies wanneer $x$ een correcte
-!!{derivation}~$\delta$ codeert. Maar in die test mocht een regel nog
-niet worden gebruikt alleen omdat hij in~$\Gamma$ staat. Ook
-controleerde onze test voor de regel \QR{} nog niet of de
-constante~$c$ buiten heel~$\Gamma$ blijft. We zouden de test
-rechtstreeks kunnen uitbreiden met~$\Gamma$, maar met de test
-$\fn{Deriv}$ en de deductiestelling gaat het eenvoudiger. Er geldt
-$\Gamma\Proves !A$ precies dan wanneer er een eindige lijst
-!!{sentence}s $!B_1$, \dots, $!B_n\in\Gamma$ is waarvoor
-$\{!B_1,\dots,!B_n\}\Proves !A$. De deductiestelling zegt vervolgens dat dit geldt als $\Proves (!B_1 \lif (!B_2 \lif \cdots (!B_n \lif !A)\cdots))$.
-Ook aan een G\"odelgetal~$z$ kunnen we primitief recursief testen of
-het de code is van !!a{sentence} met precies deze geneste vorm.
-Daarom gebruiken we $x$ hier niet als het G\"odelgetal van !!a{derivation} van de !!{sentence} met
-G\"odelgetal~$y$ \emph{uit $\Gamma$}. We gebruiken $x$ als het
-G\"odelgetal van !!a{derivation} van de bijbehorende geneste
-implicatie uit~$\emptyset$.
+Volgens de vorige propositie is de eigenschap $\fn{Deriv}(x)$ primitief recursief, die
+geldt precies als $x$ de code van een correcte !!{derivation}~$\delta$ is. Maar die
+definitie houdt nog geen rekening met~$\Gamma$: een regel in de !!{derivation} mag er nu ook
+staan omdat die in $\Gamma$ zit, en bij onze primitief
+recursieve test voor \QR{} hebben we de eis weggelaten dat de constante~$c$ niet
+in~$\Gamma$ mag voorkomen. We zouden de definitie daarop kunnen aanpassen, maar het is
+makkelijker om $\fn{Deriv}$ en de
+deductiestelling te gebruiken. Er geldt $\Gamma \Proves !A$ precies als er een eindig
+rijtje !!{sentence}s $!B_1$, \dots, $!B_n \in \Gamma$ is waarvoor
+$\{!B_1, \dots, !B_n\} \Proves !A$. En volgens de deductiestelling is dat zo als
+$\Proves (!B_1 \lif (!B_2 \lif \cdots (!B_n \lif !A)\cdots))$. Of !!a{sentence} met
+G\"odelgetal~$z$ die vorm heeft, is primitief recursief te testen. Dus in plaats van
+$x$ te zien als het G\"odelgetal van !!a{derivation} van de !!{sentence} met
+G\"odelgetal~$y$ \emph{uit $\Gamma$}, zien we $x$ als het G\"odelgetal van
+!!a{derivation} uit~$\emptyset$ van zo'n geneste als-dan.
 
-We hebben nog een functie nodig die zo'n geneste implicatie bouwt.
-De eerste invoer codeert een rij !!{sentence}s; de tweede invoer
-codeert de laatste !!{sentence}. Bij nul stappen beginnen we met die
-laatste zin. Daarna nemen we de leden van de gecodeerde rij één voor één. Elk volgend lid zetten we links van de implicatie die al is opgebouwd:
+Om te beginnen: hebben we een rij !!{sentence}s, dan kunnen we primitief recursief de
+als-dan maken met al die zinnen als als-deel en een gegeven !!{sentence} als dan-deel:
 \begin{align*}
   \fn{hCond}(s,y,0) & = y \\
   \fn{hCond}(s,y,n+1) & = \Gn{(} \concat (s)_{n} \concat \Gn{\lif} \concat \fn{Cond}(s,y,n) \concat \Gn{)}\\
   \fn{Cond}(s,y) & = \fn{hCond}(s,y,\len{s})\\
-  \intertext{Daarmee kunnen we $\Prf[\Gamma](x,y)$ volledig definiëren:}
+  \intertext{We kunnen $\Prf[\Gamma](x, y)$ dus definiëren door}
   \Prf[\Gamma](x,y) &\defiff \bexists{s<\fn{sequenceBound}(x,x)}{(}\\&\qquad (x)_{\len{x}-1} = \fn{Cond}(s,y) \land {}\\
   &\qquad \bforall{i<\len{s}}{(s)_i \in \Gamma} \land {}\\&\qquad \fn{Deriv}(x)).
 \end{align*}
-Waarom hoeven we maar tot de aangegeven grens naar~$s$ te zoeken?
-Elk getal $(s)_i$ is het G\"odelgetal van een sub-!!{formula} van de
-laatste regel van de !!{derivation}. Daarom is het kleiner dan
-$(x)_{\len{x}-1}$. Ook is het aantal antecedenten
-$!B\in\Gamma$, dus de lengte van~$s$, kleiner dan de lengte van de
-laatste regel van~$x$.
+De grens voor~$s$ krijgen we zo. Elke $(s)_i$ is het G\"odelgetal van een
+sub!!{formula} van de laatste regel van de !!{derivation}, en dus kleiner dan
+$(x)_{\len{x}-1}$. Het aantal als-delen $!B \in \Gamma$, dus de lengte van~$s$, is
+kleiner dan de lengte van de laatste regel van~$x$.
 \end{proof}
 
 \end{document}

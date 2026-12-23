@@ -12,47 +12,44 @@
 
 \olsection{De compactheidsstelling}
 
-Uit de volledigheidsstelling volgt een belangrijk nieuw resultaat: de
-compactheidsstelling. Neem een verzameling !!{sentence}s waarvan elke
-\emph{eindige} deelverzameling vervulbaar is. Dan is de hele verzameling
-vervulbaar, ook als zij oneindig is. Dat is niet vanzelfsprekend. Je zou
-kunnen denken dat een oneindige verzameling !!{sentence}s een tegenspraak
-bevat die pas ontstaat doordat er oneindig veel zinnen zijn. De
-compactheidsstelling sluit dat uit. Van een onvervulbare oneindige
-verzameling kunnen niet alle eindige deelverzamelingen vervulbaar zijn.
-Er is ook een vorm over semantisch gevolg. Als een oneindige verzameling
-!!{sentence}s iets impliceert, dan is daar al een eindige deelverzameling
-voor genoeg.
+Een belangrijk gevolg van de volledigheidsstelling is de
+compactheidsstelling. Die zegt: als elke \emph{eindige} deelverzameling van
+een verzameling !!{sentence}s vervulbaar is, dan is de hele verzameling
+vervulbaar, ook als die oneindig is. Dat is helemaal niet vanzelfsprekend.
+Je zou kunnen denken dat er oneindige verzamelingen !!{sentence}s bestaan met
+een tegenspraak die pas ontstaat doordat het er oneindig veel zijn. Op het
+eerste gezicht lijkt niets dat uit te sluiten, maar de compactheidsstelling doet
+het wel: een onvervulbare oneindige verzameling !!{sentence}s waarvan elke
+eindige deelverzameling vervulbaar is, die bestaat niet. Net als de
+volledigheidsstelling is er ook een versie met logisch gevolg: als iets
+logisch volgt uit een oneindige verzameling !!{sentence}s, dan volgt het
+al uit een eindige deelverzameling daarvan.
 
 \begin{defn}
-  Een verzameling $\Gamma$ van !!{formula}s heet \emph{eindig
-  vervulbaar} precies als elke eindige $\Gamma_0 \subseteq \Gamma$
-  vervulbaar is.
+  Een verzameling $\Gamma$ van !!{formula}s is \emph{eindig vervulbaar}
+  precies als elke eindige $\Gamma_0 \subseteq \Gamma$ vervulbaar is.
 \end{defn}
 
 \begin{thm}[Compactheidsstelling]
 \ollabel{thm:compactness}
-Voor elke verzameling zinnen $\Gamma$ en elke zin $!A$ geldt:
+Voor alle zinnen $\Gamma$ en $!A$ geldt:
 \begin{enumerate}
-  \item $\Gamma \Entails !A$ precies als er een eindige
-    $\Gamma_0 \subseteq \Gamma$ bestaat waarvoor
-    $\Gamma_0 \Entails !A$.
-  \item $\Gamma$ is vervulbaar precies als zij eindig vervulbaar is.
+  \item $\Gamma \Entails !A$ precies als er een eindige $\Gamma_0 \subseteq
+    \Gamma$ is waarvoor $\Gamma_0 \Entails !A$.
+  \item $\Gamma$ is vervulbaar precies als $\Gamma$ eindig vervulbaar is.
 \end{enumerate}
 \end{thm}
 
 \begin{proof}
-We bewijzen (2). Stel eerst dat $\Gamma$ vervulbaar is. Dan bestaat er
+We bewijzen (2). Als $\Gamma$ vervulbaar is, dan is er
 \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
-waarvoor $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ voor elke
-$!A \in \Gamma$. Dezelfde
-$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ vervult natuurlijk ook elke
-eindige deelverzameling van~$\Gamma$. De verzameling $\Gamma$ is dus
-eindig vervulbaar.
+waarvoor $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ voor alle $!A \in \Gamma$.
+Die $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ vervult natuurlijk ook elke eindige
+deelverzameling van~$\Gamma$, dus is $\Gamma$ eindig vervulbaar.
 
-Stel nu omgekeerd dat $\Gamma$ eindig vervulbaar is. Dan is elke eindige
-deelverzameling~$\Gamma_0 \subseteq \Gamma$ vervulbaar. Uit correctheid
-(\iftag{FOL}{%
+Stel nu dat $\Gamma$ eindig vervulbaar is. Dan is elke eindige
+deelverzameling~$\Gamma_0 \subseteq \Gamma$ vervulbaar. Volgens de
+correctheid (\iftag{FOL}{%
   \tagrefs{prfAX/{fol:axd:sou:cor:consistency-soundness},
     prfSC/{fol:seq:sou:cor:consistency-soundness},
     prfND/{fol:ntd:sou:cor:consistency-soundness},
@@ -61,7 +58,8 @@ deelverzameling~$\Gamma_0 \subseteq \Gamma$ vervulbaar. Uit correctheid
     prfSC/{pl:seq:sou:cor:consistency-soundness},
     prfND/{pl:ntd:sou:cor:consistency-soundness},
     prfTab/{pl:tab:sou:cor:consistency-soundness}}})
-volgt dat elke eindige deelverzameling consistent is. Volgens
+is elke eindige deelverzameling dan consistent. En dan moet $\Gamma$ zelf
+ook consistent zijn, volgens
 \iftag{FOL}{%
   \tagrefs{prfAX/{fol:axd:ptn:prop:proves-compact},
     prfSC/{fol:seq:ptn:prop:proves-compact},
@@ -70,10 +68,9 @@ volgt dat elke eindige deelverzameling consistent is. Volgens
   \tagrefs{prfAX/{pl:axd:ptn:prop:proves-compact},
     prfSC/{pl:seq:ptn:prop:proves-compact},
     prfND/{pl:ntd:ptn:prop:proves-compact},
-    prfTab/{pl:tab:ptn:prop:proves-compact}}}
-moet $\Gamma$ zelf dan consistent zijn. Omdat $\Gamma$ consistent is,
-zegt de volledigheidsstelling (\olref[cth]{thm:completeness}) dat de
-verzameling vervulbaar is.
+    prfTab/{pl:tab:ptn:prop:proves-compact}}}.
+En omdat $\Gamma$~consistent is, is ze volgens de volledigheidsstelling
+(\olref[cth]{thm:completeness}) vervulbaar.
 \end{proof}
 
 \tagprob{FOL}
@@ -90,112 +87,102 @@ Bewijs (1) van \olref[pl][com][com]{thm:compactness}.
 
 \iftag{FOL}{%
 \begin{ex}
-In elk model~$\Struct{M}$ van een theorie~$\Gamma$ verwijst elke term~$t$
-naar !!a{element} van~$\Domain{M}$. Maar verwijst omgekeerd ook naar elk
-!!{element} van~$\Domain{M}$ een term? Met andere woorden: kan een
-theorie~$\Gamma$ alleen gedekte modellen hebben? De
-compactheidsstelling zegt van niet zodra $\Gamma$ oneindige modellen
-heeft. Neem namelijk een oneindig model~$\Struct{M}$ van~$\Gamma$ en een
-!!{constant}~$c$ dat niet in de taal van~$\Gamma$ staat. Laat $\Delta$
-bestaan uit alle zinnen $\eq/[c][t]$, waarbij $t$ een term is in de
-taal~$\Lang{L}$ van~$\Gamma$. Dus:
+In elk model~$\Struct{M}$ van een theorie~$\Gamma$ wijst elke term~$t$
+natuurlijk !!a{element} van~$\Domain{M}$ aan. Kunnen we er ook voor zorgen
+dat elk !!{element} van~$\Domain{M}$ door een of andere term wordt
+aangewezen? Met andere woorden: zijn er theorieën~$\Gamma$ met alleen maar
+gedekte modellen? Nee, zegt de compactheidsstelling, niet als $\Gamma$
+oneindige modellen heeft. Dat zie je zo. Neem een oneindig
+model~$\Struct{M}$ van~$\Gamma$, en een !!{constant}~$c$ dat niet in de taal
+van~$\Gamma$ zit. Laat $\Delta$ de verzameling zijn van alle zinnen
+$\eq/[c][t]$, waarin $t$ een term is in de taal~$\Lang{L}$ van~$\Gamma$, dat
+wil zeggen:
   \[
   \Delta = \Setabs{\eq/[c][t]}{t \in \Trm[L]}.
   \]
-Elke eindige deelverzameling van $\Gamma \cup \Delta$ heeft de vorm
-$\Gamma' \cup \Delta'$, met $\Gamma' \subseteq \Gamma$ en
-$\Delta' \subseteq \Delta$. De eindige verzameling $\Delta'$ bevat maar
-eindig veel termen. Kies $a \in \Domain{M}$ als !!a{element} van
-$\Domain{M}$ waarnaar geen van die termen verwijst. Neem daarna een
-!!{structure}~$\Struct{M'}$ die hetzelfde is als $\Struct{M}$, maar ook
-$\Assign{c}{M'} = a$ heeft. Omdat $a \neq \Value{t}{M}$ voor elke~$t$
-die in~$\Delta'$ voorkomt, geldt $\Sat{M'}{\Delta'}$. Verder weten we
-dat $\Sat{M}{\Gamma}$, dat $\Gamma' \subseteq \Gamma$ en dat $c$ niet
-in~$\Gamma$ voorkomt. Daarom ook $\Sat{M'}{\Gamma'}$. Samen geeft dit
-$\Sat{M'}{\Gamma' \cup \Delta'}$ voor elke eindige deelverzameling
-$\Gamma' \cup \Delta'$ van $\Gamma \cup \Delta$. Elke eindige
-deelverzameling van $\Gamma \cup \Delta$ is dus vervulbaar. Uit
-compactheid volgt dat $\Gamma \cup \Delta$ zelf vervulbaar is. Er zijn
-dus modellen~$\Sat{M}{\Gamma \cup \Delta}$. Elk zo'n $\Struct{M}$ is
-een model van~$\Gamma$, maar niet gedekt. Er geldt namelijk
-$\Value{c}{M} \neq \Value{t}{M}$ voor alle termen~$t$ van~$\Lang{L}$.
+Een eindige deelverzameling van $\Gamma \cup \Delta$ kun je schrijven als
+$\Gamma' \cup \Delta'$, met $\Gamma' \subseteq \Gamma$ en $\Delta' \subseteq
+\Delta$. Omdat $\Delta'$ eindig is, komen er maar eindig veel termen in voor.
+Laat $a \in \Domain{M}$ !!a{element} van $\Domain{M}$ zijn dat door geen van
+die termen wordt aangewezen, en laat $\Struct{M'}$ de !!{structure} zijn die
+precies zo is als $\Struct{M}$, maar dan met $\Assign{c}{M'} = a$ erbij.
+Omdat $a \neq \Value{t}{M}$ voor alle~$t$ die in~$\Delta'$ voorkomen, geldt
+$\Sat{M'}{\Delta'}$. En omdat $\Sat{M}{\Gamma}$ en $\Gamma' \subseteq
+\Gamma$, en $c$ niet in~$\Gamma$ voorkomt, geldt ook $\Sat{M'}{\Gamma'}$.
+Samen geeft dat $\Sat{M'}{\Gamma' \cup \Delta'}$, voor elke eindige
+deelverzameling $\Gamma' \cup \Delta'$ van $\Gamma \cup \Delta$. Elke
+eindige deelverzameling van $\Gamma \cup \Delta$ is dus vervulbaar, en
+volgens de compactheidsstelling is $\Gamma \cup \Delta$ dan zelf ook
+vervulbaar. Er zijn dus modellen~$\Sat{M}{\Gamma \cup \Delta}$. Elke
+$\Struct{M}$ van dat soort is een model van~$\Gamma$, maar is niet gedekt,
+want $\Value{c}{M} \neq \Value{t}{M}$ voor alle termen~$t$ van~$\Lang{L}$.
 \end{ex}
 
 \begin{ex}
-Neem !!a{language} $\Lang{L}$ met het !!{predicate}~$<$, de
-!!{constant}s $\Obj{0}$ en $\Obj{1}$, en de !!{function}s $+$, $\times$
-en $-$. Laat $\Gamma$ bestaan uit alle !!{sentence}s in deze
-!!{language} die waar zijn in de !!{structure}~$\Struct{Q}$ met
-domein~$\Rat$ en de gewone interpretaties. De verzameling $\Gamma$
-bevat dus alle !!{sentence}s van~$\Lang{L}$ die waar zijn over de
-rationale getallen. In~$\Rat$, en zelfs in~$\Real$, bestaat geen
-getal~$r$ dat groter is dan~$0$ en tegelijk kleiner dan $1/k$ voor elke
-$k \in \PosInt$. Zo'n getal zou een \emph{infinitesimaal} zijn: niet nul,
-maar oneindig klein. Met compactheid kunnen we modellen van~$\Gamma$
-vinden waarin infinitesimalen wel bestaan. Onze taal heeft geen
-!!{function} voor delen. Delen door nul is immers niet gedefinieerd,
-terwijl !!{function}s als totale functies moeten worden geïnterpreteerd.
-Toch kunnen we $r < 1/k$ uitdrukken: dat geldt precies als
-$r \cdot k < 1$. Neem nu een nieuw !!{constant}~$c$ en laat $\Delta$
-gelijk zijn aan
+Neem !!a{language} $\Lang{L}$ met het !!{predicate}~$<$, de !!{constant}s
+$\Obj{0}$ en $\Obj{1}$, en de !!{function}s $+$, $\times$ en $-$. Laat
+$\Gamma$ de verzameling zijn van alle !!{sentence}s in deze !!{language} die
+waar zijn in de !!{structure}~$\Struct{Q}$ met als domein~$\Rat$ en de
+betekenissen die je verwacht. In~$\Gamma$ zitten dus alle !!{sentence}s
+van~$\Lang{L}$ die waar zijn over de rationale getallen. Nu zijn er in~$\Rat$
+(en zelfs in~$\Real$) natuurlijk geen getallen~$r$ die groter zijn dan~$0$
+maar kleiner dan $1/k$ voor alle $k \in \PosInt$. Zo'n getal, als het
+bestond, zou een \emph{infinitesimaal} zijn: niet nul, maar wel oneindig
+klein. Met de compactheidsstelling kunnen we laten zien dat er modellen
+van~$\Gamma$ zijn waarin infinitesimalen wél bestaan. We hebben in onze taal
+geen !!{function} voor delen (delen door nul is niet gedefinieerd, en
+!!{function}s moeten een totale functie als betekenis hebben). Maar we kunnen
+toch zeggen dat $r < 1/k$, want dat is zo precies als $r \cdot k < 1$. Laat
+nu $c$ een nieuw !!{constant} zijn, en neem voor $\Delta$
 \[
 \{\Obj{0} < c\}
 \cup \Setabs{ c \times \num k < \Obj{1} }{k \in \PosInt}
 \]
-(hier is $\num{k} = (\Obj{1} + (\Obj{1} + \dots + (\Obj{1} +
-\Obj{1})\dots))$ met $k$ keer~$\Obj{1}$). Neem een willekeurige eindige
-deelverzameling~$\Delta_0$ van~$\Delta$. Er bestaat dan een~$K$ zodat
-alle !!{sentence}s $c \times \num{k} < \Obj{1}$ in~$\Delta_0$ een
-$k < K$ hebben. Breid $\Struct{Q}$ uit tot~$\Struct{Q'}$ met
-$\Assign{c}{Q'} = 1/K$. Dan geldt $\Sat{Q'}{\Gamma_0 \cup \Delta_0}$
-voor elke eindige $\Gamma_0 \subseteq \Gamma$. De verzameling
-$\Gamma \cup \Delta$ is dus eindig vervulbaar. (Opgave: bewijs dit in
-detail.) Volgens compactheid is $\Gamma \cup \Delta$ vervulbaar. Elk
-model~$\Struct{S}$ van $\Gamma \cup \Delta$ bevat een infinitesimaal,
-namelijk~$\Assign{c}{S}$.
+(waarin $\num{k} = (\Obj{1} + (\Obj{1} + \dots + (\Obj{1} +
+\Obj{1})\dots))$, met $k$~keer $\Obj{1}$). Bij elke eindige
+deelverzameling~$\Delta_0$ van~$\Delta$ is er een~$K$ waarvoor geldt: voor
+alle !!{sentence}s $c \times \num{k} < \Obj{1}$ in~$\Delta_0$ is $k < K$.
+Breiden we $\Struct{Q}$ uit tot~$\Struct{Q'}$ met $\Assign{c}{Q'} = 1/K$, dan
+geldt $\Sat{Q'}{\Gamma_0 \cup \Delta_0}$ voor elke eindige $\Gamma_0 \subseteq
+\Gamma$, en is $\Gamma \cup \Delta$ dus eindig vervulbaar. (Opgave: bewijs dit
+tot in de details.) Volgens de compactheidsstelling is $\Gamma \cup \Delta$
+dan vervulbaar. En in elk model~$\Struct{S}$ van $\Gamma \cup \Delta$ zit een
+infinitesimaal, namelijk~$\Assign{c}{S}$.
 \end{ex}
 }{}
 
 \tagprob{FOL}
 \begin{prob}
-In het standaardmodel van de rekenkunde~$\Struct{N}$ bestaat geen
-!!{element}~$k \in \Domain{N}$ dat elke formule~$\num{n} < x$ vervult.
-Hier is $\num{n}$ de term $\Obj{0}^{\prime\dots\prime}$ met $n$ keer
-$\prime$. Gebruik de compactheidsstelling om het volgende te bewijzen.
-Alle !!{sentence}s in de taal van de rekenkunde die waar zijn in het
-standaardmodel $\Struct{N}$, zijn ook waar in !!a{structure}
-$\Struct{N'}$ met !!a{element} dat \emph{wél} elke formule $\num{n} < x$
-vervult.
+In het standaardmodel van de rekenkunde~$\Struct{N}$ is er geen !!{element}~$k \in \Domain{N}$ dat elke formule~$\num{n} < x$ vervult (waarin $\num{n}$ staat voor $\Obj{0}^{\prime\dots\prime}$ met $n$ keer $\prime$). Laat met de compactheidsstelling zien dat de !!{sentence}s in de taal van de rekenkunde die waar zijn in het standaardmodel $\Struct{N}$, ook allemaal waar zijn in !!a{structure}~$\Struct{N'}$ waar !!a{element} in zit dat \emph{wél} elke formule $\num{n} < x$ vervult.
 \end{prob}
 \tagendprob
 
 \iftag{FOL}{
 \begin{ex}
-De eerste-ordelogica met !!{identity} kan zeggen dat het !!{domain}
-minstens een bepaalde grootte heeft. De zin~$!A_{\ge n}$ zegt: ``er zijn
-ten minste $n$ verschillende objecten.'' Zij is alleen waar in structuren
-waar $\Domain{M}$ ten minste~$n$ objecten bevat. Neem nu
+We weten dat je in de eerste-ordelogica met gelijkheid kunt zeggen dat het !!{domain} minstens een bepaalde grootte moet hebben: de
+zin~$!A_{\ge n}$ (die zegt ``er zijn minstens $n$ verschillende dingen'') is
+alleen waar in structuren waarbij er in $\Domain{M}$ minstens~$n$ dingen
+zitten. Nemen we dus
   \[
   \Delta = \Setabs{!A_{\ge n}}{n \ge 1}
   \]
-Elk model van $\Delta$ moet dan oneindig zijn. We kunnen een theorie dus
-dwingen alleen oneindige modellen te hebben door~$\Delta$ toe te voegen.
-De modellen van $\Gamma \cup \Delta$ zijn precies de oneindige modellen
-van~$\Gamma$.
+dan moet elk model van $\Delta$ wel oneindig zijn. We kunnen er dus voor
+zorgen dat een theorie alleen oneindige modellen heeft, door~$\Delta$ eraan
+toe te voegen: de modellen van $\Gamma \cup \Delta$ zijn precies de oneindige
+modellen van~$\Gamma$.
 
-De eerste-ordelogica kan dus oneindigheid uitdrukken. Volgens de
-compactheidsstelling kan zij eindigheid niet uitdrukken. Stel namelijk
-dat een verzameling zinnen $\Lambda$ precies in alle eindige
-!!{structure}s wordt vervuld. Dan is $\Delta \cup \Lambda$ eindig
-vervulbaar. Om dat te zien, neem een eindige
-$\Delta' \cup \Lambda' \subseteq \Delta \cup \Lambda$, met
-$\Delta' \subseteq \Delta$ en $\Lambda' \subseteq \Lambda$. Kies $n$
-als het grootste getal waarvoor $!A_{\ge n} \in \Delta'$. De verzameling
-$\Lambda$ wordt in alle eindige structuren vervuld. Zij heeft dus een
-model~$\Struct{M}$ met eindig veel maar $\ge n$ !!{element}s. Dan geldt
-$\Sat{M}{\Delta' \cup \Lambda'}$. Uit compactheid volgt dat
-$\Delta \cup \Lambda$ een oneindig model heeft. Dat botst met onze
-aanname dat $\Lambda$ alleen in eindige !!{structure}s wordt vervuld.
+Dat iets oneindig is, kun je in de eerste-ordelogica dus zeggen. Maar dat
+iets eindig is, kun je er niet in zeggen, en dat laat de compactheidsstelling
+zien. Want stel dat er een verzameling zinnen $\Lambda$ was die waar is in
+alle eindige !!{structure}s, en in geen andere. Dan is $\Delta \cup \Lambda$
+eindig vervulbaar. Waarom? Neem een eindige $\Delta' \cup \Lambda' \subseteq
+\Delta \cup \Lambda$, met $\Delta' \subseteq \Delta$ en $\Lambda' \subseteq
+\Lambda$. Laat $n$ het grootste getal zijn waarvoor $!A_{\ge n} \in \Delta'$.
+Omdat $\Lambda$ waar is in alle eindige structuren, heeft $\Lambda$ een
+model~$\Struct{M}$ met eindig veel maar $\ge n$ !!{element}s. Maar dan geldt
+$\Sat{M}{\Delta' \cup \Lambda'}$. Volgens de compactheidsstelling heeft
+$\Delta \cup \Lambda$ dan een oneindig model, en dat botst met de aanname dat
+$\Lambda$ alleen in eindige !!{structure}s waar is.
 \end{ex}
 }{}
 

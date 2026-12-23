@@ -8,127 +8,129 @@
 
 \olfileid[nl-gewoon]{fol}{byd}{sol}
 
-\olsection{Logica van de tweede orde}
+\olsection{Tweede-ordelogica}
 
-In de logica van de tweede orde mogen we over twee soorten dingen
-kwantificeren. We kunnen niet alleen spreken over de individuen in
-!!a{domain}, maar ook over relaties op dat !!{domain}. We beginnen met een
-eerste-ordetaal $\Lang{L}$. Voor elk getal $k$ voegen we !!{variable}s $R$
-toe. Zo'n variabele kan voor elke $k$-plaatsige relatie staan: een relatie met
-zoveel plaatsen. Over zo'n variabele mogen we dan kwantificeren. Als $R$ voor
-zo'n $k$-plaatsige relatie staat en $t_1$, \dots,~$t_k$ gewone termen van de
-eerste orde zijn,
-dan is $\Atom{R}{t_1,\dots,t_k}$ een atomaire !!{formula}. De overige
-!!{formula}s maken we op dezelfde manier als in de eerste-ordelogica. We
-voegen alleen regels toe voor kwantoren die over de nieuwe variabelen lopen.
-!!^{identity} hebben we rechtstreeks alleen voor termen van de eerste orde.
-Zijn $R$ en $S$ allebei variabelen voor een $k$-plaatsige relatie, dan kunnen
-we $\eq[R][S]$ wel gebruiken als afkorting voor
+In de taal van de tweede-ordelogica kun je niet alleen kwantificeren over de
+dingen in !!a{domain}, maar ook over de relaties op dat !!{domain}. We
+beginnen met een eerste-ordetaal $\Lang{L}$, en voegen voor elke $k$
+!!{variable}s $R$ toe die over $k$-plaatsige relaties lopen. Over die
+variabelen mag je dan ook kwantificeren. Als $R$ !!a{variable} is voor een
+$k$-plaatsige relatie, en $t_1$, \dots,~$t_k$ gewone termen (van de eerste
+orde) zijn, dan is $\Atom{R}{t_1,\dots,t_k}$ een atomaire !!{formula}. De
+andere !!{formula}s zijn precies zo gedefinieerd als in de eerste-ordelogica,
+met een paar regels erbij voor de nieuwe kwantoren. Gelijkheid hebben we alleen
+voor termen van de eerste orde, maar zijn $R$ en $S$ !!{variable}s voor
+relaties met evenveel plaatsen,~$k$, dan kunnen we $\eq[R][S]$ wel invoeren
+als afkorting voor
 \[
 \lforall[x_1 \dots][\lforall[x_k][(\Atom{R}{x_1, \dots, x_k} \liff
   \Atom{S}{x_1, \dots, x_k})]].
 \]
-Deze formule zegt dat de twee relaties voor precies dezelfde rijtjes van
-objecten gelden.
 
-De bewijsregels voor de tweede orde zijn in de eerste plaats de bekende
-kwantorregels, maar dan ook voor de nieuwe tweede-ordevariabelen. We moeten wel
-precies zeggen hoe die variabelen samengaan met de !!{predicate}s van~$\Lang{L}$ en, algemener, met de !!{formula}s van~$\Lang{L}$. Om te beginnen tellen relatievariabelen als
-termen. Daardoor mogen we bijvoorbeeld afleiden:
+De afleidingsregels van de tweede-ordelogica zijn gewoon de kwantorregels, maar
+dan ook voor de nieuwe tweede-ordevariabelen. Alleen moeten we een beetje
+oppassen als we uitleggen hoe die variabelen omgaan met de
+!!{predicate}s van~$\Lang{L}$, en met !!{formula}s van~$\Lang{L}$ in het
+algemeen. Het minste is dat variabelen voor relaties als termen tellen, zodat
+je zo mag afleiden:
 \[
 !A(R) \Proves \lexists[R][!A(R)]
 \]
-Stel nu dat $\Lang{L}$ de taal van de rekenkunde is en dat $<$ daarin een
-vast relatiesymbool is. Dan verwachten we ook dat deze afleiding geldig is:
+Maar als $\Lang{L}$ de taal van de rekenkunde is, met een vast
+predicaatsymbool~$<$, dan verwacht je dat ook deze afleiding geldig is:
 \[
 x < y \Proves \lexists[R][\Atom{R}{x,y}]
 \]
-Voor een gegeven !!{formula}~$!A$ verwachten we net zo goed:
+of, voor een gegeven !!{formula}~$!A$, deze:
 \[
 !A(x_1, \dots, x_k) \Proves \lexists[R][\Atom{R}{x_1,\dots,x_k}]
 \]
-In het algemeen zouden we de volgende afleidingen kunnen toelaten:
+Nog algemener zouden we afleidingen van deze vorm kunnen toestaan:
 \[
 \Subst{!A}{\lambd[\vec x][!B(\vec x)]}{R} \Proves
 \lexists[R][!A]
 \]
-De uitdrukking $\Subst{!A}{\lambd[\vec x][!B(\vec x)]}{R}$ krijgen we als
-we elke atomaire !!{formula} van de vorm $\Atom{R}{t_1,\dots,t_k}$ die in~$!A$ voorkomt, vervangen door $!B(t_1, \dots, t_k)$. Deze regel
-komt op hetzelfde neer als een {\em comprehensieschema}. Dat is een vast
-patroon voor axioma's van de volgende vorm:
+Hierin is $\Subst{!A}{\lambd[\vec x][!B(\vec x)]}{R}$ wat je krijgt als je
+in~$!A$ elke atomaire !!{formula} van de vorm $\Atom{R}{t_1,\dots,t_k}$
+vervangt door $!B(t_1, \dots, t_k)$. Die laatste regel komt op hetzelfde neer
+als een {\em comprehensieschema}, dat wil zeggen: axioma's van de vorm
 \[
 \lexists[R][\lforall[x_1, \dots, x_k][(!A(x_1, \dots, x_k) \liff
 \Atom{R}{x_1, \dots, x_k})]].
 \]
-We nemen zo'n axioma op voor elke !!{formula}~$!A$ van de tweede-ordetaal
-waarin $R$ niet vrij voorkomt. (Opgave: laat zien dat dit schema tot een tegenspraak leidt als $R$ wel in~$!A$ mag voorkomen!)
+Zo'n axioma is er voor elke !!{formula}~$!A$ uit de tweede-ordetaal waarin $R$
+geen vrije variabele is. (Opgave: laat zien dat dit schema inconsistent is als $R$ wel
+in~$!A$ mag voorkomen!)
 
-Met de ``axioma's van de tweede-ordelogica'' bedoelen logici meestal het
-volgende. Ze nemen de eerste-ordelogica, voegen de kwantorregels voor de
-tweede orde toe en nemen ook het comprehensieschema op. Dat is de minimale
-uitbreiding. Maar het is vaak interessant om zwakkere delen van deze axioma's en regels te bestuderen. Het volledige comprehensieschema is bijvoorbeeld
-\emph{impredicatief}. Dat betekent hier het volgende. Een !!{formula} met
-tweede-ordekwantoren mag een relatie $\Atom{R}{x_1, \dots, x_k}$
-``definiëren''. Maar die kwantoren lopen al over de verzameling van alle
-zulke relaties, dus ook over $R$ zelf!{} Rond 1900 reageerden veel mensen op
-de paradox van Russell door juist zulke definities de schuld te geven. Bij de
-opbouw van de grondslagen van de wiskunde probeerden ze deze definities daarom
-te vermijden. Verbieden we tweede-ordekwantoren in de !!{formula}~$!A$, dan
-krijgen we een {\em predicatieve} vorm van comprehensie. Die vorm is iets
-zwakker.
+Als logici het over de ``axioma's van de tweede-ordelogica'' hebben, bedoelen
+ze meestal de eerste-ordelogica met alleen de kwantorregels van de tweede orde
+en het comprehensieschema erbij. Maar het is vaak interessant om zwakkere
+delen van deze axioma's en regels te bestuderen. Zo is het comprehensieschema
+in zijn algemeenste vorm \emph{impredicatief}: je mag ermee zeggen dat er een
+relatie $\Atom{R}{x_1, \dots, x_k}$ bestaat die wordt ``gedefinieerd'' door
+!!a{formula} met tweede-ordekwantoren. Maar die kwantoren lopen al over de verzameling van alle
+zulke relaties, dus ook over $R$ zelf!{} Aan het begin van de twintigste eeuw
+gaven veel mensen zulke definities de schuld van de paradox van Russell. Toen
+ze de grondslagen van de wiskunde uitwerkten, probeerden ze die dan ook te
+vermijden. Als je verbiedt dat er in de !!{formula}~$!A$ tweede-ordekwantoren
+voorkomen, krijg je een {\em predicatieve} vorm van comprehensie, en die is
+iets zwakker.
 
-Nu bekijken we de betekenis, dus de semantiek. Een tweede-orde!!{structure}
-bestaat eerst uit een gewone eerste-orde!!{structure} voor de taal. Daar komt
-een verzameling relaties op het !!{domain} bij. De tweede-ordekwantoren lopen
-over die relaties. Preciezer gezegd hebben we voor elke $k$ een verzameling
-$k$-plaatsige relaties. Staat comprehensie in het !!{derivation}{}ssysteem, dan
-moet dit tweede deel genoeg relaties bevatten om de comprehensieaxioma's waar
-te maken. Anders is het !!{derivation}{}ssysteem niet correct!{} We kunnen daar gemakkelijk voor zorgen door in het tweede deel \emph{alle} relaties op het
-eerste deel op te nemen. Zo'n !!{structure} heet \emph{volledig}. In zekere
-zin is dit de ``bedoelde !!{structure}'' voor de taal. Als we alleen volledige
-!!{structure}s toelaten, gebruiken we de \emph{volledige semantiek} voor de
-tweede-ordelogica. We hoeven dan alleen het eerste-ordedeel vast te leggen.
-Welke relaties in het tweede-ordedeel zitten, ligt daarna al vast: het zijn ze
-allemaal.
+En wat betekent dit alles? Een tweede-orde!!{structure} kun je je
+voorstellen als een eerste-orde!!{structure} voor de taal, samen met een
+verzameling relaties op het !!{domain} waar de tweede-ordekwantoren over lopen
+(preciezer: voor elke $k$ een verzameling $k$-plaatsige relaties). Zit er
+comprehensie in het !!{derivation}{}ssysteem, dan moeten er in dat
+``tweede-ordedeel'' natuurlijk wel genoeg relaties zitten om de
+comprehensieaxioma's te vervullen, want anders is het !!{derivation}{}ssysteem
+niet correct!{} Een makkelijke manier om daarvoor te zorgen, is om het
+tweede-ordedeel uit \emph{alle} relaties op het eerste-ordedeel te laten
+bestaan. Zo'n !!{structure} heet \emph{vol}, en eigenlijk is dat de ``bedoelde
+!!{structure}'' voor de taal. Kijken we alleen naar volle !!{structure}s, dan
+hebben we de \emph{volle} tweede-ordesemantiek. !!^a{structure} geven komt er
+dan op neer dat je het eerste-ordedeel geeft, want wat er in het
+tweede-ordedeel zit, volgt daar vanzelf uit.
 
-Kortom, wie het over tweede-ordelogica heeft, kan verschillende dingen bedoelen. Voor het !!{derivation}{}ssysteem zijn er twee mogelijkheden:
+Kortom, wie het over tweede-ordelogica heeft, kan verschillende dingen bedoelen. Bij het !!{derivation}{}ssysteem kun je denken aan
 \begin{enumerate}
-\item het ``minimale'' systeem voor de tweede orde, met een aantal
-  comprehensieaxioma's;
-\item het ``standaardsysteem'' voor de tweede orde, met volledige
-  comprehensie.
+\item een ``minimaal'' !!{derivation}{}ssysteem voor de tweede orde, met een
+  paar comprehensieaxioma's erbij, of
+\item het ``gewone'' !!{derivation}{}ssysteem voor de tweede orde, met
+  volledige comprehensie.
 \end{enumerate}
-Ook voor de semantiek zijn er twee mogelijkheden:
+En bij de semantiek aan
 \begin{enumerate}
-\item de ``zwakke'' semantiek: de !!{structure} heeft een eerste-ordedeel en
-  daarnaast een tweede-ordedeel dat groot genoeg is voor de gekozen
-  comprehensieaxioma's;
-\item de ``standaardsemantiek'' voor de tweede orde: we laten alleen
-  volledige !!{structure}s toe, dus structuren met alle relaties.
+\item de ``zwakke'' semantiek, waarin !!a{structure} bestaat uit een
+  eerste-ordedeel en een tweede-ordedeel dat groot genoeg is om de
+  comprehensieaxioma's te vervullen, of
+\item de ``gewone'' semantiek voor de tweede orde, waarin alleen volle
+  !!{structure}s meedoen.
 \end{enumerate}
-Als logici niet zeggen welk systeem of welke semantiek ze bedoelen, bedoelen
-ze meestal de tweede mogelijkheid in beide lijsten. De standaardsemantiek
-heeft een groot voordeel. Daarmee kunnen we veel bekende wiskundige
-structuren categorisch beschrijven: de beschrijving legt de structuur tot op
-isomorfie vast. Het !!{derivation}{}ssysteem is bovendien vrij sterk en is
-correct voor deze semantiek. Er staat een nadeel tegenover. Het systeem is
-\emph{niet} volledig voor de semantiek. Er bestaat zelfs \emph{geen}
-effectief gegeven !!{derivation}{}ssysteem dat volledig is voor de volledige
-tweede-ordesemantiek. Voor de zwakkere semantiek is het systeem \emph{wel} volledig.
-Als een zin niet bewijsbaar is, bestaat er dus \emph{een} !!{structure}
-waarin die zin onwaar is. Dat hoeft alleen niet de volledige structuur te
-zijn.
+Zeggen logici er niet bij welk !!{derivation}{}ssysteem of welke semantiek ze
+bedoelen, dan hebben ze het meestal over het tweede punt van elk rijtje. Het
+voordeel van die semantiek is, zoals we zullen zien, dat je er veel gewone
+wiskundige structuren categorisch mee kunt beschrijven: de beschrijving legt
+de structuur vast, op isomorfie na. En het !!{derivation}{}ssysteem is behoorlijk
+sterk, en correct voor deze semantiek. Het nadeel is dat het
+!!{derivation}{}ssysteem \emph{niet} volledig is voor deze semantiek. Er is zelfs
+\emph{geen enkel} !!{derivation}{}ssysteem dat volledig is voor de volle
+tweede-ordesemantiek, als je tenminste met een vast stappenplan wilt kunnen
+nagaan wat een !!{derivation} is. Maar we zullen zien dat het
+!!{derivation}{}ssysteem \emph{wel} volledig is voor de zwakkere semantiek. Dus als
+een zin niet bewijsbaar is, dan is er \emph{een of andere} !!{structure}, niet
+per se de volle, waarin die zin onwaar is.
 
-De taal van de tweede-ordelogica is behoorlijk rijk. Een eenplaatsige relatie
-kunnen we zien als een deelverzameling van het !!{domain}. Daardoor kunnen we
-over zulke verzamelingen kwantificeren. We kunnen de inductie voor de
-natuurlijke getallen bijvoorbeeld in één axioma zetten:
+De taal van de tweede-ordelogica is behoorlijk rijk. Eenplaatsige relaties zijn
+eigenlijk hetzelfde als deelverzamelingen van het !!{domain}, dus kun je ook
+over zulke verzamelingen kwantificeren. Zo kun je inductie voor de natuurlijke
+getallen in één axioma zeggen:
 \[
 \lforall[R][((\Atom{R}{\Obj{0}} \land \lforall[x][(\Atom{R}{x} \lif
     \Atom{R}{x'})]) \lif \lforall[x][\Atom{R}{x}])].
 \]
 Neem voor de taal van de rekenkunde de symbolen $\Obj 0, \Obj \prime, +,
-\times$ en $<$. Met de volgende axioma's leggen we hun gedrag vast:
+\times$ en $<$. Dan kun je deze axioma's toevoegen, die zeggen hoe die symbolen
+zich gedragen:
 \begin{enumerate}
 \item $\lforall[x][\lnot x' = \Obj 0]$
 \item $\lforall[x][\lforall[y][(s(x) = s(y) \lif x = y)]]$
@@ -138,93 +140,90 @@ Neem voor de taal van de rekenkunde de symbolen $\Obj 0, \Obj \prime, +,
 \item $\lforall[x][\lforall[y][(x \times y') = ((x \times y) + x)]]$
 \item $\lforall[x][\lforall[y][(x < y \liff \lexists[z][y = (x + z')])]]$
 \end{enumerate}
-Gebruiken we de volledige tweede-ordesemantiek, dan beschrijven deze axioma's
-samen met het inductieaxioma precies de !!{structure}~$\Struct{N}$, het
-standaardmodel van de rekenkunde. ``Precies'' betekent hier: op isomorfie na.
-We kunnen dat als volgt laten zien. Neem een willekeurige
-!!{structure}~$\Struct{M}$ waarin de axioma's waar zijn. We definiëren een
-functie~$f$ van $\Nat$ naar het !!{domain} van $\Struct{M}$. Daarvoor
-gebruiken we gewone recursie op~$\Nat$. We zetten
-$f(0) = \Assign{\Obj 0}{M}$ en
-$f(x+1) = \Assign{\prime}{M}(f(x))$. Gewone inductie op~$\Nat$ laat samen
-met het feit dat axioma's (1) en~(2) in~$\Struct M$ gelden, zien dat $f$
-!!{injective} is. Nu moeten we nog laten
-zien dat $f$ !!{surjective} is. Laat~$P$ bestaan uit de elementen van
-$\Domain{M}$ die als waarde van~$f$ voorkomen. Omdat $\Struct M$ volledig is,
-hoort $P$ bij het tweede-orde!!{domain}. Door de manier waarop we $f$ hebben
-gemaakt, ligt $\Assign{\Obj 0}{M}$ in~$P$ en blijft een element in~$P$ als we
-er $\Assign{\prime}{M}$ op toepassen. Het inductieaxioma geldt in $\Struct M$
-en dus ook voor~$P$. Daarom is $P$~het hele eerste-orde!!{domain} van
-$\Struct M$. De functie $f$ is dus !!a{bijection}. We kunnen net zo aantonen
-dat $f$ een homomorfisme is, met herhaalde gewone inductie op $\Nat$.
+Het is niet moeilijk om te laten zien dat deze axioma's, samen met het
+inductieaxioma van daarnet, de !!{structure}~$\Struct{N}$ categorisch
+beschrijven, het standaardmodel van de rekenkunde, als we tenminste de volle
+tweede-ordesemantiek gebruiken. Neem maar een !!{structure}~$\Struct{M}$
+waarin deze axioma's waar zijn. Definieer dan een functie~$f$ van $\Nat$ naar
+het !!{domain} van $\Struct{M}$, met gewone recursie op $\Nat$, zo dat $f(0) =
+\Assign{\Obj 0}{M}$ en $f(x+1) = \Assign{\prime}{M}(f(x))$. Met gewone inductie
+op~$\Nat$, en doordat axioma's (1) en~(2) gelden in~$\Struct M$, zie je dat $f$
+!!{injective} is. Waarom is $f$ ook !!{surjective}? Laat~$P$ de verzameling zijn
+van de elementen van~$\Domain{M}$ die als waarde van~$f$ voorkomen. Omdat
+$\Struct M$ vol is, zit $P$ in het tweede-ordedeel. Door de manier waarop
+we~$f$ hebben gemaakt, zit $\Assign{\Obj 0}{M}$ in~$P$, en is $P$~gesloten
+onder $\Assign{\prime}{M}$. En omdat het inductieaxioma geldt in $\Struct M$
+(en dus ook voor~$P$), moet $P$~wel het hele eerste-ordedeel van~$\Struct M$
+zijn.
+Dus is $f$ !!a{bijection}. Dat $f$ ook een homomorfisme is, dus de
+bewerkingen bewaart, laat je net zo zien, met steeds weer gewone inductie
+op~$\Nat$.
 
-In de verzamelingenleer is een functie een bijzonder soort relatie. Een
-eenplaatsige functie~$f$ kunnen we bijvoorbeeld weergeven als een
-tweeplaatsige relatie~$R$ waarvoor
-$\lforall[x][\lexists![y][R(x,y)]]$ geldt. We mogen daardoor ook over
-functies kwantificeren. Met de volledige semantiek kunnen we nu de klasse van
-oneindige !!{structure}s $\Struct M$ definiëren. Daarbij moet een injectieve
-functie bestaan van het !!{domain} van $\Struct M$ naar een echte
+In de verzamelingenleer is een functie gewoon een bijzonder soort relatie. Zo
+kun je een eenplaatsige functie~$f$ zien als een tweeplaatsige relatie~$R$
+waarvoor $\lforall[x][\lexists![y][R(x,y)]]$. Je kunt dus ook over functies
+kwantificeren. En dan kun je, met de volle semantiek, de klasse van oneindige
+!!{structure}s definiëren als de klasse van !!{structure}s $\Struct M$ waarvoor
+er een injectieve functie is van het !!{domain} van $\Struct M$ naar een echte
 deelverzameling van datzelfde !!{domain}:
 \[
 \lexists[f][(\lforall[x][\lforall[y][(\eq[f(x)][f(y)] \lif \eq[x][y])]]
   \land \lexists[y][\lforall[x][\eq/[f(x)][y]]])].
 \]
-De klasse van eindige !!{structure}s wordt dan juist gedefinieerd door de
-ontkenning van deze zin.
+De negatie van deze zin definieert dan de klasse van eindige !!{structure}s.
 
-We kunnen ook welordeningen definiëren. Daarvoor voegen we aan de definitie
-van een lineaire ordening de volgende voorwaarde toe:
+Je kunt ook de klasse van welordeningen definiëren, door dit toe te voegen aan
+de definitie van een lineaire ordening:
 \[
 \lforall[P][(\lexists[x][\Atom{P}{x}] \lif \lexists[x][(\Atom{P}{x}
     \land \lforall[y][(y < x \lif \lnot \Atom{P}{y})])])].
 \]
-Deze formule zegt dat elke niet-lege verzameling een kleinste element heeft.
-We behandelen een ``verzameling'' daarbij als een eenplaatsige relatie. Ook
-de samenhang van een graaf kunnen we uitdrukken. Een samenhangende graaf kan
-niet in twee niet-lege delen worden gesplitst zonder verbinding tussen die
-delen. Dat staat in de volgende formule:
+Dat zegt dat elke niet-lege verzameling een kleinste element heeft, als je
+``verzameling'' en ``eenplaatsige relatie'' tenminste als hetzelfde ziet. Nog
+een voorbeeld: je kunt zeggen dat een graaf samenhangend is, door te zeggen dat
+je de knopen niet kunt verdelen in twee stukken die niet met elkaar verbonden
+zijn (behalve als een van de stukken leeg is):
 \[
 \lnot \lexists[A][(\lexists[x][A(x)] \land \lexists[y][\lnot A(y)]
   \land \lforall[w][\lforall[z][((\Atom{A}{w} \land \lnot \Atom{A}{z})
       \lif \lnot \Atom{R}{w,z})]])].
 \]
-Als opgave kun je proberen de eindige !!{structure}s te definiëren waarvan
-het !!{domain} een even aantal elementen heeft. En het kan nog sterker: we kunnen de reële getallen categorisch beschrijven als een volledig geordend lichaam dat
-de rationale getallen bevat.
+En als oefening kun je nog proberen om de klasse van eindige !!{structure}s te
+definiëren waarvan het !!{domain} een even aantal elementen heeft. En het kan
+nog sterker: je kunt de reële getallen categorisch beschrijven, als een
+volledig geordend lichaam waar de rationale getallen in zitten.
 
-Kortom, met tweede-ordelogica kun je veel meer uitdrukken dan met eerste-ordelogica. Dat was het goede nieuws; nu het slechte. We hebben al gezegd dat er geen effectief !!{derivation}{}ssysteem is dat volledig is voor de volledige tweede-ordesemantiek. En of je daar nu blij mee bent of niet, veel eigenschappen van de eerste-ordelogica ontbreken, waaronder compactheid en de stellingen van L\"owenheim--Skolem.
+Kortom, met tweede-ordelogica kun je veel meer uitdrukken dan met eerste-ordelogica. Dat was het goede nieuws; nu het slechte. We hebben al gezegd dat er geen !!{derivation}{}ssysteem met zo'n vast
+stappenplan is dat volledig is voor de volle tweede-ordesemantiek. En of je daar nu blij mee bent of niet, veel eigenschappen van de eerste-ordelogica ontbreken, waaronder compactheid en de stellingen van L\"owenheim--Skolem.
 
-We kunnen de volledige tweede-ordesemantiek ook opgeven en de zwakkere
-semantiek gebruiken. Dan is het minimale tweede-orde!!{derivation}{}ssysteem
-wel volledig. Lees $\Proves$ als ``bewijsbaar in het minimale systeem'' en
-$\Entails$ als ``volgt logisch in de zwakkere semantiek''. We kunnen dan
-bewijzen dat uit $\Gamma \Entails !A$ steeds $\Gamma \Proves !A$ volgt. Willen we
-bepaalde comprehensieaxioma's aan het !!{derivation}{}ssysteem toevoegen, dan
-moeten we alleen structuren toelaten waarin die axioma's waar zijn. Laat
-$\Delta$ bijvoorbeeld een verzameling comprehensieaxioma's zijn, misschien
-zelfs de verzameling van alle comprehensieaxioma's. Dan geldt: als
-$\Gamma \cup \Delta \Entails !A$, dan
-$\Gamma \cup \Delta \Proves !A$. Is $!A$ met de gekozen
-comprehensieaxioma's niet bewijsbaar, dan bestaat er dus een model van
-$\lnot !A$ waarin die comprehensieaxioma's toch allemaal waar zijn.
+Maar ben je bereid om de volle tweede-ordesemantiek op te geven voor de
+zwakkere, dan is het minimale !!{derivation}{}ssysteem voor de tweede orde
+daar wel volledig voor. Met andere woorden: lees je $\Proves$ als ``bewijst in
+het minimale systeem'' en $\Entails$ als ``heeft als logisch gevolg in de
+zwakkere semantiek'', dan kun je laten zien dat als $\Gamma \Entails !A$, dan
+ook $\Gamma \Proves !A$. Wil je bepaalde comprehensieaxioma's in het
+!!{derivation}{}ssysteem opnemen, dan moet je de semantiek beperken tot
+tweede-ordestructuren die deze axioma's vervullen. Laat $\Delta$ bijvoorbeeld
+een verzameling comprehensieaxioma's zijn (misschien wel allemaal). Dan geldt:
+als $\Gamma \cup \Delta \Entails !A$, dan $\Gamma \cup \Delta \Proves !A$. Is
+$!A$ met de comprehensieaxioma's die we hebben gekozen niet te bewijzen, dan
+is er dus een model van $\lnot !A$ waarin die axioma's toch
+gewoon gelden.
 
-Waarom geldt de volledigheidsstelling voor de zwakkere semantiek? Dat zien we
-het gemakkelijkst als we tweede-ordelogica behandelen als logica met
-verschillende soorten objecten, oftewel meersoortige logica. Eén soort krijgt
-het gewone ``eerste-orde'' !!{domain}. Voor elke $k$ nemen we daarnaast
-!!a{domain} met ``$k$-plaatsige relaties''. De taal krijgt ingebouwde
-relatiesymbolen ``$\Atom{\Obj{true}_k}{R,x_1,\dots,x_k}$''. Dit symbool zegt
-dat de relatie $R$ geldt voor $x_1$, \dots,~$x_k$. Hier is $R$ een variabele
-van de soort ``$k$-plaatsige relatie''. De objecten $x_1$, \dots,~$x_k$
-horen bij de eerste-ordesoort.
+Dat de volledigheidsstelling geldt voor de zwakkere semantiek, zie je het
+makkelijkst door tweede-ordelogica als een meersoortige logica te bekijken, en
+wel zo. Eén soort is het gewone !!{domain}, dat van de ``eerste orde'', en verder
+hebben we voor elke $k$ !!a{domain} van ``$k$-plaatsige relaties''. In de taal zitten dan
+vaste !!{predicate}s ``$\Atom{\Obj{true}_k}{R,x_1,\dots,x_k}$'', die moeten
+zeggen dat $R$ geldt voor $x_1$, \dots,~$x_k$, waarin $R$ een variabele is van
+de soort ``$k$-plaatsige relatie'' en $x_1$, \dots,~$x_k$ dingen van de
+eerste-ordesoort zijn.
 
-Na deze identificatie is de zwakke tweede-ordesemantiek in feite de gewone
-semantiek voor meersoortige logica. We hebben al gezien dat meersoortige
-logica in eerste-ordelogica kan worden ingebed. Als we de vertalingen heen en
-terug buiten beschouwing laten, blijkt de zwakkere tweede-ordelogica dus
-eerste-ordelogica in vermomming te zijn. Het !!{domain} bevat zowel
-``objecten'' als ``relaties'', met axioma's die regelen hoe die twee soorten
-zich gedragen.
+Zo bekeken is de zwakke tweede-ordesemantiek eigenlijk gewoon de semantiek van
+meersoortige logica. En we hebben al gezien dat je meersoortige logica in de
+eerste-ordelogica kunt inbouwen. Op het heen en weer vertalen na is de zwakkere
+versie van de tweede-ordelogica dus eigenlijk eerste-ordelogica in vermomming,
+met in het !!{domain} zowel ``dingen'' als ``relaties'', en de juiste axioma's
+om ze in het gareel te houden.
 
 \end{document}

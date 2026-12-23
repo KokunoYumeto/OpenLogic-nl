@@ -8,29 +8,17 @@
 
 \olfileid[nl-gewoon]{sol}{met}{com}
 
-\olsection{Compactheid faalt: elk eindig deel kan werken terwijl het geheel niet werkt}
+\olsection{De tweede-ordelogica is niet compact: elk stukje kan waar zijn, en het geheel niet}
 
 \begin{explain}
-Een verzameling zinnen~$\Gamma$ heet \emph{eindig vervulbaar} als elke
-eindige keuze uit die verzameling samen waar kan zijn in één structuur.
-De verzameling zelf hoeft dus niet eindig te zijn. Bij de
-eerste-ordelogica geldt het volgende. Neem een verzameling
-!!{sentence}s~$\Gamma$. Als zij eindig vervulbaar is, kunnen ook alle
-zinnen uit die verzameling samen waar zijn. Deze eigenschap heet
-\emph{compactheid}. Je kunt hetzelfde zeggen met logisch gevolg. Als
-$\Gamma \Entails !A$, dan is er al een eindige deelverzameling waarvoor
-$\Gamma_0 \Entails !A$, met $\Gamma_0 \subseteq \Gamma$. Voor de
-conclusie zijn dus maar eindig veel premissen nodig. Dit volgt meteen
-uit de volledigheidsstelling. Als $\Gamma \Entails !A$, geeft
-volledigheid een formele afleiding: $\Gamma \Proves !A$. Zo'n
-!!{derivation} kan maar eindig veel !!{sentence}s uit~$\Gamma$
-gebruiken.
+Noem een verzameling zinnen~$\Gamma$ \emph{eindig vervulbaar} als elke eindige deelverzameling van~$\Gamma$ vervulbaar is. Bij de eerste-ordelogica geldt: als een
+verzameling !!{sentence}s~$\Gamma$ eindig vervulbaar is, dan is $\Gamma$ vervulbaar. Die eigenschap heet \emph{compactheid}. Met logisch volgen kun
+je hetzelfde zo zeggen: als $\Gamma \Entails !A$, dan geldt al $\Gamma_0 \Entails
+!A$ voor een eindige deelverzameling~$\Gamma_0 \subseteq \Gamma$. Zo gezegd volgt het meteen uit de volledigheidsstelling, want als $\Gamma \Entails !A$, dan geldt vanwege
+de volledigheid $\Gamma \Proves !A$. En in !!a{derivation} kun je maar eindig veel !!{sentence}s van~$\Gamma$ gebruiken.
 
-Bij de tweede-ordelogica werkt dit niet. Er bestaan verzamelingen
-tweede-orde!!{sentence}s waarvan elke eindige keuze samen waar kan zijn,
-terwijl de hele verzameling niet samen waar kan zijn. Er zijn ook
-verzamelingen waaruit een zin~$!A$ volgt, terwijl~$!A$ nog niet uit een
-enkel eindig deel volgt.
+Voor de tweede-ordelogica geldt compactheid niet. Er zijn verzamelingen tweede-orde!!{sentence}s die eindig vervulbaar zijn maar niet vervulbaar, en waar een~$!A$ uit volgt
+zonder dat die~$!A$ uit een eindige deelverzameling volgt.
 \end{explain}
 
 
@@ -40,44 +28,30 @@ De tweede-ordelogica is niet compact.
 \end{thm}
 
 \begin{proof}
-Bekijk eerst de formule
+Je weet nog dat
 \[
 \fn{Inf} \ident \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)]
       \lif \eq[x][y])]] \land \lexists[y][\lforall[x][\eq/[y][u(x)]]])]
 \]
-Deze formule zegt dat er op het domein een functie bestaat met twee
-eigenschappen. Verschillende invoeren hebben verschillende uitkomsten.
-Toch wordt minstens één element niet als uitkomst bereikt. De functie
-is dus injectief maar niet surjectief. !!^a{structure} maakt de formule
-precies dan waar als haar domein oneindig is. Laat $!A^{\ge n}$ een zin
-zijn die zegt dat het domein minstens $n$ !!{element}s heeft. We kunnen bijvoorbeeld de volgende zin gebruiken.
+vervuld is in !!a{structure} precies als het domein ervan oneindig is. Laat $!A^{\ge n}$ een zin zijn die zegt dat het domein minstens $n$ !!{element}s heeft, bijvoorbeeld
 \[
 !A^{\ge n} \ident \lexists[x_1][\dots\lexists[x_n][(\eq/[x_1][x_2]
     \land \eq/[x_1][x_3] \land \dots \land \eq/[x_{n-1}][x_n])]].
 \]
-Dit is één mogelijke keuze. Neem nu de volgende verzameling
-!!{sentence}s:
+Neem nu de verzameling !!{sentence}s
 \[
 \Gamma = \{\lnot \fn{Inf}, !A^{\ge 1}, !A^{\ge 2}, !A^{\ge 3}, \dots\}.
 \]
-De eerste zin eist dat het domein eindig is. De andere zinnen eisen
-achtereenvolgens minstens één, minstens twee, minstens drie en zo
-verder elementen. Toch kan elk eindig deel samen waar zijn. Neem een
-eindige deelverzameling~$\Gamma_0 \subseteq \Gamma$. Dan is er een getal~$k$ waarvoor $!A^{\ge k} \in \Gamma$, maar waarvoor er geen $!A^{\ge n} \in \Gamma$ is met $n>k$. Kies een model waarvoor
-$\Domain{M}$ precies $k$ !!{element}s heeft. Dan geldt
-$\Sat{M}{\Gamma_0}$: het model voldoet aan elke gekozen ondergrens en
-het domein is eindig. De hele verzameling~$\Gamma$ kan daarentegen niet
-samen waar zijn. Als $\Sat{M}{\lnot \fn{Inf}}$, dan is $\Domain{M}$
-eindig, bijvoorbeeld van grootte~$k$. Maar dan geldt
-$\Sat/{M}{!A^{\ge k+1}}$: het model heeft niet minstens één element
-meer. Die laatste zin staat wel in de hele verzameling.
+$\Gamma$ is eindig vervulbaar, want bij elke eindige
+deelverzameling~$\Gamma_0
+\subseteq \Gamma$ is er een $k$ waarvoor $!A^{\ge k} \in \Gamma$, maar $!A^{\ge n}
+\in \Gamma$ voor geen enkele $n>k$. Heeft $\Domain{M}$ dan $k$ !!{element}s, dan geldt $\Sat{M}{\Gamma_0}$. Maar $\Gamma$ zelf is niet vervulbaar: als
+$\Sat{M}{\lnot \fn{Inf}}$, dan moet $\Domain{M}$ eindig zijn, zeg met $k$ !!{element}s. Maar dan geldt $\Sat/{M}{!A^{\ge k+1}}$.
 \end{proof}
 
 \begin{prob}
-Geef een voorbeeld van een verzameling~$\Gamma$ en !!a{sentence}~$!A$
-waarvoor $\Gamma \Entails !A$, terwijl voor elke eindige
-deelverzameling~$\Gamma_0 \subseteq \Gamma$ geldt dat
-$\Gamma_0 \Entails/ !A$.
+Geef een voorbeeld van een verzameling~$\Gamma$ en !!a{sentence}~$!A$ waarvoor $\Gamma \Entails !A$, terwijl voor elke eindige deelverzameling~$\Gamma_0 \subseteq
+\Gamma$ geldt dat $\Gamma_0 \Entails/ !A$.
 \end{prob}
 
 

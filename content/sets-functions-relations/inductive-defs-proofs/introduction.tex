@@ -11,22 +11,24 @@
 \olsection{Inleiding}
 
 \begin{explain}
-Inductie is een manier van bewijzen die in de wiskunde en de logica veel wordt gebruikt.
-Misschien ken je haar al uit de wiskunde, waar je inductie doet over de
-natuurlijke getallen. Maar er blijken allerlei soorten
-wiskundige en logische verzamelingen te zijn waar je inductie op kunt loslaten.
+Inductie is een manier van bewijzen die in de wiskunde en de logica veel wordt
+gebruikt. Misschien ken je die al uit de wiskunde, waar je inductie doet naar een
+natuurlijk getal. Maar het kan met veel meer dan met getallen: er zijn allerlei soorten wiskundige en logische verzamelingen waar
+je inductie op kunt loslaten.
 
-In het algemeen kun je met inductie een bewering over alles bewijzen. Je
-laat dan zien dat elk object van een bepaalde soort een of andere eigenschap heeft.
-Vaak is inductie vooral handig waar een bewijs met ``universele introductie''
-te ingewikkeld is. Ze werkt alleen bij wiskundige objecten die op
-een speciale manier zijn opgebouwd: als elk element van de verzameling een basiselement
-is, of uit basiselementen is opgebouwd, dan kunnen we er inductie op gebruiken. Preciezer gezegd:
+Wat je met inductie bewijst, is altijd iets over alle dingen van een bepaalde
+soort: ze hebben allemaal een of andere eigenschap. Zoiets kun je ook proberen
+te bewijzen door een willekeurig ding te nemen en het daarvoor te laten zien
+(een bewijs met ``universele introductie''). Maar soms wordt dat te
+ingewikkeld, en dan komt inductie vaak goed van pas. Het lukt alleen niet bij
+alles, want de dingen moeten op een speciale manier zijn opgebouwd: elk
+element van de verzameling is een basiselement, of is uit basiselementen
+opgebouwd. Preciezer gezegd:
 \end{explain}
 
 \begin{defn}
 Een verzameling $S$ is \emph{gesloten} onder een functie $f$ precies als geldt:
-als $x \in S$, dan $f(x) \in S$.
+als $x \in S$, dan is $f(x) \in S$.
 \end{defn}
 
 \begin{explain}
@@ -39,8 +41,7 @@ $-1$ niet.
 
 \begin{defn}
 Een eigenschap $P$ \emph{blijft behouden onder} een functie $f(x)$
-als voor elk object $a$ in het domein van $f$ geldt dat uit $P(a)$ volgt dat
-$P(f(a))$ (als $a$ eigenschap $P$ heeft, dan heeft $f(a)$ haar ook).
+als voor elk object $a$ in het domein van $f$ geldt: uit $P(a)$ volgt $P(f(a))$ (als $a$ eigenschap $P$ heeft, dan heeft $f(a)$ haar ook).
 \end{defn}
 
 \begin{explain}
@@ -49,20 +50,20 @@ functie $f(x) = x+2$, want als $x$ even is, dan is $x+2$ het ook. Onder de
 opvolgerfunctie blijft de eigenschap een even getal te zijn niet behouden,
 want als $x$ even is, dan is $x+1$ oneven.
 
-Inductie werkt bij de natuurlijke getallen omdat je bij elk natuurlijk getal
-kunt komen door bij 0 te beginnen en de opvolgerfunctie een eindig aantal
-keren toe te passen. Dat is kenmerkend voor elke verzameling waarop we inductie
-kunnen gebruiken.
+Waarom werkt inductie bij de natuurlijke getallen? Omdat je bij elk natuurlijk
+getal kunt komen door bij 0 te beginnen en de opvolgerfunctie een eindig
+aantal keren toe te passen. En zoiets geldt voor elke verzameling waarop we
+inductie kunnen gebruiken.
 \end{explain}
 
-\begin{defn}[Inductie over $\Nat$]
+\begin{defn}[Inductie voor $\Nat$]
 Als 0 een eigenschap $P$ heeft, en $P$ behouden blijft onder de
 opvolgerfunctie, dan heeft elk natuurlijk getal eigenschap $P$.
 \end{defn}
 
 \begin{ex} De som van de eerste $n$ natuurlijke getallen is $\frac{n(n+1)}{2}$. \\
 
-\textbf{Basisgeval.} De som van de eerste 0 natuurlijke getallen is $0=
+\textbf{Begin van de inductie.} De som van de eerste 0 natuurlijke getallen is $0=
 \frac{0\cdot 1}{2}$.\\
 
 \textbf{Inductiestap.} Stel dat de eigenschap geldt voor $k$. We gaan
@@ -86,10 +87,9 @@ De inductiestap lukt dus, en we hebben de bewering bewezen.
 
 \begin{explain}
 Bij !!{formula}s zijn de atomaire !!{formula}s de basiselementen. Ingewikkelder
-!!{formula}s krijg je door minder ingewikkelde !!{formula}s met operatoren aan
-elkaar te zetten. Bij elke operator kun je denken aan een functie op
-!!{formula}s, die een nieuwe !!{formula} teruggeeft waarin die twee met de
-operator in kwestie aan elkaar zitten. De functie die van twee !!{formula}s $!!^a$
+!!{formula}s krijg je door minder ingewikkelde !!{formula}s met logische tekens aan elkaar te zetten.
+Elk van die tekens kun je zien als een functie op !!{formula}s, die van twee !!{formula}s een nieuwe
+!!{formula} maakt, met dat teken ertussen. De functie die van twee !!{formula}s $!!^a$
 en $!B$ een conjunctie maakt, kun je bijvoorbeeld schrijven als $\mathcal E _\land (!!^a,
 !B) = !!^a \land !B$. We kunnen zulke functies \emph{formulebouwende
 functies} noemen. De verzameling van alle !!{formula}s is gesloten onder deze functies:
@@ -97,22 +97,20 @@ als $!!^a$ en $!B$ !!{formula}s zijn, dan zijn $\lnot !!^a$, $!!^a \land
 !B$, enzovoort dat ook.
 \end{explain}
 
-\begin{defn}[Inductie over !!{formula}s]
+\begin{defn}[Inductie voor !!{formula}s]
 Als elke atomaire !!{formula} eigenschap $P$ heeft, en $P$ behouden blijft
 onder de !!{formula}bouwende functies, dan heeft elke !!{formula}
 eigenschap $P$.
 \end{defn}
 
 \begin{explain}
-Uit deze definitie haal je een ``recept'' voor inductieve bewijzen over
-!!{formula}s. Moeten we laten zien dat elke !!{formula}
+Uit deze definitie haal je een ``recept'' om met inductie iets over !!{formula}s te bewijzen. Moeten we laten zien dat elke !!{formula}
 eigenschap $P$ heeft, dan volgen we deze stappen:\\
 
-\textbf{Basisgeval.} Laat $!A$ een atomaire !!{formula} zijn. [\ldots]
+\textbf{Begin van de inductie.} Neem een atomaire !!{formula} $!A$. [\ldots]
 Dus heeft $!A$ eigenschap $P$.
 
-\textbf{Inductiestap.} Laat $!A$ en $!B$ !!{formula}s zijn, die allebei
-eigenschap $P$ hebben.
+\textbf{Inductiestap.} Neem !!{formula}s $!A$ en $!B$ die allebei eigenschap $P$ hebben.
 
 Geval $\lnot$: [\ldots] Dus heeft $\lnot !A$ eigenschap $P$.
 

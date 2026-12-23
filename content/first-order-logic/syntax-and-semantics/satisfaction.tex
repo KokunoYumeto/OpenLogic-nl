@@ -12,50 +12,36 @@
   in \article{structure} \printtoken{s}{structure}}
 
 \begin{explain}
-Termen en !!{formula}s horen bij !!{structure}s. Bij een term kijken we
-naar zijn \emph{!!{value}}. Bij een formule kijken we of zij wordt
-\emph{vervuld}. De !!{value} van een term is een !!{element} van
-!!a{structure}. Is de term alleen een constante, dan is zijn !!{value}
-het object dat de !!{structure} aan die constante geeft. Is de term met
-!!{function}s opgebouwd, dan rekenen we de !!{value} uit met de waarden
-van de constanten en met de functies die in de structuur bij de
-functietekens horen. !!^a{formula} wordt in !!a{structure} \emph{vervuld}
-als de uitleg van de predicaten bij de objecten in het domein klopt.
-We leggen stap
-voor stap vast wanneer dat gebeurt. Bij een formule zonder logische
-deelopbouw staat het antwoord al in de !!{structure}. Bij een langere
-!!{formula} kijken we naar het buitenste logische teken, de
-hoofdoperator, en naar de directe !!{subformula}s.
+Twee begrippen leggen het verband tussen uitdrukkingen (termen en !!{formula}s) aan de ene kant, en !!{structure}s aan de andere:
+de \emph{!!{value}} van een term, en de \emph{vervulling} van !!a{formula}. Losjes gezegd is de !!{value} van een term een
+!!{element} van !!a{structure}. Is de term gewoon een constante, dan is de !!{value} het object dat de !!{structure} aan die
+constante geeft. En is de term met !!{function}s opgebouwd, dan reken je de !!{value} uit met de !!{value}s van de constanten en
+met de functies die bij de functiesymbolen in de term horen. !!^a{formula} is \emph{vervuld} in !!a{structure} als ze in het
+domein van die !!{structure} waar is, gegeven hoe de predicaten er zijn geïnterpreteerd. Dat begrip leggen we inductief vast. Van
+atomaire !!{formula}s zegt de !!{structure} rechtstreeks wanneer ze vervuld zijn. En wanneer een samengestelde !!{formula}
+vervuld is, definiëren we met het buitenste logische teken, en met de vraag of de directe !!{subformula}s vervuld zijn of niet.
 
-Bij kwantoren is één extra stap nodig. De directe !!{subformula}
-van een gekwantificeerde !!{formula} bevat een vrije !!{variable}.
-Een !!{structure} zegt niet welk object bij zo'n !!{variable} hoort.
-Daarom gebruiken we ook \emph{toekenningen aan variabelen}. We zeggen
-dan niet alleen in welke !!{structure} een formule wordt vervuld, maar
-ook bij welke toekenning aan variabelen.
+Bij de kwantoren is het even oppassen, want in de directe !!{subformula} van een !!{formula} met een kwantor staat een vrije
+!!{variable}, en !!{structure}s zeggen niet wat de !!{value} van !!{variable}s is. Om dat op te lossen voeren we ook
+\emph{toekenningen aan variabelen} in, en definiëren we vervulling niet bij !!a{structure} alleen, maar bij !!a{structure} samen
+met een toekenning.
 \end{explain}
 
 \begin{defn}[Toekenning aan variabelen]
-Een \emph{toekenning aan variabelen}, ook wel een bedeling genoemd,
-is een functie~$s$ voor !!a{structure}~$\Struct{M}$. Ze koppelt elke
-!!{variable} aan !!a{element} van~$\Domain M$. Dus:
-$s\colon \Var \to \Domain M$.
+Een \emph{toekenning aan variabelen}~$s$ voor !!a{structure}~$\Struct{M}$ is een functie die elke !!{variable} !!a{element}
+van~$\Domain M$ geeft, dus $s\colon \Var \to \Domain M$.
 \end{defn}
 
 \begin{explain}
-!!^a{structure} geeft elk !!{constant} een !!{value}. Een toekenning
-aan variabelen geeft elke variabele een waarde. Ook een term die uit
-zulke tekens is opgebouwd, moet een !!{element} van het !!{domain}
-aanwijzen. Daarom bepalen we de !!{value} van een term stap voor stap.
-Bij !!{constant}s en variabelen nemen we de waarde die de !!{structure}
-of de toekenning al geeft. Bij een langere term rekenen we verder met
-de functies die de !!{structure} aan de !!{function}s heeft gekoppeld.
+!!^a{structure} geeft elk !!{constant} een !!{value}, en een toekenning geeft elke variabele er een. Maar we willen ook !!{element}s
+van het !!{domain} kunnen aanwijzen met termen die daaruit zijn opgebouwd. Daarom definiëren we de !!{value} van termen inductief.
+Bij !!{constant}s en variabelen is het gewoon de waarde die de !!{structure} of de toekenning geeft. Bij ingewikkelder termen rekenen
+we de !!{value} recursief uit, met de functies die de !!{structure} aan de !!{function}s geeft.
 \end{explain}
 
 \begin{defn}[De !!{value} van termen]
-Neem een term $t$ van de taal~$\Lang L$, een !!{structure}~$\Struct M$
-voor~$\Lang L$ en een toekenning~$s$ voor~$\Struct M$.
-De \emph{!!{value}}~$\Value{t}{M}[s]$ bepalen we zo:
+Is $t$ een term van de taal~$\Lang L$, $\Struct M$ een !!{structure} voor~$\Lang L$, en $s$ een toekenning voor~$\Struct M$, dan
+definiëren we de \emph{!!{value}}~$\Value{t}{M}[s]$ zo:
 \begin{enumerate}
 \item \indcase{t}{c}{$\Value{\indfrm}{M}[s] = \Assign{\indcomplex}{M}$.}
 \item \indcase{t}{x}{$\Value{\indfrm}{M}[s] = s(\indcomplex)$.}
@@ -68,41 +54,32 @@ De \emph{!!{value}}~$\Value{t}{M}[s]$ bepalen we zo:
 \end{defn}
 
 \begin{defn}[$x$-variant]
-Neem een toekenning~$s$ voor !!a{structure}~$\Struct M$.
-Elke toekenning~$s'$ voor~$\Struct M$ die van~$s$
-alleen mag verschillen in wat zij aan~$x$ geeft, heet een
-\emph{$x$-variant} van~$s$. Als $s'$ zo'n $x$-variant van~$s$ is,
-schrijven we $\varAssign{s'}{s}{x}$.
+Is $s$ een toekenning voor !!a{structure}~$\Struct M$, dan heet elke toekenning~$s'$ voor~$\Struct M$ die hoogstens van~$s$
+verschilt in wat ze aan~$x$ geeft, een \emph{$x$-variant} van~$s$. Is $s'$ een $x$-variant van~$s$, dan schrijven we
+$\varAssign{s'}{s}{x}$.
 \end{defn}
 
 \begin{explain}
-Een $x$-variant van een toekenning~$s$ hoeft bij~$x$ \emph{niet}
-werkelijk iets anders te geven. Elke toekenning is dus ook een
+Let op: een $x$-variant van een toekenning~$s$ \emph{hoeft} aan~$x$ niet iets anders te geven. Elke toekenning telt zelfs als een
 $x$-variant van zichzelf.
 \end{explain}
 
 \begin{defn}
-  Neem een toekenning~$s$ voor !!a{structure}~$\Struct M$
-  en neem $m \in \Domain{M}$. Dan is~$\Subst{s}{m}{x}$ de toekenning
-  aan variabelen met de volgende regel:
+  Is $s$ een toekenning voor !!a{structure}~$\Struct M$ en $m \in \Domain{M}$, dan is~$\Subst{s}{m}{x}$ de toekenning die zo
+gedefinieerd is:
   \[\Subst{s}{m}{x}(y) = \begin{cases}
     m & \text{als } y \ident x\\
     s(y) & \text{anders}.
   \end{cases}\]
 \end{defn}
 
-Kort gezegd is $\Subst{s}{m}{x}$ de ene $x$-variant van~$s$ die het
-!!{element}~$m$ uit het domein aan~$x$ geeft. Alle andere
-!!{variable}s dan~$x$ krijgen hetzelfde object als bij~$s$.
+Met andere woorden: $\Subst{s}{m}{x}$ is die ene $x$-variant van~$s$ die aan~$x$ het !!{element}~$m$ van het domein geeft, en aan
+alle andere !!{variable}s dan~$x$ hetzelfde als~$s$.
 
-\begin{defn}[Vervulling bij een toekenning]
+\begin{defn}[Vervulling]
 \ollabel{defn:satisfaction}
-We zeggen dat !!a{formula}~$!A$ in !!a{structure}~$\Struct M$ wordt
-vervuld bij een toekenning~$s$. We schrijven dat als
-$\Sat{M}{!A}[s]$. Dat betekent dat de formule klopt wanneer de
-variabelen de objecten krijgen die deze toekenning aanwijst. De volgende
-regels leggen stap voor stap vast wanneer dit geldt. (Met
-$\Sat/{M}{!A}[s]$ bedoelen we ``niet $\Sat{M}{!A}[s]$.'')
+We definiëren recursief wanneer !!a{formula}~$!A$ in !!a{structure}~$\Struct M$ \emph{vervuld} is bij een toekenning~$s$, in
+tekens: $\Sat{M}{!A}[s]$. (Met $\Sat/{M}{!A}[s]$ bedoelen we ``niet $\Sat{M}{!A}[s]$''.)
 \begin{enumerate}
 \tagitem{prvFalse}{%
   \indcase{!A}{\lfalse}{$\Sat/{M}{\indfrm}[s]$.}}{}
@@ -134,55 +111,41 @@ $\Sat/{M}{!A}[s]$ bedoelen we ``niet $\Sat{M}{!A}[s]$.'')
     of $\Sat{M}{!C}[s]$ (of allebei).}}{}
 
 \tagitem{prvIff}{%
-  \indcase{!A}{(!B \liff !C)}{$\Sat{M}{\indfrm}[s]$ precies als ofwel zowel
-    $\Sat{M}{!B}[s]$ als $\Sat{M}{!C}[s]$, ofwel noch $\Sat{M}{!B}[s]$
-    noch $\Sat{M}{!C}[s]$.}}{}
+  \indcase{!A}{(!B \liff !C)}{$\Sat{M}{\indfrm}[s]$ precies als $\Sat{M}{!B}[s]$ en
+    $\Sat{M}{!C}[s]$ allebei gelden, of
+    $\Sat{M}{!B}[s]$ en $\Sat{M}{!C}[s]$ allebei niet.}}{}
 
 \tagitem{prvAll}{%
-  \indcase{!A}{\lforall[x][!B]}{$\Sat{M}{\indfrm}[s]$ precies als voor elk
-    !!{element}~$m \in \Domain M$, $\Sat{M}{!B}[\Subst{s}{m}{x}]$.}}{}
+  \indcase{!A}{\lforall[x][!B]}{$\Sat{M}{\indfrm}[s]$ precies als
+    $\Sat{M}{!B}[\Subst{s}{m}{x}]$ geldt voor elk !!{element}~$m \in \Domain M$.}}{}
 
 \tagitem{prvEx}{%
-  \indcase{!A}{\lexists[x][!B]}{$\Sat{M}{\indfrm}[s]$ precies als voor minstens
-  één !!{element}~$m \in \Domain M$, $\Sat{M}{!B}[\Subst{s}{m}{x}]$.}}{}
+  \indcase{!A}{\lexists[x][!B]}{$\Sat{M}{\indfrm}[s]$ precies als
+    $\Sat{M}{!B}[\Subst{s}{m}{x}]$ geldt voor minstens één !!{element}~$m \in \Domain M$.}}{}
 \end{enumerate}
 \end{defn}
 
 \begin{explain}
-In de laatste
-\iftag{notprvEx,notprvAll}{regel}{twee regels} hebben we de toekenningen
-aan variabelen echt nodig.\iftag{prvAll}{ We kunnen vervulling van
-$\lforall[x][!B(x)]$ niet definiëren door te zeggen: ``voor alle $m \in
-\Domain{M}$, $\Sat{M}{!B(m)}$.''}{}\iftag{prvEx}{ We kunnen vervulling
-van $\lexists[x][!B(x)]$ niet definiëren door te zeggen: ``voor minstens
-één $m \in \Domain{M}$, $\Sat{M}{!B(m)}$.''}{} Waarom kan dat niet? Een
-formule is opgebouwd uit tekens van de taal, zoals variabelen,
-constanten, predicaattekens en logische tekens. Maar een $m \in \Domain
-M$ is hier een object uit het domein en geen taalteken. Je kunt zo'n
-object daarom niet rechtstreeks
-op de plaats van de variabele in de formule zetten. Daarom is $!B(m)$
-geen !!{formula}; anders gezegd is $\Subst{!B}{m}{x}$ niet gedefinieerd.
-Ook mogen we er niet van uitgaan
-dat er genoeg !!{constant}s of termen zijn om elk !!{element} van~$\Struct{M}$ een naam te geven. De definitie van !!{structure}s eist
-dat niet. In de standaardtaal zijn er !!{denumerable} veel
-!!{constant}s. Als $\Domain{M}$ niet !!{enumerable} is, zijn er dus te
-weinig !!{constant}s om ieder object te benoemen.
+De toekenningen zijn belangrijk in de laatste \iftag{notprvEx,notprvAll}{regel}{twee regels}.\iftag{prvAll}{ We kunnen niet
+definiëren dat $\lforall[x][!B(x)]$ vervuld is met ``$\Sat{M}{!B(m)}$ voor alle $m \in \Domain{M}$''.}{}\iftag{prvEx}{ En we
+kunnen niet definiëren dat $\lexists[x][!B(x)]$ vervuld is met ``$\Sat{M}{!B(m)}$ voor minstens één $m \in \Domain{M}$''.}{} Een
+$m \in \Domain M$ is namelijk een object uit het domein en geen teken van de taal, en dus is $!B(m)$~geen !!{formula} (met andere
+woorden: $\Subst{!B}{m}{x}$ is niet gedefinieerd). We mogen er ook niet van uitgaan dat er genoeg !!{constant}s of termen zijn om
+elk !!{element} van~$\Struct{M}$ een naam te geven, want in de definitie van !!{structure}s staat nergens dat dat moet. In de
+standaardtaal is de verzameling !!{constant}s !!{denumerable}. Is $\Domain{M}$ niet !!{enumerable}, dan zijn er dus niet eens genoeg
+!!{constant}s om elk object een naam te geven.
 
-De oplossing is een toekenning. Daarmee koppelen we een
-variabele rechtstreeks aan een !!{element} van het domein. We zeggen
-dus niet bijvoorbeeld dat
-\iftag{prvEx}{$\lexists[x][!B(x)]$}{$\lforall[x][!B(x)]$} in~$\Struct M$
-wordt vervuld precies als \iftag{prvEx}{voor minstens één $m \in
-\Domain{M}$, $\Sat{M}{!B(m)}$}{voor alle $m \in \Domain{M}$, $\Sat{M}{!B(m)}$}. We zeggen dat zij in~$\Struct M$
-\emph{bij}~$s$ wordt vervuld precies als $!B(x)$ bij~$\Subst{s}{m}{x}$
-wordt vervuld,
-\iftag{prvEx}{voor minstens één}{voor elk} $m \in \Domain M$.
+Dit lossen we op met toekenningen: daarmee kunnen we variabelen rechtstreeks aan !!{element}s van het domein koppelen. We zeggen dan
+bijvoorbeeld niet dat \iftag{prvEx}{$\lexists[x][!B(x)]$}{$\lforall[x][!B(x)]$} vervuld is in~$\Struct M$ precies als
+$\Sat{M}{!B(m)}$ \iftag{prvEx}{voor minstens één $m \in \Domain{M}$}{voor elke $m \in \Domain{M}$}, maar dat ze vervuld is
+in~$\Struct M$ \emph{bij}~$s$ precies als $!B(x)$ vervuld is bij~$\Subst{s}{m}{x}$ \iftag{prvEx}{voor minstens één}{voor elke}
+$m \in \Domain M$.
 \end{explain}
 
 \begin{ex}
 Neem $\Lang{L} = \{a, b, f, R\}$. Hier zijn $a$ en $b$ !!{constant}s,
-$f$~is een functie met twee invoeren en $R$~een tweeplaatsig
-!!{predicate}. Neem de volgende !!{structure}~$\Struct{M}$:
+$f$~is een tweeplaatsig
+!!{function}, en $R$~is een tweeplaatsig !!{predicate}. Kijk naar deze !!{structure}~$\Struct{M}$:
 \begin{enumerate}
 \item $\Domain M = \{1, 2, 3, 4\}$
 \item $\Assign{a}{M} = 1$
@@ -190,121 +153,103 @@ $f$~is een functie met twee invoeren en $R$~een tweeplaatsig
 \item $\Assign{f}{M}(x, y) = x+y$ als $x+y \le 3$ en anders $= 3$.
 \item $\Assign{R}{M} = \{\tuple{1, 1}, \tuple{1, 2}, \tuple{2, 3}, \tuple{2, 4}\}$
 \end{enumerate}
-De functie $s(x) = 1$ geeft elke !!{variable} het element
-$1 \in \Domain{M}$. Zij is dus een toekenning aan variabelen voor~$\Struct{M}$.
+De functie $s(x) = 1$, die elke !!{variable} $1 \in \Domain{M}$ geeft, is een toekenning voor~$\Struct{M}$.
 
-Nu rekenen we:
+Dan is
 \begin{align*}
 \Value{f(a,b)}{M}[s] & = \Assign{f}{M}(\Value{a}{M}[s], \Value{b}{M}[s]).
-\intertext{$a$ en $b$ zijn !!{constant}s. Daarom is $\Value{a}{M}[s]
+\intertext{Omdat $a$ en $b$ !!{constant}s zijn, is $\Value{a}{M}[s]
   = \Assign{a}{M} = 1$ en $\Value{b}{M}[s] = \Assign{b}{M} = 2$. Dus}
 \Value{f(a,b)}{M}[s] & = \Assign{f}{M}(1, 2) = 1+2 = 3.
-\intertext{Voor de waarde van $f(f(a,b),a)$ bekijken we eerst}
+\intertext{Voor de waarde van $f(f(a,b),a)$ kijken we naar}
 \Value{f(f(a,b),a)}{M}[s] & = \Assign{f}{M}(\Value{f(a, b)}{M}[s],
 \Value{a}{M}[s]) = \Assign{f}{M}(3, 1) = 3,
-\intertext{want $3+1 > 3$. Verder is $s(x) = 1$ en $\Value{x}{M}[s] =
-  s(x)$. Daarom is ook}
+\intertext{want $3+1 > 3$. En omdat $s(x) = 1$ en $\Value{x}{M}[s] =
+  s(x)$, is ook}
 \Value{f(f(a,b),x)}{M}[s] & = \Assign{f}{M}(\Value{f(a, b)}{M}[s],
 \Value{x}{M}[s]) = \Assign{f}{M}(3, 1) = 3.
 \end{align*}
 
-Een formule zonder logische deelopbouw, zoals $R(t_1, t_2)$, wordt vervuld
-als het paar waarden van haar argumenten in de relatie staat. Dat paar
-is $\tuple{\Value{t_1}{M}[s], \Value{t_2}{M}[s]}$ en moet !!a{element}
-zijn van~$\Assign{R}{M}$. Daarom geldt $\Sat{M}{R(b,f(a,b))}[s]$: we
-hebben $\tuple{\Value{b}{M}, \Value{f(a,b)}{M}} = \tuple{2, 3} \in
-\Assign{R}{M}$. Maar $\Sat/{M}{R(x, f(a,b))}[s]$, want
+Een atomaire !!{formula}~$R(t_1, t_2)$ is vervuld als het paar waarden van de argumenten, dus
+$\tuple{\Value{t_1}{M}[s], \Value{t_2}{M}[s]}$, !!a{element} is van~$\Assign{R}{M}$. Zo geldt $\Sat{M}{R(b,f(a,b))}[s]$, want
+$\tuple{\Value{b}{M}, \Value{f(a,b)}{M}} = \tuple{2, 3} \in \Assign{R}{M}$. Maar $\Sat/{M}{R(x, f(a,b))}[s]$, want
 $\tuple{1, 3} \notin \Assign{R}{M}$.
 
-Bij een langere formule~$!A$ kijk je eerst naar het buitenste logische
-teken, de hoofdoperator. Daarna gebruik je de regel die daarbij hoort.
-In $R(a, a) \lif (R(b, x) \lor R(x, b))$ is de hoofdoperator~$\lif$. Dus
+Wil je weten of een formule~$!A$ die niet atomair is, vervuld is, dan pas je de regels uit de inductieve definitie toe die bij het
+buitenste logische teken horen. In $R(a, a) \lif (R(b, x) \lor R(x, b))$ is dat bijvoorbeeld de~$\lif$, en
 \begin{align*}
   & \Sat{M}{R(a, a) \lif (R(b, x) \lor R(x, b))}[s] \text{ precies als }\\
   & \qquad
   \Sat/{M}{R(a,a)}[s] \text{ of } \Sat{M}{R(b, x) \lor R(x, b)}[s]
-  \intertext{$\Sat{M}{R(a,a)}[s]$ geldt, want $\tuple{1,1} \in
-    \Assign{R}{M}$. We weten het antwoord dus nog niet. Eerst moeten we
-    kijken of $\Sat{M}{R(b, x) \lor R(x, b)}[s]$:}
+  \intertext{Omdat $\Sat{M}{R(a,a)}[s]$ (want $\tuple{1,1} \in
+    \Assign{R}{M}$), weten we het antwoord nog niet. We moeten eerst
+    uitzoeken of $\Sat{M}{R(b, x) \lor R(x, b)}[s]$:}
   & \Sat{M}{R(b, x) \lor R(x, b)}[s] \text{ precies als }\\
   & \qquad \Sat{M}{R(b,x)}[s] \text{ of } \Sat{M}{R(x, b)}[s]
-  \intertext{Dat klopt, want $\Sat{M}{R(x, b)}[s]$ en
-    $\tuple{1,2} \in \Assign{R}{M}$.}
+  \intertext{En dat is zo, want $\Sat{M}{R(x, b)}[s]$ (omdat
+    $\tuple{1,2} \in \Assign{R}{M}$).}
 \end{align*}
 
-Een $x$-variant van~$s$ is een toekenning die van $s$ alleen mag
-verschillen in wat zij aan~$x$ geeft. Voor elk !!{element} van~$\Domain{M}$ hebben we zo'n $x$-variant van~$s$:
+Je weet nog dat een $x$-variant van~$s$ een toekenning is die hoogstens van $s$ verschilt in wat ze aan~$x$ geeft. Bij elk
+!!{element} van~$\Domain{M}$ hoort een $x$-variant van~$s$:
 \begin{align*}
   s_1 & = \Subst{s}{1}{x}, &
   s_2 & = \Subst{s}{2}{x},\\
   s_3 & = \Subst{s}{3}{x}, &
   s_4 & = \Subst{s}{4}{x}.
 \end{align*}
-Zo is $s_2(x) = 2$ en $s_2(y) = s(y) = 1$ voor elke variabele~$y$
-behalve~$x$. Dit zijn alle $x$-varianten van~$s$ voor~$\Struct{M}$, want $\Domain{M} = \{1, 2, 3, 4\}$. Let vooral op dat
-$s_1 = s$: $s$~is altijd een $x$-variant van zichzelf.
+Zo is $s_2(x) = 2$ en $s_2(y) = s(y) = 1$ voor alle andere variabelen~$y$ dan~$x$. Dit
+zijn alle $x$-varianten van~$s$ voor de structuur~$\Struct{M}$, want $\Domain{M} = \{1, 2, 3, 4\}$. Let er vooral op dat $s_1 = s$
+($s$~is altijd een $x$-variant van zichzelf).
 
-\iftag{prvEx}{Om te weten of de existentieel gekwantificeerde
-  !!{formula}~$\lexists[x][!A(x)]$ wordt vervuld, moeten we nagaan of
+\iftag{prvEx}{Om te bepalen of een !!{formula}~$\lexists[x][!A(x)]$ met een existentiële kwantor vervuld is, moeten we nagaan of
   $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$ geldt voor minstens één $m \in \Domain M$. Dus
   \[
   \Sat{M}{\lexists[x][(R(b,x) \lor R(x,b))]}[s],
   \]
-  want $\Sat{M}{R(b,x) \lor R(x, b)}[\Subst{s}{1}{x}]$ geldt.
-  ($\Subst{s}{3}{x}$ zou ook werken.) Maar
+  want $\Sat{M}{R(b,x) \lor R(x, b)}[\Subst{s}{1}{x}]$ (met $\Subst{s}{3}{x}$ was het ook gelukt). Maar
   \[
   \Sat/{M}{\lexists[x][(R(b,x) \land R(x,b))]}[s]
   \]
-  want voor elke keuze van $m \in \Domain{M}$ geldt $\Sat/{M}{R(b,x) \land R(x,b)}[\Subst{s}{m}{x}]$.}{}
+  want welke $m \in \Domain{M}$ we ook nemen, $\Sat/{M}{R(b,x) \land R(x,b)}[\Subst{s}{m}{x}]$.}{}
 
-\iftag{prvAll}{Om te weten of de universeel gekwantificeerde
-  !!{formula}~$\lforall[x][!A(x)]$ wordt vervuld, moeten we nagaan of
+\iftag{prvAll}{Om te bepalen of een !!{formula}~$\lforall[x][!A(x)]$ met een universele kwantor vervuld is, moeten we nagaan of
   $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$ geldt voor elke $m \in \Domain M$. Dus
   \[
   \Sat{M}{\lforall[x][(R(x,a) \lif R(a,x))]}[s],
   \]
   want $\Sat{M}{R(x,a) \lif R(a,x)}[\Subst{s}{m}{x}]$ geldt voor elke $m \in
-  \Domain M$. Bij $m = 1$ geldt $\Sat{M}{R(a,x)}[\Subst{s}{1}{x}]$,
-  dus wordt het tweede deel vervuld. Bij $m = 2$, $3$ en~$4$ geldt
-  $\Sat/{M}{R(x,a)}[\Subst{s}{m}{x}]$, dus wordt het eerste deel niet vervuld.
-  Maar
+  \Domain M$. Bij $m = 1$ geldt $\Sat{M}{R(a,x)}[\Subst{s}{1}{x}]$, dus is het deel na ``dan'' waar. Bij $m = 2$, $3$ en~$4$ geldt
+$\Sat/{M}{R(x,a)}[\Subst{s}{m}{x}]$, dus is het deel na ``als'' onwaar. Maar
   \[
   \Sat/{M}{\lforall[x][(R(a,x) \lif R(x,a))]}[s]
   \]
-  want $\Sat/{M}{R(a,x) \lif R(x,a)}[\Subst{s}{2}{x}]$: hier geldt
-  $\Sat{M}{R(a, x)}[\Subst{s}{2}{x}]$ en $\Sat/{M}{R(x,
-  a)}[\Subst{s}{2}{x}]$.}{}
+  want $\Sat/{M}{R(a,x) \lif R(x,a)}[\Subst{s}{2}{x}]$ (dat komt doordat
+$\Sat{M}{R(a, x)}[\Subst{s}{2}{x}]$ en $\Sat/{M}{R(x, a)}[\Subst{s}{2}{x}]$).}{}
 
-\iftag{defEx}{Om te weten of de existentieel gekwantificeerde
-  !!{formula}~$\lexists[x][!A(x)]$ wordt vervuld, kijken we of
-  $\Sat{M}{\lnot \lforall[x][\lnot !A(x)]}[s]$. Bijvoorbeeld:
+\iftag{defEx}{Om te bepalen of een !!{formula}~$\lexists[x][!A(x)]$ met een existentiële kwantor vervuld is, moeten we nagaan of
+$\Sat{M}{\lnot \lforall[x][\lnot !A(x)]}[s]$. Zo geldt bijvoorbeeld
   \[
   \Sat{M}{\lexists[x][(R(b,x) \lor R(x,b))]}[s].
   \]
-  Eerst geldt $\Sat{M}{R(b,x) \lor R(x, b)}[\Subst{s}{1}{x}]$.
-  ($\Subst{s}{3}{x}$ zou ook werken.) Daarom geldt
+  Om te beginnen geldt $\Sat{M}{R(b,x) \lor R(x, b)}[\Subst{s}{1}{x}]$ (met $\Subst{s}{3}{x}$ was het ook gelukt). Dus geldt
   $\Sat/{M}{\lnot(R(b,x) \lor R(x,b))}[\Subst{s}{1}{x}]$, en dus
   $\Sat/{M}{\lforall[x][\lnot(R(b,x) \lor R(x,b))]}[s]$. Daarmee geldt
   $\Sat{M}{\lnot\lforall[x][\lnot(R(b,x) \lor R(x,b))]}[s]$. Maar
   \[
   \Sat/{M}{\lexists[x][(R(b,x) \land R(x,b))]}[s].
   \]
-  Dit komt doordat $\Sat{M}{\lforall[x][\lnot(R(b,x) \land
-  R(x,b))]}[s]$. Er is namelijk geen $m \in \Domain M$ waarvoor
-  $\Sat{M}{R(b,x) \land R(x,b)}[\Subst{s}{m}{x}]$. Deze voorbeelden
-  laten de algemene regel al zien: $\Sat{M}{\lexists[x][!A(x)]}[s]$
-  precies als $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$ geldt voor minstens één
+  Dat komt doordat $\Sat{M}{\lforall[x][\lnot(R(b,x) \land R(x,b))]}[s]$, want er is geen $m \in \Domain M$ waarvoor
+  $\Sat{M}{R(b,x) \land R(x,b)}[\Subst{s}{m}{x}]$. Zoals je uit deze voorbeelden misschien al opmaakt, geldt $\Sat{M}{\lexists[x][!A(x)]}[s]$ precies als $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$ geldt voor minstens één
   $m \in \Domain M$.}{}
 
-\iftag{defAll}{Om te weten of de universeel gekwantificeerde
-  !!{formula}~$\lforall[x][!A(x)]$ wordt vervuld, kijken we of
-  $\Sat{M}{\lnot\lexists[x][\lnot !A(x)]}[s]$. Bijvoorbeeld:
+\iftag{defAll}{Om te bepalen of een !!{formula}~$\lforall[x][!A(x)]$ met een universele kwantor vervuld is, moeten we nagaan of
+$\Sat{M}{\lnot\lexists[x][\lnot !A(x)]}[s]$. Zo geldt bijvoorbeeld
   \[
   \Sat{M}{\lforall[x][(R(x,a) \lif R(a,x))]}[s].
   \]
-  Eerst geldt $\Sat{M}{R(x,a) \lif R(a,x)}[\Subst{s}{m}{x}]$ voor elke $m \in
-  \Domain M$. Hier geldt $\Sat{M}{R(a,x)}[\Subst{s}{1}{x}]$, en
-  $\Sat/{M}{R(x,a)}[\Subst{s}{m}{x}]$ bij $m = 2$, $3$ of~$4$.
+  Om te beginnen geldt $\Sat{M}{R(x,a) \lif R(a,x)}[\Subst{s}{m}{x}]$ voor elke $m \in \Domain M$ (want
+$\Sat{M}{R(a,x)}[\Subst{s}{1}{x}]$, en $\Sat/{M}{R(x,a)}[\Subst{s}{m}{x}]$ voor $m = 2$, $3$ of~$4$).
   Er is dus geen $m \in \Domain M$ waarvoor
   $\Sat{M}{\lnot(R(x,a) \lif R(a,x))}[\Subst{s}{m}{x}]$. Daarom geldt
   $\Sat/{M}{\lexists[x][\lnot(R(x,a) \lif R(a,x))]}[s]$, en dus
@@ -312,37 +257,27 @@ $s_1 = s$: $s$~is altijd een $x$-variant van zichzelf.
   \[
   \Sat/{M}{\lforall[x][(R(a,x) \lif R(x,a))]}[s],
   \]
-  want $\Sat/{M}{R(a,x) \lif R(x,a)}[\Subst{s}{2}{x}]$. Daarom geldt
-  $\Sat{M}{\lexists[x][\lnot(R(a,x) \lif R(x,a))]}[s]$. De algemene
-  regel is dus: $\Sat{M}{\lforall[x][!A(x)]}[s]$ precies als
+  want $\Sat/{M}{R(a,x) \lif R(x,a)}[\Subst{s}{2}{x}]$, en dus geldt $\Sat{M}{\lexists[x][\lnot(R(a,x) \lif R(x,a))]}[s]$. Zoals
+je uit deze voorbeelden misschien al opmaakt, geldt $\Sat{M}{\lforall[x][!A(x)]}[s]$ precies als
   $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$ geldt voor elke $m \in \Domain M$.}{}
 
-Nu een ingewikkelder voorbeeld:
+Kijk nu naar een ingewikkelder geval:
 \[
 \lforall[x][(R(a,x) \lif \lexists[y][R(x,y)])].
 \]
-We hebben $\Sat/{M}{R(a,x)}[\Subst{s}{3}{x}]$ en
-$\Sat/{M}{R(a,x)}[\Subst{s}{4}{x}]$. Daarom hoeven we het tweede deel
-van de implicatie alleen te bekijken bij $m = 1$ en $m = 2$. Geldt
-$\Sat{M}{\lexists[y][R(x,y)]}[\Subst{s}{1}{x}]$? Dat is zo als er
-minstens één $n \in \Domain M$ is waarvoor
-$\Sat{M}{R(x,y)}[\Subst{\Subst{s}{1}{x}}{n}{y}]$. Neem $n = 1$.
-Dan is $\Subst{\Subst{s}{1}{x}}{n}{y} = \Subst{s}{1}{y} = s$.
-Verder is $s(x) = 1$, $s(y) = 1$ en $\tuple{1,1} \in \Assign{R}{M}$.
-Het antwoord is dus ja.
+Omdat $\Sat/{M}{R(a,x)}[\Subst{s}{3}{x}]$ en $\Sat/{M}{R(a,x)}[\Subst{s}{4}{x}]$, zijn alleen $m = 1$ en $m = 2$ interessant: daar
+moeten we ons druk maken over het deel na ``dan''. Geldt $\Sat{M}{\lexists[y][R(x,y)]}[\Subst{s}{1}{x}]$? Ja, als er minstens één
+$n \in \Domain M$ is waarvoor $\Sat{M}{R(x,y)}[\Subst{\Subst{s}{1}{x}}{n}{y}]$. Nemen we $n = 1$, dan is
+$\Subst{\Subst{s}{1}{x}}{n}{y} = \Subst{s}{1}{y} = s$. En omdat $s(x) = 1$, $s(y) = 1$ en $\tuple{1,1} \in \Assign{R}{M}$, is het
+antwoord ja.
 
-Voor $\Sat{M}{\lexists[y][R(x,y)]}[\Subst{s}{2}{x}]$ bekijken we de
-toekenningen $\Subst{\Subst{s}{2}{x}}{n}{y}$. Bij
-$n = 1$ krijgen we~$s_2 = \Subst{s}{2}{x}$. Daarbij wordt $R(x,y)$ niet
-vervuld: $s_2(x) = 2$, $s_2(y) = 1$ en $\tuple{2,1}\notin \Assign{R}{M}$.
-Neem nu $\Subst{\Subst{s}{2}{x}}{3}{y} = \Subst{s_2}{3}{y}$.
-Dan geldt $\Sat{M}{R(x,y)}[\Subst{s_2}{3}{y}]$, want
-$\tuple{2,3} \in \Assign{R}{M}$. Dus geldt
-$\Sat{M}{\lexists[y][R(x,y)]}[s_2]$.
+Om te bepalen of $\Sat{M}{\lexists[y][R(x,y)]}[\Subst{s}{2}{x}]$, moeten we naar de toekenningen $\Subst{\Subst{s}{2}{x}}{n}{y}$
+kijken. Bij $n = 1$ is dat~$s_2 = \Subst{s}{2}{x}$, en die vervult $R(x,y)$ niet ($s_2(x) = 2$, $s_2(y) = 1$, en
+$\tuple{2,1}\notin \Assign{R}{M}$). Maar kijk eens naar $\Subst{\Subst{s}{2}{x}}{3}{y} = \Subst{s_2}{3}{y}$. Er geldt
+$\Sat{M}{R(x,y)}[\Subst{s_2}{3}{y}]$, want $\tuple{2,3} \in \Assign{R}{M}$, en dus geldt $\Sat{M}{\lexists[y][R(x,y)]}[s_2]$.
 
-Voor elke $m \in \Domain M$ geldt nu één van twee dingen:
-$\Sat/{M}{R(a,x)}[\Subst{s}{m}{x}]$ (als $m = 3$, $4$), of
-$\Sat{M}{\lexists[y][R(x,y)]}[\Subst{s}{m}{x}]$ (als $m = 1$, $2$). Daarom
+Voor elke $m \in \Domain M$ geldt dus $\Sat/{M}{R(a,x)}[\Subst{s}{m}{x}]$ (als $m = 3$, $4$) of
+$\Sat{M}{\lexists[y][R(x,y)]}[\Subst{s}{m}{x}]$ (als $m = 1$, $2$), en dus geldt
 \[
 \Sat{M}{\lforall[x][(R(a,x) \lif \lexists[y][R(x,y)])]}[s].
 \]
@@ -350,24 +285,19 @@ Maar
 \[
 \Sat/{M}{\lexists[x][(R(a,x) \land \lforall[y][R(x,y)])]}[s].
 \]
-$\Sat{M}{R(a,x)}[\Subst{s}{m}{x}]$ geldt alleen voor $m = 1$ en $m =
-2$. Bij allebei die waarden van~$m$ bestaat er een $n \in \Domain M$
-waarvoor $R(x,y)$ niet wordt vervuld. Bij $m = 1$ nemen we
-bijvoorbeeld $n = 4$, en bij $m = 2$ nemen we $n = 1$. Dan geldt
-$\Sat/{M}{R(x,y)}[\Subst{\Subst{s}{m}{x}}{n}{y}]$, en dus ook
-$\Sat/{M}{\lforall[y][R(x,y)]}[\Subst{s}{m}{x}]$ voor $m = 1$ en $m =
-2$. Er is dus geen $m \in \Domain M$ waarvoor
+$\Sat{M}{R(a,x)}[\Subst{s}{m}{x}]$ geldt namelijk alleen voor $m = 1$ en $m = 2$. Maar bij allebei die waarden van~$m$ is er weer
+een $n \in \Domain M$ waarvoor $\Sat/{M}{R(x,y)}[\Subst{\Subst{s}{m}{x}}{n}{y}]$, bijvoorbeeld $n=4$ als $m=1$, en $n=1$ als $m=2$.
+Dus geldt $\Sat/{M}{\lforall[y][R(x,y)]}[\Subst{s}{m}{x}]$ voor $m = 1$ en $m = 2$. Al met al is er geen $m \in \Domain M$ waarvoor
 $\Sat{M}{R(a,x) \land \lforall[y][R(x,y)]}[\Subst{s}{m}{x}]$.
 \end{ex}
 
 \iftag{defEx}{%
 \begin{prop}\ollabel{prop:sat-ex}
-$\Sat{M}{\lexists[x][!B(x)]}[s]$ precies als er een $x$-variant $s'$ van $s$
-    bestaat waarvoor $\Sat{M}{!B(x)}[s']$.
+$\Sat{M}{\lexists[x][!B(x)]}[s]$ geldt precies als er een $x$-variant $s'$ van $s$ is waarvoor $\Sat{M}{!B(x)}[s']$.
 \end{prop}
 
 \begin{proof}
-  Oefening.
+  Opgave.
 \end{proof}
 }{}
 
@@ -379,12 +309,11 @@ $\Sat{M}{\lexists[x][!B(x)]}[s]$ precies als er een $x$-variant $s'$ van $s$
 
 \iftag{defAll}{%
 \begin{prop}\ollabel{prop:sat-all}
-$\Sat{M}{\lforall[x][!B(x)]}[s]$ precies als voor elke $x$-variant~$s'$ van $s$
-  geldt dat $\Sat{M}{!B(x)}[s']$
+$\Sat{M}{\lforall[x][!B(x)]}[s]$ geldt precies als $\Sat{M}{!B(x)}[s']$ geldt voor elke $x$-variant~$s'$ van $s$.
 \end{prop}
 
 \begin{proof}
-  Oefening.
+  Opgave.
 \end{proof}
 }{}
 
@@ -395,24 +324,22 @@ $\Sat{M}{\lforall[x][!B(x)]}[s]$ precies als voor elke $x$-variant~$s'$ van $s$
 \tagendprob
 
 \begin{prob}
-Neem $\Lang L = \{c, f, A\}$ met één !!{constant}, één !!{function}
-met één invoer en één !!{predicate} met twee plaatsen. Neem de volgende
-!!{structure}~$\Struct{M}$:
+Neem $\Lang L = \{c, f, A\}$, met één !!{constant}, één eenplaatsig !!{function} en één tweeplaatsig !!{predicate}, en geef de
+!!{structure}~$\Struct{M}$ zo:
 \begin{enumerate}
 \item $\Domain M = \{1, 2, 3\}$
 \item $\Assign{c}{M} = 3$
 \item $\Assign{f}{M}(1) = 2, \Assign{f}{M}(2) = 3, \Assign{f}{M}(3) = 2$
 \item $\Assign{A}{M} = \{\tuple{1, 2}, \tuple{2, 3}, \tuple{3, 3}\}$
 \end{enumerate}
-(a) Laat $s(v) = 1$ voor elke !!{variable}~$v$. Zoek uit of
+(a) Neem $s(v) = 1$ voor alle !!{variable}s~$v$. Zoek uit of
 \[
 \Sat{M}{\lexists[x][(A(f(z), c) \lif \lforall[y][(A(y, x) \lor A(f(y),
       x))])]}[s]
 \]
 geldt. Leg uit waarom wel of niet.
 
-(b) Geef een andere structuur en een toekenning waarin de
-!!{formula} niet wordt vervuld.
+(b) Geef een andere structuur en een toekenning waarbij de !!{formula} niet vervuld is.
 \end{prob}
 
 \end{document}

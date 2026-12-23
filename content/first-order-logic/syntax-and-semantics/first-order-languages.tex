@@ -8,28 +8,21 @@
 
 \olfileid[nl-gewoon]{fol}{syn}{fol}
 
-\olsection{Talen van de logica van de eerste orde}
+\olsection{Eerste-ordetalen}
 
 
-Om uitdrukkingen van de logica van de eerste orde te maken, beginnen we
-met een basisvoorraad tekens. Die bevat \emph{!!{variable}s},
-\emph{!!{constant}s}, \emph{!!{predicate}s} en soms
-\emph{!!{function}s}. We voegen daar logische verbindingstekens,
-kwantoren en leestekens zoals haakjes en komma's aan toe. Zo bouwen we
-\emph{termen} en \emph{!!{formula}s} op.
-
+Uitdrukkingen van de eerste-ordelogica bouwen we op uit een woordenschat met \emph{!!{variable}s},
+\emph{!!{constant}s}, \emph{!!{predicate}s} en soms \emph{!!{function}s}. Daarvan maken we, samen met
+logische verbindingstekens, kwantoren en leestekens zoals haakjes en komma's, \emph{termen} en
+\emph{!!{formula}s}.
 \begin{explain}
-Los gezegd staan !!{predicate}s voor eigenschappen en relaties. Een
-!!{constant} is een naamteken voor één object, en een !!{function} is
-een teken voor een functie. Al deze tekens, behalve het
-!!{identity}~$\eq$, heten \emph{niet-logische symbolen}. Samen vormen ze
-een taal. Welke eerste-ordetaal~$\Lang L$ we hebben, wordt volledig
-bepaald door haar niet-logische symbolen. In het algemeenste geval
-bevat $\Lang L$ van iedere soort oneindig veel symbolen.
+Losjes gezegd zijn !!{predicate}s namen voor eigenschappen en relaties, !!{constant}s namen voor losse
+objecten, en !!{function}s namen voor functies. Behalve het !!{identity}~$\eq$ zijn dit de
+\emph{niet-logische tekens}, en samen vormen ze een taal. Een eerste-ordetaal~$\Lang L$ ligt vast door de
+niet-logische tekens ervan. In het algemeenste geval heeft $\Lang L$ van elke soort oneindig veel tekens.
 \end{explain}
 
-In het algemene geval gebruiken we voor de logica van de eerste orde
-de volgende tekens:
+In het algemeen gebruiken we in de eerste-ordelogica deze tekens:
 
 \begin{enumerate}
 \item Logische tekens
@@ -41,120 +34,101 @@ de volgende tekens:
   \iftag{prvOr}{\ycomma $\lor$ (disjunctie)}{}%
   \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}%
   \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}%
-  \iftag{prvAll}{\ycomma $\lforall$ ('voor alle'-kwantor)}{}%
-  \iftag{prvEx}{\ycomma $\lexists$ ('er bestaat'-kwantor)}{}.
-\tagitem{prvFalse}{Het vaste propositionele teken voor !!{falsity}~$\lfalse$.}{}
-\tagitem{prvTrue}{Het vaste propositionele teken voor !!{truth}~$\ltrue$.}{}
-\item Het tweeplaatsige teken voor !!{identity}~$\eq$.
-\item Een !!{denumerable}s verzameling met !!{variable}s: $\Obj v_0$, $\Obj v_1$, $\Obj
+  \iftag{prvAll}{\ycomma $\lforall$ (de universele kwantor, ``voor alle'')}{}%
+\iftag{prvEx}{\ycomma $\lexists$ (de existentiële kwantor, ``er is'')}{}.
+  \tagitem{prvFalse}{De propositionele constante voor !!{falsity}~$\lfalse$.}{}
+  \tagitem{prvTrue}{De propositionele constante voor !!{truth}~$\ltrue$.}{}
+\item Het tweeplaatsige !!{identity}~$\eq$.
+\item Een !!{denumerable}s verzameling !!{variable}s: $\Obj v_0$, $\Obj v_1$, $\Obj
   v_2$, \dots
 \end{enumerate}
-\item Niet-logische symbolen. Samen vormen die de \emph{standaardtaal}
-  van de logica van de eerste orde
+\item Niet-logische tekens, die samen de \emph{standaardtaal} van de
+eerste-ordelogica vormen
 \begin{enumerate}
-\item Een !!{denumerable}s verzameling !!{predicate}s met $n$ argumentplaatsen voor ieder $n>0$: $\Obj
+\item Een !!{denumerable}s verzameling $n$-plaatsige !!{predicate}s voor elke $n>0$: $\Obj
   A^n_0$, $\Obj A^n_1$, $\Obj A^n_2$, \dots
-\item Een !!{denumerable}s verzameling met !!{constant}s: $\Obj c_0$, $\Obj c_1$, $\Obj
+\item Een !!{denumerable}s verzameling !!{constant}s: $\Obj c_0$, $\Obj c_1$, $\Obj
   c_2$, \dots.
-\item Een !!{denumerable}s verzameling !!{function}s met $n$ argumentplaatsen voor ieder $n>0$:
+\item Een !!{denumerable}s verzameling $n$-plaatsige !!{function}s voor elke $n>0$:
   $\Obj f^n_0$, $\Obj f^n_1$, $\Obj f^n_2$, \dots
 \end{enumerate}
 \item Leestekens: (, ) en de komma.
 \end{enumerate}
 
-De meeste definities en resultaten geven we voor de volledige
-standaardtaal van de logica van de eerste orde. Voor een bepaalde
-toepassing kunnen we ook een kleinere taal nemen, met maar enkele
+De meeste definities en resultaten formuleren we voor de volledige standaardtaal van de
+eerste-ordelogica. Maar als een toepassing daarom vraagt, kunnen we de taal ook beperken tot een paar
 !!{predicate}s, !!{constant}s en !!{function}s.
 
 \begin{ex}
-De taal~$\Lang L_A$ van de rekenkunde heeft één !!{predicate} met twee
-argumentplaatsen, namelijk~$<$. Ze heeft ook één !!{constant}~$\Obj 0$,
-één !!{function} met één argumentplaats~$\prime$ en twee !!{function}s
-met twee argumentplaatsen, $+$ en~$\times$.
+De taal~$\Lang L_A$ van de rekenkunde heeft één tweeplaatsig !!{predicate}~$<$, één !!{constant}~$\Obj 0$,
+één eenplaatsig !!{function}~$\prime$ en twee tweeplaatsige !!{function}s~$+$ en~$\times$.
 \end{ex}
 
 \begin{ex}
-De taal van de verzamelingenleer~$\Lang L_Z$ bevat maar één
-!!{predicate} met twee argumentplaatsen:~$\in$.
+De taal van de verzamelingenleer~$\Lang L_Z$ heeft alleen het tweeplaatsige !!{predicate}~$\in$.
 \end{ex}
 
 \begin{ex}
-De taal van ordeningen~$\Lang L_\le$ bevat maar één !!{predicate} met
-twee argumentplaatsen:~$\le$.
+De taal van de ordeningen~$\Lang L_\le$ heeft alleen het tweeplaatsige !!{predicate}~$\le$.
 \end{ex}
 
-Ook deze schrijfwijzen zijn afspraken. In de officiële notatie zijn
-$<$, $\in$ en $\le$ alleen andere namen voor $\Obj A^2_0$. Zo staat
-$\Obj 0$ voor $\Obj c_0$, $\prime$ voor $\Obj f^1_0$, $+$ voor
-$\Obj f^2_0$ en $\times$ voor $\Obj f^2_1$.
+Ook dit zijn weer afspraken: officieel zijn het alleen bijnamen. $<$, $\in$ en $\le$ zijn bijvoorbeeld
+bijnamen voor $\Obj A^2_0$, $\Obj 0$ voor $\Obj c_0$, $\prime$ voor $\Obj f^1_0$, $+$ voor $\Obj f^2_0$, en
+$\times$ voor $\Obj f^2_1$.
 
 \iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{%
-Naast de basisverbindingstekens en
-\iftag{notprvEx,notprvAll}{kwantor}{kwantoren} hierboven gebruiken we
-ook de volgende \emph{gedefinieerde} symbolen:
+Naast de primitieve verbindingstekens en
+\iftag{notprvEx,notprvAll}{kwantor}{kwantoren} van hierboven gebruiken we ook nog deze
+\emph{gedefinieerde} tekens:
 \startycommalist
   \iftag{defNot}{\ycomma $\lnot$ (negatie)}{}%
   \iftag{defAnd}{\ycomma $\land$ (conjunctie)}{}%
   \iftag{defOr}{\ycomma $\lor$ (disjunctie)}{}%
   \iftag{defIf}{\ycomma $\lif$ (!!{conditional})}{}%
   \iftag{defIff}{\ycomma $\liff$ (!!{biconditional})}{}%
-  \iftag{defAll}{\ycomma $\lforall$ ('voor alle'-kwantor)}{}%
-  \iftag{defEx}{\ycomma $\lexists$ ('er bestaat'-kwantor)}{}%
+  \iftag{defAll}{\ycomma $\lforall$ (de universele kwantor)}{}%
+\iftag{defEx}{\ycomma $\lexists$ (de existentiële kwantor)}{}%
   \iftag{defFalse}{\ycomma !!{falsity}~$\lfalse$}{}%
   \iftag{defTrue}{\ycomma !!{truth}~$\ltrue$}{}.}{}
 
 \begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
 \begin{explain}
-Een gedefinieerd symbool hoort officieel niet bij de taal. We voeren
-het in als afkorting. Daarmee kunnen we formules korter opschrijven die
-met alleen de basissymbolen erg lang zouden worden. Nog belangrijker:
-ook bewijzen worden korter. Voor ieder basissymbool is in een bewijs
-namelijk een apart geval nodig. Meer basissymbolen leveren dus langere
-bewijzen op.
+Een gedefinieerd teken hoort officieel niet bij de taal. We voeren het in als informele afkorting, voor
+formules die behoorlijk lang zouden worden als we alleen primitieve tekens gebruikten. Dat is natuurlijk al
+een voordeel. Maar het grootste voordeel is dat de bewijzen er korter van worden. Is een teken primitief, dan
+moet je het in elk bewijs apart behandelen. Hoe meer primitieve tekens, hoe langer dus onze bewijzen.
 \end{explain}
 \end{tagblock}
 
 % Alternate symbols
 
 \begin{intro}
-Misschien ken je andere termen en symbolen. Boeken en docenten
-gebruiken voor ``negatie'' vaak $\sim$, $\neg$ of~!\ en voor
-``conjunctie'' vaak $\wedge$, $\cdot$ of $\&$. Voor een ``als-dan-teken''
-of ``implicatie'' zijn $\rightarrow$, $\Rightarrow$ en $\supset$
-gebruikelijk.
-\iftag{prvIff,defIff}{Voor ``biconditionele verbinding'', ``bi-implicatie''
-  of ``(materiële) equivalentie'' gebruikt men $\leftrightarrow$,
-  $\Leftrightarrow$ en $\equiv$.}{}
-\iftag{prvFalse,defFalse}{Het teken $\lfalse$ heet ook wel
-  ``onwaarheid'', ``falsum'', ``absurdum'' of ``bottom''.}{}
-\iftag{prvTrue,defTrue}{Het teken $\ltrue$ heet ook wel
-  ``waarheid'', ``verum'' of ``top''.}{}
+Misschien ken je andere woorden en tekens dan die van hierboven. In logicaboeken (en bij docenten) zie je
+voor ``negatie'' vaak $\sim$, $\neg$ of~!\ en voor ``conjunctie'' $\wedge$, $\cdot$ of $\&$. Gebruikelijke
+tekens voor de ``als-dan'' of ``implicatie'' zijn $\rightarrow$, $\Rightarrow$ en $\supset$.
+\iftag{prvIff,defIff}{Voor het ``precies-als'', de ``bi-implicatie'' of de ``(materiële) equivalentie''
+zijn dat $\leftrightarrow$, $\Leftrightarrow$ en $\equiv$.}{}
+\iftag{prvFalse,defFalse}{Het teken $\lfalse$ heeft allerlei namen: ``onwaarheid'', ``falsum'',
+``absurditeit'' of ``bottom''.}{}
+\iftag{prvTrue,defTrue}{Het teken $\ltrue$ ook: ``waarheid'', ``verum'' of ``top''.}{}
 
-Voor !!{constant}s, die soms namen heten, gebruikt men meestal kleine
-letters aan het begin van het Latijnse alfabet, zoals $a$, $b$ en $c$.
-Voor !!{variable}s gebruikt men meestal letters aan het eind, zoals
-$x$, $y$ en $z$. Een kwantor hoort bij een !!{variable}, bijvoorbeeld
-$x$. De 'voor alle'-kwantor kan worden geschreven als $\forall x$,
-$(\forall x)$, $(x)$, $\Pi x$ of $\bigwedge_x$. Voor de 'er
-bestaat'-kwantor komen $\exists x$, $(\exists x)$, $(Ex)$, $\Sigma x$
-en $\bigvee_x$ voor.
+Het is gebruikelijk om voor !!{constant}s (die soms namen heten) kleine letters van het begin van het Latijnse
+alfabet te nemen (zoals $a$, $b$, $c$), en voor !!{variable}s kleine letters van het eind (zoals $x$, $y$,
+$z$). Kwantoren horen bij een !!{variable}, bijvoorbeeld $x$. De universele kwantor kom je ook tegen als
+$\forall x$, $(\forall x)$, $(x)$, $\Pi x$ of $\bigwedge_x$, en de existentiële kwantor als $\exists x$,
+$(\exists x)$, $(Ex)$, $\Sigma x$ of $\bigvee_x$.
 \end{intro}
 
 \begin{explain}
-We kunnen alle propositionele operatoren en beide kwantoren als
-basistekens nemen. We kunnen ook minder basistekens kiezen en de andere
-!!{operator}s daarmee definiëren. Een verzameling Booleaanse operatoren
-heet ``functioneel volledig'' als je er iedere Booleaanse formule mee
-kunt uitdrukken. Voorbeelden zijn $\{ \lnot, \lor \}$,
-$\{ \lnot, \land \}$ en $\{ \lnot, \lif\}$. Combineer zo'n verzameling
-met een van beide kwantoren, dan krijg je een eerste-ordetaal met
-volledige uitdrukkingskracht.
+We zouden alle propositionele tekens en allebei de kwantoren als primitieve tekens van de taal kunnen nemen.
+Maar we kunnen ook een kleinere voorraad primitieve tekens kiezen, en de andere !!{operator}s dan zien als
+gedefinieerd. Een verzameling Booleaanse verbindingstekens is ``functioneel volledig'' als je er alle
+waarheidsfuncties mee kunt maken, en voorbeelden daarvan zijn $\{ \lnot, \lor \}$, $\{ \lnot, \land \}$ en
+$\{ \lnot, \lif\}$. Neem je er een van de twee kwantoren bij, dan heb je een eerste-ordetaal met volledige
+uitdrukkingskracht.
 
-Misschien ken je nog twee !!{operator}s: de Sheffer-streep~$|$, genoemd
-naar Henry Sheffer, en de pijl van Peirce~$\downarrow$, die ook de dolk
-van Quine heet. Meestal betekent $|$ ``nand'' en betekent
-$\downarrow$ ``nor''. Met elk van deze operatoren afzonderlijk kun je
-alle Booleaanse formules uitdrukken: ieder is dus functioneel volledig.
+Misschien ken je nog twee andere !!{operator}s: de Sheffer-streep~$|$ (genoemd naar Henry Sheffer), en de pijl
+van Peirce~$\downarrow$, ook wel de dolk van Quine. Lees je ze zoals gebruikelijk als ``nand'' (niet allebei)
+en ``nor'' (geen van beide), dan zijn ze elk in hun eentje functioneel volledig.
 \end{explain}
 \end{document}

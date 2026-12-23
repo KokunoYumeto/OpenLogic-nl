@@ -13,19 +13,20 @@
 \olsection{Voorbeelden van \printtoken{p}{tableau}}
 
 \begin{ex}
-We zoeken een gesloten !!{tableau} voor de !!{sentence}
-$(!A \land !B) \lif !A$.
+Laten we een gesloten !!{tableau} zoeken voor de !!{sentence} $(!A \land
+!B) \lif !A$.
 
-Zet eerst de bijbehorende aanname bovenaan het !!{tableau}.
+We beginnen met de aanname die daarbij hoort, bovenaan het !!{tableau}.
 \begin{oltableau}
   [\sFmla{\False}{(\formula{A} \land \formula{B}) \lif \formula{A}},
     just = \TAss]
 \end{oltableau}
 
-Er is maar één aanname. We kunnen dus maar op één !!{signed formula}
-een regel toepassen. (Bij elke !!{signed formula} past op zijn meest één
-regel: de regel die hoort bij het teken en het !!{main operator} van de
-!!{sentence}.) Hier moeten we daarom $\TRule{\False}{\lif}$ toepassen.
+Er is maar één aanname, dus er is ook maar één !!{signed formula} waar we
+een regel op kunnen toepassen. (Bij elke !!{signed formula} past hoogstens
+één regel: die voor het teken en het !!{main operator} van de
+!!{sentence}.) In dit geval betekent dat dat we $\TRule{\False}{\lif}$
+moeten toepassen.
 \begin{oltableau}
   [\sFmla{\False}{(\formula{A} \land \formula{B}) \lif \formula{A}},
     checked, just = \TAss
@@ -35,17 +36,16 @@ regel: de regel die hoort bij het teken en het !!{main operator} van de
     ]
   ]
 \end{oltableau}
-Met een vinkje houden we bij op welke !!{signed formula}s we de
-bijbehorende regel al hebben toegepast. Zet \emph{pas} een vinkje als je de
-regel op alle open takken hebt toegepast. Daarna hoeven we niet opnieuw
-naar die !!{signed formula} terug om de regel nog een keer toe te
-passen. Hier is er maar één tak, dus passen we de regel maar één keer
-toe. (De vinkjes helpen alleen bij het maken van het tableau. Ze horen
-niet officieel bij de syntaxis van tableaus.)
+Is de regel die bij !!a{signed formula} hoort toegepast, dan zetten we een
+vinkje naast de zin. Maar doe dat \emph{alleen} als de regel op alle open takken
+is toegepast. Pas dan hoeven we niet meer naar die !!{signed formula} terug. Hier
+is er maar één tak, dus we zijn met één keer klaar. (De vinkjes zijn er alleen
+voor het gemak, bij het maken van een tableau. Ze horen niet officieel bij de
+syntaxis van tableaus.)
 
-Nu is er één nieuwe !!{signed formula} waarop een regel past:
-$\sFmla{\True}{!A \land !B}$ op rij~$2$. Als we de regel
-$\TRule{\True}{\land}$ toepassen, krijgen we:
+Er is één nieuwe !!{signed formula} waar we een regel op kunnen toepassen:
+$\sFmla{\True}{!A \land !B}$ op rij~$2$. Met de regel
+$\TRule{\True}{\land}$ krijgen we:
 \begin{oltableau}
   [\sFmla{\False}{(\formula{A} \land \formula{B}) \lif \formula{A}},
     checked, just = \TAss
@@ -60,24 +60,24 @@ $\TRule{\True}{\land}$ toepassen, krijgen we:
     ]
   ]
 \end{oltableau}
-De tak bevat nu zowel $\sFmla{\True}{!A}$ (op rij~$4$) als
-$\sFmla{\False}{!A}$ (op rij~$3$). Daarom is de tak gesloten. Het is
-de enige tak, dus het hele !!{tableau} is gesloten. Daarmee hebben we
-een gesloten !!{tableau} voor~$(!A \land !B) \lif !A$ gevonden.
+Op de tak staan nu $\sFmla{\True}{!A}$ (op rij~$4$) én
+$\sFmla{\False}{!A}$ (op rij~$3$), dus de tak is gesloten. En omdat het de
+enige tak is, is het !!{tableau} ook gesloten. We hebben een gesloten
+!!{tableau} gevonden voor~$(!A \land !B) \lif !A$.
 \end{ex}
 
 \begin{ex}
-Nu zoeken we een gesloten !!{tableau} voor
-$(\lnot !A \lor !B) \lif (!A \lif !B)$.
+Laten we nu een gesloten !!{tableau} zoeken voor $(\lnot !A \lor !B) \lif
+(!A \lif !B)$.
 
-We beginnen met de bijbehorende aanname:
+We beginnen met de aanname die daarbij hoort:
 \begin{oltableau}
   [\sFmla{\False}{(\lnot \formula{A} \lor \formula{B}) \lif
       (\formula{A} \lif \formula{B})}, just=\TAss]
 \end{oltableau}
-Het !!{tableau} bevat maar één !!{signed formula}. Die heeft als
-!!{main operator}~$\lif$ en als teken~$\False$. Daarom passen we er de regel
-$\TRule{\False}{\lif}$ op toe. We krijgen:
+De ene !!{signed formula} in dit !!{tableau} heeft als
+!!{main operator}~$\lif$ en als teken~$\False$, dus passen we de regel
+$\TRule{\False}{\lif}$ erop toe. Dan krijgen we:
 \begin{oltableau}
   [\sFmla{\False}{(\lnot \formula{A} \lor \formula{B})
       \lif (\formula{A} \lif \formula{B})}, just=\TAss, checked
@@ -89,13 +89,13 @@ $\TRule{\False}{\lif}$ op toe. We krijgen:
     ]
   ]
 \end{oltableau}
-Nu kunnen we kiezen: we kunnen $\TRule{\True}{\lor}$ op rij~$2$
-toepassen, of $\TRule{\False}{\lif}$ op rij~$3$. De volgorde maakt
-niet uit, zolang we bij iedere !!{signed formula} op elke tak de juiste
-regel toepassen. We beginnen met de eerste mogelijkheid. De regel
-$\TRule{\True}{\lor}$ splitst het !!{tableau} in twee takken. Op elke
-nieuwe tak komt een van de twee conclusies als nieuwe !!{signed formula}
-te staan. We krijgen:
+Nu hebben we een keus: we kunnen~$\TRule{\True}{\lor}$ toepassen op
+rij~$2$, of $\TRule{\False}{\lif}$ op rij~$3$. Het maakt niet uit welke
+volgorde we nemen, zolang bij elke !!{signed formula} de regel die erbij
+hoort maar op elke tak wordt toegepast. Laten we de eerste nemen. Met de
+regel $\TRule{\True}{\lor}$ mag het !!{tableau} vertakken, en de twee
+conclusies van de regel worden de nieuwe !!{signed formula}s, een op elk
+van de twee nieuwe takken. Dat geeft:
 \begin{oltableau}
   [\sFmla{\False}{(\lnot \formula{A} \lor \formula{B}) \lif
       (\formula{A} \lif \formula{B})}, just=\TAss, checked
@@ -109,12 +109,14 @@ te staan. We krijgen:
     ]
   ]
 \end{oltableau}
-We hebben de regel $\TRule{\False}{\lif}$ nog niet op rij~$3$
-toegepast. Dat doen we nu, op beide takken tegelijk. Bedenk dat we pas
-een vinkje naast !!a{signed formula} zetten als we de juiste regel op
-iedere open tak hebben toegepast. Het is daarom handig om de regel
-meteen onderaan elke tak toe te passen waarin die !!{signed formula}
-voorkomt. Dan hoeven we er later niet naar terug.
+Op rij~$3$ hebben we de regel $\TRule{\False}{\lif}$ nog niet toegepast,
+dus dat doen we nu. Om tijd te winnen passen we hem op beide takken toe.
+Je weet nog dat we pas een vinkje naast !!a{signed formula} zetten als we
+de regel die erbij hoort op elke open tak hebben toegepast. Het is dus een
+goed idee om een regel meteen toe te passen onderaan elke tak waar de
+!!{signed formula} op staat waar de regel voor is. Dan hoeven we later,
+verder naar beneden in al die takken, niet meer naar die
+!!{signed formula} terug.
 \begin{oltableau}
   [\sFmla{\False}{(\lnot \formula{A} \lor \formula{B}) \lif
       (\formula{A} \lif \formula{B})}, just=\TAss, checked
@@ -137,8 +139,8 @@ voorkomt. Dan hoeven we er later niet naar terug.
   ]
 \end{oltableau}
 De rechtertak is nu gesloten. Op de linkertak kunnen we de regel
-$\TRule{\True}{\lnot}$ nog op rij~$4$ toepassen. Daardoor krijgen we
-$\sFmla{\False}{!A}$ en gaat ook de linkertak dicht:
+$\TRule{\True}{\lnot}$ nog toepassen op rij~$4$. Dat levert
+$\sFmla{\False}{!A}$ op, en daarmee gaat ook de linkertak dicht:
 \begin{oltableau}
   [\sFmla{\False}{(\lnot \formula{A} \lor \formula{B}) \lif
       (\formula{A} \lif \formula{B})}, just=\TAss, checked
@@ -167,13 +169,13 @@ $\sFmla{\False}{!A}$ en gaat ook de linkertak dicht:
 \end{ex}
 
 \begin{ex}
-We kunnen met zoveel !!{signed formula}s als aannamen beginnen als we
-willen. Soms moeten we bovendien meer dan één regel gebruiken die het
-!!{tableau} laat vertakken. Een !!{tableau} kan daarom zoveel takken
-krijgen als nodig. Neem bijvoorbeeld !!a{tableau} voor
-$\{\sFmla{\True}{!A \lor (!B \land !C)}, \sFmla{\False}{(!A \lor !B) \land (!A
-  \lor !C)}\}$. Eerst passen we $\TRule{\True}{\lor}$ op de eerste
-aanname toe:
+We kunnen !!{tableau}s geven met zoveel !!{signed formula}s als aannamen
+als we willen. Vaak is er ook meer dan één keer een regel nodig waardoor
+het !!{tableau} vertakt, en in het algemeen kan !!a{tableau} zoveel takken
+hebben als je wilt. Neem bijvoorbeeld !!a{tableau} voor
+$\{\sFmla{\True}{!A \lor (!B \land !C)}, \sFmla{\False}{(!A \lor !B) \land
+(!A \lor !C)}\}$. We beginnen met $\TRule{\True}{\lor}$ op de eerste
+aanname:
 \begin{oltableau}
   [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
     just=\TAss, checked
@@ -185,9 +187,8 @@ aanname toe:
     ]
   ]
 \end{oltableau}
-Nu kunnen we de regel $\TRule{\False}{\land}$ op rij~$2$ toepassen.
-We doen dat tegelijk op beide takken. Daarom kunnen we rij~$2$
-afvinken:
+Nu kunnen we de regel $\TRule{\False}{\land}$ toepassen op rij~$2$. Dat
+doen we op beide takken tegelijk, en dan kunnen we rij~$2$ dus afvinken:
 \begin{oltableau}
   [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
     just=\TAss, checked
@@ -209,8 +210,8 @@ afvinken:
     ]
   ]
 \end{oltableau}
-Nu passen we $\TRule{\False}{\lor}$ toe op alle takken waarin
-$!A \lor !B$ staat:
+Nu kunnen we $\TRule{\False}{\lor}$ toepassen op alle takken waar
+$!A \lor !B$ op staat:
 \begin{oltableau}
   [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
     just=\TAss, checked
@@ -242,8 +243,8 @@ $!A \lor !B$ staat:
     ]
   ]
 \end{oltableau}
-De tak helemaal links is nu gesloten. Nu passen we
-$\TRule{\False}{\lor}$ toe op $!A \lor !C$:
+De meest linkse tak is nu gesloten. Laten we $\TRule{\False}{\lor}$ dan op
+$!A \lor !C$ toepassen:
 \begin{oltableau}
   [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
     just=\TAss, checked
@@ -290,13 +291,13 @@ $\TRule{\False}{\lor}$ toe op $!A \lor !C$:
     ]
   ]
 \end{oltableau}
-Bij de tweede toepassing van $\TRule{\False}{\lor}$ hebben we het
-resultaat voor de duidelijkheid iets lager gezet. Dat hoefde hier niet,
-want de regelverwijzingen rechts zouden hetzelfde zijn.
+Zoals je ziet hebben we wat $\TRule{\False}{\lor}$ de tweede keer oplevert
+voor de duidelijkheid lager gezet. Hier was dat niet nodig geweest, want
+wat er rechts bij staat, zou op beide plaatsen hetzelfde zijn.
 
-Er zijn nog twee open takken. Ook is
-$\sFmla{\True}{!B \land !C}$ op rij~$3$ nog niet afgevinkt. We passen
-er $\TRule{\True}{\land}$ op toe. Daarna is het !!{tableau} gesloten:
+Er zijn nog twee takken open, en $\sFmla{\True}{!B \land !C}$ op rij~$3$
+heeft nog geen vinkje. Als we daar $\TRule{\True}{\land}$ op toepassen,
+krijgen we een gesloten !!{tableau}:
 \begin{oltableau}
   [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
     just=\TAss, checked
@@ -356,10 +357,8 @@ er $\TRule{\True}{\land}$ op toe. Daarna is het !!{tableau} gesloten:
     ]
   ]
 \end{oltableau}
-
-Ter vergelijking staat hieronder een gesloten !!{tableau} voor dezelfde
-verzameling aannamen. Daarin passen we de regels in een andere volgorde
-toe:
+Om te vergelijken is hier een gesloten !!{tableau} voor dezelfde
+verzameling aannamen, maar met de regels in een andere volgorde:
 \begin{oltableau}
   [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
     just=\TAss, checked
@@ -413,7 +412,7 @@ toe:
 \end{ex}
 
 \begin{prob}
-Maak voor elk van de volgende gevallen een gesloten !!{tableau}:
+Geef een gesloten !!{tableau} voor elk van deze verzamelingen:
 \begin{enumerate}
 \item $\sFmla{\True}{!A \land (!B \land !C)}, \sFmla{\False}{(!A \land !B) \land !C}$.
 \item $\sFmla{\True}{!A \lor (!B \lor !C)}, \sFmla{\False}{(!A \lor !B) \lor !C}$.
@@ -423,7 +422,7 @@ Maak voor elk van de volgende gevallen een gesloten !!{tableau}:
 \end{prob}
 
 \begin{prob}
-Maak voor elk van de volgende gevallen een gesloten !!{tableau}:
+Geef een gesloten !!{tableau} voor elk van deze verzamelingen:
 \begin{enumerate}
 \item $\sFmla{\True}{(!A \lor !B) \lif !C}, \sFmla{\False}{!A \lif !C}$.
 \item $\sFmla{\True}{(!A \lif !C) \land (!B \lif !C)}, \sFmla{\False}{(!A \lor !B) \lif !C}$.
@@ -441,7 +440,7 @@ Maak voor elk van de volgende gevallen een gesloten !!{tableau}:
 \end{prob}
 
 \begin{prob}
-Maak voor elk van de volgende gevallen een gesloten !!{tableau}:
+Geef een gesloten !!{tableau} voor elk van deze verzamelingen:
 \begin{enumerate}
 \item $\sFmla{\True}{\lnot(!A \lif !B)}, \sFmla{\False}{!A}$.
 \item $\sFmla{\True}{\lnot(!A \land !B)}, \sFmla{\False}{\lnot !A \lor \lnot !B}$.

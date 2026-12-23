@@ -9,95 +9,92 @@
 \olfileid[nl-gewoon]{inc}{cpi}{int}
 \olsection{Berekenbaar opsombare en axiomatiseerbare theorieën}
 
-De onvolledigheidsstellingen hebben veel te maken met berekenbaarheid. Dat merk je al aan
-de bewijzen. Om de eerste en de tweede onvolledigheidsstelling te bewijzen in de versie die
-over bewijsbaarheid gaat, moesten we eerst flink wat theorie over berekenbare functies
-opzetten. We moesten primitief recursieve functies definiëren. We moesten laten zien dat we
-bewijsbaarheid daarmee in getallen kunnen omzetten. En we moesten laten zien dat $\Th{Q}$
-alle primitief recursieve functies en relaties representeert, vooral de
-bewijsrelatie~$\Prf[\Th{T}]$ van elke axiomatiseerbare theorie~$\Th{T}$. Twee van de aannamen
-van de onvolledigheidsstelling gaan eigenlijk over berekenbaarheid. We nemen aan dat $\Th{T}$
-axiomatiseerbaar is. Dat betekent dat $\Th{T}$ een \emph{beslisbare} verzameling axioma's
-heeft. En we nemen aan dat $\Th{T}$ een uitbreiding van $\Th{Q}$ is. Dat hadden we nodig om
+De onvolledigheidsstellingen en berekenbaarheid hebben veel met elkaar te maken. Dat merk je al aan
+hoeveel theorie over berekenbare functies we eerst nodig hadden om de eerste en de tweede
+onvolledigheidsstelling te bewijzen, in de versie die over bewijsbaarheid gaat. We definieerden primitief
+recursieve functies, lieten zien dat je bewijsbaarheid daarmee in getallen kunt coderen, en bewezen
+dat $\Th{Q}$ alle primitief recursieve functies en relaties representeert, vooral de
+bewijsrelatie~$\Prf[\Th{T}]$ van elke axiomatiseerbare theorie~$\Th{T}$. Ook twee aannamen
+van de onvolledigheidsstelling gaan eigenlijk over berekenbaarheid. Dat $\Th{T}$
+axiomatiseerbaar is, betekent namelijk dat $\Th{T}$ een \emph{beslisbare} verzameling axioma's
+heeft. En dat $\Th{T}$ een uitbreiding van $\Th{Q}$ is, hadden we nodig om
 zeker te weten dat $\Th{T}$ alle primitief recursieve functies en relaties representeert.
 
-We kunnen de onvolledigheidsstellingen zelfs algemener maken met ideeën uit de theorie van
-berekenbaarheid. Daarvoor hoeft ons model van berekenen alleen met !!{formula}s en bewijzen
-te kunnen werken. We hebben bewijsbaarheid in getallen omgezet. Daaruit blijkt dat ook een
-model dat zelf alleen met getallen werkt, dit kan: met G\"odelgetallen. Bij andere modellen
-is er misschien minder werk nodig. Wij hebben laten zien dat $\Prf[\Th{T}]$ primitief
-recursief is, en daarvoor moesten we met veel moeite rijen, !!{formula}s en !!{derivation}s in
-getallen coderen. Dat kun je daar overslaan. Neem bijvoorbeeld een begrip turingmachine dat
-algemeen genoeg is. Dan mogen er op de band ook symbolen staan voor de logische tekens en
-kwantoren, !!{variable}s, !!{predicate}s, enzovoort. Zo kun je !!{formula}s en bewijzen
-rechtstreeks als rijen symbolen opschrijven. Een \emph{beetje} coderen blijft nodig: het
+We kunnen de onvolledigheidsstellingen zelfs algemener maken met ideeën uit de
+berekenbaarheidstheorie. Het enige wat we daarvoor vragen, is dat ons rekenmodel met !!{formula}s en bewijzen
+overweg kan. Zelfs een model dat zelf alleen met getallen werkt, kan dat, via G\"odelgetallen: dat hebben we
+gezien toen we bewijsbaarheid in getallen codeerden. Maar het was een heel gedoe om rijen, !!{formula}s en !!{derivation}s
+te coderen en zo te laten zien dat $\Prf[\Th{T}]$ primitief
+recursief is, en bij andere rekenmodellen kun je je dat misschien besparen. Neem bijvoorbeeld een begrip turingmachine dat
+algemeen genoeg is, waarbij op de band ook symbolen mogen staan voor de logische verbindingstekens en
+kwantoren, !!{variable}s, !!{predicate}s, enzovoort. Dan kun je !!{formula}s en bewijzen
+rechtstreeks als rijen symbolen opschrijven. Een \emph{beetje} coderen blijft wel nodig, want het
 alfabet van een turingmachine heeft maar eindig veel symbolen, en er zijn oneindig veel
-!!{variable}s, !!{constant}s, enzovoort. Je zou dan alles moeten nagaan wat nodig is om te
-laten zien dat er een turingmachine is die de bewijsrelatie beslist. Dat is eigenlijk veel
+!!{variable}s, !!{constant}s, enzovoort. En makkelijker wordt het er eigenlijk niet van. Tot in de details nagaan
+dat er een turingmachine is die de bewijsrelatie beslist, is veel
 ingewikkelder dan laten zien dat die relatie (als relatie tussen G\"odelgetallen) primitief
 recursief is.
 
-De aanname dat $\Th{T}$ axiomatiseerbaar is, kunnen we algemener maken. We nemen dan aan dat
-de verzameling stellingen van~$\Th{T}$ !!{computably enumerable} is. Heb je voor je model van
-berekenen G\"odelgetallen nodig, zoals bij de partieel recursieve functies, dan betekent dat:
+In plaats van aan te nemen dat $\Th{T}$ axiomatiseerbaar is, kunnen we ook iets algemeners aannemen: dat
+de verzameling stellingen van~$\Th{T}$ !!{computably enumerable} is. Heb je voor je rekenmodel G\"odelgetallen nodig, zoals bij de partieel recursieve functies, dan komt dat erop neer dat
 \[
   \Gn{\Th{T}} = \Setabs{\Gn{!A}}{\Th{T} \Proves !A}
 \]
-is !!{c.e.} Dat volgt al als $\Th{T}$ axiomatiseerbaar is.
+!!{computably enumerable} is. Als $\Th{T}$ axiomatiseerbaar is, is dat vanzelf zo.
 
 \begin{prop}\ollabel{prop:ax-theory-ce} Stel dat $\Th{T}$ wordt geaxiomatiseerd door een
-beslisbare verzameling axioma's~$\Gamma$. Dan is $\Th{T}$ !!{c.e.}
+beslisbare verzameling axioma's~$\Gamma$. Dan is $\Th{T}$ !!{computably enumerable}.
 \end{prop}
 
 \begin{proof}
-  In gewone woorden: we kunnen met een berekening alle stellingen van~$\Th{T}$ opsommen. We
-  gaan daarvoor alle mogelijke bewijzen in de taal van~$\Th{T}$ langs, in welk bewijssysteem
-  we maar willen. Bij elk redelijk bewijssysteem kun je beslissen of een aantal symbolen en
-  !!{formula}s samen een correct bewijs vormt. Zo kun je bij natuurlijke deductie beslissen of
-  een afleidingsregel goed is gebruikt. We hebben aangenomen dat $\Gamma$ beslisbaar is.
-  Daarom kunnen we ook nagaan of een correcte !!{derivation} een !!{derivation}
-  \emph{uit}~$\Gamma$ is. Bij natuurlijke deductie kijken we dan bijvoorbeeld of elke aanname
-  die niet is opgeheven, een axioma uit~$\Gamma$ is. Is alles in orde, dan is de onderste
-  !!{formula} van de !!{derivation} een stelling van~$\Th{T}$. Die geven we als uitvoer.
+  Eerst informeel. We kunnen alle stellingen van~$\Th{T}$ op een berekenbare manier opsommen door
+  alle mogelijke bewijzen in de taal van~$\Th{T}$ langs te gaan, in welk afleidingssysteem
+  we maar willen. Bij elk redelijk afleidingssysteem kun je namelijk beslissen of een stel tekens en
+  !!{formula}s een correct bewijs vormt. Zo is het bij natuurlijke deductie te beslissen of
+  een regel ergens goed is toegepast. En omdat $\Gamma$ beslisbaar is,
+  kunnen we ook nagaan of een correcte !!{derivation} een !!{derivation}
+  \emph{uit}~$\Gamma$ is: bij natuurlijke deductie kijken we dan bijvoorbeeld of elke openstaande aanname
+  een axioma uit~$\Gamma$ is. Komt !!a{derivation} door al die controles heen, dan is de
+  eind!!{formula} een stelling van~$\Th{T}$, en die geven we als uitkomst.
 
-  Preciezer gaat het zo. Als $\Gn{\Gamma}$ primitief recursief is, dan is het bewijspredicaat
-  $\Prf[\Gamma]$ primitief recursief, volgens
+  Nu preciezer. Als $\Gn{\Gamma}$ primitief recursief is, dan is het bewijspredicaat
+  $\Prf[\Gamma]$ dat ook, volgens
   \tagrefs{prfAX/{inc:art:pax:prop:prf-prim-rec}, prfSC/{inc:art:plk:prop:prf-prim-rec},
-  prfND/{inc:art:pnd:prop:prf-prim-rec}}. Je kunt makkelijk nagaan dat hetzelfde bewijs ook dit
-  laat zien: als $\Gn{\Gamma}$ berekenbaar is, dan is $\Prf[\Gamma]$ berekenbaar. Laat $f(y) =
-  \umin{x}{\Prf[\Gamma](x,y)}$. Dan $f(y)\fdefined$ precies als $y$ het G\"odelgetal van een
-  stelling van~$\Th{T}$ is. Dus is $\Gn{\Th{T}}$ het domein van een partiële berekenbare
-  functie, en daarom !!{c.e.} volgens \olref[cmp][thy][eqc]{thm:ce-equiv}.
+  prfND/{inc:art:pnd:prop:prf-prim-rec}}. En je gaat makkelijk na dat hetzelfde bewijs laat zien
+  dat $\Prf[\Gamma]$ berekenbaar is als $\Gn{\Gamma}$ berekenbaar is. Laat $f(y) =
+  \umin{x}{\Prf[\Gamma](x,y)}$. Dan geldt natuurlijk $f(y)\fdefined$ precies als $y$ het G\"odelgetal van een
+  stelling van~$\Th{T}$ is. Dus is $\Gn{\Th{T}}$ het domein van een partieel berekenbare
+  functie, en daarom !!{computably enumerable} volgens \olref[cmp][thy][eqc]{thm:ce-equiv}.
 \end{proof}
 
 Misschien verrast het je dat ook het omgekeerde van \olref{prop:ax-theory-ce} waar is: elke
-!!{c.e.} theorie is axiomatiseerbaar. Dat bewijs je met de zogenoemde ``truc van Craig''.
+!!{computably enumerable}s theorie is axiomatiseerbaar. Dat bewijs je met wat de ``truc van Craig'' heet.
 
 \begin{prop}\ollabel{prop:ce-ax}
-Is\/ $\Th{T}$ een !!{c.e.} theorie, dan heeft $\Th{T}$ een beslisbare (zelfs primitief
+Als\/ $\Th{T}$ een !!{computably enumerable}s theorie is, dan heeft $\Th{T}$ een beslisbare (zelfs primitief
 recursieve) verzameling axioma's.
 \end{prop}
 
 \begin{proof}
-  $\Th{T}$ is !!{c.e.}, dus is er een berekenbare opsomming~$f$ van $\Th{T}$. We mogen aannemen
+  Omdat $\Th{T}$ !!{computably enumerable} is, is er een berekenbare opsomming~$f$ van $\Th{T}$. We mogen aannemen
   dat die opsomming primitief recursief is, volgens \olref[cmp][thy][eqc]{thm:ce-equiv},
   geval~\olref[cmp][thy][eqc]{case:ran-prim}. We nummeren de opsomming vanaf~$0$, en noemen het
-  element met nummer~$n$ $!A_n$. Bekijk nu de verzameling
+  element met nummer~$n$ $!A_n$. Neem nu de verzameling
   \[
   \Gamma = \{!A_0, !A_1 \land !A_1, !A_2 \land (!A_2 \land !A_2), \dots\}
   \]
-  Het is duidelijk dat $\Gamma$ een verzameling axioma's voor~$\Th{T}$ is. Elke stelling
-  van~$\Th{T}$ is namelijk een $!A_n$ uit de opsomming. En die volgt uit $!A_n \land \dots \land
-  !A_n$ (met $n+1$ keer $!A_n$), het $(n+1)$-ste element van $\Gamma$. $\Gamma$ is ook
-  beslisbaar. Wil je weten of $!A \in \Gamma$, kijk dan of $!A$ de vorm $!B \land (!B \land
-  (\dots \land !B)\dots)$ heeft. Zo ja, tel dan hoe vaak $!B$ erin staat. Laat $n+1$ dat aantal
-  zijn. Bestaat $!A$ niet uit een paar gelijke delen met $\land$ ertussen, neem dan $n=0$ en $!B
+  Je ziet wel dat $\Gamma$ een verzameling axioma's voor~$\Th{T}$ is. Want elke stelling
+  van~$\Th{T}$ staat als een of andere $!A_n$ in de opsomming, en volgt dan uit $!A_n \land \dots \land
+  !A_n$ (met $n+1$ keer $!A_n$), het $(n+1)$-ste element van $\Gamma$. En $\Gamma$ is ook
+  beslisbaar: of $!A \in \Gamma$, lees je af aan hoe vaak dezelfde zin erin wordt herhaald. Heeft $!A$ de vorm $!B \land (!B \land
+  (\dots \land !B)\dots)$, laat $n+1$ dan het aantal keren zijn dat $!B$ erin staat.
+  En bestaat $!A$ niet uit gelijke delen met $\land$ ertussen, neem dan $n=0$ en $!B
   \ident !A$. Dan geldt $!A \in \Gamma$ precies als $!B \ident !A_{n}$ (voor een van de
   manieren om $!A$ zo te lezen).
 
-  Preciezer gaat het zo. Laat $f(n) = \Gn{!A_n}$ een primitief recursieve opsomming van~$\Th{T}$
-  zijn. Ga na dat de functies~$i$ en $b$ met $i(\Gn{!A}) = n$ en $b(\Gn{!A}) = \Gn{!B}$ primitief
-  recursief zijn. Dan geldt $!A \in \Gamma$ precies als $b(\Gn{!A}) = f(i(\Gn{!A}))$. Dat laatste
+  Nu preciezer. Laat $f(n) = \Gn{!A_n}$ een primitief recursieve opsomming van~$\Th{T}$
+  zijn. Je kunt nagaan dat de functies~$i$ en $b$ met $i(\Gn{!A}) = n$ en $b(\Gn{!A}) = \Gn{!B}$ primitief
+  recursief zijn. Dan geldt $!A \in \Gamma$ precies als $b(\Gn{!A}) = f(i(\Gn{!A}))$, en dat laatste
   definieert een primitief recursief predicaat.
 \end{proof}
 

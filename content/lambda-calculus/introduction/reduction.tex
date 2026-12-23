@@ -9,68 +9,57 @@
 \olfileid[nl-gewoon]{lam}{int}{red}
 \olsection{Lambda-termen stap voor stap herschrijven}
 
-Wat kun je met lambda-termen doen? Ze vereenvoudigen. Als $M$ en $N$ lambda-termen zijn en $x$ een variabele is, gebruiken we $\Subst{M}{N}{x}$ voor een nieuwe term. Je krijgt die
-term door $N$ op de plaats van ieder vrij voorkomen van~$x$ in~$M$ te
-zetten. Vooraf geef je zo nodig de betrokken gebonden variabelen van
-$M$ een andere naam. Zo voorkom je dat een vrije variabele van~$N$ door
-de vervanging ineens gebonden raakt. Bijvoorbeeld:
+Wat kun je met lambda-termen doen? Ze vereenvoudigen. Neem lambda-termen $M$ en $N$ en een variabele $x$. Met
+$\Subst{M}{N}{x}$ bedoelen we wat eruit komt als je in~$M$ overal $N$ invult voor~$x$. Zouden gebonden variabelen
+van~$M$ daarbij de vrije variabelen van~$N$ in de weg zitten, dan geef je die eerst een andere naam. Bijvoorbeeld:
 \[
 \Subst{(\lambd[w][xxw])}{yyz}{x} = \lambd[w][(yyz)(yyz)w].
 \]
 
 \begin{digress}
-Voor dezelfde vervanging kom je ook $[N/x]M$, $[x/N]M$ en $M[x/N]$
-tegen. Pas op!
+Voor hetzelfde kom je ook $[N/x]M$, $[x/N]M$ en zelfs $M[x/N]$ tegen. Pas op!
 \end{digress}
 
-Intuïtief betekenen $(\lambd[x][M])N$ en $\Subst{M}{N}{x}$ hetzelfde.
-Het vervangen van de eerste term door de tweede heet een
-\emph{$\beta$-contractie}. De eerste term, $(\lambd[x][M])N$, heet een
-\emph{redex}: een term waarop deze regel kan worden toegepast. De
-tweede term, $\Subst{M}{N}{x}$, heet het \emph{contractum}: de term die
-je na die stap krijgt. Als ergens in $P$ zo'n redex staat en je~$P'$ krijgt door $\beta$-contractie van die redex, dan zeggen we dat $P$
-\emph{in één stap $\beta$-reduceert tot $P'$}, en schrijven we
-$P \redone P'$. Kom je van $P$ bij~$P'$ met een aantal van zulke stappen (misschien nul), dan \emph{$\beta$-reduceert} $P$ tot~$P'$; in
-symbolen: $P \red P'$. Kun je op een term geen volgende
-$\beta$-reductiestap uitvoeren, dan heet die term
-\emph{$\beta$-irreducibel} of \emph{$\beta$-normaal}. Als de context
-duidelijk is, laten we “$\beta$” weg en zeggen we kortweg “reduceert”,
-enzovoort.
+Intuïtief betekenen $(\lambd[x][M])N$ en $\Subst{M}{N}{x}$ hetzelfde, en de eerste term door de tweede vervangen
+heet \emph{$\beta$-contractie}. De term $(\lambd[x][M])N$ noemen we een \emph{redex}, en $\Subst{M}{N}{x}$ het
+\emph{contractum} ervan. Zo'n redex mag ook midden in een grotere term staan: kun je van $P$ een term~$P'$ maken door
+$\beta$-contractie op een deel van~$P$, dan zeggen we dat $P$ \emph{in één stap $\beta$-reduceert tot $P'$}, en
+schrijven we $P \redone P'$. En kom je met een aantal van die stappen (nul mag ook) van $P$ bij~$P'$, dan
+\emph{$\beta$-reduceert} $P$ tot~$P'$, in tekens $P \red P'$. Valt er aan een term niets meer te $\beta$-reduceren,
+dan heet die \emph{$\beta$-irreducibel} of \emph{$\beta$-normaal}. Is duidelijk wat we bedoelen, dan zeggen we gewoon
+``reduceert'' in plaats van ``$\beta$-reduceert'', enzovoort.
 
-Nu een paar voorbeelden.
+Een paar voorbeelden.
 \begin{enumerate}
-\item Hier geldt
+\item Er geldt
 \begin{align*}
 (\lambd[x][xxy]) \lambd[z][z] & \redone (\lambd[z][z])(\lambd[z][z]) y \\
 & \redone (\lambd[z][z]) y \\
 & \redone y.
 \end{align*}
-\item Een term “vereenvoudigen” kan hem juist ingewikkelder maken:
+\item Als je een term ``vereenvoudigt'', kan die ook ingewikkelder worden:
 \begin{align*}
 (\lambd[x][xxy])(\lambd[x][xxy]) & \redone (\lambd[x][xxy])(\lambd[x][xxy])y \\
 & \redone (\lambd[x][xxy])(\lambd[x][xxy])yy \\
 & \redone \dots
 \end{align*}
-\item Een reductiestap kan ook precies dezelfde term teruggeven:
+\item Het kan ook dat er niets aan de term verandert:
 \[
 (\lambd[x][xx])(\lambd[x][xx]) \redone (\lambd[x][xx])(\lambd[x][xx]).
 \]
-\item Soms kun je dezelfde term op meer dan één manier reduceren.
-  Bijvoorbeeld:
+\item En sommige termen kun je op meer dan één manier reduceren. Zo is
 \[
 (\lambd[x][(\lambd[y][yx]) z]) v \redone (\lambd[y][yv]) z
 \]
-Hier trekken we de buitenste applicatie samen. Maar we kunnen ook
-schrijven:
+als je de buitenste applicatie samentrekt, en
 \[
 (\lambd[x][(\lambd[y][yx]) z]) v \redone (\lambd[x][zx]) v
 \]
-Dan trekken we de binnenste applicatie samen. In dit geval kun je beide
-uitkomsten verder reduceren tot dezelfde term, $zv$.
+als je de binnenste samentrekt. Maar je ziet dat je in dit geval beide termen verder kunt reduceren tot
+dezelfde term, $zv$.
 \end{enumerate}
 
-Dat beide routes in het laatste voorbeeld uiteindelijk bij diezelfde
-term uitkomen, is geen toeval. Ze laten een diepe en belangrijke eigenschap
-van de lambda-calculus zien: de “Church--Rosser-eigenschap”.
+Dat ze in het laatste voorbeeld op hetzelfde uitkomen, is geen toeval. Je ziet er een diepe en belangrijke eigenschap
+van de lambda-calculus aan het werk, de ``Church--Rosser-eigenschap''.
 
 \end{document}

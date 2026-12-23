@@ -8,83 +8,64 @@
 \begin{document}
 
 \olfileid[nl-gewoon]{sfr}{arith}{int}
-\olsection{Van $\Nat$ naar $\Int$: gehele getallen bouwen}
-We beginnen met twee eenvoudige feiten:
+\olsection{Van $\Nat$ naar $\Int$}
+
+Alles begint met twee simpele inzichten:
 	\begin{enumerate}
 		\item Elk geheel getal kun je schrijven als $n - m$, met $n, m \in\Nat$.
-		\item Dezelfde informatie uit $n - m$ kun je ook vastleggen met het geordende paar $\tuple{n, m}$.
+		\item De informatie in zo'n uitdrukking $n - m$ kun je net zo goed kwijt in een geordend paar $\tuple{n, m}$.
 	\end{enumerate}
-We weten al dat de geordende paren van natuurlijke getallen de !!{element}s
-van $\Nat^2$ zijn. We nemen ook aan dat we $\Nat$ al begrijpen. Dus hier is een na\"{i}ef idee, op grond van die twee feiten: \emph{laten we gehele getallen behandelen als geordende paren van natuurlijke getallen}.
-Maar dat idee is te na\"{i}ef. We willen natuurlijk dat $0- 2 = 4 -
-6$. Toch is $\tuple{0, 2 }\neq \tuple{4, 6}$: het zijn verschillende
-paren. We kunnen dus niet zomaar zeggen dat $\Nat^2$ de verzameling
-gehele getallen is.
-Als we dit probleem algemener bekijken, zien we welke regel we nodig hebben:
+We weten al dat de geordende paren van natuurlijke getallen de !!{element}s van $\Nat^2$ zijn. En we nemen aan dat we $\Nat$ begrijpen. Met die twee inzichten op zak ligt een na\"{i}ef idee voor de hand: \emph{laten we gehele getallen behandelen als geordende paren van natuurlijke getallen}.
+
+Maar dat is dus te na\"{i}ef. We willen natuurlijk dat $0- 2 = 4 - 6$. Maar $\tuple{0, 2 }\neq \tuple{4, 6}$, dat zie je zo. We kunnen dus niet zomaar zeggen dat $\Nat^2$ de verzameling van de gehele getallen is.
+
+Wat willen we dan wel? In het algemeen willen we dit:
 	$$a - b = c - d \text{ precies als }a + d = c + b$$
-(Dat dit de \emph{bedoeling} is, zie je door aan beide kanten $b$ en $d$ op
-te tellen.) En de makkelijkste manier om daarvoor te zorgen, is gewoon een equivalentierelatie tussen geordende paren af te spreken, $\Intequiv$, en wel zo:
+(Dat het de \emph{bedoeling} is dat gehele getallen zich zo gedragen, zal duidelijk zijn: tel maar aan beide kanten $b$ en $d$ op.) En de makkelijkste manier om daarvoor te zorgen, is gewoon een equivalentierelatie tussen geordende paren te definiëren, $\Intequiv$, en wel zo:
 $$\tuple{ a, b } \Intequiv \tuple{c, d}\text{ precies als }a + d = c + b$$
-Nu moeten we laten zien dat dit echt een equivalentierelatie is.
+Dat moet dan wel echt een equivalentierelatie zijn.
 \begin{prop} $\Intequiv$ is een equivalentierelatie.
 \end{prop}
 	\begin{proof}
-	We moeten drie dingen over $\Intequiv$ laten zien: de relatie is
-	reflexief, symmetrisch en transitief.
-	\emph{Reflexiviteit: een paar hoort bij zichzelf.} Je ziet meteen dat
-	$\tuple{a, b} \Intequiv \tuple{a, b}$, want $a + b = b + a$.
-	\emph{Symmetrie: de relatie werkt ook andersom.} Stel dat $\tuple{a,
-	b} \Intequiv \tuple{c, d}$. Dan is $a + d = c + b$. Dus is $c + b =
-	a + d$, en daarmee $\tuple{c, d} \Intequiv \tuple{a, b}$.
-	\emph{Transitiviteit: twee stappen kun je aan elkaar koppelen.} Stel
-	dat $\tuple{a, b} \Intequiv \tuple{c, d}\Intequiv \tuple{m, n}$.
-	Dan is $a + d = c + b$ en $c + n = m + d$. Daarom is $a + d + c +
-	n = c + b + m + d$, en dus $a + n = m + b$. Hieruit volgt
-	$\tuple{a, b } \Intequiv \tuple{m, n}$.
+	We moeten laten zien dat $\Intequiv$ reflexief, symmetrisch en transitief is.
+	
+	\emph{Reflexief:} Natuurlijk is $\tuple{a, b} \Intequiv \tuple{a, b}$, want $a + b = b + a$.
+	
+	\emph{Symmetrisch:} Stel dat $\tuple{a, b} \Intequiv \tuple{c, d}$, dus $a + d = c + b$. Dan is $c + b = a + d$, dus $\tuple{c, d} \Intequiv \tuple{a, b}$.
+	
+	\emph{Transitief:} Stel dat $\tuple{a, b} \Intequiv \tuple{c, d}\Intequiv \tuple{m, n}$. Dan is $a + d = c + b$ en $c + n = m + d$. Dus $a + d + c + n = c + b + m + d$, en dus $a + n = m + b$. En daarmee is $\tuple{a, b } \Intequiv \tuple{m, n}$.
 \end{proof}
-Nu delen we de paren met deze relatie in groepen in. Zo'n groep heet
-een equivalentieklasse:
+
+Met deze equivalentierelatie kunnen we nu equivalentieklassen nemen:
+
 \begin{defn}
-		De gehele getallen zijn de equivalentieklassen van geordende paren
-		van natuurlijke getallen onder $\Intequiv$. Dus $\Int =
-		\equivclass{\Nat^2}{\Intequiv}$.
+		De gehele getallen zijn de equivalentieklassen, onder $\Intequiv$, van geordende paren van natuurlijke getallen. Dus $\Int = \equivclass{\Nat^2}{\Intequiv}$.
 \end{defn}
-Je kunt heel verschillend \emph{filosofisch} denken over deze
-definitie, waarin we eenvoudig afspreken wat gehele getallen zijn.
-Maar voordat we daarop ingaan, is het goed om nog even door te gaan met de techniek.
-Nu we weten wat de gehele getallen zijn, moeten we nog vastleggen hoe
-optellen, vermenigvuldigen en vergelijken daarop werken. We schrijven
-$\equivrep{m, n}{\Intequiv}$ voor de equivalentieklasse onder $\Intequiv$ waarin
-$\tuple{m, n}$ een !!{element} is.\footnote{Met de notatie uit
-\olref[sfr][rel][eqv]{def:equivalenceclass} zouden we hiervoor
-$\equivrep{\tuple{m,n}}{\Intequiv}$ schrijven. Dat leest alleen wat
-lastiger.} Dit betekent:
+
+Dat spreken we dus gewoon zo af. \emph{Filosofisch} kun je daar heel
+verschillend op reageren. Maar voordat we naar die reacties kijken, is het de
+moeite waard om nog even door te gaan met de techniek.
+
+We weten nu wat de gehele getallen zijn, maar we kunnen er nog niets mee.
+Daarvoor moeten we er eerst de basisfuncties en -relaties op definiëren. We schrijven $\equivrep{m, n}{\Intequiv}$ voor de equivalentieklasse onder $\Intequiv$ die $\tuple{m, n}$ als !!{element} heeft.\footnote{Let op: met de notatie uit \olref[sfr][rel][eqv]{def:equivalenceclass} hadden we hiervoor $\equivrep{\tuple{m,n}}{\Intequiv}$ geschreven. Maar dat leest gewoon wat lastiger.} Dat wil zeggen:
 	$$\equivrep{m, n}{\Intequiv} = \Setabs{\tuple{a, b} \in \Nat^2}{\tuple{a, b}\Intequiv \tuple{m, n}}$$
-Nu leggen we optellen, vermenigvuldigen en vergelijken vast:
+En hier zijn dan de definities:
 	\begin{align*}
 		\equivrep{a, b}{\Intequiv} + \equivrep{c, d}{\Intequiv} &= \equivrep{a + c, b + d}{\Intequiv}\\
 		\equivrep{a, b}{\Intequiv} \times \equivrep{c, d}{\Intequiv} &= \equivrep{a c + b  d, a  d + b c}{\Intequiv}\\
 		\equivrep{a, b}{\Intequiv} \leq \equivrep{c, d}{\Intequiv} &\text{ precies als }a + d \leq b + c
 	\end{align*}	
-(Om de axioma's, de basisregels hierboven, gemakkelijker te lezen,
-schrijf ik zoals gebruikelijk `$ab$' voor `$(a \times b)$'.) We moeten
-nog controleren of deze definities echt doen wat ze \emph{moeten} doen.
-Helemaal uitschrijven en narekenen kost nogal wat werk. Daarom staan de
-details in \olref[check]{sec}. Maar waar het op neerkomt: alles werkt!
-Er blijft nog één punt over. We hebben de gehele getallen gebouwd met
-natuurlijke getallen. Maar dat betekent dat de natuurlijke getallen \emph{zelf geen gehele getallen zijn}. In \olref[ref]{sec} komen we terug op wat dat
-filosofisch betekent. Maar puur technisch hebben we wel een manier nodig om natuurlijke getallen \emph{als} gehele getallen te behandelen. Het idee is heel makkelijk: voor elke $n \in \Nat$ spreken we gewoon af dat $n_\Int
-= \equivrep{n, 0}{\Intequiv}$. Nu moeten we nagaan of deze
-afspraak goed werkt. Voor alle $m, n \in \Nat$ moet gelden:
+(Zoals gebruikelijk schrijf ik ``$ab$'' voor ``$(a \times b)$'', gewoon om de axioma's leesbaarder te houden.) Nu moeten we wel nagaan of die definities zich gedragen zoals het \emph{hoort}. Uitschrijven wat dat betekent, en het dan allemaal controleren, is nogal een klus. De details staan daarom in \olref[check]{sec}. Maar waar het op neerkomt: alles werkt!
+
+Dan nog één ding. We hebben de gehele getallen gebouwd met natuurlijke getallen. Maar dat betekent dat de natuurlijke getallen \emph{zelf geen gehele getallen zijn}. Wat dat filosofisch te betekenen heeft, komt in \olref[ref]{sec} aan bod. Maar puur technisch hebben we wel een manier nodig om natuurlijke getallen \emph{als} gehele getallen te behandelen. Het idee is heel makkelijk: voor elke $n \in \Nat$ spreken we gewoon af dat $n_\Int = \equivrep{n, 0}{\Intequiv}$. We moeten dan nagaan dat deze definitie zich netjes gedraagt, dus dat voor alle $m, n \in \Nat$ geldt:
 \begin{align*}
 	(m + n)_\Int &= m_\Int + n_\Int\\
 	(m \times n)_\Int &= m_\Int \times n_\Int\\
 	m \leq n &\liff m_\Int \leq n_\Int
 \end{align*}
-Die controles zijn niet moeilijk. Voor de tweede regel gebruiken we
-gewoon de rekenregels voor natuurlijke getallen:
+Maar daar is allemaal weinig aan. Neem de tweede. Hoe natuurlijke getallen zich gedragen, dat weten we, dus kunnen we gewoon zo redeneren:
 %\begin{proof}
-%	Met de rekenregels voor natuurlijke getallen is meteen duidelijk:
+%	Helping myself to the behaviour of the natural numbers, evidently:
 	\begin{align*}
 %		(m + n)_\Int  = \equivrep{m + n, 0}{\Intequiv} = \equivrep{m + n, 0 + 0}{\Intequiv} = \equivrep{m, 0}{\Intequiv} + \equivrep{n, 0}{\Intequiv} = m_\Int + n_\Int\\
 		(m \times n)_\Int  &= \equivrep{m \times n, 0}{\Intequiv} \\
@@ -93,9 +74,9 @@ gewoon de rekenregels voor natuurlijke getallen:
 		&= m_\Int \times n_\Int
 	\end{align*}
 %\end{proof}
-De andere twee regels mag je zelf controleren.
+Dat de andere twee ook kloppen, mag je zelf nagaan, als oefening.
 \begin{prob}
-	Laat zien dat $(m + n)_\Int = m_\Int + n_\Int$ en $m \leq n \liff
-	m_\Int \leq n_\Int$ voor alle $m, n \in \Nat$.
+	Laat zien dat $(m + n)_\Int = m_\Int + n_\Int$ en $m \leq n \liff m_\Int \leq n_\Int$, voor alle $m, n \in \Nat$.
 \end{prob}
+
 \end{document}

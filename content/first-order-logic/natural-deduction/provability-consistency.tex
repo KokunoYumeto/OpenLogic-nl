@@ -12,19 +12,19 @@
       
 \olsection{\usetoken{S}{derivability} en consistentie}
 
-We bewijzen nu enkele eigenschappen van de relatie
-‘is afleidbaar uit’. Elke eigenschap is op zichzelf interessant. Ze
-zijn ook allemaal nodig voor het bewijs van de volledigheidsstelling.
+We gaan nu een aantal eigenschappen van de !!{derivability} bewijzen. Ze
+zijn op zichzelf al interessant, maar elk ervan speelt ook een rol in het
+bewijs van de volledigheidsstelling.
 
 \begin{prop}\ollabel{prop:provability-contr}
-  Als $\Gamma \Proves !A$ en $\Gamma \cup \{!A\}$ inconsistent is,
-  dan is $\Gamma$ inconsistent.
+  Als $\Gamma \Proves !A$ en $\Gamma \cup \{!A\}$ inconsistent is, dan is
+  $\Gamma$ inconsistent.
 \end{prop}
 
 \begin{proof}
-Noem de !!{derivation} van~$!A$ uit~$\Gamma$~$\delta_1$. Noem de
-!!{derivation} van~$\lfalse$ uit $\Gamma \cup \{!A\}$~$\delta_2$.
-Dan kunnen we dit !!{derive}:
+Laat $\delta_1$ de !!{derivation} van~$!A$ uit~$\Gamma$ zijn, en
+$\delta_2$ de !!{derivation} van~$\lfalse$ uit $\Gamma \cup \{!A\}$. Dan
+kunnen we dit afleiden:
 \begin{prooftree}
 \AxiomC{$\Gamma, \Discharge{!A}{1}$}
 \RightLabel{$\delta_2$}
@@ -37,20 +37,21 @@ Dan kunnen we dit !!{derive}:
 \RightLabel{\Elim{\lnot}}
 \BinaryInfC{$\lfalse$}
 \end{prooftree}
-In de nieuwe !!{derivation} is de aanname~$!A$ !!{discharged}. Daarom
-is het !!a{derivation} uit~$\Gamma$.
+In de nieuwe !!{derivation} is de aanname~$!A$ !!{discharged}, dus het is
+!!a{derivation} uit~$\Gamma$.
 \end{proof}
 
 \begin{prop}
 \ollabel{prop:prov-incons}
-$\Gamma \Proves !A$ precies als $\Gamma \cup \{\lnot !A\}$
-inconsistent is.
+$\Gamma \Proves !A$ precies als $\Gamma \cup \{\lnot !A\}$ inconsistent
+is.
 \end{prop}
 
 \begin{proof}
-Stel eerst dat $\Gamma \Proves !A$. Er is dan !!a{derivation}~$\delta_0$ van~$!A$ waarvan de !!{undischarged} aannamen in
-~$\Gamma$ staan. Zo krijgen we !!a{derivation} van $\lfalse$ uit
-$\Gamma \cup \{\lnot !A\}$:
+Eerst van links naar rechts. Stel dat $\Gamma \Proves !A$, dat wil zeggen: er is
+!!a{derivation}~$\delta_0$ van~$!A$ uit !!{undischarged}
+aannamen~$\Gamma$. Zo krijgen we daaruit !!a{derivation} van $\lfalse$ uit $\Gamma \cup
+\{\lnot !A\}$:
 \begin{prooftree}
   \AxiomC{$\lnot !A$}
   \AxiomC{$\Gamma$}
@@ -60,11 +61,10 @@ $\Gamma \cup \{\lnot !A\}$:
   \BinaryInfC{$\lfalse$}
 \end{prooftree}
 
-Neem nu aan dat $\Gamma \cup \{\lnot !A\}$ inconsistent is. Laat
-$\delta_1$ de bijbehorende !!{derivation} van~$\lfalse$ zijn, met
-!!{undischarged} aannamen in~$\Gamma \cup \{\lnot !A\}$. Zo krijgen
-we !!a{derivation} van~$!A$ uit alleen~$\Gamma$ door~$\FalseCl$ te
-gebruiken:
+En dan van rechts naar links. Neem aan dat $\Gamma \cup \{\lnot !A\}$ inconsistent is, en laat
+$\delta_1$ de !!{derivation} van~$\lfalse$ zijn die daarbij hoort, uit
+!!{undischarged} aannamen in~$\Gamma \cup \{\lnot !A\}$. Met~$\FalseCl$
+krijgen we daaruit !!a{derivation} van~$!A$ uit alleen~$\Gamma$:
 \begin{prooftree}
   \AxiomC{$\Gamma, \Discharge{\lnot !A}{1}$}
   \RightLabel{$\delta_1$}
@@ -76,8 +76,8 @@ gebruiken:
 \end{proof}
 
 \begin{prob}
-Bewijs dat $\Gamma \Proves \lnot !A$ precies als
-$\Gamma \cup \{!A\}$ inconsistent is.
+Bewijs: $\Gamma \Proves \lnot !A$ precies als $\Gamma \cup \{!A\}$
+inconsistent is.
 \end{prob}
 
 \begin{prop}\ollabel{prop:explicit-inc}
@@ -87,7 +87,7 @@ $\Gamma \cup \{!A\}$ inconsistent is.
 
 \begin{proof}
   Stel dat $\Gamma \Proves !A$ en $\lnot !A \in \Gamma$. Dan is er
-  !!a{derivation}~$\delta$ van~$!A$ uit~$\Gamma$. Kijk naar deze
+  !!a{derivation}~$\delta$ van~$!A$ uit~$\Gamma$. Kijk nu naar deze
   eenvoudige toepassing van de regel $\Elim{\lnot}$:
   \begin{prooftree}
     \AxiomC{$\lnot !A$}
@@ -97,8 +97,8 @@ $\Gamma \cup \{!A\}$ inconsistent is.
     \RightLabel{\Elim{\lnot}}
     \BinaryInfC{$\lfalse$}
   \end{prooftree}
-  Omdat $\lnot !A \in \Gamma$, staan alle !!{undischarged} aannamen
-  in~$\Gamma$. Dit laat zien dat $\Gamma \Proves \lfalse$.
+  Omdat $\lnot !A \in \Gamma$, zitten alle !!{undischarged} aannamen
+  in~$\Gamma$. Dit laat dus zien dat $\Gamma \Proves \lfalse$.
 \end{proof}
 
 \begin{prop}\ollabel{prop:provability-exhaustive}
@@ -107,9 +107,9 @@ $\Gamma \cup \{!A\}$ inconsistent is.
 \end{prop}
 
 \begin{proof}
-Er is !!a{derivation} $\delta_1$ van~$\lfalse$ uit $\Gamma \cup \{ !A \}$
-en !!a{derivation} $\delta_2$ van~$\lfalse$ uit
-$\Gamma \cup \{ \lnot !A \}$. Daarmee kunnen we dit !!{derive}:
+Er zijn !!{derivation}s $\delta_1$ van~$\lfalse$ uit $\Gamma \cup \{ !A
+\}$ en $\delta_2$ van $\lfalse$ uit $\Gamma \cup \{ \lnot !A \}$. Daarmee
+kunnen we dit afleiden:
 \begin{prooftree}
 \AxiomC{$\Gamma, \Discharge{\lnot !A}{2}$}
 \RightLabel{$\delta_2$}
@@ -124,8 +124,9 @@ $\Gamma \cup \{ \lnot !A \}$. Daarmee kunnen we dit !!{derive}:
 \RightLabel{\Elim{\lnot}}
 \BinaryInfC{$\lfalse$}
 \end{prooftree}
-De aannamen $!A$ en $\lnot !A$ zijn !!{discharged}. Dit is dus
-!!a{derivation} van~$\lfalse$ uit alleen~$\Gamma$. Daarom is
-$\Gamma$ inconsistent.
+De aannamen $!A$ en $\lnot !A$ zijn !!{discharged}, dus dit is
+!!a{derivation} van~$\lfalse$ uit alleen~$\Gamma$. Dus is $\Gamma$
+inconsistent.
 \end{proof}
+
 \end{document}

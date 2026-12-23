@@ -12,159 +12,157 @@
 
 \olsection{De route door het bewijs}
 
-Het bewijs van de volledigheidsstelling heeft nogal wat stappen. Bij
-een eerste lezing raak je daardoor gemakkelijk de draad kwijt. Daarom
-zetten we eerst de hele route op een rij. We beginnen door anders naar
-de vraag te kijken. De formulering ``als $\Gamma \Entails !A$, dan
-$\Gamma \Proves !A$'' geeft nog weinig houvast. Om
-$\Gamma \Proves !A$ te bewijzen, moeten we !!a{derivation} vinden. De
-aanname $\Gamma \Entails !A$ vertelt niet meteen hoe we die afleiding
-moeten bouwen. Bij sommige bewijssystemen kan dat rechtstreeks, maar
-hier nemen we een andere route. Volledigheid zegt namelijk ook: ``als
-$\Gamma$ consistent is, dan is zij vervulbaar.'' Nu kunnen we de
-informatie in~$\Gamma$ als bouwmateriaal gebruiken. Samen met de
-aanname dat zij consistent is, proberen we
-\iftag{FOL}{!!a{structure}}{!!a{valuation}} te bouwen die elke
-\iftag{FOL}{!!{sentence}}{!!{formula}} in~$\Gamma$ waar maakt. We weten
-welk soort \iftag{FOL}{!!{structure}}{!!{valuation}} we nodig hebben:
-precies een die doet wat $\Gamma$ beschrijft!{}
+Het bewijs van de volledigheidsstelling heeft nogal wat stappen, en bij een
+eerste lezing raak je gemakkelijk de draad kwijt. Daarom zetten we eerst de
+hele route op een rij. We beginnen door anders naar de vraag te kijken. De formulering ``als $\Gamma \Entails !A$, dan
+$\Gamma \Proves !A$'' geeft nog weinig houvast. Om te laten zien dat
+$\Gamma \Proves !A$, moeten we !!a{derivation} vinden, en het ziet er niet
+naar uit dat de aanname $\Gamma \Entails !A$ ons daar ook maar iets bij
+helpt. Bij sommige afleidingssystemen kun je zo'n !!{derivation} rechtstreeks
+bouwen, maar hier nemen we een iets andere route. Volledigheid kun je
+namelijk ook zo formuleren: ``als $\Gamma$ consistent is, dan is $\Gamma$
+vervulbaar.'' Misschien kunnen we de informatie in~$\Gamma$ dan als
+bouwmateriaal gebruiken: we nemen aan dat $\Gamma$ consistent is, en
+proberen \iftag{FOL}{!!a{structure}}{!!a{valuation}} te bouwen die elke
+\iftag{FOL}{!!{sentence}}{!!{formula}} in~$\Gamma$ vervult. We weten
+tenslotte wat voor \iftag{FOL}{!!{structure}}{!!{valuation}} we zoeken:
+een die precies past bij de beschrijving in~$\Gamma$!{}
 
-Bevat $\Gamma$ alleen \iftag{FOL}{atomaire
-  !!{sentence}s}{!!{propositional variable}s}? Dan kunnen we er
-gemakkelijk een model voor bouwen.\iftag{FOL}{ Stel dat alle atomaire
-  !!{sentence}s de vorm $\Atom{P}{a_1,\dots,a_n}$ hebben. De $a_i$ zijn
-  daarbij !!{constant}s.}{} We hoeven alleen het volgende te kiezen:
+Zitten er in $\Gamma$ alleen \iftag{FOL}{atomaire
+  !!{sentence}s}{!!{propositional variable}s}, dan is het makkelijk om er
+een model voor te bouwen.\iftag{FOL}{ Stel dat alle atomaire
+  !!{sentence}s de vorm $\Atom{P}{a_1,\dots,a_n}$ hebben, waarin de $a_i$
+  !!{constant}s zijn.}{} We hoeven dan alleen
 \iftag{FOL}{%
-  !!a{domain}~$\Domain{M}$ en een betekenis voor~$P$ waarvoor
-  $\Sat{M}{\Atom{P}{a_1,\ldots,a_n}}$. Daar is een eenvoudig recept
-  voor. Neem $\Domain{M} = \Nat$ en $\Assign{\Obj c_i}{M} = i$. Staat
-  $\Atom{P}{a_1,\ldots,a_n} \in \Gamma$, zet dan het tupel $\tuple{k_1,
-    \dots, k_n}$ in $\Assign{P}{M}$. Hier is $k_i$ de index van het
-  !!{constant}~$a_i$ (dus $a_i \ident \Obj c_{k_i}$).}{%
-  !!a{valuation}~$\pAssign{v}$ waarvoor $\pSat{v}{p}$ voor alle $p \in
-  \Gamma$. Definieer $\pAssign{v}(p) = \True$ precies als
+  !!a{domain}~$\Domain{M}$ te verzinnen, en een betekenis voor~$P$ waarbij
+  $\Sat{M}{\Atom{P}{a_1,\ldots,a_n}}$. Maar dat is niet zo moeilijk: neem
+  $\Domain{M} = \Nat$ en $\Assign{\Obj c_i}{M} = i$, en zet voor elke
+  $\Atom{P}{a_1,\ldots,a_n} \in \Gamma$ het tupel $\tuple{k_1,
+    \dots, k_n}$ in $\Assign{P}{M}$, waarin $k_i$ het nummer is van het
+  !!{constant}~$a_i$ (dat wil zeggen: $a_i \ident \Obj c_{k_i}$).}{%
+  !!a{valuation}~$\pAssign{v}$ te verzinnen waarvoor $\pSat{v}{p}$ geldt
+  voor alle $p \in \Gamma$. Nou, neem $\pAssign{v}(p) = \True$ precies als
   $p \in \Gamma$.}
 
-Neem nu aan dat $\Gamma$ een !!{formula}~$\lnot !B$ bevat en dat $!B$
-atomair is. Kan onze bouw van
+Stel nu dat er in $\Gamma$ een !!{formula}~$\lnot !B$ zit, met $!B$
+atomair. Kan onze bouw van
 $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ dan verhinderen dat $\lnot !B$
-waar wordt? Hier helpt de consistentie van~$\Gamma$. Als
-$\lnot !B \in \Gamma$, dan $!B \notin \Gamma$; anders zou $\Gamma$
-inconsistent zijn. En als $!B \notin \Gamma$, dan zorgt onze
+waar wordt? Hier helpt de consistentie van~$\Gamma$. Als $\lnot !B \in \Gamma$, dan is $!B \notin \Gamma$, want anders zou
+$\Gamma$ inconsistent zijn. En als $!B \notin \Gamma$, dan zorgt onze
 constructie van~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ ervoor dat
-$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$. Dus
-$\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !B}$. Dit geval werkt.
+$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$, dus
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !B}$. Tot zover gaat het goed.
 
-Maar wat doen we als $\Gamma$ samengestelde, niet-atomaire formules
-bevat? Stel dat $!A \land !B$ erin staat. Om die formule waar te maken,
-moeten we doen alsof zowel $!A$ als $!B$ in~$\Gamma$ staat. En als
-$!A \lor !B \in \Gamma$, moeten we minstens een van beide waar maken.
-We doen dan alsof een van beide in~$\Gamma$ staat.
+Maar wat doen we als er in $\Gamma$ samengestelde, niet-atomaire formules
+zitten? Stel dat $!A \land !B$ erin zit. Om die formule waar te maken,
+moeten we doen alsof $!A$ en $!B$ allebei in~$\Gamma$ zitten. En als
+$!A \lor !B \in \Gamma$, moeten we minstens een van de twee waar maken. We
+doen dan alsof een van de twee in~$\Gamma$ zit.
 
-Dit geeft ons een plan: voeg meer !!{formula}s aan~$\Gamma$ toe. Doe
-dat zo dat (a)~de nieuwe verzameling consistent blijft; (b)~voor elke
-mogelijke atomaire !!{sentence}~$!A$ ofwel $!A$ ofwel $\lnot !A$ in de
-nieuwe verzameling staat; en (c)~bij $!A \land !B$ ook zowel $!A$ als
-$!B$ in de verzameling staat, en bij $!A \lor !B$ ook minstens een van
-$!A$ en $!B$, enzovoort. We blijven zulke formules toevoegen, zo nodig
-eindeloos. Noem de verzameling van alle toegevoegde
-!!{formula}s~$\Gamma^*$. De eerdere constructie geeft dan
-\iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}.
-Met inductie kunnen we bewijzen dat zij alle zinnen in~$\Gamma^*$ waar
-maakt. Zij maakt dan ook alle zinnen in~$\Gamma$ waar, want
-$\Gamma \subseteq \Gamma^*$. Uiteindelijk blijken (a) en~(b) al
-genoeg. Een verzameling zinnen die aan (b) voldoet, heet
-\emph{volledig}. We moeten de consistente verzameling~$\Gamma$ dus
-uitbreiden tot een verzameling~$\Gamma^*$ die zowel consistent als
-volledig is.
+Dat brengt ons op een idee. We voegen !!{formula}s toe aan~$\Gamma$, en
+wel zo dat (a)~de verzameling die we krijgen consistent blijft, dat
+(b)~van elke mogelijke atomaire !!{sentence}~$!A$ óf $!A$ zelf óf $\lnot !A$
+in die verzameling zit, en dat (c)~bij $!A \land !B$ ook altijd $!A$ en
+$!B$ allebei in de verzameling zitten, bij $!A \lor !B$ ook minstens een
+van $!A$ en $!B$, enzovoort. Dat blijven we doen, zo nodig eindeloos. Noem
+de verzameling die zo ontstaat, met alle !!{formula}s die erbij zijn
+gekomen,~$\Gamma^*$. Onze
+constructie van hierboven geeft dan
+\iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
+waarvan we met inductie kunnen bewijzen dat ze alle zinnen in~$\Gamma^*$
+waar maakt, en dus ook alle zinnen in~$\Gamma$, want $\Gamma \subseteq
+\Gamma^*$. Het blijkt dat (a) en~(b) al genoeg zijn. Een verzameling zinnen
+waarvoor (b) geldt, heet \emph{volledig}. We moeten de consistente
+verzameling~$\Gamma$ dus uitbreiden tot een verzameling~$\Gamma^*$ die
+consistent én volledig is.
 
 \iftag{FOL}{%
 Dit plan heeft nog een probleem. Stel dat
-$\lexists[x][!A(x)] \in \Gamma$. Dan willen we een !!{constant}~$c$
-kiezen en $!A(c)$ toevoegen. Maar is dat altijd mogelijk? Misschien
-heeft onze taal maar enkele !!{constant}s en geldt voor elk daarvan
-$\lnot !A(c) \in \Gamma$. We kunnen dan niet ook $!A(c)$ toevoegen:
-de verzameling zou inconsistent worden. Bovendien weten we dan niet of
-$\Struct{M}$ de formule $!A(c)$ of juist $\lnot !A(c)$ waar moet maken.
-Het kan zelfs gebeuren dat $\Gamma$ alleen zinnen bevat in een taal
-zonder !!{constant}s, zoals de taal van de verzamelingenleer.
+$\lexists[x][!A(x)] \in \Gamma$. Dan willen we een !!{constant}~$c$ uitkiezen en $!A(c)$ toevoegen. Maar
+hoe weten we dat dat altijd kan? Misschien heeft onze taal maar een paar
+!!{constant}s, en geldt voor elk daarvan $\lnot !A(c) \in \Gamma$. Dan
+kunnen we er niet ook nog $!A(c)$ bij zetten, want dan zou de verzameling
+inconsistent worden, en zouden we niet weten of $\Struct{M}$ de formule
+$!A(c)$ of juist $\lnot !A(c)$ waar moet maken. Het kan zelfs gebeuren dat
+er in $\Gamma$ alleen zinnen zitten in een taal die helemaal geen
+!!{constant}s heeft (de taal van de verzamelingenleer bijvoorbeeld).
 
-We lossen dit op door aan het begin oneindig veel constanten toe te
-voegen. We voegen ook zinnen toe die deze constanten op de juiste
-manier met de kwantoren verbinden. We moeten natuurlijk bewijzen dat
-dit geen inconsistentie kan veroorzaken.
+De oplossing is dat we er aan het begin gewoon oneindig veel constanten
+bij zetten, met zinnen die deze constanten op de juiste manier met de
+kwantoren verbinden. (We moeten natuurlijk wel nagaan dat daar geen
+inconsistentie van kan komen.)
 
-Onze eerste constructie werkt goed als de atomaire zinnen alleen
-!!{constant}s bevatten. Maar een taal kan ook !!{function}s bevatten.
-Dan moeten we geschikte functies op~$\Nat$ vinden om aan die
-!!{function}s toe te kennen, en dat kan lastig zijn. We gebruiken
-daarom een truc. Gebruik niet $i$ als betekenis van $\Obj c_i$, maar
-neem de verzameling !!{constant}s zelf als domein. De structuur
-$\Struct M$ kan dan elk !!{constant} aan zichzelf toekennen:
-$\Assign{\Obj c_i}{M} = \Obj c_i$. We gaan nog een stap verder. Laat
-$\Domain{M}$ bestaan uit alle \emph{termen} van de taal!{} Dan is
-meteen duidelijk welke functie bij elk functiesymbool hoort. Deze
-functies krijgen termen als invoer en leveren termen als uitvoer. Aan
-het !!{function}~$\Obj f^n_i$ kennen we de functie toe die bij de $n$
-termen $t_1$, \dots,~$t_n$ als invoer de term
-$\Obj f^n_i(t_1, \dots, t_n)$ als uitvoer geeft.
+Onze eerste constructie werkt goed als er in de atomaire zinnen alleen
+!!{constant}s staan. Maar een taal kan ook !!{function}s hebben. Dan kan
+het lastig zijn om op~$\Nat$ de juiste functies voor die !!{function}s te
+vinden, zodat alles klopt. Dus hier is nog een truc: neem niet $i$ als
+betekenis van $\Obj c_i$, maar neem de verzameling !!{constant}s zelf als
+domein. Dan kan $\Struct M$ elk !!{constant} aan zichzelf toekennen:
+$\Assign{\Obj c_i}{M} = \Obj c_i$. Maar waarom zouden we daar stoppen? Laat
+$\Domain{M}$ bestaan uit alle \emph{termen} van de taal!{} Dan ligt het
+voor de hand welke functies we aan de !!{function}s moeten toekennen
+(functies met termen als invoer en termen als uitkomst): bij het
+!!{function}~$\Obj f^n_i$ hoort de functie die, als je er de $n$ termen
+$t_1$, \dots,~$t_n$ in stopt, de term $\Obj f^n_i(t_1, \dots, t_n)$ als
+uitkomst geeft.
 
 Nu ontbreekt nog één puzzelstuk: wat doen we met~$\eq$? Het
 !!{predicate}~$\eq$ heeft een vaste betekenis:
 $\Sat{M}{\eq[t][t']}$ precies als
-$\Value{t}{M} = \Value{t'}{M}$. In onze constructie is de !!{value} van
-een term~$t$ de term $t$ zelf. Deze !!{structure} maakt daardoor
-\emph{geen enkele} zin van de vorm $\eq[t][t']$ waar, behalve als $t$
-en $t'$ letterlijk dezelfde term zijn. Dat is een probleem. Vrijwel
-elke interessante theorie in een taal met !!{function}s heeft namelijk
-zinnen $\eq[t][t']$ als stelling waarin $t$ en $t'$ verschillende
-termen zijn. In een rekenkundige theorie is bijvoorbeeld
-$\eq[(\Obj 0+ \Obj 0)][\Obj 0]$ een stelling. We passen daarom het
-domein van~$\Struct M$ aan. De objecten in~$\Domain{M}$ zijn niet
-langer losse termen, maar verzamelingen van termen. Elke verzameling
-bevat precies de termen die volgens de zinnen in~$\Gamma$ gelijk moeten
-zijn. Stel bijvoorbeeld dat $\Gamma$ een rekenkundige theorie is. Dan
-bevat een van deze verzamelingen $\Obj 0$, $(\Obj 0 + \Obj 0)$,
-$(\Obj 0 \times \Obj 0)$, enzovoort. We kennen die verzameling toe aan
-$\Obj 0$. Zij blijkt ook de waarde te zijn van alle termen in de
-verzameling, waaronder $(\Obj 0 + \Obj 0)$. In de aangepaste
-!!{structure} is de zin $\eq[(\Obj 0+ \Obj 0)][\Obj 0]$ daarom waar.}{}
+$\Value{t}{M} = \Value{t'}{M}$. In onze constructie is de !!{value} van een term~$t$ de term $t$ zelf.
+Deze !!{structure} maakt daardoor \emph{geen enkele} zin van de vorm
+$\eq[t][t']$ waar, behalve als $t$ en $t'$ letterlijk dezelfde term zijn.
+En dat is natuurlijk een probleem, want vrijwel elke interessante theorie
+in een taal met !!{function}s heeft stellingen $\eq[t][t']$ waarin $t$ en
+$t'$ niet dezelfde term zijn (in theorieën over rekenen bijvoorbeeld
+$\eq[(\Obj 0+ \Obj 0)][\Obj 0]$). Om dat op te lossen, veranderen we het
+domein van~$\Struct M$: de objecten in~$\Domain{M}$ zijn geen termen meer,
+maar verzamelingen van termen, en in elke verzameling zitten al die termen
+die volgens de zinnen in~$\Gamma$ gelijk moeten zijn. Is $\Gamma$
+bijvoorbeeld een theorie over rekenen, dan zitten in een van die
+verzamelingen $\Obj 0$, $(\Obj 0 + \Obj 0)$, $(\Obj 0 \times \Obj 0)$,
+enzovoort. Die verzameling kennen we toe aan $\Obj 0$, en dan blijkt ze ook
+de waarde te zijn van alle termen die erin zitten, dus ook van
+$(\Obj 0 + \Obj 0)$. Daarom is de zin $\eq[(\Obj 0+ \Obj 0)][\Obj 0]$ waar
+in deze aangepaste !!{structure}.}{}
 
-Dit wordt dus de volledige route. Eerst onderzoeken we consistente
-verzamelingen die !!{complete} zijn. We bewijzen vooral het volgende:
-zo'n !!{complete}s consistente verzameling bevat $!A \land !B$ precies
-als zij zowel $!A$ als~$!B$ bevat; zij bevat $!A \lor !B$ precies als
-zij minstens een van beide bevat; enzovoort
-(\olref[ccs]{prop:ccs}).\iftag{FOL}{ Daarna definiëren en onderzoeken
-  we ``verzadigde'' verzamelingen zinnen. Zo'n verzameling bevat
-  implicaties die elke gekwantificeerde !!{sentence} koppelen aan haar
-  concrete gevallen (\olref[hen]{defn:henkin-exp}). We bewijzen dat we
-  elke consistente verzameling~$\Gamma$ kunnen uitbreiden tot een
+Dit wordt dus de route. Eerst onderzoeken we de eigenschappen van
+!!{complete}s consistente verzamelingen, en vooral bewijzen we dat er in zo'n
+verzameling $!A \land !B$ zit precies als $!A$ en~$!B$ er allebei in
+zitten, $!A \lor !B$ precies als minstens een van de twee erin zit,
+enzovoort (\olref[ccs]{prop:ccs}).\iftag{FOL}{ Dan definiëren en
+  onderzoeken we ``verzadigde'' verzamelingen zinnen. In een verzadigde
+  verzameling zitten als-danzinnen die elke !!{sentence} met een kwantor
+  verbinden met invullingen ervan (\olref[hen]{defn:henkin-exp}). We laten
+  zien dat je elke consistente verzameling~$\Gamma$ kunt uitbreiden tot een
   verzadigde verzameling~$\Gamma'$ (\olref[hen]{lem:henkin}). Is een
-  verzameling consistent, verzadigd en !!{complete}? Dan geldt ook:
-  zij bevat \iftag{prvEx}{$\lexists[x][!A(x)]$ precies als zij $!A(t)$
-    bevat voor een gesloten term~$t$}{}\iftag{defEx,defAll}{}{ en
-  }\iftag{prvAll}{$\lforall[x][!A(x)]$ precies als zij $!A(t)$ bevat
-    voor elke gesloten term~$t$}{}
+  verzameling consistent, verzadigd en !!{complete}, dan heeft ze ook de
+  eigenschap dat \iftag{prvEx}{$\lexists[x][!A(x)]$ erin zit precies als
+    $!A(t)$ erin zit voor een of andere gesloten
+    term~$t$}{}\iftag{defEx,defAll}{}{, en dat
+  }\iftag{prvAll}{$\lforall[x][!A(x)]$ erin zit precies als $!A(t)$ erin
+    zit voor alle gesloten termen~$t$}{}
   (\olref[hen]{prop:saturated-instances}).}{}
-Vervolgens nemen we de\iftag{FOL}{ verzadigde}{} consistente
-verzameling~$\iftag{FOL}{\Gamma'}{\Gamma}$. We breiden haar uit tot een
+Daarna nemen we de\iftag{FOL}{ verzadigde}{} consistente
+verzameling~$\iftag{FOL}{\Gamma'}{\Gamma}$, en laten we zien dat je die
+kunt uitbreiden tot een
 \iftag{FOL}{verzadigde, consistente en}{consistente en}
-!!{complete}s verzameling~$\Gamma^*$ (\olref[lin]{lem:lindenbaum}). Met
-$\Gamma^*$ definiëren we vervolgens ons \iftag{FOL}{termmodel
-  $\Struct M(\Gamma^*)$}{!!{valuation}~$\pAssign v(\Gamma^*)$}.
-\iftag{FOL}{Het domein van het termmodel bestaat uit de gesloten termen.
-  De atomaire !!{sentence}s in~$\Gamma^*$ geven aan hoe we de
-  !!{predicate}s moeten interpreteren}{De !!{propositional variable}s
-  in~$\Gamma^*$ bepalen de valuatie}
-(\olref[mod]{defn:termmodel}). Daarna gebruiken we de eigenschappen van
-\iftag{FOL}{ verzadigde,}{} volledige consistente verzamelingen. Zo
-bewijzen we dat inderdaad
+!!{complete}s verzameling~$\Gamma^*$ (\olref[lin]{lem:lindenbaum}). Met die
+$\Gamma^*$ definiëren we \iftag{FOL}{ons termmodel
+  $\Struct M(\Gamma^*)$}{onze !!{valuation}~$\pAssign v(\Gamma^*)$}.
+\iftag{FOL}{Het termmodel heeft de verzameling gesloten termen als domein,
+  en de atomaire !!{sentence}s in~$\Gamma^*$ bepalen wat de
+  !!{predicate}s betekenen}{De valuatie wordt bepaald door de
+  !!{propositional variable}s in~$\Gamma^*$}
+(\olref[mod]{defn:termmodel}). Met de eigenschappen
+van\iftag{FOL}{ verzadigde,}{} volledige consistente verzamelingen laten we
+dan zien dat inderdaad
 $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ precies als
-$!A \in \Gamma^*$ (\olref[mod]{lem:truth}). In het bijzonder volgt
-dan $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\Gamma}$.
-\iftag{FOL}{Ten slotte bekijken we hoe we een termmodel definiëren als
-  $\Gamma$ ook~$\eq$ bevat (\olref[ide]{defn:term-model-factor}). We
-  bewijzen dat dit model~$\Gamma^*$ vervult (\olref[ide]{lem:truth}).}{}
+$!A \in \Gamma^*$ (\olref[mod]{lem:truth}), en dus ook dat
+$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\Gamma}$.
+\iftag{FOL}{Ten slotte bekijken we hoe je een termmodel definieert als
+  in~$\Gamma$ ook~$\eq$ voorkomt (\olref[ide]{defn:term-model-factor}), en
+  laten we zien dat dat model~$\Gamma^*$ vervult
+  (\olref[ide]{lem:truth}).}{}
 
 \end{document}

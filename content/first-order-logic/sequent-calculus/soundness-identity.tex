@@ -11,39 +11,28 @@
 \olsection{Correctheid met het \printtoken{s}{identity}}
 
 \begin{prop}
-$\Log{LK}$ blijft correct wanneer we beginsequenten en regels voor
-identiteit, dus gelijkheid, toevoegen.
+$\Log{LK}$ met de beginsequenten en regels voor identiteit is correct.
 \end{prop}
 
 \begin{proof}
-Beginsequenten van de vorm ${} \Sequent \eq[t][t]$ zijn geldig. De
-reden is dat voor elke !!{structure}~$\Struct M$ geldt
-$\Sat{M}{\eq[t][t]}$. We nemen hierbij aan dat de term $t$ gesloten is:
-hij bevat geen variabelen. Een toekenning van objecten aan variabelen
-maakt daarom geen verschil.
+Beginsequenten van de vorm ${} \Sequent \eq[t][t]$ zijn geldig, want voor elke
+!!{structure}~$\Struct M$ geldt $\Sat{M}{\eq[t][t]}$. (We nemen hier aan dat de term $t$ gesloten
+is, dus dat er geen variabelen in staan. Toekenningen aan variabelen doen er dus niet toe.)
 
-Stel nu dat de laatste afleidingsstap in !!a{derivation} een $=$-regel
-is. De premisse is $\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_1)$;
-de conclusie is $\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_2)$.
-Neem !!a{structure}~$\Struct M$. Om te laten zien dat de conclusie
-geldig is, moeten we het volgende bewijzen. Als $\Sat{M}{\eq[t_1][t_2]}$ en
-$\Sat{M}{\Gamma}$, dan geldt ofwel $\Sat{M}{!C}$ voor een $!C \in
-\Delta$, ofwel $\Sat{M}{!A(t_2)}$.
+Stel dat de laatste stap in !!a{derivation} $=$ is. Dan is de premisse
+$\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_1)$ en de conclusie
+$\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_2)$. Neem !!a{structure}~$\Struct M$. We moeten
+laten zien dat de conclusie geldig is, dus: als $\Sat{M}{\eq[t_1][t_2]}$ en $\Sat{M}{\Gamma}$, dan
+geldt $\Sat{M}{!C}$ voor een $!C \in \Delta$, of $\Sat{M}{!A(t_2)}$.
 
-Volgens de inductiehypothese is de premisse geldig. Als
-$\Sat{M}{\eq[t_1][t_2]}$ en $\Sat{M}{\Gamma}$, zijn er dus twee
-mogelijkheden: (a) voor een $!C \in \Delta$ geldt $\Sat{M}{!C}$, of
-(b) $\Sat{M}{!A(t_1)}$. In geval (a) zijn we meteen klaar. Neem nu
-geval (b). Laat $s$ een toekenning zijn waarvoor
-$s(x) = \Value{t_1}{M}$. Volgens
-\olref[syn][ass]{prop:sentence-sat-true} geldt
+Volgens de inductiehypothese is de premisse geldig. Dat betekent: als $\Sat{M}{\eq[t_1][t_2]}$ en
+$\Sat{M}{\Gamma}$, dan geldt (a) $\Sat{M}{!C}$ voor een $!C \in \Delta$, of (b)
+$\Sat{M}{!A(t_1)}$. In geval (a) zijn we klaar. Neem geval (b), en neem een toekenning $s$ met
+$s(x) = \Value{t_1}{M}$. Volgens \olref[syn][ass]{prop:sentence-sat-true} is dan
 $\Sat{M}{!A(t_1)}[s]$. Omdat $\varAssign{s}{s}{x}$, geldt volgens
-\olref[syn][ext]{prop:ext-formulas} ook $\Sat{M}{!A(x)}[s]$. Uit
-$\Sat{M}{\eq[t_1][t_2]}$ volgt $\Value{t_1}{M} = \Value{t_2}{M}$, en
-daarom $s(x) = \Value{t_2}{M}$. We passen
-\olref[syn][ext]{prop:ext-formulas} nog een keer toe en krijgen zo
-$\Sat{M}{!A(t_2)}[s]$. Volgens
-\olref[syn][ass]{prop:sentence-sat-true} geldt dan ook
-$\Sat{M}{!A(t_2)}$.
+\olref[syn][ext]{prop:ext-formulas} ook $\Sat{M}{!A(x)}[s]$. En omdat $\Sat{M}{\eq[t_1][t_2]}$, is
+$\Value{t_1}{M} = \Value{t_2}{M}$, en dus $s(x) = \Value{t_2}{M}$. Passen we
+\olref[syn][ext]{prop:ext-formulas} nog een keer toe, dan krijgen we $\Sat{M}{!A(t_2)}[s]$, en volgens
+\olref[syn][ass]{prop:sentence-sat-true} dus $\Sat{M}{!A(t_2)}$.
 \end{proof}
 \end{document}

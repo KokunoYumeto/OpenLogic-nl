@@ -7,33 +7,33 @@
 \begin{document}
 
 \olfileid[nl-gewoon]{inc}{art}{cod}
-\olsection{Ieder symbool krijgt een getalcode}
+\olsection{Ieder teken krijgt een getalcode}
 
-De basistaal~$\Lang L$ van de logica van de eerste orde werkt met de symbolen
+De basistaal~$\Lang L$ van de eerste-ordelogica gebruikt de tekens
 \[
 \lfalse \quad \lnot \quad \lor \quad \land \quad \lif \quad \lforall
 \quad \lexists \quad \eq \quad ( \quad ) \quad ,
 \]
-en met !!{enumerable}s verzamelingen variabelen en !!{constant}s. Zij
-heeft ook !!{enumerable}s verzamelingen !!{function}s en !!{predicate}s
-met elk mogelijk aantal argumentplaatsen. We kunnen al deze symbolen
-op een rij zetten. Daarom kunnen we elk symbool een eigen natuurlijk
-getal geven. Dat getal noemen we de \emph{code} van het symbool.
-Verschillende symbolen krijgen verschillende codes. Omdat de
-verzameling van alle symbolen !!{enumerable} is, koppelen we haar zo
-één-op-één aan de natuurlijke getallen; dit is !!a{bijection}.
-We willen uit een code ook kunnen berekenen welk symbool erbij hoort.
-Daarbij willen we bijvoorbeeld kunnen terugvinden hoeveel
-argumentplaatsen !!a{function} heeft: zijn plaatsigheid. Dat kan op
-veel manieren. Hieronder kiezen we een manier die primitief recursieve
-functies gebruikt. (Het getal $\tuple{n_0, \dots, n_k}$ codeert, zoals
-eerder afgesproken, de rij getallen $n_0$, \dots, $n_k$.)
+en daarbij !!{enumerable}s verzamelingen variabelen en !!{constant}s, en
+voor elk aantal plaatsen !!{enumerable}s verzamelingen !!{function}s en
+!!{predicate}s. We kunnen al die tekens een \emph{code} geven, en wel zo
+dat elk teken precies één getal als code krijgt, en geen twee
+verschillende tekens hetzelfde getal. Dat dat kan, weten we al: de
+verzameling van alle tekens is !!{enumerable}, dus is er !!a{bijection}
+tussen die verzameling en de natuurlijke getallen. Maar we willen er zeker
+van zijn dat we uit de code op een berekenbare manier het teken weer terug
+kunnen vinden (en ook iets over dat teken, bijvoorbeeld hoeveel plaatsen
+!!a{function} heeft). Daar zijn natuurlijk veel manieren voor. Hier is er
+een die met primitief recursieve functies werkt. (Je weet nog dat
+$\tuple{n_0, \dots, n_k}$ het getal is dat de rij getallen $n_0$, \dots,
+$n_k$ codeert.)
 
 \begin{defn}
-Neem een symbool $s$ van~$\Lang L$. Het getal dat we aan dit symbool geven,
-heet zijn \emph{symboolcode}~$\scode s$. We bepalen die code als volgt:
+De \emph{tekencode}~$\scode s$ van een teken $s$ van~$\Lang L$ is zo
+gedefinieerd:
 \begin{enumerate}
-\item Is $s$ een logisch symbool, dan staat $\scode s$ in deze tabel:
+\item Is $s$ een van de logische tekens, dan staat $\scode s$ in deze
+  tabel:
 \[
 \begin{array}{cccccccccc}
   \lfalse & \lnot & \lor & \land & \lif & \lforall \\
@@ -47,63 +47,56 @@ heet zijn \emph{symboolcode}~$\scode s$. We bepalen die code als volgt:
 \item Is $s$ de $i$-de variabele $\Obj v_i$, dan is $\scode s = \tuple{1, i}$.
 \item Is $s$ het $i$-de !!{constant}~$\Obj c_i$, dan is
   $\scode s = \tuple{2, i}$.
-\item Is $s$ het $i$-de !!{function} met $n$ argumentplaatsen,
-  $\Obj f_i^n$, dan is
+\item Is $s$ het $i$-de $n$-plaatsige !!{function}~$\Obj f_i^n$, dan is
   $\scode s = \tuple{3, n, i}$.
-\item Is $s$ het $i$-de !!{predicate} met $n$ argumentplaatsen,
-  $\Obj P_i^n$, dan is
+\item Is $s$ het $i$-de $n$-plaatsige !!{predicate}~$\Obj P_i^n$, dan is
   $\scode s = \tuple{4, n, i}$.
 \end{enumerate}
 \end{defn}
 
 \begin{prop}
-De volgende twee relaties zijn primitief recursief. Een
-primitief-recursieve test kan dus uitrekenen of zij gelden:
+Deze relaties zijn primitief recursief:
 \begin{enumerate}
-\item $\fn{Fn}(x, n)$ geldt precies als $x$ de code van $\Obj f^n_i$
-  is voor een bepaalde~$i$. Anders gezegd: $x$ is de code van
-  een !!{function} met $n$ argumentplaatsen.
-\item $\fn{Pred}(x, n)$ geldt precies als $x$ de code van $\Obj P^n_i$
-  is voor een bepaalde~$i$, of als $x$ de code van $\eq$ is en $n = 2$.
-  Anders gezegd: $x$ is de code van een !!{predicate} met $n$
-  argumentplaatsen.
+\item $\fn{Fn}(x, n)$, die geldt precies als $x$ de code is van
+  $\Obj f^n_i$ voor een of andere~$i$, dus als $x$ de code is van een
+  $n$-plaatsig !!{function}.
+\item $\fn{Pred}(x, n)$, die geldt precies als $x$ de code is van
+  $\Obj P^n_i$ voor een of andere~$i$, of als $x$ de code is van $\eq$ en
+  $n = 2$, dus als $x$ de code is van een $n$-plaatsig !!{predicate}.
 \end{enumerate}
 \end{prop}
 
 \begin{defn}
-Neem de rij symbolen $s_0, \dots, s_{n-1}$. Het \emph{G\"odelgetal}
-van deze rij is $\tuple{\scode{s_0}, \dots, \scode{s_{n-1}}}$.
+Het \emph{G\"odelgetal} van een rij tekens $s_0, \dots, s_{n-1}$ is
+$\tuple{\scode{s_0}, \dots, \scode{s_{n-1}}}$.
 \end{defn}
 
 \begin{explain}
-\emph{Codes} en \emph{G\"odelgetallen} zijn niet hetzelfde. Een code
-hoort bij één symbool; het andere soort getal hoort bij een rij symbolen.
-Zo heeft de variabele~$\Obj v_5$ de code $\scode{\Obj v_5} =
-\tuple{1, 5} = 2^2\cdot 3^6$. Bekijken we de variabele~$\Obj v_5$ als
-term, dan is zij een rij van lengte~$1$. Het
+Let op: \emph{codes} en \emph{G\"odelgetallen} zijn verschillende dingen. De
+variabele~$\Obj v_5$ heeft bijvoorbeeld de code
+$\scode{\Obj v_5} = \tuple{1, 5} = 2^2\cdot 3^6$. Maar als term is de
+variabele~$\Obj v_5$ ook een rij tekens (van lengte~$1$). Het
 \emph{G\"odelgetal}~$\Gn{\Obj v_5}$ van de \emph{term}~$\Obj v_5$ is
-dus $\tuple{\scode{\Obj v_5}} = 2^{\scode{\Obj v_5} + 1} =
+$\tuple{\scode{\Obj v_5}} = 2^{\scode{\Obj v_5} + 1} =
 2^{2^2\cdot 3^6 + 1}$.
 \end{explain}
 
 \begin{ex}
-We halen eerst de codering van een rij getallen terug. Voor de rij
-$k_0$, \dots, $k_{n-1}$ is de code van
-$\tuple{k_0, \dots, k_{n-1}}$ bij de codering met priemmachten
+Je weet nog: als $k_0$, \dots, $k_{n-1}$ een rij getallen is, dan is de code
+$\tuple{k_0, \dots, k_{n-1}}$ van die rij, met machten van priemgetallen,
 \[
-2^{k_0+1}\cdot3^{k_1+1}\cdot \dots \cdot p_{n-1}^{k_{n-1}+1}.
+2^{k_0+1}\cdot3^{k_1+1}\cdot \dots \cdot p_{n-1}^{k_{n-1}+1},
 \]
-Hier is $p_i$ het $i$-de priemgetal, waarbij we met $p_0 = 2$ beginnen.
-Neem nu de formule $\eq[\Obj v_0][\Obj 0]$. Volledig uitgeschreven is
-dat ${\eq}(\Obj v_0,\Obj c_0)$. Haar G\"odelgetal is
+waarbij $p_i$ het $i$-de priemgetal is (te beginnen met $p_0 = 2$). Neem nu
+de formule $\eq[\Obj v_0][\Obj 0]$, of voluit
+${\eq}(\Obj v_0,\Obj c_0)$. Het G\"odelgetal daarvan is
 \[
 \tuple{\scode{\eq},\scode{(},\scode{\Obj v_0},\scode{,}, \scode{\Obj
     c_0},\scode{)}}.
 \]
-Daarbij is $\scode{\eq}$ gelijk aan $\tuple{0,7} = 2^{0+1}\cdot
-3^{7+1}$. Ook is $\scode{\Obj v_0}$ gelijk aan $\tuple{1,0} =
-2^{1+1}\cdot3^{0+1}$, enzovoort. Daarmee is
-$\Gn{=(\Obj v_0,\Obj c_0)}$ gelijk aan
+Hier is $\scode{\eq}$ gelijk aan $\tuple{0,7} = 2^{0+1}\cdot 3^{7+1}$, en
+$\scode{\Obj v_0}$ is $\tuple{1,0} = 2^{1+1}\cdot3^{0+1}$, enzovoort. Dus
+$\Gn{=(\Obj v_0,\Obj c_0)}$ is
 \begin{multline*}
 2^{\scode{=} + 1}\cdot 3^{\scode{(}+1}\cdot 5^{\scode{\Obj v_0}+1}
 \cdot 7^{\scode{,} + 1} \cdot 11^{\scode{\Obj c_0}+1} \cdot

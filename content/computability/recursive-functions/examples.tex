@@ -10,41 +10,28 @@
 \olsection{Voorbeelden van primitief recursieve functies}
 
 
-We hebben al twee voorbeelden van primitief recursieve functies: de
-functies voor optellen en vermenigvuldigen,~$\Add$ en $\Mult$. De
-identieke functie $\fn{id}(x) = x$ geeft haar invoer onveranderd terug.
-Ook die functie is primitief recursief, want zij is gewoon
-$\Proj{1}{0}$. Een constante functie $\fn{const}_n(x) = n$ geeft bij
-elke invoer dezelfde vaste waarde. Ook zulke functies zijn primitief
-recursief: we kunnen ze uit $\Zero$ en $\Succ$ maken door die functies
-herhaald na elkaar toe te passen. Zo kunnen we in een primitief
-recursieve definitie een vast getal gebruiken. Willen we bijvoorbeeld
-de functie $f(x) = 2 \cdot x$ definiëren, dan maken we haar door
-samenstelling uit $\fn{const}_n(x)$ en vermenigvuldiging:
-$f(x) = \Mult(\fn{const}_2(x), \Proj{1}{0}(x))$. Vanaf nu gebruiken we
-deze manier vaker.
+We hebben al een paar voorbeelden van primitief recursieve functies: optellen en vermenigvuldigen,~$\Add$ en $\Mult$. De identiteitsfunctie $\fn{id}(x) = x$ is ook primitief recursief,
+want ze is gewoon~$\Proj{1}{0}$. De constante functies $\fn{const}_n(x) = n$ zijn het ook, want die krijg je uit $\Zero$ en $\Succ$ door steeds weer samen te stellen. Dat komt goed van
+pas als we in een primitief recursieve definitie een constante willen gebruiken. Willen we bijvoorbeeld de functie $f(x) = 2 \cdot x$ definiëren, dan krijgen we die met samenstelling uit
+$\fn{const}_n(x)$ en vermenigvuldigen: $f(x) = \Mult(\fn{const}_2(x), \Proj{1}{0}(x))$. Die truc gebruiken we vanaf nu vaker.
 
 \begin{prop}
   De machtsfunctie $\fn{exp}(x, y) = x^y$ is primitief recursief.
 \end{prop}
 
 \begin{proof}
-  We kunnen $\fn{exp}$ met de volgende twee regels primitief recursief
-  definiëren:
+  We kunnen $\fn{exp}$ primitief recursief definiëren door
   \begin{align*}
     \fn{exp}(x, 0) & = 1\\
     \fn{exp}(x, y+1) & = \Mult(x, \fn{exp}(x,y)).
-    \intertext{Deze korte schrijfwijze is nog niet letterlijk een
-      recursieve definitie uit primitief recursieve functies. Voluit
-      gaat het om:}
+    \intertext{Strikt genomen is dit nog geen recursieve definitie uit primitief recursieve functies. Maar officieel hebben we:}
     \fn{exp}(x, 0) & = f(x)\\
     \fn{exp}(x, y+1) & = g(x, y, \fn{exp}(x,y)).
     \intertext{waarbij}
     f(x) & = \Succ(\Zero(x)) = 1\\
     g(x, y, z) & = \Mult(\Proj{3}{0}(x, y, z), \Proj{3}{2}(x, y, z)) = x \cdot z
   \end{align*}
-  Zo zijn $f$ en $g$ door samenstelling uit primitief recursieve
-  functies opgebouwd.
+  en $f$ en $g$ krijg je dus met samenstelling uit primitief recursieve functies.
 \end{proof}
 
 \begin{prop}
@@ -59,23 +46,18 @@ deze manier vaker.
 \end{prop}
 
 \begin{proof}
- De twee gevallen hierboven kunnen we ook zo schrijven:
+ Er geldt
  \begin{align*}
    \fn{pred}(0) & = 0 \text{ en}\\
    \fn{pred}(y+1) & = y.
  \end{align*}
- Dit lijkt al bijna op een primitief recursieve definitie. Het
- officiële schema verlangt echter minstens één extra argument~$x$.
- Bovendien gebruikt de tweede regel de vorige waarde $\fn{pred}(y)$
- helemaal niet om $\fn{pred}(y+1)$ te bepalen. Daarom voegen we eerst
- een extra invoer toe en definiëren we $\fn{pred}'(x, y)$ door
+ Dit is bijna een definitie met primitieve recursie. Strikt genomen past het niet in het patroon, want daarvoor is minstens één extra argument~$x$ nodig. Het is ook een beetje vreemd dat
+ $\fn{pred}(y)$ in de definitie van $\fn{pred}(y+1)$ helemaal niet wordt gebruikt. Maar we kunnen eerst $\fn{pred}'(x, y)$ definiëren door
  \begin{align*}
    \fn{pred}'(x, 0) & = \Zero(x) = 0,\\
    \fn{pred}'(x, y+1) & = \Proj{3}{1}(x, y, \fn{pred'}(x, y)) = y.
  \end{align*}
-Daarna krijgen we $\fn{pred}$ daaruit door functies na elkaar toe te
-passen, bijvoorbeeld als
-$\fn{pred}(x) = \fn{pred}'(\Zero(x), \Proj{1}{0}(x))$.
+en dan $\fn{pred}$ daaruit met samenstelling, bijvoorbeeld als $\fn{pred}(x) = \fn{pred}'(\Zero(x), \Proj{1}{0}(x))$.
 \end{proof}
 
 \begin{prop}
@@ -84,19 +66,17 @@ $\fn{pred}(x) = \fn{pred}'(\Zero(x), \Proj{1}{0}(x))$.
 \end{prop}
 
 \begin{proof}
-  De korte definitie door primitieve recursie is
+  De primitief recursieve definitie die voor de hand ligt, is
   \begin{align*}
     \fn{fac}(0) &= 1\\
     \fn{fac}(y+1) & = \fn{fac}(y) \cdot (y+1).
-    \intertext{Voluit moeten we eerst een functie $h$ met twee invoeren definiëren}
+    \intertext{Officieel moeten we eerst een tweeplaatsige functie $h$ definiëren,}
     h(x, 0) & = \fn{const}_1(x)\\
     h(x, y+1) & = g(x, y, h(x, y))
-    \intertext{waarbij $g(x, y, z) = \Mult(\Proj{3}{2}(x, y, z),
-      \Succ(\Proj{3}{1}(x, y, z)))$, en daarna stellen we}
+    \intertext{waarbij $g(x, y, z) = \Mult(\Proj{3}{2}(x, y, z), \Succ(\Proj{3}{1}(x, y, z)))$, en dan nemen we}
     \fn{fac}(y) & = h(\Proj{1}{0}(y), \Proj{1}{0}(y)) = h(y,y).
   \end{align*}
-  Vanaf nu gebruiken we meestal de kortere definitie. We werken dan
-  niet elke samenstelling en elke primitieve recursie helemaal uit.
+  Vanaf nu doen we wat makkelijker, en laten we de officiële definities met samenstelling en primitieve recursie weg.
 \end{proof}
 
 \begin{prop}
@@ -111,7 +91,7 @@ $\fn{pred}(x) = \fn{pred}'(\Zero(x), \Proj{1}{0}(x))$.
 \end{prop}
 
 \begin{proof}
-  Trek daarvoor telkens één af met de voorgangerfunctie:
+  Er geldt:
   \begin{align*}
     x \tsub 0 & = x\\
     x \tsub (y+1) & = \fn{pred}(x \tsub y) 
@@ -123,33 +103,24 @@ $\fn{pred}(x) = \fn{pred}'(\Zero(x), \Proj{1}{0}(x))$.
 \end{prop}
 
 \begin{proof}
-  Er geldt $\left| x-y \right| = (x \tsub y) + (y \tsub x)$. De
-  afstand ontstaat dus door de primitief recursieve functies $+$ en
-  $\tsub$ na elkaar toe te passen.
+  Er geldt $\left| x-y \right| = (x \tsub y) + (y \tsub x)$, dus je krijgt de afstand met samenstelling uit $+$ en $\tsub$, en die zijn primitief recursief.
 \end{proof}
 
 \begin{prop}
-  Het grootste van $x$ en $y$ wordt gegeven door de maximumfunctie
-  $\fn{max}(x,y)$. Zij is primitief recursief.
+  Het maximum van $x$ en $y$, $\fn{max}(x,y)$, is primitief recursief.
 \end{prop}
 
 \begin{proof}
-  We maken $\fn{max}(x,y)$ uit $+$ en $\tsub$ door deze functies na
-  elkaar toe te passen:
+  We krijgen $\fn{max}(x,y)$ met samenstelling uit $+$ en $\tsub$, door
   \[
   \fn{max}(x,y) \defis x + (y \tsub x).
   \]
-  Is $x$ het grootste getal, dus $x \ge y$, dan is
-  $y \tsub x = 0$. De uitkomst is dan
-  $x + (y \tsub x) = x + 0 = x$. Is $y$ het grootste getal, dan is
-  $y \tsub x = y - x$. De uitkomst is dan
-  $x + (y \tsub x) = x + (y - x) = y$.
+  Is $x$ het maximum, dus $x \ge y$, dan is $y \tsub x = 0$, dus $x + (y \tsub x) = x + 0 = x$. Is $y$ het maximum, dan is $y \tsub x = y - x$, dus $x + (y \tsub x) = x + (y - x) = y$.
 \end{proof}
 
 \begin{prop}
   \ollabel{prop:min-pr}
-  Het kleinste van $x$ en $y$ wordt gegeven door de minimumfunctie
-  $\fn{min}(x,y)$. Zij is primitief recursief.
+  Het minimum van $x$ en $y$, $\fn{min}(x,y)$, is primitief recursief.
 \end{prop}
 
 \begin{proof}
@@ -168,25 +139,18 @@ f(x, y) =
 \end{prob}
 
 \begin{prob}
-Laat zien dat de functie voor gehele deling
-$d(x, y) = \lfloor x/y \rfloor$ primitief recursief is. Deze functie
-deelt het eerste getal door het tweede en laat de rest weg. Voor
-$y = 0$ spreken we af dat
-$d(x, y) = 0$. Geef een expliciete definitie van~$d$ met primitieve
-recursie en functies die na elkaar worden toegepast.
+Laat zien dat gehele deling $d(x, y) = \lfloor x/y \rfloor$ (dus delen, en dan alles achter de komma vergeten) primitief recursief is. Als $y = 0$, spreken we af dat $d(x, y) = 0$. Geef
+een expliciete definitie van~$d$ met primitieve recursie en samenstelling.
 \end{prob}
 
 \begin{prop}
-De volgende twee bewerkingen leveren opnieuw een primitief recursieve
-functie op:
+De verzameling primitief recursieve functies is gesloten onder deze twee bewerkingen:
 \begin{enumerate}
-\item Eindige sommen: als $f(\vec x, z)$ primitief recursief is, dan
-is ook de volgende functie primitief recursief:
+\item Eindige sommen: als $f(\vec x, z)$ primitief recursief is, dan is deze functie het ook:
 \[
 g(\vec x, y) \defis \sum_{z = 0}^y f(\vec x, z).
 \]
-\item Eindige producten: als $f(\vec x, z)$ primitief recursief is,
-dan is ook de volgende functie primitief recursief:
+\item Eindige producten: als $f(\vec x, z)$ primitief recursief is, dan is deze functie het ook:
 \[
 h(\vec x, y) \defis \prod_{z = 0}^y f(\vec x, z).
 \]
@@ -194,8 +158,7 @@ h(\vec x, y) \defis \prod_{z = 0}^y f(\vec x, z).
 \end{prop}
 
 \begin{proof}
-Voor eindige sommen geven de volgende twee regels de recursieve
-definitie:
+Eindige sommen definieer je bijvoorbeeld recursief met de vergelijkingen
 \begin{align*}
   g(\vec x, 0) & = f(\vec x, 0)\\
   g(\vec x, y+1) & = g(\vec x, y) + f(\vec x, y+1).

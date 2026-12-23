@@ -10,29 +10,25 @@
 
 \section{\usetoken{P}{formula}}
 
-We pakken het als volgt aan. We willen precies vastleggen wat de
-!!{sentence}s van de eerste-ordelogica zijn. Daarbij moeten we ook de
-problemen met !!{variable}s oplossen. Daarom definiëren we eerst een
-\emph{andere} soort uitdrukking: !!{formula}s. Daarna bekijken we welke
-rol !!{variable}s daarin spelen. We onderscheiden dan ``vrije'' en
-``gebonden'' !!{variable}s. Daarmee kunnen we uitleggen wat
-!!a{sentence} is: !!a{formula} zonder vrije !!{variable}s. Deze route
-maakt de definitie van ``!!{sentence}'' overzichtelijker. We hebben
-haar ook nodig om het semantische begrip vervulling te definiëren.
+Zo gaan we het aanpakken om de !!{sentence}s van de eerste-ordelogica precies vast te leggen, en om de
+moeilijkheden op te lossen die de !!{variable}s meebrengen. We definiëren eerst een \emph{andere}
+verzameling uitdrukkingen: de !!{formula}s. Is dat gebeurd, dan kunnen we kijken welke rol
+!!{variable}s daarin spelen, en met nog een paar andere ideeën, namelijk die van ``vrije'' en
+``gebonden'' !!{variable}s, kunnen we dan definiëren wat !!a{sentence} is (namelijk !!a{formula} zonder
+vrije !!{variable}s). Dat doen we niet alleen omdat de definitie van ``!!{sentence}'' er
+overzichtelijker van wordt, maar ook omdat we het hard nodig hebben als we straks het semantische
+begrip vervulling definiëren.
 
-Eerst definiëren we ``!!{formula}'' voor een heel eenvoudige taal van
-de eerste orde. Die heeft maar één !!{predicate}, namelijk~$\Obj P$,
-en één !!{constant}, namelijk~$\Obj a$. De enige logische symbolen zijn
-$\lnot$, $\land$ en~$\lexists$. De volledige definities worden veel
-algemener. Daarin staan oneindig veel !!{predicate}s en
-!!{constant}s. We nemen ook !!{function}s op. Samen met !!{constant}s
-en !!{variable}s kunnen die ``termen'' vormen. Voorlopig zijn alleen
-$\Obj a$ en de variabelen termen. We hebben wel oneindig veel
-!!{variable}s nodig. Als officiële variabelen gebruiken we de symbolen
+We definiëren ``!!{formula}'' voor een eenvoudige eerste-ordetaal, met maar één !!{predicate}~$\Obj P$
+en één !!{constant}~$\Obj a$, en met alleen de logische tekens $\lnot$, $\land$ en~$\lexists$. Onze
+volledige definities worden veel algemener: dan mogen er oneindig veel !!{predicate}s en !!{constant}s
+zijn. En er komen ook !!{function}s bij, waarmee je van !!{constant}s en !!{variable}s ``termen'' kunt
+maken. Voorlopig zijn $\Obj a$ en de variabelen onze enige termen. We hebben wel oneindig veel
+!!{variable}s nodig. Officieel gebruiken we als variabelen de tekens
 $\Obj v_0$, $\Obj v_1$, \dots.
 
 \begin{defn}
-De verzameling \emph{!!{formula}s}~$\Frm$ wordt als volgt gedefinieerd:
+De verzameling \emph{!!{formula}s}~$\Frm$ wordt zo gedefinieerd:
 \begin{enumerate}
 \item\ollabel{fmls-atom} $\Atom{\Obj P}{\Obj a}$ en $\Atom{\Obj
   P}{\Obj v_i}$ zijn !!{formula}s ($i \in \Nat$).
@@ -50,29 +46,24 @@ De verzameling \emph{!!{formula}s}~$\Frm$ wordt als volgt gedefinieerd:
 \end{enumerate}
 \end{defn}
 
-Volgens \olref{fmls-atom} zijn $\Atom{\Obj P}{\Obj a}$ en
-$\Atom{\Obj P}{\Obj v_i}$ voor iedere $i \in \Nat$ !!{formula}s. Dit
-zijn de \emph{atomaire} !!{formula}s. Daarmee beginnen we. De andere
-regels vertellen hoe we uit bestaande !!{formula}s nieuwe
-!!{formula}s maken. Uit \olref{fmls-not} volgt bijvoorbeeld dat
-$\lnot \Atom{\Obj P}{\Obj v_2}$ !!a{formula} is. We weten namelijk al
-door \olref{fmls-atom} dat $\Atom{\Obj P}{\Obj v_2}$ !!a{formula} is.
-Daarna geeft \olref{fmls-ex} ons nog een !!{formula}:
-$\lexists[\Obj v_2][\lnot \Atom{\Obj P}{\Obj v_2}]$. Zo kunnen we
-doorgaan. \Olref{fmls-limit} zegt dat \emph{alleen} tekenreeksen die
-we op deze manier maken als !!{formula}s tellen. Daarom tellen
-$\lexists[\Obj v_0][\Atom{\Obj P}{\Obj a}]$ en $\lexists[\Obj
-v_0][\lexists[\Obj v_0][\Atom{\Obj P}{\Obj a}]]$ \emph{wel} als
-!!{formula}s. $(\lnot \Atom{\Obj P}{\Obj a})$ telt niet: die buitenste haakjes horen er niet.
+\olref{fmls-atom} zegt ons dat $\Atom{\Obj P}{\Obj a}$ en $\Atom{\Obj P}{\Obj v_i}$ !!{formula}s zijn,
+voor elke $i \in \Nat$. Dit zijn de zogeheten \emph{atomaire} !!{formula}s. Daar kunnen we mee
+beginnen. De andere punten zeggen hoe je uit !!{formula}s die je al hebt, nieuwe maakt. Volgens
+\olref{fmls-not} is $\lnot \Atom{\Obj P}{\Obj v_2}$ bijvoorbeeld !!a{formula}, want
+$\Atom{\Obj P}{\Obj v_2}$ is volgens \olref{fmls-atom} al !!a{formula}. En volgens \olref{fmls-ex} is
+dan $\lexists[\Obj v_2][\lnot \Atom{\Obj P}{\Obj v_2}]$ weer een !!{formula}, enzovoort.
+\Olref{fmls-limit} zegt dat \emph{alleen} rijen tekens die we op die manier kunnen maken, als
+!!{formula} tellen. $\lexists[\Obj v_0][\Atom{\Obj P}{\Obj a}]$ en
+$\lexists[\Obj v_0][\lexists[\Obj v_0][\Atom{\Obj P}{\Obj a}]]$ tellen dus \emph{wel} als !!{formula}s,
+en $(\lnot \Atom{\Obj P}{\Obj a})$ niet: die buitenste haakjes horen er niet.
 
-Zo'n definitie van !!{formula}s heet een \emph{inductieve definitie}.
-Daardoor kunnen we iets over alle !!{formula}s bewijzen met een vorm
-van inductie die \emph{structurele inductie} heet. De algemene uitleg
-staat in \olref[mth][ind][idf]{sec} en \olref[mth][ind][sti]{sec}.
-Lees die delen voordat je aan de latere bewijzen begint. Het komt hierop neer. Wil je bewijzen dat iets voor alle !!{formula}s geldt, bewijs
+Zo'n manier om !!{formula}s te definiëren heet een \emph{inductieve definitie}. Daardoor kunnen we
+dingen over !!{formula}s bewijzen met een vorm van inductie die \emph{structurele inductie} heet. De
+algemene uitleg staat in \olref[mth][ind][idf]{sec} en \olref[mth][ind][sti]{sec}, en het is goed om
+die nog eens door te lezen voordat je aan de latere bewijzen begint. Het komt hierop neer. Wil je bewijzen dat iets voor alle !!{formula}s geldt, bewijs
 het dan eerst voor de atomaire !!{formula}s. Bewijs daarna: \emph{als}
 het voor een willekeurige !!{formula}~$!A$ (en~$!B$) geldt, dan geldt
 het \emph{ook} voor $\lnot !A$, $(!A \land !B)$ en
-$\lexists[x][!A]$. Daarmee is bijvoorbeeld bewezen dat het geldt voor $\lexists[\Obj v_2][\lnot \Atom{\Obj P}{\Obj v_2}]$. Door het eerste deel weet je dat het geldt voor de atomaire !!{formula}~$\Atom{\Obj P}{\Obj v_2}$. Door het tweede deel geldt het dan ook voor $\lnot \Atom{\Obj P}{\Obj v_2}$, en dan nog een keer: ook voor $\lexists[\Obj v_2][\lnot \Atom{\Obj P}{\Obj v_2}]$ zelf. Alle !!{formula}s worden op deze inductieve manier uit atomaire !!{formula}s gemaakt, dus dit werkt voor allemaal.
+$\lexists[x][!A]$. Daarmee is bijvoorbeeld bewezen dat het geldt voor $\lexists[\Obj v_2][\lnot \Atom{\Obj P}{\Obj v_2}]$. Door het eerste deel weet je dat het geldt voor de atomaire !!{formula}~$\Atom{\Obj P}{\Obj v_2}$. Door het tweede deel geldt het dan ook voor $\lnot \Atom{\Obj P}{\Obj v_2}$, en dan nog een keer: ook voor $\lexists[\Obj v_2][\lnot \Atom{\Obj P}{\Obj v_2}]$ zelf. Alle !!{formula}s worden op deze manier uit atomaire !!{formula}s gemaakt, dus het werkt voor allemaal.
 
 \end{document}

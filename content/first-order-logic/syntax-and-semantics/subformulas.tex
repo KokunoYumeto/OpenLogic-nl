@@ -8,20 +8,16 @@
 
 \olfileid[nl-gewoon]{fol}{syn}{sbf}
 
-\olsection{\printtoken{P}{subformula}: formuledelen}
+\olsection{\printtoken{P}{subformula}}
 
 \begin{explain}
-Vaak willen we praten over de !!{formula}s waaruit een andere
-!!{formula} is opgebouwd. We noemen die haar \emph{!!{subformula}s}:
-het zijn formuledelen die zelf ook formules zijn. Iedere !!{formula}
-telt als !!a{subformula} van zichzelf. Een subformule van $!A$ die niet
-$!A$ zelf is, heet een \emph{echte !!{subformula}}.
+Vaak is het handig om het over de !!{formula}s te hebben waaruit een gegeven !!{formula} ``bestaat''. Dat zijn de
+\emph{!!{subformula}s} ervan. Elke !!{formula} telt als !!a{subformula} van zichzelf; een subformule van $!A$ die niet $!A$
+zelf is, is een \emph{echte !!{subformula}}.
 \end{explain}
 
 \begin{defn}[Directe !!{subformula}]
-Als $!A$ !!a{formula} is, noemen we de \emph{directe
-!!{subformula}s} van $!A$ de formuledelen die één bouwstap lager
-liggen. Dit zijn ze:
+Als $!A$ !!a{formula} is, dan definiëren we de \emph{directe !!{subformula}s} van $!A$ inductief:
 \begin{enumerate}
 \item Atomaire !!{formula}s hebben geen directe !!{subformula}s.
 
@@ -29,8 +25,8 @@ liggen. Dit zijn ze:
     !!{subformula} van $\indfrm$ is~$!B$.}}{}
 
 \item \indcase{!A}{(!B \ast !C)}{De directe !!{subformula}s van
-  $\indfrm$ zijn $!B$ en $!C$ ($\ast$ mag elk logisch verbindingsteken
-  met twee plaatsen zijn).}
+  $\indfrm$ zijn $!B$ en $!C$ ($\ast$ is een van de tweeplaatsige
+    verbindingstekens).}
 
 \tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{De enige directe
     !!{subformula} van $\indfrm$ is~$!B$.}}{}
@@ -41,8 +37,7 @@ liggen. Dit zijn ze:
 \end{defn}
 
 \begin{defn}[Echte !!{subformula}]
-Als $!A$ !!a{formula} is, vinden we de \emph{echte !!{subformula}s}
-van $!A$ met de volgende regels. De regels gebruiken zichzelf opnieuw:
+Als $!A$ !!a{formula} is, dan definiëren we de \emph{echte !!{subformula}s} van $!A$ recursief:
 \begin{enumerate}
 \item Atomaire !!{formula}s hebben geen echte !!{subformula}s.
 
@@ -50,8 +45,8 @@ van $!A$ met de volgende regels. De regels gebruiken zichzelf opnieuw:
     $\indfrm$ zijn~$!B$ en alle echte !!{subformula}s van~$!B$.}}{}
 
 \item \indcase{!A}{(!B \ast !C)}{De echte !!{subformula}s van
-  $\indfrm$ zijn $!B$ en $!C$. Daarbij komen alle echte
-  !!{subformula}s van $!B$ en alle echte !!{subformula}s van~$!C$.}
+  $\indfrm$ zijn $!B$ en $!C$, samen met alle echte !!{subformula}s van
+    $!B$ en die van~$!C$.}
 
 \tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{De echte
     !!{subformula}s van $\indfrm$ zijn~$!B$ en alle echte
@@ -64,33 +59,26 @@ van $!A$ met de volgende regels. De regels gebruiken zichzelf opnieuw:
 \end{defn}
 
 \begin{defn}[!!^{subformula}]
-De !!{subformula}s van $!A$ zijn $!A$ zelf en al haar echte
-!!{subformula}s.
+De !!{subformula}s van $!A$ zijn $!A$ zelf en alle echte !!{subformula}s van~$!A$.
 \end{defn}
 
 \begin{explain}
-De twee definities doen niet precies hetzelfde. Bij directe
-!!{subformula}s kijken we alleen één bouwstap omlaag. Voor iedere
-mogelijke vorm van een formule~$!A$ staat er rechtstreeks welke
-directe !!{subformula}s bij~$!A$ horen. Het is dus een lijst van
-gevallen. Die gevallen volgen dezelfde bouwregels als de verzameling
-!!{formula}s. Bij echte !!{subformula}s volgen we die bouwregels ook,
-maar gaan we verder omlaag. Naast de kleinere !!{formula}s $!B$ en
-$!C$ nemen we ook alle echte !!{subformula}s die zij zelf hebben. De
-definitie gebruikt zichzelf dus opnieuw; daarom heet zij
-\emph{recursief}. Algemeen werkt dit zo voor een functie op een
-verzameling die stap voor stap is opgebouwd (hier de !!{formula}s): in
-een geval van de definitie mag de functie zichzelf gebruiken. Dat mag
-alleen voor invoer die al ``eerder'' aan bod kwam. Bij $(!B \ast !C)$
-gebruiken we daarom alleen de echte !!{subformula}s van de ``eerdere''
-!!{formula}s $!B$ en $!C$.
+Let op het subtiele verschil tussen de definities van directe en van echte !!{subformula}s. In het eerste geval hebben we
+voor elke mogelijke vorm van een formule~$!A$ rechtstreeks gezegd wat de directe !!{subformula}s zijn. Dat is een
+expliciete definitie met gevallen, en die gevallen lopen net zo als in de inductieve definitie van de verzameling
+!!{formula}s. In het tweede geval volgen we de definitie van de verzameling !!{formula}s ook, maar nemen we steeds
+niet alleen de kleinere !!{formula}s $!B$ en $!C$ zelf mee, maar ook hún echte !!{subformula}s. Daardoor is de definitie
+\emph{recursief}. In het algemeen is een definitie van een functie op een inductief gedefinieerde verzameling (bij ons de
+!!{formula}s) recursief als in de gevallen van die definitie de functie zelf wordt gebruikt. Maar dan moeten we er wel
+voor zorgen dat we de waarden van de functie alleen gebruiken voor argumenten die ``eerder'' komen dan het argument waar we
+mee bezig zijn, anders deugt de definitie niet. Bij ons betekent dat: als we zeggen wat de echte !!{subformula}s van
+$(!B \ast !C)$ zijn, dan gebruiken we alleen de echte !!{subformula}s van de ``eerdere'' !!{formula}s $!B$ en~$!C$.
 \end{explain}
 
 \begin{prop}
 \ollabel{prop:subfrm-trans}
 Stel dat $!B$ een subformule van $!A$ is en $!C$ een subformule van
-$!B$. Dan is $!C$ ook een subformule van $!A$. De relatie ``is een
-subformule van'' is dus transitief.
+$!B$. Dan is $!C$ een subformule van $!A$. Met andere woorden: de relatie ``is een subformule van'' is transitief.
 \end{prop}
 
 \begin{prob}
@@ -99,9 +87,7 @@ Bewijs \olref[fol][syn][sbf]{prop:subfrm-trans}.
 
 \begin{prop}
 \ollabel{prop:count-subfrms}
-Stel dat $!A$ een formule met $n$ logische verbindingstekens en tekens
-voor ``voor alle'' of ``er bestaat'' is. Dan heeft $!A$ op zijn meest
-$2n+1$ subformules.
+Stel dat $!A$ een formule met $n$ verbindingstekens en kwantoren is. Dan heeft $!A$ hoogstens $2n+1$ subformules.
 \end{prop}
 
 \begin{prob}

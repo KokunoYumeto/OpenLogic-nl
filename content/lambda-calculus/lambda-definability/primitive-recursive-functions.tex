@@ -11,7 +11,7 @@
 \olsection{Primitief recursieve functies zijn \usetoken{s}{lambda definable}}
 
 We weten nog wat de primitief recursieve functies zijn: de functies die je uit de basisfuncties
-$\Zero$, $\Succ$ en $\Proj{n}{i}$ kunt maken met compositie en primitieve recursie.
+$\Zero$, $\Succ$ en $\Proj{n}{i}$ kunt maken met samenstelling en primitieve recursie.
 
 \begin{lem}
   \ollabel{lem:basic}
@@ -31,7 +31,7 @@ Ze worden !!{lambda defined} door deze termen:
 \begin{lem}
   \ollabel{lem:comp} Neem een functie~$f$ met $k$ invoeren en
   functies $g_0$, \dots,~$g_{k-1}$ met $n$ invoeren. Stel dat ze !!{lambda definable} zijn met de
-  termen $F$, $G_0$, \dots, $G_{k-1}$, en dat $h$ er met compositie uit is gemaakt. Dan is $h$ ook
+  termen $F$, $G_0$, \dots, $G_{k-1}$, en dat $h$ er door samenstelling uit is gemaakt. Dan is $h$ ook
   !!{lambda definable}.
 \end{lem}
 
@@ -51,14 +51,13 @@ Ze worden !!{lambda defined} door deze termen:
 \end{prob}
 
 Let op: in \olref{lem:comp} hoeven $f$ en $g_0$,
-\dots,~$g_{k-1}$ niet primitief recursief te zijn. Ze hoeven alleen
-totaal en !!{lambda definable} te zijn.
+\dots,~$g_{k-1}$ niet primitief recursief te zijn, alleen
+totaal en !!{lambda definable}.
 
 \begin{lem}\ollabel{lem:prim}
   Stel dat $f$ een functie met $n$ invoeren is en~$g$ een functie met $n+2$ invoeren. Stel ook dat
   ze !!{lambda definable} zijn met de termen $F$ en~$G$, en dat de
-  functie~$h$ met primitieve recursie uit $f$ en $g$ is gemaakt. Dan is $h$ ook !!{lambda
-  definable}.
+  functie~$h$ met primitieve recursie uit $f$ en $g$ is gemaakt. Dan is $h$ ook !!{lambda definable}.
 \end{lem}
 
 \begin{proof}
@@ -68,8 +67,8 @@ totaal en !!{lambda definable} te zijn.
     h(x_1, \dots, x_n, y+1) & = g(x_1, \dots, x_n, y, h(x_1, \dots, x_n, y)).
   \end{align*}
   Ruw gezegd past deze definitie de functie $g$ $y$ keer achter elkaar toe, en begint ze met
-  $f(x_1, \dots, x_n)$. Dat lijkt op de definitie van de Church-getallen. Die zijn ook
-  herhaalopdrachten.
+  $f(x_1, \dots, x_n)$. Dat lijkt op de Church-getallen, want die zijn ook als
+  herhaalopdrachten gedefinieerd.
 
   Om het eenvoudig te houden, geven we de definitie en het bewijs voor één extra
   invoer~$x$. De functie $h$ wordt !!{lambda defined} door:
@@ -83,13 +82,13 @@ totaal en !!{lambda definable} te zijn.
   Tijdens het herhalen houden we steeds een paar bij. Het eerste element is de $y$ van dat
   moment, en het tweede is de waarde van~$h$ die daarbij hoort. Bij elke herhaling maken we een
   nieuw paar, met de nieuwe waarden van $y$ en $h$. Zijn we klaar met herhalen, dan geven we het
-  tweede element van het paar terug. Dat is de waarde van $h$ die we zoeken. Nu bewijzen we dat
-  dit echt met primitieve recursie overeenkomt.
+  tweede element van het paar terug. Dat is de waarde van $h$ die we zoeken. Nu moeten we nog bewijzen dat dit
+  echt primitieve recursie is.
 
   We willen bewijzen dat voor alle $n$ en $m$ geldt: $H\,\num{n}\,\num{m} \red
   \num{h(n,m)}$. Daarvoor laten we eerst dit zien: als $D_n \ident
   \Subst{D}{\num{n}}{x}$, dan $D_n^m \tuple{\num{0}, F\, \num{n}} \red
-  \tuple{\num{m}, \num{h(n, m)}}$. Dat doen we met inductie over~$m$.
+  \tuple{\num{m}, \num{h(n, m)}}$. Dat doen we met inductie naar~$m$.
 
   Als $m=0$, willen we $D_n^0 \tuple{\num{0}, F\, \num{n}} \red
   \tuple{\num{0}, \num{h(n, 0)}}$. Maar $D_n^0 \tuple{\num{0}, F\,
@@ -142,7 +141,7 @@ totaal en !!{lambda definable} te zijn.
 
 \begin{proof}
   Volgens \olref{lem:basic} zijn alle basisfuncties !!{lambda definable}. En volgens
-  \olref{lem:comp} en \olref{lem:prim} blijf je met compositie en primitieve recursie altijd bij
+  \olref{lem:comp} en \olref{lem:prim} blijf je met samenstelling en primitieve recursie altijd bij
   !!{lambda definable}s functies.
 \end{proof}
 

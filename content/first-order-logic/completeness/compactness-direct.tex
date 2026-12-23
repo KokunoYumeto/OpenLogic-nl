@@ -12,33 +12,31 @@
 
 \olsection{Een rechtstreeks bewijs van de compactheidsstelling}
 
-We kunnen de compactheidsstelling ook rechtstreeks bewijzen. Dan hoeven
-we de volledigheidsstelling niet te gebruiken, al gebruiken we wel
-dezelfde ideeën als in haar bewijs. Dat bewijs begon met een consistente
-verzameling~$\Gamma$ van !!{sentence}s. We breidden die uit tot een
-consistente\iftag{FOL}{, verzadigde}{} en !!{complete}s
-verzameling~$\Gamma^*$ van !!{sentence}s. Vervolgens bouwden we
-\iftag{FOL}{het termmodel~$\Struct{M(\Gamma^*)}$}{de !!{valuation}~$\pAssign{v(\Gamma^*)}$}
-uit $\Gamma^*$. Daarin zijn alle !!{sentence}s van~$\Gamma$ waar. De
-verzameling $\Gamma$ is dus vervulbaar.
+We kunnen de compactheidsstelling ook rechtstreeks bewijzen, zonder de
+volledigheidsstelling, maar wel met de ideeën uit het bewijs daarvan. Daar
+begonnen we met een consistente verzameling~$\Gamma$ van !!{sentence}s. Die
+breidden we uit tot
+een consistente\iftag{FOL}{, verzadigde}{} en !!{complete}s
+verzameling~$\Gamma^*$ van !!{sentence}s, en toen lieten we zien dat in
+\iftag{FOL}{het termmodel~$\Struct{M(\Gamma^*)}$}{de
+!!{valuation}~$\pAssign{v(\Gamma^*)}$} dat we uit $\Gamma^*$ hadden gemaakt,
+alle !!{sentence}s van~$\Gamma$ waar zijn. Dus is $\Gamma$ vervulbaar.
 
-Dezelfde methode werkt voor een eindig vervulbare verzameling zinnen. Om
-te bewijzen dat zo'n verzameling vervulbaar is, hebben we nieuwe versies
-nodig van de resultaten vóór het waarheidslemma. In die versies vervangen
-we ``consistent'' door ``eindig vervulbaar''.
+Op dezelfde manier kunnen we laten zien dat een eindig vervulbare
+verzameling zinnen vervulbaar is. We hoeven alleen de resultaten die naar het
+waarheidslemma leiden opnieuw te bewijzen, met overal ``eindig vervulbaar'' in
+plaats van ``consistent''.
 
 \begin{prop}
 \ollabel{prop:fsat-ccs}
 Stel dat $\Gamma$ !!{complete} en eindig vervulbaar is. Dan geldt:
 \begin{enumerate}
-\tagitem{prvAnd}{$(!A \land !B) \in \Gamma$
-  precies als zowel $!A \in \Gamma$ als $!B \in \Gamma$.}{}
-
-\tagitem{prvOr}{$(!A \lor !B) \in \Gamma$ precies als
-  $!A \in \Gamma$ of $!B \in \Gamma$.}{}
-
-\tagitem{prvIf}{$(!A \lif !B) \in \Gamma$ precies als
-  $!A \notin \Gamma$ of $!B \in \Gamma$.}{}
+\tagitem{prvAnd}{$(!A \land !B) \in \Gamma$ precies als $!A \in \Gamma$ en
+  $!B \in \Gamma$ allebei gelden.}{}
+\tagitem{prvOr}{$(!A \lor !B) \in \Gamma$ precies als $!A \in \Gamma$ of
+  $!B \in \Gamma$.}{}
+\tagitem{prvIf}{$(!A \lif !B) \in \Gamma$ precies als $!A \notin \Gamma$ of
+  $!B \in \Gamma$.}{}
 \end{enumerate}
 \end{prop}
 
@@ -63,10 +61,7 @@ worden uitgebreid tot een verzadigde eindig vervulbare verzameling~$\Gamma'$.
 
 \tagprob{FOL}
 \begin{prob}
-Bewijs \olref[fol][com][cpd]{lem:fsat-henkin}. (Aanwijzing: dit is de
-kern. Als $\Gamma_n$ eindig vervulbaar is, bewijs dan dat $\Gamma_n
-\cup \{!D_n\}$ dat ook is. Gebruik daarbij geen !!{derivation}s en geen
-consistentie.)
+Bewijs \olref[fol][com][cpd]{lem:fsat-henkin}. (Aanwijzing: waar het om draait, is te laten zien dat als $\Gamma_n$ eindig vervulbaar is, $\Gamma_n \cup \{!D_n\}$ dat ook is, zonder dat je daarbij !!{derivation}s of consistentie gebruikt.)
 \end{prob}
 \tagendprob
 
@@ -75,7 +70,7 @@ consistentie.)
 Stel dat $\Gamma$ volledig, eindig vervulbaar en verzadigd is.
 \begin{tagenumerate}{prvEx,prvAll}
 \tagitem{prvEx}{$\lexists[x][!A(x)] \in \Gamma$ precies als $!A(t) \in \Gamma$
-  voor ten minste één gesloten term~$t$.}{}
+  voor minstens één gesloten term~$t$.}{}
 \tagitem{prvAll}{$\lforall[x][!A(x)] \in \Gamma$ precies als $!A(t) \in \Gamma$
   voor alle gesloten termen~$t$.}{}
 \end{tagenumerate}
@@ -96,49 +91,43 @@ verzameling~$\Gamma^*$.
 
 \tagprob{FOL}
 \begin{prob}
-Bewijs \olref[fol][com][cpd]{lem:fsat-lindenbaum}. (Aanwijzing: dit is de
-kern. Als $\Gamma_n$ eindig vervulbaar is, bewijs dan dat
-$\Gamma_n \cup \{!A_n\}$ of $\Gamma_n \cup \{\lnot !A_n\}$ eindig
-vervulbaar is.)
+Bewijs \olref[fol][com][cpd]{lem:fsat-lindenbaum}. (Aanwijzing: waar het om draait, is te laten zien dat als $\Gamma_n$ eindig vervulbaar is, $\Gamma_n \cup \{!A_n\}$ of $\Gamma_n \cup \{\lnot !A_n\}$ dat ook is.)
 \end{prob}
 \tagendprob
 
 \tagprob{notFOL}
 \begin{prob}
-Bewijs \olref[pl][com][cpd]{lem:fsat-lindenbaum}. (Aanwijzing: dit is de
-kern. Als $\Gamma_n$ eindig vervulbaar is, bewijs dan dat
-$\Gamma_n \cup \{!A_n\}$ of $\Gamma_n \cup \{\lnot !A_n\}$ eindig
-vervulbaar is.)
+Bewijs \olref[pl][com][cpd]{lem:fsat-lindenbaum}. (Aanwijzing: waar het om draait, is te laten zien dat als $\Gamma_n$ eindig vervulbaar is, $\Gamma_n \cup \{!A_n\}$ of $\Gamma_n \cup \{\lnot !A_n\}$ dat ook is.)
 \end{prob}
 \tagendprob
 
 \begin{thm}[Compactheid]
-\ollabel{thm:compactness-direct} $\Gamma$ is vervulbaar precies als zij
+\ollabel{thm:compactness-direct} $\Gamma$ is vervulbaar precies als $\Gamma$
 eindig vervulbaar is.
 \end{thm}
 
 \begin{proof}
-Stel eerst dat $\Gamma$ vervulbaar is. Dan bestaat er
+Als $\Gamma$ vervulbaar is, dan is er
 \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
-waarvoor $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ voor elke $!A \in \Gamma$.
-Dezelfde \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} vervult natuurlijk ook
-elke eindige deelverzameling van~$\Gamma$. De verzameling $\Gamma$ is dus
-eindig vervulbaar.
+waarvoor $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ voor alle $!A \in \Gamma$.
+Die \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} vervult natuurlijk ook elke
+eindige deelverzameling van~$\Gamma$, dus is $\Gamma$ eindig vervulbaar.
 
-Stel nu omgekeerd dat $\Gamma$ eindig vervulbaar is.\iftag{FOL}{ Volgens
-  \olref{lem:fsat-henkin} bestaat er dan een eindig vervulbare,
-  verzadigde verzameling $\Gamma' \supseteq \Gamma$.}{} Volgens
+Stel nu dat $\Gamma$ eindig vervulbaar is.\iftag{FOL}{ Volgens
+  \olref{lem:fsat-henkin} is er dan een eindig vervulbare, verzadigde
+  verzameling $\Gamma' \supseteq \Gamma$.}{} Volgens
 \olref{lem:fsat-lindenbaum} kunnen we $\iftag{FOL}{\Gamma'}{\Gamma}$
-uitbreiden tot !!a{complete}s en eindig vervulbare verzameling~$\Gamma^*$%
-\iftag{FOL}{. De verzameling $\Gamma^*$ blijft daarbij verzadigd}{}.
-Bouw nu \iftag{FOL}{het termmodel~$\Struct{M(\Gamma^*)}$}{de !!{valuation}~$\pAssign{v(\Gamma^*)}$}
+uitbreiden tot !!a{complete}s en eindig vervulbare
+verzameling~$\Gamma^*$\iftag{FOL}{, en die $\Gamma^*$ is nog steeds
+verzadigd}{}. Maak nu \iftag{FOL}{het
+termmodel~$\Struct{M(\Gamma^*)}$}{de !!{valuation}~$\pAssign{v(\Gamma^*)}$}
 zoals in \olref[mod]{defn:termmodel}.\iftag{FOL}{ Voor
-\olref[mod]{prop:quant-termmodel} was niet nodig dat $\Gamma^*$
-consistent, !!{complete} of verzadigd is. Nodig was alleen dat
-$\Struct{M(\Gamma^*)}$ gedekt is.}{} Het bewijs van het waarheidslemma
-(\olref[mod]{lem:truth}) werkt nu nog steeds. Vervang daarin de
-verwijzingen naar \olref[ccs]{prop:ccs}\iftag{FOL}{ en
-\olref[hen]{prop:saturated-instances}}{} door verwijzingen naar
+\olref[mod]{prop:quant-termmodel} hebben we alleen gebruikt dat
+$\Struct{M(\Gamma^*)}$ gedekt is, en niet dat $\Gamma^*$ consistent is (en ook
+niet dat $\Gamma^*$ !!{complete} of verzadigd is).}{} Het bewijs van het
+waarheidslemma (\olref[mod]{lem:truth}) blijft kloppen als we elke
+verwijzing naar \olref[ccs]{prop:ccs}\iftag{FOL}{ en
+\olref[hen]{prop:saturated-instances}}{} vervangen door een verwijzing naar
 \olref{prop:fsat-ccs}\iftag{FOL}{ en \olref{prop:fsat-instances}}{}.
 \end{proof}
 

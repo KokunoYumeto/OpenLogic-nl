@@ -8,58 +8,37 @@
 
 \olfileid[nl-gewoon]{inc}{tcp}{qce}
 
-\olsection{$\Th{Q}$ is opsombaar en iedere \printtoken{s}{c.e.}-verzameling
-is ertoe te herleiden}
-
+\olsection{$\Th{Q}$ is een complete \printtoken{p}{computably enumerable} verzameling}
 
 \begin{thm}
-$\Th{Q}$ is !!{c.e.}: een algoritme kan dus alle stellingen van deze theorie
-  opsommen. De verzameling is niet beslisbaar. Zij is zelfs !!{c.e.}-compleet:
-  iedere andere berekenbaar opsombare verzameling kan er met een
-  many-one-reductie toe worden herleid.
+$\Th{Q}$ is !!{computably enumerable}, maar niet beslisbaar. Sterker nog: $\Th{Q}$ is een complete !!{computably enumerable}s verzameling.
 \end{thm}
 
 \begin{proof}
-Waarom kan een algoritme de stellingen van $\Th{Q}$ opsommen? Een getal $y$
-hoort bij deze verzameling als het een zin codeert en er een bewijs met code
-$x$ van die zin bestaat. In dat geval is de door $y$ gecodeerde zin een
-stelling van $\Th{Q}$:
+Je ziet zonder veel moeite dat $\Th{Q}$ !!{computably enumerable} is, want het is de verzameling (codes van) zinnen $y$ waarvoor er een bewijs $x$
+van $y$ is in $\Th{Q}$:
 \[
 Q = \Setabs{y}{\lexists[x][\Prf[\Th{Q}](x,y)]}.
 \]
-We kunnen voor gegeven getallen uitrekenen of $\Prf[\Th{Q}](x,y)$ geldt. Dit
-predicaat is zelfs primitief recursief. We kunnen dus alle mogelijke paren
-doorlopen en iedere gevonden conclusie op de lijst zetten. Dit patroon werkt
-algemeen. Kunnen we voor ieder getal en iedere mogelijke getuige uitrekenen of
-de voorwaarde geldt? Dan kunnen we alle getallen met zo'n getuige opsommen, en
-is de verzameling c.e.
+We weten dat $\Prf[\Th{Q}](x,y)$ berekenbaar is (zelfs primitief recursief), en elke verzameling die je in die vorm kunt
+schrijven, is !!{computably enumerable}.
 
-Met compleet c.e.\ bedoelen we hier precies dat $K
-\leq_m Q$, waarbij $K = \Setabs{x}{!A_x(x) \downarrow}$. De verzameling
-$K$ bevat dus de codes van programma's die stoppen wanneer zij hun eigen code
-als invoer krijgen. We gaan laten zien hoe deze vraag tot een vraag over
-$\Th{Q}$ kan worden herleid. Het Kleene-predicaat $T(e,x,s)$ is primitief
-recursief. Het is daarom in $\Th{Q}$ representeerbaar door een formule
-$!A_T$. Voor iedere $x$ geldt
+Dat de verzameling ook compleet is, komt op hetzelfde neer als dat $K \leq_m Q$, waarbij $K = \Setabs{x}{!A_x(x)
+\downarrow}$. We laten dus zien dat je $K$ kunt herleiden tot $\Th{Q}$. Het predicaat $T(e,x,s)$ van Kleene is primitief recursief,
+en dus representeerbaar in $\Th{Q}$, zeg door $!A_T$. Dan geldt voor elke $x$:
 \begin{align*}
 x \in K & \lif \lexists[s][T(x,x,s)] \\
 & \lif \lexists[s][(\Th{Q} \Proves !A_T(\num x,\num x, \num s))]
   \\
 & \lif \Th{Q} \Proves \lexists[s][!A_T(\num x, \num x, s)].
 \end{align*}
-Nu de omgekeerde richting. Stel dat $\Th{Q} \Proves
-\lexists[s][!A_T(\num x, \num x, s)]$. De axioma's van~$\Th{Q}$ zijn waar in de
-natuurlijke getallen, dus $\Th{Q}$ kan geen onware formule bewijzen. Er moet daarom
-een natuurlijk getal $n$ zijn waarvoor $!A_T(\num x,
-\num x, \num n)$ waar is. Stel dat $T(x,x,n)$ toch onwaar was. Dan zou
-$\Th{Q}$ de zin $\lnot !A_T(\num x, \num x, \num n)$ bewijzen, omdat
-$!A_T$ het predicaat $T$ representeert. Dan zou $\Th{Q}$ een onware formule
-bewijzen, en dat kan niet. Dus is $T(x,x,n)$ waar en volgt
-$!A_x(x) \downarrow$: het programma stopt.
+En omgekeerd: als $\Th{Q} \Proves \lexists[s][!A_T(\num x, \num x, s)]$, dan moet er ook echt een natuurlijk getal $n$ zijn waarvoor
+de formule $!A_T(\num x, \num x, \num n)$ waar is. Als $T(x,x,n)$ nu onwaar was, dan zou $\Th{Q}$ bewijzen dat $\lnot !A_T(\num x,
+\num x, \num n)$, want $!A_T$ representeert $T$. Maar dan bewijst $\Th{Q}$ een onware formule, en dat is een tegenspraak. Dus moet
+$T(x,x,n)$ waar zijn, en daaruit volgt $!A_x(x) \downarrow$.
 
-We hebben dus voor iedere $x$ bewezen: $x$ behoort tot $K$ precies als $\Th{Q}$ de zin $\lexists[s][T(\num x,\num x,s)]$ bewijst. De functie
-$f$ maakt uit $x$ de code van de zin $\lexists[s][T(\num x, \num x, s)]$. Daarmee zet zij het stopvraagstuk om in een vraag naar
-bewijsbaarheid. Zij is dus een reductie van $K$ tot $\Th{Q}$.
+Kortom, voor elke $x$ geldt: $x$ zit in $K$ precies als $\Th{Q}$ bewijst dat $\lexists[s][T(\num x,\num x,s)]$. De functie $f$ die
+$x$ afbeeldt op (een code van) de zin $\lexists[s][T(\num x, \num x, s)]$, is dus een herleiding van $K$ tot $\Th{Q}$.
 \end{proof}
 
 \end{document}

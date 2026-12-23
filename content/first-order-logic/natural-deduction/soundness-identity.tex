@@ -11,18 +11,17 @@
 \olsection{Correctheid met het \printtoken{s}{identity}}
 
 \begin{prop}
-Natuurlijke deductie blijft correct als we regels voor $\eq$
-toevoegen.
+Natuurlijke deductie met regels voor $\eq$ is correct.
 \end{prop}
 
 \begin{proof}
-Elke !!{formula} van de vorm $\eq[t][t]$ is geldig. In elke
-!!{structure}~$\Struct M$ geldt namelijk $\Sat{M}{\eq[t][t]}$. We
-nemen aan dat de term $t$ gesloten is, dus geen variabelen bevat.
-Welke objecten we aan variabelen toekennen, maakt daarom geen verschil.
+Elke !!{formula} van de vorm $\eq[t][t]$ is geldig, want in elke
+!!{structure}~$\Struct M$ geldt $\Sat{M}{\eq[t][t]}$. (Denk eraan dat we
+aannemen dat de term $t$ gesloten is. Er staan dus geen variabelen in, en
+toekenningen doen er niet toe.)
 
-Stel dat de laatste stap in !!a{derivation} \Elim{\eq} is. Dan ziet de
-!!{derivation} er zo uit:
+Stel dat de laatste stap in !!a{derivation} \Elim{\eq} is. De
+!!{derivation} ziet er dan zo uit:
 \begin{prooftree}
   \AxiomC{$\Gamma_1$}
   \RightLabel{$\delta_1$}
@@ -33,21 +32,18 @@ Stel dat de laatste stap in !!a{derivation} \Elim{\eq} is. Dan ziet de
   \RightLabel{\Elim{\eq}}
   \BinaryInfC{$!A(t_2)$}
 \end{prooftree}
-De uitgangsformules $\eq[t_1][t_2]$ en $!A(t_1)$ zijn afgeleid uit
-de !!{undischarged} aannamen~$\Gamma_1$ en $\Gamma_2$, in die
-volgorde.
-We willen laten zien dat $!A(t_2)$ volgt uit $\Gamma_1 \cup
-\Gamma_2$. Neem
-!!a{structure}~$\Struct{M}$ waarvoor $\Sat{M}{\Gamma_1 \cup
-  \Gamma_2}$. De inductiehypothese geeft dan
-$\Sat{M}{!A(t_1)}$ en $\Sat{M}{\eq[t_1][t_2]}$. Dus
-$\Value{t_1}{M} = \Value{t_2}{M}$. Kies een willekeurige toekenning
-$s$ van objecten aan variabelen en stel
-$m = \Value{t_1}{M} = \Value{t_2}{M}$. Volgens
-\olref[fol][syn][ext]{prop:ext-formulas} geldt
-$\Sat{M}{!A(t_1)}[s]$ precies als
-$\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$, en dit geldt precies als
-$\Sat{M}{!A(t_2)}[s]$. We weten dat $\Sat{M}{!A(t_1)}$. Daarom geldt
-ook $\Sat{M}{!A(t_2)}$.
+De premisse $\eq[t_1][t_2]$ is afgeleid uit !!{undischarged}
+aannamen~$\Gamma_1$, en de premisse $!A(t_1)$ uit !!{undischarged}
+aannamen~$\Gamma_2$. We willen laten zien dat $!A(t_2)$ uit $\Gamma_1
+\cup \Gamma_2$ volgt. Neem !!a{structure}~$\Struct{M}$ waarvoor
+$\Sat{M}{\Gamma_1 \cup \Gamma_2}$. Volgens de inductiehypothese geldt dan
+$\Sat{M}{!A(t_1)}$ en $\Sat{M}{\eq[t_1][t_2]}$. Dus is $\Value{t_1}{M} =
+\Value{t_2}{M}$. Laat $s$ een willekeurige toekenning zijn, en $m =
+\Value{t_1}{M} = \Value{t_2}{M}$. Volgens
+\olref[fol][syn][ext]{prop:ext-formulas} geldt $\Sat{M}{!A(t_1)}[s]$
+precies als $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$, en dat weer precies als
+$\Sat{M}{!A(t_2)}[s]$. Omdat $\Sat{M}{!A(t_1)}$, geldt dus ook
+$\Sat{M}{!A(t_2)}$.
 \end{proof}
+
 \end{document}

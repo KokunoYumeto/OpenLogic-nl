@@ -7,49 +7,37 @@
 \begin{document}
 
 \olfileid[nl-gewoon]{lam}{rep}{cur}
-\olsection{Meerdere invoeren één voor één geven: currying}
+\olsection{Meerdere invoeren een voor een geven: currying}
 
-Een $\lambd$-abstractie zoals $\lambd[x][M]$ maakt een functie die één
-invoer aanneemt. Zo kun je nog geen functie met meerdere invoeren
-schrijven. We zouden de $\lambd$-calculus kunnen
-uitbreiden met paren, drietallen enzovoort. Een functie met drie
-invoeren, bijvoorbeeld $\lambd[x][M]$, zou dan één drietal als invoer
-krijgen. Handiger is \emph{currying}: we geven de invoeren één voor één.
+Een $\lambd$-abstractie $\lambd[x][M]$ stelt een functie met één invoer voor, en dat is nogal een beperking als we
+een functie met meer invoeren willen definiëren. We zouden de $\lambd$-calculus kunnen uitbreiden, zodat je ook
+paren, drietallen enzovoort kunt maken. Een functie $\lambd[x][M]$ met, zeg, drie invoeren zou dan een drietal als
+invoer verwachten. Maar het is handiger om het met \emph{currying} te doen.
 
-Een voorbeeld maakt dit concreet. Doe even alsof we met $+$ kunnen
-optellen in de $\lambd$-calculus. De optelfunctie krijgt $2$ invoeren.
-Maar een $\lambd$-abstractie levert alleen een functie met één invoer op.
-Daarom kun je niet rechtstreeks $\lambd[(x,y)][(x+y)]$ schrijven. Kijk nu
-naar de functie~$f_x(y)$, geschreven als $\lambd[y][(x+y)]$. Die functie
-telt $x$ op bij haar ene invoer~$y$. Dit is niet één vaste functie. Voor
-iedere waarde van $x$ krijgen we een andere functie: “tel $x$ erbij op”.
-Nu maken we een nieuwe functie~$g$: $\lambd[x][f_x]$. Geef haar de invoer
-$x$, dan levert $g(x)$ de functie~$f_x$ op. De uitkomst is dus zelf weer
-een functie. Geef $g$ eerst $x$ en geef de functie die je krijgt daarna
-de invoer~$y$. Dan volgt $(g(x))y = f_x(y) = x+y$. De functie~$g$ doet zo
-hetzelfde werk als optellen met twee invoeren. Dat is currying. Je maakt
-van een functie met twee invoeren een functie die de eerste invoer krijgt.
-Die geeft daarna een nieuwe functie terug voor de tweede invoer.
+Een voorbeeld. Doe even alsof we in de $\lambd$-calculus met $+$ kunnen optellen. De optelfunctie is $2$-plaatsig:
+ze krijgt twee invoeren. Maar met een $\lambd$-abstractie krijg je alleen functies met één invoer: een uitdrukking
+als $\lambd[(x,y)][(x+y)]$ mag niet. We kunnen wel kijken naar de eenplaatsige functie~$f_x(y)$, geschreven als
+$\lambd[y][(x+y)]$, die bij haar ene invoer~$y$ het getal $x$ optelt. Eigenlijk is dit niet één functie, maar een
+hele familie van verschillende functies ``tel $x$ erbij op'', één voor elk getal~$x$. Nu kunnen we een andere
+eenplaatsige functie~$g$ definiëren als $\lambd[x][f_x]$. Als je $g$ toepast op $x$, dan geeft $g(x)$ de
+functie~$f_x$ terug. De waarden van~$g$ zijn dus zelf functies. Passen we $g$ toe op $x$, en wat eruit komt weer
+op~$y$, dan krijgen we $(g(x))y = f_x(y) = x+y$. Zo doet de eenplaatsige functie~$g$ hetzelfde werk als de
+tweeplaatsige optelfunctie. ``Currying'' is niets anders dan dit trucje, waarmee je van een tweeplaatsige functie
+een eenplaatsige functie maakt (waarvan de waarden weer eenplaatsige functies zijn).
 
-Nu hetzelfde met echte uitdrukkingen uit de $\lambd$-calculus. Hoe
-schrijven we de functie $f(x,y) = x$? Deze functie krijgt twee invoeren
-en geeft de eerste terug. We schrijven haar als
-$\lambd[x][\lambd[y][x]]$. Deze uitdrukking krijgt eerst de invoer~$x$ en
-geeft dan de functie~$\lambd[y][x]$ terug. Die functie
-$\lambd[y][x]$ krijgt nog een invoer~$y$, doet daar niets mee en geeft
-altijd~$x$ terug. Dit gebeurt er als we
-$\lambd[x][\lambd[y][x]]$ twee invoeren geven:
+Nu een voorbeeld dat echt in de $\lambd$-calculus is geschreven. Hoe geven we de functie $f(x,y) = x$ weer? Willen we
+een functie definiëren die twee invoeren krijgt en de eerste teruggeeft, dan kunnen we
+$\lambd[x][\lambd[y][x]]$ schrijven. Letterlijk is dat een functie die een invoer~$x$ krijgt en de
+functie~$\lambd[y][x]$ teruggeeft. Die functie $\lambd[y][x]$ krijgt nog een invoer~$y$, maar gooit die weg en geeft
+altijd~$x$ terug. Kijk maar wat er gebeurt als we $\lambd[x][\lambd[y][x]]$ op twee invoeren toepassen:
 \begin{align*}
   (\lambd[x][\lambd[y][x]])MN
   \bredone & (\lambd[y][M])N \\
   \bredone & M
 \end{align*}
 
-Hetzelfde werkt voor ieder aantal invoeren. Neem de parameters $x_1$,
-\dots,~$x_n$ en laat term~$N$ het lichaam van de functie zijn. Dan
-schrijven we de functie als
-$\lambd[x_1][\lambd[x_2][\ldots\lambd[x_n][N]]]$. Geef deze uitdrukking
-achter elkaar $n$ invoeren. Dan krijg je de volgende reeks stappen.
+In het algemeen: een functie met parameters $x_1$, \dots,~$x_n$ die door een term~$N$ is gedefinieerd, kunnen we
+schrijven als $\lambd[x_1][\lambd[x_2][\ldots\lambd[x_n][N]]]$. Passen we die toe op $n$ invoeren, dan krijgen we:
 \begin{multline*}
   (\lambd[x_1][\lambd[x_2][\ldots\lambd[x_n][N]]]) M_1 \dots M_n\\
   \begin{aligned}
@@ -61,7 +49,6 @@ achter elkaar $n$ invoeren. Dan krijg je de volgende reeks stappen.
   \bredone {} &\Subst{\Subst{P}{M_1}{x_1}\ldots}{M_n}{x_n}
   \end{aligned}
 \end{multline*}
-De laatste regel zegt dat je iedere invoer $M_i$ op de plaats van de
-bijbehorende parameter $x_i$ in het functielichaam zet. Dat is precies
-wat een functie met meerdere invoeren moet doen.
+De laatste regel zegt letterlijk dat we in de definitie van de functie $M_i$ invullen voor $x_i$, en dat is precies wat
+we willen als we een functie op meer dan één invoer toepassen.
 \end{document}

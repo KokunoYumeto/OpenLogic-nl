@@ -10,98 +10,85 @@
 
 \olsection{Evenveel elementen}
 
-Bij eindige verzamelingen werkt ons gewone idee van ``grootte'' prima. Maar
-hoe zit het met oneindige verzamelingen? Als we een precieze regel willen om
-verzamelingen van \emph{elke} grootte te vergelijken, is het handig om
-eerst te zeggen wanneer twee verzamelingen even groot zijn. Frege geeft dit voorbeeld:
+We hebben wel een gevoel bij de ``grootte'' van een verzameling, en voor eindige verzamelingen
+werkt dat prima. Maar hoe zit het met oneindige verzamelingen? Willen we een precieze manier
+bedenken om twee verzamelingen van \emph{welke} grootte dan ook te vergelijken, dan kunnen we het
+best beginnen met te zeggen wanneer verzamelingen even groot zijn. Dit is Frege:
 \begin{quote}
-  Als een ober zeker wil weten dat hij precies evenveel messen als borden op
-  tafel heeft gelegd, hoeft hij geen van beide te tellen. Hij legt gewoon rechts
-  van elk bord een mes en zorgt dat elk mes rechts van een bord ligt. Zo hoort
-  bij elk bord precies één mes en bij elk mes precies één bord: het mes ligt
-  telkens rechts van het bord. \citep[\S70]{Frege1884}
+  Als een ober zeker wil weten dat hij precies evenveel messen als borden op tafel heeft gelegd,
+  dan hoeft hij geen van beide te tellen. Hij legt gewoon rechts van elk bord een mes, zodat elk
+  mes op tafel rechts van een bord ligt. De borden en de messen horen dan één op één bij elkaar,
+  en wel door steeds dezelfde plaats ten opzichte van elkaar. \citep[\S70]{Frege1884}
 \end{quote}
-Dit idee kunnen we nu precies opschrijven:
+Het inzicht in dit stukje kunnen we vangen in een precieze definitie:
 
 \begin{defn}\ollabel{comparisondef}
   $A$ is \emph{gelijkmachtig} met $B$, geschreven als $\cardeq{A}{B}$,
-  precies wanneer er !!a{bijection} $f \colon A \to B$ bestaat. Zo'n functie
-  koppelt de elementen één-op-één aan elkaar en slaat niets over.
+  precies als er !!a{bijection} $f \colon A \to B$ is.
 \end{defn}
 
 \begin{prop}\ollabel{equinumerosityisequi}
-De relatie ``evenveel elementen hebben'' is een equivalentierelatie.
+Gelijkmachtigheid is een equivalentierelatie.
 \end{prop}
 
 \begin{proof} 
-We moeten drie dingen laten zien: gelijkmachtigheid is reflexief, symmetrisch
-en transitief. Neem verzamelingen $A, B$ en $C$.
+We moeten laten zien dat gelijkmachtigheid reflexief, symmetrisch en transitief is. Neem
+verzamelingen $A, B$ en $C$.
 
-\emph{Reflexiviteit.} De functie $\Id{A} \colon A \to A$ stuurt elk element
-naar zichzelf: $\Id{A} (x) = x$ voor elke $x \in A$. Deze functie is
-!!a{bijection}. Dus
-$\cardeq{A}{A}$.
+\emph{Reflexief.} De identiteitsafbeelding $\Id{A} \colon A \to A$, met $\Id{A} (x) = x$ voor alle
+$x \in A$, is !!a{bijection}. Dus $\cardeq{A}{A}$.
 
-\emph{Symmetrie.} Stel dat $\cardeq{A}{B}$. Er is dan !!a{bijection}
-$f\colon A \to B$. Omdat $f$ !!{bijective} is, bestaat de omgekeerde functie
-$f^{-1}$ en is die ook !!{bijective}. Daarom is
+\emph{Symmetrisch.} Stel dat $\cardeq{A}{B}$, dus dat er !!a{bijection} $f\colon A \to B$ is. Omdat $f$ !!{bijective} is, bestaat de inverse $f^{-1}$, en die is ook !!{bijective}. Dus is
 $f^{-1}\colon B \to A$ !!a{bijection}, en dus $\cardeq{B}{A}$.
 
-\emph{Transitiviteit.} Stel dat $\cardeq{A}{B}$ en $\cardeq{B}{C}$. Dan zijn
-er !!{bijection}s $f\colon A \to B$ en $g\colon B \to C$. Voeren we die na
-elkaar uit, dan krijgen we de bijectieve functie $\comp{f}{g}\colon A \to C$.
-Daarom geldt $\cardeq{A}{C}$.
+\emph{Transitief.} Stel dat $\cardeq{A}{B}$ en $\cardeq{B}{C}$, dus dat er !!{bijection}s
+$f\colon A \to B$ en $g\colon B \to C$ zijn. Dan is de samenstelling $\comp{f}{g}\colon A \to C$
+!!{bijective}, dus $\cardeq{A}{C}$.
 \end{proof}
 
 \begin{prop}
-Als $\cardeq{A}{B}$, dan is $A$ precies dan !!{enumerable} als $B$ dat is.
+Als $\cardeq{A}{B}$, dan is $A$ !!{enumerable} precies als $B$ dat is.
 \end{prop}
 
 \begin{editorial}
-Het volgende bewijs gebruikt \olref[enm]{defn:enumerable} wanneer
-\olref[enm]{sec} is opgenomen. Anders gebruikt het
-\olref[enm-alt]{defn:enumerable}.
+Het volgende bewijs gebruikt \olref[enm]{defn:enumerable} als \olref[enm]{sec} erin staat, en
+anders \olref[enm-alt]{defn:enumerable}.
 \end{editorial}
 
 \begin{proof}
-Stel dat $\cardeq{A}{B}$. Dan is er !!a{bijection} $f \colon A
-\to B$. Stel ook dat $A$ !!{enumerable} is.
+Stel dat $\cardeq{A}{B}$, zodat er !!a{bijection} $f \colon A \to B$ is, en stel dat $A$ !!{enumerable} is.
 \oliflabeldef{sfr:siz:enm:defn:enumerable}{
-  Dan is $A = \emptyset$, of er is een surjectieve functie
-  $g\colon \PosInt \to A$. Als $A = \emptyset$, dan is ook $B = \emptyset$
-  (anders zou er !!a{element}~$y \in B$ zijn, terwijl er geen $x \in
-  A$ is met $g(x) = y$). In het andere geval is $g\colon \PosInt \to A$
-  !!{surjective}. Dan is $\comp{g}{f} \colon \PosInt \to B$ ook
-  !!{surjective}. Neem om dat te zien een $y \in B$. Omdat $f$
-  !!{surjective} is, is er een $x \in A$ met $f(x) = y$. Omdat
-  $g$ !!{surjective} is, is er een $n \in \PosInt$ met $g(n) =
-  x$. Dus
+  Dan is $A = \emptyset$, of er is !!a{surjective}s functie $g\colon \PosInt \to A$. Als
+  $A = \emptyset$, dan is ook $B = \emptyset$ (anders was er !!a{element}~$y \in B$, maar geen
+  $x \in A$ met $g(x) = y$). Is er wel !!a{surjective}s $g\colon \PosInt \to A$, dan is
+  $\comp{g}{f} \colon \PosInt \to B$ !!{surjective}. Want neem een $y \in B$. Omdat $f$
+  !!{surjective} is, is er een $x \in A$ waarvoor $f(x) = y$. En omdat $g$ !!{surjective} is, is
+  er een $n \in \PosInt$ waarvoor $g(n) = x$. Dus
 \[
 (\comp{g}{f})(n) = f(g(n)) = f(x) = y
 \]
-en daarmee is $\comp{g}{f}$ !!{surjective}. De functie $\comp{g}{f}$ somt
-dus de hele verzameling~$B$ op. Daarom is $B$~!!{enumerable}.}
+en daarmee is $\comp{g}{f}$ !!{surjective}. Dus is $\comp{g}{f}$ een opsomming van~$B$, en
+$B$~is !!{enumerable}.}
 {
-  Dan is $A = \emptyset$, of er is !!a{bijection}~$g$ waarvan het bereik
-  $A$ is en het domein $\Nat$ of een eerste stuk van de natuurlijke getallen. Als
-  $A = \emptyset$, dan is ook $B = \emptyset$ (anders zou er een~$y \in B$
-  zijn zonder een $x \in A$ waarvoor $g(x) = y$). Neem dus zo'n
-  !!{bijection}~$g$. Dan is $\comp{g}{f}$ !!a{bijection} met bereik~$B$ en
-  met hetzelfde domein als~$g$ (dus $\Nat$ of een eerste stuk daarvan).
-  Daarom is $B$ !!{enumerable}.}
+  Dan is $A = \emptyset$, of er is !!a{bijection}~$g$ met
+  bereik $A$ en als domein ofwel $\Nat$, ofwel een beginstuk van de natuurlijke getallen. Als
+  $A = \emptyset$, dan is ook $B = \emptyset$ (anders was er een~$y \in B$ zonder een $x \in A$
+  waarvoor $g(x) = y$). Stel dus dat we onze !!{bijection}~$g$ hebben. Dan is $\comp{g}{f}$
+  !!a{bijection} met bereik~$B$ en met hetzelfde domein als~$g$ (dus $\Nat$ of een beginstuk
+  ervan), en dus is $B$ !!{enumerable}.}
 
-Als $B$ !!{enumerable} is, laat hetzelfde argument zien dat $A$
-!!{enumerable} is. We gebruiken dan de !!{bijection} $f^{-1}\colon B \to A$
-in plaats van~$f$.
+Andersom gaat het net zo. Is $B$ !!{enumerable}, dan herhalen we het argument
+met de !!{bijection} $f^{-1}\colon B \to A$ in plaats van~$f$, en is $A$ dus
+ook !!{enumerable}.
 \end{proof}
 
 \begin{prob}
-Laat zien dat als $\cardeq{A}{C}$ en $\cardeq{B}{D}$, en $A \cap B =
-C \cap D = \emptyset$, dan $\cardeq{A \cup B}{C \cup D}$.
+Laat zien: als $\cardeq{A}{C}$ en $\cardeq{B}{D}$, en $A \cap B =
+C \cap D = \emptyset$, dan is $\cardeq{A \cup B}{C \cup D}$.
 \end{prob}
 
 \begin{prob}
-Laat zien dat als $A$ oneindig en !!{enumerable} is, dan
+Laat zien: als $A$ oneindig en !!{enumerable} is, dan is
 $\cardeq{A}{\Nat}$.
 \end{prob}
 \end{document}

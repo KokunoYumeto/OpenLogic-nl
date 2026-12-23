@@ -7,12 +7,9 @@
 \begin{document}
 
 \olfileid[nl-gewoon]{cmp}{thy}{slf}
-\olsection{Een functie met zichzelf definiëren}
+\olsection{Functies definiëren met zelfverwijzing}
 
-Het kan handig zijn om een functie met zichzelf te definiëren. Neem
-bijvoorbeeld berekenbare functies $k$, $l$ en~$m$. Het voorgaande lemma
-bij de recursiestelling zegt dat er dan een partiële berekenbare
-functie~$f$ bestaat waarvoor bij elke~$y$ geldt:
+Het is in het algemeen handig om functies met behulp van zichzelf te kunnen definiëren. Neem bijvoorbeeld berekenbare functies $k$, $l$ en~$m$. Dan zegt de dekpuntsstelling ons dat er een partieel berekenbare functie~$f$ is waarvoor bij elke~$y$ geldt:
 \[
 f(y) \simeq
 \begin{cases}
@@ -20,7 +17,7 @@ k(y) & \text{als $l(y) = 0$} \\
 f(m(y)) & \text{anders.}
 \end{cases}
 \]
-Hoe krijgen we die $f$ precies? Eerst definiëren we
+Preciezer: je krijgt $f$ door eerst
 \[
 g(x,y) \simeq
 \begin{cases}
@@ -28,12 +25,9 @@ k(y) & \text{als $l(y) = 0$} \\
 \cfind{x}(m(y)) & \text{anders}
 \end{cases}
 \]
-Daarna gebruiken we het lemma om een index~$e$ te vinden waarvoor
-$\cfind{e}(y) = g(e,y)$.
+te nemen, en dan met de dekpuntsstelling een index~$e$ te vinden waarvoor $\cfind{e}(y) = g(e,y)$.
 
-Een concreet voorbeeld is de grootste gemeenschappelijke deler. Deze
-functie geeft het grootste getal dat beide invoergetallen zonder rest
-deelt. We schrijven haar als $\fn{gcd}(u,v)$ en kunnen haar zo definiëren:
+Een concreet voorbeeld is de ``grootste gemene deler''. Die functie, $\fn{gcd}(u,v)$, kun je definiëren door
 \[
 \fn{gcd}(u,v) \simeq
 \begin{cases}
@@ -41,17 +35,9 @@ v & \text{als $u = 0$} \\
 \fn{gcd}(\fn{mod}(v, u), u) & \text{anders}
 \end{cases}
 \]
-Hier is $\fn{mod}(v, u)$ de rest die overblijft wanneer we $v$ door~$u$
-delen. Het lemma laat zien dat $\fn{gcd}$ partieel berekenbaar is. (We
-kunnen dit inderdaad in de bovenstaande vorm schrijven als $y$ het paar
-$\tuple{u, v}$ codeert.) Met inductie naar~$u$ kunnen we daarna bewijzen
-dat $\fn{gcd}$ bij elke invoer een uitkomst geeft en dus totaal is.
+waarbij $\fn{mod}(v, u)$ de rest is als je $v$ door~$u$ deelt. Met de dekpuntsstelling zie je dat $\fn{gcd}$ partieel berekenbaar is. (Je kunt dit namelijk in de vorm van hierboven schrijven, door $y$ het paar $\tuple{u, v}$ te laten coderen.) En met inductie naar~$u$ zie je daarna dat $\fn{gcd}$ zelfs totaal is.
 
-Je kunt natuurlijk veel ingewikkeldere zelfverwijzende definities maken
-dan deze voorbeelden. De meeste programmeertalen laten je op de een of
-andere manier een functie met zichzelf definiëren. Dat is iets minder
-opmerkelijk dan een functie te definiëren met behulp van een \emph{index}
-van het algoritme dat de functie berekent. De recursiestelling maakt dat
-laatste in volle algemeenheid mogelijk.
+Je kunt natuurlijk definities met zelfverwijzing in elkaar draaien die een stuk ingewikkelder zijn dan deze voorbeelden. In de meeste programmeertalen kun je op de een of andere manier functies met behulp van zichzelf definiëren. Dat is wel wat minder spectaculair dan een functie definiëren met behulp van een \emph{index} van een algoritme dat die functie
+berekent. En dat is wat je met de dekpuntsstelling in volle algemeenheid kunt doen.
 
 \end{document}

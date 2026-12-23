@@ -13,46 +13,45 @@
 \olsection{Een model bouwen}
 
 \begin{explain}
-\iftag{FOL}{Voorlopig laten we~$\eq$ buiten beschouwing. We willen dus
-  alleen bewijzen dat een consistente verzameling~$\Gamma$ van
-  !!{sentence}s zonder~$\eq$ vervulbaar is. We breiden~$\Gamma$ uit tot
-  een verzameling~$\Gamma^*$ die consistent, !!{complete} en verzadigd is.
-  Daaruit bouwen we een model~$\Struct{M(\Gamma^*)}$. Als domein nemen we
-  alle gesloten termen van~$\Lang{L'}$. Elk !!{constant} verwijst naar
-  zichzelf. Sterker nog: voor elke gesloten term~$t$ geldt
-  $\Value{t}{M(\Gamma^*)} = t$. Aan elk !!{predicate} geven we zo'n
-  extensie dat een atomaire !!{sentence} precies dan waar is in
-  $\Struct{M(\Gamma^*)}$ wanneer zij in~$\Gamma^*$ zit. Daardoor zijn alle
-  atomaire !!{sentence}s uit~$\Gamma^*$ waar in
-  $\Struct{M(\Gamma^*)}$. De andere
-  zinnen zijn ook waar, omdat~$\Gamma^*$ consistent, volledig en
-  verzadigd is.}{We kunnen nu !!a{valuation} maken die elk
-  $!A \in \Gamma$ waar maakt. Eerst gebruiken we het lemma van Lindenbaum.
-  Dat geeft een volledige consistente verzameling
-  $\Gamma^* \supseteq \Gamma$. Daarna laten we de
-  !!{propositional variable}s in~$\Gamma^*$ bepalen welke
-  waardering~$\pAssign v(\Gamma^*)$ we nemen.}
+\iftag{FOL}{We maken ons voorlopig nog geen zorgen over~$\eq$. Dat wil
+  zeggen: we willen alleen laten zien dat een consistente
+  verzameling~$\Gamma$ van !!{sentence}s waar~$\eq$ niet in voorkomt,
+  vervulbaar is. We breiden~$\Gamma$ eerst uit tot een consistente,
+  !!{complete}s en verzadigde verzameling~$\Gamma^*$. Het
+  model~$\Struct{M(\Gamma^*)}$ is dan makkelijk te definiëren. Als domein
+  nemen we de verzameling gesloten termen van~$\Lang{L'}$. Elk !!{constant}
+  kennen we aan zichzelf toe, en we zorgen er ook in het algemeen voor dat
+  voor elke gesloten term~$t$ geldt: $\Value{t}{M(\Gamma^*)} = t$. De
+  !!{predicate}s geven we zo'n betekenis dat een atomaire !!{sentence} waar
+  is in $\Struct{M(\Gamma^*)}$ precies als hij in~$\Gamma^*$ zit. Daarmee
+  zijn natuurlijk alle atomaire !!{sentence}s uit~$\Gamma^*$ waar in
+  $\Struct{M(\Gamma^*)}$. De andere zijn dat ook, mits de~$\Gamma^*$ waar we
+  mee beginnen consistent, volledig en verzadigd is.}{We kunnen nu
+  !!a{valuation} definiëren die elke $!A \in \Gamma$ waar maakt. Daarvoor
+  gebruiken we eerst het lemma van Lindenbaum: dat geeft ons een volledige
+  consistente $\Gamma^* \supseteq \Gamma$. Dan laten we de
+  !!{propositional variable}s in~$\Gamma^*$ bepalen wat
+  $\pAssign v(\Gamma^*)$ is.}
 \end{explain}
 
 \iftag{FOL}{%
 \begin{defn}[Termmodel]
 \ollabel{defn:termmodel}
-Neem een !!{complete}s, consistente en verzadigde verzameling
-$\Gamma^*$ van !!{sentence}s in een taal~$\Lang L$. Het
-\emph{termmodel}~$\Struct M(\Gamma^*)$ van $\Gamma^*$ is de volgende
-!!{structure}:
+Laat $\Gamma^*$ !!a{complete}s, consistente en verzadigde verzameling
+!!{sentence}s zijn in een taal~$\Lang L$. Het \emph{termmodel}~$\Struct
+M(\Gamma^*)$ van $\Gamma^*$ is de !!{structure} die zo is gedefinieerd:
 \begin{enumerate}
-\item Het !!{domain}~$\Domain{M(\Gamma^*)}$ bestaat uit alle gesloten
-  termen van~$\Lang L$.
-\item Een !!{constant} $c$ verwijst naar $c$ zelf:
+\item Het !!{domain}~$\Domain{M(\Gamma^*)}$ is de verzameling van alle
+  gesloten termen van~$\Lang L$.
+\item De betekenis van een !!{constant} $c$ is $c$ zelf:
   $\Assign{c}{M(\Gamma^*)} = c$.
-\item Krijgt het !!{function}~$f$ de gesloten termen $t_1$, \dots, $t_n$
-  als invoer, dan is zijn uitkomst de gesloten term
-  $f(t_1, \dots, t_n)$:
+\item Aan het !!{function}~$f$ kennen we de functie toe die, als je er de
+  gesloten termen $t_1$, \dots, $t_n$ in stopt, de gesloten term $f(t_1,
+  \dots, t_n)$ als waarde heeft:
 \[
 \Assign{f}{M(\Gamma^*)}(t_1, \dots, t_n) = f(t_1,\dots, t_n)
 \]
-\item Is $R$ een $n$-plaatsig !!{predicate}, dan geldt
+\item Als $R$ een $n$-plaatsig !!{predicate} is, dan geldt
   \[
   \tuple{t_1, \dots,
   t_n} \in \Assign{R}{M(\Gamma^*)} \text{ precies als } \Atom{R}{t_1, \dots,
@@ -63,8 +62,8 @@ $\Gamma^*$ van !!{sentence}s in een taal~$\Lang L$. Het
 }{%
 \begin{defn}
 \ollabel{defn:termmodel}
-Neem een volledige consistente verzameling $\Gamma^*$ van
-!!{formula}s. We definiëren
+Stel dat $\Gamma^*$ een volledige consistente verzameling !!{formula}s is.
+Dan nemen we
 \[
 \pAssign v(\Gamma^*)(p) = \begin{cases}
   \True & \text{als $p \in \Gamma^*$}\\
@@ -75,55 +74,51 @@ Neem een volledige consistente verzameling $\Gamma^*$ van
 }
 
 \iftag{FOL}{%
-Nu controleren we dat werkelijk $\Value{t}{M(\Gamma^*)} = t$.
-
+We gaan nu na dat inderdaad $\Value{t}{M(\Gamma^*)} = t$.
 \begin{lem} 
-\ollabel{lem:val-in-termmodel} Neem het termmodel
-$\Struct M(\Gamma^*)$ uit \olref{defn:termmodel}. Dan geldt
-$\Value{t}{M(\Gamma^*)} = t$.
+\ollabel{lem:val-in-termmodel} Voor het termmodel $\Struct M(\Gamma^*)$
+uit \olref{defn:termmodel} geldt $\Value{t}{M(\Gamma^*)} = t$.
 \end{lem}
 \begin{proof} 
- We bewijzen dit met inductie naar $t$. Eerst het basisgeval: als $t$
- !!a{constant} is, volgt de bewering meteen uit de definitie van het
- termmodel. Neem voor de volgende stap gesloten termen
- $t_1, \ldots, t_n$ waarvoor $\Value{t_i}{M(\Gamma^*)} = t_i$, en neem
- een !!{function}~$f$ met $n$ argumenten. Dan
+ Dat gaat met inductie naar $t$. Het begin, waar $t$ !!a{constant} is,
+ volgt meteen uit de definitie van het termmodel. Voor de inductiestap nemen
+ we aan dat $t_1, \ldots, t_n$ gesloten termen zijn waarvoor
+ $\Value{t_i}{M(\Gamma^*)} = t_i$, en dat $f$ een $n$-plaatsig !!{function}
+ is. Dan is
 \begin{align*}
 \Value{f(t_1,\ldots,t_n)}{M(\Gamma^*)} &= \Assign{f}{M(\Gamma^*)}(\Value{t_1}
  {M(\Gamma^*)}, 
 \ldots, \Value{t_n}{M(\Gamma^*)}) \\
 &= \Assign{f}{M(\Gamma^*)}(t_1, \dots, t_n) \\
 &= f(t_1,\dots, t_n).
-\end{align*} 
-De inductie laat dus zien dat dit voor elke gesloten term~$t$ geldt.
+\end{align*}
+Dus geldt het, met inductie, voor elke gesloten term~$t$.
 \end{proof}
 }
 
 \iftag{FOL}{%
 \begin{explain}
-  \iftag{prvEx}{Een !!{structure}~$\Struct{M}$ kan een existentieel
-    gekwantificeerde !!{sentence}~$\lexists[x][!A(x)]$ waar maken zonder
-    ook maar één invulling~$!A(t)$ waar te maken.}{}
-  \iftag{prvAll}{Een !!{structure}~$\Struct{M}$ kan elke invulling
-    $!A(t)$ van een universeel gekwantificeerde
-    !!{sentence}~$\lforall[x][!A(x)]$ waar maken, terwijl
-    $\lforall[x][!A(x)]$ zelf niet waar is.}{} De reden is dat niet elk
-  !!{element} van~$\Domain{M}$ de waarde van een gesloten term hoeft te
-  zijn: $\Struct{M}$ hoeft niet gedekt te zijn. Daarom gebruikt de
-  definitie van vervulling toekenningen van waarden aan variabelen. Bij
-  ons termmodel~$\Struct{M(\Gamma^*)}$ is dat probleem er niet. Dit model
-  is namelijk wel gedekt. Het volgende resultaat zegt precies wat
-  daaruit volgt.
+  \iftag{prvEx}{Een !!{structure}~$\Struct{M}$ kan !!a{sentence} met een
+    ``er is een''-kwantor, $\lexists[x][!A(x)]$, waar maken zonder ook maar
+    één invulling~$!A(t)$ ervan waar te maken.}{} \iftag{prvAll}{Een
+    !!{structure}~$\Struct{M}$ kan ook alle invullingen~$!A(t)$ van
+    !!a{sentence} met een ``voor alle''-kwantor, $\lforall[x][!A(x)]$, waar
+    maken zonder $\lforall[x][!A(x)]$ zelf waar te maken.}{} Dat komt doordat in het
+  algemeen niet elk !!{element} van~$\Domain{M}$ de waarde van een gesloten
+  term is ($\Struct{M}$ hoeft niet gedekt te zijn). Daarom loopt de
+  definitie van vervulling via toekenningen. Bij ons
+  termmodel~$\Struct{M(\Gamma^*)}$ zou dat niet nodig zijn, want dat is wél
+  gedekt, en dan geldt het volgende.
 \end{explain}
 
 \begin{prop}
 \ollabel{prop:quant-termmodel}
-Neem het termmodel $\Struct M(\Gamma^*)$ uit \olref{defn:termmodel}.
+Laat $\Struct M(\Gamma^*)$ het termmodel uit \olref{defn:termmodel} zijn.
 \begin{tagenumerate}{prvEx,prvAll}
 \tagitem{prvEx}{$\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ precies als
   $\Sat{M(\Gamma^*)}{!A(t)}$ voor minstens één gesloten term~$t$.}{}
 \tagitem{prvAll}{$\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ precies als
-  $\Sat{M(\Gamma^*)}{!A(t)}$ voor elke gesloten term~$t$.}{}
+  $\Sat{M(\Gamma^*)}{!A(t)}$ voor alle gesloten termen~$t$.}{}
 \end{tagenumerate}
 \end{prop}
 
@@ -131,32 +126,30 @@ Neem het termmodel $\Struct M(\Gamma^*)$ uit \olref{defn:termmodel}.
 \begin{tagenumerate}{prvEx,prvAll}
 \tagitem{prvEx}{%
   \iftag{probEx}{Opgave.}{Volgens \olref[syn][ass]{prop:sat-quant} geldt
-    $\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ precies als er minstens één
-    toekenning~$s$ van waarden aan variabelen is waarvoor
-    $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Het domein $\Domain{M(\Gamma^*)}$
-    bestaat uit de gesloten termen van~$\Lang{L}$. De vorige voorwaarde
-    geldt daarom precies als er minstens één gesloten term~$t$ is met
+    $\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ precies als voor minstens één
+    toekenning~$s$ geldt: $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Omdat
+    $\Domain{M(\Gamma^*)}$ uit de gesloten termen van~$\Lang{L}$ bestaat,
+    is dat zo precies als er minstens één gesloten term~$t$ is met
     $s(x) = t$ en $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Volgens
-    \olref[fol][syn][ext]{prop:ext-formulas}
-    geldt $\Sat{M(\Gamma^*)}{!A(x)}[s]$ precies als
-    $\Sat{M(\Gamma^*)}{!A(t)}[s]$, waarbij $s(x) = t$. Volgens
+    \olref[fol][syn][ext]{prop:ext-formulas} geldt
+    $\Sat{M(\Gamma^*)}{!A(x)}[s]$ precies als
+    $\Sat{M(\Gamma^*)}{!A(t)}[s]$, met $s(x) = t$. En volgens
     \olref[fol][syn][ass]{prop:sentence-sat-true} geldt
-    $\Sat{M(\Gamma^*)}{!A(t)}[s]$ precies als
-    $\Sat{M(\Gamma^*)}{!A(t)}$, want $!A(t)$ is een zin.}}{}
+    $\Sat{M(\Gamma^*)}{!A(t)}[s]$ precies als $\Sat{M(\Gamma^*)}{!A(t)}$,
+    want $!A(t)$ is een zin.}}{}
 \tagitem{prvAll}{%
   \iftag{probAll}{Opgave.}{Volgens \olref[syn][ass]{prop:sat-quant} geldt
     $\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ precies als voor elke
-    toekenning $s$ van waarden aan variabelen,
-    $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Het domein $\Domain{M(\Gamma^*)}$
-    bestaat uit de gesloten termen van~$\Lang{L}$. Bij elke gesloten
-    term~$t$ kunnen we dus $s(x) = t$ kiezen. Omgekeerd is $s(x)$ bij
-    elke toekenning een bepaalde gesloten term~$t$. Volgens
-    \olref[fol][syn][ext]{prop:ext-formulas} geldt
+    toekenning $s$ geldt: $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Je weet nog dat
+    $\Domain{M(\Gamma^*)}$ uit de gesloten termen van~$\Lang{L}$ bestaat.
+    Voor elke gesloten term~$t$ is er dus zo'n toekenning met $s(x) = t$,
+    en bij elke toekenning is $s(x)$ een of andere gesloten term~$t$.
+    Volgens \olref[fol][syn][ext]{prop:ext-formulas} geldt
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$ precies als
-    $\Sat{M(\Gamma^*)}{!A(t)}[s]$, waarbij $s(x) = t$. Volgens
+    $\Sat{M(\Gamma^*)}{!A(t)}[s]$, met $s(x) = t$. En volgens
     \olref[fol][syn][ass]{prop:sentence-sat-true} geldt
-    $\Sat{M(\Gamma^*)}{!A(t)}[s]$ precies als
-    $\Sat{M(\Gamma^*)}{!A(t)}$, want $!A(t)$ is een zin.}}{}
+    $\Sat{M(\Gamma^*)}{!A(t)}[s]$ precies als $\Sat{M(\Gamma^*)}{!A(t)}$,
+    want $!A(t)$ is een zin.}}{}
 \end{tagenumerate}
 \end{proof}
 }{}
@@ -168,8 +161,9 @@ Maak het bewijs van \olref[fol][com][mod]{prop:quant-termmodel} af.
 \tagendprob
 
 \begin{lem}[Waarheidslemma]
-\ollabel{lem:truth} \iftag{FOL}{Neem aan dat $!A$ geen~$\eq$ bevat. Dan}{}
-geldt $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ precies als
+\ollabel{lem:truth} \iftag{FOL}{Stel dat~$\eq$ niet in $!A$ voorkomt. Dan
+geldt}{Er geldt}
+$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ precies als
 $!A \in \Gamma^*$.
 \end{lem}
 
@@ -178,112 +172,105 @@ We bewijzen de twee richtingen tegelijk, met inductie naar $!A$.
 \begin{enumerate}
 \tagitem{prvFalse}{\indcase{!A}{\lfalse}
   {$\iftag{FOL}{\Sat/{M(\Gamma^*)}{\lfalse}}{\pSat/{v(\Gamma^*)}{\lfalse}}$
-    volgens de definitie van vervulling. Tegelijk is
-    $\lfalse \notin \Gamma^*$, want $\Gamma^*$ is consistent.}}{}
+    volgens de definitie van vervulling. En ook is $\lfalse \notin
+    \Gamma^*$, want $\Gamma^*$ is consistent.}}{}
 
 \tagitem{prvTrue}{\indcase{!A}{\ltrue}
   {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\ltrue}$
-    volgens de definitie van vervulling. Ook is $\ltrue \in \Gamma^*$:
-    de verzameling $\Gamma^*$ is consistent en !!{complete}, en
-    $\Gamma^* \Proves \ltrue$.}}{}
+    volgens de definitie van vervulling. En ook is $\ltrue \in \Gamma^*$,
+    want $\Gamma^*$ is consistent en !!{complete}, en $\Gamma^* \Proves
+    \ltrue$.}}{}
 
 \tagitem{FOL}{\indcase{!A}{R(t_1, \dots, t_n)}
-  {$\Sat{M(\Gamma^*)}{\Atom{R}{t_1, \dots, t_n}}$ precies als
-    $\tuple{t_1, \dots, t_n} \in \Assign{R}{M(\Gamma^*)}$, volgens de
-    definitie van vervulling. Dat geldt weer precies als
-    $R(t_1, \dots, t_n) \in \Gamma^*$, volgens de bouw van
-    $\Struct M(\Gamma^*)$.}}{
-    \indcase{!A}{p}{$\pSat{v(\Gamma^*)}{p}$ precies als
-    $\pAssign v(\Gamma^*)(p) = \True$, volgens de definitie van
-    vervulling. Dat geldt weer precies als $p \in \Gamma^*$, volgens de
-    bouw van $\pAssign v(\Gamma^*)$.}}
+  {$\Sat{M(\Gamma^*)}{\Atom{R}{t_1, \dots, t_n}}$ precies als $\tuple{t_1,
+    \dots, t_n} \in \Assign{R}{M(\Gamma^*)}$ (volgens de definitie van
+    vervulling), en dat is zo precies als $R(t_1, \dots, t_n) \in \Gamma^*$
+    (zo hebben we $\Struct M(\Gamma^*)$ gebouwd).}}{%
+  \indcase{!A}{p}{$\pSat{v(\Gamma^*)}{p}$ precies als $\pAssign
+    v(\Gamma^*)(p) = \True$ (volgens de definitie van vervulling), en dat is
+    zo precies als $p \in \Gamma^*$ (zo hebben we $\pAssign v(\Gamma^*)$
+    gemaakt).}}
 
 \tagitem{prvNot}{%
   \indcase{!A}{\lnot !B}
     {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$ precies
-    als $\iftag{FOL}{\Sat/{M(\Gamma^*)}{!B}}{\pSat/{v(\Gamma^*)}{!B}}$,
-    volgens de definitie van vervulling. Volgens de inductieaanname geldt
-    $\iftag{FOL}{\Sat/{M(\Gamma^*)}{!B}}{\pSat/{v(\Gamma^*)}{!B}}$ precies
-    als $!B \notin \Gamma^*$. Omdat $\Gamma^*$ consistent en
-    !!{complete} is, geldt $!B \notin \Gamma^*$ precies als
-    $\lnot !B \in \Gamma^*$.}}{}
+    als $\iftag{FOL}{\Sat/{M(\Gamma^*)}{!B}}{\pSat/{v(\Gamma^*)}{!B}}$
+    (volgens de definitie van vervulling). Volgens de inductiehypothese
+    geldt $\iftag{FOL}{\Sat/{M(\Gamma^*)}{!B}}{\pSat/{v(\Gamma^*)}{!B}}$
+    precies als $!B \notin \Gamma^*$. En omdat $\Gamma^*$ consistent en
+    !!{complete} is, is $!B \notin \Gamma^*$ precies als $\lnot !B \in
+    \Gamma^*$.}}{}
 
 \tagitem{prvAnd}{%
 \iftag{probAnd}{%
   \indcase!{!A}{!B \land !C}{}}{%
   \indcase{!A}{!B \land
     !C}{$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$
-    precies als
-    $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!B}$ en
-    $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ gelden,
-    volgens de definitie van vervulling. Volgens de inductieaanname is
-    dat precies zo als zowel $!B \in \Gamma^*$ als $!C \in \Gamma^*$.
-    Volgens \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-and} geldt dat weer
-    precies als $(!B \land !C) \in \Gamma^*$.}}}{}
+    precies als $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!B}$ en
+    $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ allebei gelden
+    (volgens de definitie van vervulling), en dat is zo precies als $!B \in
+    \Gamma^*$ en $!C \in \Gamma^*$ allebei gelden (volgens de
+    inductiehypothese). Volgens
+    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-and} is dat zo precies als
+    $(!B \land !C) \in \Gamma^*$.}}}{}
 
 \tagitem{prvOr}{%
 \iftag{probOr}{%
   \indcase!{!A}{!B \lor !C}{}}{%
   \indcase{!A}{!B \lor !C}
     {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$
-     precies als $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!B}$ of
-     $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ geldt,
-     volgens de definitie van vervulling. Volgens de inductieaanname is
-     dat precies zo als $!B \in \Gamma^*$ of $!C \in \Gamma^*$.
-     Volgens \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-or} geldt dat weer
-     precies als $(!B \lor !C) \in \Gamma^*$.}}}{}
+    precies als $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!B}$ of
+    $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ (volgens de
+    definitie van vervulling), en dat is zo precies als $!B \in \Gamma^*$ of
+    $!C \in \Gamma^*$ (volgens de inductiehypothese). En dat is weer zo
+    precies als $(!B \lor !C) \in \Gamma^*$ (volgens
+    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-or}).}}}{}
   
 \tagitem{prvIf}{%
 \iftag{probIf}{%
   \indcase!{!A}{!B \lif !C}{}}{%
   \indcase{!A}{!B \lif !C}
     {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$
-     precies als $\iftag{FOL}{\Sat/{M(\Gamma^*)}}{\pSat/{v(\Gamma^*)}}{!B}$
-     of $\iftag{FOL}{\Sat{M (\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ geldt,
-     volgens de definitie van vervulling. Volgens de inductieaanname is
-     dat precies zo als $!B \notin \Gamma^*$ of $!C \in \Gamma^*$.
-     Volgens \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if} geldt dat weer
-     precies als $(!B \lif !C) \in \Gamma^*$.}}}{}
+    precies als $\iftag{FOL}{\Sat/{M(\Gamma^*)}}{\pSat/{v(\Gamma^*)}}{!B}$
+    of $\iftag{FOL}{\Sat{M (\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ (volgens de
+    definitie van vervulling), en dat is zo precies als $!B \notin \Gamma^*$
+    of $!C \in \Gamma^*$ (volgens de inductiehypothese). En dat is weer zo
+    precies als $(!B \lif !C) \in \Gamma^*$ (volgens
+    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if}).}}}{}
 
 \iftag{FOL}{%
 \tagitem{prvAll}{%
   \iftag{probAll}{%
     \indcase!{!A}{\lforall[x][!B(x)]}{}}{%
     \indcase{!A}{\lforall[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ precies
-      als $\Sat{M(\Gamma^*)}{!B(t)}$ voor elke term~$t$, volgens
-      \olref{prop:quant-termmodel}. De inductieaanname zegt dat dit precies
-      zo is als $!B(t) \in \Gamma^*$ voor elke term~$t$. Volgens
-      \olref[hen]{prop:saturated-instances} geldt dat weer precies als
-      $\lforall[x][!A(x)] \in \Gamma^*$.}}}{}
-
+      als $\Sat{M(\Gamma^*)}{!B(t)}$ voor alle termen~$t$
+      (\olref{prop:quant-termmodel}). Volgens de inductiehypothese is dat zo
+      precies als $!B(t) \in \Gamma^*$ voor alle termen~$t$. En dat is weer
+      zo precies als $\lforall[x][!A(x)] \in \Gamma^*$, volgens
+      \olref[hen]{prop:saturated-instances}.}}}{}
 \tagitem{prvEx}{%
   \iftag{probEx}{%
     \indcase!{!A}{\lexists[x][!B(x)]}{}}{%
     \indcase{!A}{\lexists[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ precies
-      als $\Sat{M(\Gamma^*)}{!B(t)}$ voor minstens één term~$t$, volgens
-      \olref{prop:quant-termmodel}. De inductieaanname zegt dat dit precies
-      zo is als $!B(t) \in \Gamma^*$ voor minstens één term~$t$. Volgens
-      \olref[hen]{prop:saturated-instances} geldt dat weer precies als
-      $\lexists[x][!B(x)] \in \Gamma^*$.}}}{}
+      als $\Sat{M(\Gamma^*)}{!B(t)}$ voor minstens één term~$t$
+      (\olref{prop:quant-termmodel}). Volgens de inductiehypothese is dat zo
+      precies als $!B(t) \in \Gamma^*$ voor minstens één term~$t$. En dat is
+      weer zo precies als $\lexists[x][!B(x)] \in \Gamma^*$, volgens
+      \olref[hen]{prop:saturated-instances}.}}}{}
 }{}
 \end{enumerate}
 \end{proof}
 
-
 \tagprob[FOL]{probOr,probAnd,probIf,probEx,probAll}
-
 \begin{prob}
 Maak het bewijs van \olref[fol][com][mod]{lem:truth} af.
 \end{prob}
-
 \tagendprob
 
 \tagprob[notFOL]{probOr,probAnd,probIf}
-
 \begin{prob}
 Maak het bewijs van \olref[pl][com][mod]{lem:truth} af.
 \end{prob}
-
 \tagendprob
 
 \end{document}

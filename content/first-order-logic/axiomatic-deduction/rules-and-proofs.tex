@@ -13,88 +13,80 @@
 \olsection{Regels en \printtoken{p}{derivation}}
 
 \begin{explain}
-  Axiomatische !!{derivation}s horen bij de eenvoudigste stelsels van
-  afleidingsregels in de logica. !!^a{derivation} is gewoon een rij
-  !!{formula}s. Elke !!{formula} in die rij moet aan een van twee
-  voorwaarden voldoen. De formule is een invulling van een axioma, dus
-  van een vaste grondaanname van het formele systeem. Of de formule
-  volgt volgens een afleidingsregel uit een of meer eerdere
-  !!{formula}s in de rij. De laatste !!{formula} in de rij is wat de
-  !!{derivation} afleidt.
+  Axiomatische !!{derivation}s zijn misschien wel het eenvoudigste
+  !!{derivation}{}ssysteem voor de logica. !!^a{derivation} is gewoon een
+  rij !!{formula}s, al is niet elke rij goed: elke !!{formula} erin moet
+  een invulling van een axioma zijn, of met een afleidingsregel volgen uit
+  een of meer !!{formula}s die er in de rij aan voorafgaan. Wat je zo hebt
+  afgeleid, is de laatste !!{formula}.
 \end{explain}
 
 \begin{defn}[!!^{derivability}]
-Neem een verzameling~$\Gamma$ van !!{formula}s van $\Lang L$. Een
-\emph{!!{derivation}} uit~$\Gamma$ is een eindige rij $!A_1$,
-\dots,~$!A_n$ van !!{formula}s. Bij elk nummer $i \le n$ moet een van
-de volgende gevallen gelden:
+Als $\Gamma$ een verzameling !!{formula}s van $\Lang L$ is, dan is een
+\emph{!!{derivation}} uit~$\Gamma$ een eindige rij $!A_1$,
+\dots,~$!A_n$ van !!{formula}s waarin voor elke $i \le n$ een van deze
+dingen geldt:
 \begin{enumerate}
-\item $!A_i \in \Gamma$.
-\item $!A_i$ is een axioma.
-\item $!A_i$ volgt volgens een afleidingsregel uit een formule $!A_j$
-  (en soms ook $!A_k$). Daarbij geldt $j < i$ (en $k < i$): de
-  benodigde formules staan dus eerder in de rij.
+\item $!A_i \in \Gamma$; of
+\item $!A_i$ is een axioma; of
+\item $!A_i$ volgt met een afleidingsregel uit een $!A_j$ (en een
+  $!A_k$) met $j < i$ (en $k < i$).
 \end{enumerate}
 \end{defn}
 
-Of een !!{derivation} correct is, hangt af van de regels die we
-gebruiken en van wat we als axioma nemen. Een afleidingsregel heeft de
-vorm ``als dit geldt, dan geldt dat.'' Hij zegt dat stap~$!A_i$ in
-!!a{derivation} correct is zodra aan bepaalde voorwaarden is voldaan.
+Of zo'n rij correct is, hangt er dus van af welke regels we toestaan (en
+natuurlijk wat we als axioma's nemen). Een regel heeft de vorm ``als dit, dan dat'': hij vertelt je onder welke
+voorwaarden je !!a{formula}~$!A_i$ als volgende stap in !!a{derivation} mag
+opschrijven.
 
 \begin{defn}[Afleidingsregel]
-Een \emph{afleidingsregel} geeft een voorwaarde die garandeert dat een
-stap in !!a{derivation} uit~$\Gamma$ correct is.
+Een \emph{afleidingsregel} geeft een voorwaarde die genoeg is om iets een
+correcte afleidingsstap te noemen in !!a{derivation} uit~$\Gamma$.
 \end{defn}
 
-Begin met het eenvoudigste geval. De rij die alleen uit $!A$ bestaat,
-met $!A \in \Gamma$, is zonder meer !!a{derivation}. We kunnen dus de
-volgende eenvoudige afleidingsregel gebruiken:
+Neem bijvoorbeeld de rij die alleen uit $!A$ bestaat, met $!A \in \Gamma$.
+Daar valt niets aan te controleren, het is zo al !!a{derivation}, en dus zou
+dit een heel eenvoudige regel kunnen zijn:
 \begin{quote}
-  Als $!A \in \Gamma$, dan is $!A$ altijd een correcte stap in elke
-  !!{derivation} uit~$\Gamma$.
+  Als $!A \in \Gamma$, dan is $!A$ in elke !!{derivation} uit~$\Gamma$
+  altijd een correcte afleidingsstap.
 \end{quote}
-Hetzelfde geldt als $!A$ een van de axioma's is. Dan is de rij die
-alleen uit $!A$ bestaat ook !!a{derivation}. Dat geeft deze regel:
+Is $!A$ een van de axioma's, dan is $!A$ in zijn eentje ook al
+!!a{derivation}, dus dit is ook een regel:
 \begin{quote}
-  Als $!A$ een axioma is, dan is $!A$ een correcte stap.
+  Als $!A$ een axioma is, dan is $!A$ een correcte afleidingsstap.
 \end{quote}
-Interessanter wordt het als een regel terugkijkt naar !!{formula}s die
-al eerder in de rij staan. De volgende regel heet \emph{modus ponens}:
+Interessanter wordt het als een regel kijkt naar !!{formula}s die al
+eerder in de rij staan. De volgende heet \emph{modus ponens:}
 \begin{quote}
-  Als $!B \lif !A$ en $!B$ eerder in de !!{derivation} staan, dan
-  telt~$!A$ als een correcte stap.
+  Als $!B \lif !A$ en $!B$ hoger in de !!{derivation} staan, dan is~$!A$
+  een correcte afleidingsstap.
 \end{quote}
-Stel dat dit de enige afleidingsregel is. Dan zegt onze definitie
-hierboven precies het volgende: $!A_1$, \dots,~$!A_n$ is
-!!a{derivation} als en alleen als bij elke $i \le n$ een van deze
-gevallen geldt:
+Is dat de enige afleidingsregel, dan komt onze definitie van !!{derivation}
+hierboven hierop neer: $!A_1$, \dots,~$!A_n$ is !!a{derivation} precies als
+voor elke $i \le n$ een van deze dingen geldt:
 \begin{enumerate}
-\item $!A_i \in \Gamma$.
-\item $!A_i$ is een axioma.
-\item voor een zekere $j < i$ is $!A_j$ de formule $!B \lif !A_i$, en
-  voor een zekere $k < i$ is $!A_k$ de formule~$!B$.
+\item $!A_i \in \Gamma$; of
+\item $!A_i$ is een axioma; of
+\item voor een of andere $j < i$ is $!A_j$ de formule $!B \lif !A_i$, en
+  voor een of andere $k < i$ is $!A_k$ de formule~$!B$.
 \end{enumerate}
 Het laatste geval zegt dat $!A_i$ met modus ponens volgt uit~$!A_j$
-($!B \lif !A_i$) en $!A_k$ ($!B$). We kunnen de hele rij dus stap voor
-stap controleren, van $1$ tot~$n$. Bij elk nummer kijken we of de
-!!{formula}~$!A_i$ in~$\Gamma$ staat, een axioma is of volgens een
-afleidingsregel een correcte stap is. Als dat bij elk nummer lukt, telt
-de hele rij als een correcte !!{derivation}.
+($!B \lif !A_i$) en $!A_k$ ($!B$). Zo kunnen we de hele rij langslopen, van $1$ tot~$n$. Vinden we elke keer
+!!a{formula}~$!A_i$ die in~$\Gamma$ zit, een axioma is, of volgens een
+afleidingsregel een correcte stap is, dan is de hele rij een correcte
+!!{derivation}.
 
 \begin{defn}[!!^{derivability}]
-We zeggen dat !!a{formula}~$!A$ \emph{!!{derivable}} is uit $\Gamma$.
-We schrijven dit als $\Gamma \Proves !A$. Dat geldt als we uit
-$\Gamma$ !!a{derivation} kunnen maken waarvan de laatste formule $!A$
-is.
+!!^a{formula}~$!A$ is \emph{!!{derivable}} uit $\Gamma$, geschreven
+$\Gamma \Proves !A$, als er !!a{derivation} uit $\Gamma$ is die op $!A$
+eindigt.
 \end{defn}
 
 \begin{defn}[Stellingen]
-!!^a{formula}~$!A$ heet een \emph{stelling}. Daarvoor moet er uit de
-lege verzameling !!a{derivation} bestaan die eindigt in~$!A$. We
-schrijven $\Proves !A$ als $!A$ een stelling is en $\Proves/ !A$ als
-dat niet zo is.
+!!^a{formula}~$!A$ is een \emph{stelling} als er !!a{derivation} van~$!A$
+uit de lege verzameling is. We schrijven $\Proves !A$ als $!A$ een
+stelling is, en $\Proves/ !A$ als dat niet zo is.
 \end{defn}
-
 
 \end{document}

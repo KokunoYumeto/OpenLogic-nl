@@ -8,56 +8,43 @@
 
 \olfileid[nl-gewoon]{lam}{syn}{deb}
 
-\olsection{Variabelen met getallen aangeven (debruijnindices)}
+\olsection{Variabelen met getallen aangeven (De Bruijn-indices)}
 
-$\alpha$-equivalentie gaat alleen over de namen van gebonden variabelen.
-$\alpha$-equivalente termen ‘betekenen hetzelfde’. We kunnen lambdatermen
-daarom zo opschrijven dat termen die via $\alpha$-conversie in elkaar
-overgaan, er precies hetzelfde uitzien. In de bekendste notatie vervangen
-we elk voorkomen van een variabele door een getal: zijn
-\emph{debruijnindex}.
+$\alpha$-equivalentie is heel natuurlijk, want termen die $\alpha$-equivalent zijn, ``betekenen hetzelfde''. Je kunt lambda-termen zelfs
+zo opschrijven dat er geen verschil meer te zien is tussen termen die door $\alpha$-conversie in elkaar overgaan. In de bekendste van die
+schrijfwijzen vervang je variabelen door hun \emph{De Bruijn-index}.
 
-In $\lambd[x][M]$ is $x$ de parameter van de functie. De letter $x$ kan
-vaker in $M$ staan. Elk voorkomen dat deze lambda bindt,
-verwijst naar die parameter. Bij de getallennotatie laten we zulke letters
-weg. Begin bij een variabele en ga naar buiten tot de lambda die haar
-bindt. Tel hoeveel andere lambda's je onderweg passeert. Dat getal schrijven
-we op de plaats van de variabele. Neem bijvoorbeeld
-$\lambd[x][\lambd[y][y x]]$. De buitenste lambda bindt~$x$ en de
-binnenste lambda bindt~$y$. In de deelterm $y x$ staat tussen $y$ en de
-lambda $\lambd[y]$ geen andere lambda. Tussen $x$ en de lambda
-$\lambd[x]$ staat één andere lambda. We schrijven dus $0\, 1$ voor $y x$.
-Voor de hele term schrijven we $\lambd[][\lambd[][0\,1]]$.
+Als we $\lambd[x][M]$ schrijven, zeggen we uitdrukkelijk dat $x$ de parameter van de functie is, zodat we in $M$ met $x$ naar die parameter
+kunnen verwijzen. Bij De Bruijn-indices hebben parameters geen naam. Verwijs je er in de functie naar, dan doe je dat met een getal dat zegt
+hoeveel abstracties ertussen zitten. Neem bijvoorbeeld $\lambd[x][\lambd[y][y x]]$. De buitenste abstractie bindt de variabele~$x$, en de
+binnenste bindt de variabele $y$. De deelterm $y x$ staat in het bereik van de binnenste abstractie. Tussen $y$ en de lambda die $y$ bindt,
+$\lambd[y]$, zit geen andere abstractie, maar tussen $x$ en~$\lambd[x]$ zit er één. Dus schrijven we $0\, 1$ voor $y x$, en
+$\lambd[][\lambd[][0\,1]]$ voor de hele term.
 
 \begin{defn}
-  We bouwen debruijntermen met de volgende drie regels:
+  De Bruijn-termen definiëren we inductief:
   \begin{enumerate}
   \item $n$, waarbij $n$ een willekeurig natuurlijk getal is.
-  \item $PQ$, waarbij $P$ en $Q$ beide debruijntermen zijn.
-  \item $\lambd[][N]$, waarbij $N$ een debruijnterm is.
+  \item $PQ$, waarbij $P$ en $Q$ allebei De Bruijn-termen zijn.
+  \item $\lambd[][N]$, waarbij $N$ een De Bruijn-term is.
   \end{enumerate}
 \end{defn}
 
-De volgende regels vervangen de variabelenamen door hun getallen:
+Gewone lambda-termen vertaal je zo in termen met De Bruijn-indices:
 \begin{defn}
   \begin{align*}
     F_\Gamma(x) &= \Gamma(x) \\
     F_\Gamma(PQ) &= F_\Gamma(P)F_\Gamma(Q) \\
     F_\Gamma(\lambd[x][N]) &= \lambd[][F_{x,\Gamma}(N)]
   \end{align*}
-  De lijst $\Gamma$ houdt de variabelen op volgorde bij. Met $\Gamma(x)$
-  bedoelen we de eerste plek waar de variabele $x$ in $\Gamma$ staat.
-  De eerste plek heeft nummer~0, de volgende plek nummer~1, enzovoort.
-  Staat in $\Gamma$ bijvoorbeeld $x,y,z$, dan is
-  $\Gamma(x)$ gelijk aan $0$ en $\Gamma(z)$ gelijk aan $2$.
-
-  De schrijfwijze $x,\Gamma$ betekent: zet $x$ vooraan in de lijst
-  $\Gamma$. Gaan we door met $\Gamma$ uit het vorige voorbeeld, dan is
-  $w,\Gamma$ dus de lijst $w,x,y,z$.
+  Hierin is $\Gamma$ een lijst variabelen, genummerd vanaf nul, en is $\Gamma(x)$ de plaats van de variabele $x$ in $\Gamma$. Is $\Gamma$
+  bijvoorbeeld $x,y,z$, dan is $\Gamma(x)$ gelijk aan $0$, en $\Gamma(z)$ aan $2$.
+  
+  $x,\Gamma$ is de lijst die je krijgt door $x$ vooraan in $\Gamma$ te zetten. Met de $\Gamma$ uit het vorige voorbeeld is $w,\Gamma$ dus
+  $w,x,y,z$.
 \end{defn}
 
-De volgende regels doen het omgekeerde: zij zetten de getallen weer om in
-variabelenamen.
+En van een De Bruijn-term maak je zo weer een gewone lambda-term:
 
 \begin{defn}
   \begin{align*}
@@ -65,28 +52,16 @@ variabelenamen.
     G_\Gamma(PQ) &= G_\Gamma(P) G_\Gamma(Q) \\
     G_\Gamma(\lambd[][N]) &= \lambd[x][G_{x,\Gamma}(N)]
   \end{align*}
-  Ook in deze regels tellen de plekken van de lijst $\Gamma$ vanaf~0.
-  Met $\Gamma[n]$ bedoelen we de variabele op plek~$n$. Staat in
-  $\Gamma$ bijvoorbeeld $x,y,z$, dan is $\Gamma[1]$ gelijk aan $y$.
-  De terugvertaling werkt alleen zolang elk getal naar een plek wijst die
-  in de op dat moment gebruikte lijst bestaat.
+  Hierin is $\Gamma$ weer een lijst variabelen, genummerd vanaf nul, en is $\Gamma[n]$ de variabele op plaats~$n$. Is $\Gamma$ bijvoorbeeld
+  $x,y,z$, dan is $\Gamma[1]$ gelijk aan $y$.
 
-  Kies in de laatste regel een letter $x$ die nog niet in $\Gamma$ staat.
-  Je kunt ook een andere nieuwe letter kiezen. Dan veranderen alleen de
-  namen van de gebonden variabelen. De uitkomsten zijn dus
-  alpha-equivalent. Wil je letterlijk één vaste uitkomst? Spreek dan
-  vooraf een vaste volgorde van letters af. Neem steeds de eerste letter
-  die nog niet in de lijst staat die je op dat moment gebruikt.
+  Voor de variabele $x$ in de laatste vergelijking kies je een willekeurige variabele die niet in $\Gamma$ staat.
 \end{defn}
 
-De volgende eigenschap geven we zonder bewijs:
+Het volgende geven we zonder bewijs:
 
 \begin{prop}
-  Stel dat $M \aconvone M'$: de twee termen verschillen dus door één
-  toegestane hernoeming van een gebonden variabele. Zorg dat in de lijst
-  $\Gamma$ elke vrije variabele uit $\FV{M}$ staat. Dan maken de regels
-  van beide termen precies dezelfde term met getallen:
-  $F_\Gamma(M) \eqs F_\Gamma(M')$.
+  Als $M \aconvone M'$, en $\Gamma$ een lijst is waar $\FV{M}$ in zit, dan $F_\Gamma(M) \eqs F_\Gamma(M')$.
 \end{prop}
 
 \end{document}

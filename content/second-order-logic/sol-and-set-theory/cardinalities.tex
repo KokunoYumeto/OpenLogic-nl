@@ -11,13 +11,8 @@
 \olsection{Groottes van verzamelingen}
 
 \begin{explain}
-We kunnen al zeggen of het hele domein eindig of oneindig,
-!!{enumerable} of !!{nonenumerable} is. De laatste twee mogelijkheden
-zeggen of de elementen wel of niet volgens de gegeven regel in een
-lijst zijn te zetten. Hetzelfde kunnen we doen voor één gekozen
-deelverzameling van~$\Domain{M}$. We kunnen dus vastleggen of die
-deelverzameling eindig of oneindig, !!{enumerable} of
-!!{nonenumerable} is.
+We kunnen uitdrukken dat het domein eindig of oneindig is, en !!{enumerable} of !!{nonenumerable}. Net zo kunnen we van een deelverzameling
+van~$\Domain{M}$ zeggen dat ze eindig of oneindig is, en !!{enumerable} of !!{nonenumerable}.
 \end{explain}
 
 \begin{prop}
@@ -25,7 +20,7 @@ De formule $\fn{Inf}(X) \ident$
 \begin{multline*}
 \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {} \\\lexists[y][(X(y) \land \lforall[x][(X(x) \lif \eq/[y][u(x)])]])]
 \end{multline*}
-zegt dat er een functie met twee eigenschappen bestaat. Verschillende invoeren krijgen verschillende uitkomsten. En minstens één element van de aangegeven verzameling is niet de uitkomst van een element van die verzameling. Bij een toekenning~$s$ is de formule precies dan waar als $s(X)$ oneindig is.
+is vervuld bij een toekenning~$s$ precies als $s(X)$ oneindig is.
 \end{prop}
 
 \begin{prop}
@@ -33,34 +28,21 @@ De formule $\fn{Count}(X) \ident $
 \begin{multline*}
 \lexists[z][\lexists[u][(X(z) \land \lforall[x][(X(x) \lif X(u(x)))] \land {} \\\lforall[Y][((Y(z) \land \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X = Y])]])
 \end{multline*}
-kiest in de aangegeven verzameling een beginpunt, en een functie die binnen de verzameling blijft. Vanuit het beginpunt passen we die functie steeds opnieuw toe. De laatste voorwaarde gaat over elke verzameling die het beginpunt bevat en gesloten is onder deze volgende stap: zij is gelijk aan de aangegeven verzameling. De herhaalde stappen bereiken dus alle elementen. Bij een toekenning~$s$ is de formule precies dan waar als
-$s(X)$ !!{enumerable} is. Volgens deze definitie zijn de elementen dan
-in een lijst te zetten. Die lijst mag ook eindig zijn.
+is vervuld bij een toekenning~$s$ precies als $s(X)$ !!{enumerable} is.
 \end{prop}
 
-De stelling van Cantor laat zien dat er !!{nonenumerable}s
-verzamelingen bestaan. Hun elementen zijn niet allemaal in één lijst
-te zetten. Ze laat ook zien dat er niet maar één oneindige grootte is:
-na iedere oneindige grootte komt weer een grotere. De
-verzamelingenleer rekent met zulke groottes en geeft er
-kardinaalgetallen aan. Voor eindige verzamelingen zijn de gewone
-natuurlijke getallen die kardinaalgetallen. De eerste oneindige
-grootte is die van de !!{denumerable}s verzamelingen: verzamelingen die
-oneindig zijn, maar waarvan de elementen wel in een lijst passen. Die
-grootte heet~$\aleph_0$ (``alef-nul''). De eerstvolgende oneindige
-grootte heet~$\aleph_1$. Dit is de kleinste grootte van een
-verzameling die niet in een lijst past, dus niet de grootte
-$\aleph_0$ heeft. We leggen ``$X$ heeft grootte $\aleph_0$'' vast met
-$\fn{Aleph}_0(X) \liff \fn{Inf}(X) \land \fn{Count}(X)$. Die formule
-zegt dat de aangegeven verzameling zowel oneindig als in een lijst te
-zetten is. De verzameling $X$ heeft grootte $\aleph_1$ precies als twee dingen gelden. Al haar deelverzamelingen zijn eindig of hebben grootte~$\aleph_0$. En zelf heeft zij niet grootte~$\aleph_0$. Dit staat in de formule $\fn{Aleph_1}(X) \ident \lforall[Y][(Y \subseteq X \lif (\lnot\fn{Inf}(Y) \lor \fn{Aleph}_0(Y)))] \land \lnot \fn{Aleph}_0(X)$. Daarna komt grootte
-$\aleph_2$; die wordt op dezelfde manier beschreven, enzovoort.
+Uit de stelling van Cantor weten we dat er !!{nonenumerable}s verzamelingen zijn, en zelfs dat er oneindig veel verschillende oneindige groottes zijn. De
+verzamelingenleer bouwt een hele rekenkunde op van groottes van verzamelingen, en geeft oneindige verzamelingen een kardinaalgetal. Voor eindige verzamelingen
+zijn de natuurlijke getallen de kardinaalgetallen: die zeggen hoe groot ze zijn. De grootte van de !!{denumerable}s verzamelingen is de eerste oneindige
+grootte, en die heet~$\aleph_0$ (``alef-nul''). De volgende oneindige grootte is~$\aleph_1$. Dat is de kleinste grootte die een verzameling kan hebben zonder
+aftelbaar te zijn (dus zonder grootte~$\aleph_0$ te hebben). ``$X$ heeft grootte $\aleph_0$'' kunnen we definiëren met
+$\fn{Aleph}_0(X) \liff \fn{Inf}(X) \land \fn{Count}(X)$. En $X$ heeft grootte $\aleph_1$ precies als al haar deelverzamelingen eindig zijn of
+grootte~$\aleph_0$ hebben, maar $X$ zelf niet grootte~$\aleph_0$ heeft. Dat kunnen we dus uitdrukken met de formule
+$\fn{Aleph_1}(X) \ident \lforall[Y][(Y \subseteq X \lif
+  (\lnot\fn{Inf}(Y) \lor \fn{Aleph}_0(Y)))] \land \lnot
+\fn{Aleph}_0(X)$. Grootte $\aleph_2$ definieer je net zo, enzovoort.
 
-Eén grootte krijgt een eigen naam: de grootte van het continuüm. Dat
-is de grootte van $\Pow{\Nat}$, de verzameling van alle
-deelverzamelingen van de natuurlijke getallen. Het is ook de grootte
-van~$\Real$, de verzameling reële getallen. Ook de eigenschap ``heeft
-de grootte van het continuüm'' kunnen we in de tweede-ordelogica met
-een formule vastleggen. Daarvoor is alleen wat meer werk nodig.
+Eén grootte is bijzonder interessant: de zogenaamde grootte van het continuüm. Dat is de grootte van $\Pow{\Nat}$, of, wat op hetzelfde neerkomt, de grootte
+van~$\Real$. Ook dat een verzameling zo groot is als het continuüm, kun je in de tweede-ordelogica uitdrukken, maar daar moeten we iets meer voor doen.
 
 \end{document}

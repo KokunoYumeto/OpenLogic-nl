@@ -10,142 +10,83 @@
 
 \olsection{De eerste onvolledigheidsstelling}
 
-We kunnen nu het oorspronkelijke bewijs van G\"odel stap voor stap
-beschrijven. Neem een theorie~$\Th{T}$ waarvan een algoritme kan
-bepalen welke zinnen axioma's zijn. De taal van de theorie bevat de
-taal van de rekenkunde, en~$\Th{T}$ bevat alle axioma's van~$\Th{Q}$.
-Daardoor kan~$\Th{T}$ in het bijzonder berekenbare functies en
-relaties met formules weergeven.
+We kunnen nu beschrijven hoe G\"odel de eerste onvolledigheidsstelling oorspronkelijk bewees. Laat $\Th{T}$ een theorie zijn met berekenbare
+axioma's, in een taal die de taal van de rekenkunde uitbreidt, en laat $\Th{T}$ de axioma's van $\Th{Q}$ bevatten. Dan representeert $\Th{T}$ dus
+de berekenbare functies en relaties.
 
-We hebben formules en bewijzen met getallen gecodeerd. Bij een
-redelijke codering kun je met een algoritme controleren of
-$\Prf[\Th{T}](x,y)$ geldt. De uitspraak $\Prf[\Th{T}](x,y)$ geldt
-precies als~$x$ de getalcode is van !!a{derivation} van de
-!!{formula} met getalcode~$y$ in~$\Th{T}$. Voor de theorie die G\"odel
-zelf voor ogen had, bewees
-hij zelfs dat deze relatie primitief recursief is. Daarvoor gebruikte
-hij de lijst van 45 functies en relaties uit zijn artikel. De 45e
-relatie, $x B y$, is precies $\Prf[\Th{T}](x,y)$ bij zijn keuze
-van~$\Th{T}$. In dat artikel schreef G\"odel ``recursief'' waar
-we nu ``primitief recursief'' zouden schrijven.
+We hebben beredeneerd dat, als je formules en bewijzen op een redelijke manier met getallen codeert, de relatie $\Prf[\Th{T}](x,y)$ berekenbaar is.
+Die geldt precies als $x$ het G\"odelgetal is van !!a{derivation} in~$\Th{T}$ van de !!{formula} met G\"odelgetal~$y$. Voor de theorie die G\"odel
+zelf voor ogen had, kon hij zelfs laten zien dat deze relatie primitief recursief is, met de lijst van 45 functies en relaties uit zijn artikel. De
+45ste relatie, $x B y$, is gewoon $\Prf[\Th{T}](x,y)$ voor de~$\Th{T}$ die hij had gekozen. En let op: waar G\"odel in zijn artikel ``recursief''
+schrijft, zouden we nu ``primitief recursief'' zeggen.
 
-Omdat $\Prf[\Th{T}](x,y)$ berekenbaar is, kan~$\Th{T}$ deze relatie met
-een formule weergeven. We noemen die formule
-$\OPrf[\Th{T}](x,y)$. Laat $\OProv[\Th{T}](y)$ de formule
-$\lexists[x][\OPrf[\Th{T}](x,y)]$ zijn. Deze formule zegt dat er een
-getal bestaat dat een afleiding in de theorie codeert van de formule
-met de gegeven code. Zij beschrijft de 46e relatie op G\"odels lijst,
-$\fn{Bew}(y)$. G\"odel zegt dat dit de enige relatie is waarvan
-``niet kan worden beweerd dat zij recursief is''. Waarschijnlijk
-bedoelde hij dat uit de definitie niet blijkt of er een algoritme voor
-bestaat. Later is zelfs bewezen dat zo'n algoritme niet bestaat.
+Omdat $\Prf[\Th{T}](x,y)$ berekenbaar is, is ze representeerbaar in $\Th{T}$. De formule die dat doet, noemen we $\OPrf[\Th{T}](x,y)$. Laat
+$\OProv[\Th{T}](y)$ de formule $\lexists[x][\OPrf[\Th{T}](x,y)]$ zijn. Die beschrijft de 46ste relatie op de lijst van G\"odel, $\fn{Bew}(y)$. Zoals
+G\"odel zelf opmerkt, is dat de enige relatie waarvan je ``niet kunt beweren dat ze recursief is''. Waarschijnlijk bedoelde hij dat uit de definitie
+niet blijkt dat ze berekenbaar is. En later is inderdaad gebleken dat ze het niet is.
 
-Neem nu een !!{axiomatizable}s theorie~$\Th{T}$ die~$\Th{Q}$ bevat. Dan
-kunnen we beslissen of $\Prf[\Th{T}](x,y)$ geldt. Daarom is deze
-relatie in~$\Th{Q}$ weer te geven door !!a{formula}
-$\OPrf[\Th{T}](x,y)$. Laat $\OProv[\Th{T}](y)$ weer de hierboven
-beschreven formule zijn. Het diagonalisatielemma geeft een
-formule~$!G_\Th{T}$ waarvoor $\Th{Q}$, en dus ook~$\Th{T}$, het
-volgende afleidt:
+Laat $\Th{T}$ een !!{axiomatizable}s theorie zijn die $\Th{Q}$ bevat. Dan is $\Prf[\Th{T}](x, y)$ beslisbaar, en dus in~$\Th{Q}$ representeerbaar door
+!!a{formula}~$\OPrf[\Th{T}](x, y)$. Laat $\OProv[\Th{T}](y)$ de formule zijn die we hierboven hebben beschreven. Volgens het dekpuntslemma is er een
+formule $!G_\Th{T}$ waarvoor $\Th{Q}$ (en dus ook $\Th{T}$) het volgende afleidt:
 \begin{equation}
 \ollabel{eqn:qpf}
 !G_\Th{T} \liff \lnot \OProv[\Th{T}](\gn{!G_\Th{T}}).
 \end{equation}
-De rechterkant zegt dat er geen getalcode van zo'n afleiding bestaat.
-De formule~$!G_\Th{T}$ zegt binnen de theorie dus in wezen:
-``$!G_\Th{T}$ is niet !!{derivable}
-in~$\Th{T}$.''
+En let nu op wat $!G_\Th{T}$ eigenlijk zegt: ``$!G_\Th{T}$ is niet !!{derivable} in~$\Th{T}$.''
 
 \begin{lem}\ollabel{lem:cons-G-unprov}
-Neem een consistente, !!{axiomatizable}s theorie~$\Th{T}$ die~$\Th{Q}$
-uitbreidt. Dan bewijst zij haar G\"odelzin niet:
-$\Th{T} \Proves/ !G_\Th{T}$.
+Als $\Th{T}$ een consistente, !!{axiomatizable}s theorie is die~$\Th{Q}$ uitbreidt, dan geldt $\Th{T} \Proves/ !G_\Th{T}$.
 \end{lem}
 
 \begin{proof}
-Stel dat $\Th{T}$ de formule~$!G_\Th{T}$ toch afleidt. Dan
-\emph{bestaat} er !!a{derivation} van die formule. Zo'n afleiding heeft een
-getalcode; noem die code~$m$. Dan geldt
-$\Prf[\Th{T}](m,\Gn{!G_\Th{T}})$. Omdat de genoemde formule deze
-relatie weergeeft, leidt $\Th{Q}$ de zin
-$\OPrf[\Th{T}](\num m,\gn{!G_\Th{T}})$ af. Daaruit kan~$\Th{Q}$ afleiden
-dat zo'n getal bestaat:
-$\lexists[x][\OPrf[\Th{T}](x,\gn{!G_\Th{T}})]$. Dit is per definitie
-$\OProv[\Th{T}](\gn{!G_\Th{T}})$. Samen met~\olref{eqn:qpf} kan
-$\Th{Q}$ nu ook $\lnot !G_\Th{T}$ !!{derive}. De theorie~$\Th{T}$
-bevat alles wat~$\Th{Q}$ bewijst; daarom kan ook~$\Th{T}$ dat gevolg
-afleiden. Uit de aanname volgt dat~$\Th{T}$ zowel $!G_\Th{T}$ als
-$\lnot !G_\Th{T}$ afleidt. Dan zou de theorie inconsistent zijn.
+Stel dat $\Th{T}$ de zin $!G_\Th{T}$ afleidt. Dan \emph{is} er !!a{derivation} van, en dus is er een getal $m$ waarvoor $\Prf[\Th{T}](m,
+\Gn{!G_\Th{T}})$ geldt. Maar dan leidt $\Th{Q}$ de zin $\OPrf[\Th{T}](\num m, \gn{!G_\Th{T}})$ af. Dus leidt $\Th{Q}$ ook
+$\lexists[x][\OPrf[\Th{T}](x,\gn{!G_\Th{T}})]$ af, en dat is volgens de definitie $\OProv[\Th{T}](\gn{!G_\Th{T}})$. Volgens \olref{eqn:qpf} leidt
+$\Th{Q}$ dan $\lnot !G_\Th{T}$ af, en omdat $\Th{T}$ een uitbreiding is van $\Th{Q}$, doet~$\Th{T}$ dat ook. We hebben laten zien: als $\Th{T}$ de zin
+$!G_\Th{T}$ afleidt, dan leidt $\Th{T}$ ook $\lnot !G_\Th{T}$ af. En dan zou $\Th{T}$ inconsistent zijn.
 \end{proof}
 
 \begin{defn}
 \ollabel{thm:oconsis-q}
-Een theorie~$\Th{T}$ heet \emph{$\omega$-consistent} als zij aan de
-volgende eis voldoet. Neem een zin van de vorm
-$\lexists[x][!A(x)]$. Stel dat~$\Th{T}$ voor elk afzonderlijk
-standaardnummer bewijst dat het niet aan de eigenschap voldoet, dus dat zij
-$\lnot !A(\num 0)$, $\lnot !A(\num 1)$,
-$\lnot !A(\num 2)$, \dots afleidt. Dan mag~$\Th{T}$ niet tegelijk
-de zin $\lexists[x][!A(x)]$ bewijzen, die zegt dat er toch zo'n getal bestaat.
+Een theorie~$\Th{T}$ is \emph{$\omega$-consistent} als dit geldt: als $\lexists[x][!A(x)]$ een zin is, en $\Th{T}$ leidt $\lnot !A(\num 0)$, $\lnot
+!A(\num 1)$, $\lnot !A(\num 2)$, \dots{} allemaal af, dan leidt $\Th{T}$ de zin $\lexists[x][!A(x)]$ niet af.
 \end{defn}
 
-Iedere $\omega$-consistente theorie is ook consistent. Dat kun je zien
-aan een inconsistente theorie~$\Th{T}$. Voor zo'n theorie geldt
-$\Th{T} \Proves !A$ voor iedere formule~$!A$. In het bijzonder: als
-$\Th{T}$ inconsistent is, leidt zij zowel $\lnot !A(\num n)$ voor iedere~$n$ als de zin
-$\lexists[x][!A(x)]$ af. Als~$\Th{T}$ inconsistent is, is zij dus
-$\omega$-inconsistent. Omgekeerd gezegd: als~$\Th{T}$
-$\omega$-consistent is, moet zij consistent zijn.
+Een $\omega$-consistente theorie is ook consistent. Want stel dat $\Th{T}$ inconsistent is. Dan geldt $\Th{T} \Proves !A$
+voor elke~$!A$, dus leidt $\Th{T}$ ook $\lnot !A(\num n)$ af voor elke~$n$, en bovendien~$\lexists[x][!A(x)]$, en dan is $\Th{T}$
+$\omega$-inconsistent. Dus met contrapositie: als $\Th{T}$ $\omega$-consistent is, dan moet $\Th{T}$ consistent zijn.
 
 \begin{lem}\ollabel{lem:omega-cons-G-unref}
-Neem een !!{axiomatizable}s theorie~$\Th{T}$ die $\omega$-consistent is
-en~$\Th{Q}$ uitbreidt. Dan bewijst zij ook de ontkenning van haar
-G\"odelzin niet: $\Th{T} \Proves/ \lnot !G_\Th{T}$.
+Als $\Th{T}$ een $\omega$-consistente, !!{axiomatizable}s theorie is die~$\Th{Q}$ uitbreidt, dan geldt $\Th{T} \Proves/ \lnot !G_\Th{T}$.
 \end{lem}
 
 \begin{proof}
-We laten zien dat $\Th{T}$ $\lnot !G_\Th{T}$ alleen afleidt
-als zij $\omega$-inconsistent is. Stel dat $\Th{T}$
-$\lnot !G_\Th{T}$ afleidt. Als $\Th{T}$ inconsistent is, is zij
-$\omega$-inconsistent en zijn we klaar. Anders is $\Th{T}$ consistent.
-Volgens~\olref{lem:cons-G-unprov} leidt zij dan~$!G_\Th{T}$ niet af.
-Er is dus geen !!{derivation} van~$!G_\Th{T}$ in~$\Th{T}$. Voor iedere
-afzonderlijke getalcode kan~$\Th{Q}$ daarom bewijzen dat die code niet
-zo'n afleiding codeert. De theorie~$\Th{Q}$ leidt dus het volgende af:
+Stel dat $\Th{T}$ de zin $\lnot !G_\Th{T}$ afleidt. We laten zien dat $\Th{T}$ dan $\omega$-inconsistent is. Is $\Th{T}$ inconsistent, dan is $\Th{T}$
+ook $\omega$-inconsistent, en zijn we klaar. Is $\Th{T}$ consistent, dan leidt
+$\Th{T}$ de zin $!G_\Th{T}$ niet af, volgens \olref{lem:cons-G-unprov}. Omdat er in $\Th{T}$ geen !!{derivation} van $!G_\Th{T}$ is, leidt $\Th{Q}$ dit
+allemaal af:
 \[
 \lnot \OPrf[\Th{T}](\num 0, \gn{!G_\Th{T}}), \lnot \OPrf[\Th{T}](\num 1,
 \gn{!G_\Th{T}}), \lnot \OPrf[\Th{T}](\num 2, \gn{!G_\Th{T}}), \dots
 \]
-en dus ook~$\Th{T}$. Aan de andere kant is $\lnot !G_\Th{T}$ volgens
-\olref{eqn:qpf} equivalent met
-$\lexists[x][\OPrf[\Th{T}](x,\gn{!G_\Th{T}})]$. Onze aanname zegt dus
-dat~$\Th{T}$ ook bewijst dat er toch een getalcode van zo'n afleiding
-bestaat. Daarmee krijgen we precies de verboden combinatie uit de
-definitie. De theorie is dus $\omega$-inconsistent.
+en $\Th{T}$ dus ook. Maar volgens \olref{eqn:qpf} is $\lnot !G_\Th{T}$ equivalent met $\lexists[x][\OPrf[\Th{T}](x,\gn{!G_\Th{T}})]$, en die zin
+leidt $\Th{T}$ dus óók af. Dus $\Th{T}$ is $\omega$-inconsistent.
 \end{proof}
 
 \begin{prob}
-  Iedere $\omega$-consistente theorie is consistent. Laat zien dat het
-  omgekeerde niet geldt: er bestaan theorieën die wel consistent maar
-  toch $\omega$-inconsistent zijn. Doe dit door te bewijzen dat
-  $\Th{Q} \cup \{\lnot !G_\Th{Q}\}$ consistent maar
-  $\omega$-inconsistent is.
+  Elke $\omega$-consistente theorie is consistent. Laat zien dat het omgekeerde niet geldt: er zijn theorieën die consistent zijn, maar
+  $\omega$-inconsistent. Doe dat door te laten zien dat $\Th{Q} \cup \{\lnot !G_\Th{Q}\}$ consistent is, maar $\omega$-inconsistent.
 \end{prob}
 
 \begin{thm}
-\ollabel{thm:first-incompleteness} Neem een willekeurige
-!!{axiomatizable}s theorie~$\Th{T}$ die $\omega$-consistent is en~$\Th{Q}$
-uitbreidt. Dan is $\Th{T}$ niet volledig.
+\ollabel{thm:first-incompleteness} Als $\Th{T}$ een $\omega$-consistente, !!{axiomatizable}s theorie is die~$\Th{Q}$ uitbreidt, dan is $\Th{T}$ niet
+volledig.
 \end{thm}
 
 \begin{proof}
-  Als~$\Th{T}$ $\omega$-consistent is, is zij consistent. Volgens
-  \olref{lem:cons-G-unprov} bewijst zij haar G\"odelzin dus niet:
-  $\Th{T} \Proves/ !G_\Th{T}$. Volgens
-  \olref{lem:omega-cons-G-unref} bewijst zij ook de ontkenning daarvan
-  niet: $\Th{T} \Proves/ \lnot !G_\Th{T}$. De theorie~$\Th{T}$
-  leidt dus noch $!G_\Th{T}$, noch $\lnot !G_\Th{T}$ af. Daarom is
-  zij incompleet.
+  Als $\Th{T}$ $\omega$-consistent is, dan is $\Th{T}$ consistent, dus geldt $\Th{T} \Proves/ !G_\Th{T}$ volgens \olref{lem:cons-G-unprov}. En volgens
+  \olref{lem:omega-cons-G-unref} geldt $\Th{T} \Proves/ \lnot !G_\Th{T}$. Dat betekent dat $\Th{T}$ niet volledig is: $\Th{T}$ leidt $!G_\Th{T}$ niet
+  af, en $\lnot !G_\Th{T}$ ook niet.
 \end{proof}
 
 \end{document}

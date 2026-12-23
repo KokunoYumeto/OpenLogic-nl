@@ -8,141 +8,120 @@
 
 \olfileid[nl-gewoon]{sfr}{siz}{car}
 
-\olsection{Verzamelingen met verschillende aantallen elementen en de stelling van Cantor}
+\olsection{Groter, kleiner en de stelling van Cantor}
 
 \begin{explain}
-We hebben precies gezegd wat het betekent dat twee verzamelingen evenveel
-elementen hebben. We kunnen ook precies zeggen wanneer de ene verzameling
-minder elementen heeft dan de andere. Voor onze definitie van ``kleiner dan
-(of even groot als)'' gebruiken we geen !!{bijection} tussen de
-verzamelingen, maar !!a{injection} van de eerste verzameling naar de tweede.
-Als zo'n functie bestaat, heeft de eerste verzameling hoogstens evenveel
-elementen als de tweede. Bij !!a{injection} krijgen verschillende invoeren
-verschillende beelden. De functie neemt daardoor minstens evenveel
-verschillende waarden aan als er !!{element}s in het domein zitten. Geen twee
-!!{element}s uit het domein worden namelijk op hetzelfde !!{element} afgebeeld.
+Wanneer twee verzamelingen even groot zijn, hebben we nu precies gezegd. Maar
+wanneer is de ene kleiner dan de andere? Ook dat kunnen we precies maken. Voor
+``kleiner dan (of even groot als)'' vragen we geen !!{bijection} tussen de
+verzamelingen, maar !!a{injection} van de eerste naar de tweede. Is er zo'n
+functie, dan is de eerste verzameling kleiner dan of even groot als de tweede.
+Dat klopt ook met je gevoel: bij !!a{injection} zitten er in het bereik
+gegarandeerd minstens evenveel !!{element}s als in het domein, want geen twee
+!!{element}s van het domein gaan naar hetzelfde !!{element} van het bereik.
 \end{explain}
 
 \begin{defn}
-$A$ is \emph{niet groter dan}~$B$, geschreven als $\cardle{A}{B}$, precies
-als er !!a{injection} $f \colon A \to B$ bestaat.
+$A$ is \emph{niet groter dan}~$B$, geschreven als $\cardle{A}{B}$, precies als er
+!!a{injection} $f \colon A \to B$ is.
 \end{defn}
 
-Deze relatie is duidelijk reflexief en transitief, maar niet symmetrisch
-(dit moet je zelf bewijzen). We kunnen nu ook vastleggen wanneer de ene
-verzameling (strikt) kleiner is dan de andere. 
+Je ziet meteen dat deze relatie reflexief en transitief is, maar niet
+symmetrisch (dat mag je zelf nagaan). En nu (strikt) kleiner: 
 
 \begin{defn}
-$A$ is \emph{kleiner dan}~$B$, geschreven als $\cardless{A}{B}$, precies als
-er !!a{injection}~$f\colon A \to B$ bestaat, maar geen
-!!{bijection}~$g\colon A \to B$. Er geldt dus $\cardle{A}{B}$ en
-$\cardneq{A}{B}$.
+$A$ is \emph{kleiner dan}~$B$, geschreven als $\cardless{A}{B}$, precies als er wel
+!!a{injection}~$f\colon A \to B$ is, maar geen !!{bijection}~$g\colon A \to B$, dus als
+$\cardle{A}{B}$ en $\cardneq{A}{B}$.
 \end{defn}
 
-Ook deze relatie is duidelijk irreflexief en transitief. (Ook dit moet je
-zelf bewijzen.) Met deze notatie kunnen we zeggen dat een verzameling $A$
+Deze relatie is duidelijk irreflexief en transitief. (Ook dat mag je zelf nagaan.) Met deze
+notatie kunnen we zeggen dat een verzameling $A$
 !!{enumerable} is precies als $\cardle{A}{\Nat}$, en dat $A$
-!!{nonenumerable} is precies als $\cardless{\Nat}{A}$. Daarmee kunnen we
+!!{nonenumerable} is precies als $\cardless{\Nat}{A}$. Zo kunnen we ook
 \oliflabeldef{sfr:siz:nen-alt:thm:nonenum-pownat}{%
 \olref[sfr][siz][nen-alt]{thm:nonenum-pownat}
-ook zo formuleren:
+anders zeggen, namelijk als
 $\cardless{\Nat}{\Pow{\Nat}}$}{%
 \olref[sfr][siz][nen]{thm:nonenum-pownat}
-ook zo formuleren: $\cardless{\PosInt}{\Pow{\PosInt}}$}. Sterker nog,
-\citet{Cantor1892} bewees dat deze laatste uitspraak \emph{voor elke
-verzameling} geldt:
+anders zeggen, namelijk als $\cardless{\PosInt}{\Pow{\PosInt}}$}. En \citet{Cantor1892} bewees dat dat
+laatste zelfs \emph{helemaal algemeen} geldt:
 
 \begin{thm}[Cantor]\ollabel{thm:cantor}
 $\cardless{A}{\Pow{A}}$, voor elke verzameling $A$.
 \end{thm}
 
 \begin{proof}
-De functie $f(x) = \{x\}$ is !!a{injection} $f \colon A \to \Pow{A}$.
-Als $x \neq y$, bevatten de twee verzamelingen met maar één element niet
-dezelfde elementen. Volgens extensionaliteit geldt dan ook
-$\{x\} \neq \{y\}$, en dus $f(x) \neq f(y)$. Daarom geldt
+De functie $f(x) = \{x\}$ is !!a{injection} $f \colon A \to \Pow{A}$, want als $x \neq y$, dan is
+volgens extensionaliteit ook $\{x\} \neq \{y\}$, en dus $f(x) \neq f(y)$. Dus
 $\cardle{A}{\Pow{A}}$. 
 
 \begin{editorial}
-We geven het langere bewijs als \olref[nen]{sec} in de tekst staat. Anders
-geven we het kortere bewijs dat bij \olref[nen-alt]{sec} hoort.
+We geven het rustige bewijs als \olref[nen]{sec} erin staat, en anders een sneller bewijs, dat bij
+\olref[nen-alt]{sec} past.
 \end{editorial}
 
 \oliflabeldef{sfr:siz:nen:sec}{% 
-  We laten nu zien dat er geen surjectieve functie~$g\colon A \to
-  \Pow{A}$ kan bestaan, laat staan een bijectieve functie. Daaruit volgt dat
-  $\cardneq{A}{\Pow{A}}$. Neem namelijk een functie
-  $g\colon A \to \Pow{A}$. Omdat $g$ totaal is, krijgt elke $x \in A$ een
-  deelverzameling $g(x) \subseteq A$ als waarde. We kunnen laten zien dat $g$
-  niet surjectief kan zijn. Daarvoor maken we een deelverzameling
-  $\overline{A} \subseteq A$ die volgens haar definitie niet voorkomt tussen
-  de waarden die~$g$ werkelijk aanneemt. Neem
+  Nu nog $\cardneq{A}{\Pow{A}}$. We laten zien dat er geen !!{surjective}s
+functie~$g\colon A \to \Pow{A}$ kan zijn, laat staan een !!{bijective}s. Neem
+dus een functie $g\colon A \to \Pow{A}$. Omdat $g$ totaal is, gaat elke $x \in
+A$ naar een deelverzameling $g(x) \subseteq A$. Maar surjectief kan $g$ niet
+zijn, want we kunnen een deelverzameling~$\overline{A} \subseteq A$ maken die
+volgens haar definitie niet in het bereik van~$g$ kan zitten:
   \[
   \overline{A} = \Setabs{x \in A}{x \notin g(x)}.
   \]
-  Omdat $g(x)$ voor elke $x \in A$ bestaat, legt deze regel duidelijk één
-  deelverzameling $\overline{A}$ van~$A$ vast. Toch komt zij niet voor tussen
-  de waarden die~$g$ aanneemt. Neem een willekeurige $x \in A$. We laten zien
-  dat $\overline{A} \neq g(x)$. Als $x \in g(x)$, dan geldt
-  $x \notin g(x)$ niet. Uit de definitie van~$\overline{A}$ volgt dan dat
-  $x \notin \overline{A}$. Als $x \in \overline{A}$, dan moet dit element voldoen aan de regel waarmee $\overline{A}$ is bepaald: $x \in A$ en $x \notin g(x)$. De keuze van $x$ was willekeurig. Dit laat dus voor elke $x \in \overline{A}$ zien: $x \in g(x)$ precies als $x \notin \overline{A}$. Dus $g(x) \neq \overline{A}$. Anders gezegd:
-  $\overline{A}$ komt niet voor tussen de waarden die~$g$ aanneemt. Dat
-  spreekt de aanname tegen dat~$g$ surjectief is.}{We hoeven alleen nog te
-  laten zien dat $\cardneq{A}{\Pow{A}}$. Neem, om een tegenspraak te krijgen,
-  aan dat $\cardeq{A}{\Pow{A}}$. Er is dan !!a{bijection}
-  $g \colon A \to \Pow{A}$. Kijk nu naar:
+  Omdat $g(x)$ gedefinieerd is voor alle $x \in A$, is $\overline{A}$ duidelijk een goed gedefinieerde
+  deelverzameling van~$A$. Waarom kan ze dan niet in het bereik van~$g$ zitten?
+Neem een willekeurige $x \in A$; we laten zien dat $\overline{A} \neq g(x)$. Als $x \in g(x)$, dan voldoet $x$ niet aan
+  $x \notin g(x)$, en dus is $x \notin \overline{A}$, volgens de definitie van~$\overline{A}$. En als
+  $x \in \overline{A}$, dan moet $x$ de eigenschap hebben waarmee~$\overline{A}$ is gedefinieerd, dus
+  $x \in A$ en $x \notin g(x)$. Omdat $x$ willekeurig was, laat dit zien dat voor elke
+  $x \in \overline{A}$ geldt: $x \in g(x)$ precies als $x \notin \overline{A}$. En dus is
+  $g(x) \neq \overline{A}$. Met andere woorden: $\overline{A}$ kan niet in het bereik van~$g$ zitten, en
+  dat is in strijd met de aanname dat~$g$ surjectief is.}{We hoeven alleen nog te
+  laten zien dat $\cardneq{A}{\Pow{A}}$. Stel, voor een bewijs uit het ongerijmde, dat $\cardeq{A}{\Pow{A}}$, dus dat er !!a{bijection}
+  $g \colon A \to \Pow{A}$ is. Kijk nu naar
   \[
     D = \Setabs{x \in A}{x \notin g(x)}
   \]
-  Omdat $D \subseteq A$, geldt $D \in \Pow{A}$. Omdat $g$ !!a{bijection}
-  is, is er een $y \in A$ waarvoor $g(y) = D$. Maar dan geldt:
+  Omdat $D \subseteq A$, is $D \in \Pow{A}$. En omdat $g$ !!a{bijection} is, is er een $y \in A$ waarvoor
+  $g(y) = D$. Maar dan geldt:
   \[
     y \in g(y) \text{ precies als } y \in D \text{ precies als } y \notin g(y).
   \]
-  Dat is een tegenspraak; dus $\cardneq{A}{\Pow{A}}$.}{}
+  Dat is een tegenspraak, dus $\cardneq{A}{\Pow{A}}$.}{}
 \end{proof}
 
 \begin{explain}
-\oliflabeldef{sfr:siz:nen:thm:nonenum-pownat}{Het helpt om het bewijs van
-  \olref{thm:cantor} te vergelijken met dat van
-  \olref[nen]{thm:nonenum-pownat}. Daar bewezen we het volgende. Neem een
-  willekeurige lijst $Z_1$, $Z_2$, \dots, van deelverzamelingen
-  van~$\PosInt$. We kunnen dan een verzameling~$\overline{Z}$ van getallen
-  maken die zeker niet op de lijst staat. Dat weten we omdat voor elke
-  $n \in \PosInt$ geldt: $n \in Z_n$ precies als $n \notin \overline{Z}$.
-  Er is daardoor altijd een getal dat !!a{element} is van een van $Z_n$ en
-  $\overline{Z}$, maar geen !!{element} van de andere. We doen hier
-  hetzelfde. Alleen betekent index~$n$ nu: een !!{element} van~$A$, en niet
-  een getal uit~$\PosInt$. We hebben $\overline{A}$ zo bepaald dat deze
-  verzameling verschilt van~$g(x)$ voor elke $x \in A$: $x \in g(x)$ precies als
-  $x \notin \overline{A}$. Ook nu vinden we steeds !!a{element} van~$A$.
-  Dat is !!a{element} van precies één van de twee verzamelingen: $g(x)$ of
-  $\overline{A}$. $\overline{Z}$ kan daardoor niet op de lijst $Z_1$, $Z_2$, \dots,
-  staan. Om dezelfde reden komt $\overline{A}$ niet voor tussen de waarden
-  die~$g$ werkelijk aanneemt.}{}
+\oliflabeldef{sfr:siz:nen:thm:nonenum-pownat}{Het is leerzaam om het bewijs van \olref{thm:cantor} naast dat van \olref[nen]{thm:nonenum-pownat} te
+  leggen. Daar lieten we zien dat je bij elke lijst $Z_1$, $Z_2$, \dots{} van deelverzamelingen
+  van~$\PosInt$ een verzameling getallen~$\overline{Z}$ kunt maken die gegarandeerd niet op de lijst
+  staat. Dat was gegarandeerd omdat voor elke $n \in \PosInt$ geldt: $n \in Z_n$ precies als
+  $n \notin \overline{Z}$. Zo is er altijd een getal dat wel !!a{element} van $Z_n$ is en niet van
+$\overline{Z}$, of andersom. Hier volgen we hetzelfde idee, alleen zijn de nummers~$n$ nu
+  !!{element}s van~$A$ in plaats van~$\PosInt$. De verzameling $\overline{A}$ is zo gedefinieerd dat ze
+  verschilt van~$g(x)$ voor elke $x \in A$, want $x \in g(x)$ precies als $x \notin \overline{A}$. Weer is er altijd !!a{element} van~$A$ dat wel in $g(x)$ zit en niet in
+$\overline{A}$, of andersom. En net zoals $\overline{Z}$ daardoor niet op de lijst $Z_1$, $Z_2$, \dots{} kan staan,
+  kan $\overline{A}$ niet in het bereik van~$g$ zitten.}{}
 
-\oliflabeldef{sfr:siz:nen-alt:thm:nonenum-pownat}{Het helpt om het bewijs van
-  \olref{thm:cantor} te vergelijken met dat van
-  \olref[nen-alt]{thm:nonenum-pownat}. Daar bewezen we het volgende. Neem een
-  willekeurige lijst $N_0$, $N_1$, $N_2$, \dots, van deelverzamelingen
-  van~$\Nat$. We kunnen dan een verzameling~$D$ van getallen maken die zeker
-  niet op de lijst staat. Dat weten we omdat $n \in N_n$ precies als
-  $n \notin D$, voor elke $n \in \Nat$. We doen hier hetzelfde. Alleen
-  betekent index~$n$ nu: een !!{element} van~$A$, en niet een getal uit~$\Nat$.
-  We hebben $D$ zo bepaald dat deze verzameling verschilt van~$g(x)$ voor elke $x \in A$:
-  $x \in g(x)$ precies als $x \notin D$.}{}
+\oliflabeldef{sfr:siz:nen-alt:thm:nonenum-pownat}{Het is leerzaam om het bewijs van \olref{thm:cantor} naast dat van \olref[nen-alt]{thm:nonenum-pownat}
+  te leggen. Daar lieten we zien dat we bij elke lijst $N_0$, $N_1$, $N_2$, \dots{} van deelverzamelingen
+  van~$\Nat$ een verzameling getallen~$D$ kunnen maken die gegarandeerd niet op de lijst staat. Dat was
+  gegarandeerd omdat voor elke $n \in \Nat$ geldt: $n \in N_n$ precies als $n \notin D$. Hier volgen we
+  hetzelfde idee, alleen zijn de nummers~$n$ nu !!{element}s van~$A$ in plaats van~$\Nat$. De
+  verzameling $D$ is zo gedefinieerd dat ze verschilt van~$g(x)$ voor elke $x \in A$, want $x \in g(x)$
+  precies als $x \notin D$.}{}
 
-Dit bewijs lijkt ook op het bewijs van de paradox van Russell,
-\olref[sfr][set][rus]{thm:russells-paradox}. De stelling van Cantor bracht
-Russell zelfs op het idee voor zijn eigen paradox.
+Het is ook de moeite waard om dit bewijs te vergelijken met dat van de paradox van Russell,
+\olref[sfr][set][rus]{thm:russells-paradox}. De stelling van Cantor bracht Russell namelijk op zijn eigen
+paradox.
 \end{explain}
 
 \begin{prob}
-  Laat zien dat er geen !!{injection} $g\colon \Pow{A} \to A$ kan bestaan,
-  welke verzameling~$A$ we ook nemen. Tip: neem aan dat
-  $g\colon \Pow{A} \to A$ !!{injective} is. Kijk naar
-  $D = \Setabs{g(B)}{B \subseteq A \text{ en } g(B) \notin B}$. Stel
-  $x = g(D)$. Gebruik het feit dat $g$ !!{injective} is om een tegenspraak te
-  krijgen. 
+  Laat zien dat er geen !!{injection} $g\colon \Pow{A} \to A$ kan zijn, voor geen enkele verzameling~$A$.
+  Tip: stel dat $g\colon \Pow{A} \to A$ !!{injective} is. Kijk naar
+  $D = \Setabs{g(B)}{B \subseteq A \text{ en } g(B) \notin B}$, en neem $x = g(D)$. Leid een tegenspraak
+  af uit het feit dat $g$ !!{injective} is. 
 \end{prob}
 \end{document}

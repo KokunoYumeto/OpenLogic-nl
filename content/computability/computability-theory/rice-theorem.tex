@@ -9,124 +9,66 @@
 \olfileid[nl-gewoon]{cmp}{thy}{rce}
 \olsection{De stelling van Rice}
 
-Wat er precies in $\fn{Tot}$ zit, bleek niet belangrijk in het bewijs
-van \olref[tot]{prop:total}. Bekijk dat bewijs nog eens. We lieten
-$h(x,y)$ precies hetzelfde doen als de constante functie $j(y) = 0$
-wanneer $x$ in $K$ zit. In dat geval hadden we die functie net zo goed
-iedere andere partieel berekenbare functie kunnen laten volgen. Dit
-idee geeft een algemenere stelling. Die zegt ongeveer dat je geen
-enkele niet-triviale eigenschap van berekenbare functies kunt
-beslissen.
+Als je er even over nadenkt, zie je dat het voor het bewijs van \olref[tot]{prop:total} niet uitmaakt wat er precies in $\fn{Tot}$ zit. We hadden $h(x,y)$ zo gemaakt dat ze zich gedraagt als de constante functie $j(y) = 0$ precies als $x$ in $K$ zit. Maar in plaats van $j$ hadden we net zo goed elke andere partieel
+berekenbare functie kunnen nemen. Zo komen we op een algemenere stelling, die ongeveer zegt dat geen enkele niet-triviale eigenschap van berekenbare functies beslisbaar is.
 
-De rij $\cfind{0}$, $\cfind{1}$, $\cfind{2}$,~\dots is de vaste
-opsomming van partieel berekenbare functies die we hier gebruiken.
+Onthoud dat $\cfind{0}$, $\cfind{1}$, $\cfind{2}$,~\dots onze standaardopsomming van de partieel berekenbare functies is.
 
 \begin{thm}[Stelling van Rice]
-  Neem een willekeurige verzameling $C$ van partieel berekenbare
-  functies, en laat $A = \Setabs{n}{\cfind{n} \in C}$. Deze laatste
-  verzameling bevat dus precies de programmacodes van functies uit die
-  eerste verzameling. Als $A$ berekenbaar is, zijn er maar twee
-  mogelijkheden: $C$ is leeg, of $C$ bevat alle partieel berekenbare
-  functies.
+  Laat $C$ een verzameling partieel berekenbare functies zijn, en laat $A = \Setabs{n}{\cfind{n} \in C}$. Als $A$ berekenbaar is, dan is $C$ leeg, of $C$ is de verzameling van alle partieel berekenbare functies.
 \end{thm}
 
-Een verzameling $A$ heet een {\em indexverzameling} als de gebruikte
-programmacode niet uitmaakt. Stel dat de indices $n$ en $m$ dezelfde
-functie ``berekenen''. Dan zitten $n$ en $m$ óf allebei in $A$, óf geen
-van beide. Je kunt gemakkelijk nagaan dat de verzameling~$A$ uit de
-stelling zo werkt. Ook andersom geldt dit. Als $A$~een indexverzameling
-is en $C$~bestaat uit de functies die deze indices berekenen, dan is
-$A = \Setabs{n}{\cfind{n} \in C}$.
+Een {\em indexverzameling} is een verzameling $A$ met deze eigenschap: als $n$ en $m$ indices zijn die dezelfde functie ``berekenen'', dan zitten $n$ en $m$ allebei in $A$, of geen van beide. Je ziet zonder veel moeite dat de verzameling~$A$ uit de stelling die eigenschap heeft. En omgekeerd: als $A$~een indexverzameling is, en
+$C$~de verzameling functies die door deze indices worden berekend, dan is $A = \Setabs{n}{\cfind{n} \in C}$.
 
 \begin{explain}
-Zo kun je de stelling van Rice ook lezen: geen enkele niet-triviale
-indexverzameling is beslisbaar. Het verschil tussen een \emph{programma}
-en de functie die het berekent is hier belangrijk. Een programma is
-tekst in je favoriete programmeertaal. Over die tekst kun
-je sommige vragen wel met een algoritme beantwoorden. Heeft dit
-programma meer dan 150 tekens? Heeft het meer dan 22 regels? Staat er
-een ``while''-opdracht in? Komt de tekst ``hello world'' ooit als
-argument van een ``print''-opdracht voor? De stelling van Rice gaat
-niet over zulke vragen. Zij zegt dat je geen niet-triviale vraag kunt
-beslissen over wat het programma \emph{doet}. Stopt het programma bij
-invoer $0$? Stopt het ooit? Geeft het ooit een even
-getal als uitkomst?
+Met dit woord kun je de stelling van Rice ook zo zeggen: geen enkele niet-triviale indexverzameling is beslisbaar. Om te begrijpen wat de stelling zegt, helpt het om goed onderscheid te maken tussen \emph{programma's} (in je favoriete programmeertaal, zeg) en de functies die ze berekenen. Er zijn natuurlijk vragen over programma's
+(indices), en dat zijn stukken tekst, die wel berekenbaar zijn. Heeft dit programma meer dan 150 symbolen? Heeft het meer dan 22 regels? Staat er een ``while''-opdracht in? Komt de tekst ``hello world'' ergens voor als argument van een ``print''-opdracht? De stelling van Rice zegt dat geen enkele niet-triviale vraag over het
+\emph{gedrag} van het programma berekenbaar is. Dan gaat het om vragen als deze. Stopt het programma bij invoer $0$? Stopt het ooit? Komt er ooit een even getal uit?
 \end{explain}
 
 \begin{proof}[Bewijs van de stelling van Rice]
-Neem aan dat $C$ niet leeg is en ook niet alle partieel berekenbare
-functies bevat. Laat $A$ bestaan uit de indices van functies in~$C$.
-We laten zien dat we het stopprobleem konden oplossen als $A$
-berekenbaar was. Daaruit volgt dat $A$~niet berekenbaar is.
+Stel dat $C$ niet leeg is, en ook niet de verzameling van alle partieel berekenbare functies, en laat $A$ de verzameling indices van functies in~$C$ zijn. We laten zien dat we het stopprobleem konden oplossen als $A$ berekenbaar was. Dus is $A$~niet berekenbaar.
 
-We mogen aannemen dat de nergens gedefinieerde functie $f$ niet in $C$
-zit. Als dat niet zo is, wisselen we hieronder $C$ en het complement
-ervan om. Kies een willekeurige functie $g$ in~$C$. Stel even dat we
-over~$A$ konden beslissen. Dan konden we indices die~$f$ berekenen
-onderscheiden van indices die~$g$ berekenen. Met dat onderscheid konden
-we vervolgens het stopprobleem oplossen.
+We kunnen zonder verlies van algemeenheid aannemen dat de functie $f$ die nergens gedefinieerd is, niet in $C$ zit (zit ze er wel in, wissel dan in de redenering hieronder $C$ om met het complement). Laat $g$ een functie in~$C$ zijn. Het idee is dit: als we over~$A$ konden beslissen, dan konden we indices die~$f$ berekenen onderscheiden van indices
+die~$g$ berekenen. En daarmee konden we dan het stopprobleem oplossen.
 
-Zo doen we dat. Met de universele partieel berekenbare functie maken we
-de volgende functie:
+Dat gaat zo. Met de universele partieel berekenbare functies kunnen we een functie definiëren:
 \[
 h(x,y) \simeq
 \begin{cases}
-\text{ongedefinieerd} & \text{als $\cfind{x}(x) \fundefined$} \\
+\text{niet gedefinieerd} & \text{als $\cfind{x}(x) \fundefined$} \\
 g(y) & \text{anders.}
 \end{cases}
 \]
-Om $h$ uit te rekenen, proberen we eerst $\cfind{x}(x)$ uit te rekenen.
-Als die berekening stopt, rekenen we daarna~$g(y)$ uit. Als ook {\em die}
-berekening stopt, geven we de uitkomst terug. In formulevorm is dat:
+Dit is hoe je $h$ uitrekent: je probeert eerst $\cfind{x}(x)$ uit te rekenen, en als die berekening stopt, ga je door met~$g(y)$. Stopt {\em die} berekening ook, dan heb je de uitkomst. Preciezer kunnen we schrijven:
 \[
 h(x,y) \simeq \Proj{2}{0}(g(y),\fn{Un}(x,x)).
 \]
-Hier is $\Proj{2}{0}(z_0, z_1) = z_0$ de berekenbare $2$-plaatsige
-projectiefunctie die alleen het $0$-de argument teruggeeft.
+Hier is $\Proj{2}{0}(z_0, z_1) = z_0$ de tweeplaatsige projectiefunctie die het $0$-de argument geeft, en die is berekenbaar.
 
-De functie $h$ ontstaat dus door partieel berekenbare functies na
-elkaar toe te passen. Het rechterlid is precies dan gedefinieerd en
-gelijk aan~$g(y)$ als $\fn{Un}(x,x)$ en $g(y)$ allebei gedefinieerd
-zijn.
+Dan is $h$ een samenstelling van partieel berekenbare functies, en is de rechterkant gedefinieerd en gelijk aan~$g(y)$ precies als $\fn{Un}(x,x)$ en $g(y)$ allebei gedefinieerd zijn.
 
-Zet~$x$ vast. Als $\cfind{x}(x)$ ongedefinieerd is, is $h(x,y)$ voor
-iedere~$y$ ongedefinieerd. Als $\cfind{x}(x)$ wel gedefinieerd is, dan
-geldt $h(x,y) \simeq g(y)$. Voor zo'n vaste waarde van~$x$ doet
-$h(x,y)$ dus precies hetzelfde als $f$ of als $g$. Om te weten of
-$\cfind{x}(x)$ gedefinieerd is, hoeven we alleen te bepalen welk van
-deze twee gevallen geldt. Dat is hetzelfde als beslissen of de door
-$h_x(y) \simeq h(x,y)$ gegeven functie in~$C$ zit. Als $A$ berekenbaar
-was, konden we dat beslissen.
+Zet~$x$ nu vast. Als $\cfind{x}(x)$ niet gedefinieerd is, dan is $h(x,y)$ voor elke~$y$ niet gedefinieerd. En als $\cfind{x}(x)$ wel gedefinieerd is, dan is $h(x,y) \simeq g(y)$. Bij elke vaste waarde van~$x$ gedraagt $h(x,y)$ zich dus precies als $f$, of precies als $g$. Beslissen of $\cfind{x}(x)$ gedefinieerd is, komt neer op beslissen
+welke van de twee het is. Maar dat komt weer neer op beslissen of $h_x(y) \simeq h(x,y)$ in~$C$ zit of niet, en als $A$ berekenbaar was, dan konden we precies dat.
 
-Nu schrijven we de omzetting precies op. Omdat $h$~partieel berekenbaar
-is, is zij de functie $\cfind{e}$ voor een zekere index~$e$. De
-$s$-$m$-$n$-stelling geeft een primitief recursieve functie~$s$. Voor
-iedere~$x$ geldt daarmee $\cfind{s(e,x)}(y) = h_x(y)$. Neem nu een
-willekeurige $x$. Als $\cfind{x}(x) \fdefined$, is
-$\cfind{s(e,x)}$ dezelfde functie als~$g$. Daarom zit $s(e,x)$ in $A$.
-Als daarentegen $\cfind{x}(x) \uparrow$, is $\cfind{s(e,x)}$ dezelfde
-functie als~$f$. Daarom zit $s(e,x)$ niet in~$A$. Voor iedere~$x$ geldt
-dus: $x \in K$ precies als $s(e,x) \in A$. Als $A$
-berekenbaar was, zou $K$ dat ook zijn. Dat is een tegenspraak. Dus is
-$A$ niet berekenbaar.
+Nu wat formeler. Omdat $h$~partieel berekenbaar is, is ze gelijk aan de functie $\cfind{e}$ voor een of andere index~$e$. Volgens de $s$-$m$-$n$-stelling is er een primitief recursieve functie~$s$ waarvoor bij elke~$x$ geldt dat $\cfind{s(e,x)}(y) = h_x(y)$. Nu geldt voor elke $x$: als $\cfind{x}(x) \fdefined$, dan is $\cfind{s(e,x)}$ dezelfde
+functie als~$g$, en dus zit $s(e,x)$ in $A$. Maar als $\cfind{x}(x) \uparrow$, dan is $\cfind{s(e,x)}$ dezelfde functie als~$f$, en dus zit $s(e,x)$ niet in~$A$. Met andere woorden: voor elke~$x$ geldt $x \in K$ precies als $s(e,x) \in A$. Als $A$ berekenbaar was, dan was $K$~het ook, en dat is een tegenspraak. Dus is $A$ niet berekenbaar.
 \end{proof}
 
-Met de stelling van Rice kun je veel bewijzen. Het volgende directe
-gevolg laat enkele voorbeelden zien.
+Met de stelling van Rice kun je heel veel. In het volgende gevolg, dat er meteen uit komt, zie je een paar toepassingen.
 \begin{cor}
-Over de volgende verzamelingen kun je niet beslissen.
+Deze verzamelingen zijn onbeslisbaar:
 \begin{enumerate}
-\item $\Setabs{x}{\text{$17$ is een mogelijke uitkomst van $\cfind{x}$}}$
-\item $\Setabs{x}{\text{$\cfind{x}$ geeft altijd dezelfde uitkomst}}$
-\item $\Setabs{x}{\text{$\cfind{x}$ geeft bij iedere invoer een uitkomst}}$
-\item $\Setabs{x}{\text{als $y < y'$, dan $\cfind{x}(y) \fdefined$, en als ook $\cfind{x}(y') \fdefined$, dan $\cfind{x}(y) < \cfind{x}(y')$}}$
+\item $\Setabs{x}{\text{$17$ zit in het bereik van $\cfind{x}$}}$
+\item $\Setabs{x}{\text{$\cfind{x}$ is constant}}$
+\item $\Setabs{x}{\text{$\cfind{x}$ is totaal}}$
+\item $\Setabs{x}{\text{als $y < y'$, dan $\cfind{x}(y) \fdefined$, en als $\cfind{x}(y') \fdefined$, dan is $\cfind{x}(y) < \cfind{x}(y')$}}$
 \end{enumerate}
 \end{cor}
 
 \begin{proof}
-  In elk geval hangt de eigenschap alleen af van de berekende functie.
-  Zij geldt voor sommige functies, maar niet voor alle. Het gaat dus
-  telkens om een niet-triviale indexverzameling.
+  Dit zijn allemaal niet-triviale indexverzamelingen.
 \end{proof}
 
 \end{document}

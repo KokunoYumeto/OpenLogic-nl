@@ -10,83 +10,61 @@
 \olsection{Termen waarbij gebonden namen niet meetellen
   ($\alpha$-equivalentieklassen)}
 
-Vanaf nu bekijken we termen tot op $\alpha$-equivalentie. Als twee termen
-alleen verschillen in de namen van gebonden variabelen, behandelen we ze
-dus als één object. Schrijven we een term op, dan bedoelen we zijn hele
-$\alpha$-equivalentieklasse. Zo staat
-$\lambd[a][\lambd[b][a c]]$ voor de verzameling van alle termen die
-hiermee $\alpha$-equivalent zijn. In die verzameling zitten onder meer
-$\lambd[a][\lambd[b][a c]]$ zelf en
-$\lambd[b][\lambd[a][b c]]$.
+Vanaf nu bekijken we termen op $\alpha$-equivalentie na. Schrijven we een term op, dan bedoelen we de $\alpha$-equivalentieklasse waar die term in
+zit. Zo schrijven we $\lambd[a][\lambd[b][a c]]$ voor de verzameling van alle termen die er $\alpha$-equivalent mee zijn, zoals
+$\lambd[a][\lambd[b][a
+    c]]$, $\lambd[b][\lambd[a][b c]]$, enzovoort.
 
-Eerder stonden letters zoals $N, Q$ voor één letterlijk opgeschreven
-term. Vanaf nu staan ze voor zo'n hele klasse. Die klassen zijn voortaan
-de objecten waarover we redeneren. Kleine letters zoals $x, y$ blijven
-variabelen betekenen.
+Letters als $N, Q$ stonden in de vorige paragrafen voor een term. Vanaf nu gebruiken we ze voor een klasse, en het zijn die klassen, en niet
+de termen, die we hierna bestuderen. Letters als $x, y$ blijven voor een variabele staan.
 
-Met $\rep{M}$ bedoelen we één willekeurig gekozen representant uit
-klasse~$M$: één gewone lambda-term uit die klasse. Hebben we tegelijk
-meer termen uit dezelfde klasse nodig, dan nummeren we ze als
-$\rep{M}[0], \rep{M}[1], \ldots$.
+We schrijven ook $\rep{M}$ voor een willekeurig !!{element} van de klasse~$M$, en $\rep{M}[0], \rep{M}[1], \ldots$ als we er meer dan één nodig
+hebben.
 
-We gebruiken voor de klassen dezelfde schrijfwijze als voor gewone
-termen. Dit bedoelen we daarmee:
+Om het eenvoudig te houden, gebruiken we voor klassen dezelfde notatie als voor termen. Dit bedoelen we ermee:
 \begin{defn}
   \begin{enumerate}
-  \item $\lambd[x][N]$ is de klasse waarin
-    $\lambd[x][\rep{N}]$ zit.
-  \item $PQ$ is de klasse waarin $\rep{P}\rep{Q}$ zit.
+  \item $\lambd[x][N]$ is de klasse waar $\lambd[x][\rep{N}]$ in zit.
+  \item $PQ$ is de klasse waar $\rep{P}\rep{Q}$ in zit.
   \end{enumerate}
 \end{defn}
 
-Het maakt niet uit welke representanten we kiezen. Een stap van
-$\alpha$-conversie binnen een term blijft ook toegestaan wanneer die term
-in een lambda of applicatie staat. Andere representanten leveren daarom
-weer termen uit dezelfde klasse op.
+Dat dit goed gedefinieerd is, is niet moeilijk in te zien, want $\alpha$-conversie is compatibel.
 
 \begin{defn} \ollabel{def:fv}
-  Neem een $\alpha$-equivalentieklasse~$M$. Alle termen in die klasse
-  hebben dezelfde \emph{vrije variabelen}. Die verzameling noemen we
-  $FV(M)$. We mogen haar dus bepalen met een willekeurig gekozen term: $FV(\rep{M})$.
+  De \emph{vrije variabelen} van een $\alpha$-equivalentieklasse~$M$, $FV(M)$, definiëren we als $FV(\rep{M})$.
 \end{defn}
 
-De eerdere \olref[alp]{thm:fv} bewijst precies dat de keuze niet
-uitmaakt: $FV(\rep{M}[0]) = FV(\rep{M}[1])$.
+Dat is goed gedefinieerd, want $FV(\rep{M}[0]) =
+FV(\rep{M}[1])$, zoals we zagen in \olref[alp]{thm:fv}.
 
-Ook bij \emph{substitutie} gebruiken we de schrijfwijze voor gewone termen:
+Ook de notatie voor substitutie gebruiken we voor klassen:
 \begin{defn} \ollabel{def:sub}
-  De term $R$ komt in de plaats van de vrije voorkomens van $y$ in $M$.
-  We schrijven het resultaat als $\Subst{M}{R}{y}$. Dat is per definitie $\Subst{\rep{M}}{\rep{R}}{y}$. We kiezen daarbij een term
-  $\rep{M}$ uit de eerste klasse en een term $\rep{R}$ uit de tweede
-  klasse waarvoor deze gewone substitutie is toegestaan.
+  De \emph{substitutie} van $R$ voor $y$ in $M$, $\Subst{M}{R}{y}$, definiëren we als $\Subst{\rep{M}}{\rep{R}}{y}$, voor een $\rep{M}$ en een
+  $\rep{R}$ waarvoor die substitutie gedefinieerd is.
 \end{defn}
 
-Andere toegestane keuzes geven een alpha-equivalente uitkomst en dus
-dezelfde klasse. Dat is de inhoud van \olref[alp]{cor:sub}.
+Ook dit is goed gedefinieerd, zoals we zagen in \olref[alp]{cor:sub}.
 
-Deze definitie maakt onze redeneringen een stuk eenvoudiger. Bijvoorbeeld:
+Je ziet dat deze definitie het redeneren een stuk eenvoudiger maakt. Bijvoorbeeld:
 \begin{align}
   \Subst{\lambd[x][x]}{y}{x} & \ollabel{eq:1}\\&= \Subst{\lambd[z][z]}{y}{x} \ollabel{eq:2}\\&= \lambd[z][\Subst{z}{y}{x}] \\&= \lambd[z][z]
 \end{align}
 
-Lees je \olref{eq:1} nog als een substitutie op termen, dan is zij niet gedefinieerd. Maar zoals gezegd bekijken we haar nu als een substitutie op klassen. Daarom is de stap in \olref{eq:2} mogelijk: we mogen $\lambd[x][x]$ vervangen door $\lambd[z][z]$, omdat ze in dezelfde klasse zitten.
+Zie je \olref{eq:1} nog als een substitutie op termen, dan is die niet gedefinieerd. Maar zoals gezegd bekijken we nu substituties op klassen, en daarom is de stap naar \olref{eq:2} mogelijk: we mogen $\lambd[x][x]$ vervangen door $\lambd[z][z]$, omdat ze in dezelfde klasse
+zitten.
 
-Voortaan kiezen we zo nodig eerst namen waarmee de gewone substitutie wel
-is toegestaan. Zien we $\Subst{\lambd[x][N]}{R}{y}$, dan kiezen we als
-representant $\lambd[x][N]$ zo dat $x \neq y$ en
+Om dezelfde reden nemen we vanaf nu aan dat de vertegenwoordigers die we kiezen altijd voldoen aan de voorwaarden die voor een substitutie nodig zijn.
+Zien we bijvoorbeeld $\Subst{\lambd[x][N]}{R}{y}$, dan nemen we aan dat de vertegenwoordiger $\lambd[x][N]$ zo is gekozen dat $x \neq y$ en
 $x \notin FV(R)$.
 
-Het klinkt vreemd om een hele klasse, zoals $\lambd[x][x]$, steeds een
-‘klasse’ te noemen. Daarom noemen we zulke klassen voortaan
-$\Lambda$-termen, of in de rest van dit deel gewoon ‘termen’. Met
-$\lambda$-termen bedoelen we nog wel de afzonderlijk opgeschreven
-uitdrukkingen.
+Het is een beetje raar om $\lambd[x][x]$ een ``klasse'' te noemen. Laten we ze vanaf nu dus $\Lambda$-termen noemen (of in de rest van dit deel
+gewoon ``termen''), om ze te onderscheiden van de $\lambda$-termen die we al kennen.
 
 \begin{editorial}
-  We hebben de afzonderlijke termen nog steeds nodig. De definitie van
-  $\Lambda$-termen gebruikt namelijk $\lambda$-termen. Ook hebben we nog
-  geen algemene regel gegeven waarmee we een functie meteen op
-  $\Lambda$-termen kunnen definiëren. We doen daarom wat we hierboven
-  bij substitutie deden. Zo'n functie definiëren we eerst op $\lambda$-termen. Daarna brengen we haar over op $\Lambda$-termen (`projecteren'). We gaan er wel van uit dat je intuïtief begrijpt hoe we functies op $\Lambda$-termen kunnen definiëren.
+  We kunnen nog geen afscheid nemen van de termen: de hele definitie van $\Lambda$-termen steunt op $\lambda$-termen, en we hebben nog niet
+  laten zien hoe je functies op $\Lambda$-termen definieert. Al zulke functies moeten we dus eerst op $\lambda$-termen definiëren, en dan
+  ``projecteren'' op $\Lambda$-termen, zoals we bij substitutie hebben gedaan. Maar we gaan ervan uit dat je intuïtief begrijpt hoe we functies
+  op $\Lambda$-termen kunnen definiëren.
 \end{editorial}
 \end{document}

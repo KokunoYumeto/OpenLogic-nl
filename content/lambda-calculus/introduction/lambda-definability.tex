@@ -9,49 +9,40 @@
 \olfileid[nl-gewoon]{lam}{int}{rep}
 \olsection{Functies op natuurlijke getallen: \printtoken{s}{lambda definable}}
 
-Hoe kan de lambda-calculus als rekenmodel dienen? In het begin is niet eens duidelijk wat we ons daarbij moeten voorstellen. Om over berekenbaarheid op de natuurlijke getallen te kunnen praten, moeten we een geschikte manier vinden om die getallen weer te geven. Hier is er een die verrassend goed werkt.
+Hoe kan de lambda-calculus als rekenmodel dienen? In het begin is niet eens duidelijk wat we ons daarbij moeten
+voorstellen. Om over berekenbaarheid op de natuurlijke getallen te kunnen praten, moeten we een geschikte manier
+vinden om die getallen weer te geven. Hier is er een die verrassend goed werkt.
 
 \begin{defn}
-Neem een natuurlijk getal~$n$. Het bijbehorende \emph{Church-getal}
-$\num{n}$ is de lambda-term $\lambd[x][\lambd[y][(x(x(x(\dots
-x(y)))))]]$. Daarin wordt precies $n$ keer de letter~$x$ gebruikt.
+Bij elk natuurlijk getal~$n$ definiëren we het \emph{Church-getal} $\num{n}$ als de lambda-term
+$\lambd[x][\lambd[y][(x(x(x(\dots
+x(y)))))]]$, waarin in totaal $n$ $x$'en staan.
 \end{defn}
 
-De termen $\num{n}$ werken als herhaalopdrachten. Neem de invoer~$f$.
-De term $\num{n}$ geeft dan de functie terug die iedere invoer~$y$
-koppelt aan $f^n(y)$. Dezelfde handeling wordt dus zo vaak herhaald als
-het getal aangeeft. Elk Church-getal is al normaal: er is geen volgende
-reductiestap mogelijk. Nu kunnen we zeggen wanneer een lambda-term een
-functie met natuurlijke getallen als invoer en uitkomst ``berekent''.
+De termen $\num{n}$ zijn ``herhaalopdrachten'': geef je $\num{n}$ de invoer $f$, dan krijg je de functie terug die $y$
+naar $f^n(y)$ stuurt. Je ziet dat elk Church-getal al normaal is. Nu kunnen we zeggen wat het betekent dat een
+lambda-term een functie op de natuurlijke getallen ``berekent''.
 
 \begin{defn}
-Neem de partiële functie $f(x_0, \dots, x_{k-1})$ met $n$ invoeren. De
-invoeren komen uit $\Nat$ en iedere mogelijke uitkomst komt ook uit
-$\Nat$. Wanneer noemen we een $\lambd$-term~$F$ een term die de
-functie~$f$ \emph{!!{lambda define}s}? Dat is dan en slechts dan het
-geval als voor iedere rij natuurlijke getallen $n_0$, \dots,~$n_{k-1}$
-de twee voorwaarden hieronder gelden. De eerste voorwaarde is deze
-reductie:
+Laat $f(x_0, \dots, x_{k-1})$ een $n$-plaatsige partiële functie van $\Nat$ naar $\Nat$ zijn. We zeggen dat een
+$\lambd$-term~$F$ de functie~$f$ \emph{!!{lambda define}s} precies als voor elke rij natuurlijke getallen $n_0$,
+\dots,~$n_{k-1}$ geldt dat
 \[
 F\, \num{n_0}\, \num{n_1} \dots \num{n_{k-1}} \red \num{f(n_0, n_1, \dots,
   n_{k-1})}
 \]
-Deze reductie geldt wanneer $f(n_0, \dots, n_{k-1})$ gedefinieerd is. De
-formule zegt dan het volgende. Geef de lambda-term achter elkaar de
-Church-getallen van de invoeren. De hele term reduceert tot het
-Church-getal van de uitkomst. Is de functiewaarde niet gedefinieerd, dan
-heeft $F \num{n_0}\, \num{n_1} \dots \num{n_{k-1}}$ geen normaalvorm.
+als $f(n_0, \dots, n_{k-1})$ gedefinieerd is, en dat $F\, \num{n_0}\, \num{n_1}
+\dots \num{n_{k-1}}$ anders geen normaalvorm heeft.
 \end{defn}
 
 \begin{thm}
 \ollabel{thm:lambda-def}
-Een functie $f$ is dan en slechts dan partieel berekenbaar als zij door
-een lambda-term !!{lambda defined} is. De twee soorten functies zijn dus
-precies dezelfde.
+Een functie $f$ is partieel berekenbaar precies als er een lambda-term is die~$f$ !!{lambda define}s.
 \end{thm}
 
 \begin{explain}
-Deze stelling is best opvallend. Als rekenmodel is de lambda-calculus nogal eenvoudig: de enige bewerkingen zijn lambda-abstractie en applicatie!{} En toch kun je met die schamele middelen elke rekenprocedure uitvoeren.
+Deze stelling is best opvallend. Als rekenmodel is de lambda-calculus nogal eenvoudig: de enige bewerkingen zijn
+lambda-abstractie en applicatie!{} En toch kun je met die schamele middelen elke rekenprocedure uitvoeren.
 \end{explain}
 
 \end{document}

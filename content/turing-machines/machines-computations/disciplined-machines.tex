@@ -7,55 +7,47 @@
 \begin{document}
 
 \olfileid[nl-gewoon]{tur}{mac}{dis}
-\olsection{Machines die zich aan vaste regels houden}
+\olsection{Gedisciplineerde machines}
 
 \begin{explain}
-In \olref[hal]{sec} bekeken we turingmachines met één
-speciale stoptoestand~$h$. Als zo'n machine überhaupt stopt, staat zij
-op dat moment in toestand~$h$. Haar manier van stoppen ligt dus
-strakker vast dan bij een turingmachine in het algemeen. In die zin zijn
-zulke machines ``gedisciplineerder''. We kunnen hun gedrag nog
-meer vaste regels geven. Tot nu toe hebben we een machine bijvoorbeeld
-niet verboden om het eindsymbool op vakje~$0$ uit te wissen. Ook mag
-zij proberen om vanaf vakje~$0$ naar links te bewegen. Volgens onze
-definitie blijft de kop dan gewoon op vakje~$0$ staan; in andere
-definities stopt de machine. Soms is het bovendien handig om te mogen
-aannemen dat de kop op vakje~$1$ staat als de machine stopt.
+In \olref[hal]{sec} keken we naar turingmachines met één speciale
+stoptoestand~$h$. Van zulke machines weet je zeker dat ze, als ze al stoppen, in
+toestand~$h$ stoppen. In dat opzicht zijn machines met één stoptoestand
+``gedisciplineerder'' dan turingmachines in het algemeen van ons hoeven te zijn. We
+kunnen het gedrag van turingmachines nog op andere manieren beperken. Zo hebben we
+turingmachines nooit verboden om het beginteken op vakje~$0$ te wissen, of om vanaf
+vakje~$0$ naar links te willen. (Volgens onze definitie blijft de kop dan gewoon op
+vakje~$0$ staan; volgens andere definities stopt de machine.) En soms is het ook
+prettig om te mogen aannemen dat een turingmachine, als ze al stopt, op vakje~$1$
+stopt.
 \end{explain}
 
 \begin{defn}\ollabel{defn:disciplined}
-We noemen een turingmachine~$M$ \emph{gedisciplineerd} precies als zij
-zich aan alle vier de volgende regels houdt:
+Een turingmachine~$M$ is \emph{gedisciplineerd} precies als
 \begin{enumerate}
-    \item er is één aangewezen stoptoestand~$h$;
-    \item als de machine stopt, staat haar kop op vakje~$1$;
-    \item het eindsymbool $\TMendtape$ op vakje~$0$ blijft altijd staan;
-    \item vanaf vakje~$0$ probeert de kop nooit naar links te bewegen.
+    \item ze één aangewezen stoptoestand~$h$ heeft,
+    \item ze, als ze al stopt, stopt terwijl ze vakje~$1$ leest,
+    \item ze het symbool $\TMendtape$ op vakje~$0$ nooit wist, en
+    \item ze vanaf vakje~$0$ nooit naar links probeert te gaan.
 \end{enumerate}
 \end{defn}
 
 \begin{explain}
-We weten al hoe we een aangewezen stoptoestand kunnen toevoegen zonder
-te veranderen op welke invoeren een turingmachine stopt of welke
-uitvoer zij geeft. We voegen een nieuwe toestand~$h$ toe. Ook voegen we
-de instructie $\delta(q, \sigma) = \tuple{h, \sigma, N}$ toe voor ieder
-paar $\tuple{q,\sigma}$ waarbij de oorspronkelijke $\delta$ geen
-waarde heeft. Die instructie laat het gelezen symbool staan, laat de
-kop op zijn plaats en brengt de machine naar de nieuwe stoptoestand.
-Het bewijs kost veel werk. Toch kan iedere turingmachine~$M$ worden
-omgebouwd tot een gedisciplineerde turingmachine~$M'$. Die nieuwe
-machine stopt op precies dezelfde invoeren en geeft dan dezelfde
-uitvoer. Stel
-bijvoorbeeld dat de machine stopt terwijl haar kop niet op vakje~$1$
-staat. We kunnen de kop dan eerst naar links laten gaan totdat zij het
-eindsymbool vindt. Daarna gaat de kop één vakje naar rechts en stopt de
-machine. Bedenk zelf hoe we ervoor kunnen zorgen dat ook aan de andere
-regels wordt voldaan.
+We hebben al besproken dat je elke turingmachine zo kunt veranderen dat ze hetzelfde
+doet, maar dan met een aangewezen stoptoestand. Dat is heel eenvoudig: je zet er een
+nieuwe toestand~$h$ bij, en een instructie $\delta(q, \sigma) = \tuple{h, \sigma, N}$
+voor elk paar $\tuple{q,\sigma}$ waarvoor de oorspronkelijke $\delta$~niet
+gedefinieerd is. Van elke turingmachine~$M$ kun je zelfs een gedisciplineerde
+turingmachine~$M'$ maken die bij dezelfde invoeren stopt en dezelfde uitvoer geeft.
+Dat is waar, maar het bewijs is een heel karwei. Stopt de turingmachine bijvoorbeeld
+terwijl ze niet op vakje~$1$ staat, dan kunnen we er instructies bij zetten die de kop
+naar links laten gaan tot hij het beginteken vindt, dan één vakje naar rechts, en dan
+stoppen. Hoe je voor de andere voorwaarden zorgt, laten we aan jou over.
 \end{explain}
 
 \begin{ex}
-    In \olref{fig:adder-disc} passen we de machine voor optellen uit
-    \olref[una]{ex:adder} zo aan dat zij zich aan alle vier de regels houdt.
+    In \olref{fig:adder-disc} maken we van de optelmachine uit
+    \olref[una]{ex:adder} een gedisciplineerde machine.
     \begin{figure}\[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
                     semithick]
@@ -75,29 +67,26 @@ regels wordt voldaan.
         (D) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
         edge node {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (H);
 \end{tikzpicture}
-\]\caption{Een gedisciplineerde machine voor optellen}
+\]\caption{Een gedisciplineerde optelmachine}
 \ollabel{fig:adder-disc}
 \end{figure}
 \end{ex}
 
-\begin{prop}\ollabel{prop:disciplined} Neem een willekeurige
-turingmachine~$M$. Er bestaat dan een gedisciplineerde
-turingmachine~$M'$. Deze stopt met uitvoer~$O$ als $M$ met uitvoer~$O$
-stopt. Stopt $M$ niet, dan stopt de nieuwe machine evenmin. Hieruit
-volgt in het bijzonder: als een
-turingmachine een functie $f\colon\Nat^n \to \Nat$ kan berekenen, dan
-kan een gedisciplineerde turingmachine dat ook.
+\begin{prop}\ollabel{prop:disciplined} Bij elke turingmachine~$M$ is er een
+gedisciplineerde turingmachine~$M'$ die met uitvoer~$O$ stopt als $M$~met
+uitvoer~$O$ stopt, en die niet stopt als $M$~niet stopt. Dus elke
+functie $f\colon\Nat^n \to \Nat$ die een turingmachine kan berekenen, kan een
+gedisciplineerde turingmachine ook berekenen.
 \end{prop}
 
 \begin{prob}\label{tur:mac:dis:prob:disc-succ}
-Bouw een gedisciplineerde machine die $f(x) = x+1$ berekent.
+Geef een gedisciplineerde machine die $f(x) = x+1$ berekent.
 \end{prob}
 
 
 \begin{prob}\label{tur:mac:dis:prob:copier}
-Bouw een gedisciplineerde machine. Zij begint met invoer
-$\TMstroke^n$ en moet uitvoer
-$\TMstroke^n \concat \TMblank \concat \TMstroke^n$ produceren.
+Vind een gedisciplineerde machine die, als ze met invoer $\TMstroke^n$ begint, de
+uitvoer $\TMstroke^n \concat \TMblank \concat \TMstroke^n$ geeft.
 \end{prob}
 
 \end{document}

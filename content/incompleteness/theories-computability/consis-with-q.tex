@@ -8,67 +8,44 @@
 
 \olfileid[nl-gewoon]{inc}{tcp}{con}
 
-\olsection{Iedere theorie die zonder tegenspraak met $\Th{Q}$ samengaat, is
-  onbeslisbaar}
+\olsection{Theorieën die consistent zijn met $\Th{Q}$, zijn onbeslisbaar}
 
-We weten al dat $\Th{Q}$ onbeslisbaar is. De volgende stelling zegt iets
-sterkers: hetzelfde geldt voor iedere theorie die samen met $\Th{Q}$ geen
-tegenspraak oplevert.
+Volgens de volgende stelling is niet alleen $\Th{Q}$ onbeslisbaar, maar zelfs elke theorie die niet met $\Th{Q}$ botst.
 
 \begin{thm}
-Neem een willekeurige theorie $\Th{T}$ in de taal van de rekenkunde. Stel dat
-ze zonder tegenspraak met $\Th{Q}$ samengaat; met de vakterm: $\Th{T} \cup
-\Th{Q}$ is consistent. Dan is $\Th{T}$ onbeslisbaar: er bestaat geen
-algoritme dat voor iedere rekenkundige zin beslist of de theorie die zin
-bewijst.
+Als $\Th{T}$ een theorie in de taal van de rekenkunde is die consistent is met $\Th{Q}$ (dus $\Th{T} \cup \Th{Q}$ is consistent), dan is
+$\Th{T}$ onbeslisbaar.
 \end{thm}
 
 \begin{proof}
-De theorie $\Th{Q}$ heeft een eindig aantal grondregels (axioma's): $!Q_1$,
-\dots, $!Q_8$. We kunnen deze acht samenvoegen tot één axioma, $!E = !Q_1
-\land \dots \land !Q_8$.
+Je weet nog dat $\Th{Q}$ een eindige verzameling axioma's heeft, $!Q_1$, \dots, $!Q_8$. We kunnen die zelfs vervangen door één enkel
+axioma, $!E = !Q_1 \land \dots \land !Q_8$.
 
-Stel nu dat $\Th{T}$ toch beslisbaar is en zonder tegenspraak met~$\Th{Q}$
-samengaat. Definieer
+Stel dat $\Th{T}$ een beslisbare theorie is die consistent is met~$\Th{Q}$. Laat
 \[
 C = \Setabs{!A}{\Th{T} \Proves !E \lif !A}.
 \]
-We gaan laten zien dat $C$ dan een berekenbare verzameling zou zijn die
-$\Th{Q}$ en $\Th{\bar Q}$ scheidt. Volgens het vorige lemma kan zo'n
-verzameling niet bestaan. Neem eerst een zin $!A$ uit $\Th{Q}$. Die zin $!A$
-is uit de axioma's van $\Th{Q}$ te bewijzen. Volgens de deductiestelling is er
-dan in de logica van de eerste orde !!a{derivation} van $!E \lif !A$. Dus $!A$ ligt in~$C$.
+We laten zien dat $C$ dan $\Th{Q}$ en $\Th{\bar Q}$ berekenbaar zou scheiden, en dat is een tegenspraak. Zit $!A$ in $\Th{Q}$, dan is $!A$ bewijsbaar
+uit de axioma's van $\Th{Q}$, en dus is er volgens de deductiestelling !!a{derivation} van $!E \lif !A$ in de
+eerste-ordelogica. Dus $!A$ zit in~$C$.
 
-Neem nu een zin $!A$ uit $\Th{\bar Q}$. Dan bestaat er in de logica van de
-eerste orde een bewijs van $!E \lif \lnot !A$. Stel dat $\Th{T}$ ook $!E
-\lif !A$ bewijst. Uit deze twee als-dan-zinnen volgt dat $\Th{T}$ de
-ontkenning $\lnot !E$ bewijst. Waarom? Als we het ene axioma aannemen, zouden
-een zin en haar ontkenning beide volgen. Dan zou $\Th{T} \cup \Th{Q}$
-inconsistent zijn. We hebben juist aangenomen dat $\Th{T} \cup \Th{Q}$
-consistent is. Daarom
-bewijst $\Th{T}$ de zin $!E \lif !A$ niet, en ligt $!A$ niet in~$C$.
+Zit $!A$ juist in $\Th{\bar Q}$, dan is er een bewijs van $!E \lif \lnot !A$ in de eerste-ordelogica. Als $\Th{T}$ dan ook nog zou bewijzen dat $!E
+\lif !A$, dan bewijst $\Th{T}$ dat $\lnot !E$, en is $\Th{T} \cup \Th{Q}$ inconsistent. Maar we nemen juist aan dat $\Th{T} \cup
+\Th{Q}$ consistent is, dus $\Th{T}$ bewijst niet dat $!E \lif !A$, en dus zit $!A$ niet in~$C$.
 
-We hebben nu beide kanten. Als $!A$ in $\Th{Q}$ ligt, dan ligt de zin in $C$.
-Als $!A$ in $\Th{\bar Q}$ ligt, dan ligt de zin in $\Complement{C}$, dus
-buiten de aangenomen verzameling. Daarmee is $C$ een berekenbare verzameling
-die de twee groepen scheidt. Dat is precies de tegenspraak die we zochten.
+We hebben laten zien: als $!A$ in $\Th{Q}$ zit, dan zit $!A$ in $C$, en als $!A$ in $\Th{\bar Q}$ zit, dan zit $!A$ in $\Complement{C}$. Dus
+$C$ scheidt de twee op een berekenbare manier, en dat is de tegenspraak die we zochten.
 \end{proof}
 
-Uit deze stelling volgt bijvoorbeeld meteen:
+Dit is een heel krachtige stelling. Er volgt bijvoorbeeld uit:
 
 \begin{cor}
-  De logica van de eerste orde voor de taal van de rekenkunde is onbeslisbaar.
-  Daarmee bedoelen we de verzameling
-  $\Setabs{!A}{\text{$!A$ is bewijsbaar in de logica van de eerste orde}}$.
-  Er is dus geen algoritme dat voor iedere rekenkundige zin beslist of zij met
-  alleen de regels van deze logica te bewijzen is.
+  De eerste-ordelogica voor de taal van de rekenkunde (dus de verzameling $\Setabs{!A}{\text{$!A$ is bewijsbaar in de eerste-ordelogica}}$) is
+  onbeslisbaar.
 \end{cor}
 
 \begin{proof}
-De logica van de eerste orde is de verzameling van alles wat volgt uit
-$\emptyset$: er zijn dus geen rekenkundige axioma's aangenomen. Deze lege
-theorie gaat zonder tegenspraak samen met~$\Th{Q}$. Daarom geldt de stelling
-hierboven voor deze theorie.
+De eerste-ordelogica is de verzameling gevolgen van $\emptyset$, en die is consistent met~$\Th{Q}$.
 \end{proof}
 
 \end{document}

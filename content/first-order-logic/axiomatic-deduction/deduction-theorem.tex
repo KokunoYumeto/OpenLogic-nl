@@ -13,99 +13,92 @@
       {\olfileid[nl-gewoon]{fol}{axd}{ded}}
       {\olfileid[nl-gewoon]{pl}{axd}{ded}}
 
-\olsection{De deductiestelling: een aanname in een implicatie zetten}
+\olsection{De deductiestelling: van aanname naar als-deel}
 
-Een !!{derivation} in een axiomasysteem uitschrijven kost veel werk,
-en zo'n !!{derivation} kan moeilijk te vinden zijn. Vaak hoeven we niet
-echt een lange rij !!{formula}s op te schrijven. Het is makkelijker om
-met een paar eenvoudige resultaten te laten zien dat zo'n
-!!{derivation} bestaat. Drie daarvan hebben we al. Met
-\olref[ptn]{prop:reflexivity} mogen we $\Gamma \Proves !A$ schrijven
-zodra we weten dat $!A \in \Gamma$. Volgens
-\olref[ptn]{prop:monotonicity} mogen we aan $\Gamma \Proves !A$ een
-extra aanname toevoegen; dan krijgen we $\Gamma \cup \{!B\} \Proves
-!A$. En \olref[ptn]{prop:transitivity} zegt: als $\Gamma \Proves !A$
-en $!A \Proves !B$, dan $\Gamma \Proves !B$. Nu volgt nog een
-eenvoudig resultaat. Het is een ``meta''-versie van modus ponens: dezelfde
-stap, maar nu voor uitspraken over hele afleidingen.
+Zoals we hebben gezien, kost het veel werk om in een axiomasysteem
+!!{derivation}s uit te schrijven, en je moet zo'n !!{derivation} ook nog maar
+zien te vinden. Meestal gaat het makkelijker: met een paar eenvoudige
+resultaten kun je beredeneren dat er een !!{derivation} is, zonder die
+lange rij !!{formula}s ook echt op te schrijven. Drie van die resultaten
+hebben we al. \olref[ptn]{prop:reflexivity} zegt dat we altijd mogen beweren
+dat $\Gamma \Proves !A$ als we weten dat $!A \in \Gamma$. Volgens
+\olref[ptn]{prop:monotonicity} geldt, als $\Gamma \Proves !A$, ook $\Gamma
+\cup \{!B\} \Proves !A$. En uit \olref[ptn]{prop:transitivity} volgt: als
+$\Gamma \Proves !A$ en $!A \Proves !B$, dan $\Gamma \Proves !B$. Hier is er
+nog een, een ``meta''-versie van modus ponens:
 
 \begin{prop}
   \ollabel{prop:mp} Als $\Gamma \Proves !A$ en $\Gamma \Proves !A \lif
-  !B$, dan $\Gamma \Proves !B$.
+  !B$, dan geldt $\Gamma \Proves !B$.
 \end{prop}
 
 \begin{proof}
-  De volgende drie stappen laten zien dat $\{!A, !A \lif !B\} \Proves
-  !B$:
+  Er geldt $\{!A, !A \lif !B\} \Proves !B$:
   \begin{derivation}
-    1. & $!A$ & Aanname\\
-    2. & $!A \lif !B$ & Aanname\\
+    1. & $!A$ & Hyp.\\
+    2. & $!A \lif !B$ & Hyp.\\
     3. & $!B$ & 1, 2, MP
   \end{derivation}
-  Met \olref[ptn]{prop:transitivity} krijgen we dan $\Gamma \Proves
-  !B$.
+  Volgens \olref[ptn]{prop:transitivity} geldt dan $\Gamma \Proves !B$.
 \end{proof}
 
-Het belangrijkste hulpmiddel dat we hier gebruiken, is de
+Het belangrijkste resultaat dat we hiervoor gebruiken, is de
 deductiestelling:
 
-\begin{thm}[Deductiestelling: zet de extra aanname in de implicatie]
-\ollabel{thm:deduction-thm} $\Gamma \cup \{!A\} \Proves !B$ precies als $\Gamma \Proves !A \lif !B$.
+\begin{thm}[Deductiestelling]
+\ollabel{thm:deduction-thm} $\Gamma \cup \{!A\} \Proves !B$ precies als
+$\Gamma \Proves !A \lif !B$.
 \end{thm}
 
 \begin{proof}
-De richting ``als'' is direct. Neem aan dat $\Gamma \Proves !A \lif
-!B$. Volgens \olref[ptn]{prop:monotonicity} mogen we de extra aanname
-toevoegen en krijgen we $\Gamma \cup \{!A\} \Proves !A \lif !B$.
-Volgens \olref[ptn]{prop:reflexivity} geldt ook $\Gamma \cup \{!A\}
-\Proves !A$. Met \olref{prop:mp} krijgen we dus $\Gamma \cup \{!A\}
-\Proves !B$.
+De richting van rechts naar links is meteen duidelijk. Als $\Gamma
+\Proves !A \lif !B$, dan geldt ook $\Gamma \cup \{!A\} \Proves !A \lif
+!B$, volgens \olref[ptn]{prop:monotonicity}. En volgens
+\olref[ptn]{prop:reflexivity} geldt $\Gamma \cup \{!A\} \Proves !A$. Met
+\olref{prop:mp} volgt dan $\Gamma \cup \{!A\} \Proves !B$.
 
-Nu de richting ``slechts als''. We gebruiken inductie naar de lengte
-van de !!{derivation} van $!B$ uit $\Gamma \cup \{!A\}$: eerst een
-afleiding van lengte één, daarna de stap naar een langere afleiding.
+Voor de richting van links naar rechts gebruiken we inductie naar de
+lengte van de !!{derivation} van $!B$ uit $\Gamma \cup \{!A\}$.
 
-Begin met de inductiebasis: een !!{derivation} van lengte~$1$.
-!!^a{derivation} van~$!B$ uit $\Gamma \cup \{!A\}$ met lengte~$1$
-bestaat alleen uit $!B$. Als die afleiding klopt, geldt ofwel
-$!B \in \Gamma \cup \{!A\}$, of is de formule een axioma. Eerst het
-geval dat $!B \in \Gamma$ of een axioma is. Dan $\Gamma \Proves !B$.
-Uit \olref[prp]{ax:lif1} hebben we ook $\Gamma \Proves !B \lif (!A
-\lif !B)$. Met \olref{prop:mp} krijgen we $\Gamma \Proves !A \lif !B$.
-Blijft het geval $!B \in \{ !A\}$. Ook dan $\Gamma \Proves !A \lif
-!B$, want de laatste !!{sentence}~$!A \lif !B$ is dan dezelfde als
-$!A \lif !A$. Die hebben we al afgeleid in
-\olref[pro]{ex:identity}.
+Voor het begin van de inductie bewijzen we de bewering voor elke
+!!{derivation} van lengte~$1$. !!^a{derivation} van~$!B$ uit $\Gamma \cup
+\{!A\}$ van lengte~$1$ bestaat uit $!B$ alleen, en als die correct is, dan
+zit $!B$ in $\Gamma \cup \{!A\}$, of $!B$ is een axioma. Als $!B \in
+\Gamma$ of $!B$ een axioma is, dan geldt $\Gamma \Proves !B$. Volgens
+\olref[prp]{ax:lif1} geldt ook $\Gamma \Proves !B \lif (!A \lif !B)$, en
+met \olref{prop:mp} krijgen we dan $\Gamma \Proves !A \lif !B$. Als $!B
+\in \{ !A\}$, dan geldt $\Gamma \Proves !A \lif !B$ omdat die laatste
+!!{sentence}~$!A \lif !B$ hetzelfde is als $!A \lif !A$, en die hebben we
+in \olref[pro]{ex:identity} al afgeleid.
 
-Nu de inductiestap. Kijk eerst naar het geval waarin !!a{derivation}
-van~$!B$ uit $\Gamma \cup \{!A\}$ eindigt met een stap~$!B$ die met
-modus ponens is verkregen. (Is dat niet zo, dan geldt $!B \in \Gamma$,
-$!B \ident !A$, of is $!B$ een axioma. Dan gebruiken we dezelfde
-redenering als in de inductiebasis.) Voor de laatste stap met modus
-ponens moeten eerder in de !!{derivation} de stappen $!C \lif !B$ en
-$!C$ staan, voor een !!{formula}~$!C$. Dus $\Gamma \cup \{!A\}
-\Proves !C \lif !B$ en $\Gamma \cup \{!A\} \Proves !C$. De twee
-bijbehorende !!{derivation}s zijn korter. De inductiehypothese geldt
-daarom voor allebei. Dat geeft:
+Voor de inductiestap nemen we aan dat !!a{derivation} van~$!B$ uit $\Gamma
+\cup \{!A\}$ eindigt met een stap~$!B$ die door modus ponens wordt
+gerechtvaardigd. (Is dat niet zo, dan is $!B \in \Gamma$, $!B \ident !A$,
+of $!B$ een axioma, en dan geldt dezelfde redenering als bij het begin van
+de inductie.) Dan zijn $!C \lif !B$ en $!C$ eerdere stappen in de
+!!{derivation}, voor een of andere !!{formula}~$!C$. Met andere woorden:
+$\Gamma \cup \{!A\} \Proves !C \lif !B$ en $\Gamma \cup \{!A\} \Proves
+!C$. De !!{derivation}s daarvan zijn korter, dus geldt de
+inductiehypothese ervoor. We hebben dus allebei deze dingen:
 \begin{align*}
   & \Gamma \Proves !A \lif (!C \lif !B); \\
   & \Gamma \Proves !A \lif !C.
 \end{align*}
-Verder geldt
+Maar volgens \olref[prp]{ax:lif2} geldt ook
 \[
 \Gamma \Proves (!A \lif (!C \lif !B)) \lif
 ((!A\lif !C)  \lif (!A \lif !B)),
 \]
-volgens \olref[prp]{ax:lif2}. Pas \olref{prop:mp} nu twee keer toe. Dan
-krijgen we $\Gamma \Proves !A \lif !B$, en dat moesten we bewijzen.
+en als we \olref{prop:mp} twee keer toepassen, krijgen we $\Gamma \Proves
+!A \lif !B$, en dat moesten we hebben.
 \end{proof}
 
-Nu is ook te zien waarom \olref[prp]{ax:lif1} en
+Nu zie je ook waarom \olref[prp]{ax:lif1} en
 \olref[prp]{ax:lif2} precies zo zijn gekozen: daardoor geldt de
 deductiestelling.
 
-Hier volgen nog enkele nuttige feiten over !!{derivability}. Het
-bewijs ervan is een oefening.
+Hier zijn nog een paar nuttige feiten over !!{derivability}, om zelf te
+bewijzen.
 
 \begin{prop}
   \ollabel{prop:derivfacts}
@@ -113,16 +106,16 @@ bewijs ervan is een oefening.
 \item $\Proves (!A \lif !B) \lif ((!B \lif !C)
   \lif (!A \lif !C))$; \ollabel{derivfacts:a}
 \item Als $\Gamma \cup \{ \lnot !A\}
-  \Proves \lnot !B$, dan $\Gamma \cup \{ !B\} \Proves
-  !A$ (contrapositie: keer de richting om en ontken beide kanten);
+  \Proves \lnot !B$, dan geldt $\Gamma \cup \{ !B\} \Proves
+  !A$ (contrapositie);
   \ollabel{derivfacts:b}
 \item  $\{ !A, \lnot!A\} \Proves
-    !B$ (ex falso quodlibet, ofwel explosie: uit een tegenspraak volgt
-    elke formule); \ollabel{derivfacts:c}
+    !B$ (ex falso quodlibet, ook wel explosie: uit een tegenspraak volgt
+    alles); \ollabel{derivfacts:c}
 \item  $\{ \lnot\lnot!A\} \Proves
-  !A$ (eliminatie van dubbele negatie: verwijder de twee negaties);
+  !A$ (eliminatie van de dubbele negatie);
   \ollabel{derivfacts:d}
-\item Als $\Gamma \Proves \lnot\lnot!A$, dan $\Gamma \Proves
+\item Als $\Gamma \Proves \lnot\lnot!A$, dan geldt $\Gamma \Proves
   !A$;\ollabel{derivfacts:e}
 \end{enumerate}
 \end{prop}

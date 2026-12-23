@@ -9,36 +9,27 @@
 \olfileid[nl-gewoon]{cmp}{rec}{cmp}
 \olsection{Primitief recursieve functies zijn berekenbaar}
 
-Stel dat we een functie $h$ door primitieve recursie zo definiëren:
+Stel dat een functie $h$ is gedefinieerd met primitieve recursie,
 \begin{eqnarray*}
 h(\vec x, 0)     & = & f(\vec x) \\
 h(\vec x, y + 1) & = & g(\vec x, y, h(\vec x, y))
 \end{eqnarray*}
-Neem aan dat de functies $f$ en $g$ berekenbaar zijn. (We schrijven
-$\vec x$ als afkorting voor $x_0$, \dots, $x_{k-1}$.) We kunnen dan
-$h(\vec x, 0)$ berekenen: dit is gewoon $f(\vec x)$, en die functie is
-volgens de aanname berekenbaar. Daarna kunnen we ook $h(\vec x, 1)$
-berekenen. Er geldt namelijk $1 = 0 + 1$, zodat
+en dat de functies $f$ en $g$ berekenbaar zijn. (Met $\vec x$ bedoelen we kortweg $x_0$, \dots, $x_{k-1}$.) Dan kun je $h(\vec x, 0)$ natuurlijk uitrekenen, want dat is gewoon $f(\vec
+x)$, en we nemen aan dat $f$ berekenbaar is. En dan kun je $h(\vec x, 1)$ ook uitrekenen, want $1 = 0 + 1$, en dus is $h(\vec x, 1)$ gewoon
 \begin{align*}
  h(\vec x, 1) & = g(\vec x, 0, h(\vec x, 0)) =  g(\vec x, 0, f(\vec x)).
-\intertext{Op dezelfde manier berekenen we daarna}
+\intertext{Zo kunnen we doorgaan, en uitrekenen dat}
 h(\vec x, 2) & = g(\vec x, 1, h(\vec x, 1)) = g(\vec x, 1, g(\vec x, 0, f(\vec x)))\\
 h(\vec x, 3) & = g(\vec x, 2, h(\vec x, 2)) = g(\vec x, 2, g(\vec x, 1, g(\vec x, 0, f(\vec x))))\\
 h(\vec x, 4) & = g(\vec x, 3, h(\vec x, 3)) = g(\vec x, 3, g(\vec x, 2, g(\vec x, 1, g(\vec x, 0, f(\vec x)))))\\
 & \vdots
 \end{align*}
-Zo berekenen we $h(\vec x, y)$ voor een willekeurige waarde van de
-laatste invoer. Bereken eerst $h(\vec x, 0)$, daarna $h(\vec x, 1)$,
-\dots, totdat je $h(\vec x, y)$ bereikt.
+Om in het algemeen $h(\vec x, y)$ uit te rekenen, reken je dus achter elkaar $h(\vec x, 0)$, $h(\vec x, 1)$, \dots{} uit, tot je bij $h(\vec x, y)$ bent.
 
-Een primitief recursieve definitie levert dus een nieuwe berekenbare
-functie op zodra de gebruikte functies $f$ en $g$ berekenbaar zijn.
-Voor samenstelling geldt hetzelfde: als $f$ en alle $g_i$ berekenbaar
-zijn, is de samengestelde functie ook berekenbaar.
+Als de functies $f$ en $g$ berekenbaar zijn, geeft een definitie met primitieve recursie dus een nieuwe berekenbare functie. Voor samenstelling geldt hetzelfde: zijn de
+functies $f$ en $g_i$ berekenbaar, dan is de samenstelling het ook.
 
-De basisfuncties $\Zero$, $\Succ$ en $\Proj{n}{i}$ zijn berekenbaar.
-Samenstelling en primitieve recursie maken uit berekenbare functies
-weer een berekenbare functie. Daarom is elke primitief recursieve
-functie berekenbaar.
+De basisfuncties $\Zero$, $\Succ$ en $\Proj{n}{i}$ zijn berekenbaar, en samenstelling en primitieve recursie maken van berekenbare functies weer berekenbare functies. Dus is elke primitief
+recursieve functie berekenbaar.
 
 \end{document}

@@ -7,25 +7,25 @@
 \begin{document}
 
 \olfileid[nl-gewoon]{fol}{com}{ide}
-\olsection{Identiteit}
+\olsection{Gelijkheid}
 
 \begin{explain}
-Met het termmodel uit de vorige paragraaf kunnen we de volledigheid van
-de predicatenlogica bewijzen voor verzamelingen~$\Gamma$ zonder~$\eq$.
-Dat model vervult elke $!A \in \Gamma^*$ zonder~$\eq$, en dus ook elke
-$!A \in \Gamma$. Zodra~$\eq$ wel voorkomt, ontstaat een probleem.
-De verzameling $\Gamma^*$ kan dan !!a{sentence}~$\eq[t][t']$ bevatten.
-Maar in het termmodel is de waarde van een term gewoon die term zelf.
-Zijn $t$ en $t'$ verschillende termen, dan zijn hun waarden dus ook
-verschillend: $t$ en $t'$. Daardoor is $\eq[t][t']$
-onwaar. We lossen dit op met ``quotiëntvorming'': termen die volgens de
-verzameling gelijk zijn, behandelen we als één object.
+Met het termmodel uit de vorige paragraaf hebben we de volledigheid van de
+eerste-ordelogica te pakken voor verzamelingen~$\Gamma$ waar~$\eq$ niet in
+voorkomt. Het termmodel vervult elke $!A \in \Gamma^*$ zonder~$\eq$ (en
+dus ook elke $!A \in \Gamma$). Maar komt~$\eq$ er wel in voor, dan werkt
+het niet. Want dan kan er in~$\Gamma^*$ !!a{sentence}~$\eq[t][t']$ zitten,
+terwijl in het termmodel de waarde van elke term die term zelf is. Zijn $t$
+en $t'$ verschillende termen, dan zijn hun waarden in het termmodel
+($t$ en $t'$ dus) ook verschillend, en is $\eq[t][t']$ onwaar. Dat kunnen
+we wel repareren, met een constructie die ``quotiëntvorming'' heet: termen
+die volgens~$\Gamma^*$ gelijk zijn, behandelen we als één ding.
 \end{explain}
 
 \begin{defn}
-  Neem een consistente en !!{complete}s verzameling zinnen $\Gamma^*$ in
-  $\Lang L$. We definiëren de relatie $\approx$ op de gesloten termen
-  van~$\Lang L$ door
+  Laat $\Gamma^*$ een consistente en !!{complete}s verzameling zinnen
+  in~$\Lang L$ zijn. We definiëren de relatie $\approx$ op de verzameling
+  gesloten termen van~$\Lang L$ door
   \[
   t \approx t' \text{\quad precies als \quad} \eq[t][t'] \in \Gamma^*
   \]
@@ -38,14 +38,14 @@ De relatie $\approx$ heeft deze eigenschappen:
 \item $\approx$ is reflexief.
 \item $\approx$ is symmetrisch.
 \item  $\approx$ is transitief.
-\item Als $t \approx t'$, als $f$ !!a{function} is en als $t_1$, \dots,
-  $t_{i-1}$, $t_{i+1}$, \dots, $t_n$ gesloten termen zijn, dan
+\item Als $t \approx t'$, $f$ !!a{function} is, en $t_1$, \dots,
+  $t_{i-1}$, $t_{i+1}$, \dots, $t_n$ gesloten termen zijn, dan geldt
 \[
 \Atom{f}{t_1,\dots, t_{i-1}, t, t_{i+1}, \dots, t_n} \approx
 \Atom{f}{t_1,\dots, t_{i-1}, t', t_{i+1}, \dots, t_n}.
 \]
-\item Als $t \approx t'$, als $R$ !!a{predicate} is en als $t_1$, \dots,
-  $t_{i-1}$, $t_{i+1}$, \dots, $t_n$ gesloten termen zijn, dan
+\item Als $t \approx t'$, $R$ !!a{predicate} is, en $t_1$, \dots,
+  $t_{i-1}$, $t_{i+1}$, \dots, $t_n$ gesloten termen zijn, dan geldt
 \begin{multline*}
 \Atom{R}{t_1,\dots, t_{i-1}, t, t_{i+1}, \dots, t_n} \in \Gamma^* \text{ precies als } \\
 \Atom{R}{t_1,\dots, t_{i-1}, t', t_{i+1}, \dots, t_n} \in \Gamma^*.
@@ -54,27 +54,27 @@ De relatie $\approx$ heeft deze eigenschappen:
 \end{prop}
 
 \begin{proof}
-De verzameling $\Gamma^*$ is consistent en !!{complete}. Daarom geldt
-$\eq[t][t'] \in \Gamma^*$ precies als
-$\Gamma^* \Proves \eq[t][t']$. We hoeven dus alleen het volgende te bewijzen:
+Omdat $\Gamma^*$ consistent en !!{complete} is, is $\eq[t][t'] \in
+\Gamma^*$ precies als $\Gamma^* \Proves \eq[t][t']$. We hoeven dus alleen dit te laten zien:
 \begin{enumerate}
-\item $\Gamma^* \Proves \eq[t][t]$ voor elke gesloten term~$t$.
-\item Als $\Gamma^* \Proves \eq[t][t']$, dan $\Gamma^* \Proves \eq[t'][t]$.
+\item $\Gamma^* \Proves \eq[t][t]$ voor alle gesloten termen~$t$.
+\item Als $\Gamma^* \Proves \eq[t][t']$, dan geldt $\Gamma^* \Proves
+  \eq[t'][t]$.
 \item Als $\Gamma^* \Proves \eq[t][t']$ en $\Gamma^* \Proves
-  \eq[t'][t'']$, dan $\Gamma^* \Proves \eq[t][t'']$.
-\item Als $\Gamma^* \Proves \eq[t][t']$, dan
+  \eq[t'][t'']$, dan geldt $\Gamma^* \Proves \eq[t][t'']$.
+\item Als $\Gamma^* \Proves \eq[t][t']$, dan geldt
 \[
 \Gamma^* \Proves
 \eq[\Atom{f}{t_1,\dots,t_{i-1},t,t_{i+1},\dots,t_n}][\Atom{f}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}]
 \]
-voor elk $n$-plaatsig !!{function}~$f$ en gesloten termen $t_1$, \dots,
+voor elk $n$-plaatsig !!{function}~$f$ en alle gesloten termen $t_1$, \dots,
 $t_{i-1}$, $t_{i+1}$, \dots,~$t_n$.
 \item Als $\Gamma^* \Proves \eq[t][t']$ en
 $\Gamma^* \Proves
-\Atom{R}{t_1,\dots,t_{i-1},t,t_{i+1},\dots,t_n}$, dan
+\Atom{R}{t_1,\dots,t_{i-1},t,t_{i+1},\dots,t_n}$, dan geldt
 $\Gamma^* \Proves \Atom{R}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}$
-voor elk $n$-plaatsig !!{predicate}~$R$ en gesloten termen $t_1$, \dots,
-$t_{i-1}$, $t_{i+1}$, \dots,~$t_n$.
+voor elk $n$-plaatsig !!{predicate}~$R$ en alle gesloten termen $t_1$,
+\dots, $t_{i-1}$, $t_{i+1}$, \dots,~$t_n$.
 \end{enumerate}
 \end{proof}
 
@@ -83,9 +83,9 @@ Maak het bewijs van~\olref[fol][com][ide]{prop:approx-equiv} af.
 \end{prob}
 
 \begin{defn}
-Neem een consistente en !!{complete}s verzameling $\Gamma^*$ in een
-taal~$\Lang L$, een gesloten term $t$ en de relatie $\approx$ uit de
-vorige definitie. Dan:
+Stel dat $\Gamma^*$ een consistente en !!{complete}s verzameling in een
+taal~$\Lang L$ is, dat $t$ een gesloten term is, en dat $\approx$ is zoals
+in de vorige definitie. Dan is
 \[
 \equivrep{t}{\approx} = \Setabs{t'}{t'\in \Trm[L], t \approx t'}
 \]
@@ -94,9 +94,9 @@ en $\equivclass{\Trm[L]}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in \Trm[L]
 
 \begin{defn}
 \ollabel{defn:term-model-factor}
-Neem het termmodel $\Struct M = \Struct M(\Gamma^*)$ voor~$\Gamma^*$ uit
-\olref[mod]{defn:termmodel}. De !!{structure}
-$\Struct{\equivclass{M}{\approx}}$ wordt dan als volgt opgebouwd:
+Laat $\Struct M = \Struct M(\Gamma^*)$ het termmodel voor~$\Gamma^*$ uit
+\olref[mod]{defn:termmodel} zijn. Dan is $\Struct{\equivclass{M}{\approx}}$
+deze !!{structure}:
 \begin{enumerate}
 \item $\Domain{\equivclass{M}{\approx}} = \equivclass{\Trm[L]}{\approx}$.
 \item $\Assign{c}{\equivclass{M}{\approx}} = \equivrep{c}{\approx}$
@@ -104,48 +104,46 @@ $\Struct{\equivclass{M}{\approx}}$ wordt dan als volgt opgebouwd:
   \equivrep{t_n}{\approx}) = \equivrep{\Atom{f}{t_1,\dots, t_n}}{\approx}$
 \item $\tuple{\equivrep{t_1}{\approx}, \dots, \equivrep{t_n}{\approx}} \in
   \Assign{R}{\equivclass{M}{\approx}}$ precies als
-  $\Sat{M}{\Atom{R}{t_1,\dots, t_n}}$, en dus precies als
-  $\Atom{R}{t_1,\dots,
-  t_n} \in \Gamma^*$.
+  $\Sat{M}{\Atom{R}{t_1,\dots, t_n}}$, dat wil zeggen: precies als
+  $\Atom{R}{t_1,\dots, t_n} \in \Gamma^*$.
 \end{enumerate}
 \end{defn}
 
 \begin{explain}
-Bij de definities van $\Assign{f}{\equivclass{M}{\approx}}$ en
-$\Assign{R}{\equivclass{M}{\approx}}$ schrijven we de elementen van
-$\equivclass{\Trm[L]}{\approx}$ als $\equivrep{t}{\approx}$. We kiezen
-dus een \emph{representant}~$t \in \equivrep{t}{\approx}$. De uitkomst
-mag niet afhangen van die keuze. Kiezen we een andere term~$t'$ uit
-dezelfde equivalentieklasse
-($\equivrep{t}{\approx} = \equivrep{t'}{\approx}$), dan moeten de
-definities hetzelfde resultaat geven. Neem bijvoorbeeld een eenplaatsig
-!!{predicate}~$R$. De laatste regel van de definitie zegt dat
-$\equivrep{t}{\approx} \in \Assign{R}{\equivclass{M}{\approx}}$ precies
-als $\Sat{M}{\Atom{R}{t}}$. Stel nu dat voor een andere term~$t'$ met
-$t \approx t'$ juist $\Sat/{M}{\Atom{R}{t'}}$. Dan zou de definitie eisen
-dat $\equivrep{t'}{\approx} \notin
-\Assign{R}{\equivclass{M}{\approx}}$. Maar uit $t \approx t'$ volgt
-$\equivrep{t}{\approx} = \equivrep{t'}{\approx}$. Hetzelfde element zou
-dan zowel $\equivrep{t}{\approx} \in
-\Assign{R}{\equivclass{M}{\approx}}$ als $\equivrep{t}{\approx} \notin
-\Assign{R}{\equivclass{M}{\approx}}$ moeten opleveren. Dat kan niet.
-Volgens \olref{prop:approx-equiv} ontstaat deze situatie ook werkelijk
-niet.
+Let op hoe we $\Assign{f}{\equivclass{M}{\approx}}$ en
+$\Assign{R}{\equivclass{M}{\approx}}$ hebben gedefinieerd voor de elementen
+van $\equivclass{\Trm[L]}{\approx}$. We noemen zo'n element
+$\equivrep{t}{\approx}$, en wijzen het dus aan met een
+\emph{vertegenwoordiger}~$t \in \equivrep{t}{\approx}$. Dan moeten we wel zeker
+weten dat het voor de definitie niet uitmaakt welke vertegenwoordiger we kiezen:
+met een andere~$t'$ die dezelfde equivalentieklasse geeft
+($\equivrep{t}{\approx} = \equivrep{t'}{\approx}$) moet er hetzelfde uit
+komen. Neem bijvoorbeeld een eenplaatsig !!{predicate}~$R$. De laatste
+regel van de definitie zegt dat $\equivrep{t}{\approx} \in
+\Assign{R}{\equivclass{M}{\approx}}$ precies als $\Sat{M}{\Atom{R}{t}}$.
+Stel nu dat voor een andere term~$t'$ met $t \approx t'$ zou gelden dat
+$\Sat/{M}{\Atom{R}{t'}}$. Dan zou volgens de definitie
+$\equivrep{t'}{\approx} \notin \Assign{R}{\equivclass{M}{\approx}}$ moeten
+zijn. Maar als $t \approx t'$, dan is $\equivrep{t}{\approx} =
+\equivrep{t'}{\approx}$, en $\equivrep{t}{\approx} \in
+\Assign{R}{\equivclass{M}{\approx}}$ en $\equivrep{t}{\approx} \notin
+\Assign{R}{\equivclass{M}{\approx}}$ kunnen niet allebei waar zijn. Gelukkig
+garandeert \olref{prop:approx-equiv} dat dit niet kan gebeuren.
 \end{explain}
 
 \begin{prop}
-$\Struct{\equivclass{M}{\approx}}$ is goed gedefinieerd. Dat betekent het
-volgende. Zijn $t_1$, \dots, $t_n$, $t_1'$, \dots, $t_n'$ gesloten termen
-en geldt $t_i \approx t_i'$, dan
+$\Struct{\equivclass{M}{\approx}}$ is goed gedefinieerd. Dat wil zeggen:
+als $t_1$, \dots, $t_n$, $t_1'$, \dots, $t_n'$ gesloten termen zijn, en
+$t_i \approx t_i'$, dan geldt
 \begin{enumerate}
 \item $\equivrep{\Atom{f}{t_1,\dots, t_n}}{\approx} =
-    \equivrep{\Atom{f}{t_1',\dots, t_n'}}{\approx}$, dus
+    \equivrep{\Atom{f}{t_1',\dots, t_n'}}{\approx}$, met andere woorden:
   \[
   \Atom{f}{t_1,\dots, t_n} \approx \Atom{f}{t_1',\dots, t_n'}
   \]
   en
 \item $\Sat{M}{\Atom{R}{t_1,\dots, t_n}}$ precies als
-  $\Sat{M}{\Atom{R}{t_1',\dots, t_n'}}$, dus
+  $\Sat{M}{\Atom{R}{t_1',\dots, t_n'}}$, met andere woorden:
   \[
     \Atom{R}{t_1,\dots, t_n} \in \Gamma^* \text{ precies als }
     \Atom{R}{t_1',\dots, t_n'} \in \Gamma^*.
@@ -154,19 +152,19 @@ en geldt $t_i \approx t_i'$, dan
 \end{prop}
 
 \begin{proof}
-Dit volgt uit \olref{prop:approx-equiv} met inductie naar~$n$.
+Dat volgt uit \olref{prop:approx-equiv} met inductie naar~$n$.
 \end{proof}
 
-Net als bij het termmodel hebben we eerst het volgende lemma nodig. Daarna
-kunnen we het waarheidslemma bewijzen.
+Net als bij het termmodel hebben we, voordat we het waarheidslemma kunnen
+bewijzen, nog een ander lemma nodig.
 
 \begin{lem} 
-\ollabel{lem:val-in-termmodel-factored} Neem $\Struct M = \Struct M
- (\Gamma^*)$. Dan geldt $\Value{t}{\equivclass{M}{\approx}} = \equivrep{t}
+\ollabel{lem:val-in-termmodel-factored} Laat $\Struct M = \Struct M
+ (\Gamma^*)$. Dan is $\Value{t}{\equivclass{M}{\approx}} = \equivrep{t}
  {\approx}$.
 \end{lem}
 \begin{proof} 
-Dit bewijs werkt net als dat van \olref[mod]{lem:val-in-termmodel}.
+Dat gaat net als het bewijs van \olref[mod]{lem:val-in-termmodel}.
 \end{proof}
 
 \begin{prob}
@@ -175,14 +173,14 @@ Maak het bewijs van~\olref[fol][com][ide]{lem:val-in-termmodel-factored} af.
 
 \begin{lem}
 \ollabel{lem:truth}
-$\Sat{\equivclass{M}{\approx}}{!A}$ precies als $!A \in \Gamma^*$, voor
-elke zin~$!A$.
+Voor alle zinnen~$!A$ geldt $\Sat{\equivclass{M}{\approx}}{!A}$ precies als
+$!A \in \Gamma^*$.
 \end{lem}
 
 \begin{proof}
-We gebruiken inductie naar~$!A$, net als in het bewijs van
-\olref[mod]{lem:truth}. Alleen het geval $!A \ident \eq[t][t']$ vraagt
-extra aandacht.
+Met inductie naar~$!A$, precies zoals in het bewijs van
+\olref[mod]{lem:truth}. Alleen op het geval $!A \ident \eq[t][t']$ moeten
+we nog extra letten.
 \begin{align*}
 \Sat{\equivclass{M}{\approx}}{\eq[t][t']} & \text{ precies als } \equivrep{t}{\approx} = \equivrep{t'}{\approx}
 \text{ (volgens de definitie van $\Struct{\equivclass{M}{\approx}}$)}\\
@@ -192,14 +190,14 @@ extra aandacht.
 \end{proof}
 
 \begin{digress}
-Het model $\Struct{M(\Gamma^*)}$ is altijd !!{enumerable} en oneindig.
-Het quotiëntmodel $\Struct{\equivclass{M}{\approx}}$ kan toch eindig zijn,
-want er kunnen maar eindig veel klassen $\equivrep{t}{\approx}$ zijn.
-Dat is niet vreemd. De verzameling $\Gamma$ kan !!{sentence}s bevatten
-die alleen waar kunnen zijn in een eindige !!{structure}. Een voorbeeld
-is $\lforall[x][\lforall[y][x = y]]$. Deze !!{sentence} is consistent,
-maar wordt alleen vervuld in !!{structure}s waarvan het !!{domain}
-precies één !!{element} bevat.
+Het model $\Struct{M(\Gamma^*)}$ is altijd !!{enumerable} en oneindig, maar
+$\Struct{\equivclass{M}{\approx}}$ kan eindig zijn. Het kan namelijk
+gebeuren dat er maar eindig veel klassen $\equivrep{t}{\approx}$ zijn. Dat
+is niet vreemd, want er kunnen in~$\Gamma$ !!{sentence}s zitten die alleen
+waar kunnen zijn in een eindige !!{structure}. Zo is
+$\lforall[x][\lforall[y][x = y]]$ een consistente !!{sentence}, maar hij is
+alleen waar in !!{structure}s met !!a{domain} waar precies één !!{element}
+in zit.
 \end{digress}
 
 \end{document}

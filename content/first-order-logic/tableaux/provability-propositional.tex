@@ -13,32 +13,30 @@
       {\olfileid[nl-gewoon]{fol}{tab}{ppr}}
       {\olfileid[nl-gewoon]{pl}{tab}{ppr}}
 
-\olsection{\usetoken{S}{derivability} en de logische tekens voor en, of en als--dan}
+\olsection{\usetoken{S}{derivability} en de verbindingstekens}
 
 \begin{explain}
-  Met de relatie~$\Proves$ schrijven we op wat met tableaus formeel
-  uit aannamen volgt. We laten zien dat deze manier van afleiden een
-  paar basisfeiten over de logische tekens aankan. Zo gelden
-  $!A \land !B \Proves !A$ en $!A, !A \lif !B \Proves !B$. Dat tweede
-  patroon heet modus ponens. Deze feiten hebben we nodig voor het
-  bewijs van de volledigheidsstelling.
+  We laten zien dat je met tableaus een aantal basisfeiten over de
+  verbindingstekens en de relatie~$\Proves$ (``is afleidbaar uit'') kunt
+  bewijzen, bijvoorbeeld dat $!A \land !B \Proves !A$ en dat $!A,
+  !A \lif !B \Proves !B$ (modus ponens). Die feiten hebben we nodig voor
+  het bewijs van de volledigheidsstelling.
 \end{explain}
 
 \begin{prop}\ollabel{prop:provability-land}
   \begin{enumerate}
-  \item \ollabel{prop:provability-land-left} Zowel $!A \land !B \Proves
-    !A$ als $!A \land !B \Proves !B$.
-  \item \ollabel{prop:provability-land-right} Omgekeerd geldt
-    $!A, !B \Proves !A \land !B$.
+  \item \ollabel{prop:provability-land-left} Er geldt $!A \land !B
+    \Proves !A$, en ook $!A \land !B \Proves !B$.
+  \item \ollabel{prop:provability-land-right} $!A, !B \Proves !A \land
+    !B$.
   \end{enumerate}
 \end{prop}
 
 \begin{proof}
   \begin{enumerate}
-  \item Voor de eerste twee gevolgtrekkingen hebben zowel
-    $\{\sFmla{\False}{!A}, \sFmla{\True}{!A \land !B}\}$ als
-    $\{\sFmla{\False}{!B}, \sFmla{\True}{!A \land !B}\}$ een gesloten
-    !!{tableau}:
+  \item $\{\sFmla{\False}{!A}, \sFmla{\True}{!A \land !B}\}$ en
+    $\{\sFmla{\False}{!B}, \sFmla{\True}{!A \land !B}\}$ hebben allebei
+    een gesloten !!{tableau}:
     \begin{oltableau}{}
       [\sFmla{\False}{\formula{A}}, just=\TAss
         [\sFmla{\True}{\formula{A} \land \formula{B}}, just=\TAss
@@ -59,8 +57,7 @@
         ]
       ]
     \end{oltableau}
-    \item Voor de omgekeerde gevolgtrekking is dit een gesloten
-      !!{tableau} voor $\{\sFmla{\True}{!A},
+    \item Dit is een gesloten !!{tableau} voor $\{\sFmla{\True}{!A},
       \sFmla{\True}{!B}, \sFmla{\False}{!A \land !B}\}$:
       \begin{oltableau}
         [\sFmla{\False}{\formula{A} \land \formula{B}}, just = \TAss
@@ -77,18 +74,15 @@
 
 \begin{prop}\ollabel{prop:provability-lor}
   \begin{enumerate}
-  \item De formules in $\{!A \lor !B, \lnot !A, \lnot !B\}$ zijn
-    samen inconsistent.
-  \item Er gelden twee gevolgtrekkingen: zowel
-    $!A \Proves !A \lor !B$ als $!B \Proves !A \lor !B$.
+  \item $\{!A \lor !B, \lnot !A, \lnot !B\}$ is inconsistent.
+  \item Er geldt $!A \Proves !A \lor !B$, en ook $!B \Proves !A \lor !B$.
   \end{enumerate}
 \end{prop}
 
 \begin{proof}
   \begin{enumerate}
-  \item Dit gesloten !!{tableau} laat het eerste punt zien voor
-    $\{\sFmla{\True}{!A \lor !B},
-    \sFmla{\True}{\lnot !A}, \sFmla{\True}{\lnot !B}\}$:
+  \item We geven een gesloten !!{tableau} van $\{\sFmla{\True}{!A \lor
+    !B}, \sFmla{\True}{\lnot !A}, \sFmla{\True}{\lnot !B}\}$:
     \begin{oltableau}
       [\sFmla{\True}{\formula{A} \lor \formula{B}}, just = \TAss
         [\sFmla{\True}{\lnot \formula{A}}, just = \TAss
@@ -103,10 +97,9 @@
         ]
       ]
     \end{oltableau}
-  \item Voor de twee gevolgtrekkingen hebben zowel
-    $\{\sFmla{\False}{!A \lor !B}, \sFmla{\True}{!A}\}$ als
-    $\{\sFmla{\False}{!A \lor !B}, \sFmla{\True}{!B}\}$ een gesloten
-    !!{tableau}:
+  \item $\{\sFmla{\False}{!A \lor !B}, \sFmla{\True}{!A}\}$ en
+    $\{\sFmla{\False}{!A \lor !B}, \sFmla{\True}{!B}\}$ hebben allebei een
+    gesloten !!{tableau}:
     \begin{oltableau}{}
       [\sFmla{\False}{\formula{A} \lor \formula{B}}, just=\TAss
         [\sFmla{\True}{\formula{A}}, just=\TAss
@@ -132,19 +125,16 @@
 
 \begin{prop}\ollabel{prop:provability-lif}
   \begin{enumerate}
-  \item \ollabel{prop:provability-lif-left}  Er geldt
-    $!A, !A \lif !B \Proves !B$.
-  \item \ollabel{prop:provability-lif-right}
-    Zowel $\lnot !A \Proves !A \lif !B$ als
-    $!B \Proves !A \lif !B$.
+  \item \ollabel{prop:provability-lif-left}  $!A, !A \lif !B \Proves !B$.
+  \item \ollabel{prop:provability-lif-right} Er geldt
+    $\lnot !A \Proves !A \lif !B$, en ook $!B \Proves !A \lif !B$.
   \end{enumerate}
 \end{prop}
 
 \begin{proof}
   \begin{enumerate}
-    \item Voor de eerste gevolgtrekking heeft
-      $\{\sFmla{\False}{!B}, \sFmla{\True}{!A \lif !B},
-      \sFmla{\True}{!A}\}$ een gesloten !!{tableau}:
+    \item $\{\sFmla{\False}{!B}, \sFmla{\True}{!A \lif !B},
+      \sFmla{\True}{!A}\}$ heeft een gesloten !!{tableau}:
       \begin{oltableau}
         [\sFmla{\False}{\formula{B}}, just=\TAss
           [\sFmla{\True}{\formula{A} \lif \formula{B}}, just=\TAss
@@ -155,10 +145,9 @@
           ]
         ]
       \end{oltableau}
-    \item Voor de andere twee gevolgtrekkingen hebben zowel
-      $\{\sFmla{\False}{!A \lif !B},
-      \sFmla{\True}{\lnot !A}\}$ als $\{\sFmla{\False}{!A \lif !B},
-      \sFmla{\True}{!B}\}$ een gesloten !!{tableau}:
+    \item $\{\sFmla{\False}{!A \lif !B}, \sFmla{\True}{\lnot !A}\}$ en
+      $\{\sFmla{\False}{!A \lif !B}, \sFmla{\True}{!B}\}$ hebben allebei
+      een gesloten !!{tableau}:
       \begin{oltableau}
         [\sFmla{\False}{\formula{A} \lif \formula{B}}, just = \TAss
           [\sFmla{\True}{\lnot \formula{A}}, just = \TAss

@@ -41,7 +41,7 @@ Voor het alledaagse Nederlands is gekeken naar hoe mensen echt praten, met opgen
 
 ## Woorden en bronnen
 
-[WOORDENLIJST.md](WOORDENLIJST.md) geeft bij 1.135 Engelse vaktermen het woord in beide versies. Bij 1.042 daarvan staat uit welk Nederlands boek, dictaat of proefschrift de term komt, of dat hij voor deze vertaling is gevormd. In de literatuurlijst staat bij zes werken ook de Nederlandse uitgave.
+[WOORDENLIJST.md](WOORDENLIJST.md) geeft bij 1.106 Engelse vaktermen het woord in beide versies. Bij 1.042 daarvan staat uit welk Nederlands boek, dictaat of proefschrift de term komt, of dat hij voor deze vertaling is gevormd. In de literatuurlijst staat bij zes werken ook de Nederlandse uitgave.
 
 De vertaling volgt de Engelse tekst, ook waar daar een verschrijving in zit. Verbeteringen van het Engels worden apart voorgesteld aan het [Open Logic Project](https://github.com/OpenLogicProject/OpenLogic/pulls).
 
@@ -79,10 +79,11 @@ De oorspronkelijke tekst is van het [Open Logic Project](https://openlogicprojec
 
 De vertaling is gemaakt door kunstmatige intelligentie (collectie KokunoYumeto) en is niet door een mens nagekeken.
 
-- GPT-5.6 Sol (OpenAI, in Codex, reasoning effort ultra), september tot november 2026: de eerste helft van het boek, met de woorden, de regels voor gewone taal en de bronnen daarvan.
+- GPT-5.6 Sol (OpenAI, in Codex, reasoning effort ultra), september tot november 2026: een eerste versie van de helft van het boek (verzamelingen, propositielogica, eerste-ordelogica, modeltheorie, turingmachines, berekenbaarheid, onvolledigheid, tweede-ordelogica en het begin van de lambda-calculus), met de woorden, de regels voor gewone taal en de bronnen daarvan.
+- Claude Opus 5.6 (Anthropic, effort extra high; berekenbaarheid en onvolledigheid op effort high), december 2026: die helft opnieuw geschreven, met het Engels ernaast, en de rest van de lambda-calculus, de geschiedenis en de hoofdstukken over bewijzen nog eens nagelopen, zodat het hele boek nu met dezelfde stem praat.
 - Claude Opus 5.6 (Anthropic, effort extra high), december 2026: modale logica en haar toepassingen, intuïtionistische en meerwaardige logica, verzamelingenleer en bewijstheorie, en de teksten die alleen in *Verzamelingenleer*, *Vierkantjes en ruitjes*, *Wat als?* en *Sequenten, bewijzen, typen* staan.
 - Claude Opus 5.6 (Anthropic, effort max), december 2026: counterfactuals, de laatste twee hoofdstukken over de lambda-calculus, bewijzen en inductie, de geschiedenis en de alfabetten, en de teksten die alleen in *Verzamelingen, logica, berekening*, *Onvolledigheid en berekenbaarheid* en *Logica voor gevorderden* staan.
-- Nagelezen: Claude Opus 5.6 (Anthropic, effort high); de nieuwe hoofdstukken zonder het Engels ernaast, om te horen of het gewoon Nederlands is. Daarna zijn de inleidingen, de geschiedenis en de voorwoorden nog eens met het Engels vergeleken, zodat je hoort hoe de schrijvers zelf praten: Claude Opus 5.6 (Anthropic, effort extra high).
+- Nagelezen: Claude Opus 5.6 (Anthropic, effort high); alles zonder het Engels ernaast, om te horen of het gewoon Nederlands is, en van de opnieuw geschreven helft daarna nog een op de vier paragrafen. Daarna zijn de inleidingen, de geschiedenis en de voorwoorden nog eens met het Engels vergeleken, zodat je hoort hoe de schrijvers zelf praten: Claude Opus 5.6 (Anthropic, effort extra high).
 - De stukjes bij [Voordat je begint](vooraf/README.md), december 2026: Claude Opus 5.6 (Anthropic, effort extra high en max). Ze zijn vrij van rechten (CC0 1.0).
 - De woordenlijst: GPT-5.6 Sol (OpenAI, in Codex, reasoning effort ultra) en Claude Opus 5.6 (Anthropic, effort high). De Nederlandse uitgaven in de literatuurlijst zijn opgezocht door Claude Opus 5.6 (Anthropic, effort high).
 - In overeenstemming gebracht met de huidige Engelse tekst (revisie `8d13b509`), indeling, zetwerk en controle: Claude Opus 5.6 (Anthropic, effort max).

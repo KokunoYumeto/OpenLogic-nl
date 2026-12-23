@@ -10,7 +10,7 @@
 
 \olsection{Regels voor kwantoren}
 
-\subsection{Regels voor $\lforall$}
+\subsection{Regels voor $\lforall$ (voor alle)}
 
 \begin{defish}
 \Axiom$ !A(t), \Gamma \fCenter \Delta$
@@ -24,16 +24,13 @@
 \DisplayProof
 \end{defish}
 
-Bij \LeftR{\lforall} is $t$ een gesloten term, dus een term zonder
-variabelen. Bij \RightR{\lforall} is $a$~!!a{constant} dat nergens in
-de onderste sequent van de regel \RightR{\lforall} mag voorkomen. Die
-constante moet voor die onderste sequent dus nieuw zijn. We noemen $a$
-de \emph{eigenvariabele} van de
-\RightR{\forall}-afleidingsstap.\footnote{In deze regel is $a$ eigenlijk
-  !!a{constant}. Toch gebruiken we de term
-  ``eigenvariabele''. Dat heeft historische redenen.}
+Bij \LeftR{\lforall} is $t$ een gesloten term (dus een term zonder variabelen).
+Bij \RightR{\lforall} is $a$~!!a{constant} dat nergens in de onderste sequent van
+de \RightR{\lforall}-regel mag voorkomen. We noemen $a$ de \emph{eigenvariabele}
+van de \RightR{\forall}-stap.\footnote{We zeggen ``eigenvariabele'', ook al is $a$
+in deze regel !!a{constant}. Dat heeft historische redenen.}
 
-\subsection{Regels voor $\lexists$}
+\subsection{Regels voor $\lexists$ (er is een)}
 
 \begin{defish}
 \Axiom$ !A(a), \Gamma \fCenter \Delta $
@@ -47,46 +44,41 @@ de \emph{eigenvariabele} van de
 \DisplayProof
 \end{defish}
 
-Ook hier is $t$~een gesloten term. $a$~is !!a{constant} dat niet in de
-onderste sequent van \LeftR{\lexists} voorkomt. We noemen $a$ de
-\emph{eigenvariabele} van de \LeftR{\lexists}-afleidingsstap.
+Ook hier is $t$~een gesloten term, en is $a$~!!a{constant} dat niet in de onderste
+sequent van de \LeftR{\lexists}-regel voorkomt. We noemen $a$ de
+\emph{eigenvariabele} van de \LeftR{\lexists}-stap.
 
-De eigenvariabele moet dus buiten de onderste sequent blijven bij
-\RightR{\lforall} en \LeftR{\lexists}. Deze eis heet de
+De eis dat een eigenvariabele niet voorkomt in de onderste sequent van de
+\RightR{\lforall}- of \LeftR{\lexists}-stap, heet de
 \emph{eigenvariabelevoorwaarde}.
 
 \begin{explain}
-We spreken het volgende af. Als $!A$ !!a{formula} is waarin de
-!!{variable}~$x$ vrij voorkomt, schrijven we~$!A(x)$. In dezelfde
-context is $!A(t)$ kort voor~$\Subst{!A}{t}{x}$. We kunnen de regel
-\RightR{\lexists} dus ook zo schrijven:
+Je weet nog wat we hadden afgesproken: is $!A$ !!a{formula} met de
+!!{variable}~$x$ vrij, dan geven we dat aan door~$!A(x)$ te schrijven. In datzelfde
+verband is $!A(t)$ dan kort voor~$\Subst{!A}{t}{x}$. De regel \RightR{\lexists}
+kunnen we dus ook zo schrijven:
 \begin{prooftree}
   \Axiom$\Gamma \fCenter \Delta, \Subst{!A}{t}{x}$
   \RightLabel{\RightR{\lexists}}
   \UnaryInf$\Gamma \fCenter \Delta, \lexists[x][!A]$
 \end{prooftree}
-$t$ mag al in~$!A$ voorkomen. Zo kan $!A$ de formule
-$\Atom{\Obj P}{t,x}$ zijn. We mogen daarom correct $\Gamma \Sequent
-\Delta, \lexists[x][\Atom{\Obj P}{t,x}]$ afleiden uit~$\Gamma \Sequent
-\Delta, \Atom{\Obj P}{t,t}$ met~\RightR{\lexists}. Daarbij
-``vervangen'' we in de premisse een of
-meer voorkomens van~$t$ door de gebonden !!{variable}~$x$. We hoeven
-niet alle voorkomens te vervangen. Voor de eigenvariabele in
-\RightR{\lforall} en~\LeftR{\lexists} geldt wel een strengere eis: het
-!!{constant}~$a$ mag niet in~$!A$ voorkomen. Daarom mogen we niet
-$\Gamma \Sequent \Delta, \lforall[x][\Atom{\Obj P}{a,x}]$ afleiden
-uit $\Gamma \Sequent \Delta, \Atom{\Obj P}{a,a}$
-met~$\RightR{\lforall}$.
+$t$ mag trouwens al in~$!A$ voorkomen: $!A$~kan bijvoorbeeld
+$\Atom{\Obj P}{t,x}$ zijn. Van~$\Gamma \Sequent \Delta, \Atom{\Obj P}{t,t}$ mag je
+met~\RightR{\lexists} dus naar
+$\Gamma \Sequent \Delta, \lexists[x][\Atom{\Obj P}{t,x}]$. Je mag in de premisse een
+of meer keer~$t$ door de gebonden !!{variable}~$x$ ``vervangen'', en dat hoeft niet
+overal waar $t$ staat. Maar in \RightR{\lforall} en~\LeftR{\lexists} eist de
+eigenvariabelevoorwaarde dat het !!{constant}~$a$ niet in~$!A$ voorkomt. Van
+$\Gamma \Sequent \Delta, \Atom{\Obj P}{a,a}$ mag je met~$\RightR{\lforall}$ dus niet
+naar $\Gamma \Sequent \Delta, \lforall[x][\Atom{\Obj P}{a,x}]$.
 \end{explain}
 
 \begin{explain}
-Bij \RightR{\lexists} en \LeftR{\lforall} gelden voor de term~$t$ geen
-verdere beperkingen. Bij \LeftR{\lexists} en \RightR{\lforall} geldt
-wel de eigenvariabelevoorwaarde. Die eist dat het !!{constant}~$a$
-nergens buiten~$!A(a)$ in de bovenste sequent voorkomt. De voorwaarde
-is nodig om ervoor te zorgen dat het systeem correct is en dus alleen
-geldige sequenten afleidt. Zonder deze voorwaarde zouden de
-volgende afleidingen zijn toegestaan:
+Bij \RightR{\lexists} en \LeftR{\lforall} gelden er geen beperkingen voor de
+term~$t$. Bij \LeftR{\lexists} en \RightR{\lforall} eist de eigenvariabelevoorwaarde
+wel iets: het !!{constant}~$a$ mag in de bovenste sequent nergens buiten~$!A(a)$
+voorkomen. Dat is nodig om ervoor te zorgen dat het systeem correct is, dus dat het
+alleen geldige sequenten afleidt. Zonder deze voorwaarde zou dit mogen:
 \begin{prooftree}
   \Axiom$!A(a) \fCenter !A(a)$
   \RightLabel{*\LeftR{\lexists}}

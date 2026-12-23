@@ -11,16 +11,16 @@
 \olsection{\usetoken{P}{valuation} en vervulling}
 
 \begin{defn}[!!^{valuation}s]
-De verzameling $\{\True, \False\}$ bestaat uit de twee
-waarheidswaarden ``waar'' en ``onwaar''. \emph{!!^a{valuation}} voor
-$\Lang{L_0}$ is een functie~$\pAssign{v}$. Deze functie kent aan elke
-!!{propositional variable} van de taal $\True$ of $\False$ toe. In
-symbolen: $\pAssign{v} \colon \PVar \to \{\True, \False \}$.
+Neem de verzameling $\{\True, \False\}$ van de twee waarheidswaarden, ``waar''
+en ``onwaar''. Een \emph{!!{valuation}} voor $\Lang{L_0}$ is een
+functie~$\pAssign{v}$ die elke !!{propositional variable} van de taal
+$\True$ of $\False$ geeft, dus
+$\pAssign{v} \colon \PVar \to \{\True, \False \}$.
 \end{defn}
 
 \begin{defn}
-  Neem !!a{valuation}~$\pAssign{v}$. We definiëren de evaluatiefunctie
-  $\pValue{v} \colon \Frm[L_0] \to \{\True, \False \}$ stap voor stap:
+  Bij !!a{valuation}~$\pAssign{v}$ definiëren we de evaluatiefunctie
+  $\pValue{v} \colon \Frm[L_0] \to \{\True, \False \}$ inductief:
   \begin{align*}
     \iftag{prvFalse}{\pValue{v}(\lfalse) & = \False; \\}{}
     \iftag{prvTrue}{\pValue{v}(\ltrue) & = \True; \\}{}
@@ -57,7 +57,7 @@ symbolen: $\pAssign{v} \colon \PVar \to \{\True, \False \}$.
 \end{defn}
 
 \begin{explain}
-Deze regels leveren de volgende tabellen met waarheidswaarden op:
+Deze regels komen overeen met de volgende waarheidstabellen:
 \begin{center}
 \iftag{prvNot}{
   \begin{tabular}{|c||c|} \hline
@@ -117,8 +117,8 @@ Deze regels leveren de volgende tabellen met waarheidswaarden op:
 \end{explain}
 
 \begin{prob}
-Voeg aan $\Lang{L_0}$ een verbindingsteken $\diamondsuit$ voor drie
-plaatsen toe. De waarde ervan wordt als volgt bepaald:
+Stel dat we aan $\Lang{L_0}$ een drieplaatsig verbindingsteken
+$\diamondsuit$ toevoegen, en dat de waarde ervan zo wordt bepaald:
 \begin{gather*}
   \pValue{v}(\diamondsuit( !A , !B , !C ) ) = \begin{cases}
     \pValue{v}( !B ) &
@@ -127,28 +127,26 @@ plaatsen toe. De waarde ervan wordt als volgt bepaald:
     \text{als $\pValue{v}(!A) = \False $}.
   \end{cases}
 \end{gather*}
-Schrijf de tabel met waarheidswaarden voor dit verbindingsteken op.
+Schrijf de waarheidstabel van dit verbindingsteken op.
 \end{prob}
 
 \begin{thm}[Lokale bepaaldheid]
-\ollabel{thm:LocalDetermination} Neem twee !!{valuation}s
-$\pAssign{v_1}$ en $\pAssign{v_2}$. Stel dat ze dezelfde waarde geven
-aan elke !!{propositional variable} die in $!A$ voorkomt. Dus
-$\pAssign{v_1}(\Obj p_n) = \pAssign{v_2}(\Obj p_n)$ telkens als
-$\Obj p_n$ in de !!{formula}~$!A$ voorkomt. Dan geven ook
-$\pValue{v_1}$ en $\pValue{v_2}$ dezelfde waarde aan~$!A$:
+\ollabel{thm:LocalDetermination} Stel dat de !!{valuation}s $\pAssign{v_1}$ en $\pAssign{v_2}$ het eens zijn
+over de !!{propositional variable}s in $!A$, dus dat
+$\pAssign{v_1}(\Obj p_n) = \pAssign{v_2}(\Obj p_n)$ voor elke $\Obj p_n$
+in~$!A$. Dan zijn $\pValue{v_1}$ en $\pValue{v_2}$ het ook eens over~$!A$:
 $\pValue{v_1}(!A) = \pValue{v_2}(!A)$.
 \end{thm}
 
 \begin{proof}
-Door inductie naar $!A$.
+Met inductie naar $!A$.
 \end{proof}
 
 \begin{defn}[Vervulling]
-\ollabel{defn:satisfaction} Nu definiëren we stap voor stap wanneer
-  !!a{formula}~$!A$ door !!a{valuation}~$\pAssign{v}$ wordt \emph{vervuld}. We
-  schrijven dit als $\pSat{v}{!A}$. (De notatie $\pSat/{v}{!A}$
-  betekent ``niet $\pSat{v}{!A}$''.)
+\ollabel{defn:satisfaction} We definiëren inductief wanneer
+  !!a{valuation}~$\pAssign{v}$ !!a{formula}~$!A$ \emph{vervult}, in tekens:
+  $\pSat{v}{!A}$. (Met $\pSat/{v}{!A}$ bedoelen we ``niet
+  $\pSat{v}{!A}$''.)
 \begin{enumerate}
 \tagitem{prvFalse}{%
   \indcase{!A}{\lfalse}{$\pSat/{v}{\indfrm}$.}}{}
@@ -177,20 +175,19 @@ Door inductie naar $!A$.
 
 \tagitem{prvIff}{%
   \indcase{!A}{(!B \liff !C)}{$\pSat{v}{\indfrm}$ precies als
-    ofwel zowel $\pSat{v}{!B}$ als $\pSat{v}{!C}$ geldt, ofwel noch
-    $\pSat{v}{!B}$ noch $\pSat{v}{!C}$ geldt.}}{}
+    $\pSat{v}{!B}$ en $\pSat{v}{!C}$ allebei gelden, of $\pSat{v}{!B}$
+    en $\pSat{v}{!C}$ geen van beide.}}{}
 \end{enumerate}
-Als $\Gamma$ een verzameling !!{formula}s is, geldt
-$\pSat{v}{\Gamma}$ precies als $\pSat{v}{!A}$ voor
-elke~$!A \in \Gamma$.
+Is $\Gamma$ een verzameling !!{formula}s, dan geldt $\pSat{v}{\Gamma}$
+precies als $\pSat{v}{!A}$ geldt voor elke~$!A \in \Gamma$.
 \end{defn}
 
 \begin{prop}\ollabel{prop:sat-value}
-  $\pSat{v}{!A}$ precies als $\pValue{v}(!A) = \True$.
+  $\pSat{v}{!A}$ geldt precies als $\pValue{v}(!A) = \True$.
 \end{prop}
 
 \begin{proof}
-  Door inductie naar~$!A$.
+  Met inductie naar~$!A$.
 \end{proof}
 
 \begin{prob}

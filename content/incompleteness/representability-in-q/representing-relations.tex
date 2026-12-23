@@ -10,65 +10,39 @@
 
 \olsection{Relaties representeren}
 
-We leggen nu vast wanneer we een \emph{relatie} representeerbaar
-noemen.
+Nu zeggen we wat het betekent dat een \emph{relatie} representeerbaar is.
 
 \begin{defn}
-\ollabel{defn:representing-relations} Een relatie $R(x_0,\dots,x_k)$ op
-de natuurlijke getallen noemen we {\em representeerbaar in $\Th{Q}$}
-als we één formule $!A_R(x_0,\dots,x_k)$ kunnen kiezen. Met die formule
-moet de theorie voor elke concrete invoer kunnen bewijzen of de relatie wel of
-niet geldt. Als
-$R(n_0,\dots,n_k)$ waar is, bewijst $\Th{Q}$
-$!A_R(\num{n_0},\dots,\num{n_k})$. Als $R(n_0,\dots,n_k)$ onwaar is,
-bewijst $\Th{Q}$ juist de ontkenning
-$\lnot !A_R(\num{n_0}, \dots, \num{n_k})$.
+\ollabel{defn:representing-relations} Een relatie $R(x_0,\dots,x_k)$ op de natuurlijke getallen is {\em representeerbaar in $\Th{Q}$} als er een
+formule $!A_R(x_0,\dots,x_k)$ is waarvoor geldt: steeds als $R(n_0,\dots,n_k)$ waar is, bewijst $\Th{Q}$ dat $!A_R(\num{n_0},\dots,\num{n_k})$, en
+steeds als $R(n_0,\dots,n_k)$ onwaar is, bewijst $\Th{Q}$ dat $\lnot !A_R(\num{n_0}, \dots, \num{n_k})$.
 \end{defn}
 
 \begin{thm}
-\ollabel{thm:representing-rels} Een relatie is precies dan
-representeerbaar in $\Th{Q}$ als ze berekenbaar is.
+\ollabel{thm:representing-rels} Een relatie is representeerbaar in $\Th{Q}$ precies als ze berekenbaar is.
 \end{thm}
 
 \begin{proof}
-We beginnen met de ene richting. Neem aan dat $R(x_0,\dots,x_k)$ door
-de formule $!A_R(x_0,\dots,x_k)$ wordt gerepresenteerd. Het volgende
-algoritme berekent $R$. Bij invoer $n_0$, \dots,~$n_k$ starten we twee
-zoektochten tegelijk: één naar een bewijs van
-$!A_R(\num{n_0}, \dots, \num{n_k})$ en één naar een bewijs van
-$\lnot !A_R(\num{n_0}, \dots, \num{n_k})$. Omdat de formule de relatie
-representeert, moet één van beide zoektochten slagen. Zodra dat gebeurt,
-stoppen we. Vindt de zoektocht naar de formule het bewijs, dan antwoorden
-we ``ja''; vindt de zoektocht naar de ontkenning het bewijs, dan
-antwoorden we ``nee''.
+Eerst van links naar rechts. Stel dat $R(x_0,\dots,x_k)$ wordt gerepresenteerd door de formule $!A_R(x_0,\dots,x_k)$. Zo kun je $R$ dan berekenen: zoek
+bij invoer $n_0$, \dots,~$n_k$ tegelijk naar een bewijs van $!A_R(\num{n_0}, \dots, \num{n_k})$ en naar een bewijs van $\lnot !A_R(\num{n_0}, \dots,
+\num{n_k})$. Omdat $!A_R$ de relatie~$R$ representeert, vind je vroeg of laat een van de twee. Is het het eerste, dan antwoord je ``ja'', en anders ``nee''.
 
-Neem nu de andere richting. Stel dat $R(x_0, \dots, x_k)$ berekenbaar
-is. Volgens de definitie is dan ook de functie $\Char{R}(x_0, \dots,
-x_k)$ berekenbaar. Deze karakteristieke functie geeft één terug wanneer
-de relatie geldt en nul wanneer ze niet geldt. Volgens
-\olref[int]{thm:representable-iff-comp} wordt $\Char{R}$ gerepresenteerd
-door een formule, die we $!A_{\Char{R}}(x_0, \dots, x_k, y)$ noemen.
-We kiezen voor $!A_R(x_0, \dots, x_k)$ de formule
-$!A_{\Char{R}}(x_0, \dots, x_k, \num{1})$. Neem nu willekeurige $n_0$,
-\dots,~$n_k$. Als $R(n_0, \dots, n_k)$ waar is, dan is
-$\Char{R}(n_0, \dots, n_k) = 1$. De theorie $\Th{Q}$ bewijst dan
-$!A_{\Char{R}}(\num{n_0}, \dots, \num{n_k}, \num{1})$. Dat is precies
-de gekozen formule, dus $\Th{Q}$ bewijst $!A_R(\num{n_0}, \dots,
-\num{n_k})$. Als $R(n_0, \dots, n_k)$ onwaar is, dan is
-$\Char{R}(n_0, \dots, n_k) = 0$. De representerende formule mag geen
-andere uitkomst toelaten. Daarom bewijst $\Th{Q}$
+Dan de andere kant. Stel dat $R(x_0, \dots, x_k)$ berekenbaar is. Dat betekent volgens de definitie dat de functie $\Char{R}(x_0, \dots, x_k)$
+berekenbaar is. Volgens \olref[int]{thm:representable-iff-comp} wordt $\Char{R}$ gerepresenteerd door een formule, zeg $!A_{\Char{R}}(x_0, \dots, x_k,
+y)$. Laat $!A_R(x_0, \dots, x_k)$ de formule $!A_{\Char{R}}(x_0, \dots, x_k, \num{1})$ zijn. Neem nu willekeurige $n_0$, \dots,~$n_k$. Als $R(n_0, \dots,
+n_k)$ waar is, dan is $\Char{R}(n_0, \dots, n_k) = 1$. Dan bewijst $\Th{Q}$ dat $!A_{\Char{R}}(\num{n_0}, \dots, \num{n_k}, \num{1})$, en dus bewijst
+$\Th{Q}$ dat $!A_R(\num{n_0}, \dots, \num{n_k})$. Maar als $R(n_0, \dots, n_k)$ onwaar is, dan is $\Char{R}(n_0, \dots, n_k) = 0$. Dat betekent dat
+$\Th{Q}$ bewijst dat
 \[
 \lforall[y][(!A_{\Char{R}}(\num{n_0}, \dots, \num{n_k}, y) \lif y =
   \num{0})].
 \]
-Verder bewijst $\Th{Q}$ $\eq/[\num{0}][\num{1}]$. Daarom bewijst
-$\Th{Q}$ $\lnot !A_{\Char{R}}(\num{n_0}, \dots, \num{n_k}, \num{1})$,
-en dus ook $\lnot !A_R(\num{n_0}, \dots, \num{n_k})$.
+Omdat $\Th{Q}$ bewijst dat $\eq/[\num{0}][\num{1}]$, bewijst $\Th{Q}$ ook dat $\lnot !A_{\Char{R}}(\num{n_0}, \dots, \num{n_k}, \num{1})$, en dus dat
+$\lnot !A_R(\num{n_0}, \dots, \num{n_k})$.
 \end{proof}
 
 \begin{prob}
-Bewijs het volgende. Als $R$ representeerbaar is in~$\Th{Q}$, dan is
-ook~$\Char{R}$ representeerbaar.
+Laat zien: als $R$ representeerbaar is in~$\Th{Q}$, dan is $\Char{R}$ dat ook.
 \end{prob}
 
 \end{document}

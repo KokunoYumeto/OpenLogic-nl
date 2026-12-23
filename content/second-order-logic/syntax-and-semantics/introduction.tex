@@ -10,62 +10,32 @@
 
 \olsection{Wat tweede-ordelogica toevoegt}
 
-In de eerste-ordelogica gebruiken we twee soorten tekens. Een gegeven
-taal heeft haar eigen, niet-logische tekens: !!{constant}s,
-!!{function}s en !!{predicate}s. Daarnaast zijn er logische tekens.
-Samen laten die tekens ons uitspraken doen over !!{structure}s voor de
-eerste-ordelogica.
-Om te bepalen of zo'n uitspraak klopt, kijken we naar drie dingen. Dat
-zijn !!a{structure}~$\Struct{M}$, een toekenning~$s$ van objecten aan
-variabelen en !!a{formula}~$!A$. De notatie $\Sat{M}{!A}[s]$ zegt dat
-de formule op deze manier waar is. We lezen $!A$ als volgt. De
-!!{constant}s, !!{function}s en !!{predicate}s krijgen de betekenis
-die $\Struct{M}$ aangeeft. De vrije variabelen krijgen de objecten die
-$s$ aangeeft.
-Voor het !!{identity}~$\eq$ en de kwantoren ligt de betekenis al vast in
-de definitie van $\Sat{M}{!A}[s]$. De symbolen $\lforall$ en~$\lexists$
-hebben daar ook hun vaste betekenis. Het gelijkheidsteken zegt altijd
-dat twee objecten uit het !!{domain}~$\Domain{M}$ hetzelfde zijn. De
-kwantoren lopen altijd langs alle objecten uit
-het hele !!{domain}. Maar, en daar gaat het om: in de eerste-ordelogica mogen we alleen over objecten uit het !!{domain} kwantificeren. Na een kwantor mag daar dus
-alleen een !!{variable} voor een object staan.
+In de eerste-ordelogica combineren we de niet-logische tekens van een taal, dus haar !!{constant}s, !!{function}s en
+!!{predicate}s, met de logische tekens, om iets te kunnen zeggen over eerste-orde!!{structure}s. Dat gaat met
+het begrip vervulling, dat een verband legt tussen !!a{structure}~$\Struct{M}$ samen met een toekenning~$s$, en
+!!a{formula}~$!A$: er geldt $\Sat{M}{!A}[s]$ precies als het klopt wat $!A$ zegt, wanneer je haar !!{constant}s,
+!!{function}s en !!{predicate}s leest zoals $\Struct{M}$ zegt, en haar vrije variabelen zoals $s$ zegt. Hoe je het
+!!{identity}~$\eq$ leest, zit al in de definitie van $\Sat{M}{!A}[s]$, en hoe je $\lforall$ en $\lexists$ leest ook. Het
+!!{identity} staat altijd voor de identiteitsrelatie op het !!{domain}~$\Domain{M}$ van de structuur, en de kwantoren lopen
+altijd over het hele !!{domain}. Maar, en daar gaat het om: je mag alleen kwantificeren over elementen van het !!{domain}, en
+dus mag er na een kwantor alleen een object!!{variable} staan.
 
-De tweede-ordelogica maakt zowel de taal als de uitleg van waarheid
-ruimer. Zij voegt vrije en gebonden variabelen voor !!{function}s en
-!!{predicate}s toe. We mogen ook over die variabelen kwantificeren. Een
-functievariabele laat open om welke functie het gaat. Een
-predicaatvariabele laat open om welke eigenschap of relatie het gaat.
-Dat lijkt op een objectvariabele: die laat open welk object een
-!!{constant} zou aanwijzen. De nieuwe variabelen helpen op dezelfde
-manier bij het maken van termen en !!{formula}s. Ook de kwantoren werken
-op een vergelijkbare manier.
-In de \emph{standaardsemantiek} lopen de nieuwe kwantoren langs alle
-mogelijke waarden van het juiste type. Voor een $n$-plaatsige
-functievariabele zijn dat alle functies die invoeren uit
-$\Domain{M}$ aannemen en een waarde in~$\Domain{M}$ teruggeven. Voor
-een $n$-plaatsige predicaatvariabele zijn het alle bijbehorende
-relaties.
-Bekijk nu de formule
-$\lforall[\Obj{v_0}][(\Obj{P^1_0}(\Obj{v_0}) \lor \lnot
-  \Obj{P^1_0}(\Obj{v_0}))]$. Die hoort bij zowel de eerste- als de
-tweede-ordelogica. Zij zegt dat elk object de vaste eigenschap heeft of
-die eigenschap niet heeft. In de tweede-ordelogica kunnen we ook deze
-twee formules maken:
+In de tweede-ordelogica breiden we de taal uit, en ook de definitie van vervulling. Er komen vrije en gebonden
+functievariabelen en predicaatvariabelen bij, en daar mag je ook over kwantificeren. Die variabelen verhouden zich tot
+!!{function}s en !!{predicate}s zoals objectvariabelen zich tot !!{constant}s verhouden. Als je termen en !!{formula}s van de
+tweede-ordelogica maakt, spelen ze dezelfde rol, en ook het kwantificeren gaat op ongeveer dezelfde manier. In de
+\emph{standaardsemantiek} lopen de tweede-ordekwantoren over alle mogelijke objecten van het juiste type (voor functievariabelen
+zijn dat de $n$-plaatsige functies van $\Domain{M}$ naar~$\Domain{M}$, en voor predicaatvariabelen de $n$-plaatsige relaties).
+Neem bijvoorbeeld $\lforall[\Obj{v_0}][(\Obj{P^1_0}(\Obj{v_0}) \lor \lnot
+  \Obj{P^1_0}(\Obj{v_0}))]$. Dat is een formule in de eerste-ordelogica en in de tweede-ordelogica, maar in de tweede-ordelogica
+hebben we ook nog
 $\lforall[\Obj{V^1_0}][\lforall[\Obj{v_0}][(\Obj{V^1_0}(\Obj{v_0}) \lor
     \lnot \Obj{V^1_0}(\Obj{v_0}))]]$ en
 $\lexists[\Obj{V^1_0}][\lforall[\Obj{v_0}][(\Obj{V^1_0}(\Obj{v_0}) \lor
-    \lnot \Obj{V^1_0}(\Obj{v_0}))]]$. Daarin zijn geen variabelen vrij.
-Het zijn dus !!{sentence}s van de tweede-ordelogica.
-Het teken $\Obj{V^1_0}$ is hier een tweede-orde,
-$1$-plaatsige predicaatvariabele. Welke waarden mag $\Obj{V^1_0}$
-krijgen? Precies hetzelfde soort dingen als een $1$-plaatsig
-!!{predicate} zoals $\Obj{P^1_0}$: alle deelverzamelingen
-van~$\Domain{M}$. De formule
-$\lforall[\Obj{v_0}][(\Obj{V^1_0}(\Obj{v_0}) \lor \lnot
-  \Obj{V^1_0}(\Obj{v_0}))]$ zegt bij elke gekozen deelverzameling dat
-ieder object er wel of niet in zit. Met een universele kwantor moet dat
-voor elke deelverzameling van~$\Domain{M}$ gelden; met een existentiële
-kwantor voor ten minste één. De gekozen deelverzameling is de waarde
-van $\Obj{V^1_0}$. Elk object zit wel of niet in een verzameling. Daarom
-zijn beide zinnen waar in elke !!{structure}.
+    \lnot \Obj{V^1_0}(\Obj{v_0}))]]$. Daar staan geen vrije variabelen in, dus dat zijn !!{sentence}s van de tweede-ordelogica.
+$\Obj{V^1_0}$ is hier een $1$-plaatsige tweede-ordepredicaatvariabele. Wat mag $\Obj{V^1_0}$ betekenen? Hetzelfde als een
+$1$-plaatsig !!{predicate} zoals $\Obj{P^1_0}$, dus een deelverzameling van~$\Domain{M}$. Met de kwantor ervoor zeg je dan
+dat $\lforall[\Obj{v_0}][(\Obj{V^1_0}(\Obj{v_0}) \lor \lnot
+  \Obj{V^1_0}(\Obj{v_0}))]$ geldt voor elke manier om $\Obj{V^1_0}$ een deelverzameling van~$\Domain{M}$ als waarde te geven, of
+voor minstens één. En omdat een object altijd in een verzameling zit of niet, zijn ze allebei waar in elke !!{structure}.
 \end{document}

@@ -10,16 +10,16 @@
 
 \olsection{Relaties en functies}
 
-Stel dat we een verzameling objecten inductief hebben gedefinieerd, zoals de natuurlijke
-getallen of de nette termen. Dan kunnen we met inductie ook \emph{relaties op} die
-objecten definiëren. Neem bijvoorbeeld dit idee: een nette term~$t_1$ is een deelterm van
-een nette term~$t_2$ als hij daar een stuk van is. We gebruiken er een symbool voor: $t_1
-\sqsubseteq t_2$. Elke nette term is natuurlijk een deelterm van zichzelf: $t \sqsubseteq
+Hebben we een verzameling objecten inductief gedefinieerd, zoals de natuurlijke getallen
+of de nette termen, dan kunnen we met inductie ook \emph{relaties op} die objecten
+definiëren. Neem bijvoorbeeld dit idee: een nette term~$t_1$ is een deelterm van een nette
+term~$t_2$ als hij daar een stuk van is. We gebruiken er een symbool voor: $t_1 \sqsubseteq
+t_2$. Elke nette term is natuurlijk een deelterm van zichzelf: $t \sqsubseteq
 t$. Een inductieve definitie van deze relatie ziet er zo uit:
 
 \begin{defn}
   Dat een nette term~$t_1$ een deelterm is van~$t_2$, $t_1
-  \sqsubseteq t_2$, is met inductie over~$t_2$ als volgt gedefinieerd:
+  \sqsubseteq t_2$, is met inductie naar~$t_2$ als volgt gedefinieerd:
   \begin{enumerate}
   \item Als $t_2$ een letter is, dan geldt $t_1 \sqsubseteq t_2$ precies als $t_1 = t_2$.
   \item Als $t_2$ gelijk is aan $[s_1 \circ s_2]$, dan geldt $t_1 \sqsubseteq t_2$ precies
@@ -38,15 +38,15 @@ $\mathrm{a} = \mathrm{b}$, en dat is ook niet waar. Maar, ook volgens~(1),
 $\mathrm{a} \sqsubseteq \mathrm{a}$ geldt precies als $\mathrm{a} = \mathrm{a}$, en dat
 is wel waar.
 
-Belangrijk: deze definitie werkt alleen dankzij iets wat we nog niet hebben bewezen. Elke nette term~$t$ is een losse letter, of er zijn nette termen
-$s_1$ en $s_2$ die \emph{precies vastliggen}, en waarvoor $t = [s_1 \circ s_2]$. Met
-``precies vastliggen'' bedoelen we: als $t = [s_1 \circ s_2]$, dan is $t$ niet
-\emph{ook} $= [r_1 \circ r_2]$ met $s_1 \neq r_1$ of $s_2 \neq r_2$.
-Als dat wel kon, dan zou regel~(2) zichzelf kunnen tegenspreken. Lezen we $t_2$ als $[s_1
-\circ s_2]$, dan zou er misschien uitkomen dat $t_1
-\sqsubseteq t_2$. Maar lezen we $t_2$ als $[r_1 \circ r_2]$, dan zou er misschien
-uitkomen dat niet $t_1 \sqsubseteq t_2$. We gaan bewijzen dat dit niet kan. Maar eerst
-bekijken we een voorbeeld waar het \emph{wel} kan.
+Belangrijk is dat deze definitie alleen werkt dankzij iets wat we nog niet hebben
+bewezen: elke nette term~$t$ is een losse letter, of er zijn nette termen $s_1$ en $s_2$ die
+\emph{precies vastliggen}, en waarvoor $t = [s_1 \circ s_2]$. Met ``precies vastliggen''
+bedoelen we: als $t = [s_1 \circ s_2]$, dan is $t$ niet \emph{ook} $= [r_1 \circ r_2]$ met
+$s_1 \neq r_1$ of $s_2 \neq r_2$. Kon dat wel, dan zou regel~(2) zichzelf kunnen
+tegenspreken: lezen we $t_2$ als $[s_1 \circ s_2]$, dan komt er misschien uit dat $t_1
+\sqsubseteq t_2$, terwijl er, als we $t_2$ lezen als $[r_1 \circ r_2]$, misschien uitkomt
+dat niet $t_1 \sqsubseteq t_2$. Voordat we bewijzen dat dit niet kan, bekijken we een
+voorbeeld waar het \emph{wel} kan.
 
 \begin{defn}
   We definiëren \emph{termen zonder haakjes} inductief:
@@ -59,8 +59,8 @@ bekijken we een voorbeeld waar het \emph{wel} kan.
 \end{defn}
 
 Termen zonder haakjes zijn bijvoorbeeld $\mathrm{a}$, $\mathrm{b} \circ
-\mathrm{d}$ en $\mathrm{b} \circ \mathrm{a} \circ \mathrm{b}$. Stel dat we bij deze termen
-``deelterm'' net zo zouden definiëren als hierboven. Dan zou de tweede regel zo luiden:
+\mathrm{d}$ en $\mathrm{b} \circ \mathrm{a} \circ \mathrm{b}$. Zouden we bij deze termen
+``deelterm'' net zo definiëren als hierboven, dan zou de tweede regel zo luiden:
 \begin{center}
   Als $t_2 = s_1 \circ s_2$, dan geldt $t_1 \sqsubseteq t_2$ precies als $t_1 = t_2$, $t_1
   \sqsubseteq s_1$ of $t_1 \sqsubseteq s_2$.
@@ -77,10 +77,10 @@ Is $\mathrm{a} \circ \mathrm{b}$ nu een deelterm van $\mathrm{b} \circ
 \mathrm{a} \circ \mathrm{b}$? Volgens de eerste manier van lezen wel, en volgens de
 tweede niet.
 
-Een nette term kan maar op één manier uit andere nette termen zijn opgebouwd. We zeggen
-dat zo'n term \emph{maar één lezing} heeft. Inductieve definities van relaties op zulke
-inductief gedefinieerde objecten zijn belangrijk. Daarom moeten we bewijzen dat dit echt
-zo is.
+Dat een nette term maar op één manier uit andere nette termen is opgebouwd, zodat hij
+\emph{op precies één manier te lezen} is, heet \emph{unieke leesbaarheid}. En omdat
+inductieve definities van relaties op zulke inductief gedefinieerde objecten belangrijk
+zijn, moeten we bewijzen dat dit echt zo is.
 
 \begin{prop}
   Stel dat $t$ een nette term is. Dan is $t$ een losse letter, of er zijn nette termen
@@ -89,18 +89,17 @@ zo is.
 \end{prop}
 
 \begin{proof}
-  Als $t$ een losse letter is, klopt het. Neem dus aan dat
-  $t$ geen losse letter is. Uit de inductieve definitie zien we dat $t$ dan de vorm $[s_1
-  \circ s_2]$ moet hebben voor twee nette termen $s_1$ en~$s_2$. We moeten nog laten zien
-  dat die precies vastliggen, dus: als $t = [r_1 \circ r_2]$, dan $s_1 = r_1$ en $s_2 =
-  r_2$.
+  Als $t$ een losse letter is, klopt het. Neem dus aan dat $t$ geen losse letter is. Aan
+  de inductieve definitie zien we dat $t$ dan de vorm $[s_1 \circ s_2]$ moet hebben voor twee
+  nette termen $s_1$ en~$s_2$, en dan hoeven we alleen nog te laten zien dat die precies
+  vastliggen, dus: als $t = [r_1 \circ r_2]$, dan $s_1 = r_1$ en $s_2 = r_2$.
 
   Stel dus dat $t = [s_1 \circ s_2]$ en ook $t = [r_1 \circ r_2]$ voor nette termen
   $s_1$, $s_2$, $r_1$, $r_2$. We moeten laten zien dat $s_1 = r_1$ en $s_2 = r_2$.
   Eerst $s_1$ en $r_1$. Die moeten wel gelijk zijn, want anders is de ene een echt
-  beginstuk van de andere. Volgens \olref[sti]{prop:initial} kan dat niet als $s_1$
-  en~$r_1$ allebei nette termen zijn. Maar als $s_1 = r_1$, dan is het duidelijk dat ook
-  $s_2 = r_2$.
+  beginstuk van de andere, en volgens \olref[sti]{prop:initial} kan dat niet als $s_1$
+  en~$r_1$ allebei nette termen zijn. Maar als $s_1 = r_1$, dan is natuurlijk ook $s_2 =
+  r_2$.
 \end{proof}
 
 Ook functies kunnen we inductief definiëren. We kunnen bijvoorbeeld een functie~$f$
@@ -128,10 +127,10 @@ Bijvoorbeeld:
   & = \max(1,0) + 1 = 2.
 \end{align*}
 
-Hier nemen we natuurlijk aan dat $s_1$ en $s_2$ nette termen zijn. We gebruiken ook dat
-elke nette term een letter is of de vorm $[s_1 \circ s_2]$ heeft. Opnieuw is het
-belangrijk dat hij maar op één manier die vorm kan hebben. Om te zien waarom, kijken we
-nog eens naar de termen zonder haakjes. De ``definitie'' zou daar zo zijn:
+Hier nemen we natuurlijk aan dat $s_1$ en $s_2$ nette termen zijn, en we gebruiken dat
+elke nette term een letter is of de vorm $[s_1 \circ s_2]$ heeft. Ook nu is het
+belangrijk dat hij die vorm maar op één manier kan hebben. Waarom, zie je als je nog eens
+naar de termen zonder haakjes kijkt. Daar zou de ``definitie'' zo luiden:
 \[
   g(t) = 
   \begin{cases}
@@ -159,17 +158,15 @@ Rekenen we $g$ uit volgens de eerste manier van lezen, dan krijgen we
   \max(g(\mathrm{a} \circ \mathrm{b}), g(\mathrm{c} \circ \mathrm{d})) + 1=\\ &
   = \max(1,1) + 1 = 2
 \end{align*}
-Maar een functie moet altijd precies één waarde geven. Onze ``definitie''
-van~$g$ definieert dus helemaal geen functie.
+Maar een functie moet altijd precies één waarde geven, dus onze ``definitie''
+van~$g$ definieert helemaal geen functie.
 
 \begin{prob}
-  Geef een inductieve definitie van de functie $l$, waarbij $l(t)$
-  het aantal symbolen in de nette term~$t$ is.
+  Geef een inductieve definitie van de functie $l$, waarbij $l(t)$   het aantal tekens in de nette term~$t$ is.
 \end{prob}
 
 \begin{prob}
-  Bewijs met structurele inductie over nette termen $t$ dat $f(t) < l(t)$. (Hier is
-  $l(t)$ het aantal symbolen in~$t$, en $f(t)$ is de diepte van
+  Bewijs met structurele inductie naar de nette term~$t$ dat $f(t) < l(t)$. (Hier is   $l(t)$ het aantal tekens in~$t$, en $f(t)$ is de diepte van
   $t$ zoals gedefinieerd in \olref[mth][ind][rel]{defn:depth}.)
 \end{prob}
 

@@ -10,54 +10,38 @@
 \olsection{Een vrije variabele vervangen (substitutie)}
 
 \begin{explain}
-Een vrije variabele krijgt haar waarde via de omgeving. Soms willen we
-op die plek meteen een concrete lambda-term invullen. We kunnen de
-variabele $f$ in $\lambd[x][f x]$ vervangen door een bepaalde term,
-bijvoorbeeld de identiteitsfunctie $\lambd[y][y]$. Dan krijgen
-we $\lambd[x][(\lambd[y][y]) x]$. Zo'n vervanging van vrije
-variabelen door lambda-termen heet \emph{substitutie}.
+Vrije variabelen verwijzen naar variabelen in de omgeving. Dan is het ook zinvol om op de plaats van een vrije variabele echt een
+bepaalde waarde te zetten. Misschien willen we $f$ in $\lambd[x][f x]$ bijvoorbeeld vervangen door een bepaalde term, zoals de
+identiteitsfunctie $\lambd[y][y]$. Dat geeft $\lambd[x][(\lambd[y][y]) x]$. Vrije variabelen vervangen door lambda-termen heet
+\emph{substitutie}.
 \end{explain}
 
-\begin{defn}[De regels voor substitutie] \ollabel{defn:substitution}
-  We willen term $N$ invullen voor variabele $x$ in term $M$. Dat
-  schrijven we als $\Subst{M}{N}{x}$. De volgende regels lopen door de
-  opbouw van de term heen:
+\begin{defn}[Substitutie] \ollabel{defn:substitution}
+  De \emph{substitutie} $\Subst{M}{N}{x}$ van een term $N$ voor een variabele $x$ in een term $M$ definiëren we inductief:
   \begin{enumerate}
-    \item Is de term precies de te vervangen variabele, dan gebruik je:
-      $\Subst{x}{N}{x} = N$. \ollabel{defn:substitution-1}
-    \item Een andere variabele blijft staan:
-      $\Subst{y}{N}{x}  = y$ als $x \neq y$.
-      \ollabel{defn:substitution-2}
-    \item Bij een applicatie doen we de vervanging in beide delen:
-      $\Subst{PQ}{N}{x}  = (\Subst{P}{N}{x}) (\Subst{Q}{N}{x})$.
+    \item $\Subst{x}{N}{x} = N$. \ollabel{defn:substitution-1} 
+    \item $\Subst{y}{N}{x}  = y$ als $x \neq y$. \ollabel{defn:substitution-2} 
+    \item $\Subst{PQ}{N}{x}  = (\Subst{P}{N}{x}) (\Subst{Q}{N}{x})$.
       \ollabel{def:substitution-3}
-    \item Bij een lambda doen we de vervanging in het lichaam: $\Subst{(\lambd[y][P])}{N}{x} = \lambd[y][\Subst{P}{N}{x}]$, als $x \neq y$ en $y \notin \FV{N}$. Anders is de substitutie ongedefinieerd.
+    \item $\Subst{(\lambd[y][P])}{N}{x} = \lambd[y][\Subst{P}{N}{x}]$ als $x \neq y$ en $y \notin \FV{N}$, en anders is de substitutie niet gedefinieerd.
       \ollabel{defn:substitution-4}
   \end{enumerate}
 \end{defn}
 
 \begin{explain}
-In \olref{defn:substitution}\olref{defn:substitution-4} staat de eis $x \neq y$. We vervangen namelijk alleen vrije voorkomens van $x$ in
-$M$ door $N$. Bindt de lambda zelf al die letter, dan stoppen we
-    daar: die voorkomens zijn \emph{gebonden}, niet vrij. Daarom mag
-$\Subst{\lambd[x][x]}{y}{x}$ niet $\lambd[x][y]$ worden. De uitkomst
-is gewoon $\lambd[x][x]$.
+In \olref{defn:substitution}\olref{defn:substitution-4} eisen we dat $x
+\neq y$, omdat we \emph{gebonden} voorkomens van de variabele~$x$ in~$M$ niet door~$N$ willen vervangen. Rekenen we bijvoorbeeld de
+substitutie $\Subst{\lambd[x][x]}{y}{x}$ uit, dan moet er niet $\lambd[x][y]$ uitkomen, maar gewoon $\lambd[x][x]$.
 
-Er is nog een tweede gevaar. Als we $N$ voor~$x$ invullen in
-$\lambd[y][P]$, moet $y \notin \FV{N}$ gelden. Anders kan een vrije
-variabele uit de ingevoegde term per ongeluk gebonden raken. Probeer
-bijvoorbeeld $y$ voor $x$ in $\lambd[y][x]$ in te vullen. De notatie
-daarvoor is $\Subst{\lambd[y][x]}{y}{x}$. Rechtstreeks invullen zou
-$\lambd[y][y]$ geven. Dat is de functie die haar invoer meteen
-teruggeeft. Maar $\lambd[y][x]$ is een functie die steeds de term~$x$
-teruggeeft, of de waarde waarnaar $x$ verwijst. Na de vervanging willen
-we dus een functie die haar invoer negeert en de waarde van
-omgevingsvariabele~$y$ teruggeeft. Daarvoor moeten we eerst de gebonden
-variabele~$y$ een andere, nog ongebruikte naam geven.
+Vullen we $N$ in voor~$x$ in $\lambd[y][P]$, dan eisen we ook dat $y \notin \FV{N}$. Zo kunnen we niet $y$ voor $x$ invullen in
+$\lambd[y][x]$, dus $\Subst{\lambd[y][x]}{y}{x}$, want dat zou $\lambd[y][y]$ geven, en dat is een term voor de functie die een
+invoer krijgt en die meteen teruggeeft. Maar de term $\lambd[y][x]$ is er een voor een functie die altijd de term~$x$ teruggeeft (of
+waar $x$ ook naar verwijst). Wat we eigenlijk willen, is dus een functie die een invoer krijgt, die weggooit, en de
+omgevingsvariabele~$y$ teruggeeft. Om dat goed te doen, moeten we de gebonden variabele~$y$ eerst een andere naam geven.
 \end{explain}
 
 \begin{prob}
-  Reken de volgende substituties uit:
+  Wat komt er uit de volgende substituties?
   \begin{enumerate}
   \item $\Subst{\lambd[y][x(\lambd[w][vwx])]}{(uv)}{x}$
   \item $\Subst{\lambd[y][x(\lambd[x][x])]}{(\lambd[y][xy])}{x}$
@@ -66,23 +50,17 @@ variabele~$y$ een andere, nog ongebruikte naam geven.
 \end{prob}
 
 \begin{thm} \ollabel{thm:notinfv}
-  Als $x \notin \FV{M}$, komt die variabele niet vrij voor in de term. Vervangen
-  verandert de verzameling vrije variabelen dan niet:
-  $\FV{\Subst{M}{N}{x}} = \FV{M}$, zolang de substitutie links
-  gedefinieerd is.
+  Als $x \notin \FV{M}$, dan geldt $\FV{\Subst{M}{N}{x}} = \FV{M}$, mits de linkerkant gedefinieerd is.
 \end{thm}
 
 \begin{proof}
-  We gebruiken structurele inductie: we kijken hoe $M$ is opgebouwd.
+  Met inductie naar de opbouw van $M$.
   \begin{enumerate}
-  \item Is $M$ één variabele, dan blijft dit geval als oefening.
-  \item Heeft $M$ de vorm $(PQ)$, dan blijft ook dit geval als
-    oefening.
-  \item Heeft $M$ de vorm $\lambd[y][P]$? Omdat $\Subst{\lambd[y][P]}{N}{x}$ gedefinieerd is, is de
-    uitkomst $\lambd[y][\Subst{P}{N}{x}]$. Ook
-    $\Subst{P}{N}{x}$ is dus gedefinieerd. Verder geldt $x \neq y$ en
-    $x \notin \FV{Q}$. Nu rekenen we de vrije variabelen regel voor
-    regel uit:
+  \item $M$ is een variabele: opgave.
+  \item $M$ heeft de vorm $(PQ)$: opgave.
+  \item $M$ heeft de vorm $\lambd[y][P]$. Omdat $\Subst{\lambd[y][P]}{N}{x}$ gedefinieerd is, kan er alleen
+    $\lambd[y][\Subst{P}{N}{x}]$ uitkomen. Dus is $\Subst{P}{N}{x}$ ook gedefinieerd, en geldt $x \neq y$ en
+    $x \notin \FV{Q}$. En dan:
     \begin{multline*}
       \FV{\Subst{\lambd[y][P]}{N}{x}} \\
     \begin{aligned}
@@ -103,27 +81,20 @@ variabele~$y$ een andere, nog ongebruikte naam geven.
 \end{prob}
 
 \begin{thm} \ollabel{thm:infv}
-  Als $x \in \FV{M}$, komt die variabele wel vrij voor in de term. Na
-  de vervanging verdwijnt zij uit de oude verzameling en komen de vrije
-  variabelen van de ingevoegde term erbij:
-  $\FV{\Subst{M}{N}{x}} = (\FV{M} \setminus
-  \{x\}) \cup \FV{N}$, zolang de linkerkant gedefinieerd is.
+  Als $x \in \FV{M}$, dan geldt $\FV{\Subst{M}{N}{x}} = (\FV{M} \setminus
+  \{x\}) \cup \FV{N}$, mits de linkerkant gedefinieerd is.
 \end{thm}
 
 \begin{proof}
-  We gebruiken weer structurele inductie over de opbouw van $M$.
+  Met inductie naar de opbouw van $M$.
   \begin{enumerate}
-  \item Is $M$ één variabele, dan blijft dit geval als oefening.
-  \item Heeft $M$ de vorm $PQ$? Omdat $\Subst{(PQ)}{N}{y}$ gedefinieerd is, moet de uitkomst
-    $(\Subst{P}{N}{x})(\Subst{Q}{N}{x})$ zijn. De substitutie in elk
-    deel is dus gedefinieerd. Uit $x \in \FV{PQ}$ volgt dat
-    $x \in \FV{P}$ of $x \in \FV{Q}$, of allebei. Werk de rest zelf
-    uit.
-  \item Heeft $M$ de vorm $\lambd[y][P]$? Omdat
-    $\Subst{\lambd[y][P]}{N}{x}$ gedefinieerd is, is de uitkomst
-    $\lambd[y][\Subst{P}{N}{x}]$. Daarbij is
-    $\Subst{P}{N}{x}$ gedefinieerd, geldt $x \neq y$ en geldt
-    $y \notin \FV{N}$. Uit $y \in \FV{\lambd[x][P]}$ volgt bovendien $y \in \FV{P}$. Daarom:
+  \item $M$ is een variabele: opgave.
+  \item $M$ heeft de vorm $PQ$. Omdat $\Subst{(PQ)}{N}{y}$ gedefinieerd is, kan er alleen
+    $(\Subst{P}{N}{x})(\Subst{Q}{N}{x})$ uitkomen, met twee substituties die ook gedefinieerd zijn. En omdat $x \in \FV{PQ}$, geldt
+    $x \in \FV{P}$ of $x \in \FV{Q}$, of allebei. De rest is een opgave.
+  \item $M$ heeft de vorm $\lambd[y][P]$. Omdat $\Subst{\lambd[y][P]}{N}{x}$ gedefinieerd is, kan er alleen
+    $\lambd[y][\Subst{P}{N}{x}]$ uitkomen, en dan is $\Subst{P}{N}{x}$ ook gedefinieerd, en geldt $x \neq y$ en $y \notin \FV{N}$. En
+    omdat $y \in \FV{\lambd[x][P]}$, geldt ook $y \in \FV{P}$. En nu rekenen we maar:
     \begin{multline*}
       \FV{\Subst{(\lambd[y][P])}{N}{x}} \\
       \begin{aligned}
@@ -144,12 +115,11 @@ variabele~$y$ een andere, nog ongebruikte naam geven.
 \end{prob}
 
 \begin{thm}\ollabel{thm:clr}
-  Na de vervanging geldt $x \notin \FV{\Subst{M}{N}{x}}$, zolang de
-  substitutie gedefinieerd is en $x \notin \FV{N}$.
+  Er geldt $x \notin \FV{\Subst{M}{N}{x}}$, als de rechterkant gedefinieerd is en $x \notin \FV{N}$.
 \end{thm}
 
 \begin{proof}
-  Oefening.
+  Opgave.
 \end{proof}
 
 \begin{prob}
@@ -158,24 +128,22 @@ variabele~$y$ een andere, nog ongebruikte naam geven.
 
 
 \begin{thm}\ollabel{thm:inv}
-  Als $\Subst{M}{y}{x}$ gedefinieerd is en $y \notin \FV{M}$, krijgen we met de omgekeerde vervanging de oorspronkelijke term terug:
+  Vul $y$ in voor $x$, en dan weer $x$ voor $y$, en je hebt $M$ terug: als $\Subst{M}{y}{x}$ gedefinieerd is en $y \notin \FV{M}$, dan
   $\Subst{\Subst{M}{y}{x}}{x}{y} = M$.
 \end{thm}
 
 \begin{proof}
-  We gebruiken structurele inductie over de manier waarop $M$ is
-  opgebouwd.
+  Met inductie naar de opbouw van $M$.
   \begin{enumerate}
-  \item Is $M$ één variabele $z$, dan blijft dit geval als oefening.
-  \item Heeft $M$ de vorm $(PQ)$, dan:
+  \item $M$ is een variabele $z$: opgave.
+  \item $M$ heeft de vorm $(PQ)$. Dan:
     \begin{align*}
       \Subst{\Subst{(PQ)}{y}{x}}{x}{y}
       &=\Subst{((\Subst{P}{y}{x})(\Subst{Q}{y}{x}))}{x}{y} \\
       &= (\Subst{\Subst{P}{y}{x}}{x}{y})(\Subst{\Subst{Q}{y}{x}}{x}{y}) \\
       &= (PQ) \text{ volgens de inductiehypothese}
     \end{align*}
-  \item Heeft $M$ de vorm $\lambd[z][N]$? Omdat
-    $\Subst{\lambd[z][N]}{y}{x}$ gedefinieerd is, weten we dat $z \neq y$. Nu passen we de substitutieregel twee keer na elkaar toe:
+  \item $M$ heeft de vorm $\lambd[z][N]$. Omdat $\Subst{\lambd[z][N]}{y}{x}$ gedefinieerd is, weten we dat $z \neq y$. Dus:
     \begin{align*}
       \Subst{\Subst{(\lambd[z][N])}{y}{x}}{x}{y}\\
       & = \Subst{(\lambd[z][\Subst{N}{y}{x}])}{x}{y} \\

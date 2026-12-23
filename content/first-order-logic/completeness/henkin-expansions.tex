@@ -11,104 +11,104 @@
 \olsection{De Henkin-uitbreiding}
 
 \begin{explain}
-Een lastig deel van het volledigheidsbewijs is dit: het model dat we uit
-een volledige consistente verzameling~$\Gamma$ bouwen, moet alle
-gekwantificeerde !!{formula}s in~$\Gamma$ waar maken. Een truc van Leon
-Henkin zorgt daarvoor. We breiden eerst de taal uit met oneindig veel
-nieuwe !!{constant}s. Daarna voegen we voor elke !!{formula} met één
-vrije !!{variable} $!A(x)$ een formule toe van de vorm
+Wat het bewijs van de volledigheidsstelling onder andere lastig maakt, is
+dat het model dat we uit een volledige consistente verzameling~$\Gamma$
+bouwen, alle !!{formula}s met kwantoren in~$\Gamma$ waar moet maken. Om
+dat te garanderen, gebruiken we een truc van Leon Henkin. In het kort: we
+breiden de taal uit met oneindig veel !!{constant}s, en voegen voor elke
+!!{formula} met één vrije !!{variable}, $!A(x)$, een formule toe van de
+vorm
 \iftag{prvEx}
       {$\lexists[x][!A(x)] \lif !A(c)$}
       {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c)$},
-waarbij $c$ een van de nieuwe !!{constant}s is. Later bouwen we de
-!!{structure} die~$\Gamma$ waar maakt. De toegevoegde formules zorgen er
-dan voor dat elke
+waarin $c$ een van de nieuwe !!{constant}s is. Als we dan de
+!!{structure} bouwen die~$\Gamma$ vervult, is daarmee gegarandeerd dat
+elke
 \iftag{prvEx}
-{ware existentiële zin een getuige heeft}
-{onware universele zin een tegenvoorbeeld heeft}
-onder de nieuwe constanten.
+{ware ``er is een''-zin onder de nieuwe constanten een getuige heeft: een
+constante voor een ding waarvoor het klopt}
+{onware ``voor alle''-zin onder de nieuwe constanten een tegenvoorbeeld
+heeft}.
 \end{explain}
 
 \begin{prop}
 \ollabel{prop:lang-exp}
-Stel dat $\Gamma$ consistent is in $\Lang L$. Stel ook dat we $\Lang L'$
-uit $\Lang L$ maken door !!a{denumerable}s verzameling nieuwe
-!!{constant}s $\Obj d_0$, $\Obj d_1$, \dots toe te voegen. Dan blijft
-$\Gamma$ consistent in~$\Lang L'$.
+Als $\Gamma$ consistent is in $\Lang L$, en $\Lang L'$ uit $\Lang L$
+ontstaat door er !!a{denumerable}s verzameling nieuwe !!{constant}s $\Obj
+d_0$, $\Obj d_1$, \dots{} aan toe te voegen, dan is $\Gamma$ consistent
+in~$\Lang L'$.
 \end{prop}
 
 \begin{defn}[Verzadigde verzameling]
-Een verzameling $\Gamma$ van !!{formula}s van een taal $\Lang {L}$ heet
-\emph{verzadigd} precies als aan de volgende voorwaarde is voldaan. Neem
-een willekeurige !!{formula}~$!A(x) \in \Frm[L]$ met één vrije
-!!{variable}~$x$. Er moet dan een !!{constant}~$c \in \Lang{L}$ zijn
+Een verzameling $\Gamma$ van !!{formula}s van een taal $\Lang {L}$ is
+\emph{verzadigd} precies als er voor elke !!{formula}~$!A(x) \in \Frm[L]$
+met één vrije !!{variable}~$x$ een !!{constant}~$c \in \Lang{L}$ is
 waarvoor
 \iftag{prvEx}
       {$\lexists[x][!A(x)] \lif !A(c) \in \Gamma$}
       {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c) \in \Gamma$}.
 \end{defn}
 
-We hebben de volgende definitie nodig in het bewijs van de volgende
-stelling.
+Voor het bewijs van de volgende stelling hebben we eerst een definitie
+nodig.
 
 \begin{defn}
 \ollabel{defn:henkin-exp}
-Neem $\Lang L'$ uit \olref{prop:lang-exp}. Zet $!A_0(x_0)$,
-$!A_1(x_1)$, \dots in één lijst. Dit is een opsomming van alle
-!!{formula}s~$!A_i(x_i)$ van~$\Lang L'$ waarin één variabele ($x_i$)
-vrij voorkomt. We definiëren nu de !!{sentence}s~$!D_n$ stap voor stap,
-door inductie naar~$n$.
+Neem $\Lang L'$ zoals in \olref{prop:lang-exp}. Zet alle
+!!{formula}s~$!A_i(x_i)$ van~$\Lang L'$ waarin één variabele ($x_i$) vrij
+voorkomt op een rij: $!A_0(x_0)$, $!A_1(x_1)$, \dots{} We definiëren de
+!!{sentence}s~$!D_n$ met inductie naar~$n$.
 
-Laat $c_0$ het eerste !!{constant} onder de $\Obj d_i$ zijn dat we aan~$\Lang{L}$ hebben toegevoegd en dat niet in~$!A_0(x_0)$ voorkomt. Neem
-nu aan dat $!D_0$, \dots,~$!D_{n-1}$ al zijn gedefinieerd. Laat $c_n$
-dan het eerste van de nieuwe !!{constant}s~$\Obj d_i$ zijn dat niet in
-$!D_0$, \dots,~$!D_{n-1}$ en ook niet in~$!A_n(x_n)$ voorkomt.
+Laat $c_0$ het eerste van de !!{constant}s $\Obj d_i$ zijn die we
+aan~$\Lang{L}$ hebben toegevoegd dat niet in~$!A_0(x_0)$ voorkomt. Als
+$!D_0$, \dots,~$!D_{n-1}$ al gedefinieerd zijn, laat $c_n$ dan het eerste
+van de nieuwe !!{constant}s~$\Obj d_i$ zijn dat niet in $!D_0$,
+\dots,~$!D_{n-1}$ voorkomt, en ook niet in~$!A_n(x_n)$.
 
-Definieer $!D_{n}$ als de volgende !!{formula}: \iftag{prvEx}
+Laat $!D_{n}$ nu de !!{formula} \iftag{prvEx}
 {$\lexists[x_{n}][!A_{n}(x_{n})] \lif
   !A_{n}(c_{n})$}{$\lnot\lforall[x_{n}][!A_{n}(x_{n})] \lif \lnot
-  !A_{n}(c_{n})$}.
+  !A_{n}(c_{n})$} zijn.
 \end{defn}
 
 \begin{lem}
 \ollabel{lem:henkin}
-Elke consistente verzameling~$\Gamma$ past in een grotere verzameling
-$\Gamma'$ die zowel verzadigd als consistent is.
+Elke consistente verzameling~$\Gamma$ kan worden uitgebreid tot een
+verzadigde consistente verzameling~$\Gamma'$.
 \end{lem}
 
 \begin{proof}
-Begin met een consistente verzameling zinnen~$\Gamma$ in een
-taal~$\Lang{L}$. Voeg !!a{denumerable}s verzameling nieuwe !!{constant}s
-aan de taal toe. Zo krijgen we~$\Lang{L'}$. Volgens
-\olref{prop:lang-exp} blijft $\Gamma$ consistent in deze ruimere taal.
-Neem verder de formules $!D_i$ uit \olref{defn:henkin-exp}. Definieer
+Neem een consistente verzameling zinnen~$\Gamma$ in een taal~$\Lang{L}$,
+en breid die taal uit met !!a{denumerable}s verzameling nieuwe
+!!{constant}s. Dat geeft~$\Lang{L'}$. Volgens \olref{prop:lang-exp} is
+$\Gamma$ in die rijkere taal nog steeds consistent. Neem $!D_i$ zoals in
+\olref{defn:henkin-exp}, en stel
 \begin{align*}
 \Gamma_0 & = \Gamma \\
 \Gamma_{n+1} & = \Gamma_n \cup \{!D_n \}
 \end{align*}
-Dus $\Gamma_{n+1} = \Gamma \cup \{ !D_0, \dots, !D_n \}$. Definieer
-ook $\Gamma' = \bigcup_{n} \Gamma_n$. Door de manier waarop we de
-formules hebben toegevoegd, is $\Gamma'$ verzadigd.
+dat wil zeggen: $\Gamma_{n+1} = \Gamma \cup \{ !D_0, \dots, !D_n \}$. En
+neem $\Gamma' = \bigcup_{n} \Gamma_n$. Het is duidelijk dat $\Gamma'$
+verzadigd is.
 
-Stel dat $\Gamma'$ inconsistent is. Dan moet er een $n$ zijn waarvoor
-$\Gamma_n$ inconsistent is (Opgave: leg uit waarom). Om te bewijzen dat
-$\Gamma'$ consistent is, hoeven we dus alleen met inductie naar~$n$ aan
-te tonen dat elke verzameling~$\Gamma_n$ consistent is.
+Als $\Gamma'$ inconsistent was, dan zou er een $n$ zijn waarvoor
+$\Gamma_n$ inconsistent was. (Opgave: leg uit waarom.) Dat $\Gamma'$ consistent is, weten we dus zodra we met inductie naar~$n$
+hebben laten zien dat elke verzameling~$\Gamma_n$ dat is.
 
-De basisstap zegt dat $\Gamma_0 = \Gamma$ consistent is. Dat is precies
-de aanname van de stelling. Voor de inductiestap nemen we aan dat
-$\Gamma_{n}$ consistent is, maar dat $\Gamma_{n+1} =
-\Gamma_n \cup \{!D_n\}$ inconsistent is. De formule $!D_n$ is
+Het begin van de inductie is gewoon de bewering dat $\Gamma_0 = \Gamma$
+consistent is, en dat is wat de stelling aanneemt. Voor de inductiestap
+nemen we aan dat $\Gamma_{n}$ consistent is, maar $\Gamma_{n+1} =
+\Gamma_n \cup \{!D_n\}$ inconsistent. Je weet nog dat $!D_n$~de formule
 \iftag{prvEx}
 {$\lexists[x_{n}][!A_{n}(x_n)] \lif !A_{n}(c_{n})$}
-{$\lnot\lforall[x_{n}][!A_{n}(x_n)] \lif \lnot !A_{n}(c_{n})$}.
-Hier is $!A_n(x_n)$ !!a{formula} van $\Lang{L'}$ waarin alleen de
-variabele~$x_n$ vrij voorkomt. Kijk nu terug naar de keuze van~$c_n$ in
-\olref{defn:henkin-exp}. Daaruit volgt dat $c_n$ niet in~$!A_n(x_n)$ en
-ook niet in~$\Gamma_n$ voorkomt.
+{$\lnot\lforall[x_{n}][!A_{n}(x_n)] \lif \lnot !A_{n}(c_{n})$} is, waarin
+$!A_n(x_n)$ !!a{formula} van $\Lang{L'}$ is met alleen de
+variabele~$x_n$ vrij. Zoals we~$c_n$ hebben gekozen (zie
+\olref{defn:henkin-exp}), komt $c_n$ niet voor in~$!A_n(x_n)$, en ook niet
+in~$\Gamma_n$.
 
-Als $\Gamma_n \cup \{!D_n\}$ inconsistent is, dan $\Gamma_n
-\Proves \lnot !D_n$. Daaruit volgen de twee beweringen hieronder:
+Als $\Gamma_n \cup \{!D_n\}$ inconsistent is, dan geldt $\Gamma_n \Proves
+\lnot !D_n$, en dus gelden deze twee dingen allebei:
 \iftag{prvEx}{
 \[
 \Gamma_n \Proves \lexists[x_n][!A_n(x_n)]
@@ -120,46 +120,45 @@ Als $\Gamma_n \cup \{!D_n\}$ inconsistent is, dan $\Gamma_n
 \qquad
 \Gamma_n \Proves !A_n(c_n)
 \]}
-De constante $c_n$ komt niet voor in
-$\Gamma_n$ of in~$!A_n(x_n)$. Daarom mogen we
+Omdat $c_n$ niet voorkomt in $\Gamma_n$ of in~$!A_n(x_n)$, kunnen we
 \tagrefs{prfAX/{fol:axd:qpr:thm:strong-generalization},prfSC/{fol:seq:qpr:thm:strong-generalization},prfND/{fol:ntd:qpr:thm:strong-generalization},prfTab/{fol:tab:qpr:thm:strong-generalization}}
 toepassen. Uit \iftag{prvEx}
 {$\Gamma_n \Proves \lnot !A_n(c_n)$}
 {$\Gamma_n \Proves !A_n(c_n)$}
-volgt dan
+krijgen we dan
 \iftag{prvEx}
 {$\Gamma_n \Proves \lforall[x_n][\lnot !A_n(x_n)]$}
 {$\Gamma_n \Proves \lforall[x_n][!A_n(x_n)]$}.
-We hebben dus zowel
+Er geldt dus allebei:
 \iftag{prvEx}
-{$\Gamma_n \Proves \lexists[x_n][!A_n(x_n)]$ als
+{$\Gamma_n \Proves \lexists[x_n][!A_n(x_n)]$ en
 $\Gamma_n \Proves \lforall[x_n][\lnot !A_n(x_n)]$}
-{$\Gamma_n \Proves \lnot\lforall[x_n][!A_n(x_n)]$ als
+{$\Gamma_n \Proves \lnot\lforall[x_n][!A_n(x_n)]$ en
 $\Gamma_n \Proves \lforall[x_n][!A_n(x_n)]$}.
-Daarmee is $\Gamma_n$ zelf inconsistent.
+Dan is $\Gamma_n$ zelf inconsistent.
 \iftag{prvEx}
-{(Merk op dat
+{(Want
 \iftag{prvAll}
 {$\lforall[x_n][\lnot !A_n(x_n)] \Proves
   \lnot\lexists[x_n][!A_n(x_n)]$}
-{$\lforall[x_n][\lnot !A_n]$ per definitie gelijk is aan
-  $\lnot\lexists[x_n][\lnot\lnot !A_n(x_n)]$ en dat
+{$\lforall[x_n][\lnot !A_n]$ gedefinieerd is als
+  $\lnot\lexists[x_n][\lnot\lnot !A_n(x_n)]$, en dat
   $\lnot\lexists[x_n][\lnot\lnot !A_n(x_n)] \Proves
   \lnot\lexists[x_n][!A_n(x_n)]$}.)}{}
-Dat is een tegenspraak: we hadden aangenomen dat $\Gamma_n$ consistent
-was. Dus is $\Gamma_n \cup \{ !D_n\}$ consistent.
+Dat is een tegenspraak, want $\Gamma_n$ zou consistent zijn. Dus is
+$\Gamma_n \cup \{ !D_n\}$ consistent.
 \end{proof}
 
 \begin{explain}
-Nu bekijken we wat verzadiging ons oplevert. Neem een verzameling die
-\emph{volledig}, consistent en verzadigd is. Dan geldt:
-\iftag{prvAll}{zij bevat een universeel gekwantificeerde !!{sentence}
-  precies als zij al haar invullingen bevat}{}\iftag{defAll,defEx}{}{
-  en }\iftag{prvEx}{zij bevat een existentieel gekwantificeerde
-  !!{sentence} precies als zij minstens één invulling bevat}{}. We
-gebruiken dit straks om te bewijzen dat de !!{structure} die we uit een
-volledige, consistente, verzadigde verzameling bouwen al haar
-gekwantificeerde zinnen waar maakt.
+We gaan nu laten zien wat er bij een \emph{volledige}, consistente
+verzameling bij komt als ze ook verzadigd is: \iftag{prvAll}{er zit een
+  !!{sentence} met een ``voor alle''-kwantor in precies als alle
+  invullingen ervan erin zitten}{}\iftag{defAll,defEx}{}{, en
+}\iftag{prvEx}{er zit een !!{sentence} met een ``er is een''-kwantor in
+  precies als er minstens één invulling van in zit}{}. Daarmee kunnen we
+straks laten zien dat de !!{structure} die we uit een volledige,
+consistente, verzadigde verzameling maken, alle zinnen met kwantoren uit
+die verzameling waar maakt.
 \end{explain}
 
 \begin{prop}\ollabel{prop:saturated-instances}
@@ -167,6 +166,7 @@ Stel dat $\Gamma$ volledig, consistent en verzadigd is.
 \begin{tagenumerate}{prvEx,prvAll}
 \tagitem{prvEx}{$\lexists[x][!A(x)] \in \Gamma$ precies als
   $!A(t) \in \Gamma$ voor minstens één gesloten term~$t$.}{}
+
 \tagitem{prvAll}{$\lforall[x][!A(x)] \in \Gamma$ precies als
   $!A(t) \in \Gamma$ voor alle gesloten termen~$t$.}{}
 \end{tagenumerate}
@@ -175,31 +175,32 @@ Stel dat $\Gamma$ volledig, consistent en verzadigd is.
 \begin{proof}
   \begin{tagenumerate}{prvEx,prvAll}
   \tagitem{prvEx}{%
-    \iftag{probEx}{Opgave.}{Stel eerst dat $\lexists[x][!A(x)]
-      \in \Gamma$. Omdat $\Gamma$ verzadigd is, geldt
-      $(\lexists[x][!A(x)] \lif !A(c)) \in \Gamma$ voor een
-      !!{constant}~$c$. Uit
+    \iftag{probEx}{Opgave.}{Stel eerst dat $\lexists[x][!A(x)] \in
+      \Gamma$. Omdat $\Gamma$ verzadigd is, is er een
+      !!{constant}~$c$ waarvoor $(\lexists[x][!A(x)] \lif !A(c)) \in
+      \Gamma$. Volgens
       \tagrefs{prfAX/{fol:axd:ppr:prop:provability-lif},prfSC/{fol:seq:ppr:prop:provability-lif},prfND/{fol:ntd:ppr:prop:provability-lif},prfTab/{fol:tab:ppr:prop:provability-lif}}, onderdeel~(1),
-      en \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in} volgt dat
-      $!A(c) \in \Gamma$.
+      en \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in} is dan $!A(c)
+      \in \Gamma$.
 
-    Voor de andere richting hebben we verzadiging niet nodig. Stel dat
-    $!A(t) \in \Gamma$. Dan volgt uit
-      \tagrefs{prfAX/{fol:axd:qpr:prop:provability-quantifiers},prfSC/{fol:seq:qpr:prop:provability-quantifiers},prfND/{fol:ntd:qpr:prop:provability-quantifiers},prfTab/{fol:tab:qpr:prop:provability-quantifiers}}, onderdeel~(1),
-    dat $\Gamma \Proves \lexists[x][!A(x)]$. Volgens
-    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in} geldt dan
+    Voor de andere richting hoeft $\Gamma$ niet verzadigd te zijn. Stel
+    dat $!A(t) \in \Gamma$. Dan geldt $\Gamma \Proves \lexists[x][!A(x)]$
+    volgens
+      \tagrefs{prfAX/{fol:axd:qpr:prop:provability-quantifiers},prfSC/{fol:seq:qpr:prop:provability-quantifiers},prfND/{fol:ntd:qpr:prop:provability-quantifiers},prfTab/{fol:tab:qpr:prop:provability-quantifiers}}, onderdeel~(1).
+    Volgens \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in} is dan
     $\lexists[x][!A(x)] \in \Gamma$.}}{}
+
   \tagitem{prvAll}{%
     \iftag{probAll}{Opgave.}{Stel dat $!A(t) \in \Gamma$ voor alle
-      gesloten termen~$t$. Neem voor een tegenspraak aan dat
-      $\lforall[x][!A(x)] \notin \Gamma$. Omdat $\Gamma$ volledig is,
-      geldt $\lnot\lforall[x][!A(x)] \in \Gamma$. Uit verzadiging volgt
-      dat \iftag{prvEx}{$(\lexists[x][\lnot !A(x)] \lif \lnot !A(c)) \in
+      gesloten termen~$t$, en neem, om een tegenspraak te krijgen, aan dat
+      $\lforall[x][!A(x)] \notin \Gamma$. Omdat $\Gamma$ volledig is, is
+      dan $\lnot\lforall[x][!A(x)] \in \Gamma$. Omdat $\Gamma$ verzadigd
+      is, is er een !!{constant}~$c$ waarvoor
+      \iftag{prvEx}{$(\lexists[x][\lnot !A(x)] \lif \lnot !A(c)) \in
         \Gamma$}{$(\lnot\lforall[x][!A(x)] \lif \lnot !A(c)) \in
-        \Gamma$} voor een !!{constant}~$c$. Volgens de aanname geldt,
-      omdat $c$ een gesloten term is, $!A(c) \in \Gamma$. Maar dan zou
-      $\Gamma$ inconsistent zijn. (Opgave: geef de !!{derivation} die
-      laat zien dat
+        \Gamma$}. En $c$ is een gesloten term, dus volgens de aanname is
+      $!A(c) \in \Gamma$. Maar dan zou $\Gamma$ inconsistent zijn.
+      (Opgave: geef de !!{derivation} die laat zien dat
       \[
       \lnot \lforall[x][!A(x)],
       \iftag{prvEx}{\lexists[x][\lnot !A(x)] \lif \lnot
@@ -208,11 +209,12 @@ Stel dat $\Gamma$ volledig, consistent en verzadigd is.
       \]
       inconsistent is.)
 
-      Voor de andere richting hebben we verzadiging niet nodig. Stel dat
-      $\lforall[x][!A(x)] \in \Gamma$. Uit
+      Voor de andere richting hoeft $\Gamma$ niet verzadigd te zijn. Stel
+      dat $\lforall[x][!A(x)] \in \Gamma$. Dan geldt $\Gamma \Proves
+      !A(t)$ volgens
       \tagrefs{prfAX/{fol:axd:qpr:prop:provability-quantifiers},prfSC/{fol:seq:qpr:prop:provability-quantifiers},prfND/{fol:ntd:qpr:prop:provability-quantifiers},prfTab/{fol:tab:qpr:prop:provability-quantifiers}},
-      onderdeel~(2), volgt dan $\Gamma \Proves !A(t)$. Volgens
-      \olref[ccs]{prop:ccs} geldt $!A(t) \in \Gamma$.}}{}
+      onderdeel~(2). En met \olref[ccs]{prop:ccs} krijgen we dan $!A(t)
+      \in \Gamma$.}}{}
   \end{tagenumerate}
 \end{proof}
 

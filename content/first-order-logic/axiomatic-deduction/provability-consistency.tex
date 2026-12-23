@@ -10,55 +10,48 @@
       {\olfileid[nl-gewoon]{fol}{axd}{prv}}
       {\olfileid[nl-gewoon]{pl}{axd}{prv}}
 
-\olsection{\usetoken{S}{derivability} en consistentie: wat volgt en wanneer er een tegenspraak ontstaat}
+\olsection{\usetoken{S}{derivability} en consistentie}
 
-Nu bewijzen we een aantal eigenschappen van de relatie
-!!{derivability}: welke formules formeel uit welke aannamen volgen.
-Elk daarvan is op zichzelf interessant. Elk hebben we later ook nodig
-in het bewijs van de volledigheidsstelling.
+We gaan nu een aantal eigenschappen van de !!{derivability} bewijzen. Ze
+zijn op zichzelf al interessant, maar elk ervan speelt ook een rol in het
+bewijs van de volledigheidsstelling.
 
 \begin{prop}\ollabel{prop:provability-contr}
-  Neem aan dat $\Gamma \Proves !A$ en dat $\Gamma \cup \{!A\}$
-  inconsistent is. Dan is $\Gamma$ inconsistent.
+  Als $\Gamma \Proves !A$ en $\Gamma \cup \{!A\}$ inconsistent is, dan is
+  $\Gamma$ inconsistent.
 \end{prop}
 
 \begin{proof}
-  Neem aan dat $\Gamma \cup \{!A\}$ inconsistent is. Dat betekent dat
-  $\Gamma \cup \{!A\} \Proves \lfalse$. Volgens
-  \olref[ptn]{prop:reflexivity} geldt $\Gamma \Proves !B$ voor elke
-  $!B \in \Gamma$. De hypothese geeft ons ook $\Gamma \Proves !A$.
-  We hebben dus $\Gamma \Proves !B$ voor elke $!B \in \Gamma \cup
-  \{!A\}$. Met
-  \olref[ptn]{prop:transitivity} krijgen we $\Gamma \Proves \lfalse$.
-  Er volgt dus een tegenspraak: $\Gamma$ is inconsistent.
+  Als $\Gamma \cup \{!A\}$ inconsistent is, dan geldt $\Gamma \cup \{!A\}
+  \Proves \lfalse$. Volgens \olref[ptn]{prop:reflexivity} geldt $\Gamma
+  \Proves !B$ voor elke $!B \in \Gamma$. En omdat volgens de aanname ook
+  $\Gamma \Proves !A$, geldt $\Gamma \Proves !B$ dus voor elke $!B \in
+  \Gamma \cup \{!A\}$. Met \olref[ptn]{prop:transitivity} volgt dan
+  $\Gamma \Proves \lfalse$, met andere woorden: $\Gamma$ is inconsistent.
 \end{proof}
 
 \begin{prop}
 \ollabel{prop:prov-incons}
-$\Gamma \Proves !A$ precies als $\Gamma \cup \{\lnot !A\}$
-inconsistent is.
+$\Gamma \Proves !A$ precies als $\Gamma \cup \{\lnot !A\}$ inconsistent
+is.
 \end{prop}
 
 \begin{proof}
-Neem eerst aan dat $\Gamma \Proves !A$. Volgens
-\olref[ptn]{prop:monotonicity} mogen we de extra aanname toevoegen. Dan
-krijgen we $\Gamma \cup \{\lnot !A\} \Proves !A$. Volgens
-\olref[ptn]{prop:reflexivity} geldt ook $\Gamma \cup \{\lnot !A\}
-\Proves \lnot !A$. Uit \olref[prp]{ax:lnot2} hebben we bovendien
-$\Proves \lnot !A \lif (!A \lif \lfalse)$. Pas
-\olref[ded]{prop:mp} twee keer toe. Dan volgt $\Gamma \cup \{\lnot
-!A\} \Proves \lfalse$.
+Eerst van links naar rechts. Stel dat $\Gamma \Proves !A$. Dan geldt $\Gamma \cup \{\lnot !A\}
+\Proves !A$ volgens \olref[ptn]{prop:monotonicity}, en $\Gamma \cup
+\{\lnot !A\} \Proves \lnot !A$ volgens \olref[ptn]{prop:reflexivity}. Ook
+geldt $\Proves \lnot !A \lif (!A \lif \lfalse)$ volgens
+\olref[prp]{ax:lnot2}. Als we \olref[ded]{prop:mp} twee keer toepassen,
+krijgen we dus $\Gamma \cup \{\lnot !A\} \Proves \lfalse$.
 
-Neem nu de andere kant. Stel dat $\Gamma \cup \{\lnot !A\}$
-inconsistent is. Dan $\Gamma \cup \{\lnot !A\} \Proves \lfalse$.
-Met de deductiestelling zetten we de extra aanname in de implicatie:
-$\Gamma \Proves \lnot !A \lif \lfalse$. Uit
-\olref[prp]{ax:lfalse2} hebben we $\Gamma \Proves (\lnot !A \lif
-\lfalse) \lif \lnot\lnot !A$. Met \olref[ded]{prop:mp} krijgen we dus
-$\Gamma \Proves \lnot\lnot !A$. Verder geldt $\Gamma \Proves
-\lnot\lnot !A \lif !A$ door \olref[prp]{ax:dne}. Pas
-\olref[ded]{prop:mp} nog een keer toe. Dan krijgen we $\Gamma \Proves
-!A$.
+En dan van rechts naar links. Neem aan dat $\Gamma \cup \{\lnot !A\}$ inconsistent is, dat wil
+zeggen: $\Gamma \cup \{\lnot !A\} \Proves \lfalse$. Volgens de
+deductiestelling geldt dan $\Gamma \Proves \lnot !A \lif \lfalse$. En
+$\Gamma \Proves (\lnot !A \lif \lfalse) \lif \lnot\lnot !A$ geldt volgens
+\olref[prp]{ax:lfalse2}, dus $\Gamma \Proves \lnot\lnot !A$ volgens
+\olref[ded]{prop:mp}. Omdat $\Gamma \Proves \lnot\lnot !A \lif !A$
+(\olref[prp]{ax:dne}), geldt dan $\Gamma \Proves !A$, weer volgens
+\olref[ded]{prop:mp}.
 \end{proof}
 
 \begin{prob}
@@ -67,24 +60,23 @@ Bewijs: $\Gamma \Proves \lnot !A$ precies als $\Gamma \cup
 \end{prob}
 
 \begin{prop}\ollabel{prop:explicit-inc}
-  Neem aan dat $\Gamma \Proves !A$ en dat $\lnot !A \in \Gamma$.
-  Dan is $\Gamma$ inconsistent.
+  Als $\Gamma \Proves !A$ en $\lnot !A \in \Gamma$, dan is $\Gamma$
+  inconsistent.
 \end{prop}
 
 \begin{proof}
-  Uit \olref[prp]{ax:lnot2} hebben we $\Gamma \Proves \lnot !A \lif
-  (!A \lif \lfalse)$. Pas \olref[ded]{prop:mp} twee keer toe. Dan
-  krijgen we $\Gamma \Proves \lfalse$.
+  Volgens \olref[prp]{ax:lnot2} geldt $\Gamma \Proves \lnot !A \lif (!A
+  \lif \lfalse)$. Als we \olref[ded]{prop:mp} twee keer toepassen, krijgen
+  we $\Gamma \Proves \lfalse$.
 \end{proof}
 
-
 \begin{prop}\ollabel{prop:provability-exhaustive}
-  Neem aan dat $\Gamma \cup \{!A\}$ en $\Gamma \cup \{\lnot !A\}$
-  allebei inconsistent zijn. Dan is $\Gamma$ inconsistent.
+  Als $\Gamma \cup \{!A\}$ en $\Gamma \cup \{\lnot !A\}$ allebei
+  inconsistent zijn, dan is $\Gamma$ inconsistent.
 \end{prop}
 
 \begin{proof}
-Dit is een oefening.
+Opgave.
 \end{proof}
 
 \tagprob{FOL}
@@ -98,6 +90,5 @@ Dit is een oefening.
   Bewijs \olref[pl][axd][prv]{prop:provability-exhaustive}
 \end{prob}
 \tagendprob
-
 
 \end{document}

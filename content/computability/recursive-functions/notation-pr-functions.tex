@@ -9,42 +9,29 @@
 \olfileid[nl-gewoon]{cmp}{rec}{not}
 \olsection{Notaties voor primitief recursieve functies}
 
-Omdat we de primitief recursieve functies stap voor stap hebben
-gedefinieerd, kunnen we ook systematisch opschrijven hoe elke functie
-is opgebouwd. We geven elke functie daarvoor een ``notatie''. Gebruik
-de symbolen $\Zero$, $\Succ$ en $\Proj{n}{i}$ voor de nulfunctie, de
-opvolgerfunctie en de projecties. Stel nu dat $h$ door samenstelling is
-gemaakt uit een $k$-plaatsige functie~$f$ en $n$-plaatsige functies
-$g_0$, \dots,~$g_{k-1}$. Aan die functies hebben we de
-notaties $F$, $G_0$, \dots,~$G_{k-1}$ gegeven. Met het nieuwe symbool
-$\fn{Comp}_{k,n}$ schrijven we de notatie voor $h$ als
-$\fn{Comp}_{k,n}[F,G_0,\dots,G_{k-1}]$. Zo'n notatie legt dus vast uit
-welke functies de samenstelling is opgebouwd.
+Het voordeel van zo'n precieze inductieve beschrijving is dat we de primitief recursieve functies systematisch kunnen opschrijven. We kunnen elke functie bijvoorbeeld een ``notatie''
+geven. Voor nul, opvolger en de projecties gebruiken we de symbolen $\Zero$, $\Succ$ en $\Proj{n}{i}$. Stel nu dat je $h$ met samenstelling krijgt uit een $k$-plaatsige
+functie~$f$ en $n$-plaatsige functies $g_0$, \dots,~$g_{k-1}$, en dat die al de notaties $F$, $G_0$, \dots,~$G_{k-1}$ hebben. Met een nieuw symbool
+$\fn{Comp}_{k,n}$ kunnen we $h$ dan noteren als $\fn{Comp}_{k,n}[F,G_0,\dots,G_{k-1}]$.
 
-Voor primitieve recursie doen we hetzelfde. Stel dat de
-$(k+1)$-plaatsige functie~$h$ door primitieve recursie is gemaakt uit
-de $k$-plaatsige functie~$f$ en de $(k+2)$-plaatsige functie~$g$. Stel dat
-$F$ de notatie van $f$ is, en $G$ die van~$g$. Dan krijgt~$h$ de notatie $\fn{Rec}_k[F,G]$.
+Bij primitieve recursie gaat het net zo. Krijg je de $(k+1)$-plaatsige functie~$h$ met primitieve recursie uit de $k$-plaatsige functie~$f$ en de $(k+2)$-plaatsige
+functie~$g$, met notaties $F$ en~$G$, dan krijgt~$h$ de notatie $\fn{Rec}_k[F,G]$.
 
-De optelfunctie was door primitieve recursie zo gedefinieerd:
+Je weet nog dat we optellen met primitieve recursie zo hadden gedefinieerd:
 \begin{align*}
   \Add(x_0, 0) & = \Proj{1}{0}(x_0) = x_0\\
   \Add(x_0, y+1) & = \Succ(\Proj{3}{2}(x_0, y, \Add(x_0, y))) = \Add(x_0, y) +1
 \end{align*}
-De rol van~$f$ wordt hier vervuld door $\Proj{1}{0}$. De rol van~$g$
-wordt vervuld door $\Succ(\Proj{3}{2}(x_0, y, z))$. Die laatste functie
-krijgt de notatie $\fn{Comp}_{1,3}[\Succ,\Proj{3}{2}]$: we maken haar
-door de $1$-plaatsige functie~$\Succ$ samen te stellen met de
-$3$-plaatsige functie~$\Proj{3}{2}$. De notatie voor de
-optelfunctie wordt daarmee
+De rol van~$f$ wordt hier gespeeld door $\Proj{1}{0}$, en de rol van~$g$ door $\Succ(\Proj{3}{2}(x_0, y, z))$. Die laatste functie krijg je door de eenplaatsige
+functie~$\Succ$ samen te stellen met de drieplaatsige functie~$\Proj{3}{2}$, dus de notatie ervan is $\fn{Comp}_{1,3}[\Succ,\Proj{3}{2}]$. De optelfunctie kunnen we dan
+noteren als
 \[
 \fn{Rec}_1[\Proj{1}{0},\fn{Comp}_{1,3}[\Succ,\Proj{3}{2}]].
 \]
-Deze notaties zijn soms handig. We kunnen er bijvoorbeeld de primitief
-recursieve functies mee in een lijst zetten.
+Zulke notaties komen soms goed van pas, bijvoorbeeld als we de primitief recursieve functies willen opsommen.
 
 \begin{prob}
-  Geef de volledige primitief-recursieve notatie voor~$\Mult$.
+  Geef de volledige primitief recursieve notatie voor~$\Mult$.
 \end{prob}
 
 \end{document}

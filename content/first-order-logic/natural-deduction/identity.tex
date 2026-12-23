@@ -10,8 +10,8 @@
 
 \olsection{\usetoken{P}{derivation} met het \printtoken{s}{identity}}
 
-Voor !!{derivation}s met het !!{identity} hebben we extra regels nodig om
-formules af te leiden.
+Voor !!{derivation}s met het !!{identity} hebben we extra afleidingsregels
+nodig.
 
 \begin{defish}
 \AxiomC{}
@@ -34,13 +34,12 @@ formules af te leiden.
 \end{tabular}
 \end{defish}
 
-In de regels hierboven zijn $t$, $t_1$ en $t_2$ gesloten termen, dus
-termen zonder vrije variabelen. Met de regel \Intro{\eq} kunnen we elke
-identiteitsuitspraak van de vorm $\eq[t][t]$ meteen en zonder aannamen
-!!{derive}.
+In deze regels zijn $t$, $t_1$ en $t_2$ gesloten termen. Met de regel
+\Intro{\eq} mogen we elke gelijkheid van de vorm $\eq[t][t]$ zomaar opschrijven,
+zonder dat er een aanname voor nodig is.
 
 \begin{ex}
-Als $s$ en $t$ gesloten termen zijn, dan
+Als $s$ en $t$ gesloten termen zijn, dan geldt
 $!A(s), \eq[s][t] \Proves !A(t)$:
 \begin{prooftree}
 \AxiomC{$\eq[s][t]$}
@@ -48,25 +47,25 @@ $!A(s), \eq[s][t] \Proves !A(t)$:
 \RightLabel{$\Elim{\eq}$}
 \BinaryInfC{$!A(t)$}
 \end{prooftree}
-Je kent dit misschien als het beginsel dat je identieke objecten door
-elkaar mag vervangen, oftewel de wet van Leibniz.
+Misschien ken je dit als het beginsel dat je identieke dingen door elkaar
+mag vervangen, oftewel de wet van Leibniz.
 \end{ex}
 
 \begin{prob}
-Bewijs dat $=$ zowel symmetrisch als transitief is. Geef dus
+Bewijs dat $=$ zowel symmetrisch als transitief is, dat wil zeggen: geef
 !!{derivation}s van $\lforall[x][\lforall[y][(\eq[x][y] \lif
     \eq[y][x])]]$ en $\lforall[x][\lforall[y][\lforall[z]((\eq[x][y]
     \land \eq[y][z]) \lif \eq[x][z])]]$
 \end{prob}
 
 \begin{ex}
-We willen de !!{sentence}
+We gaan de !!{sentence}
 \begin{align*}
 & \lforall[x][\lforall[y][((!A(x) \land !A(y)) \lif \eq[x][y])]]
 \intertext{afleiden uit de !!{sentence}}
 & \lexists[x][\lforall[y][(!A(y) \lif \eq[y][x])]]
 \end{align*}
-We bouwen de !!{derivation} van onder naar boven op:
+We werken de !!{derivation} van achter naar voren uit:
 \begin{prooftree}
 \AxiomC{$\lexists[x][\lforall[y][(!A(y) \lif \eq[y][x])]]
 \quad \Discharge{!A(a) \land !A(b)}{1}$}
@@ -78,10 +77,9 @@ We bouwen de !!{derivation} van onder naar boven op:
 \RightLabel{\Intro{\lforall}}
 \UnaryInfC{$\lforall[x][\lforall[y][((!A(x) \land !A(y)) \lif \eq[x][y])]]$}
 \end{prooftree}
-Nu moeten we de hoofdaanname gebruiken. Dit is een existentiële
-!!{formula}: een formule die zegt dat er iets bestaat. Daarom gebruiken
-we \Elim{\lexists} om eerst de tussenconclusie $\eq[a][b]$ af te
-leiden.
+Nu moeten we de belangrijkste aanname gebruiken. Dat is een existentiële
+!!{formula} (een ``er is een''-!!{formula}), dus leiden we met
+\Elim{\lexists} de tussenconclusie $\eq[a][b]$ af.
 \begin{prooftree}
 \AxiomC{$\lexists[x][\lforall[y][(!A(y) \lif \eq[y][x])]]$}
 \AxiomC{$\Discharge{\lforall[y][(!A(y) \lif \eq[y][c]])}{2}$}
@@ -97,10 +95,9 @@ leiden.
 \RightLabel{\Intro{\lforall}}
 \UnaryInfC{$\lforall[x][\lforall[y][((!A(x) \land !A(y)) \lif \eq[x][y])]]$}
 \end{prooftree}
-Voor de deel-!!{derivation} rechtsboven gebruiken we de aannamen om
-$\eq[a][c]$ en $\eq[b][c]$ te laten zien. Daarvoor zijn twee aparte
-!!{derivation}s nodig. De !!{derivation} voor $\eq[a][c]$ ziet er zo
-uit:
+De deel!!{derivation} rechtsboven maken we af door met de aannamen daarvan
+te laten zien dat $\eq[a][c]$ en $\eq[b][c]$. Daar zijn twee aparte
+!!{derivation}s voor nodig. Die voor $\eq[a][c]$ gaat zo:
 \begin{prooftree}
 \AxiomC{$\Discharge{\lforall[y][(!A(y) \lif \eq[y][c]])}{2}$}
 \RightLabel{\Elim{\lforall}}
@@ -111,8 +108,8 @@ uit:
 \RightLabel{\Elim{\lif}}
 \BinaryInfC{$\eq[a][c]$}
 \end{prooftree}
-Uit $\eq[a][c]$ en $\eq[b][c]$ leiden we met \Elim{\eq} de conclusie
-$\eq[a][b]$ af.
+Uit $\eq[a][c]$ en $\eq[b][c]$ leiden we dan met \Elim{\eq} af dat
+$\eq[a][b]$.
 \end{ex}
 
 \begin{prob}
@@ -124,4 +121,5 @@ Geef !!{derivation}s van de volgende !!{formula}s:
   \lforall[y][(!A(y) \lif \eq[y][x])])]$
 \end{enumerate}
 \end{prob}
+
 \end{document}

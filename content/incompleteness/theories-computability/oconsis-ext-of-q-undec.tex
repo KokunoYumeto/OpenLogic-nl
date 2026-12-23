@@ -8,47 +8,32 @@
 
 \olfileid[nl-gewoon]{inc}{tcp}{oqn}
 
-\olsection{Een $\omega$-consistente theorie die $\Th{Q}$ bevat, is niet
-beslisbaar}
+\olsection{$\omega$-consistente uitbreidingen van $\Th{Q}$ zijn onbeslisbaar}
 
 \begin{explain}
-Het vorige bewijs liet zien dat $\Th{Q}$ compleet is onder de c.e.
-verzamelingen. Daarbij gebruikten we dat iedere zin die $\Th{Q}$ bewijst waar
-is over de natuurlijke getallen. De volgende definitie zegt precies welk deel
-van die waarheid het bewijs nodig had. De stelling daarna geldt daardoor voor
-meer theorieën. We hoeven er niet lang bij stil te staan, want straks bewijzen
-we een nog sterkere versie. De reden om deze tussenstap op te nemen is vooral
-historisch. G\"odel gebruikte in zijn oorspronkelijke artikel
-$\omega$-consistentie. Kort daarna werd zijn resultaat versterkt: gewone
-consistentie bleek genoeg in plaats van $\omega$-consistentie.
+In het bewijs dat $\Th{Q}$ een complete !!{computably enumerable}s verzameling is, gebruikten we dat elke zin die in $\Th{Q}$ bewijsbaar is, ``waar'' is voor de
+natuurlijke getallen. De volgende definitie en stelling zeggen precies welk stukje van die ``waarheid'' we nodig hadden, en zo
+krijgen we een sterkere stelling. Maar blijf er niet te lang bij stilstaan, want straks wordt de stelling nóg sterker. Dat we deze versie
+opnemen, is vooral om de geschiedenis: in het oorspronkelijke artikel van G\"odel stond $\omega$-consistentie, maar al snel daarna werd
+zijn resultaat versterkt, en kwam er gewone consistentie voor in de plaats.
 \end{explain}
 
 \begin{defn}
-\ollabel{thm:oconsis-q}
-Een theorie $\Th{T}$ heet $\omega$-consistent als zij de volgende twee dingen
-niet tegelijk kan doen. Neem een willekeurige zin $\lexists[x][!A(x)]$. Stel
-dat $\Th{T}$ voor elk afzonderlijk natuurlijk getal de ontkenning bewijst:
-$\lnot !A(\num 0)$, $\lnot !A(\num 1)$, $\lnot !A(\num 2)$, \dots. Dan
-bewijst $\Th{T}$ niet ook $\lexists[x][!A(x)]$.
+Een theorie $\Th{T}$ is $\omega$-consistent als dit geldt: als $\lexists[x][!A(x)]$ een zin is, en $\Th{T}$ bewijst dat $\lnot
+!A(\num 0)$, dat $\lnot !A(\num 1)$, dat $\lnot !A(\num 2)$, \dots, dan bewijst $\Th{T}$ niet dat $\lexists[x][!A(x)]$.
 \end{defn}
 
 \begin{thm}
-  Neem een $\Th{T}$ die $\omega$-consistent is en $\Th{Q}$ bevat. Dan is
-  $\Th{T}$ niet beslisbaar.
+  \ollabel{thm:oconsis-q}
+  Als $\Th{T}$ een $\omega$-consistente theorie is die $\Th{Q}$ bevat, dan is $\Th{T}$ niet beslisbaar.
 \end{thm}
 
 \begin{proof}
-Omdat $\Th{T}$ de theorie $\Th{Q}$ bevat, kan $\Th{T}$ de berekenbare
-functies en relaties representeren. We passen nu het vorige bewijs aan. Als
-$x \in K$, bewijst $\Th{T}$ net als daar de zin
-$\lexists[s][!A_T(\num x,\num x, s)]$. Neem nu de andere richting. Stel dat
-$\Th{T}$ de zin $\lexists[s][!A_T(\num x, \num x, s)]$ bewijst. Dan moet $x$
-tot $K$ behoren. Stel namelijk dat machine $x$ niet stopt op invoer $x$.
-Omdat $!A_T$ de Kleene-relatie $T$ representeert, bewijst $\Th{T}$ dan voor
-elk afzonderlijk getal de ontkenning: $\lnot !A_T(\num x, \num x, \num 0)$,
-$\lnot !A_T(\num x, \num x, \num 1)$, \dots. De theorie zou dan
-al die ontkenningen bewijzen én de zin dat er zo'n berekeningscode bestaat.
-Dat maakt $\Th{T}$ $\omega$-inconsistent, in strijd met de aanname.
+Als $\Th{T}$ de theorie $\Th{Q}$ bevat, dan representeert $\Th{T}$ de berekenbare functies en relaties. We hoeven het vorige bewijs
+alleen maar aan te passen. Net als daar geldt: als $x \in K$, dan bewijst $\Th{T}$ dat $\lexists[s][!A_T(\num x,\num x, s)]$. En
+omgekeerd: stel dat $\Th{T}$ bewijst dat $\lexists[s][!A_T(\num x, \num x, s)]$. Dan moet $x$ in $K$ zitten. Zo niet, dan stopt
+machine $x$ nooit bij invoer $x$, en omdat $!A_T$ de $T$-relatie van Kleene representeert, bewijst $\Th{T}$ dan dat $\lnot
+!A_T(\num x, \num x, \num 0)$, dat $\lnot !A_T(\num x, \num x, \num 1)$, \dots, en dan is $\Th{T}$ $\omega$-inconsistent.
 \end{proof}
 
 \end{document}

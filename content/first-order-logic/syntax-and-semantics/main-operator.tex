@@ -11,17 +11,15 @@
 \olsection{\printtoken{S}{main operator} van een formule}
 
 \begin{explain}
-Vaak willen we weten welk logisch teken als laatste is gebruikt om
-!!a{formula}~$!A$ op te bouwen. Dat teken heet het \emph{buitenste
-  logische teken} van~$!A$: het staat als het ware om de rest van
-$!A$ heen. Het buitenste logische teken van $\lnot !A$ is bijvoorbeeld
-$\lnot$. Bij $(!A \lor !B)$ is het $\lor$, enzovoort.
+Vaak is het handig om het over het logische teken te hebben dat als laatste is gebruikt om !!a{formula}~$!A$ op te
+bouwen. Dat teken heet het \emph{buitenste logische teken} van~$!A$: het staat als het ware om de rest van $!A$ heen.
+Het buitenste logische teken van $\lnot !A$ is bijvoorbeeld $\lnot$, dat van $(!A \lor !B)$ is $\lor$, enzovoort.
 \end{explain}
 
 
 \begin{defn}[!!^{main operator}]
 \ollabel{def:main-op}
-Zo bepalen we het \emph{!!{main operator}} van !!a{formula}~$!A$:
+Het \emph{!!{main operator}} van !!a{formula}~$!A$ definiëren we zo:
 \begin{enumerate}
 \item \indcase*{!A}{!A}{$\indfrm$ heeft geen !!{main operator}.}
 
@@ -48,49 +46,42 @@ Zo bepalen we het \emph{!!{main operator}} van !!a{formula}~$!A$:
 \end{enumerate}
 \end{defn}
 
-We bedoelen telkens precies de aangegeven \emph{plaats waar het teken
-voorkomt} in de formule. Kijk bijvoorbeeld naar de formule
-$((!D \lif !E) \lif (!E \lif !D))$. Zij heeft de vorm $(!B \lif !C)$,
-met $!B$ gelijk aan $(!D \lif !E)$ en $!C$ gelijk aan $(!E \lif !D)$.
-Daarom is het tweede voorkomen van $\lif$ het !!{main operator}.
+In al die gevallen bedoelen we precies dat ene \emph{voorkomen} van het !!{main operator} dat in de formule is
+aangegeven. Zo heeft de formule $((!D \lif !E) \lif (!E \lif !D))$ de vorm $(!B \lif !C)$, met $(!D \lif !E)$ voor
+$!B$ en $(!E \lif !D)$ voor $!C$, en dus is het tweede voorkomen van $\lif$ het !!{main operator}.
 
 \begin{explain}
-Dit is een \emph{recursieve} definitie: zij koppelt iedere niet-atomaire
-!!{formula} aan de plaats waar haar !!{main operator} voorkomt. De
-regels bouwen !!{formula}s stap voor stap op. Daarom valt iedere
-!!{formula}~$!A$ onder een van de gevallen in \olref{def:main-op}.
-Iedere niet-atomaire !!{formula}~$!A$ heeft dus !!a{main operator}.
-Verder valt iedere !!{formula} onder maar één geval. Ook liggen de
-kleinere !!{formula}s waaruit $!A$ is opgebouwd precies vast. Er is dus
-maar één plaats die het !!{main operator} van~$!A$ kan zijn. Daarmee
-hebben we inderdaad een functie bepaald.
+Hier staat een \emph{recursieve} definitie van een functie: stop er !!a{formula} in die niet atomair is, en er komt het
+voorkomen van !!a{main operator} uit. Komt er dan altijd iets uit, en nooit twee dingen? Ja. Door de inductieve
+definitie van !!{formula}s past elke !!{formula}~$!A$ bij een van de gevallen in \olref{def:main-op}, dus is $!A$ niet
+atomair, dan is er gegarandeerd zo'n teken. En $!A$ past ook maar bij één van die gevallen, waarbij vastligt uit welke
+kleinere !!{formula}s ze is opgebouwd. Dus is er maar één voorkomen dat het kan zijn, en hebben we echt een functie
+gedefinieerd.
 \end{explain}
 
-De naam van !!{formula}s hangt af van het symbool dat hun !!{main
-operator} is. \Olref{tab:main-op} geeft de namen.
-\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
-{ Gedefinieerde operatoren staan officieel niet in !!{formula}s. Het
-zijn alleen afkortingen. Daarom kunnen zij officieel niet het buitenste
-logische teken van een formule zijn. In bewijzen over alle !!{formula}s
-hoeven we ze dus niet als aparte gevallen te behandelen.}
+Naar hun !!{main operator} krijgen !!{formula}s een naam: die staan in
+\olref{tab:main-op}.\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+{ Bedenk wel dat gedefinieerde tekens officieel niet in !!{formula}s voorkomen. Het zijn alleen afkortingen, dus
+officieel kunnen ze niet het buitenste logische teken van een formule zijn. In bewijzen over alle !!{formula}s hoef je
+ze daarom niet apart te behandelen.}
 
 \begin{table}[!h]
 \centering
 \begin{tabular}{c | c | c}
 !!^{main operator} & Soort !!{formula} & Voorbeeld\\
 \hline
-geen & !!{formula} zonder logische deelopbouw &
+geen & atomaire !!{formula} &
 \iftag{prvFalse}{$\lfalse$,}{}
 \iftag{prvTrue}{$\ltrue$,}{}
 $\Atom{R}{t_1, \dots, t_n}$,
 $\eq[t_1][t_2]$\\
-$\lnot$ & ontkenning & $\lnot !A$ \\
-$\land$ & en-verbinding & $(!A \land !B$) \\
-$\lor$ & of-verbinding & $(!A \lor !B$) \\
+$\lnot$ & negatie & $\lnot !A$ \\
+$\land$ & conjunctie & $(!A \land !B$) \\
+$\lor$ & disjunctie & $(!A \lor !B$) \\
 $\lif$ & !!{conditional} & $(!A \lif !B$) \\
 $\liff$ & !!{biconditional} & $(!A \liff !B)$ \\
-$\lforall[][]$ & !!{formula} met ``voor alle''& $\lforall[x][!A]$ \\
-$\lexists[][]$ & !!{formula} met ``er bestaat''& $\lexists[x][!A]$
+$\lforall[][]$ & universele !!{formula}& $\lforall[x][!A]$ \\
+$\lexists[][]$ & existentiële !!{formula}& $\lexists[x][!A]$
 \end{tabular}
 \caption{Buitenste logische teken en namen van !!{formula}s}
 \ollabel{tab:main-op}

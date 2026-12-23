@@ -7,75 +7,40 @@
 \begin{document}
 
 \olfileid[nl-gewoon]{cmp}{thy}{red}
-\olsection{Een probleem tot een ander herleiden}
+\olsection{Herleidbaarheid}
 
 \begin{explain}
-We kennen nu minstens één verzameling, $K_0$, die wel berekenbaar
-opsombaar maar niet berekenbaar is. Er zijn meer van zulke
-verzamelingen. Met reduceerbaarheid kunnen we dat voor een nieuwe
-verzameling aantonen door haar met een al bekend geval te verbinden.
-We hoeven dan niet telkens helemaal opnieuw te beginnen.
+We weten nu dat er minstens één verzameling is, $K_0$, die berekenbaar opsombaar is maar niet berekenbaar. Dat er nog meer zijn, zal je niet verbazen. Met herleiden kunnen we van andere verzamelingen laten zien dat ze deze eigenschappen hebben, zonder dat we steeds weer bij
+nul hoeven te beginnen.
 
-Een ``reductie'' van een verzameling $A$ naar een verzameling~$B$ werkt
-als volgt. Stel dat we kunnen uitmaken of elementen in~$B$ zitten. De
-reductie zet die antwoorden om in antwoorden op de vraag of elementen
-in~$A$ zitten. Hier gebruiken we één bepaalde vorm: de
-``many-one-reductie''. Er bestaan ook andere reducties, met andere
-eigenschappen. Reducties spelen ook een hoofdrol in de
-complexiteitstheorie. Daar vragen we niet alleen of iets berekenbaar
-is, maar ook hoeveel tijd en geheugen de berekening kost. Een
-verzameling heet
-bijvoorbeeld ``NP-volledig'' als zij in NP ligt en elk NP-probleem
-ertoe kan worden herleid. Daarvoor gebruikt men een soortgelijke
-reductie, met één extra eis: de reductie moet in polynomiale tijd te
-berekenen zijn.
+In het algemeen is een ``herleiding'' van een verzameling $A$ tot een verzameling~$B$ een manier om van antwoorden op de vraag of !!{element}s in~$B$ zitten, antwoorden te maken op de vraag of !!{element}s in~$A$ zitten. Wij kijken vooral naar één begrip, ``many-one-herleidbaarheid''
+(``veel op één'', omdat verschillende getallen op hetzelfde getal terecht mogen komen). Maar er zijn nog veel meer begrippen van herleidbaarheid, met verschillende eigenschappen. Ze staan ook centraal in de complexiteitstheorie, waar je ook moet letten op hoe efficiënt het gaat. Zo heet
+een verzameling ``NP-volledig'' als ze in NP zit en elk NP-probleem ertoe kan worden herleid. Dat herleiden lijkt op wat we hieronder beschrijven, alleen moet je de herleiding dan ook nog in polynomiale tijd kunnen uitrekenen.
 
-We hebben al ongemerkt een reductie gebruikt. Definieer de
-verzameling~$K$ door
+Zonder het te zeggen hebben we al eens iets herleid. Definieer de verzameling~$K$ door
 \[
 K = \Setabs{x}{\cfind{x}(x) \fdefined},
 \]
-dus $K = \Setabs{x}{x \in W_x}$. Uit ons bewijs dat het stopprobleem
-onoplosbaar is (\olref[hlt]{thm:halting-problem}) volgt rechtstreeks
-dat $K$ niet berekenbaar is. De verzameling $K_0$ was gedefinieerd als
+dus $K = \Setabs{x}{x \in W_x}$. Ons bewijs dat het stopprobleem onoplosbaar is (\olref[hlt]{thm:halting-problem}) laat het meest rechtstreeks zien dat $K$ niet berekenbaar is. Je weet nog dat $K_0$ de verzameling
 \[
 K_0 = \Setabs{\tuple{e, x}}{\cfind{e}(x) \fdefined },
 \]
-dus $K_0 = \Setabs{\tuple{x,e}}{x \in W_e}$. Een bewijs
-dat~$K$ niet berekenbaar is, geeft nu meteen hetzelfde resultaat
-voor~$K_0$. Stel namelijk dat $K_0$ wel berekenbaar was. Om dan te
-beslissen of een element~$x$ in $K$ zit, hoeven we alleen te vragen of
-het paar $\tuple{x, x}$ in $K_0$ zit. De functie~$f$ stuurt $x$ naar
-$\tuple{x, x}$. Zij is dus een \emph{reductie} van $K$ naar $K_0$.
+is, dus $K_0 = \Setabs{\tuple{x,e}}{x \in W_e}$. Elk bewijs dat~$K$ niet berekenbaar is, kun je makkelijk uitbreiden tot een bewijs dat~$K_0$ niet berekenbaar is. Was $K_0$ wel berekenbaar, dan konden we beslissen of !!a{element}~$x$ in $K$ zit door gewoon te vragen of het paar $\tuple{x, x}$
+in $K_0$ zit. De functie~$f$ die $x$ afbeeldt op $\tuple{x, x}$ is een voorbeeld van een \emph{herleiding} van $K$ tot $K_0$.
 \end{explain}
 
 \begin{defn}
-Neem twee verzamelingen natuurlijke getallen $A$ en $B$. Neem ook een
-berekenbare functie~$f\colon \Nat \to \Nat$. We noemen die functie een
-\emph{many-one-reductie} van $A$ naar~$B$ als zij voor ieder natuurlijk
-getal~$x$ het lidmaatschap bewaart. De precieze voorwaarde staat in de
-volgende formule.
+Laat $A$ en $B$ verzamelingen natuurlijke getallen zijn. Een berekenbare functie~$f\colon \Nat \to \Nat$ is een \emph{many-one-herleiding} van $A$ tot~$B$ precies als voor elk natuurlijk getal~$x$ geldt:
 \[
 x \in A \quad \text{precies als} \quad f(x) \in B.
 \]
-Als zo'n functie $f$ bestaat, zeggen we dat $A$
-\emph{many-one-reduceerbaar} is tot~$B$. Dit schrijven we als
-$A \leq_m B$. Kunnen we $A$ zo tot $B$ herleiden én andersom? Dan zijn
-$A$ en $B$ \emph{many-one-equivalent}. Dit schrijven we als
-$A \equiv_m B$.
+Als er zo'n herleiding $f$ is, dan zeggen we dat $A$ \emph{many-one-herleidbaar} is tot~$B$, en we schrijven $A \leq_m B$. Als $A$ many-one-herleidbaar is tot $B$ en omgekeerd, dan heten $A$ en $B$ \emph{many-one-equivalent}, en we schrijven $A \equiv_m B$.
 \end{defn}
 
-Is de functie $f$ uit de definitie injectief, dan heet $A$
-\emph{1-reduceerbaar} tot~$B$. Injectief betekent hier dat twee
-verschillende invoeren nooit dezelfde uitkomst krijgen. De meeste
-reducties hieronder voldoen aan deze extra eis, maar we gebruiken dat
-niet.
+Als de functie $f$ uit deze definitie toevallig injectief is, dan heet $A$ \emph{één-op-één herleidbaar} tot~$B$. De meeste herleidingen hieronder voldoen aan die sterkere eis, maar daar maken we geen gebruik van.
 
 \begin{digress}
-1-reduceerbaarheid is echt een sterkere eis dan
-many-one-reduceerbaarheid, al is dat niet meteen duidelijk. Er bestaan
-namelijk oneindige verzamelingen $A$ en~$B$ waarvoor $A$ wel
-many-one-reduceerbaar is tot~$B$, maar niet 1-reduceerbaar tot~$B$.
+Het is waar, maar zeker niet vanzelfsprekend, dat één-op-één herleidbaar zijn echt een sterkere eis is dan many-one-herleidbaar zijn. Met andere woorden: er zijn oneindige verzamelingen $A$ en~$B$ waarbij $A$ wel many-one-herleidbaar is tot~$B$, maar niet één-op-één herleidbaar tot~$B$.
 \end{digress}
 
 \end{document}

@@ -11,73 +11,50 @@
 \olsection{Oneindige en \printtoken{p}{enumerable}
   \printtoken{p}{domain}: hoe zeggen we dat?}
 
-Een verzameling~$M$ is (Dedekind-)oneindig precies als er
-!!a{injective}s functie~$f\colon M \to M$ bestaat die niet
-!!{surjective} is. Injectief betekent hier dat verschillende invoeren
-verschillende uitkomsten hebben. Niet surjectief betekent dat de
-functie minstens één element mist. Kort geschreven: $\ran{f} \neq M$.
-In de eerste-ordelogica kunnen we een eenplaatsig !!{function}~$f$
-nemen. De bijbehorende functie $\Assign{f}{M}$ hoort in
-!!a{structure}~$\Struct{M}$ bij dat symbool. We kunnen zeggen dat deze functie !!{injective}
-is en niet alles bereikt, dus dat $\ran{f} \neq \Domain{M}$:
+Een verzameling~$M$ is (Dedekind-)oneindig precies als er !!a{injective}s functie~$f\colon M
+\to M$ is die niet !!{surjective} is, dus met $\ran{f} \neq M$. In de eerste-ordelogica kunnen we een eenplaatsig !!{function}~$f$ nemen, en
+zeggen dat de functie~$\Assign{f}{M}$ die er in !!a{structure}~$\Struct{M}$ bij hoort, !!{injective} is en dat $\ran{f} \neq
+\Domain{M}$:
 \[
 \lforall[x][\lforall[y][(\eq[f(x)][f(y)] \to \eq[x][y])]] \land
 \lexists[y][\lforall[x][\eq/[y][f(x)]]].
 \]
-Als $\Struct{M}$ deze !!{sentence} waar maakt, is
-$\Assign{f}{M}: \Domain{M} \to \Domain{M}$ !!{injective}. Daarom moet
-$\Domain{M}$ oneindig zijn. Omgekeerd, als $\Domain{M}$ oneindig is,
-kunnen we $\Assign{f}{M}$ als zo'n functie kiezen. Dan maakt
-$\Struct{M}$ de !!{sentence} waar. Maar daarvoor moet de taal al het
-aparte, niet-logische symbool~$f$ hebben. Met tweede-ordelogica kunnen
-we rechtstreeks zeggen dat zo'n functie \emph{bestaat}. We hebben het
-vaste symbool~$f$ dan niet nodig. Dit geeft de volgende !!{sentence} in
-zuivere tweede-ordelogica:
+Als $\Struct{M}$ deze !!{sentence} vervult, dan is $\Assign{f}{M}:
+\Domain{M} \to \Domain{M}$ !!{injective}, en dus moet $\Domain{M}$ oneindig zijn. En is $\Domain{M}$ oneindig, zodat er zo'n functie is, dan
+kunnen we die als $\Assign{f}{M}$ nemen, en dan vervult $\Struct{M}$ de !!{sentence}. Maar dan moet onze taal wel het niet-logische teken~$f$
+hebben dat we hiervoor gebruiken. In de tweede-ordelogica kunnen we gewoon zeggen dat zo'n functie \emph{bestaat}. Dan hebben we $f$ niet meer
+nodig, en krijgen we deze !!{sentence} in zuivere tweede-ordelogica:
 \[
 \fn{Inf} \ident \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)]
       \lif \eq[x][y])]] \land \lexists[y][\lforall[x][\eq/[y][u(x)]]])].
 \]
-$\Sat{M}{\fn{Inf}}$ precies als $\Domain{M}$ oneindig is. We kunnen
-daarna $\fn{Fin} \ident \lnot \fn{Inf}$ nemen. Dan geldt
-$\Sat{M}{\fn{Fin}}$ precies als $\Domain{M}$ eindig is. Eén enkele
-!!{sentence} van zuivere eerste-ordelogica kan niet zeggen dat het
-!!{domain} oneindig is. Een oneindige verzameling zinnen kan dat wel.
-Geen enkele verzameling !!{sentence}s van zuivere eerste-ordelogica is
-precies waar in elke !!{structure} met een eindig domein.
+Er geldt $\Sat{M}{\fn{Inf}}$ precies als $\Domain{M}$ oneindig is. Dan kunnen we $\fn{Fin} \ident \lnot \fn{Inf}$ definiëren, en
+geldt $\Sat{M}{\fn{Fin}}$ precies als $\Domain{M}$ eindig is. Eén !!{sentence} van zuivere eerste-ordelogica kan niet zeggen dat het
+!!{domain} oneindig is, al kan een oneindige verzameling !!{sentence}s dat wel. Maar er is geen verzameling !!{sentence}s van zuivere
+eerste-ordelogica die in !!a{structure} vervuld is precies als het domein eindig is.
 
 \begin{prop}
-$\Sat{M}{\fn{Inf}}$ precies als $\Domain{M}$ oneindig is.
+Er geldt $\Sat{M}{\fn{Inf}}$ precies als $\Domain{M}$ oneindig is.
 \end{prop}
 
 \begin{proof}
-$\Sat{M}{\fn{Inf}}$ precies als
+Er geldt $\Sat{M}{\fn{Inf}}$ precies als
   $\Sat{M}{\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]]
-    \land \lexists[y][\lforall[x][\eq/[y][u(x)]]]}[s]$ voor minstens
-  één~$s$. Als dit waar is, is $s(u)$ !!a{injective}s functie. Er is
-  dan een $y \in \Domain{M}$ die niet in het beeld van~$s(u)$ ligt.
-  Andersom: stel dat er !!a{injective}s functie
-  $f\colon \Domain{M} \to \Domain{M}$ is waarvoor
-  $\ran{f} \neq \Domain{M}$. Dan is een bedeling met $s(u) = f$
-  precies de getuige die we nodig hebben.
+    \land \lexists[y][\lforall[x][\eq/[y][u(x)]]]}[s]$ geldt voor een of andere~$s$. Is dat zo, dan is $s(u)$ !!a{injective}s functie, en zit
+  er een $y
+  \in \Domain{M}$ niet in het bereik van~$s(u)$. En omgekeerd: is er !!a{injective}s $f\colon \Domain{M} \to \Domain{M}$ met $\ran{f}
+  \neq \Domain{M}$, dan is $s(u) = f$ zo'n toekenning.
 \end{proof}
 
-Een verzameling $M$ is !!{enumerable} als we haar
-!!{element}s zonder herhaling op een lijst kunnen zetten. Die lijst mag
-eindig zijn:
+Een verzameling $M$ is !!{enumerable} als er een opsomming
 \[
 m_0, m_1, m_2, \dots
 \]
-Zo'n lijst bestaat precies als we kunnen beginnen met !!a{element}
-$z \in M$ en steeds een functie $f\colon M \to M$ kunnen volgen. De
-rij $z$, $f(z)$, $f(f(z))$, \dots, moet dan alle !!{element}s van~$M$
-geven. Uit een bestaande lijst nemen we $z = m_0$. Verder nemen we
-$f(m_k) = m_{k+1}$, of $f(m_k) = m_k$ als $m_k$ het laatste
-!!{element} van de lijst is. Zo krijgen we het nodige
-!!{element} en de nodige functie. Andersom geven zo'n $z$ en $f$ de
-lijst $z$, $f(z)$, $f(f(z))$, \dots. Die somt~$M$ op, dus is $M$
-!!{enumerable}. In de tweede-ordelogica kunnen we het bestaan van
-$z$ en~$f$ uitdrukken. Zo krijgen we een !!{sentence} die in
-!!a{structure} precies waar is als de !!{structure} !!{enumerable} is:
+van haar !!{element}s is (zonder herhalingen, en ze mag eindig zijn). Zo'n opsomming is er precies als er !!a{element} $z \in M$ en een functie
+$f\colon M \to M$ zijn waarvoor $z$, $f(z)$, $f(f(z))$, \dots{} alle !!{element}s van~$M$ zijn. Want is er een opsomming, dan zijn $z = m_0$ en
+$f(m_k) = m_{k+1}$ (of $f(m_k) = m_k$ als $m_k$ het laatste !!{element} van de opsomming is) het !!{element} en de functie die we zoeken. En zijn
+er zo'n $z$ en $f$, dan is $z$, $f(z)$, $f(f(z))$, \dots{} een opsomming van~$M$, en is $M$ !!{enumerable}. In de tweede-ordelogica kunnen we
+uitdrukken dat $z$ en~$f$ bestaan, en zo krijgen we een !!{sentence} die in !!a{structure} waar is precies als de !!{structure} !!{enumerable} is:
 \[
 \fn{Count} \ident
 \lexists[z][\lexists[u][\lforall[X][((X(z) \land
@@ -85,19 +62,37 @@ $z$ en~$f$ uitdrukken. Zo krijgen we een !!{sentence} die in
 \]
 
 \begin{prop}
-$\Sat{M}{\fn{Count}}$ precies als $\Domain{M}$ !!{enumerable} is.
+Er geldt $\Sat{M}{\fn{Count}}$ precies als $\Domain{M}$ !!{enumerable} is.
 \end{prop}
 
-\begin{proof} Neem eerst aan dat $\Domain{M}$ !!{enumerable} is. Laat $m_0$, $m_1$, \dots, een opsomming zijn. We halen alle herhalingen eruit, zodat geen $m_k$ tweemaal voorkomt. We definiëren $f(m_k) = m_{k+1}$. Neem vervolgens $s(z) = m_0$ en $s(u) = f$. We moeten aantonen dat \[ \Sat{M}{\lforall[X][((X(z) \land \lforall[x][(X(x) \lif X(u(x)))]) \lif \lforall[x][X(x)])]}[s] \] Kies een willekeurige $M \subseteq \Domain{M}$. Neem aan dat $\Sat{M}{(X(z) \land \lforall[x][(X(x) \lif X(u(x)))])}[\Subst{s}{M}{X}]$. Dan geldt $\Subst{s}{M}{X}(z) \in M$. En als $x \in M$, dan ligt ook $(\Subst{s}{M}{X}(u))(x) \in M$. De notatie $\varAssign{\Subst{s}{M}{X}}{s}{X}$ zegt dat alleen de waarde van X is veranderd. Daarom geldt $m_0 \in M$. Ook volgt uit $x \in M$ dat $f(x) \in M$. Zo krijgen we achtereenvolgens $m_0 \in M$, $m_1 = f(m_0) \in M$, $m_2 = f(f(m_0)) \in M$, enzovoort. De opsomming bevat elk element van het domein. Daarom is $M = \Domain{M}$ en geldt $\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{M}{X}]$. De keuze $M \subseteq \Domain{M}$ was willekeurig. Daarmee hebben we bewezen: $\Sat{M}{\fn{Count}}$.
+\begin{proof}
+Stel dat $\Domain{M}$ !!{enumerable} is, en laat $m_0$, $m_1$, \dots{} een opsomming zijn. Door herhalingen weg te laten, kunnen we ervoor zorgen dat
+geen enkele $m_k$ twee keer voorkomt. Definieer $f(m_k) = m_{k+1}$, en neem $s(z) = m_0$ en $s(u) = f$. We laten zien dat
+\[ \Sat{M}{\lforall[X][((X(z) \land \lforall[x][(X(x) \lif X(u(x)))]) \lif \lforall[x][X(x)])]}[s] \]
+Neem een willekeurige $M \subseteq \Domain{M}$, en stel dat
+$\Sat{M}{(X(z) \land \lforall[x][(X(x) \lif
+X(u(x)))])}[\Subst{s}{M}{X}]$. Dan geldt $\Subst{s}{M}{X}(z) \in M$, en als $x \in M$, dan ook $(\Subst{s}{M}{X}(u))(x) \in M$. Met andere
+woorden, omdat $\varAssign{\Subst{s}{M}{X}}{s}{X}$: er geldt $m_0 \in M$, en als $x \in M$, dan $f(x) \in M$. Dus $m_0 \in M$,
+$m_1 = f(m_0) \in M$, $m_2 = f(f(m_0)) \in M$, enzovoort. Zo krijgen we $M = \Domain{M}$, en dus
+$\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{M}{X}]$. Omdat $M \subseteq
+\Domain{M}$ willekeurig was, zijn we klaar: er geldt $\Sat{M}{\fn{Count}}$.
 
-Neem nu aan dat $\Sat{M}{\fn{Count}}$. Dat betekent dat \[ \Sat{M}{\lforall[X][((X(z) \land \lforall[x][(X(x) \lif X(u(x)))]) \lif \lforall[x][X(x)])]}[s] \] voor minstens één~$s$. Neem $m = s(z)$ en $f = s(u)$. Kijk naar de verzameling $M = \{m, f(m), f(f(m)), \dots\}$. Deze $M$ is !!{enumerable}: de getoonde rij somt haar op. Uit de aanname volgt \[ \Sat{M}{(X(z) \land \lforall[x][(X(x) \lif X(u(x)))]) \lif \lforall[x][X(x)]}[\Subst{s}{M}{X}] \] Verder geldt $\Sat{M}{X(z)}[\Subst{s}{M}{X}]$, want $M \ni m = \Subst{s}{M}{X}(z)$. Ook geldt $\Sat{M}{\lforall[x][(X(x) \lif X(u(x)))]}[\Subst{s}{M}{X}]$, want als $x \in M$, dan ligt $f(x) \in M$. Het antecedent en de hele als-danuitspraak zijn dus waar. Daarom is ook het gevolg waar: $\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{M}{X}]$. Dit zegt dat $M = \Domain{M}$. Het domein $\Domain{M}$ is dus !!{enumerable}, want $M$ is dat volgens de definitie. \end{proof}
+Neem nu aan dat $\Sat{M}{\fn{Count}}$ geldt, dus dat
+\[ \Sat{M}{\lforall[X][((X(z) \land \lforall[x][(X(x) \lif X(u(x)))]) \lif \lforall[x][X(x)])]}[s] \]
+voor een of andere~$s$. Laat $m = s(z)$ en $f = s(u)$, en kijk naar $M = \{m,
+f(m), f(f(m)), \dots\}$. Zo gedefinieerd is $M$ duidelijk !!{enumerable}. Volgens de aanname geldt dan
+\[ \Sat{M}{(X(z) \land \lforall[x][(X(x) \lif X(u(x)))]) \lif \lforall[x][X(x)]}[\Subst{s}{M}{X}] \]
+Ook geldt $\Sat{M}{X(z)}[\Subst{s}{M}{X}]$, want $M \ni m =
+\Subst{s}{M}{X}(z)$, en $\Sat{M}{\lforall[x][(X(x) \lif
+X(u(x)))]}[\Subst{s}{M}{X}]$, want als $x \in M$, dan ook $f(x) \in
+M$. De als-danzin is dus vervuld, en wat voor de pijl staat ook. Dan moet wat erachter staat dat ook zijn:
+$\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{M}{X}]$. Maar dat betekent dat $M = \Domain{M}$, en dus is $\Domain{M}$ !!{enumerable}, want dat is $M$
+volgens de definitie.
+\end{proof}
 
 \begin{prob}
-De !!{sentence} $\fn{Inf} \land \fn{Count}$ is precies waar in
-!!{denumerable}s domeinen: domeinen die oneindig zijn maar wel op een
-lijst passen. Pas $\fn{Count}$ zo aan dat er een andere !!{sentence}
-ontstaat die rechtstreeks zegt dat het domein !!{denumerable} is.
-Bewijs daarna dat de nieuwe zin dat inderdaad zegt.
+De !!{sentence} $\fn{Inf} \land \fn{Count}$ is waar in alle !!{denumerable}s domeinen, en alleen daarin. Pas de definitie van $\fn{Count}$ zo aan
+dat het een andere !!{sentence} wordt, die rechtstreeks zegt dat het domein !!{denumerable} is, en bewijs dat hij dat doet.
 \end{prob}
 
 \end{document}

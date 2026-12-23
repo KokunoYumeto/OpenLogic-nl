@@ -10,40 +10,38 @@
 \olsection{Hoe een turingmachine stap voor stap rekent}
 
 \begin{explain}
-Bij de evenmachine volgden we eerder na elke stap wat er op de band
-stond, waar de lees-schrijfkop stond en in welke toestand de machine
-was. De band, de kop en het programma helpen ons om ons voor te stellen
-wat de machine doet. Voor een precieze definitie beschrijven we de hele
-berekening als een rij \emph{configuraties}. Zo'n configuratie is een
-momentopname: de symbolen die op dat ogenblik op de band staan, het
-nummer van het vakje onder de lees-schrijfkop en de toestand van de
-machine. Met die momentopnamen kunnen we precies vastleggen wat de
-turingmachine~$M$ voor een gegeven invoer berekent.
+We hebben de evenmachine al configuratie voor configuratie gevolgd. Dat
+denkbeeldige apparaat met zijn band, zijn kop en zijn programma is eigenlijk
+alleen een manier om je voor te stellen wat een turingmachine doet als ze rekent.
+Formeel kunnen we de berekening van een turingmachine bij een bepaalde invoer
+definiëren als een rij \emph{configuraties}. En een configuratie bestaat op haar
+beurt uit een rij symbolen (wat er op dat moment van de berekening op de band
+staat), een getal dat zegt waar de kop staat, en een toestand. Daarmee kunnen we
+definiëren wat de turingmachine~$M$ bij een bepaalde invoer berekent.
 \end{explain}
 
 \begin{defn}[Configuratie]
-Een \emph{configuratie} van de turingmachine $M = \tuple{Q, \Sigma, q_0,
+Een \emph{configuratie} van een turingmachine $M = \tuple{Q, \Sigma, q_0,
 \delta}$ is een drietal $\tuple{C, m, q}$ waarin
 \begin{enumerate}
 \item $C \in \Sigma^*$ een eindige rij symbolen uit $\Sigma$ is,
 \item $m \in \Nat$ een getal $< \len{C}$ is, en
-\item $q \in Q$
+\item $q \in Q$.
 \end{enumerate}
-Daarin vertelt~$C$ wat er op de band staat: we noteren alle vakjes vanaf
-het meest linkse vakje tot en met het laatste vakje dat niet leeg is of
-dat de kop eerder heeft bezocht. Het getal $m$~vertelt welk vakje de
-lees-schrijfkop nu leest. Het meest linkse vakje heeft nummer $0$. De
-waarde $q$ vertelt in welke toestand de machine nu is.
+Het idee is dat de rij~$C$ is wat er op de band staat (de symbolen in alle
+vakjes, vanaf het meest linkse tot en met het laatste dat niet leeg is of waar de
+kop al eens is geweest), dat $m$~het nummer is van het vakje dat de kop nu leest
+(we beginnen te tellen bij $0$, het nummer van het meest linkse vakje), en dat
+$q$ de toestand is waarin de machine nu is.
 \end{defn}
 
 \begin{explain}
-Een turingmachine kan een rij symbolen als invoer krijgen. Vaak stelt
-zo'n rij op een bepaalde manier een getal voor. Vóór de eerste stap
-staat links op de band het eindsymbool. Meteen rechts daarvan staat de
-invoer. De lees-schrijfkop staat boven het eerste vakje van die invoer,
-dus boven het vakje rechts van het linker eindsymbool. De machine
-bevindt zich dan in de aangewezen begintoestand~$q_0$. Deze volledige
-momentopname heet de beginconfiguratie.
+De invoer van een turingmachine is een rij symbolen, en meestal is dat een rij die
+op een of andere manier een getal codeert. De beginconfiguratie is de configuratie
+waarin we de turingmachine op die invoer loslaten. Op de band staat het
+beginteken, met meteen rechts daarvan de invoer, de kop leest het meest linkse
+vakje van de invoer (dus het vakje rechts van het beginteken), en het apparaat is
+in de begintoestand~$q_0$.
 \end{explain}
 
 \begin{defn}[Beginconfiguratie]
@@ -54,57 +52,48 @@ De \emph{beginconfiguratie} van $M$ voor invoer $I \in \Sigma^*$ is
 \end{defn}
 
 \begin{explain}
-Het teken~$\frown$ betekent \emph{achter elkaar zetten}: de invoerrij
-begint direct rechts van het linker eindsymbool. De technische naam
-voor dit achter elkaar zetten is concatenatie.
+Het teken~$\frown$ staat voor \emph{concatenatie}, dus voor achter elkaar zetten:
+de invoer begint meteen naast het beginteken.
 \end{explain}
 
 \begin{defn}
-Wanneer levert een configuratie $\tuple{C, m, q}$ volgens~$M$ \emph{in
-één stap de configuratie $\tuple{C', m', q'}$ op}? Precies wanneer aan
-de volgende voorwaarden is voldaan:
+We zeggen dat een configuratie $\tuple{C, m, q}$ (volgens~$M$) \emph{in één stap
+de configuratie $\tuple{C', m', q'}$ oplevert} precies als
 \begin{enumerate}
-\item op plaats $m$ in $C$ staat het symbool $\sigma$;
+\item het $m$-de symbool van $C$ het symbool $\sigma$ is,
 \item de instructies van $M$ zeggen dat $\delta(q, \sigma) =
   \tuple{q', \sigma', D}$,
-\item op plaats $m$ in $C'$ staat het nieuwe symbool $\sigma'$; en
+\item het $m$-de symbool van $C'$ het symbool $\sigma'$ is, en
 \item
 \begin{enumerate}
-\item als $D = L$, dan is $m' = m - 1$ wanneer $m>0$, en anders $m'=0$; of
-\item als $D = R$, dan is $m' = m + 1$; of
-\item als $D = N$, dan is $m' = m$;
+\item $D = L$, en $m' = m - 1$ als $m>0$, en anders $m'=0$, of
+\item $D = R$, en $m' = m + 1$, of
+\item $D = N$, en $m' = m$,
 \end{enumerate}
-\item als $m' = \len{C}$, komt de kop precies op het eerste nog niet
-  genoteerde vakje. Dan is $\len{C'} = \len{C} + 1$ en staat op plaats
-  $m'$ in $C'$ het lege symbool~$\TMblank$. Anders geldt
-  $\len{C'}=\len{C}$;
-\item voor elke plaats $i$ waarvoor $i < \len{C}$ en $i \neq m$, blijft
-  het symbool hetzelfde: $C'(i) = C(i)$.
+\item als $m' = \len{C}$, dan $\len{C'} = \len{C} + 1$ en is het $m'$-de symbool
+  van $C'$ een~$\TMblank$; en anders $\len{C'}=\len{C}$,
+\item voor alle $i$ met $i < \len{C}$ en $i \neq m$ geldt $C'(i) = C(i)$.
 \end{enumerate}
 \end{defn}
 
 \begin{defn}\ollabel{defn:run-output}
-Een \emph{berekening van $M$ op invoer~$I$} is de hele rij $C_i$ van
-configuraties van $M$ die de machine doorloopt. De eerste daarvan,
-$C_0$, is de beginconfiguratie van $M$ voor invoer~$I$. Daarna levert elke
-configuratie $C_i$ in één stap de volgende configuratie $C_{i+1}$ op.
+Een \emph{berekening van $M$ bij invoer~$I$} is een rij $C_i$ van configuraties
+van $M$, waarin $C_0$ de beginconfiguratie van $M$ voor invoer~$I$ is, en elke
+$C_i$ in één stap $C_{i+1}$ oplevert.
 
-We zeggen dat $M$ \emph{na $k$ stappen stopt bij invoer $I$} wanneer
-$C_k = \tuple{C, m, q}$, op plaats $m$ in~$C$ het symbool~$\sigma$
-staat en voor die combinatie geen instructie bestaat: $\delta(q,
-\sigma)$ is niet gedefinieerd. De \emph{uitvoer} van~$M$ voor invoer~$I$
-is dan de symboolrij~$O$ die na het linker eindsymbool op de band staat,
-zonder lege symbolen aan het einde. Precies gezegd: $O$ eindigt niet
-op~$\TMblank$ en $C = \TMendtape \concat O \concat \TMblank^j$ geldt
-voor een zekere~$j \in \Nat$.
-($\TMblank^j$ is een rij van $j$ symbolen~$\TMblank$.)
+We zeggen dat $M$ \emph{bij invoer $I$ na $k$ stappen stopt} als
+$C_k = \tuple{C, m, q}$, het $m$-de symbool van~$C$ een~$\sigma$ is, en
+$\delta(q, \sigma)$ niet gedefinieerd is. De \emph{uitvoer} van~$M$ bij invoer~$I$ is dan wat er rechts van het beginteken op
+de band staat, zonder de lege vakjes aan het eind. Precies gezegd is dat de rij
+symbolen~$O$ die niet op~$\TMblank$ eindigt, met
+$C = \TMendtape \concat O \concat \TMblank^j$ voor een zekere~$j \in \Nat$. (Met
+$\TMblank^j$ bedoelen we een rij van $j$ keer~$\TMblank$.)
 \end{defn}
 
 \begin{explain}
-Lege symbolen aan het einde tellen dus niet mee als uitvoer. De
-uitvoer~$O$ van~$M$ eindigt op een ander symbool dan~$\TMblank$. Als op
-tijdstip~$k$ de hele band met~$\TMblank$ is gevuld (afgezien van het
-meest linkse~$\TMendtape$), is $O$~de lege symboolrij.
+Volgens deze definitie eindigt de uitvoer~$O$ van~$M$ dus altijd op een ander
+symbool dan~$\TMblank$. En staat op tijdstip~$k$ de hele band vol~$\TMblank$ (op
+de meest linkse~$\TMendtape$ na), dan is $O$~de lege rij.
 \end{explain}
 
 \end{document}

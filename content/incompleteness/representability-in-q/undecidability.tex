@@ -9,20 +9,13 @@
 \olfileid[nl-gewoon]{inc}{req}{und}
 \olsection{Onbeslisbaarheid}
 
-Een theorie $\Th{T}$ noemen we \emph{onbeslisbaar} als er geen
-algoritme bestaat dat de volgende taak altijd goed uitvoert. Voor elke
-zin moet het algoritme na eindig veel stappen stoppen en juist antwoorden
-op de vraag ``bewijst $\Th{T}$ de zin~$!A$?'' Het moet dit kunnen voor
-iedere zin~$!A$ in de taal van~$\Th{T}$. Voor $\Th{Q}$ zou zo'n
-algoritme een rekenkundige zin~$!A$ als invoer krijgen. Het zou dan
-moeten beslissen of $\Th{Q} \Proves !A$ geldt. We kunnen die vraag
-precies formuleren met de relatie~$\Prov[\Th{Q}](y)$. Ze geldt
-voor~$y$ precies wanneer $y$ het G\"odelgetal is van een zin waarvoor
-in~$\Th{Q}$ een bewijs bestaat. Is deze relatie recursief, en is er dus
-zo'n algoritme? Nee.
+Een theorie $\Th{T}$ heet \emph{onbeslisbaar} als er geen vast stappenplan is dat bij elke zin~$!A$ in de taal van~$\Th{T}$ na eindig veel stappen, en
+altijd, het goede antwoord geeft op de vraag ``bewijst $\Th{T}$ dat~$!A$?''. Dus $\Th{Q}$ zou beslisbaar zijn precies als er een
+stappenplan was dat bij elke zin~$!A$ in de taal van de rekenkunde beslist of $\Th{Q} \Proves !A$. We kunnen dat preciezer vragen. De relatie~$\Prov[\Th{Q}](y)$
+geldt voor~$y$ precies als $y$ het G\"odelgetal is van een zin die bewijsbaar is in~$\Th{Q}$. Is die relatie recursief? Het antwoord is: nee.
 
 \begin{thm}
-$\Th{Q}$ is onbeslisbaar. Anders gezegd: de relatie
+$\Th{Q}$ is onbeslisbaar, dus de relatie
 \[
 \Prov[\Th{Q}](y) \defiff \fn{Sent}(y) \land
 \lexists[x][\Prf[\Th{Q}](x, y)]
@@ -31,35 +24,15 @@ is niet recursief.
 \end{thm}
 
 \begin{proof}
-Neem even aan dat deze relatie wel recursief is. Dan kunnen we daarmee
-het stopprobleem oplossen. We krijgen twee getallen, $e$ en $n$. Voor
-deze getallen geldt $\cfind{e}(n) \fdefined$ precies wanneer er een~$s$
-bestaat waarvoor $T(e, n, s)$ geldt. Hier is $T$ het Kleene-T-predicaat
-uit \olref[cmp][rec][nft]{thm:kleene-nf}. Dat predicaat controleert of
-de derde invoer een volledige berekening voor de eerste twee invoeren
-codeert. De relatie $T$ is primitief recursief. Daarom kan een formule
-haar in~$\Th{Q}$ representeren; noem
-die formule $!B_T$. Voor deze representatie geldt:
-$\Th{Q} \Proves !B_T(\num{e}, \num{n}, \num{s})$ precies als $T(e, n, s)$ waar is. Uit $\Th{Q}
-\Proves !B_T(\num{e}, \num{n}, \num{s})$ volgt ook $ \Th{Q} \Proves
-\lexists[y][!B_T(\num{e}, \num{n}, y)]$.
-Stel nu dat zo'n $s$ niet bestaat. Dan bewijst de theorie voor
-iedere concrete waarde de ontkenning: $\Th{Q} \Proves \lnot
-!B_T(\num{e}, \num{n}, \num{s})$ voor iedere~$s$. De theorie
-$\Th{Q}$ is $\omega$-consistent. Dat betekent hier het volgende. Als
-$\Th{Q} \Proves \lnot !A(\num{n})$ voor elke~$n \in \Nat$, dan kan
-de theorie niet tegelijk bewijzen dat zo'n waarde bestaat:
-$\Th{Q} \Proves/ \lexists[y][!A(y)]$. Waarom mogen we dit voor
-$\Th{Q}$ gebruiken? Omdat haar axioma's waar zijn in het
-standaardmodel~$\Struct{N}$. Er volgt dus $\Th{Q}
-\Proves/ \lexists[y][!B_T(\num{e}, \num{n}, y)]$.
-We hebben nu beide gevallen. De uitspraak
-$\Th{Q} \Proves \lexists[y][!B_T(\num{e}, \num{n}, y)]$ geldt precies
-wanneer er een $s$ bestaat waarvoor $T(e, n, s)$ geldt. Dat is precies
-wanneer $\cfind{e}(n) \fdefined$. Uit $e$ en~$n$ kunnen we het
-Gödelgetal $\Gn{\lexists[y][!B_T(\num{e},
-    \num{n}, y)]}$ berekenen. Noem de primitief recursieve functie die
-dit getal oplevert $g(e, n)$. Definieer nu
+We laten zien dat je het stopprobleem zou kunnen oplossen als $\Prov[\Th{Q}]$ recursief was. Neem $e$ en $n$. We weten dat $\cfind{e}(n) \fdefined$ precies als er
+een~$s$ is waarvoor $T(e, n, s)$, waarbij $T$ het predicaat van Kleene is uit \olref[cmp][rec][nft]{thm:kleene-nf}. Omdat $T$ primitief recursief is, wordt
+$T$ in~$\Th{Q}$ gerepresenteerd door een formule $!B_T$, dus $\Th{Q} \Proves !B_T(\num{e}, \num{n}, \num{s})$ precies als $T(e, n, s)$. Is er
+zo'n~$s$, dan bewijst $\Th{Q}$ dus $!B_T(\num{e}, \num{n}, \num{s})$, en daarmee ook $\lexists[y][!B_T(\num{e}, \num{n}, y)]$. Is er niet zo'n $s$, dan
+geldt $\Th{Q} \Proves \lnot !B_T(\num{e}, \num{n}, \num{s})$ voor elke~$s$. Nu is $\Th{Q}$ $\omega$-consistent: als $\Th{Q} \Proves \lnot !A(\num{n})$
+voor elke~$n \in \Nat$, dan geldt $\Th{Q} \Proves/ \lexists[y][!A(y)]$. Dat weten we omdat de axioma's van $\Th{Q}$ waar zijn in het
+standaardmodel~$\Struct{N}$. In dit geval geldt dus $\Th{Q} \Proves/ \lexists[y][!B_T(\num{e}, \num{n}, y)]$. Met andere woorden: $\Th{Q} \Proves
+\lexists[y][!B_T(\num{e}, \num{n}, y)]$ precies als er een $s$ is waarvoor $T(e, n, s)$, dus precies als $\cfind{e}(n) \fdefined$. Uit $e$ en~$n$ kunnen we
+$\Gn{\lexists[y][!B_T(\num{e}, \num{n}, y)]}$ berekenen. Laat $g(e, n)$ de primitief recursieve functie zijn die dat doet, en laat
 \[
 h(e, n) =
 \begin{cases}
@@ -67,24 +40,17 @@ h(e, n) =
 0 & \text{anders}.
 \end{cases}
 \]
-Deze werkwijze zou $h$ recursief maken als $\Prov[\Th{Q}]$ recursief
-was. We zouden eerst het Gödelgetal berekenen en daarna testen of de
-theorie de gecodeerde zin bewijst. Maar volgens
-\olref[cmp][rec][hlt]{thm:halting-problem} is~$h$ niet recursief. Onze
-aanname was dus fout: $\Prov[\Th{Q}]$ is niet recursief.
+Dan zou $h$ recursief zijn als $\Prov[\Th{Q}]$ recursief was. Maar~$h$ is niet recursief, volgens \olref[cmp][rec][hlt]{thm:halting-problem}, dus kan
+$\Prov[\Th{Q}]$ het ook niet zijn.
 \end{proof}
 
 \begin{cor}
-Logica van de eerste orde is onbeslisbaar.
+De eerste-ordelogica is onbeslisbaar.
 \end{cor}
 
 \begin{proof}
-Stel dat logica van de eerste orde wel beslisbaar was. Dan konden we ook
-beslissen wat in~$\Th{Q}$ bewijsbaar is. Er geldt namelijk
-$\Th{Q} \Proves !A$ precies wanneer $\Proves !T \lif !A$, waarbij
-$!T$ de conjunctie van de axioma's van~$\Th{Q}$ is. Een algoritme voor
-de logica van de eerste orde zou daarmee ook bewijsbaarheid in deze
-theorie beslissen. De vorige stelling laat zien dat dit niet kan.
+Als de eerste-ordelogica beslisbaar was, dan zou bewijsbaarheid in~$\Th{Q}$ dat ook zijn, want $\Th{Q} \Proves !A$ precies als $\Proves !T \lif !A$, waarbij
+$!T$ de conjunctie van de axioma's van~$\Th{Q}$ is.
 \end{proof}
 
 \end{document}

@@ -10,47 +10,40 @@
 \olsection{Wat een turingmachine precies is}
 
 \begin{explain}
-De precieze definitie van een turingmachine ziet er misschien abstract
-uit. Toch doet ze iets eenvoudigs: ze stopt alle gegevens over de
-werking van de machine samen in één wiskundige structuur. Die
-structuur legt vier dingen vast: (1) in welke toestanden de machine kan
-zijn, (2) welke symbolen op de band mogen staan, (3) in welke toestand
-de machine begint en (4) welke instructies de machine kan uitvoeren.
+De formele definitie van een turingmachine ziet er abstract uit, maar is
+eigenlijk eenvoudig. Ze stopt gewoon alles wat je moet weten over de werking van
+een turingmachine in één wiskundige structuur: (1) in welke toestanden de machine
+kan zijn, (2) welke symbolen er op de band mogen staan, (3) in welke toestand de
+machine begint, en (4) wat haar instructies zijn.
 \end{explain}
 
 \begin{defn}[Turingmachine]
-Een \emph{turingmachine} $M$ bestaat formeel uit het tupel
-$\langle Q, \Sigma, q_0, \delta\rangle$. De vier onderdelen zijn:
+Een \emph{turingmachine} $M$ is een rijtje $\langle Q, \Sigma, q_0,
+\delta\rangle$ dat bestaat uit
 \begin{enumerate}
-\item de eindige verzameling~$Q$ van mogelijke \emph{toestanden},
-\item een eindig \emph{alfabet} $\Sigma$ van toegestane symbolen, met
-  daarin $\TMendtape$ en $\TMblank$,
-\item de \emph{begintoestand}~$q_0 \in Q$,
-\item de eindige verzameling \emph{instructies}~$\delta\colon Q \times \Sigma
+\item een eindige verzameling \emph{toestanden}~$Q$,
+\item een eindig \emph{alfabet} $\Sigma$, waar $\TMendtape$ en $\TMblank$ in
+  zitten,
+\item een \emph{begintoestand}~$q_0 \in Q$,
+\item een eindige verzameling \emph{instructies}~$\delta\colon Q \times \Sigma
   \pto Q \times \Sigma \times \{\TMleft, \TMright, \TMstay\}$.
 \end{enumerate}
-De functie~$\delta$ is partieel: ze hoeft niet voor elk paar van een
-toestand en een symbool een uitkomst te hebben. Ze heet ook de
-\emph{transitiefunctie} van~$M$.
+De partiële functie~$\delta$ heet ook de \emph{transitiefunctie} van~$M$.
 \end{defn}
 
 \begin{explain}
-Onze band loopt maar aan één kant zonder einde door. Het bijzondere
-symbool~$\TMendtape$ markeert daarom het linkeruiteinde van de band.
-Een programma kan aan dit teken herkennen dat de kop bijna links van
-de band af zou lopen. Je zou als vaste regel kunnen eisen dat de
-machine dit teken nooit overschrijft. Die regel zou zeggen dat
-$\delta(q,\TMendtape) = \tuple{q', \TMendtape, x}$ geldt als
-$\delta(q,\TMendtape)$ gedefinieerd is: de machine moet dan
-hetzelfde eindsymbool terugschrijven. Sommige leerboeken
-leggen die regel op; wij niet. Bij het bouwen van een turingmachine
-kun je er zelf voor zorgen dat ze~$\TMendtape$ nooit overschrijft.
-Soms is het juist handig om dat wel toe te laten.
+We nemen aan dat de band maar aan één kant oneindig doorloopt. Daarom is het
+handig om een bijzonder symbool te hebben, $\TMendtape$, dat het linkeruiteinde
+van de band markeert. Een programma kan daaraan makkelijker zien dat het ``gevaar
+loopt'' van de band af te lopen. We zouden kunnen aannemen dat dit symbool nooit
+wordt overschreven, dus dat $\delta(q,\TMendtape) = \tuple{q', \TMendtape, x}$
+als $\delta(q,\TMendtape)$ gedefinieerd is. Sommige leerboeken doen dat, wij niet.
+Je kunt er bij het bouwen van je turingmachine gewoon op letten dat ze~$\TMendtape$
+nooit overschrijft. En soms is het juist wel zo handig dat het mag.
 \end{explain}
 
 \begin{ex}
-\emph{Machine voor een even aantal streepjes:} We kunnen deze machine
-nu precies beschrijven. Ze is het viertal
+\emph{De evenmachine:} Formeel is de evenmachine het viertal
 $\tuple{Q, \Sigma, q_0, \delta}$ met
 \begin{align*}
 Q & = \{ q_0, q_1 \} \\

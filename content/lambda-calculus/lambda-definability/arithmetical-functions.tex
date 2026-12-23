@@ -21,10 +21,10 @@ Een term die de opvolgerfunctie !!{lambda define}s, is
   \fn{Succ} & \ident \lambd[a][\lambd[fx][f ({a} f x)]].
   \intertext{Volgens onze afspraken is dat een afkorting van}
   \fn{Succ} & \ident \lambd[a][\lambd[f][\lambd[x][(f (({a} f) x))]]].
-  \intertext{$\fn{Succ}$ is een functie. Ze krijgt een getal~$a$ als invoer, en geeft een andere
-    functie terug, namelijk $\lambd[fx][f ({a}
-      f x)]$. Die functie is zelf geen Church-getal. Maar als de invoer
-    $a$ een Church-getal is, dan reduceert ze tot een Church-getal. Kijk maar:}
+  \intertext{$\fn{Succ}$ is een functie die een getal~$a$ als invoer krijgt, en een andere
+    functie teruggeeft, namelijk $\lambd[fx][f ({a}
+      f x)]$. Die is zelf geen Church-getal, maar ze reduceert er wel toe als de
+    invoer $a$ een Church-getal is. Kijk maar:}
    (\lambd[a][\lambd[fx][f ({a} f x)]])\,\num{n} & \redone
    \lambd[fx][f ({\num{n}} f x)].
    \intertext{De term $\num{n}fx$ die daarin staat, is een redex, want
@@ -66,7 +66,7 @@ Optellen wordt !!{lambda defined} door de term
 \intertext{of ook door}
   \fn{Add}' & \ident \lambd[{a}{b}][{a}\, \fn{Succ} \, {b}].
 \intertext{De eerste manier van optellen werkt zo. $\fn{Add}$ krijgt
-  eerst twee getallen ${a}$ en ${b}$. De uitkomst is een functie die
+  eerst twee getallen ${a}$ en ${b}$, en wat eruit komt, is een functie die
   $f$ en $x$ krijgt en $af(bfx)$ teruggeeft. Als $a$ en $b$ de Church-getallen
   $\num{n}$ en $\num{m}$ zijn, reduceert dit tot $f^{n+m}(x)$,
   en dat is hetzelfde als $f^{n}(f^{m}(x))$. Of, stap voor stap:}
@@ -98,8 +98,8 @@ tot~$\num{n+m}$.
 \begin{proof}
   Om te zien hoe dit werkt, passen we $\fn{Mult}$ toe op de Church-getallen
   $\num{n}$ en $\num{m}$. $\fn{Mult} \, \num{n} \, \num{m}$ reduceert tot
-  $\lambd[fx][\num{n}(\num{m}\, f)x]$. De term $\num{m} f$ definieert een
-  functie die $f$ $m$ keer op haar invoer toepast. Dus past
+  $\lambd[fx][\num{n}(\num{m}\, f)x]$. De term $\num{m} f$ is een
+  functie die $f$ $m$ keer toepast op de invoer. Dus past
   $\num{n} (\num{m} f) x$ de functie ``pas $f$ $m$ keer toe''
   zelf weer $n$ keer toe op~$x$. Anders gezegd: we passen $f$ in totaal $n\cdot
   m$ keer op $x$ toe. En de normaalvorm die je dan krijgt, is precies het Church-getal
@@ -124,7 +124,7 @@ Vermenigvuldigen en machtsverheffen worden !!{lambda defined} door de termen
 \end{prop}
 
 \begin{proof}
-  Oefening.
+  Opgave.
 \end{proof}
 
 \begin{prob}
@@ -143,6 +143,6 @@ dit zonder $\eta$-reductie niet als de exponent~$0$ is.
 \end{editorial}
 
 De voorganger van een getal en het verschil van twee getallen zijn met Church-getallen
-lastiger te definiëren dan je misschien denkt. Daarvoor hebben we paren nodig.
+lastiger te definiëren dan je misschien denkt: daarvoor hebben we paren nodig.
 
 \end{document}

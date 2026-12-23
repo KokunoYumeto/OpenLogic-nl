@@ -8,125 +8,80 @@
 
 \olfileid[nl-gewoon]{fol}{mat}{set}
 
-\olsection{Een theorie over verzamelingen (verzamelingenleer)}
+\olsection{De theorie van verzamelingen}
 
-Bijna alle wiskunde kun je opbouwen binnen een theorie over
-verzamelingen. Daarvoor zijn een paar dingen nodig. Om te beginnen
-kiezen we axioma's voor de relatie~$\in$. Er bestaan verschillende
-stelsels van zulke axioma's. Soms geven die stelsels zelfs
-tegenstrijdige eigenschappen aan~$\in$. Eén stelsel wordt veruit het
-meest gebruikt en bestudeerd: $\Log{ZFC}$, de
-Zermelo--Fraenkel-verzamelingenleer met het keuzeaxioma. De axioma's van
-dit stelsel zijn genoeg om bijna alles te bewijzen wat wiskundigen
-verwachten te kunnen bewijzen. Maar eerst moeten we laten zien dat de
-taal überhaupt kan \emph{zeggen} wat wiskundigen willen zeggen. De
-taal heeft bijvoorbeeld geen !!{constant}s of !!{function}s. Daardoor
-lijkt het eerst alsof we niet over één bepaalde verzameling kunnen
-praten, zoals $\emptyset$ of $\Nat$. Ook bewerkingen op verzamelingen,
-zoals $X \cup Y$ en $\Pow{X}$, lijken lastig uit te drukken. En dan
-hebben we het nog niet eens over andere constructies, zoals relaties en
-functies.
+Bijna alle wiskunde kun je opbouwen binnen de theorie van verzamelingen. Daar zijn wel een paar dingen voor nodig. Om te beginnen heb je
+axioma's voor de relatie~$\in$ nodig. Er zijn verschillende axiomasystemen bedacht, soms met botsende eigenschappen van~$\in$. Eén
+daarvan springt eruit: $\Log{ZFC}$, de Zermelo--Fraenkel-verzamelingenleer met het keuzeaxioma. Die wordt veruit het meest gebruikt en
+bestudeerd, omdat haar axioma's genoeg blijken om bijna alles te bewijzen wat wiskundigen verwachten te kunnen bewijzen. Maar voordat je
+dat kunt laten zien, moet eerst duidelijk worden hoe we alles wat wiskundigen willen zeggen, überhaupt kunnen \emph{zeggen}. De taal
+heeft om te beginnen geen !!{constant}s en geen !!{function}s. Op het eerste gezicht is het dus niet duidelijk hoe we het over bepaalde
+verzamelingen kunnen hebben (zoals $\emptyset$ of $\Nat$), of over bewerkingen op verzamelingen (zoals $X \cup Y$ en $\Pow{X}$), laat
+staan over constructies waar iets anders dan verzamelingen in zit, zoals relaties en functies.
 
-Naast ``is een element van'' gebruiken we ook de relatie ``is een
-deelverzameling van''. Die tweede relatie is bijna even belangrijk. We
-hoeven haar niet als nieuw basisteken aan de taal toe te voegen, want
-we kunnen haar met ``is een element van'' \emph{definiëren}. Daarvoor
-zoeken we in de taal van de verzamelingenleer !!a{formula}~$!A(x, y)$.
-Een paar verzamelingen~$\tuple{X, Y}$ moet precies dan aan die formule
-voldoen als $X \subseteq Y$. Wat betekent dat? $X$ is een
-deelverzameling van $Y$ als ieder !!{element} van~$X$ ook
-!!a{element} van~$Y$ is. Daarom definiëren we $\subseteq$ met de
-formule
+``Is een element van'' is bovendien niet de enige relatie die ons interesseert: ``is een deelverzameling van'' lijkt bijna even
+belangrijk. Maar ``is een deelverzameling van'' kunnen we \emph{definiëren} met ``is een element van''. Daarvoor zoeken we in de taal van
+de verzamelingenleer !!a{formula}~$!A(x, y)$ die door een paar verzamelingen~$\tuple{X, Y}$ wordt vervuld precies als $X \subseteq Y$.
+Maar $X$ is een deelverzameling van $Y$ precies als alle !!{element}s van~$X$ ook !!{element}s van~$Y$ zijn. We kunnen $\subseteq$ dus
+definiëren met de formule
 \[
 \lforall[z][(z \in x \lif z \in y)]
 \]
-Vanaf nu kunnen we $\subseteq$ in iedere formule vervangen door deze
-langere formule. We vervangen dan $x$ en $y$ op de juiste manier en
-geven de gebonden variabele~$z$ zo nodig een andere naam. Een voorbeeld
-is de extensionaliteit van verzamelingen. Die zegt hier: als de
-verzamelingen~$x$ en $y$ elk een deelverzameling van de andere zijn,
-dan zijn $x$ en $y$ dezelfde verzameling. We kunnen dit uitdrukken door
-$\lforall[x][\lforall[y][((x \subseteq y \land y
-    \subseteq x) \lif x = y)]]$. Vervangen we $\subseteq$ door de
-definitie hierboven, dan krijgen we
+Willen we de relatie~$\subseteq$ nu in een formule gebruiken, dan kunnen we in plaats daarvan steeds deze formule nemen (met de juiste
+dingen voor $x$ en $y$ ingevuld, en zo nodig met een andere naam voor de gebonden variabele~$z$). Extensionaliteit van verzamelingen
+betekent bijvoorbeeld: als twee verzamelingen~$x$ en $y$ in elkaar bevat zijn, dan moeten $x$ en $y$ dezelfde verzameling zijn. Dat kun je
+uitdrukken met $\lforall[x][\lforall[y][((x \subseteq y \land y \subseteq x) \lif x = y)]]$, of, als we $\subseteq$ vervangen door de
+definitie hierboven, met
 \[
-\lforall[x][\lforall[y][((\lforall[z][(z \in x \lif z \in y)] \land
-    \lforall[z][(z \in y \lif z \in x)]) \lif x = y)]].
+  \lforall[x][\lforall[y][((\lforall[z][(z \in x \lif z \in y)] \land
+        \lforall[z][(z \in y \lif z \in x)]) \lif x = y)]].
 \]
-Dit is inderdaad een van de axioma's van $\Log{ZFC}$. Het heet het
-``extensionaliteitsaxioma''.
+Dit is ook echt een van de axioma's van $\Log{ZFC}$, het ``extensionaliteitsaxioma''.
 
-De taal heeft geen !!{constant} dat $\emptyset$ aanwijst. Toch kunnen
-we zeggen dat ``$x$ leeg is'': we schrijven $\lnot \lexists[y][y \in
-x]$, dus dat er geen enkel element in die verzameling zit. De bewering ``$\emptyset$
-bestaat'' wordt daarmee de !!{sentence}~$\lexists[x][\lnot
-\lexists[y][y \in x]]$. Ook dit is een axioma van~$\Log{ZFC}$.
-(Uit het extensionaliteitsaxioma volgt bovendien dat er maar één lege
-verzameling is.) Als we in deze taal over $\emptyset$ willen praten,
-schrijven we dus steeds iets als ``er is een verzameling die leeg is en
-\dots'' Als voorbeeld kunnen we zeggen dat $\emptyset$ een
-deelverzameling van iedere verzameling is. Dan schrijven we
+Er is geen !!{constant} voor $\emptyset$, maar ``$x$ is leeg'' kunnen we uitdrukken met $\lnot \lexists[y][y \in x]$. En
+``$\emptyset$ bestaat'' wordt dan de !!{sentence}~$\lexists[x][\lnot \lexists[y][y \in x]]$. Dat is ook een axioma van~$\Log{ZFC}$.
+(Uit het extensionaliteitsaxioma volgt dat er maar één lege verzameling is.) Willen we het in de taal van de verzamelingenleer over
+$\emptyset$ hebben, dan schrijven we dat steeds als ``er is een verzameling die leeg is en \dots''. Dat $\emptyset$ een deelverzameling
+van elke verzameling is, kunnen we bijvoorbeeld zo uitdrukken:
 \[
 \lexists[x][(\lnot\lexists[y][y \in x] \land \lforall[z][x \subseteq
     z])]
 \]
-Daarbij moeten we $x \subseteq z$ natuurlijk weer vervangen door de
-definitie daarvan.
+En hierin moet je $x \subseteq z$ natuurlijk weer door de definitie ervan vervangen.
 
-Voor bewerkingen op verzamelingen, zoals $X \cup Y$ en $\Pow{X}$,
-gebruiken we dezelfde aanpak. De taal van de verzamelingenleer heeft
-geen functiesymbolen. We beschrijven daarom niet een bewerkingsteken,
-maar de functionele relaties $X \cup Y = Z$ en $\Pow{X} = Y$. Dat kan
-met
+Voor bewerkingen op verzamelingen, zoals $X \cup Y$ en $\Pow{X}$, hebben we net zo'n truc nodig. In de taal van de verzamelingenleer
+zitten geen functiesymbolen, maar de functionele relaties $X \cup Y = Z$ en $\Pow{X} = Y$ kunnen we wel uitdrukken, met
 \begin{align*}
 & \lforall[u][((u \in x \lor u \in y) \liff u \in z)]\\
 & \lforall[u][(u \subseteq x \liff u \in y )]
 \end{align*}
-De eerste formule zegt dat de !!{element}s van $X \cup Y$ precies de
-verzamelingen zijn die in~$X$ of in~$Y$ zitten. De tweede zegt dat de
-!!{element}s van $\Pow{X}$ precies de deelverzamelingen van~$X$ zijn.
-Maar hierdoor mogen we $x \cup y$ of $\Pow{x}$ nog niet gebruiken alsof
-het termen zijn. We mogen alleen de volledige !!{formula}s gebruiken
-die de relaties $X \cup Y = Z$ en $\Pow{X} = Y$ definiëren. Ook weten
-we nog niet of er altijd een verzameling bestaat die aan zo'n formule
-voldoet. We weten dus nog niet of iedere vereniging en iedere
-machtsverzameling bestaat. De !!{sentence}
-$\lforall[x][\lexists[y][\Pow{x} = y]]$ legt dat bestaan voor
-machtsverzamelingen vast. Dit is een ander axioma van~$\Log{ZFC}$ (het
-machtsverzamelingsaxioma).
+want de !!{element}s van $X \cup Y$ zijn precies de verzamelingen die !!{element} van~$X$ of !!{element} van~$Y$ zijn, en de
+!!{element}s van $\Pow{X}$ zijn precies de deelverzamelingen van~$X$. Maar daarmee mogen we $x \cup y$ of $\Pow{x}$ nog niet gebruiken
+alsof het termen zijn: we kunnen alleen de hele !!{formula}s gebruiken die de relaties $X \cup Y = Z$ en $\Pow{X} = Y$ definiëren. We
+weten eigenlijk niet eens of die relaties wel ooit vervuld zijn, dus of verenigingen en machtsverzamelingen altijd bestaan. De
+!!{sentence} $\lforall[x][\lexists[y][\Pow{x} = y]]$ is bijvoorbeeld ook weer een axioma van~$\Log{ZFC}$ (het machtsverzamelingsaxioma).
 
-Hoe praten we dan over geordende paren en functies? We moeten laten
-zien hoe we die als bijzondere soorten verzamelingen kunnen opbouwen.
-Een mogelijkheid is om het geordende paar $\tuple{x, y}$ te definiëren
-als de verzameling $\{\{x\}, \{x, y\}\}$. Ook nu kunnen we geen
-!!{function} invoeren die deze verzameling aanwijst. We kunnen alleen
-de relatie $\tuple{x, y} = z$ definiëren. Die relatie zegt hier precies
-dat $\{\{x\}, \{x, y\}\} = z$:
+En hoe zit het met geordende paren en functies? Hier moeten we uitleggen hoe je geordende paren en functies als een bijzonder soort
+verzamelingen kunt zien. Je kunt het geordende paar $\tuple{x, y}$ bijvoorbeeld definiëren als de verzameling $\{\{x\}, \{x, y\}\}$. Maar
+net als daarnet kunnen we geen !!{function} invoeren dat een naam voor deze verzameling is. We kunnen alleen de relatie
+$\tuple{x, y} = z$ definiëren, dus $\{\{x\}, \{x, y\}\} = z$:
 \[
 \lforall[u][(u \in z \liff (\lforall[v][(v \in u \liff v = x)] \lor
   \lforall[v][(v \in u \liff (v = x \lor v = y))]))]
 \]
-Dit zegt het volgende. De !!{element}s~$u$ van~$z$ zijn precies de
-verzamelingen die alleen $x$ als !!{element} hebben, of alleen $x$
-en~$y$ als !!{element}s. Het zijn dus precies de verzamelingen die
-gelijk zijn aan $\{x\}$ of aan $\{x, y\}$. Met deze beschrijving kunnen
-we verdergaan. We kunnen bijvoorbeeld zeggen dat $X \times Y = Z$:
+Dit zegt dat de !!{element}s~$u$ van~$z$ precies de verzamelingen zijn die óf alleen $x$ als !!{element} hebben, óf alleen $x$ en~$y$ als
+!!{element}s (met andere woorden: de verzamelingen die gelijk zijn aan $\{x\}$ of aan $\{x, y\}$). Hebben we dit eenmaal, dan kunnen we nog
+meer zeggen, bijvoorbeeld dat $X \times Y = Z$:
 \[
 \lforall[z][(z \in Z \liff \lexists[x][\lexists[y][(x \in
         X \land y \in Y \land \tuple{x, y} = z)]])]
 \]
 
-We kunnen een functie $f \colon X \to Y$ nu coderen als de relatie
-$f(x) = y$. De functie wordt dan de verzameling
-paren~$\Setabs{\tuple{x,y}}{f(x) = y}$. Een verzameling~$f$ is een
-functie van $X$ naar $Y$ als aan drie voorwaarden is voldaan. Ten eerste
-is zij een relatie $\subseteq X \times Y$. Ten tweede krijgt iedere
-invoer $x \in X$ minstens één uitkomst $y \in Y$ waarvoor
-$\tuple{x, y} \in f$; de relatie is dan totaal. Ten derde krijgt
-een invoer nooit twee verschillende uitkomsten: als $\tuple{x, y},
-\tuple{x, y'} \in f$, dan geldt $y = y'$. De relatie is dan
-functioneel, want de waarde van een functie moet uniek zijn. We
-kunnen ``$f$ is een functie van $X$ naar $Y$'' dus schrijven als:
+Een functie $f \colon X \to Y$ kun je zien als de relatie $f(x) = y$, dus als de verzameling paren~$\Setabs{\tuple{x,y}}{f(x) = y}$. We
+kunnen dan zeggen dat een verzameling~$f$ een functie van $X$ naar $Y$ is als (a) $f$ een relatie $\subseteq X \times Y$ is, (b) $f$ totaal
+is, dus als er bij elke $x \in X$ een $y \in Y$ is waarvoor $\tuple{x, y} \in f$, en (c) $f$ functioneel is, dus als $y = y'$ zodra
+$\tuple{x, y}, \tuple{x, y'} \in f$ (want een functie mag maar één waarde hebben). ``$f$ is een functie van $X$ naar $Y$'' kun je dus zo
+schrijven:
 \begin{align*}
  \lforall[u][(u \in f \lif {}] & \lexists[x][\lexists[y][(x \in X \land y \in
       Y \land \tuple{x, y} = u)]]) \land {}\\
@@ -135,64 +90,48 @@ kunnen ``$f$ is een functie van $X$ naar $Y$'' dus schrijven als:
 & (\lforall[y][\lforall[y'][((\mathrm{maps}(f, x, y) \land
     \mathrm{maps}(f, x, y')) \lif y = y')]])))
 \end{align*}
-Hier is $\mathrm{maps}(f, x, y)$ een afkorting voor
-$\lexists[v][(v \in f \land \tuple{x, y} = v)]$. Deze !!{formula}
-zegt dat ``$f(x) = y$''.
+waarbij $\mathrm{maps}(f, x, y)$ een afkorting is voor $\lexists[v][(v \in f \land \tuple{x, y} = v)]$ (deze !!{formula} drukt
+``$f(x) = y$'' uit).
 
-We kunnen nu ook uitdrukken dat $f\colon X \to Y$ !!{injective} is.
-Een mogelijke formule is:
+Het is nu ook niet moeilijk meer om bijvoorbeeld uit te drukken dat $f\colon X \to Y$ !!{injective} is:
 \begin{multline*}
  f \colon X \to Y \land \lforall[x][\lforall[x'][((x \in X \land x' \in
      X \land {}]] \\
  \lexists[y][(\mathrm{maps}(f, x, y) \land \mathrm{maps}(f,
         x', y))]) \lif x = x')
 \end{multline*}
-Een functie~$f\colon X \to Y$ is !!{injective} als twee invoeren alleen
-dezelfde uitkomst kunnen hebben wanneer ze gelijk zijn. Dus: als $f$
-de elementen $x, x' \in X$ allebei naar één~$y$ stuurt, dan geldt $x =
-x'$. Kort de formule hierboven af als $\mathrm{inj}(f, X, Y)$. Dan
-kunnen we in de taal van de verzamelingenleer al de stelling van Cantor
-opschrijven: er bestaat geen !!{injective}s functie van $\Pow{X}$ naar
-$X$:
+Een functie~$f\colon X \to Y$ is !!{injective} precies als $x = x'$ zodra $f$ de elementen $x, x' \in X$ allebei naar dezelfde~$y$ stuurt.
+Korten we deze formule af als $\mathrm{inj}(f, X, Y)$, dan kunnen we in de taal van de verzamelingenleer al iets opschrijven wat lang niet
+vanzelf spreekt: de stelling van Cantor. Die zegt dat er geen !!{injective}s functie van $\Pow{X}$ naar $X$ is:
 \[
 \lforall[X][\lforall[Y][(\Pow{X} = Y \lif
     \lnot\lexists[f][\mathrm{inj}(f, Y, X)])]]
 \]
 
-Misschien lijkt er nog een axioma nodig dat bij iedere eigenschap een
-verzameling laat bestaan. Neem een formule $!A(x)$ van de
-verzamelingenleer waarin de variabele~$x$ vrij voorkomt. Dan kunnen we
-de volgende !!{sentence} bekijken:
+Misschien denk je dat de verzamelingenleer nog een axioma nodig heeft, dat garandeert dat er bij elke eigenschap waarmee je iets kunt
+definiëren, een verzameling bestaat. Is $!A(x)$ een formule van de verzamelingenleer waarin de variabele~$x$ vrij is, dan kunnen we kijken
+naar de !!{sentence}
 \[
 \lexists[y][\lforall[x][(x \in y \liff !A(x))]].
 \]
-Deze !!{sentence} zegt dat er een verzameling~$y$ bestaat. De
-!!{element}s daarvan zijn precies de $x$ die aan~$!A(x)$ voldoen. Dit
-vaste patroon heet het ``comprehensieprincipe''. Het ziet er nuttig uit,
-maar leidt helaas tot een tegenspraak. Neem $!A(x) \ident \lnot x \in
-x$. Het comprehensieprincipe zegt dan
+Deze !!{sentence} zegt dat er een verzameling~$y$ is met als !!{element}s precies de~$x$ die $!A(x)$ vervullen, en geen andere. Dit schema
+heet het ``comprehensieprincipe''. Het ziet er heel nuttig uit, maar helaas is het inconsistent. Neem je
+$!A(x) \ident \lnot x \in x$, dan zegt het comprehensieprincipe
 \[
-\lexists[y][\lforall[x][(x \in y \liff x \notin x)]].
+\lexists[y][\lforall[x][(x \in y \liff x \notin x)]],
 \]
-Het eist dus een verzameling van alle verzamelingen die geen
-!!{element}s van zichzelf zijn. Zo'n verzameling kan niet bestaan. Dit
-is de paradox van Russell. $\Log{ZFC}$ gebruikt daarom een
-beperkte---en consistente---versie van het principe: het
-separatieprincipe. Dat principe begint met een verzameling die al
-bestaat en neemt daaruit alleen de elementen die aan de gekozen
-eigenschap voldoen:
+dus dat er een verzameling is van alle verzamelingen die geen !!{element} van zichzelf zijn. Zo'n verzameling kan niet bestaan: dat is de
+paradox van Russell. In $\Log{ZFC}$ zit dan ook een beperkte (en consistente) versie van dit principe, het separatieprincipe:
 \[
 \lforall[z][\lexists[y][\lforall[x][(x \in y \liff (x \in z \land
       !A(x)))]]].
 \]
 
 \begin{prob}
-Laat met !!a{derivation} zien dat het comprehensieprincipe inconsistent
-is. Leid daarvoor af dat
+Laat zien dat het comprehensieprincipe inconsistent is. Geef daarvoor een !!{derivation} die laat zien dat
 \[
 \lexists[y][\lforall[x][(x \in y \liff x \notin x)]] \Proves \lfalse.
 \]
-Het kan helpen om eerst $(A \lif \lnot A) \land (\lnot A \lif A)
-\Proves \lfalse$ af te leiden.
+Het kan helpen om eerst te laten zien dat $(A \lif \lnot A) \land (\lnot A \lif A) \Proves \lfalse$.
 \end{prob}
 \end{document}

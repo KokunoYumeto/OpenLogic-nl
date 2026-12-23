@@ -9,55 +9,52 @@
 \olfileid[nl-gewoon]{lam}{int}{ovr}
 \olsection{Overzicht}
 
-Alonzo Church ontwierp de lambda-calculus in het begin van de jaren dertig als grondslag voor constructieve logica, en \emph{niet} als model van de berekenbare functies. Maar al snel bleek dat de calculus dezelfde klasse functies geeft als andere definities
-van berekenbaarheid. Voorbeelden zijn functies die een turingmachine
-kan berekenen en partieel recursieve functies. Die laatste mogen bij
-sommige invoer zonder uitkomst blijven. Dat dit eerst een kleine verrassing was, maakt deze beschrijving van berekenbaarheid alleen maar interessanter.
+Alonzo Church ontwierp de lambda-calculus in het begin van de jaren dertig als grondslag voor
+constructieve logica, en \emph{niet} als model van de berekenbare functies. Maar al snel bleek dat de
+lambda-calculus op hetzelfde neerkomt als andere definities van berekenbaarheid, zoals de
+turingberekenbare functies en de partieel recursieve functies. Dat dit eerst een kleine verrassing was,
+maakt deze beschrijving van berekenbaarheid alleen maar interessanter.
 
-Met lambdanotatie schrijf je meteen wat een functie doet. Je hoeft de
-functie niet eerst een aparte naam te geven. Je kunt zeggen: “laat $f$
-de functie zijn waarvoor $f(x) = x + 3$”. In plaats daarvan kun je
-rechtstreeks zeggen: “laat $f$ de functie $\lambd[x][(x + 3)]$ zijn”.
-$\lambd[x][(x+3)]$ is dus gewoon een \emph{naam} voor de functie die drie bij
-de invoer optelt. De letter $x$ houdt hier alleen een plaats open.
-Je kunt de hele uitdrukking net zo goed schrijven als
-$\lambd[y][(y + 3)]$; dat geeft dezelfde functie. Ook andere vaste
-waarden kunnen in de uitdrukking blijven staan. Stel dat $g(x, y)$ een
-functie met twee invoeren is en dat $k$ een natuurlijk getal is. Dan
-is $\lambd[x][g(x,k)]$ de functie die bij iedere invoer~$x$ de uitkomst~$g(x, k)$ geeft.
+Met lambdanotatie kun je een functie meteen aanduiden met de uitdrukking waarmee ze gedefinieerd is, zonder er
+eerst een naam voor te verzinnen. In plaats van ``laat $f$ de functie zijn met $f(x) = x + 3$'' kun je
+zeggen: ``laat $f$ de functie $\lambd[x][(x + 3)]$ zijn''. $\lambd[x][(x+3)]$ is dus gewoon een
+\emph{naam} voor de functie die drie bij de invoer optelt. De variabele $x$ houdt hier alleen een plaats
+open: je kunt dezelfde functie net zo goed schrijven als $\lambd[y][(y + 3)]$. Het werkt ook als er nog
+andere parameters in de buurt zijn. Stel bijvoorbeeld dat $g(x, y)$ een functie van twee variabelen is,
+en $k$ een natuurlijk getal. Dan is $\lambd[x][g(x,k)]$ de functie die elke~$x$ naar~$g(x, k)$ stuurt.
 
-Vanuit een uitdrukking een functie maken heet
-\emph{lambda-abstractie}. De keerzijde daarvan heet \emph{applicatie}: heb je een functie $f$ (zeg op de natuurlijke getallen), dan kun je die \emph{toepassen} op een waarde, bijvoorbeeld op 2. In de gewone notatie schrijven we voor de uitkomst natuurlijk~$f(2)$.
+Zo van een uitdrukking een functie maken heet \emph{lambda-abstractie}. De keerzijde daarvan heet
+\emph{applicatie}: heb je een functie $f$ (zeg op de natuurlijke getallen), dan kun je die
+\emph{toepassen} op een waarde, bijvoorbeeld op 2. In de gewone notatie schrijven we voor de uitkomst
+natuurlijk~$f(2)$.
 
-Wat gebeurt er als je lambda-abstractie en applicatie combineert? Dan kun je de uitdrukking die je krijgt vereenvoudigen: je ``stopt'' de invoer op de plaats van de letter die de invoerplek aangeeft. Zo wordt
+Wat gebeurt er als je lambda-abstractie en applicatie combineert? Dan kun je de uitdrukking die je krijgt
+vereenvoudigen, door de invoer in de uitdrukking te ``stoppen'' op de plaats van de variabele achter de
+lambda. Zo kun je
 \[
 (\lambd[x][(x + 3)])(2)
 \]
-vereenvoudigd tot~$2 + 3$.
+vereenvoudigen tot~$2 + 3$.
 
-Tot nu toe gebruikten we alleen een nieuwe schrijfwijze voor bekende
-ideeën. Maar de lambda-calculus breekt radicaler met de kijk van de verzamelingenleer. Hier gelden drie afspraken:
+Tot nu toe hebben we alleen nieuwe notatie ingevoerd voor bekende dingen. Maar de lambda-calculus gaat verder, en kijkt heel
+anders naar functies dan de verzamelingenleer. Hier geldt:
 \begin{enumerate}
 \item Alles staat voor een functie.
-\item Je kunt functies maken met lambda-abstractie.
+\item Je kunt functies definiëren met lambda-abstractie.
 \item Je mag alles op al het andere toepassen.
 \end{enumerate}
-Is $F$ bijvoorbeeld een term in de lambda-calculus, dan geldt $F(F)$ altijd
-als een betekenisvolle uitdrukking. Dit ruime systeem heet de
-\emph{ongetypeerde} lambda-calculus, oftewel de lambda-calculus zonder typen.
-Zonder typen mag je elke uitdrukking op elke andere toepassen.
+Is $F$ bijvoorbeeld een term in de lambda-calculus, dan gaan we er altijd van uit dat $F(F)$ iets
+betekent. Dit vrije systeem heet de \emph{ongetypeerde} lambda-calculus, waarbij ``ongetypeerd'' betekent:
+``er zijn geen beperkingen aan wat je waarop mag toepassen''.
 
 \begin{digress}
-Er is ook een lambda-calculus met typen: de \emph{getypeerde} lambda-calculus.
-De versie met typen is een belangrijke variant van de versie zonder
-typen. Beide versies lijken in veel opzichten op elkaar. De versie met typen is
-echter veel gemakkelijker te verbinden met de klassieke
-verzamelingenleer. Sommige eigenschappen verschillen bovendien sterk.
+Er is ook een \emph{getypeerde} lambda-calculus, een belangrijke variant van de ongetypeerde. In veel
+opzichten lijkt die op de ongetypeerde lambda-calculus, maar ze is veel makkelijker te rijmen met de
+klassieke verzamelingenleer, en heeft een paar heel andere eigenschappen.
 
-Onderzoek naar de lambda-calculus speelt een centrale rol in de
-theoretische informatica en bij het ontwerpen van programmeertalen.
-LISP is een vroeg voorbeeld van een taal waarop deze ideeën invloed
-hadden. John McCarthy ontwierp LISP in de jaren vijftig.
+Onderzoek naar de lambda-calculus blijkt een centrale plaats te hebben in de theoretische informatica, en
+bij het ontwerpen van programmeertalen. LISP, dat John McCarthy in de jaren vijftig ontwierp, is een vroeg
+voorbeeld van een taal waarop deze ideeën invloed hadden.
 \end{digress}
 
 \end{document}

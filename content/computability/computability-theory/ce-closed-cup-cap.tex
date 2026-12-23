@@ -8,90 +8,59 @@
 
 \olfileid[nl-gewoon]{cmp}{thy}{clo}
 
-\olsection[Vereniging en doorsnede van berekenbaar opsombare verzamelingen]{Vereniging en doorsnede blijven
-  berekenbaar opsombaar}
+\olsection[Vereniging en doorsnede van berekenbaar opsombare verzamelingen]{Berekenbaar opsombare verzamelingen zijn gesloten onder vereniging en doorsnede}
 
-De volgende stelling zegt dat twee manieren om zulke verzamelingen te
-combineren opnieuw een berekenbaar opsombare verzameling opleveren.
+De volgende stelling zegt onder welke bewerkingen de berekenbaar opsombare verzamelingen gesloten zijn.
 
 \begin{thm}
-Neem twee berekenbaar opsombare verzamelingen $A$ en $B$. Dan zijn ook
-hun doorsnede $A \cap B$ en hun vereniging $A \cup B$ berekenbaar
-opsombaar.
+Stel dat $A$ en $B$ berekenbaar opsombaar zijn. Dan zijn $A \cap B$ en $A \cup B$ het ook.
 \end{thm}
 
 \begin{proof}
-Volgens \olref[eqc]{thm:ce-equiv} kunnen we een berekenbaar opsombare
-verzameling op verschillende, maar gelijkwaardige manieren
-herkennen. Hieronder gebruiken we meer dan één daarvan. Zo zien we
-meteen hoe die beschrijvingen werken.
+Dankzij \olref[eqc]{thm:ce-equiv} kunnen we de berekenbaar opsombare verzamelingen op verschillende manieren beschrijven. Om dat te laten zien, geven we een paar verschillende bewijzen.
 
-Eerste bewijs. Stel dat $A$ wordt opgesomd door een berekenbare
-functie~$f$, en dat $B$ wordt opgesomd door een berekenbare
-functie~$g$. Definieer
+Voor het eerste bewijs nemen we aan dat $A$ wordt opgesomd door een berekenbare functie~$f$, en $B$ door een berekenbare functie~$g$. Laat
 \begin{align*}
 h(x) & = \umin{y}{(f(y) = x \lor g(y) = x)} \text{ en}\\
 j(x) & = \umin{y}{(f((y)_0) = x \land g((y)_1) = x)}.
 \end{align*}
-De vereniging $A \cup B$ is precies het domein van $h$. De doorsnede
-$A \cap B$ is precies het domein van~$j$.
+Dan is $A \cup B$ het domein van $h$, en $A \cap B$ het domein van~$j$.
 
 \begin{explain}
-Dat betekent het volgende voor een berekening. We krijgen procedures
-die $A$ en $B$ opsommen. Om te semibeslissen of een element $x$ in
-$A \cup B$ zit, zoeken we in beide opsommingen naar $x$; het is genoeg
-dat het in één ervan verschijnt. Om te semibeslissen of $x$ in
-$A \cap B$ zit, zoeken we tegelijk in beide opsommingen naar $x$ en
-wachten we totdat het in allebei is verschenen.
+Wat gebeurt hier, als je aan het rekenen zelf denkt? $A$ en $B$ hebben allebei een opsomming, en daarin kun je zoeken. Of een element $x$ in $A \cup B$ zit, kunnen we half beslissen door te wachten tot $x$ in een van de twee opduikt. En of een
+element $x$ in $A \cap B$ zit, kunnen we half beslissen door in beide opsommingen tegelijk naar $x$ te zoeken.
 \end{explain}
 
-Tweede bewijs. Laat $A$ opnieuw door~$f$ opsommen en $B$ door~$g$.
-Definieer
+Voor het tweede bewijs nemen we weer aan dat $A$ wordt opgesomd door~$f$, en $B$ door~$g$. Laat
 \[
 k(x) = \begin{cases}
 f(x/2) & \text{als $x$ even is} \\
 g((x-1)/2) & \text{als $x$ oneven is.}
 \end{cases}
 \]
-De functie $k$ somt $A \cup B$ op. De functie $k$ wisselt namelijk
-tussen de opsommingen van $f$ en~$g$. Het opsommen van $A \cap B$ is lastiger.
-Is $A \cap B$ leeg, dan is zij meteen berekenbaar opsombaar. Kies
-anders een element $c$ van $A \cap B$ en definieer $l$ zo:
+Dan somt $k$ de verzameling $A \cup B$ op. Het idee is dat $k$ gewoon om de beurt iets uit de opsomming van $f$ en iets uit die van~$g$ neemt. $A \cap B$ opsommen is lastiger. Is $A \cap B$ leeg, dan is ze vanzelf berekenbaar opsombaar. Zo niet, neem dan een
+willekeurig element $c$ van $A \cap B$, en definieer $l$ door
 \[
 l(x) = \begin{cases}
 f((x)_0) & \text{als $f((x)_0) = g((x)_1)$} \\
 c & \text{anders.}
 \end{cases}
 \]
-De functie $l$ doorloopt paren van uitkomsten uit de opsommingen van
-$f$ en~$g$. Zijn de twee uitkomsten gelijk, dan geeft zij die
-gezamenlijke waarde. Zijn ze niet gelijk, dan geeft zij opnieuw het al
-gekozen element~$c$. Zo verschijnt iedere gevonden overeenkomst en
-vult de vaste herhaling de andere plaatsen in de opsomming op.
+Wat doet $l$ dus? Ze loopt de paren elementen uit de opsommingen van $f$ en $g$ langs, en geeft elke overeenkomst die ze vindt. En is het niet raak, dan rekt ze gewoon tijd door $c$ te geven.
 
-Laat voor het laatste bewijs $A$ het \emph{domein} zijn van de
-partiële functie $m(x)$, en $B$ het domein van de partiële functie
-$n(x)$. Dan is $A \cap B$ het domein van de partiële functie $m(x) +
-n(x)$.
+Voor het laatste bewijs nemen we aan dat $A$ het \emph{domein} is van de partiële functie $m(x)$, en $B$ het domein van de partiële functie $n(x)$. Dan is $A \cap B$ het domein van de partiële functie $m(x) + n(x)$.
 
 \begin{explain}
-Waarom werkt dit? De verzameling $A$ bestaat uit de invoeren waarop
-$m$ stopt. De verzameling $B$ bestaat uit de invoeren waarop $n$
-stopt. De som van de twee functies krijgt alleen een uitkomst als
-beide berekeningen stoppen. Haar domein is dus precies $A \cap B$.
+Dat past ook bij hoe je het uitrekent: als $A$ de verzameling waarden is waarbij $m$ stopt, en $B$ de verzameling waarden waarbij $n$ stopt, dan is $A \cap B$ de verzameling waarden waarbij ze allebei stoppen.
 \end{explain}
 
-Bij $A \cup B$ is deze laatste aanpak iets moeilijker. Nu moet één
-procedure $m$ en $n$ tegelijk nabootsen en stoppen zodra een van beide
-stopt. Laat $d$ de programmacode van $m$ zijn en $e$ die van $n$;
-anders gezegd: $m = \cfind{d}$ en $n = \cfind{e}$. Dan is $A \cup B$
-het domein van de functie
+$A \cup B$ schrijven als een verzameling waarden waarbij iets stopt, is moeilijker, want dan moet je $m$ en $n$ tegelijk nabootsen. Laat $d$ een index van $m$ zijn, en $e$ een index van $n$, met andere woorden, $m = \cfind{d}$ en $n = \cfind{e}$. Dan is $A \cup B$ het
+domein van de functie
 \[
 p(x) = \umin{y}{(T(d,x,y) \lor T(e,x,y))}.
 \]
 \begin{explain}
-Bij invoer $x$ zoekt $p$ naar een code van een stoppende berekening
-van $m$ of van~$n$. Zodra er zo'n code is, stopt de zoekfunctie.
+Bij invoer $x$ zoekt $p$ dus naar een berekening van $m$ die stopt of een berekening van $n$ die stopt, en zodra er een gevonden is, stopt $p$ zelf ook.
 \end{explain}
 \end{proof}
 

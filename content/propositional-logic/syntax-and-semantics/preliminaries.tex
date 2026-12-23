@@ -12,37 +12,36 @@
 
 \begin{thm}[\emph{Inductieprincipe voor !!{formula}s}]
   \ollabel{thm:induction}  
-  Neem aan dat een eigenschap~$P$ voor alle atomaire !!{formula}s
-  geldt. Neem ook aan dat aan de volgende voorwaarden is voldaan:
+  Stel dat een eigenschap~$P$ voor alle atomaire !!{formula}s geldt, en dat
+  bovendien dit klopt:
   \begin{enumerate}
-    \tagitem{prvNot}{zij geldt voor $\lnot !A$ zodra zij voor~$!A$
+    \tagitem{prvNot}{$P$ geldt voor $\lnot !A$ zodra $P$ voor~$!A$
       geldt;}{}
-    \tagitem{prvAnd}{zij geldt voor $(!A \land !B)$ zodra zij voor
+    \tagitem{prvAnd}{$P$ geldt voor $(!A \land !B)$ zodra $P$ voor
       $!A$ en~$!B$ geldt;}{}
-    \tagitem{prvOr}{zij geldt voor $(!A \lor !B)$ zodra zij voor
+    \tagitem{prvOr}{$P$ geldt voor $(!A \lor !B)$ zodra $P$ voor
       $!A$ en~$!B$ geldt;}{}
-    \tagitem{prvIf}{zij geldt voor $(!A \lif !B)$ zodra zij voor
+    \tagitem{prvIf}{$P$ geldt voor $(!A \lif !B)$ zodra $P$ voor
       $!A$ en~$!B$ geldt;}{}
-    \tagitem{prvIff}{zij geldt voor $(!A \liff !B)$ zodra zij voor
+    \tagitem{prvIff}{$P$ geldt voor $(!A \liff !B)$ zodra $P$ voor
       $!A$ en~$!B$ geldt.}{}
   \end{enumerate}
   Dan geldt $P$ voor alle !!{formula}s.
 \end{thm}
 
 \begin{proof}
-  Noem $S$ de verzameling van alle !!{formula}s met eigenschap~$P$.
-  Het is duidelijk dat $S \subseteq \Frm[L_0]$. De verzameling~$S$ voldoet
-  aan alle voorwaarden van \olref[fml]{defn:formulas}: alle atomaire
-  !!{formula}s zitten erin en toepassing van de !!{operator}s levert
-  opnieuw een element ervan op. De kleinste klasse met die eigenschappen
-  is $\Frm[L_0]$. Daarom geldt $\Frm[L_0] \subseteq S$. Dus
-  $\Frm[L_0] = S$ en heeft elke
-  formule eigenschap~$P$.
+  Noem $S$ de verzameling van alle !!{formula}s met eigenschap~$P$. Dan is
+  $S \subseteq \Frm[L_0]$, dat is duidelijk. De verzameling~$S$ voldoet aan
+  alle voorwaarden van \olref[fml]{defn:formulas}: alle atomaire
+  !!{formula}s zitten erin, en pas je een !!{operator} toe op !!{formula}s
+  uit~$S$, dan blijf je in~$S$. En $\Frm[L_0]$ is de kleinste verzameling
+  waarvoor dat geldt, dus $\Frm[L_0] \subseteq S$. Dus is $\Frm[L_0] = S$, en
+  heeft elke formule eigenschap~$P$.
 \end{proof}
 
 \begin{prop}\ollabel{prop:balanced}
-   Elke !!{formula} in~$\Frm[L_0]$ is \emph{in balans}: zij heeft
-   evenveel linkerhaakjes als rechterhaakjes.
+   Elke !!{formula} in~$\Frm[L_0]$ is \emph{in balans}: er staan evenveel
+   linkerhaakjes in als rechterhaakjes.
 \end{prop}
 
 \begin{prob}
@@ -50,7 +49,7 @@ Bewijs \olref[pl][syn][pre]{prop:balanced}
 \end{prob}
 
 \begin{prop} \ollabel{prop:noinit}
-Geen echt beginstuk van !!a{formula} is zelf !!a{formula}.
+Geen enkel echt beginstuk van !!a{formula} is zelf !!a{formula}.
 \end{prop}
 
 \begin{prob}
@@ -58,8 +57,8 @@ Geen echt beginstuk van !!a{formula} is zelf !!a{formula}.
 \end{prob}
 
 \begin{prop}[Unieke leesbaarheid]
-Elke !!{formula}~$!A$ in $ \Frm[L_0]$ kun je op precies één manier
-ontleden als een van de volgende vormen:
+Elke !!{formula}~$!A$ in $ \Frm[L_0]$ is op precies één manier te ontleden
+als een van de volgende vormen:
 \begin{enumerate}
 \tagitem{prvFalse}{$\lfalse$.}{}
 
@@ -77,36 +76,33 @@ ontleden als een van de volgende vormen:
 
 \tagitem{prvIff}{$(!B \liff !C)$ voor !!{formula}s $!B$ en~$!C$.}{}
 \end{enumerate}
-Deze ontleding is dus \emph{uniek}.
+En die ontleding is \emph{uniek}.
 \end{prop}
 
 \begin{proof}
-We gebruiken inductie naar $!A$. Neem als voorbeeld het geval waarin
-$!A$ op twee verschillende manieren wordt gelezen: als $(!B \lif !C)$
-en als $(!B' \lif !C')$. Dan moeten $!B$ en $!B'$ dezelfde tekenreeks
-zijn. Anders zou een van beide een echt beginstuk van de andere zijn.
-Als de twee lezingen van $!A$ toch verschillen, moeten $!C$ en $!C'$
-dus twee verschillende lezingen van dezelfde tekenreeks zijn. Volgens
-de inductiehypothese kan dat niet.
+Met inductie naar $!A$. Stel bijvoorbeeld dat $!A$ op twee verschillende
+manieren te lezen is: als $(!B \lif !C)$ en als $(!B' \lif !C')$. Dan moeten
+$!B$ en $!B'$ hetzelfde zijn, want anders zou de ene een echt beginstuk van
+de andere zijn. Verschillen de twee lezingen van $!A$ toch, dan komt dat dus
+doordat $!C$ en $!C'$ twee verschillende lezingen van dezelfde rij tekens
+zijn, en dat kan niet volgens de inductiehypothese.
 \end{proof}
 
 
 \begin{defn}[Uniforme vervanging]
-Laat $!A$ en $!B$ !!{formula}s zijn en laat $\Obj p_i$
-!!a{propositional variable} zijn. Dan is
-  $\Subst{!A}{!B}{\Obj p_i}$ het resultaat dat je krijgt als je elk
-  voorkomen van $\Obj p_i$ door een voorkomen van $!B$ in $!A$ vervangt.
-Je kunt ook tegelijk $\Obj p_1$, \dots,~$\Obj p_n$ vervangen door de
-!!{formula}s $!B_1$, \dots,~$!B_n$. Dat schrijven we als
+Zijn $!A$ en $!B$ !!{formula}s, en is $\Obj p_i$
+!!a{propositional variable}, dan is $\Subst{!A}{!B}{\Obj p_i}$ wat je krijgt als je in $!A$
+elke $\Obj p_i$ door $!B$ vervangt. Vervang je
+$\Obj p_1$, \dots,~$\Obj p_n$ tegelijk door de !!{formula}s $!B_1$,
+\dots,~$!B_n$, dan schrijven we dat als
 $\SSubst{!A}{\subst{!B_1}{\Obj p_1},\dots,\subst{!B_n}{\Obj p_n}}$.
 \end{defn}
 
-\begin{prob} Bekijk elk van de vijf !!{formula}s hieronder. Bepaal of
- je die !!{formula} kunt schrijven als een vervanging
- \( \Subst{!A}{!B}{\Obj p_i} \), waarbij \( !A \) achtereenvolgens
- gelijk is aan (i) \( \Obj p_0 \); (ii) \( ( \lnot \Obj p_0 \land \Obj
+\begin{prob} Bepaal voor elk van de vijf !!{formula}s hieronder of je die kunt
+ schrijven als een vervanging \( \Subst{!A}{!B}{\Obj p_i} \), waarbij
+ \( !A \) de volgende formule is: (i) \( \Obj p_0 \); (ii) \( ( \lnot \Obj p_0 \land \Obj
  p_1) \); en (iii) \( ( ( \lnot \Obj p_0 \lif \Obj p_1 ) \land \Obj
- p_2 ) \). Geef bij elk geval de juiste vervanging.
+ p_2 ) \). Geef telkens de vervanging waar het om gaat.
   \begin{enumerate}
     \item \( \Obj p_1 \) 
     \item \( ( \lnot \Obj p_0 \land \Obj p_0 ) \)
@@ -117,7 +113,7 @@ $\SSubst{!A}{\subst{!B_1}{\Obj p_1},\dots,\subst{!B_n}{\Obj p_n}}$.
 \end{prob}
 
 \begin{prob}
-Geef met inductie een wiskundig precieze definitie van
-$\Subst{!A}{!B}{p}$.
+Geef een wiskundig waterdichte definitie van $\Subst{!A}{!B}{p}$, met
+inductie.
 \end{prob}
 \end{document}

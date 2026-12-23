@@ -9,63 +9,45 @@
 \olfileid[nl-gewoon]{cmp}{rec}{ore}
 \olsection{Andere vormen van recursie}
 
-Met een paringsfunctie kunnen we twee getallen als één getal coderen.
-Met rijcodering kunnen we op dezelfde manier een hele eindige rij
-bewaren. Daardoor kunnen we ook minder gewone, maar nuttige vormen van
-primitieve recursie bouwen. We kunnen bijvoorbeeld twee functies
-tegelijk definiëren:
+Met paren en rijen kunnen we ook wat exotischere (en nuttige) vormen van primitieve recursie rechtvaardigen. Zo is het vaak handig om twee functies tegelijk te definiëren, zoals hier:
 \begin{align*}
 h_0(\vec x, 0) & = f_0(\vec x) \\
 h_1(\vec x, 0) & = f_1(\vec x) \\
 h_0(\vec x, y+1) & = g_0(\vec x, y, h_0(\vec x, y), h_1(\vec x, y)) \\
 h_1(\vec x, y+1) & = g_1(\vec x, y, h_0(\vec x, y), h_1(\vec x, y))
 \end{align*}
-Dit heet \emph{simultane recursie}: de twee functies worden in dezelfde
-stappen vastgelegd, en elke volgende waarde mag de vorige waarde van
-beide functies gebruiken. We kunnen een volgende waarde ook laten
-afhangen van \emph{alle} eerdere waarden. Zo mogen we $h(\vec x, y+1)$
-berekenen met de hele rij $h(\vec x, 0)$, \dots,~$h(\vec x, y)$:
+Dit is een voorbeeld van \emph{simultane recursie}. Ook handig is het om de waarde van $h(\vec x, y+1)$ te geven met behulp van \emph{alle} waarden $h(\vec x, 0)$, \dots,~$h(\vec x, y)$, zoals in deze
+definitie:
 \begin{align*}
 h(\vec x, 0) & = f(\vec x) \\
 h(\vec x, y+1) & = g(\vec x, y, \tuple{h(\vec x, 0), \dots, h(\vec x, y)}).
 \end{align*}
-We kunnen hetzelfde korter in één schema schrijven:
+Je kunt dat idee ook korter opschrijven, in dit schema:
 \[
 h(\vec x, y) = g(\vec x, y, \tuple{h(\vec x, 0), \dots, h(\vec x, y-1)})
 \]
-Het laatste argument van $g$ is de lege rij wanneer $y$ gelijk is aan
-$0$. Bij elke nieuwe stap mag de functie $h$ dus de hele rij met
-uitkomsten gebruiken die tot dan toe is berekend. De technische naam
-hiervoor is \emph{recursie naar waardenverloop}. Daarmee kunnen we
-bijvoorbeeld de volgende definitie bouwen:
+waarbij we afspreken dat het laatste argument van $g$ gewoon de lege rij is als $y$ gelijk is aan $0$. Hoe je het ook opschrijft, het idee is dat de functie $h$ bij het uitrekenen van de ``opvolgerstap''
+de hele rij waarden mag gebruiken die al zijn uitgerekend. Dit heet \emph{recursie over het waardenverloop}. Daarmee mag je bijvoorbeeld ook definities als deze geven:
 \begin{align*}
 h(\vec x, y) & = \begin{cases}
   g(\vec x, y, h(\vec x, k(\vec x, y))) & \text{als $k(\vec x, y) < y$} \\
   f(\vec x) & \text{anders}
 \end{cases}
 \end{align*}
-De waarde van $h$ bij $y$ mag hier dus afhangen van de waarde van $h$
-bij \emph{elke} eerdere plaats die~$k$ aanwijst.
+Met andere woorden: je kunt de waarde van $h$ bij $y$ uitrekenen met de waarde van $h$ bij \emph{een willekeurige} eerdere waarde, en~$k$ zegt welke.
 
 
 \begin{prob}
-  Definieer met recursie naar waardenverloop de restfunctie $r(x,y)$.
-  (Neem natuurlijke getallen $x$, $y$ met $y > 0$. Dan is $r(x,y)$ het
-  getal onder~$y$ waarvoor $x = z\times y + r(x,y)$ geldt voor een
-  bepaald getal~$z$. We spreken daarnaast af dat
-  $r(x,0) = 0$.)
+  Definieer de restfunctie $r(x,y)$ met recursie over het waardenverloop. (Als $x$, $y$ natuurlijke getallen zijn en $y > 0$, dan is $r(x,y)$ het getal kleiner dan~$y$ waarvoor $x = z\times y + r(x,y)$ voor een
+  of andere~$z$. En om iets af te spreken: als $y=0$, dan is $r(x,0) = 0$.)
 \end{prob}
 
-Bedenk hoe je deze functies toch met gewone primitieve recursie kunt
-bouwen. Er is nog één flexibele variant. Bij gewone primitieve recursie
-blijven de extra invoerwaarden tijdens alle stappen hetzelfde. In deze
-variant mogen zulke \emph{parameters} onderweg veranderen:
+Denk er eens over na hoe je deze functies met gewone primitieve recursie kunt krijgen. Er is nog een laatste versie van primitieve recursie, waarin je meer vrijheid hebt, omdat je de \emph{parameters} (de
+waarden ernaast) onderweg mag veranderen:
 \begin{align*}
 h(\vec x, 0) & = f(\vec x) \\
 h(\vec x, y+1) & = g(\vec x, y, h(k(\vec x), y))
 \end{align*}
-Ook deze variant kun je met gewone primitieve recursie nabouwen. Dat is
-niet eenvoudig. Een aanwijzing: schrijf de opeenvolgende stappen eens
-met de hand uit.
+Ook die kun je nabootsen met gewone primitieve recursie. (Dat is nog best lastig. Een hint: probeer de berekening eens met de hand uit te schrijven.)
 
 \end{document}

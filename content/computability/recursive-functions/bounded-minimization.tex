@@ -7,51 +7,34 @@
 \begin{document}
 
 \olfileid[nl-gewoon]{cmp}{rec}{bmi}
-\olsection{Begrensd zoeken naar het minimum}
+\olsection{Begrensd zoeken}
 
 \begin{explain}
-Soms willen we een functie laten uitkomen op het kleinste getal waarvoor
-een eigenschap of relatie~$P$ geldt. Als $P$ beslisbaar is, kunnen we die
-functie uitrekenen door alle mogelijke getallen op volgorde te proberen:
-eerst $0$, dan $1$, dan $2$, \dots, totdat we het kleinste getal vinden
-waarvoor~$P$ geldt. Zonder vooraf te weten hoe ver we moeten zoeken, is
-dit onbegrensd zoeken. Daarmee komen we buiten de primitief recursieve
-functies terecht. Krijgen we echter een aparte bovengrens en zoeken we
-alleen een getal dat \emph{kleiner is dan die grens}, dan blijft de
-functie primitief recursief. Neem algemener een primitief recursieve
-relatie~$R(x,z)$. We willen bij $x$ en~$y$ het kleinste getal $z < y$
-vinden waarvoor $R(x, z)$ geldt. Dat kunnen we doen door achtereenvolgens
-$R(x, 0)$, $R(x, 1)$, \dots, $R(x, y-1)$ te testen. Waarom is de
-functie zelf dan primitief recursief?
+Vaak is het handig om een functie te definiëren als het kleinste getal met een of andere eigenschap of relatie~$P$. Als $P$ beslisbaar is, kunnen we zo'n functie uitrekenen
+door gewoon alle mogelijke getallen te proberen, eerst $0$, dan $1$, dan $2$, \dots, totdat we het kleinste vinden waarvoor~$P$ geldt. Zo zoeken zonder grens, onbegrensd
+dus, brengt ons buiten het rijk van de primitief recursieve functies. Maar als we alleen het kleinste getal willen \emph{onder een grens die apart is gegeven}, dan blijven we
+primitief recursief. Met andere woorden, en iets algemener: stel dat we een primitief recursieve relatie~$R(x,z)$ hebben, en neem de functie die $x$ en~$y$ afbeeldt op de
+kleinste $z < y$ waarvoor $R(x, z)$. Ook die kun je uitrekenen, door te testen of $R(x, 0)$, $R(x, 1)$, \dots, $R(x, y-1)$. Maar waarom is die functie primitief recursief?
 \end{explain}
 
 \begin{prop}
-Stel dat $R(\vec x, z)$ primitief recursief is. Dan is ook de functie
-$m_R(\vec{x}, y)$ primitief recursief. Zij zoekt naar het kleinste~$z$
-dat kleiner is dan~$y$ en waarvoor $R(\vec x, z)$ geldt. Vindt zij zo'n
-getal, dan geeft zij dat terug; anders geeft zij $y$ terug. We schrijven
-de functie~$m_R$ als
+Als $R(\vec x, z)$ primitief recursief is, dan is de functie $m_R(\vec{x}, y)$ het ook. Die geeft de kleinste~$z$ onder~$y$ waarvoor $R(\vec x, z)$ geldt, als die er is, en
+anders $y$. De functie~$m_R$ schrijven we als
 \[
 \bmin{z < y}{R(\vec{x}, z)}.
 \]
 \end{prop}
 
 \begin{proof}
-Onder de grens nul kan geen~$z < 0$ liggen waarvoor $R(\vec{x}, z)$
-geldt. Er is immers helemaal geen $z < 0$. Daarom is
-$m_R(\vec x, 0) = 0$.
+Er kan geen~$z < 0$ zijn waarvoor $R(\vec{x}, z)$, want er is helemaal geen $z < 0$. Dus is $m_R(\vec x, 0) = 0$.
 
-Voor een grens van de vorm $y + 1$ kan één van drie dingen gebeuren:
+Is de grens van de vorm $y + 1$, dan zijn er drie gevallen:
 \begin{enumerate}
-\item Er is al een $z < y$ waarvoor $R(\vec{x}, z)$ geldt. Dan blijft
-het eerder gevonden kleinste getal staan:
-$m_R(\vec{x}, y+1) = m_R(\vec{x}, y)$.
-\item Zo'n~$z<y$ is er niet, maar $R(\vec{x}, y)$ geldt wel. Dan is
-$m_R(\vec{x}, y+1) = y$.
-\item Er is ook geen $z < y+1$ waarvoor $R(\vec{x}, z)$ geldt. Dan
-krijgen we $m_R(\vec{z}, y+1) = y+1$.
+\item Er is een $z < y$ waarvoor $R(\vec{x}, z)$. Dan is $m_R(\vec{x}, y+1) = m_R(\vec{x}, y)$.
+\item Er is niet zo'n~$z<y$, maar $R(\vec{x}, y)$ geldt wel. Dan is $m_R(\vec{x}, y+1) = y$.
+\item Er is geen $z < y+1$ waarvoor $R(\vec{x}, z)$. Dan is $m_R(\vec{z}, y+1) = y+1$.
 \end{enumerate}
-We kunnen $m_R(\vec x, 0)$ dus als volgt door primitieve recursie vastleggen:
+Dus kunnen we $m_R(\vec x, 0)$ met primitieve recursie zo definiëren:
 \begin{align*}
 m_R(\vec{x}, 0) & = 0\\
 m_R(\vec{x}, y+1) & =
@@ -61,15 +44,12 @@ y & \text{als $m_R(\vec x, y) = y$ en $R(\vec{x}, y)$}\\
 y+1 & \text{anders.}
 \end{cases}
 \end{align*}
-Er bestaat precies dan een $z<y$ waarvoor $R(\vec x, z)$ geldt als
-$m_R(\vec x, y) \neq y$.
+Daarbij gebruiken we dat er een $z<y$ is waarvoor $R(\vec x, z)$ precies als $m_R(\vec x, y) \neq y$.
 \end{proof}
 
 \begin{prob}
-Neem aan dat $R(\vec x, z)$ primitief recursief is. Definieer de functie
-$m'_R(\vec{x}, y)$ die het kleinste~$z$ onder~$y$ teruggeeft waarvoor
-$R(\vec{x}, z)$ geldt, als zo'n getal bestaat, en anders $0$. Gebruik
-daarvoor primitieve recursie vanaf~$\Char{R}$.
+Stel dat $R(\vec x, z)$ primitief recursief is. Definieer met primitieve recursie uit~$\Char{R}$ de functie $m'_R(\vec{x}, y)$, die de kleinste~$z$ onder~$y$ geeft waarvoor
+$R(\vec{x}, z)$ geldt, als die er is, en anders $0$.
 \end{prob}
 
 \end{document}

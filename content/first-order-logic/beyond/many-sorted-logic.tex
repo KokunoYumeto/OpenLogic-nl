@@ -8,66 +8,59 @@
 
 \olfileid[nl-gewoon]{fol}{byd}{msl}
 
-\olsection{Logica met verschillende soorten objecten}
+\olsection{Meersoortige logica}
 
 In de eerste-ordelogica lopen alle variabelen en kwantoren over één
-!!{domain}. Maar vaak is het handig om meerdere !!{domain}s te hebben, die niet door elkaar lopen. Je kunt dan bijvoorbeeld één
-!!{domain} voor getallen nemen, één !!{domain} voor meetkundige
-objecten, één !!{domain} voor functies van getallen naar getallen en
-één !!{domain} voor abelse groepen, enzovoort.
+!!{domain}. Maar vaak is het handig om er meer dan één te hebben, los van
+elkaar. Je wilt bijvoorbeeld !!a{domain} van getallen, !!a{domain} van
+meetkundige dingen, !!a{domain} van functies van getallen naar getallen,
+!!a{domain} van abelse groepen, enzovoort.
 
-Meersoortige logica is het formele systeem voor zo'n indeling. Eerst
-maak je een lijst met ``soorten''. De soort van een object zegt in welk
-``!!{domain}'' dat object thuishoort. Voor elke soort gebruik je eigen
-!!{variable}s en kwantoren, en meestal ook een eigen !!{identity}, dus
-een eigen gelijkheidsrelatie. Bij elke functie en relatie leg je
-bovendien vast welke soorten objecten op elke argumentplaats mogen
-staan: de functie of relatie is dan naar soort ``getypeerd''. Voor het
-overige blijven de gewone regels van de eerste-ordelogica gelden. De
-regels voor kwantoren worden voor elke soort apart gegeven.
+Daar is meersoortige logica voor. Je begint met een lijst van ``soorten'', en
+de ``soort'' van een ding zegt in welk ``!!{domain}'' het thuishoort. Elke
+soort heeft eigen !!{variable}s en kwantoren, en (meestal) ook een eigen
+gelijkheid. Ook functies en relaties zijn ``getypeerd'': er ligt bij vast wat
+voor soort dingen je erin mag stoppen. Verder blijft alles bij de gewone regels
+van de eerste-ordelogica, met voor elke soort een eigen versie van de
+kwantorregels.
 
-Neem als voorbeeld onderzoek naar internationale betrekkingen. We
-kiezen twee soorten objecten: Franse burgers en Duitse burgers. Voor
-de Franse burgers nemen we een unaire relatie ``drinkt wijn''. Dat is
-een relatie die van één object iets zegt. Voor de Duitse burgers nemen
-we op dezelfde manier de unaire relatie ``eet worst''. Daarnaast nemen
-we de binaire relatie ``vormen samen een echtpaar met verschillende
-nationaliteiten''. Die relatie verbindt twee objecten: het eerste
-argument moet een Franse burger zijn en het tweede een Duitse burger.
-Laat de variabelen $a$, $b$, $c$ over Franse burgers lopen en $x$, $y$, $z$
-over Duitse burgers. Dan zegt de formule
+Stel bijvoorbeeld dat we internationale betrekkingen willen bestuderen. Dan
+zouden we een taal kunnen kiezen met twee soorten dingen: Franse burgers en
+Duitse burgers. Voor de eerste soort is er misschien een eenplaatsige relatie
+``drinkt wijn'', voor de tweede soort een eenplaatsige relatie ``eet worst'',
+en dan nog een tweeplaatsige relatie ``vormen samen een internationaal
+echtpaar'', met op de eerste plaats iets van de eerste soort en op de tweede
+plaats iets van de tweede soort. Laten
+we $a$, $b$, $c$ over Franse burgers lopen en $x$, $y$, $z$ over Duitse
+burgers, dan zegt
 \[
 \lforall[a][\lforall[x][(\Atom{\Obj{MarriedTo}}{a,x} \lif
 (\Atom{\Obj{DrinksWine}}{a} \lor \lnot \Atom{\Obj{EatsWurst}}{x}))]]
 \]
 dat als een Franse burger met een Duitse burger getrouwd is, de Franse burger wijn drinkt of de Duitse burger geen worst eet.
 
-Je kunt deze logica op een natuurlijke manier omzetten in gewone
-eerste-ordelogica. Eerst stop je alle objecten uit de verschillende
-!!{domain}s in één groot eerste-orde-!!{domain}. Daarna voeg je voor
-iedere soort een unair !!{predicate} toe dat aangeeft welke objecten
-tot die soort behoren. Tot slot zorg je ervoor dat een kwantor alleen
-over objecten van de bedoelde soort loopt. De eerste-ordetaal voor ons
-voorbeeld krijgt zo, naast de relaties die we al noemden, de unaire
-!!{predicate}s ``$\Obj{German}$'' en ``$\Obj{French}$''. Bij de andere
-relaties laten we de soortvereisten zelf weg. Neem nu een
-soortgebonden kwantor $\lforall[x][!A]$, waarbij $x$ !!a{variable} van de
-Duitse soort is. Die vertalen we als
+Je kunt meersoortige logica op een natuurlijke manier in de eerste-ordelogica
+inbouwen. Je gooit dan alle dingen uit de verschillende !!{domain}s samen in
+één groot !!{domain}, houdt met eenplaatsige !!{predicate}s bij welke soort
+iets is, en laat elke kwantor alleen gelden voor de dingen van de juiste
+soort. De eerste-ordetaal bij ons voorbeeld zou dan, naast de relaties die we
+al hadden, de eenplaatsige !!{predicate}s ``$\Obj{German}$'' en
+``$\Obj{French}$'' hebben, en de eisen over soorten vallen weg. Een kwantor
+$\lforall[x][!A]$ waarin $x$ !!a{variable} van de Duitse soort is, vertalen we
+als
 \[
 \lforall[x][(\Atom{\Obj{German}}{x} \lif !A)].
 \]
-We moeten ook axioma's toevoegen die vastleggen dat de soorten uit
-elkaar blijven, bijvoorbeeld
-$\lforall[x][\lnot (\Atom{\Obj{German}}{x} \land
-  \Atom{\Obj{French}}{x})]$. Verder zijn er axioma's nodig die ervoor
-zorgen dat ``drinkt wijn'' alleen geldt voor objecten die aan het
-predicaat $\Atom{\Obj{French}}{x}$ voldoen, enzovoort. Met deze afspraken
-en axioma's kun je aantonen dat meersoortige !!{sentence}s in
-eerste-orde-!!{sentence}s kunnen worden vertaald. Hetzelfde geldt voor
-meersoortige !!{derivation}s en eerste-orde-!!{derivation}s.
-Meersoortige !!{structure}s kun je eveneens in de bijbehorende
-eerste-orde-!!{structure}s ``vertalen'', en ook weer terug. Daardoor
-geldt voor de meersoortige logica eveneens een volledigheidsstelling.
+We hebben er dan nog axioma's bij nodig die ervoor zorgen dat de soorten uit
+elkaar blijven, bijvoorbeeld $\lforall[x][\lnot (\Atom{\Obj{German}}{x} \land
+  \Atom{\Obj{French}}{x})]$, en axioma's die garanderen dat ``drinkt wijn''
+alleen opgaat voor dingen die aan het predicaat $\Atom{\Obj{French}}{x}$
+voldoen, enzovoort. Met die afspraken en axioma's is het niet moeilijk om te
+laten zien dat meersoortige !!{sentence}s in !!{sentence}s van de
+eerste-ordelogica te vertalen zijn, en meersoortige !!{derivation}s in
+!!{derivation}s van de eerste-ordelogica. Ook meersoortige !!{structure}s kun
+je ``vertalen'' in gewone !!{structure}s die erbij horen, en weer terug. Dus
+hebben we ook een volledigheidsstelling voor meersoortige logica.
 
 \end{document}
 

@@ -26,15 +26,15 @@ uitdrukking toch maar één waarde.
 
 Neem een voorbeeld uit het gewone rekenen. $4 \times (1+2) + 3$ kun je op meer dan één manier
 uitrekenen. Je kunt er $4
-\times 3+3$ van maken (als je eerst $1+2$ uitrekent, dus~$3$). Je kunt er ook $4 \times 1+4
-\times 2+3$ van maken (als je eerst de haakjes in $4 \times (1+2)$ wegwerkt). Maar allebei kun je
+\times 3+3$ van maken (als je eerst $1+2$ uitrekent, dus~$3$), maar ook $4 \times 1+4
+\times 2+3$ (als je eerst de haakjes in $4 \times (1+2)$ wegwerkt). En allebei kun je
 daarna verder uitrekenen tot $12+3$.
 
 Neem voor $\xredone$ nu $\beta$-reductie. Dan zien we makkelijk iets wat uit de
 Church--Rosser-eigenschap volgt: een term heeft hoogstens één normaalvorm. Want stel dat je $M$
 kunt reduceren tot $P$ en tot $Q$, en dat dat allebei normaalvormen zijn. Volgens de
 Church--Rosser-eigenschap is er dan een $N$ waar $P$ en $Q$ allebei toe reduceren. Maar $P$ en $Q$
-zijn normaalvormen. Ze kunnen dus alleen in nul stappen tot $N$ reduceren. Dat betekent dat $P$, $Q$
+zijn normaalvormen, dus kunnen ze alleen in nul stappen tot $N$ reduceren, en dat betekent dat $P$, $Q$
 en $N$ gelijk zijn. Daarom mogen we het hebben over \emph{de} normaalvorm van een term.
 
 Zien we de lambda-calculus als een manier van rekenen, dan is de normaalvorm van een term dus de
@@ -54,12 +54,12 @@ berekening een einduitkomst heeft, dan is er maar één. Net zoals er maar één
     M & \xredone P_1 \xredone \dots \xredone P_m \text{ en}\\
     M & \xredone Q_1 \xredone \dots \xredone Q_n.
   \end{align*}
-  Voor het bewijs maken we een rooster $N$ van termen, met
-  hoogte $m + 1$ en breedte $n + 1$. Met $N_{i,j}$ bedoelen we de
-  term in rij $i$ en kolom $j$.
+  Voor het bewijs leggen we de termen in een rooster $N$, met
+  hoogte $m + 1$ en breedte $n + 1$, waarbij $N_{i,j}$ de
+  term in rij $i$ en kolom $j$ is.
   
-  We maken $N$ zo dat $N_{i,j} \xredone N_{i+1,j}$ en
-  $N_{i,j} \xredone N_{i,j+1}$. Het rooster is als volgt gedefinieerd:
+  We vullen $N$ zo dat $N_{i,j} \xredone N_{i+1,j}$ en
+  $N_{i,j} \xredone N_{i,j+1}$. Dat gaat zo:
   \begin{align*}
     N_{0,0} &= M \\
     N_{i,0} &= P_i && \text{als } 1 \le i \le m \\
@@ -68,11 +68,11 @@ berekening een einduitkomst heeft, dan is er maar één. Net zoals er maar één
     N_{i,j} &= R
   \end{align*}
   waarbij $R$ een term is waarvoor $N_{i-1,j} \xredone R$ en $N_{i,j-1}
-  \xredone R$. Omdat $\xredone$ de Church--Rosser-eigenschap heeft, is zo'n
-  term er altijd.
+  \xredone R$. En zo'n term is er altijd, want $\xredone$ heeft de
+  Church--Rosser-eigenschap.
 
   Nu geldt $N_{m,0} \xredone \dots \xredone N_{m,n}$ en $N_{0,n}
-  \xredone \dots \xredone N_{m,n}$. Bedenk dat $N_{m,0}$ gelijk is aan $P$, en $N_{0,n}$ aan $Q$. Met de definitie van $\xred$ volgt de stelling.
+  \xredone \dots \xredone N_{m,n}$. En $N_{m,0}$ is $P$, en $N_{0,n}$ is $Q$, dus met de definitie van $\xred$ volgt de stelling.
 \end{proof}
 
 \end{document}

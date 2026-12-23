@@ -9,49 +9,30 @@
 \olfileid[nl-gewoon]{cmp}{rec}{npr}
 \olsection{Berekenbaar, maar niet primitief recursief}
 
-Niet elke berekenbare functie is primitief recursief. Om dat te zien,
-zetten we alle éénplaatsige primitief recursieve functies, dus functies
-met één invoer, in een lijst: $f_0$, $f_1$, $f_2$,~\dots. Die lijst is
-effectief: voor de functie $f_x$ op plaats~$x$ en een invoer~$y$ kunnen
-we de waarde uitrekenen. We noemen deze berekening $g(x,y)$:
+Met de primitief recursieve functies heb je nog niet alle functies die je intuïtief berekenbaar zou noemen. Je voelt vast wel aan dat je een lijst kunt maken van alle eenplaatsige primitief recursieve
+functies, $f_0$, $f_1$, $f_2$,~\dots, en wel zo dat je de waarde van $f_x$ bij invoer $y$ ook echt kunt uitrekenen. Met andere woorden: de functie $g(x,y)$, gedefinieerd door
 \[
 g(x,y) = f_x(y)
 \]
-Deze functie is berekenbaar. Daarom is ook de volgende functie
-berekenbaar:
+is berekenbaar. Maar dan is deze functie het ook:
 \begin{eqnarray*}
 h(x) & = & g(x,x) + 1 \\
 & = & f_x(x) +1.
 \end{eqnarray*}
-Neem nu een willekeurige functie $f_i$ uit de lijst. De waarden van $h$
-en $f_i$ verschillen bij invoer $i$ precies doordat er één is opgeteld.
-De functie $h$ staat dus nergens in de volledige lijst van primitief
-recursieve functies. Zij is wel berekenbaar. Ook $g$ kan daarom niet primitief
-recursief zijn. Dit is een ``effectieve'' versie van Cantors
-diagonaalargument.
+Bij elke primitief recursieve functie $f_i$ verschillen de waarden van $h$ en $f_i$ bij $i$. Dus is $h$ berekenbaar, maar niet primitief recursief. En van $g$ kun je hetzelfde zeggen. Dit is het
+diagonaalargument van Cantor, in een versie waarin alles met een vast stappenplan gaat.
 
-We kunnen ook een concretere berekenbare functie geven die niet
-primitief recursief is. De notatie $g^n(x)$ betekent dat we de functie
-herhaald op haar eigen uitkomst toepassen: $g(g(\dots g(x)))$, met in
-totaal $n$ keer de letter $g$. Definieer nu de rij functies
-$g_0,g_1,\dots$ door
+Je kunt ook explicieter voorbeelden geven van berekenbare functies die niet primitief recursief zijn. Laat bijvoorbeeld $g^n(x)$ staan voor $g(g(\dots g(x)))$, met in totaal $n$ keer een $g$, en definieer een rij
+functies $g_0,g_1,\dots$ door
 \begin{eqnarray*}
 g_0(x) & = & x+1 \\
 g_{n + 1}(x) & = & g_n^x(x)
 \end{eqnarray*}
-Elke afzonderlijke functie $g_n$ is primitief recursief. Toch groeit
-elke volgende functie veel sneller dan de vorige: $g_1(x)$ is gelijk
-aan $2x$, $g_2(x)$ aan $2^x \cdot x$, en $g_3(x)$ groeit ongeveer als
-een toren van machten met $x$ keer het getal $2$. De
-Ackermann--P\'eterfunctie is in wezen $G(x) = g_x(x)$. Deze ene
-berekenbare functie groeit uiteindelijk sneller dan elke primitief
-recursieve functie.
+Je kunt nagaan dat elke functie $g_n$ primitief recursief is. Elke volgende functie groeit veel sneller dan de vorige: $g_1(x)$ is gelijk aan $2x$, $g_2(x)$ aan $2^x \cdot x$, en $g_3(x)$ groeit ongeveer als een
+toren van machten met $x$ keer het getal $2$. De Ackermann--P\'eterfunctie is eigenlijk de functie $G(x) = g_x(x)$, en je kunt laten zien dat die sneller groeit dan elke primitief recursieve functie.
 
-We moeten nog precies uitleggen hoe we de primitief recursieve functies
-in een lijst zetten. Voor zo'n functie hebben we een symbolische notatie
-die vastlegt hoe zij uit basisfuncties, samenstelling en recursie is
-opgebouwd. Het is daarom genoeg om alle notaties op te sommen. Het
-natuurlijke getal $\#(F)$ kennen we recursief aan elke notatie $F$ toe:
+Terug naar het opsommen van de primitief recursieve functies. We hebben elke primitief recursieve functie een notatie met symbolen gegeven, dus hoeven we alleen de notaties op te sommen. Daarvoor krijgt
+elke notatie $F$ recursief een natuurlijk getal $\#(F)$:
 \begin{eqnarray*}
 \#(0) & = & \langle 0 \rangle \\
 \#(S) & = & \langle 1 \rangle \\
@@ -60,40 +41,24 @@ natuurlijke getal $\#(F)$ kennen we recursief aan elke notatie $F$ toe:
 3,k,l,\#(H),\#(G_0),\dots,\#(G_{k-1}) \rangle \\
 \#(\fn{Rec}_l[G,H]) & = & \langle 4, l, \#(G), \#(H) \rangle
 \end{eqnarray*}
-De vorige paragraaf liet zien hoe we elke rij getallen met één
-natuurlijk getal coderen. Daardoor krijgt elke code hier een natuurlijk getal. Niet elke mogelijke rij, en dus niet elk
-getal, is een geldige notatie. We laten $f_i$ de éénplaatsige primitief
-recursieve functie zijn van de notatie die door $i$ wordt gecodeerd, als
-$i$ een geldige notatie codeert. Anders kiezen we de constante functie
-met waarde $0$. Zo hebben we een concrete lijst van alle éénplaatsige
-primitief recursieve functies.
+Hier gebruiken we dat je elke rij getallen als een natuurlijk getal kunt zien, met de codes uit de vorige paragraaf. Het resultaat is dat elke code een natuurlijk getal krijgt. Natuurlijk horen sommige rijen (en dus
+sommige getallen) niet bij een notatie. Maar we kunnen voor $f_i$ de eenplaatsige primitief recursieve functie nemen waarvan de notatie code $i$ heeft, als $i$ de code van zo'n notatie is, en anders de constante functie
+$0$. Zo hebben we uiteindelijk een expliciete manier om de eenplaatsige primitief recursieve functies op te sommen.
 
-(Sommige functies staan meer dan één keer in deze lijst. De constante
-nulfunctie is daar een voorbeeld van. Dat komt niet alleen door de
-codering: dezelfde functie kan ook meer dan één symbolische notatie
-hebben. We zullen later zien dat geen algoritme alle herhalingen kan
-weghalen. Er bestaat bijvoorbeeld geen berekenbare functie die voor
-elke notatie beslist of die de constante nulfunctie voorstelt.)
+(Sommige functies, zoals de constante functie nul, staan wel meer dan één keer op de lijst. Dat ligt niet alleen aan onze codering, maar komt ook doordat de constante functie nul meer dan één notatie heeft. We zullen
+later zien dat je die herhalingen niet op een berekenbare manier kunt vermijden. Er is bijvoorbeeld geen berekenbare functie die beslist of een notatie voor de constante functie nul staat of niet.)
 
-Nu nemen we $g(x,y)$ gelijk aan $f_x(y)$, waarbij $f_x$ naar deze lijst
-verwijst. Waarom is $g(x,y)$ berekenbaar? Pak voor de berekening van
-$g(x,y)$ eerst de getalcode~$x$ uit. Controleer of de onderdelen samen
-een geldige notatie voor een éénplaatsige functie vormen. Zo ja, voer
-die functie dan uit op invoer~$y$.
+Nu kunnen we $g(x,y)$ laten geven door $f_x(y)$, waarbij we met $f_x$ de opsomming van hierboven bedoelen. Hoe weten we dat $g(x,y)$ berekenbaar is? Intuïtief is dat duidelijk. Om $g(x,y)$ uit te rekenen, ``pak'' je
+eerst $x$ ``uit'', en kijk je of het een notatie voor een eenplaatsige functie is. Is dat zo, dan reken je de waarde van die functie bij invoer~$y$ uit.
 
 \begin{tagblock}{TMs}
 \begin{digress}
-Waarschijnlijk is al aannemelijk dat we hiervoor, met wat werk, een
-programma in Java of C++ kunnen schrijven. Dan kunnen we
-de Church--Turing-these gebruiken. Die zegt dat alles wat we intuïtief
-kunnen berekenen ook door een turingmachine kan worden berekend.
+Misschien ben je er al van overtuigd dat je (met wat werk!) een programma kunt schrijven dat dit doet (in Java of C++, zeg). En dan kunnen we een beroep doen op de these van Church en Turing, die zegt dat alles wat
+intuïtief berekenbaar is, door een turingmachine kan worden berekend.
 
-We kunnen ook rechtstreeks een turingmachine beschrijven die $g(x,y)$
-berekent. Dan hebben we de Church--Turing-these en het beroep op intuïtie
-niet nodig. Binnenkort hebben we genoeg middelen om te bewijzen dat
-$g(x,y)$ berekenbaar is via een ander rekenmodel. Dat model kan stap
-voor stap op een turingmachine worden \emph{gesimuleerd}: het bestaat uit
-de recursieve functies.
+Je kunt natuurlijk ook directer laten zien dat $g(x,y)$ berekenbaar is, door een turingmachine die $g$ berekent te beschrijven, met alles erop en eraan. Dan hoef je je niet te beroepen op de these van Church en Turing,
+en ook niet op je intuïtie. Binnenkort hebben we genoeg gereedschap om te laten zien dat $g(x,y)$ berekenbaar is met een rekenmodel dat je op een turingmachine kunt \emph{nabootsen}, namelijk de recursieve
+functies.
 \end{digress}
 \end{tagblock}
 

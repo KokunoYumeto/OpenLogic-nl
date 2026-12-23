@@ -10,48 +10,43 @@
 \olsection{\usetoken{P}{derivation} in het systeem $\Log{LK}$}
 
 \begin{explain}
-Om met !!{derivation}s te kunnen rekenen, geven we elke
-!!{derivation} een getal als code. Een !!{derivation} heeft de vorm van
-een boom van sequenten. Bij elke stap staat ook een etiket dat aangeeft
-welke regel is gebruikt. Daarom kunnen we de code stap voor stap
-opbouwen. We maken er een tupel van met de eindsequent, het etiket en
-de codes van de kleinere afleidingen die de premissen voor de laatste
-stap leveren.
+We willen !!{derivation}s met getallen coderen, dus elke !!{derivation} moet een
+getal krijgen. Nu is !!a{derivation} een boom van sequenten, met bij elke stap nog een
+label. Het ligt dan voor de hand om de code recursief op te bouwen: de code van
+!!a{derivation} is een tupel, en daarin zitten de eindsequent, het label, en de codes van
+de deel!!{derivation}s die naar de premissen van de laatste stap leiden. In het voorbeeld
+hieronder zie je hoe dat eruitziet.
 \end{explain}
 
 \begin{defn}
-Stel dat $\Gamma$ een eindige rij !!{sentence}s is, $\Gamma =
-\tuple{!A_1, \dots, !A_n}$. Dan zetten we in de code de getalcodes
-van die zinnen in dezelfde volgorde:
-$\Gn{\Gamma} = \tuple{\Gn{!A_1}, \dots, \Gn{!A_n}}$.
+Als $\Gamma$ een eindige rij !!{sentence}s is, $\Gamma =
+\tuple{!A_1, \dots, !A_n}$, dan is $\Gn{\Gamma} = \tuple{\Gn{!A_1}, \dots,
+\Gn{!A_n}}$.
 
-Een sequent $\Gamma \Sequent \Delta$ krijgt één getal als code. Het
-G\"odelgetal van $\Gamma \Sequent \Delta$ is het paar dat bestaat uit
-de code van de linkerkant en de code van de rechterkant:
+Als $\Gamma \Sequent \Delta$ een sequent is, dan is het G\"odelgetal van
+$\Gamma \Sequent \Delta$
 \[
 \Gn{\Gamma \Sequent \Delta} = \tuple{\Gn{\Gamma}, \Gn{\Delta}}
 \]
 
-Als $\pi$ !!a{derivation} in $\Log{LK}$ is, maken we $\Gn{\pi}$ zo:
+Als $\pi$ !!a{derivation} in $\Log{LK}$ is, dan is $\Gn{\pi}$ zo gedefinieerd:
 \begin{enumerate}
-\item Bestaat $\pi$ alleen uit een initiële sequent, dus de sequent
-  waarmee de afleiding begint, en is die sequent $\Gamma \Sequent
-  \Delta$, dan is $\Gn{\pi}$
+\item Bestaat $\pi$ alleen uit de beginsequent $\Gamma \Sequent \Delta$, dan is
+  $\Gn{\pi}$
   \[
     \tuple{0, \Gn{\Gamma \Sequent \Delta}}.
   \]
-\item Eindigt $\pi$ met een stap die één of twee premissen heeft, dan
-  nemen we ook de codes op van de afleidingen direct boven die stap.
-  Noem de conclusie $\Gamma \Sequent \Delta$. Noem de eerste directe
-  deelafleiding $\pi_1$ en, als er twee premissen zijn, de tweede
-  $\pi_2$. Dan is $\Gn{\pi}$ bij één premisse het eerste tupel en bij
-  twee premissen het tweede:
+\item Eindigt $\pi$ met een stap met één of twee premissen, met
+  $\Gamma \Sequent \Delta$ als conclusie, en zijn $\pi_1$ en $\pi_2$ de directe
+  deel!!{derivation}s die eindigen in de premissen van die stap, dan is
+  $\Gn{\pi}$ bij één premisse het eerste hieronder, en bij twee premissen het
+  tweede:
   \begin{align*}
     & \tuple{1, \Gn{\pi_1}, \Gn{\Gamma \Sequent \Delta}, k} \text{ of}\\
     & \tuple{2, \Gn{\pi_1}, \Gn{\pi_2}, \Gn{\Gamma \Sequent \Delta}, k}.
   \end{align*}
-  Het getal $k$ zegt welke regel bij de laatste stap is gebruikt. De
-  volgende tabel legt die codes vast:
+  Het getal $k$ hangt af van de regel die bij de laatste stap is gebruikt, en
+  staat in deze tabel:
 
   \begin{tabular}{lccccccc}
     \text{Regel:} & \LeftR{\Weakening} & \RightR{\Weakening} &
@@ -73,7 +68,7 @@ Als $\pi$ !!a{derivation} in $\Log{LK}$ is, maken we $\Gn{\pi}$ zo:
 \end{defn}
 
 \begin{ex}
-  Kijk naar de volgende zeer eenvoudige !!{derivation}:
+  Neem deze heel eenvoudige !!{derivation}:
   \begin{prooftree}
     \Axiom$!A \fCenter !A$
     \RightLabel{\LeftR{\land}}
@@ -81,17 +76,14 @@ Als $\pi$ !!a{derivation} in $\Log{LK}$ is, maken we $\Gn{\pi}$ zo:
     \RightLabel{\RightR{\lif}}
     \UnaryInf$\fCenter (!A \land !B) \lif !A$
   \end{prooftree}
-  De eerste sequent krijgt als G\"odelgetal de code $p_0 = \tuple{0,
-    \Gn{!A \Sequent !A}}$. De afleiding tot en met de conclusie van
-    $\LeftR{\land}$ krijgt als G\"odelgetal de code $p_1 =
-    \tuple{1, p_0, \Gn{!A \land !B \Sequent !A}, 9}$. Het eerste
-    getal is $1$, omdat $\LeftR{\land}$ één premisse heeft. Daarna
-    komen de code van de eerdere afleiding, het G\"odelgetal van de
-    conclusie $!A \land !B \Sequent !A$ en ten slotte regelcode~$9$ voor
-    $\LeftR{\land}$. De hele !!{derivation} krijgt vervolgens als
-    G\"odelgetal de code
-    $\tuple{1, p_1, \Gn{\Sequent (!A \land !B) \lif !A}, 14}$. Voluit
-    is dat
+  Het G\"odelgetal van de beginsequent is $p_0 = \tuple{0,
+    \Gn{!A \Sequent !A}}$. Het G\"odelgetal van de !!{derivation} die eindigt
+  in de conclusie van~$\LeftR{\land}$ is $p_1 =
+    \tuple{1, p_0, \Gn{!A \land !B \Sequent !A}, 9}$ (een $1$ omdat
+  $\LeftR{\land}$ één premisse heeft, dan het G\"odelgetal van de
+  conclusie~$!A \land !B \Sequent !A$, en $9$ omdat dat het nummer is
+  van~$\LeftR{\land}$). Het G\"odelgetal van de hele !!{derivation} is dan
+  $\tuple{1, p_1, \Gn{\Sequent (!A \land !B) \lif !A}, 14}$, dus
   \[
   \tuple{1, \tuple{1, \tuple{0, \Gn{!A \Sequent !A}}, \Gn{!A \land !B \Sequent !A}, 9},
     \Gn{\Sequent (!A \land !B) \lif !A}, 14}.
@@ -99,39 +91,33 @@ Als $\pi$ !!a{derivation} in $\Log{LK}$ is, maken we $\Gn{\pi}$ zo:
 \end{ex}
 
 \begin{explain}
-We hebben nu vastgelegd welk getal bij een !!{derivation} hoort. De
-volgende stap is aantonen dat we uit zo'n getal primitief recursief de
-belangrijke delen en eigenschappen van de afleiding kunnen vinden.
-Sommige dingen kunnen we meteen uit het tupel aflezen. Als $p$ het G\"odelgetal
-van !!a{derivation} is, geeft
-$\fn{EndSeq}(p) = (p)_{(p)_0+1}$ het G\"odelgetal van de eindsequent.
-$\fn{LastRule}(p) = (p)_{(p)_0+2}$ geeft de code van de laatst gebruikte
-regel. De eigenschap $\fn{Sequent}(s)$ definiëren we door
+Nu elke !!{derivation} een code heeft, willen we aan die code ook kunnen aflezen wat er
+voor ons toe doet, en dat moet primitief recursief gaan. Soms is dat eenvoudig. Als
+$p$ het G\"odelgetal van !!a{derivation} is, dan geeft
+$\fn{EndSeq}(p) = (p)_{(p)_0+1}$ ons het G\"odelgetal van de eindsequent, en
+$\fn{LastRule}(p) = (p)_{(p)_0+2}$ de code van de laatste regel. De eigenschap
+$\fn{Sequent}(s)$, gedefinieerd door
 \[
-  \len{s} = 2 \land \bforall{i<\len{(s)_0} + \len{(s)_1}}{\fn{Sent}(((s)_0 \concat (s)_1)_i)}
+  \len{s} = 2 \land \bforall{i<\len{(s)_0} + \len{(s)_1}}{\fn{Sent}(((s)_0 \concat (s)_1)_i)},
 \]
-Zij geldt voor $s$ precies wanneer het getal $s$ het G\"odelgetal van een sequent van
-zinnen is. De eerste eis zegt in woorden dat de code een linker-
-en een rechterkant heeft. Daarna worden die twee rijen samengevoegd en
-wordt elk element als zin gecontroleerd. Andere controles vragen meer
-werk; hieronder geven we daarvan een schets. We willen laten zien dat ``$\pi$ is
-!!a{derivation} van~$!A$ uit~$\Gamma$'' een primitief recursieve
-relatie is van de G\"odelgetallen van $\pi$ en~$!A$.
+geldt voor $s$ precies als $s$ het G\"odelgetal is van een sequent die uit
+!!{sentence}s bestaat. Andere eigenschappen zijn veel lastiger, maar we schetsen in elk
+geval hoe het moet. Waar we naartoe willen, is dat de relatie ``$\pi$ is
+!!a{derivation} van~$!A$ uit~$\Gamma$'' een primitief recursieve relatie is
+tussen de G\"odelgetallen van $\pi$ en~$!A$.
 \end{explain}
 
 \begin{prop}\ollabel{prop:followsby}
-  De eigenschap $\fn{Correct}(p)$ geldt precies als de laatste stap van
-  de !!{derivation}~$\pi$ met G\"odelgetal~$p$ een correcte toepassing
-  van een regel is. Deze eigenschap is primitief recursief.
+  De eigenschap $\fn{Correct}(p)$, die geldt precies als de laatste stap in de
+  !!{derivation}~$\pi$ met G\"odelgetal~$p$ correct is, is primitief recursief.
 \end{prop}
 
 \begin{proof}
-  Een sequent $\Gamma \Sequent \Delta$ kan op twee manieren een
-  initiële sequent zijn. In het eerste geval bestaat er
-  !!a{sentence}~$!A$ en is $\Gamma \Sequent \Delta$ gelijk aan
-  $!A \Sequent !A$. In het tweede geval bestaat er een term~$t$ en is $\Gamma \Sequent \Delta$ gelijk aan
-  $\emptyset \Sequent \eq[t][t]$. Met $\fn{InitSeq}(s)$ testen we dit
-  rechtstreeks op de G\"odelgetallen. De eigenschap geldt precies als
+  $\Gamma \Sequent \Delta$ is een beginsequent als er !!a{sentence}~$!A$ is
+  waarvoor $\Gamma \Sequent \Delta$ de sequent $!A \Sequent !A$ is, of als er een
+  term~$t$ is waarvoor $\Gamma \Sequent \Delta$ de sequent
+  $\emptyset \Sequent \eq[t][t]$ is. Met G\"odelgetallen: $\fn{InitSeq}(s)$
+  geldt precies als
   \begin{align*}
   \bexists{x < s}{} (\fn{Sent}(x) & \land
   s = \tuple{\tuple{x},\tuple{x}})
@@ -140,16 +126,13 @@ relatie is van de G\"odelgetallen van $\pi$ en~$!A$.
   s = \tuple{0, \tuple{\Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)}}}).
   \end{align*}
 
-  Voor elke afleidingsregel~$R$ hebben we daarnaast een test
-  $\fn{FollowsBy}_R(p)$ nodig. De test $\fn{FollowsBy}_R(p)$ geldt
-  precies als $p$ het G\"odelgetal van !!a{derivation}~$\pi$ is en de eindsequent
-  van~$\pi$ door een correcte toepassing van~$R$ volgt uit de
-  afleidingen direct boven de laatste stap van~$\pi$. Ook deze test
-  moeten we primitief recursief kunnen uitvoeren.
+  We moeten ook voor elke afleidingsregel~$R$ laten zien dat de relatie
+  $\fn{FollowsBy}_R(p)$ primitief recursief is. Die zegt dat $p$ het G\"odelgetal van
+  !!a{derivation}~$\pi$ is waarvan de eindsequent met een correcte
+  toepassing van~$R$ volgt uit de directe deel!!{derivation}s.
 
-  Een eenvoudig geval is dat van de regel \RightR{\land}. Als $\pi$
-  eindigt met een correcte toepassing van $\RightR{\land}$, ziet het
-  laatste stuk van de afleiding er zo uit:
+  Een eenvoudig geval is dat van de regel \RightR{\land}. Als $\pi$ eindigt met
+  een correcte $\RightR{\land}$-stap, ziet dat er zo uit:
   \begin{prooftree}
     \AxiomC{}
     \RightLabel{$\pi_1$}
@@ -162,16 +145,14 @@ relatie is van de G\"odelgetallen van $\pi$ en~$!A$.
     \RightLabel{\RightR\land}
     \BinaryInf$\Gamma \fCenter \Delta, !A \land !B$
   \end{prooftree}
-  De laatste stap in de !!{derivation}~$\pi$ is dus precies dan een
-  correcte toepassing van $\RightR{\land}$ als er rijen zinnen
-  $\Gamma$ en $\Delta$ en zinnen $!A$ en $!B$ zijn. De eindsequent
-  van $\pi_1$ moet $\Gamma \Sequent \Delta, !A$ zijn, die van $\pi_2$
-  moet $\Gamma \Sequent \Delta, !B$ zijn, en de eindsequent van $\pi$
-  moet $\Gamma \Sequent \Delta, !A \land !B$ zijn. Dit moet allemaal
-  precies tegelijk gelden. We schrijven
-  dezelfde eisen nu met G\"odelgetallen. Als $s = \Gn{\Gamma \Sequent
-  \Delta}$, dan is $(s)_0 = \Gn{\Gamma}$ en $(s)_1 = \Gn{\Delta}$.
-  Daarom geldt $\fn{FollowsBy}_{\RightR{\land}}(p)$ precies als
+  De laatste stap in de !!{derivation} $\pi$ is dus een correcte toepassing van
+  $\RightR{\land}$ precies als er rijen !!{sentence}s $\Gamma$ en $\Delta$ zijn,
+  en twee !!{sentence}s $!A$ en~$!B$, waarvoor $\Gamma \Sequent \Delta, !A$ de
+  eindsequent van $\pi_1$ is, $\Gamma \Sequent \Delta, !B$ de eindsequent van
+  $\pi_2$, en $\Gamma \Sequent \Delta, !A \land !B$ de eindsequent van $\pi$. Dat
+  hoeven we alleen nog te vertalen in G\"odelgetallen. Als
+  $s = \Gn{\Gamma \Sequent \Delta}$, dan is $(s)_0 = \Gn{\Gamma}$ en
+  $(s)_1 = \Gn{\Delta}$. Dus geldt $\fn{FollowsBy}_{\RightR{\land}}(p)$ precies als
 \begin{align*}
 & \bexists{g < p}{\bexists{d < p}{\bexists{a < p}{\bexists{b < p}{\quad}}}} \\
 & \qquad \fn{EndSequent}(p) =
@@ -181,22 +162,20 @@ relatie is van de G\"odelgetallen van $\pi$ en~$!A$.
 & \qquad \fn{EndSequent}((p)_2) = \tuple{g, d \concat \tuple{b}} \land {}\\
 & \qquad (p)_0 = 2 \land \fn{LastRule}(p) = 10.
 \end{align*}
-De eerste regel zegt dat er een rij~($\Gamma$) met G\"odelgetal~$g$, een
-rij~($\Delta$) met G\"odelgetal~$d$, !!a{formula}~($!A$) met
-G\"odelgetal~$a$ en !!a{formula}~($!B$) met G\"odelgetal~$b$ zijn. Daarna
-staat dat de eindsequent van $\pi$ gelijk is aan $\Gamma \Sequent
-\Delta, !A \land !B$; die van $\pi_1$ aan $\Gamma \Sequent \Delta,
-!A$; die van $\pi_2$ aan $\Gamma \Sequent \Delta, !B$; en dat $\pi$
-twee directe deelafleidingen heeft en als laatste regel
-$\RightR\land$, met code~$10$.
+De regels zeggen achtereenvolgens: ``er is een rij~($\Gamma$) met
+G\"odelgetal~$g$, er is een rij~($\Delta$) met G\"odelgetal~$d$, er is
+!!a{formula}~($!A$) met G\"odelgetal~$a$, en er is !!a{formula}~($!B$) met
+G\"odelgetal~$b$'', en daarvoor geldt: ``de eindsequent van $\pi$ is
+$\Gamma \Sequent \Delta, !A \land !B$'', ``de eindsequent van $\pi_1$ is
+$\Gamma \Sequent \Delta, !A$'', ``de eindsequent van $\pi_2$ is
+$\Gamma \Sequent \Delta, !B$'', en ``$\pi$ heeft twee directe deelafleidingen, en
+de laatste regel is $\RightR\land$ (met nummer~$10$)''.
 
-De laatste stap van~$\pi$ is precies dan een correcte toepassing van
-$\RightR\lexists$ als er
-rijen $\Gamma$ en $\Delta$, !!a{formula}~$!A$, een variabele~$x$ en een term~$t$ zijn. De eindsequent van $\pi$ moet dan
-$\Gamma \Sequent \Delta, \lexists[x][!A]$ zijn. Die van de directe
-deelafleiding $\pi_1$ moet $\Gamma \Sequent \Delta,
-\Subst{!A}{t}{x}$ zijn. Op de G\"odelgetallen wordt dat de volgende test:
-$\fn{FollowsBy}_{\RightR\lexists}(p)$ geldt precies als
+De laatste stap in~$\pi$ is een correcte toepassing van $\RightR\lexists$ precies
+als er rijen $\Gamma$ en $\Delta$ zijn, !!a{formula}~$!A$, een variabele~$x$ en
+een term~$t$, waarvoor $\Gamma \Sequent \Delta, \lexists[x][!A]$ de eindsequent
+van $\pi$ is en $\Gamma \Sequent \Delta, \Subst{!A}{t}{x}$ de eindsequent van
+$\pi_1$. In G\"odelgetallen: $\fn{FollowsBy}_{\RightR\lexists}(p)$ geldt precies als
 \begin{align*}
   & \bexists{g<p}{\bexists{d<p}{\bexists{a<p}{\bexists{x<p}{\bexists{t<p}{\quad}}}}}\\& \qquad \fn{EndSequent}(p) =
   \tuple{
@@ -210,8 +189,7 @@ $\fn{FollowsBy}_{\RightR\lexists}(p)$ geldt precies als
   } \land {}\\
   & \qquad (p)_0 = 1 \land \fn{LastRule}(p) = 18.
 \end{align*}
-De complete test $\fn{Correct}(p)$ combineren we uit de tests voor de
-afzonderlijke regels:
+Dan definiëren we $\fn{Correct}(p)$ als
 \begin{multline*}
   \fn{Sequent}(\fn{EndSequent}(p)) \land {}\\
   [(\fn{LastRule}(p) = 1 \land
@@ -219,9 +197,9 @@ afzonderlijke regels:
   (\fn{LastRule}(p) = 20 \land \fn{FollowsBy}_{\eq}(p)) \lor {}\\
   (p)_0 = 0 \land \fn{InitSeq}(\fn{EndSequent}(p))]
 \end{multline*}
-De eerste regel controleert dat de eindsequent van~$d$ echt een
-sequent van !!{sentence}s is. De laatste regel behandelt een code~$p$
-die alleen uit een initiële sequent bestaat.
+De eerste regel zorgt ervoor dat de eindsequent van~$d$ ook echt een sequent is
+die uit !!{sentence}s bestaat. De laatste regel is er voor het geval dat $p$
+alleen een beginsequent is.
 \end{proof}
 
 \begin{prob}
@@ -233,25 +211,22 @@ die alleen uit een initiële sequent bestaat.
   \item $\fn{FollowsBy}_{\eq}(p)$,
   \item $\fn{FollowsBy}_{\RightR{\lforall}}(p)$.
   \end{enumerate}
-  Bij de laatste eigenschap is nog een extra test nodig. U moet
-  primitief recursief kunnen controleren of de laatste stap van de
-  !!{derivation} met G\"odelgetal~$p$ aan de eigenvariabelevoorwaarde
-  voldoet. Dat betekent hier dat de eigenvariabele~$a$ van
+  Bij de laatste moet je ook laten zien dat je primitief recursief kunt testen of
+  de laatste stap van de !!{derivation} met G\"odelgetal~$p$ aan de
+  eigenvariabelevoorwaarde voldoet, dus of de eigenvariabele~$a$ van
   $\RightR{\lforall}$ niet in de eindsequent voorkomt.
   \end{prob}
 
 \begin{prop}
   \ollabel{prop:deriv}
-  De relatie $\fn{Deriv}(p)$ geldt precies als $p$ het G\"odelgetal van
-  een correcte !!{derivation}~$\pi$ is. Deze relatie is primitief
-  recursief.
+  De relatie $\fn{Deriv}(p)$, die geldt als $p$ het G\"odelgetal van een correcte
+  !!{derivation}~$\pi$ is, is primitief recursief.
 \end{prop}
 
 \begin{proof}
-  !!^a{derivation}~$\pi$ is correct als elke stap een regel correct
-  toepast. Dat is hetzelfde als eisen dat elke deelafleiding met een
-  correcte laatste stap eindigt. De codes van al die deelafleidingen
-  staan in één rij. Daarom geldt $\fn{Deriv}(d)$ precies als
+  !!^a{derivation}~$\pi$ is correct als elke stap erin een correcte toepassing van
+  een regel is, dus als elk van de deel!!{derivation}s eindigt met een correcte
+  stap. Dus geldt $\fn{Deriv}(d)$ precies als
   \[
   \bforall{i<\len{\fn{SubtreeSeq}(p)}}{\fn{Correct}((\fn{SubtreeSeq}(p))_i)}.
   \]
@@ -259,32 +234,29 @@ die alleen uit een initiële sequent bestaat.
 
 
 \begin{prop}
-Stel dat $\Gamma$ een primitief recursieve verzameling
-!!{sentence}s is. De relatie $\Prf[\Gamma](x, y)$ zegt het volgende:
-$x$ is de code van !!a{derivation}~$\pi$ met eindsequent
-$\Gamma_0 \Sequent !A$, waarbij $\Gamma_0 \subseteq \Gamma$ eindig
-is, en $y$ is het G\"odelgetal van~$!A$. Deze relatie is
-primitief recursief.
+Stel dat $\Gamma$ een primitief recursieve verzameling !!{sentence}s is. Dan is de
+relatie $\Prf[\Gamma](x, y)$ primitief recursief, die zegt: ``$x$ is de code van
+!!a{derivation}~$\pi$ van $\Gamma_0 \Sequent !A$ voor een of andere eindige
+$\Gamma_0 \subseteq \Gamma$, en $y$ is het G\"odelgetal van~$!A$''.
 \end{prop}
 
 \begin{proof}
-Stel dat de eigenschap ``$y \in \Gamma$'' wordt gegeven door het
-primitief recursieve predicaat~$R_\Gamma(y)$. We moeten laten zien dat
-$\Prf[\Gamma](x, y)$ primitief recursief is. Deze relatie geldt precies
-als $y$ het G\"odelgetal van !!a{sentence}~$!A$ is en $x$ een
-$\Log{LK}$-!!{derivation} codeert waarvan de eindsequent
-$\Gamma_0 \Sequent !A$ is.
+Stel dat ``$y \in \Gamma$'' wordt gegeven door het primitief recursieve
+predicaat~$R_\Gamma(y)$. We moeten laten zien dat $\Prf[\Gamma](x, y)$ primitief
+recursief is. Die relatie geldt precies als $y$ het G\"odelgetal van een zin~$!A$
+is en $x$~de code van een $\Log{LK}$-!!{derivation} met eindsequent
+$\Gamma_0 \Sequent !A$.
 
-Uit de vorige propositie weten we al dat $\fn{Deriv}(x)$ primitief
-recursief is. Die test geldt precies als $x$ een correcte
-!!{derivation}~$\pi$ in $\Log{LK}$ codeert. Als $x$ zo'n code is, geeft
-$\fn{EndSequent}(x)$ de code van de eindsequent van~$\pi$. Het deel
-$(\fn{EndSequent}(x))_0$ codeert de linkerkant en het deel
-$(\fn{EndSequent}(x))_1$ de rechterkant. De rechterkant van de
-eindsequent van~$\pi$ is precies de ene zin~$!A$ als
-$\len{(\fn{EndSequent}(x))_1} = 1 \land ((\fn{EndSequent}(x))_1)_0 = x$. De linkerkant van de eindsequent van $\pi$ is vanzelf een eindige
-rij. We hoeven alleen uit te drukken dat elke zin daarin tot~$\Gamma$
-behoort. Daarom definiëren we $\Prf[\Gamma](x, y)$ door
+Volgens de vorige propositie is de eigenschap $\fn{Deriv}(x)$ primitief recursief,
+die geldt precies als $x$ de code van een correcte !!{derivation}~$\pi$ in
+$\Log{LK}$ is. Als $x$ zo'n code is, dan is $\fn{EndSequent}(x)$ de code van de
+eindsequent van~$\pi$. Dus is $(\fn{EndSequent}(x))_0$ de code van de linkerkant
+daarvan, en $(\fn{EndSequent}(x))_1$ die van de rechterkant. ``De rechterkant van
+de eindsequent van~$\pi$ is~$!A$'' kunnen we dus uitdrukken als
+$\len{(\fn{EndSequent}(x))_1} = 1 \land ((\fn{EndSequent}(x))_1)_0 = x$. De
+linkerkant van de eindsequent van $\pi$ is natuurlijk vanzelf eindig, dus daarover
+hoeven we alleen nog te zeggen dat elke zin erin in~$\Gamma$ zit. We kunnen
+$\Prf[\Gamma](x, y)$ dus definiëren door
 \begin{align*}
 &
 \fn{Deriv}(x) \land {} \\

@@ -9,42 +9,33 @@
 \olfileid[nl-gewoon]{tur}{und}{dec}
 \olsection{Het beslissingsprobleem: kunnen we geldigheid altijd bepalen?}
 
-De logica van de eerste orde heet \emph{beslisbaar} als er een vaste
-uitvoerbare methode bestaat die bij iedere gegeven !!{sentence} bepaalt of
-die geldig is. Zo'n methode bestaat niet. Het probleem om de geldigheid
-van eerste-ordezinnen te bepalen heeft dus geen oplossing.
+We noemen de eerste-ordelogica \emph{beslisbaar} precies als er een vast stappenplan is om van elke
+!!{sentence} die je krijgt te bepalen of die geldig is. Zo'n stappenplan blijkt er niet te zijn: het
+probleem om te beslissen of eerste-ordezinnen geldig zijn, is onoplosbaar.
 
-We bewijzen eerst een precieze versie van dit negatieve resultaat voor
-turingmachines. Stel dat we een eerste-orde-!!{sentence} op de band zetten.
-De bedoelde machine zou altijd moeten stoppen. Zij zou $1$ moeten
-uitvoeren als de !!{sentence} geldig is en~$0$ als die niet geldig is. We
-bewijzen dat zo'n turingmachine niet bestaat. Waarom is dat genoeg?
-Volgens de Church--Turing-these kan een turingmachine iedere functie
-berekenen waarvoor überhaupt een vaste uitvoerbare methode bestaat.
-Als deze ``geldigheidsfunctie'' effectief te berekenen was, kon een
-turingmachine haar dus berekenen. We bewijzen dat dit niet kan. Daarom
-bestaat er ook geen andere effectieve methode voor deze functie.
+Dat is een belangrijk negatief resultaat. Om het te krijgen, bewijzen we dat een turingmachine het
+beslissingsprobleem niet kan oplossen. We laten dus zien dat er geen turingmachine is die, telkens
+als ze begint met een eerste-orde!!{sentence} op de band, uiteindelijk stopt, en dan $1$ geeft als
+die !!{sentence} geldig is en~$0$ als dat niet zo is. Volgens de these van Church en Turing is elke
+berekenbare functie turingberekenbaar. Was er voor deze ``geldigheidsfunctie'' dus
+ook maar enig vast stappenplan, dan was ze turingberekenbaar. En is ze niet turingberekenbaar, dan is er
+ook geen vast stappenplan voor.
 
-We leiden het stopprobleem nu tot het beslissingsprobleem terug. Dat
-heet een reductie. We hebben al bewezen dat geen turingmachine de
-functie~$h(e,w)$ kan berekenen. Deze functie heeft de waarde~$1$ als de
-door~$e$ beschreven turingmachine bij invoer~$w$ stopt. Anders heeft zij
-de waarde~$0$. Stel nu dat een turingmachine de geldigheid van
-eerste-ordezinnen kan beslissen. We laten zien hoe we daarmee ook~$h$
-kunnen berekenen. Maar geen turingmachine kan $h$ berekenen. Er kan dus ook geen
-turingmachine bestaan die geldigheid beslist.
+Ons plan is om het stopprobleem tot het beslissingsprobleem te herleiden. Daarmee bedoelen we het
+volgende. We hebben bewezen dat de functie~$h(e,w)$ niet turingberekenbaar is, de functie die $1$
+geeft als de turingmachine die~$e$ beschrijft bij invoer~$w$ stopt, en anders~$0$. We gaan laten
+zien: als er een turingmachine is die beslist of eerste-ordezinnen geldig zijn, dan is er ook een
+turingmachine die~$h$ berekent. Maar geen turingmachine kan $h$ berekenen, en dus kan er ook geen
+turingmachine zijn die geldigheid beslist.
 
-De eerste stap werkt voor iedere invoer~$w$ en iedere turingmachine~$M$.
-We kunnen op een vaste uitvoerbare manier !!a{sentence} $!T(M, w)$
-beschrijven. Die zin legt de instructies van~$M$ en de invoer~$w$ vast.
-We kunnen ook !!a{sentence}~$!E(M, w)$ beschrijven. Die tweede zin zegt dat
-``$M$ uiteindelijk stopt''. De twee zinnen voldoen aan:
+De eerste stap van dat plan is om te laten zien dat we bij elke invoer~$w$ en elke
+turingmachine~$M$ met een vast stappenplan twee zinnen kunnen opschrijven: !!a{sentence} $!T(M, w)$
+die de instructies van~$M$ en de invoer~$w$ weergeeft, en !!a{sentence}~$!E(M, w)$ die zegt: ``$M$
+stopt uiteindelijk''. En wel zo dat
 \begin{quote}
-  $\Entails !T(M, w) \lif !E(M,w)$ precies als $M$ stopt bij invoer~$w$.
+  $\Entails !T(M, w) \lif !E(M,w)$ precies als $M$ bij invoer~$w$ stopt.
 \end{quote}
-Het grootste deel van het bewijs beschrijft de zinnen $!T(M, w)$
-en~$!E(M, w)$. Daarna controleren we de beslissende eigenschap. De zin
-$!T(M, w) \lif !E(M, w)$ is precies dan geldig als $M$~bij invoer~$w$
-stopt.
+Het grootste deel van ons bewijs bestaat eruit dat we die zinnen $!T(M, w)$ en~$!E(M, w)$
+beschrijven, en nagaan dat $!T(M, w) \lif !E(M, w)$ geldig is precies als $M$~bij invoer~$w$ stopt.
 
 \end{document}

@@ -13,51 +13,46 @@
 \olsection{\usetoken{P}{derivation}}
 
 \begin{explain}
-We weten nu hoe een beginsequent eruitziet en welke afleidingsregels er
-zijn. Vanuit die onderdelen bouwen we de !!{derivation}s in de
-sequentencalculus stap voor stap op. Dat heet inductief opbouwen. Een
-!!{derivation} bestaat óf alleen uit een beginsequent, óf uit één of
-twee !!{derivation}s met daarna één afleidingsstap.
+We weten nu hoe een beginsequent eruitziet, en we kennen de afleidingsregels. Daaruit
+bouwen we de !!{derivation}s in de sequentencalculus inductief op: !!a{derivation} is een
+beginsequent op zichzelf, of een of twee !!{derivation}s met een afleidingsstap
+erachteraan.
 \end{explain}
 
 \begin{defn}[$\Log{LK}$ !!{derivation}]
-Een \emph{$\Log{LK}$-!!{derivation}} van een sequent~$S$ is een boom
-met eindig veel sequenten. Die boom moet aan de volgende voorwaarden
-voldoen:
+Een \emph{$\Log{LK}$-!!{derivation}} van een sequent~$S$ is een eindige boom van
+sequenten waarvoor dit geldt:
 \begin{enumerate}
-\item Bovenaan in de boom staan beginsequenten.
+\item De bovenste sequenten van de boom zijn beginsequenten.
 \item De onderste sequent van de boom is~$S$.
-\item Elke sequent in de boom behalve $S$ is een uitgangspunt voor een
-  correct toegepaste afleidingsregel. De conclusie van die regel staat
-  direct onder die sequent in de boom.
+\item Elke sequent in de boom behalve $S$ is een premisse van een goed toegepaste
+afleidingsregel waarvan de conclusie in de boom direct onder die sequent staat.
 \end{enumerate}
-We noemen $S$ dan de \emph{eindsequent} van de !!{derivation}. Ook
-zeggen we dat $S$ \emph{!!{derivable} is in $\Log{LK}$} (of
+Dan heet $S$ de \emph{eindsequent} van de !!{derivation}, en zeggen we dat $S$ \emph{!!{derivable} is in $\Log{LK}$} (of
 $\Log{LK}$-!!{derivable}).
 \end{defn}
 
 \begin{ex}
-Elke beginsequent is zelf al !!a{derivation}. Dat geldt bijvoorbeeld
-voor $!C \Sequent !C$. We krijgen daaruit een nieuwe !!{derivation} als
-we bijvoorbeeld de regel $\LeftR{\Weakening}$ toepassen:
+Elke beginsequent, bijvoorbeeld $!C \Sequent !C$, is !!a{derivation}. Daaruit
+krijgen we een nieuwe !!{derivation} door bijvoorbeeld de regel
+$\LeftR{\Weakening}$ toe te passen:
 \begin{prooftree}
 \Axiom$ \Gamma \fCenter \Delta $
 \RightLabel{\LeftR{\Weakening}}
 \UnaryInf$ !A, \Gamma \fCenter \Delta$
 \end{prooftree}
-Deze regel is algemeen: voor $!A$ mogen we elke !!{sentence} invullen,
-dus ook~$!D$. We willen de premisse laten samenvallen met onze
-beginsequent $!C \Sequent !C$. Daarom vullen we voor zowel $\Gamma$ als
-$\Delta$ precies~$!C$ in. De conclusie wordt dan $!D, !C \Sequent !C$.
-Het volgende is dus !!a{derivation}:
+Maar de regel is algemeen bedoeld: voor de $!A$ in de regel mogen we elke
+!!{sentence} invullen, ook~$!D$ bijvoorbeeld. Moet de premisse gelijk zijn aan onze
+beginsequent $!C \Sequent !C$, dan zijn $\Gamma$ en $\Delta$ allebei gewoon~$!C$, en
+dan wordt de conclusie $!D, !C \Sequent !C$. Dit is dus !!a{derivation}:
 \begin{prooftree}
 \Axiom$ !C \fCenter !C $
 \RightLabel{\LeftR{\Weakening}}
 \UnaryInf$ !D, !C \fCenter !C$
 \end{prooftree}
-Nu kunnen we nog een regel toepassen. Met $\LeftR{\Exchange}$ mogen we
-twee !!{sentence}s aan de linkerkant van plaats laten wisselen. Het
-volgende is dus ook een correcte !!{derivation}:
+Nu kunnen we nog een regel toepassen, zeg $\LeftR{\Exchange}$, waarmee we links twee
+!!{sentence}s van plaats mogen laten wisselen. Dit is dus ook een correcte
+!!{derivation}:
 \begin{prooftree}
 \Axiom$ !C \fCenter !C $
 \RightLabel{\LeftR{\Weakening}}
@@ -65,33 +60,32 @@ volgende is dus ook een correcte !!{derivation}:
 \RightLabel{\LeftR{\Exchange}}
 \UnaryInf$ !C, !D \fCenter !C$
 \end{prooftree}
-De gebruikte regel heeft de volgende algemene vorm:
+De regel die we hier hebben toegepast, was zo gegeven:
 \begin{prooftree}
 \Axiom$ \Gamma, !A, !B, \Pi \fCenter \Delta $
 \RightLabel{\LeftR{\Exchange}}
 \UnaryInf$ \Gamma, !B, !A, \Pi \fCenter \Delta,$
 \end{prooftree}
-In onze toepassing zijn $\Gamma$ en $\Pi$ allebei leeg en is $\Delta$
-gelijk aan $!C$. Voor $!A$ vullen we $!D$ in en voor $!B$ vullen we
-$!C$ in. Vrijwel op dezelfde manier zien we dat
+In onze toepassing zijn $\Gamma$ en $\Pi$ allebei leeg, is $\Delta$ onze $!C$, en
+wordt de rol van $!A$ gespeeld door $!D$ en die van $!B$ door~$!C$. Op bijna dezelfde
+manier zien we dat ook
 \begin{prooftree}
 \Axiom$ !D \fCenter !D $
 \RightLabel{\LeftR{\Weakening}}
 \UnaryInf$ !C, !D \fCenter !D$
 \end{prooftree}
-!!a{derivation} is. We kunnen deze twee !!{derivation}s nu combineren
-met $\RightR{\land}$. Die regel heeft de vorm
+!!a{derivation} is. En nu kunnen we die twee !!{derivation}s met $\RightR{\land}$
+combineren. Die regel was
 \begin{prooftree}
 \Axiom$\Gamma \fCenter \Delta, !A$
 \Axiom$ \Gamma \fCenter \Delta, !B$
 \RightLabel{\RightR{\land}}
 \BinaryInf$ \Gamma \fCenter \Delta, !A \land !B $
 \end{prooftree}
-De premissen van deze regel moeten precies gelijk zijn aan de laatste
-sequenten van de twee !!{derivation}s. Daarom is $\Gamma$ hier $!C,
-!D$, is $\Delta$ leeg, is $!A$ gelijk aan $!C$ en is $!B$ gelijk aan
-$!D$. Alleen dan klopt de afleidingsstap. De conclusie is dus $!C, !D
-\Sequent !C \land !D$.
+In ons geval moeten de premissen gelijk zijn aan de laatste sequenten van de twee
+!!{derivation}s. Dat betekent dat $\Gamma$ gelijk is aan $!C, !D$, dat $\Delta$ leeg
+is, dat $!A$ gelijk is aan $!C$, en $!B$ aan $!D$. Wil de stap kloppen, dan is de
+conclusie dus $!C, !D \Sequent !C \land !D$.
 \begin{prooftree}
 \Axiom$ !C \fCenter !C $
 \RightLabel{\LeftR{\Weakening}}
@@ -104,8 +98,8 @@ $!D$. Alleen dan klopt de afleidingsstap. De conclusie is dus $!C, !D
 \RightLabel{\RightR{\land}}
 \BinaryInf$ !C, !D \fCenter !C \land !D $
 \end{prooftree}
-We kunnen de twee premissen ook omdraaien. Dan is $!A$ gelijk aan $!D$
-en $!B$ aan~$!C$.
+We kunnen de premissen natuurlijk ook omdraaien. Dan is $!A$ gelijk aan $!D$ en $!B$
+aan~$!C$.
 \begin{prooftree}
 \Axiom$ !D \fCenter !D $
 \RightLabel{\LeftR{\Weakening}}

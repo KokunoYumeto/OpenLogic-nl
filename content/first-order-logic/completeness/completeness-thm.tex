@@ -13,60 +13,58 @@
 \olsection{De volledigheidsstelling}
 
 \begin{explain}
-Nu voegen we de eerdere resultaten samen. Dat levert de
-volledigheidsstelling op.
+Nu zetten we alles wat we hebben bij elkaar, en dan zijn we er: de
+volledigheidsstelling.
 \end{explain}
 
 \begin{thm}[Volledigheidsstelling]
 \ollabel{thm:completeness}
-Neem een verzameling !!{sentence}s~$\Gamma$. Als $\Gamma$ consistent is,
-dan is de verzameling vervulbaar.
+Laat $\Gamma$ een verzameling !!{sentence}s zijn. Als $\Gamma$ consistent
+is, dan is $\Gamma$ vervulbaar.
 \end{thm}
 
 \begin{proof}
-Neem aan dat $\Gamma$ consistent is.\iftag{FOL}{ Volgens
-  \olref[hen]{lem:henkin} bestaat er een verzadigde consistente
-  verzameling $\Gamma' \supseteq \Gamma$.}{} Het lemma van Lindenbaum,
-\olref[lin]{lem:lindenbaum}, geeft vervolgens een
-$\Gamma^* \supseteq \iftag{FOL}{\Gamma'}{\Gamma}$ die consistent en
-!!{complete} is.
+Stel dat $\Gamma$ consistent is.\iftag{FOL}{ Volgens
+  \olref[hen]{lem:henkin} is er een verzadigde consistente
+  verzameling $\Gamma' \supseteq \Gamma$.}{} Volgens het lemma van
+Lindenbaum (\olref[lin]{lem:lindenbaum}) is er dan een $\Gamma^* \supseteq
+\iftag{FOL}{\Gamma'}{\Gamma}$ die consistent en !!{complete} is.
 \iftag{FOL}{
-  Omdat $\Gamma' \subseteq \Gamma^*$, geldt voor elke
-  !!{formula}~$!A(x)$ dat $\Gamma^*$ !!a{sentence} van deze vorm bevat:
+  Omdat $\Gamma' \subseteq \Gamma^*$, zit er voor elke
+  !!{formula}~$!A(x)$ in~$\Gamma^*$ !!a{sentence} van de vorm
   \iftag{prvEx}
         {$\lexists[x][!A(x)] \lif !A(c)$}
-        {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c)$}
-  en daarom is $\Gamma^*$ verzadigd. Bevat $\Gamma$ geen~$\eq$, dan zegt}{Dan zegt}
-\olref[mod]{lem:truth} dat
+        {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c)$}.
+  Dus is ook $\Gamma^*$ verzadigd. Komt~$\eq$ niet in $\Gamma$ voor, dan
+  zegt}{Dan zegt} \olref[mod]{lem:truth} dat
 $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ precies als
-$!A \in \Gamma^*$. Dus geldt voor elke
-$!A \in \Gamma$ dat
-$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$. Daarmee is
-$\Gamma$ vervulbaar.\iftag{FOL}{ Bevat $\Gamma$ wel~$\eq$, dan zegt
-  \olref[ide]{lem:truth} voor elke !!{sentence}~$!A$ dat
-  $\Sat{\equivclass{M}{\approx}}{!A}$ precies als
-  $!A \in \Gamma^*$. Dus geldt $\Sat{\equivclass{M}{\approx}}{!A}$ voor
-  elke $!A \in \Gamma$. Ook in dit geval is $\Gamma$ vervulbaar.}{}
+$!A \in \Gamma^*$. Dus geldt ook voor alle $!A \in \Gamma$ dat
+$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$, en is $\Gamma$
+vervulbaar.\iftag{FOL}{ Komt~$\eq$ wel in $\Gamma$ voor, dan geldt volgens
+  \olref[ide]{lem:truth} voor alle !!{sentence}s~$!A$:
+  $\Sat{\equivclass{M}{\approx}}{!A}$ precies als $!A \in \Gamma^*$. Dan geldt ook $\Sat{\equivclass{M}{\approx}}{!A}$ voor alle $!A \in
+  \Gamma$, en is $\Gamma$ weer vervulbaar.}{}
 \end{proof}
 
 \begin{cor}[Volledigheidsstelling, tweede formulering]
 \ollabel{cor:completeness}
-Voor elke $\Gamma$ en elke !!{sentence}~$!A$ geldt: als
-$\Gamma \Entails !A$, dan $\Gamma \Proves !A$.
+Voor alle $\Gamma$ en alle !!{sentence}s~$!A$ geldt: als $\Gamma \Entails
+!A$, dan $\Gamma \Proves !A$.
 \end{cor}
 
 \begin{proof}
-De $\Gamma$ in \olref{cor:completeness} en die in
-\olref{thm:completeness} zijn beide universeel gekwantificeerd. Om ze
-niet door elkaar te halen, schrijven we de eerdere stelling met een
-andere letter. Voor elke verzameling !!{sentence}s~$\Delta$ geldt: als
-$\Delta$ consistent is, dan is zij vervulbaar. De contrapositie zegt:
-als $\Delta$ niet vervulbaar is, dan is $\Delta$ inconsistent. Met die vorm bewijzen we het directe gevolg.
+Let op: \olref{cor:completeness} en \olref{thm:completeness} gaan allebei
+over álle~$\Gamma$, en de $\Gamma$ van de ene hoeft niet de $\Gamma$ van de
+andere te zijn. Om onszelf niet in de war te brengen, zeggen we de stelling nog een keer,
+met een andere letter: voor elke
+verzameling !!{sentence}s~$\Delta$ geldt: als $\Delta$ consistent is, dan is
+$\Delta$ vervulbaar. Met contrapositie: als $\Delta$ niet vervulbaar is, dan
+is $\Delta$ inconsistent. Dat gaan we gebruiken.
 
-Neem aan dat $\Gamma \Entails !A$. Volgens
+Stel dat $\Gamma \Entails !A$. Volgens
 \olref[syn][sem]{prop:entails-unsat} is $\Gamma \cup \{\lnot !A\}$ dan
-onvervulbaar. Neem nu $\Gamma \cup \{\lnot !A\}$ als $\Delta$. De vorige
-vorm van \olref{thm:completeness} zegt dan dat
+onvervulbaar. Neem nu $\Gamma \cup \{\lnot !A\}$ als onze $\Delta$. Dan zegt
+\olref{thm:completeness}, in de vorm die we net hebben opgeschreven, dat
 $\Gamma \cup \{\lnot !A\}$ inconsistent is. Volgens
 \iftag{FOL}{%
   \tagrefs{prfAX/{fol:axd:prv:prop:prov-incons},
@@ -76,49 +74,31 @@ $\Gamma \cup \{\lnot !A\}$ inconsistent is. Volgens
   \tagrefs{prfAX/{pl:axd:prv:prop:prov-incons},
     prfSC/{pl:seq:prv:prop:prov-incons},
     prfND/{pl:ntd:prv:prop:prov-incons},
-    prfTab/{pl:tab:prv:prop:prov-incons}}},
-$\Gamma \Proves !A$.
+    prfTab/{pl:tab:prv:prop:prov-incons}}}
+geldt dan $\Gamma \Proves !A$.
 \end{proof}
 
 \tagprob{FOL}
 \begin{prob}
-Gebruik \olref[fol][com][cth]{cor:completeness} om
-\olref[fol][com][cth]{thm:completeness} te bewijzen. Laat zo zien dat de
-twee formuleringen van de volledigheidsstelling hetzelfde zeggen.
+Bewijs \olref[fol][com][cth]{thm:completeness} met behulp van \olref[fol][com][cth]{cor:completeness}, en laat zo zien dat de twee formuleringen van de volledigheidsstelling op hetzelfde neerkomen.
 \end{prob}
 \tagendprob
 
 \tagprob{notFOL}
 \begin{prob}
-Gebruik \olref[pl][com][cth]{cor:completeness} om
-\olref[pl][com][cth]{thm:completeness} te bewijzen. Laat zo zien dat de
-twee formuleringen van de volledigheidsstelling hetzelfde zeggen.
+Bewijs \olref[pl][com][cth]{thm:completeness} met behulp van \olref[pl][com][cth]{cor:completeness}, en laat zo zien dat de twee formuleringen van de volledigheidsstelling op hetzelfde neerkomen.
 \end{prob}
 \tagendprob
 
 \tagprob{FOL}
 \begin{prob}
-Een volledig !!{derivation}{}ssysteem moet sterk genoeg zijn om van elke
-onvervulbare verzameling te bewijzen dat zij inconsistent is. Welke
-regels van !!{derivation} waren nodig voor het volledigheidsbewijs? Zijn
-er regels die nergens in dat bewijs worden gebruikt? Maak een lijst of
-diagram. Geef daarin voor elke regel van !!{derivation} aan in welke
-voorafgaande resultaten zij wordt gebruikt op weg naar
-\olref[fol][com][cth]{thm:completeness}. Noteer ook regels die in deze
-bewijzen stilzwijgend worden gebruikt.
+Wil een !!{derivation}{}ssysteem volledig zijn, dan moeten de regels sterk genoeg zijn om van elke onvervulbare verzameling te bewijzen dat ze inconsistent is. Welke !!{derivation}{}sregels hadden we nodig om volledigheid te bewijzen? Zijn er ook regels die nergens in het bewijs worden gebruikt? Om daar achter te komen, maak je een lijst of een diagram dat laat zien welke !!{derivation}{}sregels zijn gebruikt in welke resultaten op weg naar het bewijs van \olref[fol][com][cth]{thm:completeness}. Let er goed op of er in die bewijzen ook ergens stilzwijgend een regel wordt gebruikt, en schrijf dat er dan bij.
 \end{prob}
 \tagendprob
 
 \tagprob{notFOL}
 \begin{prob}
-Een volledig !!{derivation}{}ssysteem moet sterk genoeg zijn om van elke
-onvervulbare verzameling te bewijzen dat zij inconsistent is. Welke
-regels van !!{derivation} waren nodig voor het volledigheidsbewijs? Zijn
-er regels die nergens in dat bewijs worden gebruikt? Maak een lijst of
-diagram. Geef daarin voor elke regel van !!{derivation} aan in welke
-voorafgaande resultaten zij wordt gebruikt op weg naar
-\olref[pl][com][cth]{thm:completeness}. Noteer ook regels die in deze
-bewijzen stilzwijgend worden gebruikt.
+Wil een !!{derivation}{}ssysteem volledig zijn, dan moeten de regels sterk genoeg zijn om van elke onvervulbare verzameling te bewijzen dat ze inconsistent is. Welke !!{derivation}{}sregels hadden we nodig om volledigheid te bewijzen? Zijn er ook regels die nergens in het bewijs worden gebruikt? Om daar achter te komen, maak je een lijst of een diagram dat laat zien welke !!{derivation}{}sregels zijn gebruikt in welke resultaten op weg naar het bewijs van \olref[pl][com][cth]{thm:completeness}. Let er goed op of er in die bewijzen ook ergens stilzwijgend een regel wordt gebruikt, en schrijf dat er dan bij.
 \end{prob}
 \tagendprob
 

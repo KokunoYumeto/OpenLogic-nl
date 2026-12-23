@@ -13,28 +13,27 @@
       {\olfileid[nl-gewoon]{fol}{ntd}{ppr}}
       {\olfileid[nl-gewoon]{pl}{ntd}{ppr}}
 
-\olsection{\usetoken{S}{derivability} en de logische verbindingstekens}
+\olsection{\usetoken{S}{derivability} en de verbindingstekens}
 
 \begin{explain}
-  We laten zien dat de relatie~$\Proves$ voor natuurlijke deductie
-  sterk genoeg is om enkele basisfeiten over de propositionele
-  connectieven, dus de logische verbindingstekens, te bewijzen.
-  Voorbeelden zijn $!A \land !B \Proves !A$ en
-  $!A, !A \lif !B \Proves !B$ (modus ponens). Deze feiten hebben we
-  nodig voor het bewijs van de volledigheidsstelling.
+  We laten zien dat je met natuurlijke deductie een aantal basisfeiten over
+  de verbindingstekens en de relatie~$\Proves$ (``is afleidbaar uit'') kunt
+  bewijzen, bijvoorbeeld dat $!A \land !B \Proves !A$ en dat $!A,
+  !A \lif !B \Proves !B$ (modus ponens). Die feiten hebben we nodig voor
+  het bewijs van de volledigheidsstelling.
 \end{explain}
 
 \begin{prop}\ollabel{prop:provability-land}
   \begin{enumerate}
-  \item \ollabel{prop:provability-land-left} Zowel
-    $!A \land !B \Proves !A$ als $!A \land !B \Proves !B$
+  \item \ollabel{prop:provability-land-left} Er geldt $!A \land !B
+    \Proves !A$, en ook $!A \land !B \Proves !B$.
   \item \ollabel{prop:provability-land-right} $!A, !B \Proves !A \land !B$.
   \end{enumerate}
 \end{prop}
 
 \begin{proof}
   \begin{enumerate}
-  \item We kunnen de volgende twee afleidingen maken:
+  \item We kunnen ze allebei afleiden:
     \begin{prooftree}
       \AxiomC{$!A \land !B$}
       \RightLabel{\Elim{\land}}
@@ -44,7 +43,7 @@
       \RightLabel{\Elim{\land}}
       \UnaryInfC{$!B$}
     \end{prooftree}
-  \item We kunnen dit !!{derive}:
+  \item We kunnen afleiden:
     \begin{prooftree}
       \AxiomC{$!A$}
       \AxiomC{$!B$}
@@ -54,18 +53,16 @@
   \end{enumerate}
 \end{proof}
 
-
 \begin{prop}\ollabel{prop:provability-lor}
   \begin{enumerate}
   \item $!A \lor !B, \lnot !A, \lnot !B$ is inconsistent.
-  \item Zowel $!A \Proves !A \lor !B$ als
-    $!B \Proves !A \lor !B$.
+  \item Er geldt $!A \Proves !A \lor !B$, en ook $!B \Proves !A \lor !B$.
   \end{enumerate}
 \end{prop}
 
 \begin{proof}
   \begin{enumerate}
-  \item Bekijk de volgende !!{derivation}:
+  \item Bekijk deze !!{derivation} eens:
     \begin{prooftree}
       \AxiomC{$!A \lor !B$}
       \AxiomC{$\lnot !A$}
@@ -81,7 +78,7 @@
     \end{prooftree}
     Dit is !!a{derivation} van~$\lfalse$ uit de !!{undischarged}
     aannamen $!A \lor !B$, $\lnot !A$ en $\lnot !B$.
-  \item We kunnen de volgende twee afleidingen !!{derive}:
+  \item We kunnen ze allebei afleiden:
     \begin{prooftree}
       \AxiomC{$!A$}
       \RightLabel{\Intro{\lor}}
@@ -97,15 +94,14 @@
 \begin{prop}\ollabel{prop:provability-lif}
   \begin{enumerate}
   \item \ollabel{prop:provability-lif-left}  $!A, !A \lif !B \Proves !B$.
-  \item \ollabel{prop:provability-lif-right}
-    Zowel $\lnot !A \Proves !A \lif !B$ als
-    $!B \Proves !A \lif !B$.
+  \item \ollabel{prop:provability-lif-right} Er geldt
+    $\lnot !A \Proves !A \lif !B$, en ook $!B \Proves !A \lif !B$.
   \end{enumerate}
 \end{prop}
 
 \begin{proof}
   \begin{enumerate}
-  \item We kunnen dit !!{derive}:
+  \item We kunnen afleiden:
     \begin{prooftree}
       \AxiomC{$!A \lif !B$}
       \AxiomC{$!A$}
@@ -113,7 +109,7 @@
       \BinaryInfC{$!B$}
     \end{prooftree}
     
-  \item De volgende twee !!{derivation}s laten dit zien:
+  \item Dat laten deze twee !!{derivation}s zien:
     \begin{prooftree}
       \AxiomC{$\lnot !A$}
       \AxiomC{$\Discharge{!A}{1}$}
@@ -128,8 +124,9 @@
       \RightLabel{\Intro{\lif}}
       \UnaryInfC{$!A \lif !B$}
     \end{prooftree}
-    Let op: $\Intro{\lif}$ mag de aanname~$!A$ !!{discharge}, maar dat
-    hoeft niet.
+    Je ziet hier nog eens dat $\Intro{\lif}$ de aanname~$!A$ wel mag opheffen,
+    maar niet hoeft op te heffen.
   \end{enumerate}
 \end{proof}
+
 \end{document}

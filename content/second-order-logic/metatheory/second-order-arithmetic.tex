@@ -10,9 +10,7 @@
 
 \olsection{Tweede-orderekenkunde: inductie in één axioma}
 
-Kijk terug naar de theorie~$\Th{PA}$ voor de Peano-rekenkunde, de
-rekenkunde van de natuurlijke getallen. Deze theorie bevat de acht
-axioma's van~$\Th{Q}$:
+Je weet nog dat de theorie $\Th{PA}$ van de Peano-rekenkunde de acht axioma's van~$\Th{Q}$ bevat,
 \begin{align*}
 & \lforall[x][\eq/[x'][\Obj 0]]\\
 & \lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]]\\
@@ -25,125 +23,83 @@ axioma's van~$\Th{Q}$:
 \intertext{plus alle zinnen van de vorm}
 & (!A(\Obj 0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif \lforall[x][!A(x)].
 \end{align*}
-Dit laatste is niet één axioma, maar een ``schema'': een vast patroon
-dat voor elke !!{formula}~$!A(x)$ één !!{sentence} oplevert. Omdat er
-oneindig veel formules zijn, levert het patroon oneindig veel zinnen
-op. We noemen het het (eerste-orde) \emph{inductieschema}.
-In de Peano-rekenkunde van de \emph{tweede orde},~$\Th{PA^2}$, past
-inductie wel in één zin. De theorie~$\Th{PA^2}$ bevat de acht axioma's
-hierboven en daarnaast dit (tweede-orde) \emph{inductieaxioma}:
+Dat laatste is een ``schema'', dus een patroon dat oneindig veel !!{sentence}s van de taal van de rekenkunde oplevert, één voor elke !!{formula}~$!A(x)$. Dit
+schema heet het (eerste-orde) \emph{inductieschema}. In de Peano-rekenkunde van de \emph{tweede orde},~$\Th{PA^2}$, past inductie in één zin. $\Th{PA^2}$
+bestaat uit de eerste acht axioma's hierboven, plus het (tweede-orde) \emph{inductieaxioma}:
 \[
 \lforall[X][((X(\Obj 0) \land \lforall[x][(X(x) \lif X(x'))]) \lif \lforall[x][X(x)])].
 \]
-Wat zegt dit? Neem een deelverzameling~$X$ van het !!{domain}. Stel dat
-deze de waarde~$\Assign{\Obj{0}}{M}$ bevat. Stel ook dat met elke
-$x \in \Domain{M}$ meteen zijn opvolger~$\Assign{\prime}{M}(x)$ in die
-deelverzameling zit. Dat heet ``gesloten zijn onder de
-opvolgerfunctie''. Dan bevat zij alles in het !!{domain} (dus:
-$X =
+Daar staat: als een deelverzameling~$X$ van het !!{domain} het object~$\Assign{\Obj{0}}{M}$ bevat, en met elke~$x \in \Domain{M}$ die erin zit ook
+$\Assign{\prime}{M}(x)$ (als $X$ dus ``gesloten is onder de opvolger''), dan bevat $X$ alles in het !!{domain} (dus $X =
 \Domain{M}$).
 
-Het inductieaxioma sluit extra domeinelementen uit. Voldoet een
-!!{structure} eraan, dan bevat~$\Domain{M}$ alleen de !!{element}s die
-de axioma's vereisen: de waarden van~$\num{n}$ voor $n \in \Nat$. Een
-model van~$\Th{PA^2}$ bevat dus geen extra, niet-standaardgetallen.
+Het inductieaxioma zorgt ervoor dat in elke !!{structure} die het vervult, alleen die !!{element}s in~$\Domain{M}$ zitten die er volgens de axioma's in moeten
+zitten, dus de waarden van~$\num{n}$ voor $n \in \Nat$. In een model van $\Th{PA^2}$ zitten geen niet-standaardgetallen.
 
 \begin{thm}
 \ollabel{thm:sol-pa-standard}
-Als $\Sat{M}{\Th{PA^2}}$, dan is $\Domain{M} =
+Als $\Sat{M}{\Th{PA^2}}$, dan $\Domain{M} =
 \Setabs{\Value{\num{n}}{M}}{n \in \Nat}$.
 \end{thm}
 
 \begin{proof}
-Noem $N = \Setabs{\Value{\num{n}}{M}}{n \in \Nat}$ en neem aan dat
-$\Sat{M}{\Th{PA^2}}$. Voor elke $n \in \Nat$ geldt natuurlijk
-$\Value{\num{n}}{M} \in \Domain{M}$. Daarom is
-$N \subseteq \Domain{M}$.
+Laat $N = \Setabs{\Value{\num{n}}{M}}{n \in \Nat}$, en stel dat $\Sat{M}{\Th{PA^2}}$. Natuurlijk geldt voor elke $n \in \Nat$ dat
+$\Value{\num{n}}{M} \in \Domain{M}$, dus $N \subseteq \Domain{M}$.
 
-Nu bewijzen we de andere kant. Kies een toekenning~$s$ van waarden aan
-variabelen waarvoor $s(X) = N$. Volgens onze aanname geldt
+Nu de andere kant op. Neem een toekenning $s$ met $s(X) = N$. Volgens de aanname geldt
 \begin{align*}
 \Sat{M}{\lforall[X][((X(\Obj 0) \land \lforall[x][(X(x)
       \lif X(x'))]) \lif \lforall[x][X(x)])]}, & \text{ dus}\\
 \Sat{M}{(X(\Obj 0) \land \lforall[x][(X(x) \lif X(x'))]) \lif
   \lforall[x][X(x)]}[s]. & 
 \end{align*}
-Kijk naar de voorwaarde vóór de pijl, het antecedent. Ten eerste is
-$\Value{\Obj{0}}{M} \in N$, dus $\Sat{M}{X(\Obj{0})}[s]$. Ook het
-tweede deel van de en-uitspraak,
-$\lforall[x][(X(x) \lif X(x'))]$, is waar. Neem namelijk $x \in N$.
-Volgens de definitie van~$N$ is $x = \Value{\num{n}}{M}$ voor een
-zekere~$n$. Daarom is
-$\Assign{\prime}{M}(x) = \Value{\num{n+1}}{M} \in N$. Dus
-$\Assign{\prime}{M}(x) \in N$.
+Kijk eerst naar wat in deze als-danzin voor de pijl staat. Er geldt $\Value{\Obj{0}}{M} \in
+N$, en dus $\Sat{M}{X(\Obj{0})}[s]$. Het tweede deel van de conjunctie, $\lforall[x][(X(x) \lif X(x'))]$, is ook vervuld. Want stel dat $x \in
+N$. Volgens de definitie van~$N$ is $x = \Value{\num{n}}{M}$ voor een of andere~$n$. Dan is
+$\Assign{\prime}{M}(x) = \Value{\num{n+1}}{M} \in N$. Dus $\Assign{\prime}{M}(x) \in N$.
 
-We hebben laten zien dat
-$\Sat{M}{X(\Obj 0) \land \lforall[x][(X(x) \lif X(x'))]}[s]$.
-Daarom geldt $\Sat{M}{\lforall[x][X(x)]}[s]$. Met andere woorden: voor
-elke $x \in \Domain{M}$ is $x \in s(X) = N$. Dus
-$\Domain{M} \subseteq N$.
+Zo hebben we $\Sat{M}{X(\Obj 0) \land \lforall[x][(X(x) \lif X(x'))]}[s]$. Daaruit volgt $\Sat{M}{\lforall[x][X(x)]}[s]$. Maar dat betekent dat voor elke
+$x \in \Domain{M}$ geldt dat $x \in s(X) = N$. Dus $\Domain{M}
+\subseteq N$.
 \end{proof}
 
 \begin{cor}
 \ollabel{cor:sol-pa-categorical}
-Twee willekeurige modellen van~$\Th{PA^2}$ zijn isomorf: ze hebben
-dezelfde structuur, alleen met andere objecten of namen.
+Elke twee modellen van~$\Th{PA^2}$ zijn isomorf.
 \end{cor}
 
 \begin{proof}
-Volgens \olref{thm:sol-pa-standard} bestaat het domein van elk model van
-$\Th{PA^2}$ helemaal uit de waarden~$\Value{\num{n}}{M}$. Zo'n model is
-ook een model van~$\Th{Q}$. Volgens
-\olref[mod][mar][stm]{prop:thq-standard} is het daarom standaard. Dat
-betekent dat het isomorf is met~$\Struct{N}$.
+Volgens \olref{thm:sol-pa-standard} zit er in het domein van een model van $\Th{PA^2}$ niets anders dan de $\Value{\num{n}}{M}$. Zo'n model is ook een model
+van~$\Th{Q}$. Volgens \olref[mod][mar][stm]{prop:thq-standard} is het dan standaard, dus isomorf met~$\Struct{N}$.
 \end{proof}
 
-Hierboven hebben we~$\Th{PA^2}$ omschreven als de theorie met de eerste
-acht rekenkundige axioma's en het inductieaxioma van de tweede orde. De
-tweede-ordelogica kan echter veel uitdrukken. Daardoor hebben we voor de
-Peano-rekenkunde van de tweede orde alleen de \emph{eerste twee}
-rekenkundige axioma's en inductie nodig.
+Hierboven definieerden we $\Th{PA^2}$ als de theorie met de eerste acht rekenkundige axioma's plus het tweede-orde-inductieaxioma. Maar omdat de tweede-ordelogica
+zoveel kan uitdrukken, heb je voor de Peano-rekenkunde van de tweede orde eigenlijk alleen de \emph{eerste twee} rekenkundige axioma's nodig, plus inductie.
 
 \begin{prop}\ollabel{prop:sol-pa-definable}
-Laat $\Th{PA^{2\dagger}}$ de theorie van de tweede orde zijn met de eerste twee
-rekenkundige axioma's (de opvolgeraxioma's) en het
-inductieaxioma van de tweede orde. Dan zijn $\le$, $+$ en $\times$
-definieerbaar in~$\Th{PA^{2\dagger}}$. Dat wil zeggen: formules van de
-theorie kunnen hun betekenis vastleggen.
+Laat $\Th{PA^{2\dagger}}$ de tweede-ordetheorie zijn met de eerste twee rekenkundige axioma's (de opvolgeraxioma's) en het tweede-orde-inductieaxioma. Dan zijn
+$\le$, $+$ en $\times$ definieerbaar in $\Th{PA^{2\dagger}}$.
 \end{prop}
 
 \begin{proof}
-Om~$\le$ te definiëren, zoeken we een formule~$!A_\le(x, y)$ waarvoor
-$\Sat{N}{!A_\le(\num n, \num m)}$ precies geldt als $n \le m$.
-Bekijk eerst deze formule:
+Om te laten zien dat $\le$ definieerbaar is, zoeken we een formule~$!A_\le(x, y)$ waarvoor $\Sat{N}{!A_\le(\num n, \num m)}$ geldt precies als $n \le m$. Neem de
+formule
 \[
 !B(x, Y) \ident Y(x) \land \lforall[y][(Y(y) \lif Y(y'))]
 \]
-De formule~$!B(\num n, Y)$ zegt dat de verzameling het begingetal bevat
-en met elk getal ook zijn opvolger bevat. Een verzameling $Y \subseteq \Nat$
-maakt deze formule dus precies waar als
-$\Setabs{m}{n \le m} \subseteq Y$. Daarom kunnen we nemen:
-$!A_\le(x, y) \ident
-\lforall[Y][(!B(x, Y) \lif Y(y))]$.
+Je ziet dat een verzameling $Y \subseteq \Nat$ de formule $!B(\num n, Y)$ vervult precies als $\Setabs{m}{n \le m} \subseteq Y$. We kunnen dus $!A_\le(x, y) \ident
+\lforall[Y][(!B(x, Y) \lif Y(y))]$ nemen.
 
-Voor optelling gebruiken we hetzelfde idee. De gelijkheid $k+l=m$
-geldt precies als er een functie~$u$ bestaat met $u(0)=k$,
-$u(n')=u(n)'$ voor elk~$n$ en $m = u(l)$. De functie begint dus bij het
-eerste op te tellen getal. Elke volgende invoer geeft de opvolger van de
-vorige uitkomst. Als het tweede op te tellen getal de invoer is, geeft
-zij de som. Met deze
-gelijkwaardigheid kunnen we optelling in~$\Th{PA^{2\dagger}}$ door de
-volgende formule definiëren:
+En optellen? Bedenk dat $k+l=m$ precies als er een functie $u$ is met $u(0)=k$, $u(n')=u(n)'$ voor alle $n$, en $m = u(l)$. Zo kunnen we optellen in
+$\Th{PA^{2\dagger}}$ definiëren, met deze formule:
 \[
 !A_+(x,y,z) \ident \lexists[u][(u(\Obj 0)=x \land \lforall[w][u(x')=u (x)'] \land u(y)=z)]
-\] 
-Daarom geldt $\Sat{N}{!A_+(\num k, \num l, \num m)}$ precies als
-$k+l=m$.
+\]
+Het zal duidelijk zijn dat $\Sat{N}{!A_+(\num k, \num l, \num m)}$ geldt precies als $k+l=m$.
 \end{proof}
 
 \begin{prob}
-Maak het bewijs van
-\olref[sol][met][spa]{prop:sol-pa-definable} af.
+Maak het bewijs van \olref[sol][met][spa]{prop:sol-pa-definable} af.
 \end{prob}
 
 \end{document}

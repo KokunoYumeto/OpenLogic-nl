@@ -9,59 +9,28 @@
 \olfileid[nl-gewoon]{cmp}{thy}{int}
 \olsection{Inleiding}
 
-Binnen de logica onderzoekt de \emph{berekenbaarheidstheorie} welke
-functies en verzamelingen berekenbaar zijn. Ze onderzoekt ook wat je
-kunt berekenen met hulp van andere functies of verzamelingen: de
-relatieve berekenbaarheid. Hoe groot de invloed van Kleene is, zie je eraan dat het vak vroeger \emph{recursietheorie} heette. Tegenwoordig worden beide namen veel gebruikt.
+De tak van de logica die \emph{berekenbaarheidstheorie} heet, gaat over de vraag welke functies en verzamelingen berekenbaar zijn, of berekenbaar met hulp van andere (relatieve berekenbaarheid). Hoe groot de invloed van Kleene is,
+zie je eraan dat het vak vroeger \emph{recursietheorie} heette. Tegenwoordig worden beide namen veel gebruikt.
 
-We noemen een functie~$f\colon \Nat \pto \Nat$ \emph{partieel
-  berekenbaar} als een rekenmodel haar kan uitrekenen, maar zij niet bij
-elke invoer een uitkomst hoeft te geven. Geeft $f$ wel bij elke invoer
-een uitkomst, dan noemen we $f$ kortweg \emph{berekenbaar}. Een
-relatie~$R$ heet ook berekenbaar als haar karakteristieke
-functie~$\Char{R}$ berekenbaar is. Die functie geeft voor elke invoer
-aan of de relatie daar geldt. Bij partiële functies $f$ en~$g$ betekent
-$f(x) \fdefined$ dat $f$ bij~$x$ wel een uitkomst heeft: $x$ ligt in
-het domein van~$f$. $f(x) \fundefined$ betekent dat $f$ bij $x$ geen
-uitkomst heeft. Met $f(x) \simeq g(x)$ zeggen we dat $f(x)$ en $g(x)$
-tegelijk geen uitkomst hebben, of dat ze allebei een uitkomst hebben en
-die uitkomsten gelijk zijn.
+We noemen een functie~$f\colon \Nat \pto \Nat$ \emph{partieel berekenbaar} als ze in een of ander rekenmodel kan worden uitgerekend. Als $f$ totaal is, dus bij elke invoer gedefinieerd, zeggen we gewoon dat $f$~\emph{berekenbaar}
+is. Een relatie~$R$ met een berekenbare karakteristieke functie~$\Char{R}$ heet ook berekenbaar. Als $f$ en~$g$ partiële functies zijn, dan schrijven we $f(x) \fdefined$ als $f$ bij~$x$ gedefinieerd is, dus als $x$~in het domein
+van~$f$ zit. En $f(x) \fundefined$ betekent het omgekeerde: $f$ is bij~$x$ niet gedefinieerd. Met $f(x) \simeq g(x)$ bedoelen we dat $f(x)$ en $g(x)$ allebei niet gedefinieerd zijn, of allebei gedefinieerd en gelijk.
 
-We kunnen de theorie van berekenbaarheid onderzoeken zonder steeds één
-bepaald rekenmodel te kiezen. We laten daarvoor zien dat er een
-universele partieel berekenbare functie~$\fn{Un}(k, x)$ bestaat. De
-extra invoer~$k$ werkt als een programmanummer. Zo kunnen we alle
-partieel berekenbare functies in een lijst zetten. We schrijven
-$\cfind{k}$ voor de $k$-de functie in die lijst die precies één invoer
-heeft; per definitie geldt
-$\cfind{k}(x) \simeq \fn{Un}(k, x)$. (Kleene gebruikte hiervoor
-$\{ k \}$, maar die notatie wordt tegenwoordig minder gebruikt.) Dit
-werkt ook op één vaste manier voor partieel berekenbare functies met
-elk aantal invoeren. We schrijven $\cfind{k}[n]$ voor de $k$-de
-$n$-plaatsige partieel recursieve functie.
+Je kunt de theorie van de berekenbaarheid verkennen zonder het over een bepaald rekenmodel te hebben. Daarvoor laat je zien dat er een universele partieel berekenbare functie~$\fn{Un}(k, x)$ is. Daarmee kunnen we de partieel
+berekenbare functies opsommen. We schrijven~$\cfind{k}$ voor de $k$-de eenplaatsige partieel berekenbare functie, gedefinieerd door $\cfind{k}(x) \simeq \fn{Un}(k, x)$. (Kleene gebruikte hiervoor $\{ k \}$, maar die notatie zie je de
+laatste tijd niet zoveel meer.) Iets algemener kunnen we de partieel berekenbare functies met elk aantal plaatsen op één en dezelfde manier opsommen, en we schrijven $\cfind{k}[n]$ voor de $k$-de $n$-plaatsige partieel recursieve functie.
 
-Laat $f(\vec x, y)$ een totale of partiële functie zijn. Dan is
-$\umin{y}{f (\vec x, y)}$ de functie van~$\vec x$ die vanaf 0 naar het
-eerste getal~$y$ zoekt waarvoor
-$f(\vec x, y) = 0$. De zoekfunctie geeft die waarde alleen terug als
-$f(\vec x, 0)$, \dots, $f(\vec x, y-1)$ allemaal een uitkomst hebben.
-Bestaat er geen $y$ die werkt, dan heeft
-$\umin{y}{f (\vec x, y)}$ geen uitkomst. Bij een relatie
-$R(\vec x, y)$ is $\umin{y}{R(\vec x, y)}$ het eerste getal~$y$
-waarvoor $R(\vec x, y)$ waar is. Dat is hetzelfde als het eerste~$y$
-waarvoor $1 \tsub \Char{R}(\vec x, y) = 0$.
+Als $f(\vec x, y)$ een totale of partiële functie is, dan is $\umin{y}{f (\vec x, y)}$ de functie van~$\vec x$ die de kleinste~$y$ geeft waarvoor $f(\vec x, y) = 0$, aangenomen dat $f(\vec x, 0)$, \dots, $f(\vec x, y-1)$ allemaal
+gedefinieerd zijn. Is er niet zo'n $y$, dan is $\umin{y}{f (\vec x, y)}$ niet gedefinieerd. Als $R(\vec x, y)$ een relatie is, dan is $\umin{y}{R(\vec x, y)}$ de kleinste~$y$ waarvoor $R(\vec x, y)$ waar is, met andere woorden, de
+kleinste~$y$ waarvoor $1 \tsub \Char{R}(\vec x, y) = 0$.
 
-Je kunt op twee manieren laten zien dat een functie berekenbaar is:
+Als je wilt laten zien dat een functie berekenbaar is, kan dat op twee manieren:
 \begin{enumerate}
-\item Helemaal precies: beschrijf een turingmachine of partieel
-  recursieve functie en bewijs dat die de bedoelde functie berekent.
-\item Minder formeel: beschrijf een algoritme dat de functie berekent en
-  beroep je op de these van Church.
+\item Streng: beschrijf precies een turingmachine of partieel recursieve functie, en laat zien dat die de functie berekent die je in gedachten hebt.
+\item Informeel: beschrijf een algoritme waarmee je de functie uitrekent, en beroep je op de these van Church en Turing.
 \end{enumerate}
-Er is geen scherpe grens tussen die twee manieren. Als je een algoritme
-met genoeg details beschrijft, moet redelijk duidelijk zijn hoe je in
-beginsel de juiste turingmachine of reeks partieel recursieve definities
-kunt maken. Een volledig formele definitie geeft meestal weinig
-inzicht. Daarom zoeken we de gulden middenweg. Kortom, we zoeken bewijzen die je intuïtief kunt volgen en die toch streng laten zien dat de precieze definities te geven zijn.
+Er loopt geen scherpe grens tussen die twee. Als je een algoritme in detail beschrijft, moet er genoeg in staan om te zien hoe je in principe de juiste turingmachine of de juiste reeks partieel recursieve definities zou kunnen maken. Van
+een definitie die tot in de puntjes streng is, word je meestal niet veel wijzer, dus zoeken we een gulden middenweg. Kortom, we proberen bewijzen te vinden die je intuïtief kunt volgen, maar die toch streng laten zien dat je de precieze
+definities zou kunnen krijgen.
 
 \end{document}

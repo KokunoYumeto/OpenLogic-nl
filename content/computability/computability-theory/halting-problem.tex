@@ -7,25 +7,19 @@
 \begin{document}
 
 \olfileid[nl-gewoon]{cmp}{thy}{hlt}
-\olsection{Het stopprobleem: je kunt niet altijd bepalen of een programma stopt}
+\olsection{Het stopprobleem}
 
-De universele partieel berekenbare functie~$\fn{Un}(e,x)$ voert het
-programma met code~$e$ uit op invoer~$x$. Deze functie heeft precies
-dan een uitkomst als dat programma een uitkomst geeft. Kunnen we met
-een algoritme bepalen of dit zal gebeuren? Nee. Bij turingmachines
-betekent dit dat geen algoritme altijd kan beslissen of een gegeven
-turingmachine op een gegeven invoer stopt. Dit heet de
-``onbeslisbaarheid van het stopprobleem''. Hieronder staan twee
-bewijzen. Het eerste bouwt voort op de vorige uitleg. Het tweede gaat
-rechtstreeks naar de tegenspraak.
+De universele partieel berekenbare functie~$\fn{Un}(e,x)$ is zo gemaakt dat ze gedefinieerd is precies als de berekening van de functie met code~$e$ bij invoer~$x$ een waarde oplevert. Dan vraag je je natuurlijk af of we kunnen beslissen wanneer dat zo is. En
+dat kan niet. Bij turingmachines als rekenmodel betekent dit dat je niet met een berekening kunt beslissen of een turingmachine bij een bepaalde invoer stopt. Daarom staat de volgende stelling bekend als de ``onbeslisbaarheid van het stopprobleem''. We
+geven hieronder twee bewijzen. Het eerste gaat verder op de lijn van hierboven, het tweede is directer.
 
 \begin{thm}
 \ollabel{thm:halting-problem}
-Neem
+Laat
 \[
 h(e, x)  =
 \begin{cases}
-1 & \text{als\/ $\fn{Un}(e, x)$ een uitkomst heeft} \\
+1 & \text{als\/ $\fn{Un}(e, x)$ gedefinieerd is} \\
 0 & \text{anders.}
 \end{cases}
 \]
@@ -33,8 +27,7 @@ Dan is $h$ niet berekenbaar.
 \end{thm}
 
 \begin{proof}
-Stel dat $h$ wel berekenbaar is. Dan kunnen we daarmee een universele
-berekenbare functie maken. Definieer
+Stel dat $h$ wel berekenbaar is. We laten zien dat we dan een universele berekenbare functie kunnen definiëren. Definieer
 \[
 \fn{Un'}(e,x) =
 \begin{cases}
@@ -42,26 +35,20 @@ berekenbare functie maken. Definieer
 0 & \text{anders.}
 \end{cases}
 \]
-De functie $\fn{Un'}(e, x)$ geeft nu bij elke invoer een uitkomst. Ze
-is bovendien berekenbaar als $h$ berekenbaar is. We kunnen namelijk eerst een functie~$g$ definiëren door
+Maar $\fn{Un'}(e, x)$ is een totale functie, en ze is berekenbaar als $h$ het is. We kunnen bijvoorbeeld met primitieve recursie $g$ definiëren door
 \begin{align*}
 g(0, e, x) & \simeq 0 \\
 g(y+1, e, x) & \simeq \fn{Un}(e,x);
 \end{align*}
-De regels hierboven geven een primitief-recursieve definitie. Daaruit
-volgt:
+en dan is
 \[
 \fn{Un'}(e,x) \simeq g(h(e,x),e,x).
 \]
-De functie $\fn{Un'}(e,x)$ geeft overal waar $\fn{Un}(e,x)$ een
-uitkomst heeft dezelfde uitkomst. De functie $\fn{Un'}$ kan dus alle partieel berekenbare
-functies uitvoeren die overal een uitkomst geven. Maar
-\olref[nou]{thm:no-univ} bewijst dat zo'n totale berekenbare functie
-niet bestaat. We hebben een tegenspraak.
+Overal waar $\fn{Un}(e,x)$ gedefinieerd is, geeft $\fn{Un'}(e,x)$ dezelfde waarde. Dus is $\fn{Un'}$ universeel voor de partieel berekenbare functies die toevallig totaal zijn. Maar dat is in tegenspraak met \olref[nou]{thm:no-univ}.
 \end{proof}
 
 \begin{proof}
-Stel opnieuw dat $h(e,x)$ berekenbaar is. Definieer $g$ als volgt:
+Stel dat $h(e,x)$ wel berekenbaar was. Definieer de functie $g$ door
 \[
 g(x) =
 \begin{cases}
@@ -69,33 +56,16 @@ g(x) =
   \fundefined & \text{anders.}
 \end{cases}
 \]
-De functie $g$ is partieel berekenbaar. We kunnen haar bijvoorbeeld
-schrijven als $\umin{y}{h(x,x) = 0}$. Daarom bestaat er een~$e$ waarvoor
-$g(x) \simeq \fn{Un}(e,x)$ geldt voor elke~$x$. Heeft $g$ een uitkomst
-bij $e$? Stel eerst van wel. Uit de definitie van~$g$ volgt dan
-$h(e,e) = 0$ ($h$ kan alleen de waarde~$0$ hebben als zij een uitkomst heeft). De definitie van~$h$ zegt
-dat $\fn{Un}(e,e)$ geen uitkomst heeft. Maar de gelijkheid
-$g(x) \simeq \fn{Un}(e,x)$ geldt voor elke~$x$. Daarom zou $g(e)$ ook geen uitkomst
-hebben. Dat is een tegenspraak. Stel nu dat $g(e)$ geen uitkomst heeft.
-Dan is $h(e,e) \neq 0$, dus is $h(e,e) = 1$. Volgens de definitie
-heeft $\fn{Un}(e,e)$ dan wel een uitkomst. Maar omdat
-$g(x) \simeq \fn{Un}(e,x)$, zou ook $g(e)$ een uitkomst hebben. Dat is
-opnieuw een tegenspraak.
+De functie $g$ is partieel berekenbaar: je kunt voor $g$ bijvoorbeeld $\umin{y}{h(x,x) = 0}$ nemen. Dus is er een~$e$ waarvoor $g(x) \simeq \fn{Un}(e, x)$ voor elke~$x$. Is $g$ gedefinieerd bij $e$? Zo ja, dan is volgens de definitie van~$g$ $h(e,e) = 0$
+($h$~kan alleen de waarde~$0$ hebben als ze gedefinieerd is). Volgens de definitie van~$h$ betekent dat dat $\fn{Un}(e, e)$ niet gedefinieerd is. Maar $g(x) \simeq \fn{Un}(e, x)$ voor elke~$x$, dus is $g(e)$ dan ook niet gedefinieerd, en dat is een
+tegenspraak. En is $g(e)$ niet gedefinieerd, dan is $h(e,e) \neq 0$, en dus $h(e,e) = 1$. Daaruit volgt dat $\fn{Un}(e, e)$ gedefinieerd is, en omdat $g(x) \simeq \fn{Un}(e, x)$, zou $g(e)$ dan ook gedefinieerd zijn. Weer een tegenspraak.
 \end{proof}
 
 \begin{tagblock}{TMs}
 \begin{explain}
-We kunnen hetzelfde argument met turingmachines vertellen. Stel dat
-er een turingmachine~$H$ bestaat. Als invoer krijgt zij een beschrijving
-van een turingmachine~$E$ en een invoer~$x$. De machine beslist of $E$
-bij invoer~$x$ stopt. Dan kunnen we een turingmachine~$G$ bouwen. Deze
-krijgt één invoer~$x$. Ze laat $H$ beslissen of de machine $M_x$ met
-index~$x$ bij invoer~$x$ stopt en doet daarna het tegenovergestelde.
-Meldt $H$ dat $M_x$ bij invoer~$x$ stopt, dan komt $G$ in een
-oneindige lus. Meldt $H$ dat $M_x$ bij invoer~$x$ niet stopt, dan stopt
-$G$ wel. Stopt $G$ op haar eigen index? Ze stopt precies als ze niet
-stopt. Dat is onmogelijk. De veronderstelde machine~$H$ kan dus niet
-bestaan.
+We kunnen deze redenering ook met turingmachines vertellen. Stel dat er een turingmachine~$H$ was die als invoer een beschrijving van een turingmachine~$E$ en een invoer~$x$ krijgt, en die beslist of $E$ bij invoer~$x$ stopt of niet. Dan konden we een andere
+turingmachine~$G$ bouwen, die één invoer~$x$ krijgt, $H$ laat beslissen of de machine $M_x$ met index~$x$ bij invoer~$x$ stopt, en dan het tegenovergestelde doet. Met andere woorden: meldt $H$ dat $M_x$ bij invoer~$x$ stopt, dan gaat $G$ een oneindige lus in, en
+meldt $H$ dat $M_x$ bij invoer~$x$ niet stopt, dan stopt $G$ gewoon. Wat doet $G$ nu als je de index van $G$ zelf invoert? De redenering hierboven laat zien: $G$ stopt precies als $G$ niet stopt, een tegenspraak. Zo'n turingmachine~$H$ kan er dus niet zijn.
 \end{explain}
 \end{tagblock}
 

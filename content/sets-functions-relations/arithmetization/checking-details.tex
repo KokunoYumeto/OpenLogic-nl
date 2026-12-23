@@ -9,40 +9,39 @@
 	
 \olfileid[nl-gewoon]{sfr}{arith}{check}
 \olsection{Geordende ringen en lichamen}
-In dit hoofdstuk zeiden we een paar keer dat bepaalde definities
-``werken zoals het hoort''. In deze technische bijlage leggen we uit
-wat dat betekent. We laten ook in grote lijnen zien hoe je kunt
-bewijzen dat de definities echt ``goed'' werken.
-In \olref[int]{sec} hebben we vastgelegd hoe je de getallen in $\Int$
-optelt en vermenigvuldigt. We moeten nu laten zien dat $\Int$ daardoor
-de structuur krijgt die we willen. Om precies te zijn: de gehele
-getallen moeten samen een commutatieve ring vormen.
+
+Het hele hoofdstuk door zeiden we dat onze definities zich gedragen ``zoals
+het hoort''. Maar wat bedoelen we daar eigenlijk mee? Dat leggen we in deze
+technische bijlage uit, en we laten (in grote lijnen) zien dat de definities
+zich inderdaad ``goed'' gedragen.
+
+In \olref[int]{sec} definieerden we optellen en vermenigvuldigen op $\Int$.
+Als het goed is, krijgt $\Int$ daarmee de structuur die we ``zouden willen'',
+en dat is de structuur van een commutatieve ring.
+
 \begin{defn}
-	Een \emph{commutatieve ring} is een verzameling $S$ met twee speciale elementen, $0$ en $1$, en twee rekenbewerkingen, $+$ en $\times$. De volgende acht formules moeten dan kloppen:
+	Een \emph{commutatieve ring} is een verzameling $S$, met daarin twee bijzondere elementen $0$ en $1$ en met bewerkingen $+$ en $\times$, waarvoor deze acht formules gelden:
 	\begin{align*}
-		\emph{Associativiteit (anders groeperen)}&&a + (b+ c) & = (a + b) + c \\
+		\emph{Associativiteit}&&a + (b+ c) & = (a + b) + c \\
 		&& (a \times b) \times c & = a \times (b\times c)\\
-		\emph{Commutativiteit (volgorde omwisselen)}&&a + b &= b+ a  \\
+		\emph{Commutativiteit}&&a + b &= b+ a  \\
 		&&  a \times b&= b\times a\\ 
-		\emph{Neutrale elementen (0 bij optellen en 1 bij vermenigvuldigen veranderen niets)}&&a + 0 &= a \\
+		\emph{Neutrale elementen}&&a + 0 &= a \\
 		&& a \times 1 &= a\\
-		\emph{Additieve inverse (tegengestelde bij optellen)}&&(\exists b\in S)0&=a + b\\
-		\emph{Distributiviteit (vermenigvuldigen over een som)}&&a \times (b+ c ) &= (a \times b) + (a \times c)
+		\emph{Tegengestelde}&&(\exists b\in S)0&=a + b\\
+		\emph{Distributiviteit}&&a \times (b+ c ) &= (a \times b) + (a \times c)
 	\end{align*}
-	Deze formules moeten kloppen voor elke keuze van de letters uit $S$; dat schrijven we er niet elke keer apart bij. Let ook op: de elementen die hier $0$ en~$1$ heten, hoeven niet de natuurlijke getallen nul en één te zijn.
+	Stilzwijgend staat er voor al deze formules ``voor alle \dots{} in $S$''. En let op: de elementen $0$ en~$1$ hoeven hier niet de natuurlijke getallen met die naam te zijn.
 \end{defn}
-Om te bewijzen dat de gehele getallen een commutatieve ring vormen,
-moeten we dus deze acht regels nalopen. Elke regel op zichzelf is
-eenvoudig, maar samen is het nogal wat werk. Hieronder bewijzen we
-bijvoorbeeld de \emph{associativiteit} van het optellen: de uitkomst
-verandert niet als je de haakjes anders zet.
+
+Vormen de gehele getallen een commutatieve ring? Dan hoeven we alleen deze
+acht voorwaarden na te lopen. Geen ervan is {moeilijk} te bewijzen, maar het
+is wel wat werk. Neem bijvoorbeeld de \emph{associativiteit}, voor optellen:
+
 \begin{proof} 
-Kies $i, j, k \in \Int$. We kunnen dan natuurlijke getallen $a_1, b_1,
-a_2, b_2, a_3, b_3 \in \Nat$ vinden zodat $i = \equivrep{a_1, b_1}{}$ en $j =
-\equivrep{a_2,b_2}{}$ en $k = \equivrep{a_3, b_3}{}$. (Om dit
-makkelijker te lezen, schrijven we ``$\equivrep{x, y}{}$'' in plaats van
-``$\equivrep{x, y}{\Intequiv}$''. Dat doen we in dit hele
-deel.) Nu rekenen we:
+Neem $i, j, k \in \Int$. Er zijn dus $a_1, b_1, a_2, b_2, a_3, b_3 \in \Nat$ met $i = \equivrep{a_1, b_1}{}$ en $j =
+\equivrep{a_2,b_2}{}$ en $k = \equivrep{a_3, b_3}{}$. (Om het leesbaar te houden, schrijven we
+``$\equivrep{x, y}{}$'' in plaats van ``$\equivrep{x, y}{\Intequiv}$''. Dat doen we deze hele paragraaf.) Dan is:
 \begin{align*}
 	i + (j + k) &= \equivrep{a_1, b_1}{}+(\equivrep{a_2, b_2}{} + \equivrep{a_3, b_3}{}) \\
 	&= \equivrep{a_1,  b_1}{} + \equivrep{a_2+a_3, b_2+b_3}{}\\
@@ -52,26 +51,22 @@ deel.) Nu rekenen we:
 	&= (\equivrep{a_1, b_1}{} + \equivrep{a_2, b_2}{}) + \equivrep{a_3, b_3}{}\\
 	&= (i+j) + k
 \end{align*}
-Hier gebruiken we gewoon de bekende regels voor optellen op $\Nat$.
+Daarbij gebruiken we naar hartenlust hoe optellen op $\Nat$ werkt.
 \end{proof}
-Nu laten we zien dat elk geheel getal bij optellen een tegengestelde
-heeft, oftewel een \emph{additieve inverse}:
+
+En zo bewijs je dat elk geheel getal een \emph{tegengestelde} heeft:
+
 \begin{proof}
-Kies $i \in \Int$ en schrijf $i = \equivrep{a,b}{}$ met $a,b \in
-\Nat$. Neem $j = \equivrep{b,a}{} \in
-\Int$. Voor natuurlijke getallen geldt $(a+b) + 0 = 0 + (a+b)$.
-Volgens de definitie betekent dit dat $\tuple{a+b, b+a} \sim_\Int
-\tuple{0,0}$, en dus dat $\equivrep{a+b, b+a}{} = \equivrep{0, 0}{}
-= 0_\Int$. We krijgen daarom $i + j =
-\equivrep{a,b}{}+\equivrep{b,a}{}=\equivrep{a+b, b+a}{}= \equivrep{0,
-0}{} = 0_\Int$.
+Neem een $i \in \Int$, dus $i = \equivrep{a,b}{}$ voor zekere $a,b \in \Nat$. Neem $j = \equivrep{b,a}{} \in \Int$. We
+weten hoe natuurlijke getallen zich gedragen, dus $(a+b) + 0 = 0 + (a+b)$. Volgens de definitie is dan
+$\tuple{a+b, b+a} \sim_\Int \tuple{0,0}$, en dus $\equivrep{a+b, b+a}{} = \equivrep{0, 0}{} = 0_\Int$. Maar dan is
+$i + j = \equivrep{a,b}{}+\equivrep{b,a}{}=\equivrep{a+b, b+a}{}= \equivrep{0, 0}{} = 0_\Int$.
 \end{proof}
-Hierna bewijzen we de \emph{distributiviteit}: als je met een som
-vermenigvuldigt, mag je de vermenigvuldiging over beide termen
-verdelen.
+
+En hier is een bewijs van de \emph{distributiviteit}:
+
 \begin{proof}
-Kies net als hierboven $i = \equivrep{a_1, b_1}{}$ en $j =
-\equivrep{a_2,b_2}{}$ en $k = \equivrep{a_3, b_3}{}$. Dan rekenen we:
+Neem net als hierboven $i = \equivrep{a_1, b_1}{}$ en $j = \equivrep{a_2,b_2}{}$ en $k = \equivrep{a_3, b_3}{}$. Dan is:
 \begin{align*}
 	i \times (j + k) 
 	&= \equivrep{a_1, b_1}{} \times (\equivrep{a_2,b_2}{} + \equivrep{a_3, b_3}{})\\
@@ -84,104 +79,97 @@ Kies net als hierboven $i = \equivrep{a_1, b_1}{}$ en $j =
 	&= (i \times j) + (i \times k)
 \end{align*}
 \end{proof}
-De andere vijf regels mag je zelf bewijzen. Als dat is gedaan, weten
-we dat $\Int$ een commutatieve ring is. Dus optellen en
-vermenigvuldigen werken, met onze definities, zoals ze moeten werken.
+
+De andere vijf voorwaarden mag je zelf bewijzen, als oefening. En dan weten we
+dat $\Int$ een commutatieve ring is, dus dat optellen en vermenigvuldigen
+(zoals wij ze gedefinieerd hebben) zich gedragen zoals het hoort.
+
 \begin{prob}
 Bewijs dat $\Int$ een commutatieve ring is.
 \end{prob}
-Maar we zijn nog niet klaar. We hebben niet alleen vastgelegd hoe
-optellen en vermenigvuldigen op $\Int$ werken, maar ook wanneer het
-ene getal kleiner dan of gelijk aan het andere is; daarvoor gebruiken
-we de ordeningsrelatie $\leq$. Ook die moet werken zoals bedoeld.
-Preciezer gezegd moeten we bewijzen dat $\Int$ een \emph{geordende}
-ring is.\footnote{Bedenk dat volgens
-	\olref[sfr][rel][ord]{def:linearorder} een totale ordening
-	een relatie is die reflexief, transitief, antisymmetrisch en samenhangend is.
-	In een ordening heet die laatste eigenschap soms
-	\emph{trichotomie}. Ze zegt dat voor elke $a$ en $b$ geldt: $a \leq b \lor a
-	= b \lor a \geq b$.} 
+
+Maar we zijn nog niet klaar. Behalve optellen en vermenigvuldigen hebben we op
+$\Int$ ook nog een ordeningsrelatie, $\leq$, en ook die moet zich gedragen
+zoals het hoort. Preciezer gezegd moet $\Int$ een \emph{geordende} ring
+zijn.\footnote{Je weet nog uit \olref[sfr][rel][ord]{def:linearorder} dat een totale
+	ordening een relatie is die reflexief, transitief, antisymmetrisch en samenhangend is. Bij ordeningen heet dat
+	samenhangende soms \emph{trichotomie}, want voor alle $a$ en $b$ geldt $a \leq b \lor a = b \lor a \geq b$.} 
+
 \begin{defn}
-Een \emph{geordende ring} is een commutatieve ring met bovendien een
-totale ordening $\leq$. Daarbij moeten deze twee regels gelden:
+Een \emph{geordende ring} is een commutatieve ring met ook nog een totale ordening $\leq$, waarvoor geldt:
 \begin{align*}
 	a \leq b &\lif a + c \leq b + c\\
 	(a \leq b \land 0 \leq c) &\lif a \times c \leq b \times c
 \end{align*}
 \end{defn}
+
 \begin{prob}
 Bewijs dat $\Int$ een geordende ring is. 
 \end{prob}
-Ook dit bewijs kost veel schrijfwerk, maar de stappen zelf zijn
-eenvoudig. We laten het aan jou over om te bewijzen dat onze
-$\Int$ inderdaad een geordende ring is.
-Daarmee zijn we klaar met de gehele getallen. Voor de rationale getallen moeten we
-bijna hetzelfde doen. We moeten bewijzen dat ze een geordend
-\emph{lichaam} vormen, met onze definities van $+$, $\times$ en
-$\leq$:
+
+Dat~$\Int$, zoals wij die gebouwd hebben, een geordende ring is, is net als
+daarnet veel werk, maar routine. We laten het aan jou over.
+
+Daarmee zijn de gehele getallen klaar. Voor de rationale getallen gaat het
+bijna net zo, alleen moeten die, met onze definities van $+$, $\times$ en
+$\leq$, een geordend \emph{lichaam} vormen:
 \begin{defn}\ollabel{orderedfield}
-Een \emph{geordend lichaam} is een geordende ring waarvoor ook de volgende regel geldt:
+Een \emph{geordend lichaam} is een geordende ring waarvoor ook geldt:
 \begin{align*}
-	\emph{Multiplicatieve inverse (omgekeerde bij vermenigvuldigen)}& & (\forall a \in S \setminus \{0\})(\exists b \in S) a\times b& = 1
+	\emph{Omgekeerde}& & (\forall a \in S \setminus \{0\})(\exists b \in S) a\times b& = 1
 \end{align*}
 \end{defn}
-Als je eenmaal hebt bewezen dat $\Int$ een geordende ring is, is de
-volgende stap niet moeilijk. Je moet alleen veel regels nalopen om
-te bewijzen dat $\Rat$ een geordend lichaam is.
+
+Weet je eenmaal dat $\Int$ een geordende ring is, dan is het makkelijk, maar
+wel veel werk, om te laten zien dat $\Rat$ een geordend lichaam is.
+
 \begin{prob}
 Bewijs dat $\Rat$ een geordend lichaam is.
 \end{prob}
-Na de gehele en rationale getallen zijn alleen de reële getallen nog
-over. We moeten bewijzen dat $\Real$ een \emph{volledig} geordend
-lichaam is. Dat is een geordend lichaam met de
-volledigheidseigenschap. In \olref[cuts]{realcompleteness} hebben we
-al bewezen dat $\Real$ die eigenschap heeft. We moeten nog wel alle
-(saaie) stappen nalopen om te bewijzen dat $\Real$ een geordend
-lichaam is.
-Voor we ons op \emph{die} berg werk storten, moeten we eerst nog een paar ``directere'' dingen controleren. We moeten
-bijvoorbeeld zeker weten dat $\alpha + \beta$ volgens onze definitie
-zelf weer een \emph{snede} is, voor alle sneden $\alpha$ en $\beta$.
-Hier is het bewijs:
+
+De gehele en de rationale getallen hebben we gehad, dus nu alleen de reële
+nog. $\Real$ moet een \emph{volledig} geordend lichaam zijn, dus een geordend
+lichaam met de volledigheidseigenschap. Die eigenschap hebben we al, dat
+bewezen we in \olref[cuts]{realcompleteness}. Maar dan blijft er nog een
+(saai) karwei over: nagaan dat $\Real$ een geordend lichaam is.
+
+Voordat we ons op \emph{die} berg werk storten, zijn er een paar dingen die
+nog eerder aan de beurt zijn. Is $\alpha + \beta$, zoals wij het gedefinieerd
+hebben, bijvoorbeeld wel echt een \emph{snede}, voor alle sneden $\alpha$ en
+$\beta$? Daar willen we een garantie voor, en hier is een bewijs:
+
 \begin{proof}	
-Omdat $\alpha$ en $\beta$ allebei sneden zijn, is $\alpha + \beta = \Setabs{p
-+ q}{p \in \alpha \land q \in \beta}$ een deelverzameling van $\Rat$ die
-niet leeg en niet de hele verzameling is. Stel nu dat $x < p + q$ voor een
-$p \in \alpha$ en een $q \in \beta$. Dan is $x - p < q$, zodat $x - p
-\in \beta$, en dus $x = p + (x - p) \in \alpha + \beta$. Zodra een
-getal in deze verzameling zit, zitten alle kleinere rationale
-getallen er dus ook in. Dat wil zeggen dat $\alpha + \beta$ een
-beginstuk van $\Rat$ is. Neem tot slot een willekeurig $p + q \in
-\alpha + \beta$. Omdat $\alpha$ en $\beta$ allebei sneden zijn, kunnen
-we $p_1 \in \alpha$ en $q_1 \in \beta$ vinden met $p < p_1$ en $q <
-q_1$. Dan is $p + q < p_1 + q_1 \in \alpha + \beta$. Er zit dus
-altijd nog een groter getal in $\alpha + \beta$, zodat deze
-verzameling geen grootste element, en dus geen maximum, heeft.
+Omdat $\alpha$ en $\beta$ allebei sneden zijn, is $\alpha + \beta = \Setabs{p + q}{p \in \alpha \land q \in \beta}$ een
+deelverzameling van $\Rat$ die niet leeg is en ook niet heel $\Rat$. Stel nu dat $x < p + q$ voor een $p \in \alpha$ en een
+$q \in \beta$. Dan is $x - p < q$, dus $x - p \in \beta$, en $x = p + (x - p) \in \alpha + \beta$. Dus $\alpha + \beta$ is
+een beginstuk van $\Rat$. Neem ten slotte een $p + q \in \alpha + \beta$. Omdat $\alpha$ en $\beta$ allebei sneden zijn, zijn
+er een $p_1 \in \alpha$ en een $q_1 \in \beta$ met $p < p_1$ en $q < q_1$. Dus $p + q < p_1 + q_1 \in \alpha + \beta$, en dus
+heeft $\alpha + \beta$ geen grootste element.
 \end{proof}
-Met vergelijkbare berekeningen kun je laten zien dat $\alpha - \beta$,
-$\alpha \times \beta$ en $\alpha \div \beta$ ook sneden zijn. Bij
-delingen moet je het geval waarin $\beta$ de nulsnede is buiten
-beschouwing laten. Ook dat bewijs laten we aan jou over.
+
+Met net zulke bewijzen kun je nagaan dat $\alpha - \beta$ en $\alpha \times \beta$ en $\alpha \div \beta$ sneden zijn (in het
+laatste geval slaan we het geval over waarin $\beta$ de nulsnede is). Maar ook dat laten we gewoon aan jou over.
+
 \begin{prob}
 Bewijs dat $\Real$ een geordend lichaam is.
 \end{prob}
-Er is nog één los eindje om weg te werken. In \olref[cuts]{sec} zeggen we dat
-we $\sqrt{2} = \Setabs{p \in \Rat}{p < 0 \text{ of }p^2 < 2}$ kunnen nemen.
-We moeten nog bewijzen dat die verzameling echt een \emph{snede} is.
-Dat gaat zo:
+
+Dan is er nog een los eindje. In \olref[cuts]{sec} opperen we dat we $\sqrt{2}
+= \Setabs{p \in \Rat}{p < 0 \text{ of }p^2 < 2}$ kunnen nemen. Maar dan moet
+die verzameling wel een \emph{snede} zijn. Dat is ze, en hier is een bewijs:
+
 \begin{proof}
-Deze verzameling is duidelijk niet leeg, niet gelijk aan alle
-rationale getallen en een beginstuk daarvan. We hoeven dus alleen te
-bewijzen dat ze geen grootste element heeft. Neem daarvoor een
-willekeurig positief rationaal getal $p$ met $p^2 < 2$ en zet $q =
-\frac{2p+2}{p+2}$. Het is genoeg om te laten zien dat zowel $p < q$
-als $q^2 < 2$ geldt. Voor $p < q$ rekenen we:
+Het is duidelijk een beginstuk van de rationale getallen, niet leeg en niet
+alles. Alleen de vraag of er een grootste element is, blijft over. Neem een
+positief rationaal getal $p$ met $p^2 < 2$, en neem $q = \frac{2p+2}{p+2}$. We
+zijn klaar als $p < q$ en ook $q^2 < 2$. Dat $p < q$, zie je zo:
 \begin{align*}
 	p^2 &< 2\\
 	p^2 + 2p &< 2 + 2p\\
 	p(p + 2) &< 2 + 2p\\
 	p &< \tfrac{2+2p}{p+2} = q
 \end{align*}
-Voor $q^2 < 2$ rekenen we:
+En dat $q^2 < 2$, zie je zo:
 \begin{align*}
 	p^2 &< 2\\
 	2p^2 + 4p + 2 &< p^2 + 4p+ 4\\
@@ -191,4 +179,5 @@ Voor $q^2 < 2$ rekenen we:
 	q^2 &< 2
 \end{align*}
 \end{proof}
+
 \end{document}

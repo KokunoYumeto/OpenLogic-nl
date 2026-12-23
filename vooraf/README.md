@@ -19,36 +19,36 @@ De stukjes staan naast het boek en horen er niet bij. Het boek is geschreven doo
   - [Vormregels en betekenisregels van de propositielogica](#vormregels-en-betekenisregels-van-de-propositielogica)
 - **Eerste-ordelogica**
   - [Inleiding tot de eerste-ordelogica](#inleiding-tot-de-eerste-ordelogica)
-  - [Vormregels (syntaxis) van de logica van de eerste orde](#vormregels-syntaxis-van-de-logica-van-de-eerste-orde)
-  - [Betekenisregels voor logica van de eerste orde (semantiek)](#betekenisregels-voor-logica-van-de-eerste-orde-semantiek)
-  - [Theorieën en de structuren die ze waar maken (hun modellen)](#theorieën-en-de-structuren-die-ze-waar-maken-hun-modellen)
+  - [De syntaxis van de eerste-ordelogica](#de-syntaxis-van-de-eerste-ordelogica)
+  - [De semantiek van de eerste-ordelogica](#de-semantiek-van-de-eerste-ordelogica)
+  - [Theorieën en hun modellen](#theorieën-en-hun-modellen)
   - [Afleidingssystemen](#afleidingssystemen)
   - [De sequentencalculus](#de-sequentencalculus)
   - [Natuurlijke deductie](#natuurlijke-deductie)
   - [Tableaus](#tableaus)
   - [Axiomatische afleidingen](#axiomatische-afleidingen)
-  - [De volledigheidsstelling: elk logisch gevolg is afleidbaar](#de-volledigheidsstelling-elk-logisch-gevolg-is-afleidbaar)
+  - [De volledigheidsstelling](#de-volledigheidsstelling)
   - [Verder dan de eerste-ordelogica](#verder-dan-de-eerste-ordelogica)
 - **Modellen en wat daarin waar is (modeltheorie)**
-  - [De basis van modeltheorie](#de-basis-van-modeltheorie)
+  - [De basis van de modeltheorie](#de-basis-van-de-modeltheorie)
   - [Modellen van de rekenkunde: structuren waarin de rekenregels kloppen](#modellen-van-de-rekenkunde-structuren-waarin-de-rekenregels-kloppen)
   - [De interpolatiestelling](#de-interpolatiestelling)
   - [De stelling van Lindström](#de-stelling-van-lindström)
 - **Berekenbaarheid**
   - [Recursieve functies](#recursieve-functies)
-  - [Theorie van wat berekenbaar is](#theorie-van-wat-berekenbaar-is)
+  - [Berekenbaarheidstheorie](#berekenbaarheidstheorie)
 - **Turingmachines**
   - [Hoe turingmachines rekenen](#hoe-turingmachines-rekenen)
   - [Problemen die geen enkel algoritme in alle gevallen kan beslissen](#problemen-die-geen-enkel-algoritme-in-alle-gevallen-kan-beslissen)
 - **Onvolledigheid**
-  - [Een eerste uitleg van onvolledigheid](#een-eerste-uitleg-van-onvolledigheid)
-  - [Syntactische uitdrukkingen met getallen coderen](#syntactische-uitdrukkingen-met-getallen-coderen)
+  - [Inleiding in de onvolledigheid](#inleiding-in-de-onvolledigheid)
+  - [De syntaxis met getallen coderen](#de-syntaxis-met-getallen-coderen)
   - [Functies en relaties representeren in Q](#functies-en-relaties-representeren-in-q)
-  - [Theorieën en wat algoritmen kunnen berekenen](#theorieën-en-wat-algoritmen-kunnen-berekenen)
-  - [Onvolledigheid en wat binnen een theorie bewijsbaar is](#onvolledigheid-en-wat-binnen-een-theorie-bewijsbaar-is)
+  - [Theorieën en berekenbaarheid](#theorieën-en-berekenbaarheid)
+  - [Onvolledigheid en bewijsbaarheid](#onvolledigheid-en-bewijsbaarheid)
 - **Tweede-ordelogica**
   - [Vormregels en betekenisregels van de tweede-ordelogica](#vormregels-en-betekenisregels-van-de-tweede-ordelogica)
-  - [Metatheorie van de tweede-ordelogica: wat kunnen we over dit logische systeem zelf bewijzen?](#metatheorie-van-de-tweede-ordelogica-wat-kunnen-we-over-dit-logische-systeem-zelf-bewijzen)
+  - [Wat we over de tweede-ordelogica kunnen bewijzen (metatheorie)](#wat-we-over-de-tweede-ordelogica-kunnen-bewijzen-metatheorie)
   - [Wat tweede-ordelogica over verzamelingen kan zeggen](#wat-tweede-ordelogica-over-verzamelingen-kan-zeggen)
 - **De lambda-calculus**
   - [Inleiding tot de lambda-calculus](#inleiding-tot-de-lambda-calculus)
@@ -124,7 +124,7 @@ Met een paar van die vragen haal je twee families uit elkaar. Bij "even oud als"
 
 Dit is een hoofdstuk met veel namen: reflexief, symmetrisch, transitief en nog een stel. Je hoeft ze niet in één keer te onthouden. Neem een relatie uit het dagelijks leven die je goed kent, en leg de vraag achter de naam daaraan voor. Ga ook eens na wat er gebeurt als het antwoord nee is.
 
-En dan staat er halverwege nog een vraag die nergens anders in het hoofdstuk nodig is. We zeggen dat een relatie een verzameling paren ís. Is dat een ontdekking, of hebben we het gewoon zo afgesproken?
+En dan staat er al vroeg, meteen na de eerste paragraaf, een vraag die je nergens anders in het hoofdstuk nodig hebt. We zeggen dat een relatie een verzameling paren ís. Is dat een ontdekking, of hebben we het gewoon zo afgesproken?
 
 ### Functies
 
@@ -202,7 +202,7 @@ Maar dan moet eerst vaststaan wat een zin is en wat een geval is. Daar is een kl
 
 Je zult je een paar keer afvragen waarom er zo precies wordt gedaan over dingen die iedereen snapt. Vooral als het gaat over letters als *x*, die nergens naar verwijzen totdat je zegt waarnaar. Kijk op zo'n moment wat er mis zou gaan als je het niet deed. Meestal staat er een voorbeeld bij, en anders is het de moeite waard om er zelf een te zoeken.
 
-### Vormregels (syntaxis) van de logica van de eerste orde
+### De syntaxis van de eerste-ordelogica
 
 "Iedereen houdt van iemand." Dat kan betekenen dat iedereen wel iemand heeft, de een deze, de ander die. Het kan ook betekenen dat er één geluksvogel rondloopt van wie iedereen houdt. In het Nederlands zeg je het en je ziet wel hoe het wordt opgevat. In dit hoofdstuk wordt een taal gemaakt waarin je moet kiezen.
 
@@ -214,7 +214,7 @@ Je hebt het ook echt nodig. Neem "er is een getal *y* dat groter is dan *x*". Vo
 
 De rest is grondwerk: bewijzen dat elke formule maar op één manier uit elkaar te halen is, en hoe je iets over álle formules bewijst door hun opbouw te volgen. Wat ze betekenen, komt hier nog niet aan bod. Een formule is voorlopig een rijtje tekens dat goed in elkaar zit.
 
-### Betekenisregels voor logica van de eerste orde (semantiek)
+### De semantiek van de eerste-ordelogica
 
 Is het waar dat iedereen een bed heeft? In een hotel wel. In de wereld niet. Zolang je niet hebt gezegd wie er met "iedereen" bedoeld wordt, valt er niets te beantwoorden.
 
@@ -226,7 +226,7 @@ Taai wordt het bij "voor alle *x*". Je zou willen zeggen: het klopt voor elk din
 
 En dan kun je opeens zeggen waar het om begonnen was. Iets volgt uit iets anders als er geen enkele wereld is waarin het eerste waar is en het tweede niet.
 
-### Theorieën en de structuren die ze waar maken (hun modellen)
+### Theorieën en hun modellen
 
 Wie een huis zoekt, maakt een lijstje. Drie kamers, een tuin, niet aan de spoorlijn. En dan blijkt dat er van alles aan voldoet, ook een woonboot met een geveltuintje. Als je dat niet bedoelde, moet er nog een eis bij.
 
@@ -296,7 +296,7 @@ Gelukkig hoef je zo'n rij vaak niet te maken. Het is genoeg om te laten zien dá
 
 Waarom dan niet meteen een prettiger systeem? Omdat je hier niet alleen mee wilt redeneren. Je wilt ook dingen bewijzen óver redeneren, bijvoorbeeld dat er nooit iets onwaars uit komt. En dan is het fijn als er bijna niets is om na te lopen.
 
-### De volledigheidsstelling: elk logisch gevolg is afleidbaar
+### De volledigheidsstelling
 
 Er zijn twee manieren om te zeggen dat iets ergens uit volgt. De eerste gaat over hoe het zit: hoe je de wereld ook inricht, als het ene waar is, dan is het andere ook waar. De tweede gaat over wat je kunt laten zien: hier is een bewijs, stap voor stap, met vaste regels, en je hoeft niet eens te weten wat de tekens betekenen.
 
@@ -306,7 +306,7 @@ Er is altijd een bewijs. Dat is de stelling van dit hoofdstuk, en je mag er best
 
 We pakken het van de andere kant aan. Neem een stel zinnen waar je met de regels geen tegenspraak uit krijgt. Dan bouwen we een wereld waarin ze allemaal waar zijn. Alleen: waar haal je de dingen vandaan die in zo'n wereld horen, als je niets hebt dan zinnen? Uit de zinnen zelf. De namen die erin voorkomen, worden de dingen waar ze over gaan. Dat is een brutale zet, en hij werkt.
 
-Het meeste werk zit in de voorbereiding. De zinnen moeten eerst zo worden aangevuld dat ze op elke vraag een antwoord geven, en dat er bij elk "er is iets dat …" ook een naam is om aan te wijzen. Daar gaan de meeste bladzijden heen. Weet je even niet meer waar je bent, vraag je dan af: zijn we nog aan het aanvullen, of al aan het bouwen?
+Het meeste werk zit in de voorbereiding. De zinnen moeten eerst zo worden aangevuld dat ze op elke vraag een antwoord geven, en dat er bij elk "er is iets dat …" ook een naam is om aan te wijzen. Daar gaan de meeste bladzijden heen. Zo'n aangevulde verzameling heet *volledig*, en dat is een ander volledig dan in de naam van de stelling: daar zijn het de regels die niets overslaan. Weet je even niet meer waar je bent, vraag je dan af: zijn we nog aan het aanvullen, of al aan het bouwen?
 
 Aan het eind krijg je er iets bij waar je niet om had gevraagd. Heb je een oneindige lijst eisen, en is aan elk eindig stuk ervan te voldoen, dan is ook aan de hele lijst te voldoen. Dat heet *compactheid*, en het heeft gevolgen die je niet ziet aankomen.
 
@@ -322,7 +322,7 @@ Aan het eind mag je er zelf een verzinnen. Of het dan nog logica is, is een vraa
 
 ## Modellen en wat daarin waar is (modeltheorie)
 
-### De basis van modeltheorie
+### De basis van de modeltheorie
 
 Een schaakspel van hout en een schaakspel van plastic. Voor wie een partij wil spelen, is er geen verschil: bij elk stuk uit de ene doos hoort er een uit de andere, en dezelfde zetten zijn goed. Er is ook een andere manier om te zeggen dat twee dingen hetzelfde zijn. Dan stel je er vragen over, en geven ze op elke vraag hetzelfde antwoord.
 
@@ -344,7 +344,7 @@ Hoe weet je dat ze bestaan? Doe bij alle ware zinnen nog een naam, *c*, en de ei
 
 Daarna gaat het hoofdstuk kijken hoe zo'n wereld eruitziet, en dat is een puzzel waar je het best bij tekent. Eerst de gewone rij. Dan blokken, elk naar links en naar rechts zonder einde. En tussen twee blokken altijd nog een blok, en geen eerste, en geen laatste. Elke stap daarvan is een berekening van een paar regels. Zet er je tekening naast, anders zijn het losse feitjes.
 
-Het heet een *niet-standaard model*. En kun je er nu ook echt mee rekenen, met een computer? Daar gaat de laatste stelling over, en het antwoord is nee. Zodra je optellen en vermenigvuldigen allebei wilt kunnen uitvoeren, blijft van alle werelden waarin de regels gelden alleen de gewone over.
+Zo'n wereld heet een *niet-standaardmodel*. En kun je er nu ook echt in rekenen, met een computer? Daar gaat de laatste stelling over, en het antwoord is nee. Wil je dat een computer er kan optellen en vermenigvuldigen, dan blijft van alle werelden waarin de regels gelden alleen de gewone over.
 
 ### De interpolatiestelling
 
@@ -380,7 +380,7 @@ De uitweg is dat je soms geen antwoord toelaat. Je voegt één ding toe, "zoek n
 
 Het lange stuk in het midden, met het ene voorbeeld na het andere, lees je het best met steeds dezelfde twee vragen: wat gebeurt er bij 0, en wat bij de volgende stap? En bij de rijtjes die in een getal worden gestopt: het gaat er niet om hoe handig dat is, maar of je de stukken weer terug kunt krijgen.
 
-### Theorie van wat berekenbaar is
+### Berekenbaarheidstheorie
 
 Een programma is ook maar een stuk tekst. Je kunt het opslaan, doorsturen, en als invoer aan een ander programma geven. Je telefoon doet de hele dag niets anders. Maar dan ligt er een vraag klaar: wat kun je over een programma te weten komen door alleen naar de tekst te kijken?
 
@@ -418,7 +418,7 @@ Die beschrijving is het langste stuk, met formules die niet op een regel passen.
 
 ## Onvolledigheid
 
-### Een eerste uitleg van onvolledigheid
+### Inleiding in de onvolledigheid
 
 David Hilbert had een plan. Breng de hele wiskunde onder in één stel regels, zo precies dat een bewijs na te rekenen is. Laat dan zien dat je met die regels nooit jezelf tegenspreekt. En laat zien dat er op elke vraag een antwoord uit komt: ja of nee, bewezen of weerlegd. Dan zou niemand zich ooit nog zorgen hoeven maken over de fundamenten.
 
@@ -428,7 +428,7 @@ Er wordt veel onzin over verteld, en dit is een goed moment om te zien wat er ni
 
 Dit hoofdstuk vertelt eerst waar de vraag vandaan kwam, van Aristoteles tot Hilbert, en dat leest als een verhaal. Daarna volgt een lijst definities die je de moed kan benemen. Lees die als vragen aan Hilbert: wat bedoelt u precies met "een stel regels"? Met "op elke vraag een antwoord"? Met "sterk genoeg"? Elke definitie is het antwoord op zo'n vraag. Aan het eind krijg je al een eerste, kort bewijs dat het plan niet kan lukken. Het is niet dat van Gödel. Het zijne is langer, en laat iets zien wat dit korte bewijs verborgen houdt: hoe zo'n vraag zonder antwoord eruitziet.
 
-### Syntactische uitdrukkingen met getallen coderen
+### De syntaxis met getallen coderen
 
 Een appje is een getal. In je telefoon staat geen letter, er staan alleen getallen, en zolang iedereen dezelfde afspraak gebruikt over welk getal bij welke letter hoort, merk je daar niets van.
 
@@ -452,7 +452,7 @@ Er zit één echte puzzel in, en die is het langst. Om een berekening te volgen,
 
 De rest gaat ingrediënt voor ingrediënt. Er is een lijstje bouwstenen waaruit alle berekenbare functies zijn gemaakt, en voor elk daarvan volgt een paragraaf. Aan het eind krijg je de rekening: geen algoritme kan zeggen wat Q wel en niet bewijst.
 
-### Theorieën en wat algoritmen kunnen berekenen
+### Theorieën en berekenbaarheid
 
 Laat een machine alle bewijzen maken die er zijn, eerst de korte, dan de langere, en bij elk bewijs opschrijven wat er bewezen is. Dat is geen kunst, als je de regels maar kent. De lijst wordt steeds langer en alles wat te bewijzen is, komt er een keer op.
 
@@ -464,7 +464,7 @@ De meeste bladzijden gaan over de vraag hoeveel je mag weglaten. Eerst wordt van
 
 Zo kom je ver van huis. De verzamelingenleer valt eronder, en dus vrijwel alle wiskunde die er wordt bedreven, want daar kun je de getallen in nabouwen. En er komt nog iets uit rollen over de logica zelf, zonder één rekenregel erbij: ook van een kale logische zin is niet altijd uit te rekenen of hij te bewijzen is.
 
-### Onvolledigheid en wat binnen een theorie bewijsbaar is
+### Onvolledigheid en bewijsbaarheid
 
 "Deze zin is niet te bewijzen."
 
@@ -472,9 +472,9 @@ Neem even aan dat dat een echte wiskundige zin is, en dat onze regels alleen war
 
 Het lijkt op een woordspelletje. De prestatie van Gödel is dat het er geen is. Twee dingen staan in de weg. Het woord "bewijzen" komt in de rekenkunde niet voor, en het woord "deze" ook niet. Het eerste is opgelost zodra zinnen en bewijzen een getal hebben, want dan wordt "is te bewijzen" iets wat je over getallen kunt zeggen. Het tweede is de vondst van dit hoofdstuk. Hoe kan een zin over zichzelf praten als hij niet naar zichzelf kan wijzen? Er staat een voorbeeld bij met aanhalingstekens, van Quine. Lees het hardop, en nog een keer. Daar zit alles al in.
 
-Bij de formele versie, het *diagonalisatielemma*, raakt bijna iedereen verstrikt, omdat er drie dingen zijn die zich voor elkaar uitgeven: een zin, het getal van die zin, en de naam van dat getal. Neem een blaadje, kies een korte zin, en schrijf ze alle drie op.
+Bij de formele versie, het *dekpuntslemma*, raakt bijna iedereen verstrikt, omdat er drie dingen zijn die zich voor elkaar uitgeven: een zin, het getal van die zin, en de naam van dat getal. Neem een blaadje, kies een korte zin, en schrijf ze alle drie op.
 
-Daarna gaat het verder dan je verwacht. Rosser laat zien dat je van de regels minder hoeft te eisen dan Gödel deed. Een stelsel van zekere sterkte dat zichzelf niet tegenspreekt, kan dat zelf ook niet bewijzen: dat is de *tweede onvolledigheidsstelling*. Bij Löb gaat het over een zin die zegt dat hij wél te bewijzen is, en dat loopt heel anders af. En Tarski doet hetzelfde met "waar" in plaats van "te bewijzen". Dat woord blijkt in de rekenkunde helemaal niet te maken te zijn. Als het kon, zou iemand kunnen opschrijven: deze zin is niet waar.
+Daarna gaat het verder dan je verwacht. Rosser laat zien dat je van de regels minder hoeft te eisen dan Gödel deed. Dan komt de *tweede onvolledigheidsstelling*: een stelsel van zekere sterkte dat zichzelf niet tegenspreekt, kan zelf niet bewijzen dat het dat niet doet. Bij Löb gaat het over een zin die zegt dat hij wél te bewijzen is, en dat loopt heel anders af. En Tarski doet hetzelfde met "waar" in plaats van "te bewijzen". Dat woord blijkt in de rekenkunde helemaal niet te maken te zijn. Als het kon, zou iemand kunnen opschrijven: deze zin is niet waar.
 
 ## Tweede-ordelogica
 
@@ -488,7 +488,7 @@ Kijk vooral wat je er opeens mee kunt zeggen. Neem "is een voorouder van". Je ou
 
 Op dezelfde manier kun je in één zin zeggen dat er oneindig veel dingen zijn, of dat ze allemaal op een lijst passen. In de eerste-ordelogica was daar geen zin voor te vinden. Die twee formules staan aan het eind van dit hoofdstuk, en ze zijn het wachten waard.
 
-### Metatheorie van de tweede-ordelogica: wat kunnen we over dit logische systeem zelf bewijzen?
+### Wat we over de tweede-ordelogica kunnen bewijzen (metatheorie)
 
 In de tweede-ordelogica kun je meer zeggen. Wat kost dat?
 
@@ -590,7 +590,7 @@ Iemand met honderdduizend haren is niet kaal. Trek er één uit, en hij is het n
 
 Dat kan, als je alle breuken van 0 tot 1 als waarde toelaat. 1 is helemaal waar, 0 is helemaal niet waar, en daartussen is plaats genoeg. "En" krijgt dan de laagste van de twee waarden, "of" de hoogste. Daar valt mee te leven.
 
-De keuze zit in "als-dan". Neem "als dit, dan dat", waarbij dit 0,8 waar is en dat 0,7. Je levert onderweg dus een beetje in. Hoe erg is dat? Bij Łukasiewicz niet zo erg: hij kijkt hoeveel je verliest, en komt op 0,9. Bij Gödel telt alleen dát je verliest, en dan is het geheel niet meer waard dan wat eruit kwam, 0,7. Gaat het niet omlaag, dan zeggen ze allebei 1.
+De keuze zit in "als-dan". Neem "als dit, dan dat", waarbij dit 0,8 waar is en dat 0,7. Je levert onderweg dus een beetje in. Hoe erg is dat? Bij Łukasiewicz niet zo erg: hij kijkt hoeveel je verliest, 0,1, haalt dat van de 1 af en komt op 0,9. Bij Gödel telt alleen dát je verliest, en dan is het geheel niet meer waard dan wat eruit kwam, 0,7. Gaat het niet omlaag, dan zeggen ze allebei 1.
 
 Meer is er in dit korte hoofdstuk eigenlijk niet aan de hand. Houd die twee getallen bij de hand en reken elke definitie ermee na. Er staat ook hoe je van de oneindige logica terugkomt bij die met drie, vijf of honderd waarden: neem alleen de breuken die op gelijke afstand liggen. Wat met alle waarden ergens uit volgt, volgt er ook uit met zo'n deel ervan.
 
@@ -670,7 +670,7 @@ Zo'n verkleind model heet een *filtratie*.
 
 ### Modale tableaus
 
-Bij een gewoon *tableau* doe je alsof een zin onwaar is en kijk je of je dat vol kunt houden. Alles speelt zich af op één plek. Maar bij "het kan" en "het moet" ben je steeds ergens anders. Als het kan regenen, dan regent het in een of andere wereld die van hieruit te bereiken is, en die ligt niet hier.
+Bij een gewoon *tableau* doe je alsof een zin onwaar is en kijk je of je dat vol kunt houden. Alles speelt zich af op één plek. Maar bij "het kan" en "het moet" gaat het ook over andere plekken. Als het kan regenen, dan regent het in een of andere wereld die van hieruit te bereiken is, en dat hoeft niet deze te zijn.
 
 De oplossing is een adres. Voor elke zin komt te staan in welke wereld hij geldt, en dat adres vertelt meteen hoe je er gekomen bent. Je begint in 1. Een wereld die je van daaruit bereikt, heet 1.1, een volgende 1.2, en vanuit die laatste kom je in 1.2.1. Zo hoef je de pijlen er niet bij te tekenen, want ze zitten in de nummers.
 
@@ -714,7 +714,7 @@ Maar wat is weten dan? De afspraak die hier wordt gemaakt, draait het om. Er wor
 
 Er komt ook iets in beweging. Als er iets hardop wordt gezegd waar iedereen bij is, vallen er voor iedereen situaties af, en iedereen weet dat ook van de anderen. De tekening wordt kleiner. Soms gebeurt er dan iets geks. "Het regent, en jij weet dat nog niet." Dat kan waar zijn tot het moment dat ik het zeg.
 
-Een stuk abstracter is de vraag wanneer twee tekeningen voor deze taal hetzelfde zijn, ook al zien ze er anders uit. Lees dat als een spel: elke stap die jij in de ene tekening doet, moet ik in de andere kunnen nadoen.
+Een stuk abstracter is de vraag wanneer twee tekeningen voor deze taal hetzelfde zijn, ook al zien ze er anders uit. Lees dat als een spel: elke stap die jij in de ene tekening doet, moet ik in de andere kunnen nadoen, en daarna ben ik aan zet en doe jij mij na.
 
 ## Intuïtionistische logica
 
@@ -888,7 +888,7 @@ De oplossing is bijna brutaal. Er zijn al getallen genoeg, dus kies er daar een 
 
 Er zit iets onder wat je zo zou missen. Om zo te kiezen, moet je de verzameling op een rij kunnen zetten, op zo'n manier dat er altijd iemand vooraan staat. Kan dat met elke verzameling? Uit de andere regels volgt het niet. Er komt dus een axioma bij dat zegt dat het kan, en daarmee is de lijst compleet waar bijna alle wiskunde op rust. Hoe het moet, zegt dat axioma er niet bij.
 
-Dat er geen grootste is, wist je misschien al. Hier zie je ook dat al die groottes samen te veel zijn om nog een verzameling te vormen. Voor wie van filosofie houdt, is de bijlage over Hume en Frege een toegift: zij wilden getallen uit "even veel" zelf halen, zonder er iets anders voor te kiezen.
+Dat er geen grootste is, wist je misschien al. Hier zie je ook dat al die groottes samen te veel zijn om nog een verzameling te vormen. Voor wie van filosofie houdt, is de bijlage over het principe van Hume een toegift: Frege wilde de getallen uit "even veel" zelf halen, zonder er iets anders voor te kiezen.
 
 ### Rekenen met kardinaalgetallen
 
@@ -1010,7 +1010,7 @@ Hier wordt geoefend met een zelfgemaakt taaltje van letters, haakjes en een rond
 
 Dit hoofdstuk hoef je niet op volgorde te lezen, en ook niet in één keer. Er staan mensen in van wie je de naam ergens boven een stelling hebt zien staan.
 
-Kurt Gödel haalde op school overal het hoogste cijfer voor, behalve voor wiskunde. Emmy Noether gaf jarenlang les zonder dat ze ervoor betaald werd. Alfred Tarski stak onder college een prullenbak in brand en mocht in dat gebouw nooit meer lesgeven. Alonzo Church schreef brieven naar sciencefictiontijdschriften als er iets niet klopte.
+Kurt Gödel haalde op de basisschool overal het hoogste cijfer voor, behalve voor wiskunde. Emmy Noether gaf jarenlang les zonder dat ze ervoor betaald werd. Alfred Tarski stak onder college een prullenbak in brand en mocht in dat gebouw nooit meer lesgeven. Alonzo Church schreef brieven naar sciencefictiontijdschriften als er iets niet klopte.
 
 Er zitten ook zware verhalen bij. Bijna iedereen hier heeft een oorlog of een dictatuur meegemaakt, en niet iedereen stond daarin aan dezelfde kant. Sommigen moesten vluchten of mochten hun werk niet doen. Gerhard Gentzen, van wie dit boek zo veel gebruikt, was lid van de nazipartij. Alan Turing werd vervolgd omdat hij van een man hield.
 

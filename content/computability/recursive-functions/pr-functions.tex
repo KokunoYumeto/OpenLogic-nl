@@ -9,15 +9,11 @@
 \olfileid[nl-gewoon]{cmp}{rec}{prf}
 \olsection{Primitief recursieve functies}
 
-We zetten nog eens precies op een rij hoe we met primitieve recursie
-en samenstelling nieuwe functies uit bestaande functies maken.
+We zetten nog eens op een rij hoe je met primitieve recursie en samenstelling uit bekende functies nieuwe functies definieert.
 
 \begin{defn}
-  \ollabel{defn:primitive-recursion} Neem een functie $f$ met $k$
-  invoerplaatsen ($k\ge 1$) en een functie $g$ met $(k+2)$
-  invoerplaatsen. De functie die we \emph{door primitieve recursie uit
-  $f$ en $g$} maken, is de functie met $(k+1)$ invoerplaatsen,
-  namelijk~$h$, die aan deze vergelijkingen voldoet:
+  \ollabel{defn:primitive-recursion} Stel dat $f$ een $k$-plaatsige functie is ($k\ge 1$), en $g$ een $(k+2)$-plaatsige functie. De functie die je
+  \emph{met primitieve recursie uit $f$ en $g$} krijgt, is de $(k+1)$-plaatsige functie~$h$ die gedefinieerd is door de vergelijkingen
   \begin{align*}
     h(x_0,\dots,x_{k-1},0) & =  f(x_0,\dots,x_{k-1}) \\
     h(x_0,\dots,x_{k-1},y+1) & = g(x_0,\dots,x_{k-1}, y, h(x_0,\dots,x_{k-1}, y))
@@ -25,11 +21,8 @@ en samenstelling nieuwe functies uit bestaande functies maken.
 \end{defn}
 
 \begin{defn}
-  \ollabel{defn:composition} Neem een functie $f$ met $k$
-  invoerplaatsen. Laat $g_0$, \dots, $g_{k-1}$ de $k$ functies zijn
-  die elk $n$ invoerplaatsen hebben. De functie die we \emph{door
-  samenstelling uit $f$ en $g_0$, \dots,~$g_{k-1}$} maken, is de
-  functie met $n$ invoerplaatsen, namelijk~$h$, die voldoet aan
+  \ollabel{defn:composition} Stel dat $f$ een $k$-plaatsige functie is, en dat $g_0$, \dots, $g_{k-1}$ samen $k$ functies zijn die allemaal $n$-plaatsig zijn. De functie die je
+  \emph{met samenstelling uit $f$ en $g_0$, \dots,~$g_{k-1}$} krijgt, is de $n$-plaatsige functie~$h$ die gedefinieerd is door
   \[
   h(x_0, \dots, x_{n-1}) =
   f(g_0(x_0, \dots, x_{n-1}), \dots, g_{k-1}(x_0, \dots, x_{n-1})).
@@ -40,45 +33,28 @@ Naast $\Succ$ en de projectiefuncties
 \[
 \Proj{n}{i}(x_0,\dots,x_{n-1}) = x_i,
 \]
-voor elk natuurlijk getal $n$ en elke $i < n$, tellen we ook de
-functie~$\Zero(x) = 0$ mee als primitief recursieve functie. Die
-functie geeft voor elke invoer nul terug.
+voor elk natuurlijk getal $n$ en elke $i < n$, rekenen we ook de functie~$\Zero(x) = 0$ tot de primitief recursieve functies.
 
 \begin{defn}
-  De verzameling primitief recursieve functies bestaat uit functies
-  van $\Nat^n$ naar $\Nat$. We bouwen die verzameling stap voor stap op
-  met deze regels:
+  De verzameling primitief recursieve functies is de verzameling functies van $\Nat^n$ naar $\Nat$ die inductief zo is gedefinieerd:
   \begin{enumerate}
   \item $\Zero$ is primitief recursief.
   \item $\Succ$ is primitief recursief.
   \item Elke projectiefunctie $\Proj{n}{i}$ is primitief recursief.
-  \item Neem een primitief recursieve functie $f$ met $k$
-    invoerplaatsen en primitief recursieve functies $g_0$,
-    \dots,~$g_{k-1}$, elk met $n$ invoerplaatsen. Dan is ook de
-    samenstelling van $f$ met $g_0$,
-    \dots,~$g_{k-1}$ primitief recursief.
-  \item Neem een primitief recursieve functie $f$ met $k$
-    invoerplaatsen en een primitief recursieve functie $g$ met
-    $k+2$ invoerplaatsen. Dan is ook de
-    functie die door primitieve recursie uit $f$ en $g$ wordt gemaakt
-    primitief recursief.
+  \item Als $f$ een $k$-plaatsige primitief recursieve functie is, en $g_0$, \dots,~$g_{k-1}$ zijn $n$-plaatsige primitief recursieve functies, dan is de samenstelling van
+    $f$ met $g_0$, \dots,~$g_{k-1}$ primitief recursief.
+  \item Als $f$ een $k$-plaatsige primitief recursieve functie is, en $g$ een $k+2$-plaatsige primitief recursieve functie, dan is de functie die je met primitieve recursie uit
+    $f$ en $g$ krijgt, primitief recursief.
 \end{enumerate}
 \end{defn}
 
 \begin{explain}
-Kort gezegd: neem de kleinste verzameling met $\Zero$, $\Succ$ en de
-projectiefuncties~$\Proj{n}{j}$. Telkens wanneer je functies uit die
-verzameling samenstelt of er primitieve recursie op toepast, moet de
-nieuwe functie ook in de verzameling zitten. Precies dat is de
-verzameling primitief recursieve functies.
+Korter gezegd: de verzameling primitief recursieve functies is de kleinste verzameling waar $\Zero$, $\Succ$ en de projectiefuncties~$\Proj{n}{j}$ in zitten, en die gesloten is
+onder samenstelling en primitieve recursie.
 
-We kunnen dezelfde verzameling ook in ``stadia'' beschrijven. Laat
-$S_0$ de verzameling startfuncties zijn: $\Zero$, $\Succ$ en de
-projecties. Dit zijn de primitief recursieve functies van stadium~$0$.
-Stel dat een stadium $S_i$ al is vastgelegd. Laat $S_{i+1}$ dan bestaan
-uit alle functies die je krijgt door één keer samenstelling of
-primitieve recursie toe te passen op functies die al in~$S_i$ zitten.
-Dan is
+Je kunt de verzameling primitief recursieve functies ook in ``etappes'' beschrijven. Laat $S_0$ de verzameling functies zijn waar we mee beginnen: $\Zero$, $\Succ$ en de projecties.
+Dat zijn de primitief recursieve functies van etappe~$0$. Is een etappe $S_i$ eenmaal gedefinieerd, laat dan $S_{i+1}$ de verzameling zijn van alle functies die je krijgt door
+één keer samenstelling of één keer primitieve recursie toe te passen op functies die al in~$S_i$ zitten. Dan is
 \[
 S = \bigcup_{i \in \Nat} S_i
 \]
@@ -92,36 +68,28 @@ We gaan nu na dat $\Add$ een primitief recursieve functie is.
 \end{prop}
 
 \begin{proof}
-We hebben al een primitief recursieve definitie van $\Add$. Daarin
-gebruiken we twee functies $f$ en~$g$, precies in de vorm van
-\olref{defn:primitive-recursion}:
+We hebben al een primitief recursieve definitie van $\Add$ uit twee functies $f$ en~$g$, in de vorm van \olref{defn:primitive-recursion}:
 \begin{align*}
   \Add(x_0, 0) & = f(x_0) = x_0\\
   \Add(x_0, y+1) & = g(x_0, y, \Add(x_0, y)) =
   \Succ(\Add(x_0, y))
 \end{align*}
-Dus is $\Add$ primitief recursief als $f$ en $g$ dat ook zijn.
-$f(x_0) = x_0 = \Proj{1}{0}(x_0)$. Projectiefuncties tellen als
-primitief recursief, dus $f$ is primitief recursief. De functie $g$
-heeft drie invoerplaatsen. De functie $g(x_0, y, z)$ is vastgelegd door
+Dus $\Add$ is primitief recursief, zolang $f$ en $g$ het ook zijn. Er geldt $f(x_0) = x_0 = \Proj{1}{0}(x_0)$, en de projectiefuncties tellen als primitief recursief, dus is $f$
+primitief recursief. De functie $g$ is de drieplaatsige functie $g(x_0, y, z)$, gedefinieerd door
 \[
 g(x_0, y, z) = \Succ(z).
 \]
-Daarmee weten we nog niet dat $g$ primitief recursief is. De functies
-$g$ en $\Succ$ zijn namelijk niet precies dezelfde functie: $\Succ$
-heeft één invoerplaats, terwijl $g$ er drie moet hebben. Met
-samenstelling kunnen we $g$ wel in de vereiste vorm definiëren:
+Daarmee weten we nog niet dat $g$ primitief recursief is, want $g$ en $\Succ$ zijn niet helemaal dezelfde functie: $\Succ$ is eenplaatsig, en $g$ moet drieplaatsig zijn. Maar we
+kunnen $g$ ``officieel'' definiëren met samenstelling:
 \[
 g(x_0, y, z) = \Succ(\Proj{3}{2}(x_0, y, z))
 \]
-Zowel $\Succ$ als $\Proj{3}{2}$ telt als primitief recursieve functie.
-Daarom telt $g$ ook als primitief recursief: we hebben de functie door
-samenstelling uit primitief recursieve functies gemaakt.
+Omdat $\Succ$ en $\Proj{3}{2}$ als primitief recursieve functies tellen, doet $g$ dat ook, want je krijgt $g$ met samenstelling uit primitief recursieve functies.
 \end{proof}
 
 \begin{prop}
   \ollabel{prop:mult-pr}
-  De vermenigvuldigingsfunctie $\Mult(x,y) = x \cdot y$ is primitief recursief.
+  De vermenigvuldigfunctie $\Mult(x,y) = x \cdot y$ is primitief recursief.
 \end{prop}
 
 \begin{proof}
@@ -129,43 +97,33 @@ samenstelling uit primitief recursieve functies gemaakt.
 \end{proof}
 
 \begin{prob}
-  Bewijs \olref[cmp][rec][prf]{prop:mult-pr}. Laat eerst zien dat je de
-  primitief recursieve definitie van $\Mult$ in de vorm uit
-  \olref[cmp][rec][prf]{defn:primitive-recursion} kunt schrijven. Laat
-  daarna zien dat de bijbehorende functies $f$ en~$g$ primitief
-  recursief zijn.
+  Bewijs \olref[cmp][rec][prf]{prop:mult-pr}. Laat daarvoor zien dat je de primitief recursieve definitie van $\Mult$ in de vorm van
+  \olref[cmp][rec][prf]{defn:primitive-recursion} kunt zetten, en dat de functies $f$ en~$g$ die erbij horen primitief recursief zijn.
 \end{prob}
 
 \begin{ex}
-Neem ons allereerste voorbeeld van een primitief recursieve definitie:
+Dit was ons allereerste voorbeeld van een primitief recursieve definitie:
 \begin{align*}
 h(0) & =  1 \\
 h(y+1) & =  2 \cdot h(y).
 \end{align*}
-Deze functie past niet in de vorm uit
-\olref{defn:primitive-recursion}, want $k=0$. In de definitie staan ook
-de constanten $1$ en $2$. Voor het eerste probleem voegen we een extra
-argument toe dat we niet zullen gebruiken. We definiëren de
-functie~$h'$:
+Deze functie past niet in de vorm van \olref{defn:primitive-recursion}, want $k=0$. En er staan ook nog de constanten $1$ en $2$ in de definitie. Het eerste probleem
+omzeilen we met een extra argument dat niets doet, en zo krijgen we de functie~$h'$:
 \begin{align*}
 h'(x_0, 0) & =  f(x_0) = 1 \\
 h'(x_0, y+1) & =  g(x_0, y, h'(x_0, y)) = 2 \cdot h'(x_0, y).
 \end{align*}
-De functie $f(x_0) = 1$ kunnen we door samenstelling maken uit $\Succ$
-en $\Zero$: $f(x_0) = \Succ(\Zero(x_0))$. De functie $g$ kunnen we
-door samenstelling maken uit $g'(z) = 2 \cdot z$ en projecties:
+De functie $f(x_0) = 1$ krijg je met samenstelling uit $\Succ$ en $\Zero$: $f(x_0) = \Succ(\Zero(x_0))$. De functie $g$ krijg je met samenstelling uit $g'(z) = 2 \cdot z$ en
+projecties:
 \begin{align*}
-g(x_0, y, z) & = g'(\Proj{3}{2}(x_0, y, z))
-\intertext{en $g'$ kunnen we op zijn beurt door samenstelling definiëren als}
+g(x_0, y, z) & = g'(\Proj{3}{2}(x_0, y, z)),
+\intertext{en $g'$ is zelf weer een samenstelling:}
 g'(z) & = \Mult(g''(z), \Proj{1}{0}(z))
 \intertext{en}
-g''(z) & = \Succ(f(z)).
+g''(z) & = \Succ(f(z)),
 \end{align*}
-Hier is $f$ dezelfde functie als hierboven:
-$f(z) = \Succ(\Zero(z))$. Nu hebben we~$h'$. Met nog een samenstelling
-stellen we $h(y) = h'(\Proj{1}{0}(y),\Proj{1}{0}(y))$. We hebben $h$
-dus uit de basisfuncties gemaakt met een reeks samenstellingen en
-primitieve recursies. Daarom is $h$ primitief recursief.
+waarbij $f$ dezelfde is als hierboven: $f(z) = \Succ(\Zero(z))$. Nu we~$h'$ hebben, kunnen we nog een keer samenstellen, en $h(y) = h'(\Proj{1}{0}(y),\Proj{1}{0}(y))$ nemen. Zo zie je
+dat je $h$ met een reeks samenstellingen en primitieve recursies uit de basisfuncties kunt krijgen, en dus is $h$~primitief recursief.
 \end{ex}
 
 \end{document}

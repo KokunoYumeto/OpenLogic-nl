@@ -10,35 +10,24 @@
 \olsection{De stelling van Trakhtenbrot over eindige modellen}
 
 \begin{explain}
-  In \olref[rep]{sec} maakten we twee !!{sentence}s: $!T(M,w)$
-  en~$!E(M,w)$, voor een turingmachine~$M$ en een rij
-  invoersymbolen~$w$. De eerste beschrijft wat de machine stap voor stap
-  doet. De tweede zegt
-  dat zij uiteindelijk stopt. In \olref[ver]{lem:valid-if-halt} en
-  \olref[ver]{lem:halt-if-valid} bewezen we daarna dat
-  $!T(M,w) \lif !E(M,w)$ precies dan geldig is als $M$ uiteindelijk
-  stopt wanneer zij met invoer~$w$ begint. Voor het stopprobleem bestaat
-  geen algoritme dat altijd het juiste antwoord geeft. Daarom kunnen we
-  ook de geldigheid en vervulbaarheid van !!{sentence}s uit de logica
-  van de eerste orde niet met zo'n algoritme beslissen
+  In \olref[rep]{sec} definieerden we de !!{sentence}s $!T(M,w)$ en~$!E(M,w)$ voor een
+  turingmachine~$M$ en een invoerrij~$w$. Daarna lieten we in \olref[ver]{lem:valid-if-halt} en
+  \olref[ver]{lem:halt-if-valid} zien dat $!T(M,w) \lif !E(M,w)$ geldig is precies als $M$, begonnen met
+  invoer~$w$, uiteindelijk stopt. Omdat het stopprobleem onbeslisbaar is, volgt daaruit dat het voor
+  !!{sentence}s van de eerste-ordelogica onbeslisbaar is of ze geldig zijn, en ook of ze vervulbaar zijn
   (\zcref{tur:und:uns:thm:decision-prob,tur:und:uns:cor:undecidable-sat}).
 
-  Bij geldigheid en vervulbaarheid kijken we normaal naar alle
-  !!{structure}s. Die mogen eindig of oneindig zijn. Misschien lijkt
-  het probleem makkelijker als we alleen eindige structuren toelaten.
-  Dan vragen we of !!a{sentence} in ten minste één eindige
-  !!{structure} waar kan zijn, of juist in alle eindige !!{structure}s
-  waar is. We passen het eerdere bewijs aan. Daaruit zal blijken dat
-  deze beperking het probleem niet beslisbaar maakt.
+  Maar of een zin geldig of vervulbaar is, hangt af van alle !!{structure}s, eindig of oneindig.
+  Misschien denk je dat het makkelijker is om te beslissen of !!a{sentence} vervulbaar is in een eindige
+  !!{structure} (of geldig in alle eindige !!{structure}s). Dat is niet
+  zo, en om dat te laten zien kunnen we het bewijs aanpassen dat het beslissingsprobleem onoplosbaar is.
 
-  Kijk eerst terug naar het bewijs van \olref[ver]{lem:halt-if-valid}.
-  Daar bouwden we een model~$\Struct M$ van~$!T(M,w)$. Dat model legde
-  precies vast wat machine~$M$ vanaf invoer~$w$ doet. Het domein was
-  $\Nat$ en bevatte dus oneindig veel getallen. Stopt $M$ bij invoer~$w$
-  werkelijk, dan hebben we niet al die getallen nodig. We kunnen op
-  dezelfde manier een eindig model~$\Struct M'$ bouwen. Neem aan dat
-  $M$ bij invoer~$w$ na~$k$ stappen stopt. Voor het domein~$\Domain{M'}$
-  nemen we de verzameling $\{0, \dots, n\}$. Hier is $n$ het grootste van $k$ en de lengte van~$w$. Verder leggen we vast dat
+  Kijk eerst nog eens naar het bewijs van \olref[ver]{lem:halt-if-valid}. Je ziet dat we daar een
+  model~$\Struct M$ van~$!T(M,w)$ maakten dat precies beschrijft wat machine~$M$ doet als ze met
+  invoer~$w$ begint. Het domein van dat model was~$\Nat$, dus oneindig. Maar als $M$ bij invoer~$w$ echt
+  stopt, kunnen we op dezelfde manier een eindig model~$\Struct M'$ bouwen. Stel dat $M$, begonnen met
+  invoer~$w$, na~$k$ stappen stopt. Neem als domein~$\Domain{M'}$ de verzameling $\{0, \dots, n\}$,
+  waarbij $n$ de grootste is van~$k$ en de lengte van~$w$, en laat
   \[
     \Assign{\prime}{M'}(x) = 
     \begin{cases}
@@ -46,83 +35,65 @@
       n &\text{anders,}
     \end{cases}
   \]
-  Ook geldt $\tuple{x,y} \in \Assign{<}{M'}$ precies wanneer $x < y$
-  of $x = y = n$. De rest van $\Struct{M'}$ definiëren we net als
-  $\Struct{M}$. Uit de definitie van~$\Struct{M'}$ volgt, net als in
-  het bewijs van \olref[ver]{lem:halt-if-valid}, dat
-  $\Sat{M'}{!T(M,w)}$. We namen aan dat $M$ bij invoer~$w$ stopt.
-  Daarom geldt ook $\Sat{M'}{!E(M,w)}$. De eindige structuur
-  $\Struct{M'}$ is dus een model van~$!T(M,w) \land !E(M,w)$. Let erop
-  dat hier $\lif$ is vervangen door~$\land$.
+  en $\tuple{x,y} \in \Assign{<}{M'}$ precies als $x < y$ of $x = y = n$. Verder is $\Struct{M'}$ net zo
+  gedefinieerd als~$\Struct{M}$. Uit de definitie van~$\Struct{M'}$ volgt, net als in het bewijs van
+  \olref[ver]{lem:halt-if-valid}, dat $\Sat{M'}{!T(M,w)}$. En omdat we aannamen dat $M$ bij invoer~$w$
+  stopt, geldt $\Sat{M'}{!E(M,w)}$. Dus is $\Struct{M'}$ een eindig model van~$!T(M,w) \land !E(M,w)$ (let
+  op: we hebben $\lif$ door~$\land$ vervangen).
   
-  Nu hebben we de helft van het bewijs. Als $M$ bij invoer~$w$ stopt,
-  dan heeft $!T(M,w) \land !E(M,w)$ een eindig model. Andersom werkt
-  dit helaas nog niet. Een turingmachine kan bij een invoer~$w$ eeuwig
-  doorgaan, terwijl $!T(M,w) \land !E(M,w)$ toch een eindig model
-  heeft. Neem bijvoorbeeld machine~$M$. Zij heeft alleen toestand
-  $q_0$ en instructie
-  $\delta(q_0,\TMblank) = \tuple{q_0,\TMblank,\TMstay}$. Start deze
-  machine met de lege invoer~$w = \emptyseq$. Zij stopt dan nooit, maar
-  herhaalt steeds precies dezelfde stap. De band verandert niet en de
-  kop blijft staan. Iedere configuratie heeft dus dezelfde toestand,
-  dezelfde koppositie en dezelfde bandinhoud. Toch kunnen we een
-  eindige !!{structure}~$\Struct{M''}$ maken waarin
-  $!T(M,\emptyseq) \land !E(M,\emptyseq)$ waar is; dat is de volgende
-  opgave. We gaan $!T(M,w)$ zo veranderen dat zulke !!{structure}s niet
-  meer zijn toegestaan.
+  We zijn halverwege een bewijs. We hebben laten zien: als $M$ bij invoer~$w$ stopt, dan heeft
+  $!T(M,w) \land !E(M,w)$ een eindig model. Het omgekeerde geldt jammer genoeg niet: er zijn
+  turingmachines die bij een invoer~$w$ niet stoppen, terwijl $!T(M,w) \land !E(M,w)$ toch een eindig
+  model heeft. Neem bijvoorbeeld de machine~$M$ met maar één toestand, $q_0$, en de instructie
+  $\delta(q_0,\TMblank) = \tuple{q_0,\TMblank,\TMstay}$. Begint die met de lege invoer~$w = \emptyseq$, dan
+  stopt ze nooit: ze zit in een eindeloze lus, maar verandert niets aan de band en verplaatst de kop niet.
+  Alle configuraties zijn hetzelfde (dezelfde toestand, dezelfde plaats van de kop, dezelfde band). We
+  kunnen een eindige !!{structure}~$\Struct{M''}$ definiëren die
+  $!T(M,\emptyseq) \land !E(M,\emptyseq)$ vervult (opgave). Maar we kunnen~$!T(M,w)$ wel zo veranderen dat
+  zulke !!{structure}s niet meer meedoen.
 
   \begin{prob}
-    Neem een turingmachine $M$ met alleen toestand $q_0$ en alleen
-    instructie $\delta(q_0,\TMblank) = \tuple{q,\TMblank,\TMstay}$. Neem
-    $\Domain{M''} = \{0, 1, 2\}$, laat
-    $\Assign{\prime}{M''}(0) = \Assign{\prime}{M'}(1) = 1$ en
-    $\Assign{\prime}{M''}(2) = 2$, en laat
-    $\Assign{<}{M''} = \{\tuple{0,1}, \tuple{1,1}, \tuple{2,2}\}$.
-    Kies nu $\Assign{\Obj Q_{q_0}}{M''}$, $\Assign{\Obj
+    Laat $M$ een turingmachine zijn met maar één toestand $q_0$ en maar één instructie
+    $\delta(q_0,\TMblank) = \tuple{q,\TMblank,\TMstay}$. Laat $\Domain{M''} = \{0, 1, 2\}$,
+    $\Assign{\prime}{M''}(0) = \Assign{\prime}{M'}(1) = 1$ en $\Assign{\prime}{M''}(2) = 2$, en
+    $\Assign{<}{M''} = \{\tuple{0,1}, \tuple{1,1}, \tuple{2,2}\}$. Definieer
+    $\Assign{\Obj Q_{q_0}}{M''}$, $\Assign{\Obj
     S_{\TMblank}}{M''}$ en $\Assign{\Obj S_{\TMendtape}}{M''}$ zo dat
-    $!T(M,\emptyseq)$ en $!E(M,\emptyseq)$ waar zijn. Leg ook uit
-    waarom ze waar zijn. Hint: voor $\delta(q_0, \TMendtape)$ bestaat
-    geen instructie. Zorg ervoor dat de volgende twee beweringen allebei
-    waar zijn:
+    $!T(M,\emptyseq)$ en $!E(M,\emptyseq)$ waar worden, en leg uit waarom ze waar zijn. Hint: bedenk dat
+    $\delta(q_0, \TMendtape)$ niet gedefinieerd is. Zorg ervoor dat
     \begin{align*}
     & \Obj Q_{q_0}(\num{1}, \num{n}) \land \Obj S_{\TMendtape}(\num{0}, \num{n})
       \land 
       \lforall[x][(\num{0} < x \lif \Obj S_\TMblank(x, \num{n}))] \text{\quad voor alle $n \in \Nat$}\\
     & \lexists[y][(\Obj Q_{q_0}(\num{0}, y) \land \Obj S_{\TMendtape}(\num{0}, y))]
     \end{align*}
-    in~$\Struct{M''}$.
+    allebei waar zijn in~$\Struct{M''}$.
   \end{prob}
 \end{explain}
 
-We gaan de !!{sentence}s aanpassen die beschrijven wat turingmachine~$M$
-doet bij invoer $w = \sigma_{i_1}\dots\sigma_{i_k}$. De nieuwe
-beschrijving bestaat uit drie delen:
+Neem de !!{sentence}s die beschrijven wat de turingmachine~$M$ doet bij invoer
+$w = \sigma_{i_1}\dots\sigma_{i_k}$:
 \begin{enumerate}
-\item Eerst komen de axioma's over getallen en~$<$. Die zijn hetzelfde
-  als in de definitie van~$!T(M,w)$ in \olref[rep]{sec}.
-\item Daarna komen de axioma's over de situatie bij de start. Ook die
-  zijn hetzelfde als in de definitie van~$!T(M,w)$.
-\item Ten slotte komen de axioma's die iedere configuratie met de
-  volgende verbinden:
+\item Axioma's die de getallen en~$<$ beschrijven (net als in de definitie van~$!T(M,w)$ in
+  \olref[rep]{sec}).
+\item Axioma's die de beginconfiguratie beschrijven: net als in de definitie van~$!T(M,w)$.
+\item Axioma's die beschrijven hoe je van de ene configuratie in de volgende komt:
 
-We gebruiken $!A(x, y)$ weer met dezelfde betekenis als hiervoor.
-Daarnaast definiëren we
+Hierbij is $!A(x, y)$ hetzelfde als eerst, en laten we
 \[
   !B(y) \ident \lforall[x][(x < y \lif \eq/[x][y])].
 \]
-Deze nieuwe formule zorgt ervoor dat het nummer van een volgende
-configuratie niet gelijk is aan een eerder nummer.
 \begin{enumerate}
-\item \ollabel{rep-right} Bij iedere instructie $\delta(q_i, \sigma) =
-  \tuple{q_j, \sigma', \TMright}$ hoort de volgende !!{sentence}:
+\item \ollabel{rep-right} Voor elke instructie $\delta(q_i, \sigma) =
+  \tuple{q_j, \sigma', \TMright}$ de !!{sentence}:
 \begin{align*}
 & \lforall[x][\lforall[y][(
    (\Obj Q_{q_i}(x, y) \land \Obj S_{\sigma}(x, y)) \lif {}]] \\
 &\qquad   (\Obj Q_{q_j}(x', y') \land \Obj S_{\sigma'}(x, y') \land
 !A(x, y) \land !B(y')))
 \end{align*}
-\item \ollabel{rep-left} Bij iedere instructie $\delta(q_i, \sigma) =
-  \tuple{q_j, \sigma', \TMleft}$ hoort de volgende !!{sentence}:
+\item \ollabel{rep-left} Voor elke instructie $\delta(q_i, \sigma) =
+  \tuple{q_j, \sigma', \TMleft}$ de !!{sentence}
 \begin{align*}
 & \lforall[x][\lforall[y][
     ((\Obj Q_{q_i}(x', y) \land \Obj S_{\sigma}(x', y)) \lif {}]]\\
@@ -133,8 +104,8 @@ configuratie niet gelijk is aan een eerder nummer.
 & \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0},
   y') \land !A(\num{0}, y) \land !B(y')))
 \end{align*}
-\item \ollabel{rep-stay} Bij iedere instructie $\delta(q_i, \sigma) =
-  \tuple{q_j, \sigma', \TMstay}$ hoort de volgende !!{sentence}:
+\item \ollabel{rep-stay} Voor elke instructie $\delta(q_i, \sigma) =
+  \tuple{q_j, \sigma', \TMstay}$ de !!{sentence}:
 \begin{align*}
 & \lforall[x][\lforall[y][(
    (\Obj Q_{q_i}(x, y) \land \Obj S_{\sigma}(x, y)) \lif {}]] \\
@@ -142,47 +113,41 @@ configuratie niet gelijk is aan een eerder nummer.
 !A(x, y) \land !B(y')))
 \end{align*}
 \end{enumerate}
-Deze !!{sentence}s over de stappen van~$M$ zijn bijna gelijk aan de
-bijbehorende !!{sentence}s in~$!T(M,w)$. Het verschil staat steeds aan
-het einde: we voegen $!B(y')$ toe. Deze $!B(y')$ zorgt ervoor dat het
-nummer $y'$ van de ``volgende'' configuratie verschilt van alle eerdere getallen
-$\Obj 0$, $\Obj 0'$, \dots.
+Je ziet dat de !!{sentence}s over de stappen van~$M$ dezelfde zijn als de bijbehorende !!{sentence}s
+in~$!T(M,w)$, behalve dat we er aan het eind $!B(y')$ aan toevoegen. $!B(y')$~zorgt ervoor dat het nummer
+$y'$ van de ``volgende'' configuratie anders is dan alle vorige nummers $\Obj 0$, $\Obj 0'$, \dots.
 % \item Zinnen met voorwaarden die tegenspraken uitsluiten:
 % \begin{enumerate}
 %   \item\ollabel{rep-con-symb}%
-%   !!^a{sentence} die zegt dat op een vakje nooit tegelijk meer dan
+%   !!^a{sentence} die zegt dat in een vakje nooit tegelijk meer dan
 %   één symbool kan staan:
 %   \[\lforall[x][\lforall[y][(\Obj S_{\sigma}(x, y) \lif \lnot \Obj
 %   S_{\sigma'}(x, y))]],\]
-%   voor ieder paar $\sigma \neq \sigma'$ bandsymbolen van~$T$.
+%   voor elk paar $\sigma \neq \sigma'$ bandsymbolen van~$T$.
 %   \item\ollabel{rep-con-state}%
 %   !!^a{sentence} die zegt dat $M$ nooit tegelijk in meer dan één
 %   toestand kan zijn:
 %   \[\lforall[x][\lforall[y][(\Obj Q_{q}(x, y) \lif
 %   \lforall[z][\lnot \Obj
 %   Q_{q'}(z, y))]],\]
-%   voor ieder paar $q \neq q'$ toestanden van~$T$.
+%   voor elk paar $q \neq q'$ toestanden van~$T$.
 %   \item\ollabel{rep-con-tape}%
-%   !!^a{sentence} die zegt dat de kop van $M$ nooit tegelijk boven
+%   !!^a{sentence} die zegt dat de kop van $M$ nooit tegelijk op
 %   meer dan één vakje kan staan:
 %   \[\lforall[x][\lforall[y][(\Obj Q_{q}(x, y) \lif
 %   \lforall[z][\eq/[z][y]\lif \lnot \Obj
 %   Q_{q'}(z, y))]],\]
-%   voor ieder paar $q$, $q'$ toestanden van~$T$.
+%   voor elk paar $q$, $q'$ toestanden van~$T$.
 % \end{enumerate}
 \end{enumerate}
-Laat $!T'(M, w)$ de en-combinatie zijn van alle bovenstaande
-!!{sentence}s voor turingmachine~$M$ en invoer~$w$.
+Laat $!T'(M, w)$ de conjunctie zijn van al deze !!{sentence}s voor turingmachine~$M$ en invoer~$w$.
 
 \begin{lem}\ollabel{lem:halts-sat}
-  Stopt $M$ wanneer zij met invoer~$w$ begint, dan heeft
-  $!T'(M,w) \land !E(M,w)$ een eindig model.
+  Als $M$, begonnen met invoer~$w$, stopt, dan heeft $!T'(M,w) \land !E(M,w)$ een eindig model.
 \end{lem}
 
 \begin{proof}
-  We bouwen $\Struct{M'}$ zoals in het bewijs van
-  \olref[ver]{lem:halt-if-valid}. Alleen de volgende onderdelen zijn
-  anders:
+  Laat $\Struct{M'}$ zijn zoals in het bewijs van \olref[ver]{lem:halt-if-valid}, behalve dat
   \begin{align*}
     \Domain{M'} & = \{0, \dots, n\},\\
     \Assign{\prime}{M'}(x) & = 
@@ -192,72 +157,57 @@ Laat $!T'(M, w)$ de en-combinatie zijn van alle bovenstaande
     \end{cases} \\
     \tuple{x,y} \in \Assign{<}{M'} &\text{precies als $x < y$ of $x = y = n$,}
   \end{align*}
-  Hierbij is $n = \max(k,\len{w})$ en is $k$~het kleinste getal
-  waarvoor $M$, begonnen met invoer~$w$, na~$k$ stappen is gestopt. In
-  de opgave controleer je dat $\Sat{M'}{!T'(M,w) \land !E(M,w)}$.
+  waarbij $n = \max(k,\len{w})$ en $k$~het kleinste getal is waarvoor $M$, begonnen met invoer~$w$,
+  na~$k$ stappen is gestopt. Dat $\Sat{M'}{!T'(M,w) \land !E(M,w)}$, mag je als opgave zelf nagaan.
 \end{proof}
 
 \begin{prob}
-  Maak het bewijs van \olref[tur][und][tra]{lem:halts-sat} af. Bewijs daarvoor dat $\Sat{M'}{!T(M,w) \land E(M,w)}$.
+  Maak het bewijs van \olref[tur][und][tra]{lem:halts-sat} af, door te bewijzen dat
+  $\Sat{M'}{!T(M,w) \land E(M,w)}$.
 \end{prob}
 
 \begin{lem}\ollabel{lem:sat-halts}
-  Heeft $!T'(M,w) \land !E(M,w)$ een eindig model, dan stopt $M$
-  wanneer zij met invoer~$w$ begint.
+  Als $!T'(M,w) \land !E(M,w)$ een eindig model heeft, dan stopt $M$ als ze met invoer~$w$ begint.
 \end{lem}
 
 \begin{proof}
-  We bewijzen de omgekeerde bewering met ontkenningen. Neem aan dat $M$
-  bij invoer~$w$ niet stopt. Misschien heeft
-  $!T'(M,w) \land !E(M,w)$ helemaal geen model. Dan zijn we meteen
-  klaar. Neem in het andere geval een model~$\Struct{M}$ van $!T(M,w) \land !E(M, w)$. We moeten laten zien dat dit model
-  oneindig is.
+  We bewijzen de contrapositie. Stel dus dat $M$, begonnen met~$w$, niet stopt. Heeft
+  $!T'(M,w) \land !E(M,w)$ helemaal geen model, dan zijn we klaar. Neem dus aan dat $\Struct{M}$ een model
+  van~$!T(M,w) \land !E(M, w)$ is. We moeten laten zien dat het niet eindig kan zijn.
   
-  Net als in \olref[ver]{lem:config} kunnen we het volgende bewijzen.
-  Is $M$ bij invoer~$w$ na~$n$ stappen niet gestopt, dan geldt
-  $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$. De machine~$M$
-  stopt bij invoer~$w$ nooit. Daarom geldt
-  $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$ voor iedere $n \in \Nat$. Uit \olref[rep]{prop:mlessk} volgt ook
-  $!T'(M,w) \Entails \num{k} < \num{n}$ voor ieder~$k < n$. Verder
-  geldt $!B(\num{n}) \Entails \num{k} < \num{n} \lif
-  \eq/[\num{k}][\num{n}]$. Samen geven deze twee feiten
-  $\Sat{M}{\eq/[\num{k}][\num{n}]}$ voor ieder~$k < n$. De oneindig
-  vele termen~$\num{k}$ krijgen in~$\Struct{M}$ dus allemaal een
-  andere waarde. Het domein~$\Domain{M}$ moet daarom oneindig zijn. De
-  structuur~$\Struct{M}$ kan geen eindig model zijn van
-  $!T'(M,w) \land !E(M, w)$.
+  Net als in \olref[ver]{lem:config} kunnen we bewijzen: als~$M$, begonnen met invoer~$w$, na~$n$ stappen
+  nog niet is gestopt, dan geldt $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$. En omdat $M$ bij
+  invoer~$w$ niet stopt, geldt $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$ voor alle~$n \in \Nat$.
+  Bedenk nu dat volgens \olref[rep]{prop:mlessk} voor alle~$k < n$ geldt dat
+  $!T'(M,w) \Entails \num{k} < \num{n}$. En ook $!B(\num{n}) \Entails \num{k} < \num{n} \lif
+  \eq/[\num{k}][\num{n}]$. Dus geldt $\Sat{M}{\eq/[\num{k}][\num{n}]}$ voor alle~$k < n$: de oneindig
+  vele termen~$\num{k}$ moeten in~$\Struct{M}$ allemaal een andere waarde hebben. Maar dan moet
+  $\Domain{M}$ wel oneindig zijn, en dus kan $\Struct{M}$ geen eindig model van~$!T'(M,w) \land !E(M, w)$
+  zijn.
 \end{proof}
 
 \begin{prob}
-  Maak het bewijs van \olref[tur][und][tra]{lem:sat-halts} af. Bewijs
-  dat, als~$M$ bij invoer~$w$ na~$n$ stappen niet is gestopt, dan
-  $!T'(M,w) \Entails !B(\num{n})$.
+  Maak het bewijs van \olref[tur][und][tra]{lem:sat-halts} af, door te bewijzen: als~$M$, begonnen met
+  invoer~$w$, na~$n$ stappen nog niet is gestopt, dan geldt $!T'(M,w) \Entails !B(\num{n})$.
 \end{prob}
 
 \begin{thm}[Stelling van Trakhtenbrot]
   \ollabel{thm:trakhtenbrodt}
-  Er bestaat geen algoritme dat bij iedere willekeurige !!{sentence}
-  uit de logica van de eerste orde kan beslissen of die zin een eindig
-  model heeft. Dit betekent dat de zin in ten minste één eindige
-  structuur waar is. Het probleem is dus onbeslisbaar.
+  Het is onbeslisbaar of een willekeurige !!{sentence} uit de eerste-ordelogica een eindig model heeft (dus
+  of hij eindig vervulbaar is).
 \end{thm}
 
 \begin{proof}
-  Stel dat zo'n beslissende turingmachine~$F$ toch bestond. We krijgen
-  een willekeurige turingmachine~$M$ en invoer~$w$. Daaruit kunnen we de
-  zin~$!T'(M,w) \land !E(M,w)$ berekenen. Vervolgens vragen we aan $F$
-  of deze zin een eindig model heeft. Volgens
-  \zcref{tur:und:tra:lem:halts-sat,tur:und:tra:lem:sat-halts} is het antwoord
-  precies dan ja als $M$ bij invoer~$w$ stopt. Met $F$ zouden we dus het
-  stopprobleem oplossen. We weten al dat dit onmogelijk is.
+  Stel dat er een turingmachine~$F$ was die beslist of een zin eindig vervulbaar is. Dan konden we bij elke
+  turingmachine~$M$ en elke invoer~$w$ de zin~$!T'(M,w) \land !E(M,w)$ berekenen, en~$F$ laten beslissen of
+  die een eindig model heeft. Volgens \zcref{tur:und:tra:lem:halts-sat,tur:und:tra:lem:sat-halts} is dat zo
+  precies als $M$, begonnen met invoer~$w$, stopt. We konden dus met $F$ het stopprobleem oplossen, en we
+  weten dat dat onoplosbaar is.
 \end{proof}
 
-\begin{cor}\ollabel{cor:fproof-incomp}%
-  Er kan geen !!{derivation}{}ssysteem bestaan dat precies alle zinnen
-  afleidt die in iedere eindige structuur waar zijn. Zo'n systeem zou
-  correct en volledig zijn voor \emph{geldigheid in eindige
-  structuren}. Het zou dus !!a{derivation}{}ssysteem zijn waarvoor
-  $\Proves !B$ precies dan geldt als $\Sat{M}{!B}$ voor iedere eindige
+\begin{cor}\ollabel{cor:fproof-incomp}
+  Er kan geen !!{derivation}{}ssysteem zijn dat correct en volledig is voor \emph{eindige} geldigheid, dus
+  geen !!{derivation}{}ssysteem waarvoor $\Proves !B$ geldt precies als $\Sat{M}{!B}$ voor elke eindige
   !!{structure}~$\Struct{M}$.
 \end{cor}
 
@@ -266,14 +216,10 @@ Laat $!T'(M, w)$ de en-combinatie zijn van alle bovenstaande
 \end{proof}
 
 \begin{prob}
-  Bewijs \olref[tur][und][tra]{cor:fproof-incomp}. De zin $!B$ is in
-  iedere eindige !!{structure} waar precies wanneer $\lnot !B$ geen
-  eindig model heeft. Leg uit waarom er voor de vraag of een zin een
-  eindig model heeft een procedure bestaat die bij ieder ja-geval
-  uiteindelijk stopt. Het probleem is dus semibeslisbaar in de zin van
-  \olref[tur][und][uns]{thm:valid-ce}. Laat daarna zien dat !!a{derivation}{}ssysteem voor geldigheid in eindige structuren ook de nee-gevallen zou
-  herkennen. Dan zou de vraag of een zin een eindig model heeft volledig
-  beslisbaar zijn.
+  Bewijs \olref[tur][und][tra]{cor:fproof-incomp}. Bedenk dat elke eindige !!{structure} $!B$ vervult
+  precies als $\lnot !B$ niet eindig vervulbaar is. Leg uit waarom eindige vervulbaarheid semibeslisbaar is,
+  in de zin van \olref[tur][und][uns]{thm:valid-ce}. Laat daarmee zien: als er !!a{derivation}{}ssysteem
+  voor eindige geldigheid was, dan was eindige vervulbaarheid beslisbaar.
 \end{prob}
 
 

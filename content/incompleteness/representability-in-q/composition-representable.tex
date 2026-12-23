@@ -7,32 +7,21 @@
 \begin{document}
 
 \olfileid[nl-gewoon]{inc}{req}{cmp}
-\olsection{Een samengestelde functie in $\Th{Q}$ representeren}
+\olsection{Samenstelling is representeerbaar in $\Th{Q}$}
 
-Stel dat $h$ als volgt in twee stappen werkt:
+Stel dat $h$ is gedefinieerd door
 \[
 h(x_0,\dots,x_{l-1}) = f(g_0(x_0,\dots,x_{l-1}), \dots,
-g_{k-1}(x_0,\dots,x_{l-1})).
+g_{k-1}(x_0,\dots,x_{l-1})),
 \]
-We hebben al !!{formula}s $!A_f, !A_{g_0}, \dots,!A_{g_{k-1}}$. De
-eerste representeert de buitenste functie~$f$. De andere representeren de
-binnenste functies $g_0$, \dots,~$g_{k-1}$. Nu zoeken we
-!!a{formula}~$!A_h$ die de hele functie~$h$ representeert. De
-uitkomsten van de binnenste functies moeten daarin de invoerwaarden van
-de buitenste functie worden.
+en dat we al !!{formula}s $!A_f, !A_{g_0}, \dots, !A_{g_{k-1}}$ hebben gevonden die de functies $f$ en $g_0$, \dots,~$g_{k-1}$ representeren. Dan
+moeten we nog !!a{formula}~$!A_h$ vinden die $h$ representeert.
 
-Begin met het eenvoudige geval waarin alle functies $1$-plaatsig zijn,
-dus precies één invoer hebben: $h(x) = f(g(x))$. Als
-$!A_f(y, z)$ de functie~$f$ representeert en $!A_g(x, y)$ de
-functie~$g$, zoeken we !!a{formula}~$!A_h(x, z)$ die de hele functie~$h$
-representeert. Er geldt $h(x) = z$ precies als er een~$y$ bestaat waarvoor tegelijk
-$z = f(y)$ en $y = g(x)$ geldt. Als $h(x) = z$, dan is $g(x)$ zo'n~$y$.
-Omgekeerd geldt: als zo'n $y$ bestaat, dan is $y = g(x)$ en
-$z = f(y)$, en dus $z = f(g(x))$. Daarom is
-$\lexists[y][(!A_g(x, y) \land !A_f(y, z))]$ een goede kandidaat voor
-$!A_h(x, z)$. We moeten alleen nog bewijzen dat $\Th{Q}$ daarmee zowel
-de juiste uitkomst als de onmogelijkheid van een andere uitkomst kan
-afleiden.
+We beginnen met een eenvoudig geval, waarin alle functies eenplaatsig zijn: $h(x) = f(g(x))$. Als $!A_f(y, z)$ de functie~$f$ representeert en
+$!A_g(x, y)$ de functie~$g$, dan zoeken we !!a{formula}~$!A_h(x, z)$ die~$h$ representeert. Nu geldt $h(x) = z$ precies als er een~$y$ is waarvoor
+$z = f(y)$ en ook $y = g(x)$. (Als $h(x) = z$, dan is $g(x)$ zo'n~$y$. En als er zo'n $y$ is, dan is $z = f(g(x))$, want $y = g(x)$ en $z = f(y)$.)
+Dat brengt ons op het idee dat $\lexists[y][(!A_g(x, y) \land !A_f(y,
+  z))]$ een goede kandidaat is voor~$!A_h(x, z)$. We moeten alleen nog nagaan of $\Th{Q}$ de juiste !!{formula}s bewijst.
 
 \begin{prop}
 \ollabel{prop:rep1}
@@ -40,17 +29,17 @@ Als $h(n) = m$, dan geldt $\Th{Q} \Proves !A_h(\num{n}, \num{m})$.
 \end{prop}
 
 \begin{proof}
-Stel dat $h(n) = m$, dus dat $f(g(n)) = m$. Neem $k = g(n)$. Dan
+Stel dat $h(n) = m$, dus dat $f(g(n)) = m$. Laat $k = g(n)$. Dan geldt
 \begin{align*}
-  \Th{Q} & \Proves !A_g(\num{n}, \num{k})
-  \intertext{omdat $!A_g$ de functie~$g$ representeert, en}
-  \Th{Q} & \Proves !A_f(\num{k}, \num{m})
-  \intertext{omdat $!A_f$ de functie~$f$ representeert. Dus}
-  \Th{Q} & \Proves !A_g(\num{n}, \num{k}) \land !A_f(\num{k}, \num{m})
-  \intertext{Neem nu de vaste term voor $k$ als waarde voor $y$. Dan volgt ook}
-  \Th{Q} & \Proves \lexists[y][(!A_g(\num{n}, y) \land !A_f(y, \num{m}))].
+  \Th{Q} & \Proves !A_g(\num{n}, \num{k}),
+  \intertext{want $!A_g$ representeert~$g$, en}
+  \Th{Q} & \Proves !A_f(\num{k}, \num{m}),
+  \intertext{want $!A_f$ representeert~$f$. Dus}
+  \Th{Q} & \Proves !A_g(\num{n}, \num{k}) \land !A_f(\num{k}, \num{m}),
+  \intertext{en dan ook}
+  \Th{Q} & \Proves \lexists[y][(!A_g(\num{n}, y) \land !A_f(y, \num{m}))],
 \end{align*}
-Dat is precies $\Th{Q} \Proves !A_h(\num{n}, \num{m})$.
+dus $\Th{Q} \Proves !A_h(\num{n}, \num{m})$.
 \end{proof}
 
 \begin{prop}
@@ -60,39 +49,30 @@ Als $h(n) = m$, dan geldt $\Th{Q} \Proves \lforall[z][(!A_h(\num{n}, z) \lif
 \end{prop}
 
 \begin{proof}
-Stel weer dat $h(n) = m$, dus dat $f(g(n)) = m$. Neem $k = g(n)$. Dan
+Stel dat $h(n) = m$, dus dat $f(g(n)) = m$. Laat $k = g(n)$. Dan geldt
 \begin{align*}
-  \Th{Q} & \Proves \lforall[y][(!A_g(\num{n}, y) \lif \eq[y][\num{k}])]
-  \intertext{Dit volgt omdat $!A_g$ de functie~$g$ representeert. Verder}
-  \Th{Q} & \Proves \lforall[z][(!A_f(\num{k}, z) \lif \eq[z][\num{m}])]
-  \intertext{Dit volgt omdat $!A_f$ de functie~$f$ representeert. De eerste uitspraak
-    dwingt iedere mogelijke tussenuitkomst $y$ gelijk te zijn aan de vaste term
-    voor $k$. De tweede dwingt daarna iedere mogelijke einduitkomst $z$ gelijk
-    te zijn aan de vaste term voor $m$. Daarom}
+  \Th{Q} & \Proves \lforall[y][(!A_g(\num{n}, y) \lif \eq[y][\num{k}])],
+  \intertext{want $!A_g$ representeert~$g$, en}
+  \Th{Q} & \Proves \lforall[z][(!A_f(\num{k}, z) \lif \eq[z][\num{m}])],
+  \intertext{want $!A_f$ representeert~$f$. Met een heel klein beetje logica kunnen we dan laten zien dat ook}
   \Th{Q} & \Proves \lforall[z][(\lexists[y][(!A_g(\num{n}, y) \land
-      !A_f(y, z))] \lif \eq[z][\num{m}])].
+      !A_f(y, z))] \lif \eq[z][\num{m}])],
 \end{align*}
-De naam van de gebonden uitvoervariabele maakt niet uit. Dit is precies
-$\Th{Q} \Proves \lforall[y][(!A_h(\num n, y) \lif \eq[y][\num m])]$.
+dus $\Th{Q} \Proves \lforall[y][(!A_h(\num n, y) \lif \eq[y][\num m])]$.
 \end{proof}
 
-Hetzelfde idee werkt wanneer $f$ en de functies~$g_i$ een plaatsigheid
-groter dan~$1$ hebben, dus wanneer deze functies meer dan één invoer hebben.
+Hetzelfde idee werkt in het ingewikkelder geval waarin $f$ en~$g_i$ meer dan $1$ plaats hebben.
 
 \begin{prop}
 \ollabel{prop:rep-composition}
-Neem aan dat $!A_f(y_0, \dots, y_{k-1}, z)$ de functie
-$f(y_0, \dots, y_{k-1})$ in~$\Th{Q}$ representeert. Neem ook aan dat
-$!A_{g_i}(x_0, \dots, x_{l-1}, y)$ de functie
-$g_i(x_0, \dots, x_{l-1})$ in~$\Th{Q}$ representeert. De volgende
-formule verbindt alle binnenste formules via tussenuitkomsten met de
-buitenste formule.
+Als $!A_f(y_0, \dots, y_{k-1}, z)$ de functie $f(y_0, \dots, y_{k-1})$ representeert in~$\Th{Q}$, en $!A_{g_i}(x_0, \dots, x_{l-1}, y)$ de functie
+$g_i(x_0, \dots, x_{l-1})$ in~$\Th{Q}$, dan representeert
 \begin{multline*}
   \lexists[y_0\dots][\lexists[y_{k-1}][(!A_{g_0}(x_0,\dots,x_{l-1},y_0) \land
       \dots \land {}]]\\
   !A_{g_{k-1}}(x_0,\dots,x_{l-1},y_{k-1}) \land !A_f(y_0,\dots,y_{k-1},z))
 \end{multline*}
-Deze formule representeert de samengestelde functie
+de functie
 \[
 h(x_0, \dots, x_{l-1}) = f(g_0(x_0, \dots, x_{l-1}), \dots, g_{k-1}(x_0,
 \dots, x_{l-1})).
@@ -104,10 +84,8 @@ Opgave.
 \end{proof}
 
 \begin{prob}
-Werk het bewijs van \olref[inc][req][cmp]{prop:rep-composition} stap
-voor stap uit. Gebruik de twee bewijzen hierboven, van
-\olref[inc][req][cmp]{prop:rep1} en
-\olref[inc][req][cmp]{prop:rep2}, als voorbeeld.
+Werk het bewijs van \olref[inc][req][cmp]{prop:rep-composition} uit, met de bewijzen van \olref[inc][req][cmp]{prop:rep1} en
+\olref[inc][req][cmp]{prop:rep2} als voorbeeld.
 \end{prob}
 
 \end{document}

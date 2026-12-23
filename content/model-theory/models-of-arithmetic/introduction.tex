@@ -9,62 +9,44 @@
 \olfileid[nl-gewoon]{mod}{mar}{int}
 \section{Inleiding}
 
-Het \emph{standaardmodel} van de rekenkunde is de
-!!{structure}~$\Struct{N}$ waarvan het domein precies de natuurlijke
-getallen is: $\Domain{N} = \Nat$. De tekens $\Obj{0}$, $\prime$, $+$,
-$\times$ en $<$ betekenen er wat je zou verwachten. Concreet is $\Obj{0}$ het
-getal $0$. Het teken $\prime$ staat voor de functie die van een getal zijn
-opvolger maakt. Het teken $+$ betekent optellen en $\times$ betekent
-vermenigvuldigen binnen~$\Nat$. In formules:
+Het \emph{standaardmodel} van de rekenkunde is de !!{structure}~$\Struct{N}$ met $\Domain{N} = \Nat$, waarin $\Obj{0}$, $\prime$, $+$,
+$\times$ en $<$ zijn geïnterpreteerd zoals je zou verwachten. Dus $\Obj{0}$ is $0$, $\prime$ is de opvolgerfunctie, en $+$ en $\times$ zijn
+het optellen en vermenigvuldigen van getallen in~$\Nat$. Om precies te zijn:
 \begin{align*}
   \Assign{\Obj{0}}{N} & = 0\\
   \Assign{\prime}{N}(n) & = n + 1\\
   \Assign{+}{N}(n, m) & = n + m\\
   \Assign{\times}{N}(n, m) & = nm.
 \end{align*}
-Natuurlijk zijn er voor $\Lang{L_A}$ ook structuren met een ander domein dan~$\Nat$.
-Neem bijvoorbeeld $\Struct{M}$ met
-$\Domain{M} = \{a\}^*$. Dit domein bestaat uit alle eindige rijtjes die
-alleen het teken~$a$ gebruiken: $\emptyset$, $a$, $aa$, $aaa$, \dots. Geef
-de tekens vervolgens deze betekenissen:
+Natuurlijk zijn er voor $\Lang{L_A}$ ook structuren met een ander domein dan~$\Nat$. We kunnen bijvoorbeeld $\Struct{M}$ nemen met domein
+$\Domain{M} = \{a\}^*$ (de eindige rijtjes van alleen het teken~$a$, dus $\emptyset$, $a$, $aa$, $aaa$, \dots) en met deze interpretaties:
 \begin{align*}
   \Assign{\Obj{0}}{M} & = \emptyset\\
   \Assign{\prime}{M}(s) & = s \concat a\\
   \Assign{+}{M}(n, m) & = a^{n + m}\\
   \Assign{\times}{M}(n, m) & = a^{nm}.
 \end{align*}
-De !!{element}s van de !!{domain}s zijn in deze twee structuren anders.
-Maar de interpretatiefuncties leggen tussen die elementen precies dezelfde
-verbanden. In die zin zijn de structuren ``eigenlijk hetzelfde''. De twee
-!!{structure}s zijn, in vaktaal, \emph{isomorf}.
+Deze twee structuren zijn ``eigenlijk hetzelfde'': er zitten alleen andere !!{element}s in de !!{domain}s, maar die !!{element}s hangen door de
+interpretatiefuncties op dezelfde manier met elkaar samen. We zeggen dan dat de twee !!{structure}s \emph{isomorf} zijn.
 
-Uit de compactheidsstelling volgt makkelijk dat elke theorie die waar is in~$\Struct{N}$, ook modellen heeft die niet isomorf zijn met~$\Struct{N}$. Zulke structuren heten \emph{niet-standaard}. En dit is er het interessante aan. In een standaardmodel---dus in $\Struct{N}$ en in
-elke !!{structure} die daarmee isomorf is---bereik je ieder !!{element} met
-een standaardnummer~$\num{n}$. Dat is de vaste gesloten term die het
-natuurlijke getal~$n$ noemt. Daarom geldt
+Uit de compactheidsstelling volgt makkelijk dat elke theorie die waar is in~$\Struct{N}$, ook modellen heeft die niet isomorf zijn
+met~$\Struct{N}$. Zulke structuren heten \emph{niet-standaard}. En dit is er zo interessant aan. In een standaardmodel (dus in
+$\Struct{N}$, maar ook in elke !!{structure} die daarmee isomorf is) heb je alle !!{element}s gehad als je de waarden van de
+standaardnummers~$\num{n}$ hebt gehad (dat zijn de termen $\Obj{0}$, $\Obj{0}'$, $\Obj{0}''$, enzovoort). Er geldt dus
 \[
-\Domain{N} = \Setabs{\Value{\num{n}}{N}}{n \in \Nat}
+\Domain{N} = \Setabs{\Value{\num{n}}{N}}{n \in \Nat}.
 \]
-In een niet-standaard model lukt dat niet. Als $\Struct{M}$ niet-standaard
-is, bevat het minstens één $x \in \Domain{M}$ waarvoor
-$x \neq \Value{\num{n}}{M}$ geldt voor ieder~$n$.
+Maar in niet-standaardmodellen is dat niet zo: is $\Struct{M}$ niet-standaard, dan is er minstens één $x \in \Domain{M}$ waarvoor
+$x \neq \Value{\num{n}}{M}$ voor alle~$n$.
 
-Die niet-standaard elementen zijn best leuk: het zijn ``oneindige natuurlijke getallen''. Maar hun bestaan verklaart ook, in zekere zin, waar de onvolledigheid vandaan komt. Neem bijvoorbeeld
-$\OCon[\Th{PA}]$, de zin die zegt dat je uit de Peano-rekenkunde geen
-tegenspraak kunt afleiden. Uitgeschreven is dat $\lnot
-\lexists[x][\OPrf[\Th{PA}](x, \gn{\lfalse})]$. De theorie $\Th{PA}$ bewijst
-noch $\OCon[\Th{PA}]$, noch $\lnot \OCon[\Th{PA}]$. Je kunt daarom elk van
-beide aan $\Th{PA}$ toevoegen zonder een tegenspraak te krijgen. Omdat
-$\Th{PA}$ consistent is, geldt $\Sat{N}{\OCon[\Th{PA}]}$, en dus
-$\Sat/{N}{\lnot \OCon[\Th{PA}]}$. Het standaardmodel $\Struct{N}$ is dus
-\emph{geen} model van $\Th{PA} \cup \{\lnot \OCon[\Th{PA}]\}$. Alle
-modellen van die uitgebreidere theorie moeten niet-standaard zijn. Ieder
-model van $\Th{PA} \cup \{\lnot \OCon[\Th{PA}]\}$ moet dus een
-!!{element} bevatten dat als getuige voor
-$\lexists[x][\OPrf[\Th{PA}](\gn{\lfalse})]$ optreedt en die formule in het
-model waar maakt. Het element geldt daar als het G\"odelgetal---de
-getalcode---van !!a{derivation} van een tegenspraak uit~$\Th{PA}$. Zo'n
-!!{element} kan geen standaard element zijn, want $\Th{PA} \Proves \lnot
+Die niet-standaard elementen zijn best leuk: het zijn ``oneindige natuurlijke getallen''. Maar hun bestaan verklaart ook, in zekere zin, waar de onvolledigheid vandaan komt. Neem bijvoorbeeld de consistentiebewering voor de Peano-rekenkunde, $\OCon[\Th{PA}]$, dus
+$\lnot \lexists[x][\OPrf[\Th{PA}](x, \gn{\lfalse})]$. Omdat $\Th{PA}$ niet $\OCon[\Th{PA}]$ bewijst, en ook niet $\lnot \OCon[\Th{PA}]$,
+kun je elk van de twee aan $\Th{PA}$ toevoegen zonder dat het inconsistent wordt. En omdat $\Th{PA}$ consistent is, geldt
+$\Sat{N}{\OCon[\Th{PA}]}$, en dus $\Sat/{N}{\lnot \OCon[\Th{PA}]}$. Dus is $\Struct{N}$ \emph{geen} model van
+$\Th{PA} \cup \{\lnot \OCon[\Th{PA}]\}$, en alle modellen daarvan moeten niet-standaard zijn. In een model van
+$\Th{PA} \cup \{\lnot \OCon[\Th{PA}]\}$ moet een !!{element} zitten dat als getuige $\lexists[x][\OPrf[\Th{PA}](\gn{\lfalse})]$ waar
+maakt, dus een G\"odelgetal van !!a{derivation} van een tegenspraak uit~$\Th{PA}$. Zo'n
+!!{element} kan geen standaardelement zijn, want $\Th{PA} \Proves \lnot
 \OPrf[\Th{PA}](\num{n}, \gn{\lfalse})$ voor elke~$n$.
 
 \end{document}
