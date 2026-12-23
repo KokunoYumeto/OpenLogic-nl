@@ -6,6 +6,7 @@ Een leerboek over de onvolledigheidsstellingen van Gödel en over berekenbaarhei
 
 - [PDF om op het scherm te lezen](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/ic-screen-nl.pdf)
 - [PDF om af te drukken](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/ic-print-nl.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/ic-nl.epub)
 - [Omslag (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/ic-print-cover-nl.pdf)
 
 De vertaling is gemaakt door kunstmatige intelligentie en is niet door een mens nagekeken. De teksten die alleen in dit boek staan (voorwoord, samenvattingen en dergelijke), zijn vertaald door Claude Opus 5.6 (Anthropic, effort high). De hoofdstukken komen uit de [vertaling van het Open Logic Text in wetenschappelijk Nederlands](https://github.com/KokunoYumeto/OpenLogic-nl/tree/nl); in de README daarvan staat welke modellen ze hebben vertaald.
