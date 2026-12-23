@@ -22,7 +22,7 @@ dat
 \begin{enumerate}
 \item elke !!{derivable}s !!{sentence} \iftag{FOL}{geldig}{een
   tautologie} is;
-\item als !!a{sentence} !!{derivable} is uit enkele andere, zij ook een
+\item als !!a{sentence} !!{derivable} is uit enkele andere, hij ook een
   gevolg daarvan is;
 \item als een verzameling !!{sentence}s inconsistent is, zij
   onvervulbaar is.
@@ -41,31 +41,31 @@ $\Gamma$, dan $\Gamma \Entails !A$.
 
 \begin{proof}
 Laat $\delta$ !!a{derivation} van $!A$ zijn. We voeren inductie uit
-naar het aantal inferenties in~$\delta$.
+naar het aantal afleidingsstappen in~$\delta$.
 
 Voor de inductiebasis tonen we de bewering aan wanneer het aantal
-inferenties~$0$ is. In dat geval bestaat $\delta$ uitsluitend uit één
+afleidingsstappen~$0$ is. In dat geval bestaat $\delta$ uitsluitend uit één
 !!{sentence}~$!A$, dus uit een aanname. Die aanname is
-!!{undischarged}, want aannamen kunnen alleen door inferenties worden
-!!{discharged}, en er zijn geen inferenties. Elke
+!!{undischarged}, want aannamen kunnen alleen door afleidingsstappen worden
+!!{discharged}, en er zijn geen afleidingsstappen. Elke
 \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
-die alle !!{undischarged} aannamen van het bewijs waar maakt, maakt
-daarom ook~$!A$ waar.
+die alle !!{undischarged} aannamen van het bewijs vervult, vervult
+daarom ook~$!A$.
 
-Nu volgt de inductiestap. Veronderstel dat $\delta$~$n$ inferenties
-bevat. De premisse of premissen van de onderste inferentie worden
-afgeleid met deel-!!{derivation}s die elk minder dan~$n$
-inferenties bevatten. We nemen als inductiehypothese aan dat de
-premissen van de onderste inferentie volgen uit de !!{undischarged}
-aannamen van de deel-!!{derivation}s die in die premissen eindigen. We
+Nu volgt de inductiestap. Veronderstel dat $\delta$ in totaal~$n$ afleidingsstappen
+bevat. De premisse of premissen van de onderste afleidingsstap worden
+afgeleid met sub-!!{derivation}s die elk minder dan~$n$
+afleidingsstappen bevatten. We nemen als inductiehypothese aan dat de
+premissen van de onderste afleidingsstap volgen uit de !!{undischarged}
+aannamen van de sub-!!{derivation}s die in die premissen eindigen. We
 moeten aantonen dat de conclusie~$!A$ volgt uit de !!{undischarged}
 aannamen van het gehele bewijs.
 
-We onderscheiden gevallen naar het soort onderste inferentie. Eerst
-beschouwen we de mogelijke inferenties met maar één premisse.
+We onderscheiden gevallen naar het soort onderste afleidingsstap. Eerst
+beschouwen we de mogelijke afleidingsstappen met maar één premisse.
 
 \begin{enumerate}
-\item Veronderstel dat de laatste inferentie \Intro{\lnot} is. De
+\item Veronderstel dat de laatste afleidingsstap \Intro{\lnot} is. De
   !!{derivation} heeft dan de vorm
   \begin{prooftree}
     \AxiomC{$\Gamma, \Discharge{!A}{n}$}
@@ -89,7 +89,7 @@ beschouwen we de mogelijke inferenties met maar één premisse.
   met onze inductiehypothese. Dus
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !A}$.
 
-\item De laatste inferentie is \Elim{\land}. Er zijn twee varianten:
+\item De laatste afleidingsstap is \Elim{\land}. Er zijn twee varianten:
   $!A$ of $!B$ mag uit de premisse $!A \land !B$ worden afgeleid.
   Beschouw het eerste geval. De !!{derivation}~$\delta$ ziet er als
   volgt uit:
@@ -113,7 +113,7 @@ beschouwen we de mogelijke inferenties met maar één premisse.
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$. (Het geval waarin $!B$ uit
   $!A \land !B$ wordt afgeleid, verloopt op dezelfde wijze.)
   
-\item De laatste inferentie is \Intro{\lor}. Er zijn twee varianten:
+\item De laatste afleidingsstap is \Intro{\lor}. Er zijn twee varianten:
   $!A \lor !B$ mag worden afgeleid uit de premisse~$!A$ of uit de
   premisse~$!B$. Beschouw het eerste geval. De !!{derivation} heeft de
   vorm
@@ -136,7 +136,7 @@ beschouwen we de mogelijke inferenties met maar één premisse.
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$. (Het geval waarin
   $!A \lor !B$ uit~$!B$ wordt afgeleid, verloopt op dezelfde wijze.)
   
-\item De laatste inferentie is \Intro{\lif}. $!A \lif !B$ wordt
+\item De laatste afleidingsstap is \Intro{\lif}. $!A \lif !B$ wordt
   afgeleid uit een deelbewijs met aanname~$!A$ en conclusie~$!B$, dat
   wil zeggen:
   \begin{prooftree}
@@ -151,10 +151,10 @@ beschouwen we de mogelijke inferenties met maar één premisse.
   $\Gamma \cup \{!A\} \Entails !B$. Beschouw
 \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}.
   De !!{undischarged} aannamen van~$\delta$ zijn precies $\Gamma$,
-  want $!A$ wordt bij de laatste inferentie opgeheven. We moeten dus
+  want $!A$ wordt bij de laatste afleidingsstap opgeheven. We moeten dus
   aantonen dat $\Gamma \Entails !A \lif !B$. Veronderstel voor een
   bewijs uit het ongerijmde dat er een
-  \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$},
+  \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
   is waarvoor $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ maar
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$. Dan
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ en
@@ -164,7 +164,7 @@ beschouwen we de mogelijke inferenties met maar één premisse.
   Dus
   $\Gamma \Entails !A \lif !B$.
 
-\item De laatste inferentie is \FalseInt. Hier eindigt $\delta$ op
+\item De laatste afleidingsstap is \FalseInt. Hier eindigt $\delta$ op
   \begin{prooftree}
     \AxiomC{$\Gamma$}
     \RightLabel{$\delta_1$}
@@ -176,15 +176,15 @@ beschouwen we de mogelijke inferenties met maar één premisse.
   moeten aantonen dat $\Gamma \Entails !A$. Veronderstel dat dit niet
   zo is. Dan geldt voor een zekere~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$:
     $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ en
-    $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$. We hebben echter altijd
+    $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$. Er geldt echter altijd
     $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$. Dit zou dus
     $\Gamma \Entails/ \lfalse$ betekenen, in strijd met de
     inductiehypothese.
 
-\item De laatste inferentie is \FalseCl. Oefening.
+\item De laatste afleidingsstap is \FalseCl. Opgave.
 
 \iftag{FOL}{
-\item De laatste inferentie is \Intro{\lforall}. Dan heeft $\delta$ de
+\item De laatste afleidingsstap is \Intro{\lforall}. Dan heeft $\delta$ de
   vorm
   \begin{prooftree}
     \AxiomC{$\Gamma$}
@@ -198,7 +198,7 @@ beschouwen we de mogelijke inferenties met maar één premisse.
   $\Struct{M}$ waarvoor $\Sat{M}{\Gamma}$. We moeten aantonen dat
   $\Sat{M}{\lforall[x][!A(x)]}$. Omdat $\lforall[x][!A(x)]$
   !!a{sentence} is, moeten we dus aantonen dat voor elke
-  variabelentoekenning~$s$ geldt: $\Sat{M}{!A(x)}[s]$
+  bedeling~$s$ geldt: $\Sat{M}{!A(x)}[s]$
   (\olref[syn][ass]{prop:sat-quant}). Omdat $\Gamma$ uitsluitend uit
   zinnen bestaat, geldt $\Sat{M}{!B}[s]$ voor elke
   $!B \in \Gamma$, volgens
@@ -219,20 +219,20 @@ beschouwen we de mogelijke inferenties met maar één premisse.
   in~$!A(x)$ voorkomt, volgt uit
   \olref[syn][ext]{prop:extensionality} dat
   $\Sat{M}{!A(x)}[s]$. Maar $s$ was een willekeurige
-  variabelentoekenning, en dus $\Sat{M}{\lforall[x][!A(x)]}$.
+  bedeling, en dus $\Sat{M}{\lforall[x][!A(x)]}$.
   
-\item De laatste inferentie is \Intro{\lexists}. Oefening.
+\item De laatste afleidingsstap is \Intro{\lexists}. Opgave.
 
-\item De laatste inferentie is \Elim{\forall}. Oefening.
+\item De laatste afleidingsstap is \Elim{\forall}. Opgave.
 }{}
 \end{enumerate}
 
-Laten we nu de mogelijke inferenties met meerdere premissen
+Laten we nu de mogelijke afleidingsstappen met meerdere premissen
 beschouwen: \Elim{\lor}, \Intro{\land},
 \iftag{FOL}{\Elim{\lif} en \Elim{\lexists}}{en \Elim{\lif}}.
 \begin{enumerate}
 
-\item De laatste inferentie is \Intro{\land}. $!A \land !B$ wordt
+\item De laatste afleidingsstap is \Intro{\land}. $!A \land !B$ wordt
   afgeleid uit de premissen $!A$ en $!B$, en $\delta$ heeft de vorm
   \begin{prooftree}
     \AxiomC{$\Gamma_1$}
@@ -261,9 +261,9 @@ beschouwen: \Elim{\lor}, \Intro{\land},
   $\Gamma_2 \Entails !B$. Samen leveren deze feiten
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$ op.
   
-\item De laatste inferentie is \Elim{\lor}. Oefening.
+\item De laatste afleidingsstap is \Elim{\lor}. Opgave.
 
-\item De laatste inferentie is \Elim{\lif}. $!B$ wordt afgeleid uit
+\item De laatste afleidingsstap is \Elim{\lif}. $!B$ wordt afgeleid uit
   de premissen $!A \lif !B$ en~$!A$. De !!{derivation}~$\delta$ ziet
   er als volgt uit:
   \begin{prooftree}
@@ -295,9 +295,9 @@ beschouwen: \Elim{\lor}, \Intro{\land},
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$,
   in tegenspraak met~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$).
 
-\item De laatste inferentie is \Elim{\lnot}. Oefening.
+\item De laatste afleidingsstap is \Elim{\lnot}. Opgave.
   
-\tagitem{FOL}{De laatste inferentie is \Elim{\lexists}. Oefening.}{}
+\tagitem{FOL}{De laatste afleidingsstap is \Elim{\lexists}. Opgave.}{}
 \end{enumerate}
 \end{proof}
 
@@ -329,10 +329,10 @@ consistent is. Dan $\Gamma \Proves \lfalse$, dat wil zeggen: er bestaat
 !!a{derivation} van $\lfalse$ uit !!{undischarged} aannamen
 in~$\Gamma$. Volgens \olref{thm:soundness} moet elke
 \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
-die $\Gamma$ waar maakt, ook $\lfalse$ waar maken. Omdat
+die $\Gamma$ vervult, ook $\lfalse$ vervullen. Omdat
 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$ voor elke
 \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$},
 kan geen enkele \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} $\Gamma$
-waar maken. $\Gamma$ is dus niet vervulbaar.
+vervullen. $\Gamma$ is dus niet vervulbaar.
 \end{proof}
 \end{document}

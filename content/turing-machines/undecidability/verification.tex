@@ -21,12 +21,12 @@ richting moeten we aantonen dat !!a{sentence} van de eerste-ordelogica,
 namelijk $!T(M, w) \lif !E(M, w)$, geldig is. Dit doen we het
 eenvoudigst door !!a{derivation} te geven. Het bewijs moet echter voor
 alle $M$ en~$w$ werken. Er is dus niet één !!{sentence} waarvoor we
-!!a{derivation} moeten geven, maar er zijn er oneindig veel. Daarom
-bewijzen we met inductie dat er, ongeacht de vorm van $M$ en~$w$ en het
+!!a{derivation} moeten geven, maar er zijn er oneindig veel. Het beste
+wat we kunnen doen is dus met inductie bewijzen dat er, ongeacht de vorm van $M$ en~$w$ en het
 aantal stappen waarna $M$ bij invoer~$w$ stopt, !!a{derivation} van
 $!T(M, w) \lif !E(M, w)$ bestaat.
 
-We voeren inductie over het aantal stappen dat $M$ zet voordat zij een
+Uiteraard voeren we inductie naar het aantal stappen dat $M$ zet voordat zij een
 stopconfiguratie bereikt. In het inductiebewijs tonen we voor iedere
 stap~$n$ van de berekening van $M$ bij invoer~$w$ aan dat $!T(M, w)
 \Entails !C(M, w, n)$, waarbij $!C(M, w, n)$ de configuratie van $M$
@@ -40,16 +40,16 @@ na $n$~stappen in een stopconfiguratie verkeert. Dan geldt $!T(M, w) \Entails
 Omdat in dat geval ook $!C(M, w, n) \Entails !E(M, w)$, volgt $!T(M,
 w) \Entails !E(M, w)$, oftewel $\Entails !T(M, w) \lif !E(M, w)$.
 
-De strategie voor de omgekeerde richting is geheel anders. We nemen nu
+De strategie voor de omgekeerde richting is heel anders. We nemen nu
 $\Entails !T(M, w) \lif !E(M, w)$ aan en moeten bewijzen dat $M$ bij
-invoer~$w$ stopt. Uit de hypothese volgt $!T(M, w) \Entails !E(M, w)$:
+invoer~$w$ stopt. Uit de aanname volgt $!T(M, w) \Entails !E(M, w)$:
 $!E(M, w)$ is dus waar in iedere !!{structure} waarin $!T(M, w)$ waar
 is. We beschrijven daarom !!a{structure}~$\Struct{M}$ waarin $!T(M, w)$
 waar is. Haar domein is $\Nat$, en de interpretatie van alle
 $\Obj Q_q$ en~$\Obj S_\sigma$ wordt gegeven door de configuraties van~$M$
 tijdens haar berekening bij invoer~$w$. Zo geldt bijvoorbeeld
 $\Sat{M}{\Obj Q_q(\num{m}, \num{n})}$ dan en slechts dan als $T$, met invoer~$w$, na $n$ stappen in toestand~$q$ verkeert en vakje~$m$ leest.
-Omdat volgens de hypothese $!T(M, w) \Entails !E(M, w)$ en volgens de
+Omdat volgens de aanname $!T(M, w) \Entails !E(M, w)$ en volgens de
 constructie $\Sat{M}{!T(M, w)}$, geldt $\Sat{M}{!E(M, w)}$. De uitspraak
 $\Sat{M}{!E(M, w)}$ geldt dan en slechts dan als er een
 $n \in \Domain{M} = \Nat$ bestaat waarvoor $M$ met invoer~$w$ na~$n$
@@ -77,7 +77,7 @@ dan geldt $!C(M, w, n) \Entails !E(M, w)$.
 \end{lem}
 
 \begin{proof}
-Stel dat $M$ bij invoer~$w$ na $n$ stappen stopt. Dan bestaan een
+Stel dat $M$ bij invoer~$w$ na $n$ stappen stopt. Dan zijn er een
 toestand~$q$, een vakje~$m$ en een symbool~$\sigma$ waarvoor geldt:
 \begin{enumerate} 
 \item Na $n$ stappen verkeert $M$ in toestand~$q$ en leest zij
@@ -116,7 +116,7 @@ w, n)$ een stopconfiguratie beschrijft, $!T(M, w) \Entails !C(M, w,
 n+1)$.
 
 Neem $n > 0$ en beschouw de situatie na $n$ stappen. Stel dat $M$,
-gestart op~$w$, in toestand~$q$ verkeert en vakje~$m$ leest. Omdat $M$
+gestart met~$w$, in toestand~$q$ verkeert en vakje~$m$ leest. Omdat $M$
 na~$n$ stappen niet stopt, moet het programma van~$M$ een instructie
 van een van de volgende drie vormen bevatten:
 
@@ -162,8 +162,8 @@ We behandelen deze drie gevallen achtereenvolgens.
   \Obj S_{\sigma_k}(\num{k}, \num{n}') \land {}\\
 & \qquad \lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}'))]
 \end{align*}
-Dit volgt als volgt. De eerste regel volgt door modus ponens rechtstreeks
-uit het consequens van de voorafgaande conditionele zin. Iedere conjunct
+Dat gaat zo. De eerste regel volgt door modus ponens rechtstreeks
+uit het consequent van de voorafgaande conditionele zin. Iedere conjunct
 in de middelste regel---waarin $\Obj S_{\sigma_m}(\num{m},\num{n}')$
 ontbreekt---volgt uit de overeenkomstige conjunct van~$!C(M, w, n)$
 samen met $!A(\num{m}, \num{n})$.
@@ -171,10 +171,10 @@ samen met $!A(\num{m}, \num{n})$.
 Als $m < k$, dan $!T(M,w) \Proves \num{m} < \num {k}$
 (\olref[rep]{prop:mlessk}) en volgt uit de transitiviteit van~$<$ dat
 $\lforall[x][(\num{k} < x \lif \num{m} < x)]$. Als $m = k$, volgt
-$\lforall[x][(\num{k} < x \lif \num{m} < x)]$ reeds uit de logica. De
+$\lforall[x][(\num{k} < x \lif \num{m} < x)]$ uit de logica alleen. De
 laatste regel volgt dan uit de overeenkomstige conjunct van $!C(M, w,
 n)$, uit $\lforall[x][(\num{k} < x \lif \num{m} < x)]$ en uit
-$!A(\num{m}, \num{n})$. Als $m<k$, is dit reeds $!C(M, w, n+1)$.
+$!A(\num{m}, \num{n})$. Als $m<k$, is dit al $!C(M, w, n+1)$.
 
 Stel nu dat $m=k$. Na $n+1$ stappen heeft de kop dan ook vakje~$k+1$
 bezocht, dat nu het meest rechtse bezochte vakje is. Daarom heeft
@@ -192,7 +192,7 @@ volgt nu $\Obj S_\TMblank(\num{k}',\num{n}')$.
 Omdat bovendien $!T(M,w) \Proves \num{k} < \num{k}'$, levert het
 axioma voor de transitiviteit van~$<$ ons $\lforall[x][(\num{k}' < x
 \lif \Obj S_\TMblank(x, \num{n}'))]$. (De verificatie hiervan laten we
-als opgave.)
+als oefening.)
 
 \item Stel dat er een instructie van de vorm~\olref{left} is. Volgens
   \olref[rep]{defn:tm-descr}\olref[rep]{rep-left} is dan
@@ -209,7 +209,7 @@ als opgave.)
 \lif {} \\
 & \qquad (\Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{l}',
 \num{n}') \land !A(\num{l}, \num{n}))
-\intertext{Stel anders $l = m = 0$ en beschouw de volgende !!{sentence},
+\intertext{Laat anders $l = m = 0$ zijn en beschouw de volgende !!{sentence},
   die uit de tweede conjunct volgt:}
 & ((\Obj Q_{q_i}(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\& \qquad (\Obj Q_{q_j}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
 !A(\num{0}, \num{n}))) 
@@ -223,9 +223,9 @@ als opgave.)
 \end{align*}
 zoals hiervoor. (Merk op dat in het eerste geval $\num{l}' \ident
 \num{l+1} \ident \num{m}$ en in het tweede geval $\num{l} \ident
-\num{0}$.) Dit is precies $!C(M, w, n+1)$.
+\num{0}$.) Maar dit is precies $!C(M, w, n+1)$.
 
-\item Geval~\olref{stay} laten we als opgave.
+\item Geval~\olref{stay} laten we als oefening.
 \end{enumerate}
 We hebben aangetoond dat voor iedere~$n$ geldt: $!T(M, w) \Entails !C(M, w, n)$.
 \end{proof}
@@ -256,7 +256,7 @@ Als $M$ bij invoer~$w$ stopt, dan is $!T(M, w) \lif !E(M, w)$ geldig.
 \end{lem}
 
 \begin{proof}
-Uit \olref{lem:config} volgt dat voor ieder tijdstip~$n$ de beschrijving~$!C(M, w, n)$ van de
+Uit \olref{lem:config} weten we dat voor ieder tijdstip~$n$ de beschrijving~$!C(M, w, n)$ van de
 configuratie van $M$ op tijdstip~$n$ uit~$!T(M, w)$ volgt. Stel dat $M$ na $k$
 stappen stopt. Op dat tijdstip leest zij een vakje~$m$ voor zekere
 $m \in \Nat$. Dan beschrijft $!C(M, w, k)$ een stopconfiguratie van~$M$:
@@ -265,7 +265,7 @@ S_\sigma(\num{m}, \num{k})$ als conjunct, waarbij $\delta(q,\sigma)$
 ongedefinieerd is. Volgens \olref{lem:halt-config-implies-halt} geldt
 dus $!C(M, w, k) \Entails !E(M, w)$. Omdat $!T(M, w) \Entails !C(M,
 w, k)$, geldt $!T(M, w) \Entails !E(M, w)$ en is $!T(M, w) \lif
-!E(M, w)$ derhalve geldig.
+!E(M, w)$ dus geldig.
 \end{proof}
 
 
@@ -287,15 +287,15 @@ kleiner-danrelatie interpreteert, en de predicaten $\Obj Q_q$ en~$\Obj
 S_\sigma$ als volgt interpreteert:
 \begin{align*}
   \Assign{\Obj Q_q}{M} & =
-\Setabs{\tuple{m, n}}{\begin{array}{ll}\text{gestart op~$w$, is $M$ na~$n$ stappen}\\ \text{in toestand $q$
+\Setabs{\tuple{m, n}}{\begin{array}{ll}\text{gestart met~$w$, is $M$ na~$n$ stappen}\\ \text{in toestand $q$
   en leest zij vakje~$m$}\end{array}} \\
 \Assign{\Obj S_\sigma}{M} & = \Setabs{\tuple{m, n}}{\begin{array}{ll}
-\text{gestart op~$w$, bevat na $n$ stappen}\\ \text{vakje~$m$ van $M$
+\text{gestart met~$w$, bevat na $n$ stappen}\\ \text{vakje~$m$ van $M$
   het symbool~$\sigma$}\end{array}}
 \end{align*}
 Met andere woorden: we construeren de !!{structure}~$\Struct{M}$ zo dat
-zij stap voor stap beschrijft wat $M$, gestart op invoer~$w$,
-daadwerkelijk doet. Klaarblijkelijk geldt $\Sat{M}{!T(M, w)}$. Als
+zij stap voor stap beschrijft wat $M$, gestart met invoer~$w$,
+daadwerkelijk doet. Het is duidelijk dat $\Sat{M}{!T(M, w)}$. Als
 $\Entails !T(M, w) \lif !E(M, w)$, dan geldt dus ook
 $\Sat{M}{!E(M, w)}$, oftewel
 \[
@@ -306,7 +306,7 @@ Omdat $\Domain{M} = \Nat$, bestaan er $m$, $n \in \Nat$ waarvoor
 $\Sat{M}{\Obj Q_q(\num{m}, \num{n}) \land \Obj S_\sigma(\num{m},
 \num{n})}$ voor zekere~$q$ en~$\sigma$ waarvoor $\delta(q, \sigma)$
 ongedefinieerd is. Volgens de definitie van~$\Struct M$ betekent dit
-dat $M$, gestart op invoer~$w$, na~$n$ stappen in toestand~$q$ verkeert
+dat $M$, gestart met invoer~$w$, na~$n$ stappen in toestand~$q$ verkeert
 en symbool~$\sigma$ leest, terwijl de transitiefunctie ongedefinieerd
 is. $M$ is dus gestopt.
 \end{proof}

@@ -24,9 +24,9 @@ zijn toegekend. !!^a{formula} wordt in !!a{structure} \emph{vervuld} als
 de interpretatie van de predicaten de !!{formula} waar maakt in het
 domein van de !!{structure}. Dit vervullingsbegrip wordt inductief
 vastgelegd: de specificatie van de !!{structure} bepaalt rechtstreeks
-wanneer atomaire !!{formula}s worden vervuld, en voor een samengestelde
-!!{formula} hangt dit af van de hoofdoperator en van de vraag of de
-onmiddellijke !!{subformula}s worden vervuld.
+wanneer atomaire !!{formula}s worden vervuld, en wanneer een samengestelde
+!!{formula} wordt vervuld, definiëren we afhankelijk van de hoofdoperator en
+van de vraag of de onmiddellijke !!{subformula}s worden vervuld.
 
 Bij kwantoren ligt dit iets ingewikkelder. De onmiddellijke
 !!{subformula} van een gekwantificeerde !!{formula} heeft namelijk een
@@ -78,8 +78,8 @@ $s'$ een $x$-variant van~$s$ is, schrijven we $\varAssign{s'}{s}{x}$.
 \end{defn}
 
 \begin{explain}
-Merk op dat een $x$-variant van een bedeling~$s$ \emph{niet} noodzakelijk iets
-anders aan~$x$ toekent. Elke bedeling geldt zelfs als een $x$-variant
+Merk op dat een $x$-variant van een bedeling~$s$ niet iets anders aan~$x$
+\emph{hoeft} toe te kennen. Sterker nog, elke bedeling geldt als een $x$-variant
 van zichzelf.
 \end{explain}
 
@@ -210,8 +210,8 @@ $\Sat{M}{R(b,f(a,b))}[s]$, omdat $\tuple{\Value{b}{M},
   \Value{f(a,b)}{M}} = \tuple{2, 3} \in \Assign{R}{M}$, maar
 $\Sat/{M}{R(x, f(a,b))}[s]$, omdat $\tuple{1, 3} \notin \Assign{R}{M}$.
 
-Om vast te stellen of een niet-atomaire formule~$!A$ wordt vervuld, pas
-je de clausule van de inductieve definitie toe die bij haar
+Om vast te stellen of een niet-atomaire formule~$!A$ wordt vervuld, past
+u de clausule van de inductieve definitie toe die bij haar
 hoofdoperator hoort. De hoofdoperator van $R(a, a) \lif (R(b,
 x) \lor R(x, b))$ is bijvoorbeeld~$\lif$, en
 \begin{align*}
@@ -237,8 +237,8 @@ hoogstens verschilt in wat zij aan~$x$ toekent. Voor elk !!{element} van~$\Domai
 \end{align*}
 Zo is bijvoorbeeld $s_2(x) = 2$ en $s_2(y) = s(y) = 1$ voor alle variabelen~$y$
 behalve~$x$. Dit zijn alle $x$-varianten van~$s$ voor de
-structuur~$\Struct{M}$, want $\Domain{M} = \{1, 2, 3, 4\}$. In het
-bijzonder geldt $s_1 = s$ ($s$~is altijd een $x$-variant van zichzelf).
+structuur~$\Struct{M}$, want $\Domain{M} = \{1, 2, 3, 4\}$. Merk in het
+bijzonder op dat $s_1 = s$ ($s$~is altijd een $x$-variant van zichzelf).
 
 \iftag{prvEx}{Om vast te stellen of een existentieel gekwantificeerde
   !!{formula}~$\lexists[x][!A(x)]$ wordt vervuld, moeten we nagaan
@@ -262,8 +262,8 @@ bijzonder geldt $s_1 = s$ ($s$~is altijd een $x$-variant van zichzelf).
   \]
   want $\Sat{M}{R(x,a) \lif R(a,x)}[\Subst{s}{m}{x}]$ voor alle $m \in
   \Domain M$. Voor $m = 1$ geldt $\Sat{M}{R(a,x)}[\Subst{s}{1}{x}]$,
-  zodat het consequens waar is; voor $m = 2$, $3$ en~$4$ geldt
-  $\Sat/{M}{R(x,a)}[\Subst{s}{m}{x}]$, zodat het antecedens onwaar is.
+  zodat het consequent waar is; voor $m = 2$, $3$ en~$4$ geldt
+  $\Sat/{M}{R(x,a)}[\Subst{s}{m}{x}]$, zodat het antecedent onwaar is.
   Maar
   \[
   \Sat/{M}{\lforall[x][(R(a,x) \lif R(x,a))]}[s]
@@ -323,13 +323,13 @@ Beschouw als ingewikkelder geval
 \]
 Omdat $\Sat/{M}{R(a,x)}[\Subst{s}{3}{x}]$ en
 $\Sat/{M}{R(a,x)}[\Subst{s}{4}{x}]$, zijn alleen $m = 1$
-en $m = 2$ de relevante gevallen waarin we naar het consequens van de
-implicatie moeten kijken. Geldt $\Sat{M}{\lexists[y][R(x,y)]}[\Subst{s}{1}{x}]$?
+en $m = 2$ de interessante gevallen, waarin we ons om het consequent van de
+implicatie moeten bekommeren. Geldt $\Sat{M}{\lexists[y][R(x,y)]}[\Subst{s}{1}{x}]$?
 Dit is zo als er ten minste één $n \in \Domain M$ bestaat waarvoor
-$\Sat{M}{R(x,y)}[\Subst{\Subst{s}{1}{x}}{n}{y}]$. Nemen we inderdaad
+$\Sat{M}{R(x,y)}[\Subst{\Subst{s}{1}{x}}{n}{y}]$. En inderdaad: nemen we
 $n = 1$, dan is $\Subst{\Subst{s}{1}{x}}{n}{y} = \Subst{s}{1}{y} =
 s$. Omdat $s(x) = 1$, $s(y) = 1$ en $\tuple{1,1} \in \Assign{R}{M}$,
-is het antwoord bevestigend.
+is het antwoord ja.
 
 Om te bepalen of $\Sat{M}{\lexists[y][R(x,y)]}[\Subst{s}{2}{x}]$ geldt,
 moeten we de bedelingen
@@ -351,9 +351,9 @@ Daarentegen geldt
 \Sat/{M}{\lexists[x][(R(a,x) \land \lforall[y][R(x,y)])]}[s].
 \]
 We hebben $\Sat{M}{R(a,x)}[\Subst{s}{m}{x}]$ alleen voor $m = 1$ en $m =
-2$. Voor beide waarden van~$m$ bestaat er op zijn beurt een $n \in \Domain M$, bijvoorbeeld $n = 4$ als
-$m = 1$ en $n = 1$ als $m = 2$. In beide gevallen geldt
-$\Sat/{M}{R(x,y)}[\Subst{\Subst{s}{m}{x}}{n}{y}]$ en dus
+2$. Maar voor elk van deze waarden van~$m$ bestaat er weer een $n \in \Domain M$ waarvoor
+$\Sat/{M}{R(x,y)}[\Subst{\Subst{s}{m}{x}}{n}{y}]$, bijvoorbeeld $n = 4$ als
+$m = 1$ en $n = 1$ als $m = 2$. Bijgevolg geldt
 $\Sat/{M}{\lforall[y][R(x,y)]}[\Subst{s}{m}{x}]$ voor $m = 1$ en $m =
 2$. Kortom, er is geen $m \in \Domain M$ waarvoor $\Sat{M}{R(a,x)
 \land \lforall[y][R(x,y)]}[\Subst{s}{m}{x}]$.
@@ -366,7 +366,7 @@ $\Sat{M}{\lexists[x][!B(x)]}[s]$ dan en slechts dan als er een $x$-variant $s'$ 
 \end{prop}
 
 \begin{proof}
-  Oefening.
+  Opgave.
 \end{proof}
 }{}
 
@@ -383,7 +383,7 @@ $\Sat{M}{\lforall[x][!B(x)]}[s]$ dan en slechts dan als voor elke $x$-variant~$s
 \end{prop}
 
 \begin{proof}
-  Oefening.
+  Opgave.
 \end{proof}
 }{}
 

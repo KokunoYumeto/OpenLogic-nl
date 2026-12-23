@@ -39,7 +39,7 @@
 \begin{defn}
   Laat $P$ een verzameling prefixen zijn, dus $P \subseteq (\PosInt)^* \setminus \{\emptyseq\}$, en laat
   $\mModel{M}$ een model zijn. Een functie~$f\colon P \to W$ is een \emph{interpretatie van}~$P$
-  in~$\mModel{M}$ als $Rf(\sigma)f(\sigma.n)$ telkens wanneer $\sigma$ en $\sigma.n$ beide in~$P$ zitten.
+  in~$\mModel{M}$ als $Rf(\sigma)f(\sigma.n)$ geldt telkens wanneer $\sigma$ en $\sigma.n$ beide in~$P$ zitten.
 
   Ten opzichte van een interpretatie van de prefixen~$P$ kunnen we definiëren:
   \begin{enumerate}
@@ -52,8 +52,7 @@
 
 \begin{defn}
   Laat $\Gamma$ een verzameling !!{formula}s met prefix zijn, en laat $P(\Gamma)$ de verzameling zijn van de
-  prefixen die erin voorkomen. Als $f$ een interpretatie van~$P(\Gamma)$ in $\mModel{M}$ is, zeggen we dat
-  $\mModel{M}$ $\Gamma$ vervult met betrekking tot~$f$, $\mSat{M}{\Gamma}[f]$, als $\mModel{M}$ elke
+  prefixen die erin voorkomen. Als $f$ een interpretatie van~$P(\Gamma)$ in $\mModel{M}$ is, zeggen we dat $\mModel{M}$ de verzameling $\Gamma$ vervult met betrekking tot~$f$, $\mSat{M}{\Gamma}[f]$, als $\mModel{M}$ elke
   !!{formula} met prefix in~$\Gamma$ vervult met betrekking tot~$f$. $\Gamma$ is \emph{vervulbaar} dan en
   slechts dan als er een model~$\mModel{M}$ en een interpretatie~$f$ van $P(\Gamma)$ zijn waarvoor
   $\mSat{M}{\Gamma}[f]$.
@@ -101,8 +100,7 @@ Eerst bekijken we de mogelijke afleidingsstappen met maar één premisse.
 \item De tak wordt uitgebreid door $\TRule{\True}{\lnot}$ toe te passen op $\sFmla{\True}{\lnot !B}[\sigma] \in
   \Gamma$. Dan bevat de uitgebreide tak de !!{signed formula}s $\Gamma \cup \{\sFmla{\False}{!B}[\sigma]\}$.
   Stel dat $\mSat{M}{\Gamma}[f]$. In het bijzonder geldt $\mSat{M}{\lnot !B}[f(\sigma)]$. Dus
-  $\mSat/{M}{!B}[f(\sigma)]$, dat wil zeggen dat $\mModel{M}$ $\sFmla{\False}{!B}[\sigma]$ vervult met
-  betrekking tot~$f$.
+  $\mSat/{M}{!B}[f(\sigma)]$, dat wil zeggen: $\mModel{M}$ vervult $\sFmla{\False}{!B}[\sigma]$ met betrekking tot~$f$.
 \item De tak wordt uitgebreid door $\TRule{\False}{\lnot}$ toe te passen op $\sFmla{\False}{\lnot !B}[\sigma]
   \in \Gamma$: opgave.
 \item De tak wordt uitgebreid door $\TRule{\True}{\land}$ toe te passen op $\sFmla{\True}{!B \land !C}[\sigma]
@@ -125,7 +123,7 @@ Eerst bekijken we de mogelijke afleidingsstappen met maar één premisse.
     voor een zekere $\sigma.n \in P(\Gamma)$ (want $\sigma.n$ moet gebruikt zijn). Stel dat
     $\mSat{M}{\Gamma}[f]$, en in het bijzonder $\mSat{M}{\Box !B}[f(\sigma)]$. Omdat $f$ een interpretatie van de
     prefixen is en zowel $\sigma$ als $\sigma.n \in P(\Gamma)$, weten we dat $Rf(\sigma)f(\sigma.n)$. Dus
-    $\mSat{M}{!B}[f(\sigma.n)]$, dat wil zeggen dat $\mModel{M}, f$ $\sFmla{\True}{!B}[\sigma.n]$ vervult.}
+    $\mSat{M}{!B}[f(\sigma.n)]$, dat wil zeggen: $\mModel{M}, f$ vervult $\sFmla{\True}{!B}[\sigma.n]$.}
 
 \item De tak wordt uitgebreid door $\TRule{\False}{\Box}$ toe te passen op $\sFmla{\False}{\Box !B}[\sigma] \in
   \Gamma$:
@@ -142,7 +140,7 @@ Eerst bekijken we de mogelijke afleidingsstappen met maar één premisse.
   $\mSat/{M}{!B}[f'(\sigma.n)]$. Omdat $f(\sigma') = f'(\sigma')$ voor alle prefixen $\sigma' \in P(\Gamma)$, geldt
   $\mSat{M}{\Gamma}[f']$. Dus vervult $\mModel{M}, f'$ de verzameling $\Gamma \cup
   \{\sFmla{\False}{!B}[\sigma.n]\}$.}
-  }{}
+  }{}%
 
 \iftag{prvDiamond}{
 \item De tak wordt uitgebreid door $\TRule{\True}{\Diamond}$ toe te passen op $\sFmla{\True}{\Diamond !B}[\sigma]
@@ -166,17 +164,15 @@ Eerst bekijken we de mogelijke afleidingsstappen met maar één premisse.
     voor een zekere $\sigma.n \in P(\Gamma)$ (want $\sigma.n$ moet gebruikt zijn). Stel dat $\mSat{M}{\Gamma}[f]$, en
     in het bijzonder $\mSat/{M}{\Diamond !B}[f(\sigma)]$. Omdat $f$ een interpretatie van de prefixen is en zowel
     $\sigma$ als $\sigma.n \in P(\Gamma)$, weten we dat $Rf(\sigma)f(\sigma.n)$. Dus $\mSat/{M}{!B}[f(\sigma.n)]$,
-    dat wil zeggen dat $\mModel{M}, f$ $\sFmla{\False}{!B}[\sigma.n]$ vervult.}
-  }{}
+    dat wil zeggen: $\mModel{M}, f$ vervult $\sFmla{\False}{!B}[\sigma.n]$.}
+  }{}%
 \end{enumerate}
 Nu bekijken we de mogelijke afleidingsstappen met twee premissen.
 \begin{enumerate}
 \item De tak wordt uitgebreid door $\TRule{\False}{\land}$ toe te passen op $\sFmla{\False}{!B \land !C}[\sigma]
   \in \Gamma$, en dat levert twee takken op: een linkertak die verdergaat met $\sFmla{\False}{!B}[\sigma]$ en een
   rechtertak die verdergaat met $\sFmla{\False}{!C}[\sigma]$. Stel dat $\mSat{M}{\Gamma}[f]$, en in het bijzonder
-  $\mSat/{M}{!B \land !C}[f(\sigma)]$. Dan $\mSat/{M}{!B}[f(\sigma)]$ of $\mSat/{M}{!C}[f(\sigma)]$. In het eerste
-  geval vervult $\mModel{M}, f$ $\sFmla{\False}{!B}[\sigma]$, dus is de linkertak vervulbaar. In het tweede geval
-  vervult $\mModel{M}, f$ $\sFmla{\False}{!C}[\sigma]$, dus is de rechtertak vervulbaar.
+  $\mSat/{M}{!B \land !C}[f(\sigma)]$. Dan $\mSat/{M}{!B}[f(\sigma)]$ of $\mSat/{M}{!C}[f(\sigma)]$. In het eerste geval wordt $\sFmla{\False}{!B}[\sigma]$ door $\mModel{M}, f$ vervuld, dus is de linkertak vervulbaar. In het tweede geval wordt $\sFmla{\False}{!C}[\sigma]$ door $\mModel{M}, f$ vervuld, dus is de rechtertak vervulbaar.
 \item De tak wordt uitgebreid door $\TRule{\True}{\lor}$ toe te passen op $\sFmla{\True}{!B \lor !C}[\sigma] \in
   \Gamma$: opgave.
 \item De tak wordt uitgebreid door $\TRule{\True}{\lif}$ toe te passen op $\sFmla{\True}{!B \lif !C}[\sigma] \in

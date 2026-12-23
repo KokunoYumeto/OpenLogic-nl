@@ -8,25 +8,24 @@
 
 \olfileid[nl]{lam}{syn}{deb}
 
-\olsection{Debruijnindices}
+\olsection{De debruijnindex}
 
-$\alpha$-equivalentie is natuurlijk, want $\alpha$-equivalente termen
-‘betekenen hetzelfde’. Er bestaat dan ook een syntaxis voor lambdatermen
-die termen welke door $\alpha$-conversie in elkaar kunnen worden omgezet
-niet onderscheidt. De bekendste dergelijke notatie vervangt elk
-variabelevoorkomen door zijn \emph{debruijnindex}.
+$\alpha$-equivalentie is heel natuurlijk, want $\alpha$-equivalente termen
+``betekenen hetzelfde''. Het is zelfs mogelijk een syntaxis voor lambdatermen
+te geven die geen onderscheid maakt tussen termen die door $\alpha$-conversie
+in elkaar kunnen worden omgezet. De bekendste vervangt variabelen door hun
+\emph{debruijnindex}.
 
 Wanneer we $\lambd[x][M]$ schrijven, geven we uitdrukkelijk aan dat $x$
-de parameter van de functie is. Voorkomens van $x$ in $M$ verwijzen dan
-naar die parameter. Bij debruijnindices hebben de parameters en hun
-voorkomens daarentegen geen naam. Een variabelevoorkomen wordt geschreven
-als het aantal lambda-abstracties dat strikt tussen dat voorkomen en zijn
-bindende lambda staat. Beschouw bijvoorbeeld
-$\lambd[x][\lambd[y][y x]]$. De buitenste abstractie bindt~$x$ en de
-binnenste abstractie bindt~$y$. De deelterm $y x$ ligt binnen het bereik
-van de binnenste abstractie. Tussen $y$ en zijn bindende abstractie
-$\lambd[y]$ staat geen andere abstractie; tussen $x$ en zijn bindende
-abstractie $\lambd[x]$ staat er één. Daarom schrijven we $0\, 1$ voor
+de parameter van de functie is, zodat we in $M$ met $x$ naar die parameter
+kunnen verwijzen. Bij de debruijnindex hebben parameters daarentegen geen
+naam, en wordt een verwijzing ernaar in het lichaam van de functie
+aangegeven met een getal, namelijk het aantal abstractieniveaus ertussen.
+Neem bijvoorbeeld $\lambd[x][\lambd[y][y x]]$: de buitenste abstractie bindt
+de variabele~$x$ en de binnenste abstractie de variabele~$y$. De deelterm
+$y x$ ligt binnen het bereik van de binnenste abstractie: tussen $y$ en zijn
+abstractie~$\lambd[y]$ staat geen andere abstractie, maar tussen $x$ en zijn
+abstractie~$\lambd[x]$ staat er één. Daarom schrijven we $0\, 1$ voor
 $y x$ en $\lambd[][\lambd[][0\,1]]$ voor de volledige term.
 
 \begin{defn}
@@ -38,7 +37,7 @@ $y x$ en $\lambd[][\lambd[][0\,1]]$ voor de volledige term.
   \end{enumerate}
 \end{defn}
 
-De formele vertaling van lambdatermen met variabelenamen naar termen met
+Een geformaliseerde vertaling van gewone lambdatermen naar termen met
 debruijnindices luidt als volgt:
 \begin{defn}
   \begin{align*}
@@ -46,9 +45,8 @@ debruijnindices luidt als volgt:
     F_\Gamma(PQ) &= F_\Gamma(P)F_\Gamma(Q) \\
     F_\Gamma(\lambd[x][N]) &= \lambd[][F_{x,\Gamma}(N)]
   \end{align*}
-  Hier is $\Gamma$ een lijst van variabelen waarvan de posities vanaf nul
-  worden genummerd. Als $\Gamma(x)$ gedefinieerd is, is dit de positie
-  van het eerste voorkomen van de variabele $x$ in $\Gamma$. Als $\Gamma$
+  Hier is $\Gamma$ een lijst van variabelen, genummerd vanaf nul, en is
+  $\Gamma(x)$ de positie van de variabele $x$ in $\Gamma$. Als $\Gamma$
   bijvoorbeeld $x,y,z$ is, dan is $\Gamma(x)$ gelijk aan $0$ en
   $\Gamma(z)$ gelijk aan $2$.
 
@@ -57,8 +55,7 @@ debruijnindices luidt als volgt:
   voorbeeld, dan is $w,\Gamma$ dus $w,x,y,z$.
 \end{defn}
 
-Omgekeerd kan men als volgt een lambdaterm met variabelenamen uit een
-debruijnterm verkrijgen:
+Uit een debruijnterm verkrijgt men als volgt weer een gewone lambdaterm:
 
 \begin{defn}
   \begin{align*}
@@ -66,21 +63,16 @@ debruijnterm verkrijgen:
     G_\Gamma(PQ) &= G_\Gamma(P) G_\Gamma(Q) \\
     G_\Gamma(\lambd[][N]) &= \lambd[x][G_{x,\Gamma}(N)]
   \end{align*}
-  Ook hier is $\Gamma$ een lijst waarvan de posities vanaf nul worden
-  genummerd, en is $\Gamma[n]$ de variabele op positie~$n$. Als
+  Ook hier is $\Gamma$ een lijst van variabelen, genummerd vanaf nul, en is
+  $\Gamma[n]$ de variabele op positie~$n$. Als
   $\Gamma$ bijvoorbeeld $x,y,z$ is, dan is $\Gamma[1]$ gelijk aan $y$.
-  Deze regels zijn alleen gedefinieerd wanneer iedere gevraagde positie
-  in de op dat punt gebruikte lijst bestaat.
+  
 
-  In de laatste vergelijking kiest men voor $x$ een variabele die niet
-  in $\Gamma$ voorkomt. Verschillende geldige keuzes leveren
-  alpha-equivalente lambdatermen op. Wil men de terugvertaling als één
-  syntactisch bepaalde functie vastleggen, dan legt men vooraf een
-  volgorde van variabelen vast en kiest men telkens de eerste variabele
-  uit die volgorde die niet in de actuele lijst voorkomt.
+  In de laatste vergelijking kiest men voor $x$ een willekeurige variabele
+  die niet in $\Gamma$ voorkomt.
 \end{defn}
 
-We vermelden de volgende eigenschap zonder bewijs:
+Hier vermelden we enkele resultaten zonder ze te bewijzen:
 
 \begin{prop}
   Als $M \aconvone M'$ en $\Gamma$ een lijst is waarin elke variabele uit

@@ -17,7 +17,7 @@ deelverzamelingen van het !!{domain}. Om dit rechtstreeks te doen,
 zouden we \emph{derde-orde}logica nodig hebben. Als we bijvoorbeeld de
 stelling van Cantor willen formuleren dat er geen !!{injective}s
 functie van de machtsverzameling van een verzameling naar die
-verzameling zelf bestaat, zouden we dit kunnen proberen als: ``voor
+verzameling zelf bestaat, zouden we kunnen proberen dat zo te doen: ``voor
 iedere verzameling~$X$ en iedere verzameling~$P$: als $P$ de
 machtsverzameling van~$X$ is, dan niet $\cardle{P}{X}$''. Om te zeggen
 dat $P$ de machtsverzameling van~$X$ is, zouden we moeten formaliseren
@@ -28,8 +28,7 @@ tweede-ordelogica, omdat alleen termen argumenten kunnen zijn van
 eenplaatsige relatievariabelen zoals~$P$.
 
 We kunnen kwantificatie over verzamelingen van verzamelingen echter
-\emph{simuleren} als het domein groot genoeg is. Het idee gebruikt het
-feit dat een tweeplaatsige relatie~$R$ !!{element}s van het !!{domain}
+\emph{simuleren} als het domein groot genoeg is. Het idee is gebruik te maken van het feit dat een tweeplaatsige relatie~$R$ !!{element}s van het !!{domain}
 met !!{element}s van het !!{domain} verbindt. Bij zo'n~$R$ kunnen we
 alle !!{element}s verzamelen waarmee een gegeven~$x$ in de relatie
 $R$ staat: $\Setabs{y \in \Domain{M}}{R(x,y)}$ is de verzameling die
@@ -37,8 +36,7 @@ door~$x$ wordt ``gecodeerd''. Omgekeerd, als $Z \subseteq
 \Pow{\Domain{M}}$ een collectie deelverzamelingen van~$\Domain{M}$ is
 en~$\Domain{M}$ ten minste evenveel !!{element}s bevat als~$Z$
 verzamelingen bevat, dan bestaat er ook een relatie $R \subseteq
-\Domain{M}^2$ zodat iedere $Y \in Z$ door een~$x$ met~$R$ wordt
-gecodeerd.
+\Domain{M}^2$ waarvoor iedere $Y \in Z$ door een~$x$ met~$R$ wordt gecodeerd.
 \end{explain}
 
 \begin{defn}
@@ -67,7 +65,7 @@ drukt uit dat $s(x)$ met~$s(R)$ de verzameling $s(Z)$ codeert. De
   \fn{Pow}(Y, R, X) \ident \\
   \lforall[Z][(Z \subseteq X \lif \lexists[x][(Y(x) \land
     \fn{Codes}(x, R, Z))])] \land {} \\ \lforall[x][(Y(x) \lif
-  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)]]
+  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)])]
 \end{multline*}
 drukt uit dat $s(Y)$ met~$s(R)$ de machtsverzameling van~$s(X)$
 codeert, dat wil zeggen: de elementen van $s(Y)$ coderen met~$s(R)$
@@ -75,7 +73,7 @@ precies de deelverzamelingen van~$s(X)$.
 \end{prop}
 
 \begin{explain}
-Met deze techniek kunnen we uitspraken over de machtsverzameling
+Met deze truc kunnen we uitspraken over de machtsverzameling
 uitdrukken door over codes van deelverzamelingen te kwantificeren in
 plaats van over de deelverzamelingen zelf. De stelling van Cantor kan
 nu bijvoorbeeld worden uitgedrukt door te zeggen dat er geen
@@ -102,7 +100,7 @@ omdat zij gelijk is aan de grootte van de punten op de reële
 getallenlijn,~$\Real$. Als het !!{domain} groot genoeg is om de
 machtsverzameling van !!a{denumerable}s verzameling te coderen, kunnen
 we uitdrukken dat een verzameling de grootte van het continuüm heeft:
-zij moet gelijkmachtig zijn met een verzameling~$Y$ die de machtsverzameling van een verzameling~$X$ van grootte~$\aleph_0$ codeert. (Als het domein niet groot genoeg is, dus
+zij moet gelijkmachtig zijn met een verzameling~$Y$ die de machtsverzameling van een verzameling~$X$ van grootte~$\aleph_0$ codeert en waarin geen twee !!{element}s dezelfde verzameling coderen. (Als het domein niet groot genoeg is, dus
 geen deelverzameling bevat die gelijkmachtig is met~$\Real$, kan er
 ook geen relatie zijn die~$\Pow{X}$ codeert.)
 \end{explain}
@@ -121,17 +119,18 @@ uit dat $\cardeq{s(Y)}{\Real}$.
 
 \begin{proof}
   $\fn{Pow}(Y, R, X)$ drukt uit dat $s(Y)$ met~$s(R)$ de
-  machtsverzameling van~$s(X)$ codeert; $\fn{Aleph}_0(X)$ zegt dat deze aftelbaar is. Bijgevolg is $s(Y)$ ten minste zo groot
+  machtsverzameling van~$s(X)$ codeert; $\fn{Aleph}_0(X)$ zegt dat die laatste verzameling aftelbaar is. Bijgevolg is $s(Y)$ ten minste zo groot
   als de machtigheid van het continuüm, maar mogelijk groter als
   meerdere elementen van $s(Y)$ dezelfde deelverzameling van~$X$
   coderen. De laatste conjunct sluit dit uit: hij eist dat de
-  associatie tussen elementen van $s(Y)$ en deelverzamelingen van $s(Z)$ via $s(R)$ !!{injective} is.
+  associatie tussen elementen van $s(Y)$ en deelverzamelingen van $s(X)$ via $s(R)$ !!{injective} is.
 \end{proof}
 
 \begin{prop}
 $\cardeq{\Domain{M}}{\Real}$ dan en slechts dan als
 \begin{multline*}
-  \Sat{M}{\lexists[X][\lexists[Y][\lexists[R][(\fn{Aleph}_0(X) \land \fn{Pow}(Y, R, X) \land \\\lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {} \\\lforall[y][(Y(y) \lif \lexists[x][\eq[y][u(x)]])])])]]]}.
+  \Sat{M}{\lexists[Y][(\fn{Cont}(Y) \land {} \\
+          \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land \lforall[x][Y(u(x))])])]}.
         \end{multline*}
   \end{prop}
 
@@ -150,9 +149,8 @@ Merk op dat het niet zo is dat $\lnot \fn{CH}$ geldig is dan en
 slechts dan als de continuümhypothese onwaar is. In !!a{enumerable}
 domein bestaan er geen deelverzamelingen van grootte~$\aleph_1$ en
 ook geen deelverzamelingen met de grootte van het continuüm. Daarom is
-$\fn{CH}$ in !!a{enumerable} domein altijd waar. We kunnen echter een
-andere zin geven die precies dan geldig is als de continuümhypothese
-onwaar is:
+$\fn{CH}$ in !!a{enumerable} domein altijd waar. We kunnen echter een andere zin geven die dan en
+slechts dan geldig is als de continuümhypothese onwaar is:
 
 \begin{prop}
 De continuümhypothese is onwaar dan en slechts dan als \[\fn{NCH} \ident

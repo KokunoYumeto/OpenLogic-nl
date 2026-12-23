@@ -13,16 +13,17 @@
 Turingmachines werken met rijen symbolen die op hun band staan.
 Afhankelijk van het alfabet van een turingmachine kunnen zulke
 symboolrijen verschillende soorten invoer en uitvoer voorstellen. Van
-bijzonder belang zijn turingmachines die \emph{functies op natuurlijke
-getallen} berekenen. Een eenvoudige representatie van natuurlijke
-getallen gebruikt rijen van één enkel symbool~$\TMstroke$. Voor $n \in
+bijzonder belang zijn natuurlijk turingmachines die \emph{rekenkundige}
+functies berekenen, dat wil zeggen functies op natuurlijke getallen. Een
+eenvoudige manier om positieve gehele getallen voor te stellen is ze te
+coderen als rijen van één enkel symbool~$\TMstroke$. Voor $n \in
 \Nat$ is $\TMstroke^n$ de lege rij als $n = 0$ en anders de rij die uit
 precies $n$~symbolen $\TMstroke$ bestaat.
 \end{explain}
 
 \begin{defn}[Berekening]
 Een turingmachine~$M$ \emph{berekent} de functie $f\colon \Nat^k \to
-\Nat$ dan en slechts dan als $M$ voor elke invoer van de vorm
+\Nat$ dan en slechts dan als $M$ bij invoer
 \[
 \TMstroke^{n_1} \TMblank \TMstroke^{n_2} \TMblank \dots \TMblank \TMstroke^{n_k}
 \]
@@ -40,8 +41,8 @@ We construeren een machine die de functie $f(n,m) = n + m$ berekent.
 Deze machine begint met twee blokken $\TMstroke$'s van lengte $n$
 en~$m$ op de band en stopt met één blok dat uit $n+m$~$\TMstroke$'s
 bestaat. De twee invoerblokken van~$\TMstroke$'s zijn door
-een~$\TMblank$ gescheiden. We kunnen ze dus samenvoegen door een
-streepje te schrijven in het vakje met die~$\TMblank$ en vervolgens de
+een~$\TMblank$ gescheiden. Eén manier is dus om een
+streepje te schrijven in het vakje met die~$\TMblank$ en de
 laatste~$\TMstroke$ te wissen.
 \begin{figure}\[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
@@ -74,7 +75,7 @@ In \olref[rep]{ex:doubler} gaven we een turingmachine die een rij
 $\TMstroke$'s als invoer neemt en stopt met een rij van tweemaal zoveel
 $\TMstroke$'s op de band: de verdubbelmachine. De uitvoer bevat echter
 $\TMblank$'s links van het verdubbelde blok $\TMstroke$'s. Anders dan
-men misschien zou denken, berekent deze machine daarom niet werkelijk
+u misschien had aangenomen, berekent deze machine daarom niet werkelijk
 de functie $f(x) = 2x$. We beschrijven twee manieren om dit te
 verhelpen.
 \end{explain}
@@ -138,7 +139,7 @@ voert precies dit laatste deel uit. Zij begint met een band waarop een
 blok~$\TMblank$'s wordt gevolgd door een blok~$\TMstroke$'s, terwijl de
 kop zich ergens in het blok~$\TMblank$'s bevindt. Vervolgens wist zij
 de $\TMstroke$'s één voor één en schrijft ze aan het begin van de band.
-Om te kunnen vaststellen wanneer dit klaar is, markeert zij eerst het
+Om te kunnen vaststellen wanneer zij klaar is, markeert zij eerst het
 einde van het blok $\TMstroke$'s met een~$\TMendtape$-symbool; aan het
 einde wordt dit symbool weer gewist. We nummeren de toestanden
 vanaf~$q_6$, zodat ze aan de verdubbelmachine kunnen worden toegevoegd. Er
@@ -146,7 +147,7 @@ is dan nog één extra instructie nodig: $\delta(q_0,
 \TMblank) = \tuple{q_6,\TMblank,\TMstay}$, dus een pijl van~$q_0$
 naar~$q_6$ met opschrift~$\TMtrans{\TMblank}{\TMblank}{\TMstay}$.
 (Er is één subtiel probleem: de resulterende machine werkt niet voor
-invoer~$x=0$. Dit laten we als opgave.)
+invoer~$x=0$. Dat laten we als oefening.)
 \begin{figure}
   \[
   \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
@@ -212,7 +213,7 @@ berekent:
   \text{0} & \text{als~$n \neq m$}
 \end{cases}
 \]
-waarbij~$n$ een positief geheel getal is en~$m \in \PosInt$.
+waarbij~$n$ en~$m \in \PosInt$.
 \end{prob}
 
 \begin{prob}
@@ -227,11 +228,11 @@ $\min(3,5)=3$, $\min(20,16)=16$ en $\min(4,4)=4$, enzovoort.
 
 \begin{defn}
   Een turingmachine~$M$ berekent de partiële functie $f\colon \Nat^k
-  \pto \Nat$ dan en slechts dan als voor elke invoer geldt:
+  \pto \Nat$ dan en slechts dan als
   \begin{enumerate}
-    \item $M$ stopt op invoer $\TMstroke^{n_1}\concat\TMblank\concat
+    \item $M$ stopt bij invoer $\TMstroke^{n_1}\concat\TMblank\concat
     \dots \concat\TMblank\concat\TMstroke^{n_k}$ met uitvoer $\TMstroke^{m}$ als $f(n_1, \dots, n_k) = m$.
-    \item $M$ stopt niet, of stopt met een uitvoer die niet uit één
+    \item $M$ stopt helemaal niet, of stopt met een uitvoer die niet uit één
     enkel blok~$\TMstroke$'s bestaat, als $f(n_1, \dots, n_k)$
     ongedefinieerd is.
   \end{enumerate}

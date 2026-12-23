@@ -12,14 +12,14 @@
 \begin{explain}
 De turingmachines die tot dusver als voorbeeld dienden, waren tamelijk
 eenvoudig. Toch kan elk probleem dat met een moderne programmeertaal
-kan worden opgelost, ook met turingmachines worden opgelost. Voor het
-bouwen van complexere turingmachines moeten we daarom weten dat we
-machines kunnen samenstellen. Een complexe procedure kan dan in
-eenvoudiger delen worden opgesplitst. Als een probleem op natuurlijke
+kan worden opgelost, ook met turingmachines worden opgelost. Om
+complexere turingmachines te bouwen, is het belangrijk dat we onszelf ervan
+overtuigen dat we machines kunnen samenstellen. Dan kunnen we machines voor
+complexere problemen bouwen door de procedure in eenvoudiger delen op te splitsen. Als een probleem op natuurlijke
 wijze in zulke onderdelen uiteenvalt, kunnen we het in fasen aanpakken:
 we bouwen verscheidene eenvoudige turingmachines en stellen daar één
 machine uit samen die het probleem oplost. Dit is met name van belang
-voor de behandeling van het Stopprobleem in de volgende paragraaf.
+voor de behandeling van het stopprobleem in het volgende hoofdstuk.
 
 Hoe stellen we de turingmachines $M = \tuple{Q, \Sigma, q_0, \delta}$
 en~$M' = \tuple{Q', \Sigma', q_0', \delta'}$ samen? We gebruiken de
@@ -36,7 +36,7 @@ verkrijgen die dit doet, gaan we als volgt te werk:
     \item De transitiefunctie is de functie $\delta''$ die gegeven is door:
     \[\delta''(q,\sigma) =
     \begin{cases}
-      \delta(q,\sigma) & \text{als $q \in Q$ en die overgang gedefinieerd is}\\
+      \delta(q,\sigma) & \text{als $q \in Q$}\\
       \delta'(q,\sigma) & \text{als $q \in Q'$}\\
       \tuple{q_0', \sigma, \TMstay} & \text{als $q \in Q$ en
       $\delta(q,\sigma)$ ongedefinieerd is}
@@ -49,8 +49,8 @@ symbool~$\sigma$ waarvoor $M$ geen overgang heeft (zodat $M$ zou zijn
 gestopt), dan gaat zij naar de begintoestand van~$M'$. De bandinhoud en
 de koppositie blijven daarbij ongewijzigd.
 
-Als machine~$M$ niet gedisciplineerd is, weten we niet waar de bandkop
-zich bevindt wanneer $M$~stopt. In de stopconfiguratie van~$M$ hoeft de
+Merk op dat we, als machine~$M$ niet gedisciplineerd is, niet weten waar de
+bandkop zich bevindt wanneer $M$~stopt. In de stopconfiguratie van~$M$ hoeft de
 kop dus niet vakje~$1$ te lezen. Bij het samenstellen van machines moet
 hiermee rekening worden gehouden.
 \end{explain}
@@ -59,7 +59,7 @@ hiermee rekening worden gehouden.
 \emph{Machines samenstellen:} We ontwerpen een machine die begint met
 invoer bestaande uit twee blokken~$\TMstroke$'s van lengte $n$ en~$m$,
 en stopt met één blok van $2(m+n)$ $\TMstroke$'s op de band. Daartoe
-kunnen we twee reeds bekende machines samenstellen: de optelmachine en
+kunnen we twee al bekende machines samenstellen: de optelmachine en
 de verdubbelmachine. Eerst tekenen we een toestandsdiagram van de
 optelmachine.
 \[
@@ -79,9 +79,9 @@ optelmachine.
 \end{tikzpicture}
 \]
 In plaats van in toestand~$q_2$ te stoppen, willen we de berekening
-voortzetten om de uitvoer te verdubbelen. De verdubbelmachine wist de
-eerste streep uit de invoer en schrijft twee strepen in een afzonderlijk
-uitvoerblok. We voegen een instructie toe die ervoor zorgt dat de
+voortzetten om de uitvoer te verdubbelen. Bedenk dat de verdubbelmachine de
+eerste streep uit de invoer wist en twee strepen in een afzonderlijk
+uitvoerblok schrijft. We voegen een instructie toe die ervoor zorgt dat de
 bandkop de eerste streep van de uitvoer van de optelmachine leest.
 \[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,

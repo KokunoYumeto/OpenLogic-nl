@@ -9,8 +9,8 @@
 \olfileid[nl]{lam}{int}{pr}
 \olsection{Functies die \printtoken{s}{lambda definable} zijn, zijn gesloten onder primitieve recursie}
 
-Bij primitieve recursie moeten we eindelijk enig werk verrichten. We
-moeten in stappen te werk gaan. Neem, net als eerder, aan dat we al de termen $G$ en $H$ hebben die respectievelijk de functies $g$ en~$h$
+Als het om primitieve recursie gaat, moeten we eindelijk echt aan de slag. We
+zullen in stappen te werk moeten gaan. Neem, net als eerder, aan dat we al de termen $G$ en $H$ hebben die respectievelijk de functies $g$ en~$h$
 !!{lambda define}. We zoeken een term $H$ die de als volgt gedefinieerde
 functie~$f$ !!{lambda define}s:
 \begin{align*}
@@ -36,9 +36,9 @@ F(\overline {n+1}) & \equiv H(\num{n},F(\num{n}))
 G & = \lambd[\vec z][G'(\vec z)] \text{ en}\\
 H(u,v) & = \lambd[\vec z][H'(u,v(u,\vec z),\vec z)].
 \end{align*}
-Met andere woorden: met deze lambdatruc hoeven we ons niet om de extra
-parameters $\vec z$ te bekommeren; zij worden in de lambda-notatie
-opgenomen.
+Met andere woorden: met wat lambdatrucage hoeven we ons niet om de extra
+parameters $\vec z$ te bekommeren---die gaan gewoon op in de
+lambda-notatie.
 
 Voordat we de term $F$ definiëren, hebben we een mechanisme nodig om
 geordende paren te hanteren. Het volgende lemma levert dat mechanisme.
@@ -54,8 +54,8 @@ Definieer eerst de lambda-term $K$ door
 \[
 K(y) = \lambd[x][y].
 \]
-Met andere woorden, $K$ is de term $\lambd[y][\lambd[x][y]]$. Voor
-iedere $M$ is $K(M)$ dus een constante functie die bij elke invoer~$M$
+Met andere woorden, $K$ is de term $\lambd[y][\lambd[x][y]]$. Anders
+bekeken: voor iedere $M$ is $K(M)$ een constante functie die bij elke invoer~$M$
 teruggeeft.
 
 Definieer nu $D(x,y,z)$ door $D(x,y,z) = z (K(y))x$. Dan geldt
@@ -83,11 +83,11 @@ F(\num{0}) & \equiv G \\
 F(\num{n+1}) & \equiv H(\num{n}, F(\num{n}))
 \end{align*}
 geldt voor ieder natuurlijk getal~$n$. Het idee is grofweg om met
-Church-getallen als iteratoren reeksen van \emph{paren} te berekenen:
+Church-getallen als iteratoren rijen \emph{paren} te berekenen:
 \[
 \tuple{\num 0, F(\num 0)}, \tuple{\num 1, F(\num 1)}, \dots.
 \]
-Het eerste paar is eenvoudigweg $\tuple{\num 0, G}$. Uit een paar
+Merk op dat het eerste paar gewoon $\tuple{\num 0, G}$ is. Uit een paar
 $\tuple{\num{n}, F(\num{n})}$ moet het volgende paar
 $\tuple{\num{n+1}, F(\num{n+1})}$ ontstaan, dat equivalent moet zijn
 aan $\tuple{\num{n+1}, H(\num{n}, F(\num{n}))}$. We zullen een
@@ -106,7 +106,7 @@ term~$F(u)$ door
 \[
 F(u) = (u(T,\tuple{\num 0, G}))_1.
 \]
-Bij invoer~$\num{n}$ itereert $F$ de term $T$ dus $n$ maal vanaf
+Met andere woorden, bij invoer~$\num{n}$ itereert $F$ de term $T$ in totaal $n$ maal vanaf
 $\tuple{\num 0, G}$ en geeft daarna de tweede component terug. Om te
 beginnen geldt
 \begin{enumerate}

@@ -15,7 +15,7 @@ voorstellen. Omdat !!{derivation}s bomen van !!{formula}s zijn waarin
 iedere afleidingsstap een of twee labels draagt, ligt een recursieve
 voorstelling voor de hand. We stellen een !!{derivation} voor als een
 tupel met als componenten: het aantal directe sub-!!{derivation}s dat
-tot de premissen van de laatste afleidingsstap leidt, de codes van die
+tot de premissen van de laatste afleidingsstap leidt, de voorstellingen van die
 sub-!!{derivation}s, de eind-!!{formula}, het opheffingslabel van de
 laatste stap en een getal dat het type van die stap aangeeft.
 \end{explain}
@@ -72,7 +72,7 @@ laatste stap en een getal dat het type van die stap aangeeft.
     \Gn{!A \land !B}, 1}$. Het G\"odelgetal van de !!{derivation} die
   eindigt in de conclusie van~$\Elim{\land}$ is $d_1 = \tuple{1,
      d_0, \Gn{!A}, 0, 2}$: $1$ omdat $\Elim{\land}$ één premisse
-  heeft, vervolgens de code van de directe sub-!!{derivation}, het
+  heeft, dan het
   G\"odelgetal van de conclusie~$!A$, $0$ omdat geen aanname wordt
   opgeheven, en $2$ als code van~$\Elim{\land}$.
   Het G\"odelgetal van de gehele !!{derivation} is dus
@@ -117,10 +117,10 @@ G\"odelgetallen van $\delta$ en~$!A$.
   \item We laten zien dat $\fn{Assum}(x, d, n)$ primitief recursief
     is. Deze relatie geldt als $x$ het G\"odelgetal is van een aanname
     in de !!{derivation} met G\"odelgetal~$d$ die met~$n$ is gelabeld.
-    Dat is precies het geval als de !!{derivation} met G\"odelgetal
+    Dat is het geval als de !!{derivation} met G\"odelgetal
     $\tuple{0, x, n}$ een sub-!!{derivation} is van de met~$d$
-    gecodeerde !!{derivation}. Onze codering van !!{derivation}s is een
-    bijzonder geval van de boomcodering uit
+    gecodeerde !!{derivation}. Merk op dat onze codering van !!{derivation}s een
+    bijzonder geval is van de boomcodering uit
     \olref[cmp][rec][tre]{sec}. De primitief recursieve functie
     $\fn{SubtreeSeq}(d)$ levert daarom een rij G\"odelgetallen van alle
     sub-!!{derivation}s van de met~$d$ gecodeerde !!{derivation}, met
@@ -129,11 +129,12 @@ G\"odelgetallen van $\delta$ en~$!A$.
     \fn{Assum}(x, d, n) \defiff \bexists{i<d}{(\fn{SubtreeSeq}(d))_i =
       \tuple{0, x, n}}.
     \]
-  \item De relatie $\fn{Discharge}(x, d, n)$ geldt dan en slechts dan
-    als iedere aanname met label~$n$ in de !!{derivation} met
-    G\"odelgetal~$d$ de !!{formula} met G\"odelgetal~$x$ is. Dit is
-    equivalent met $\bforall{y<d}{(\fn{Assum}(y, d, n) \lif y
-      = x)}$ en is dus primitief recursief.
+  \item We willen laten zien dat $\fn{Discharge}(x, d, n)$, die geldt
+    als alle aannamen met label~$n$ in de !!{derivation} met
+    G\"odelgetal~$d$ de !!{formula} met G\"odelgetal~$x$ zijn, primitief
+    recursief is. Maar deze relatie geldt dan en slechts dan als
+    $\bforall{y<d}{(\fn{Assum}(y, d, n) \lif y
+      = x)}$.
   \end{enumerate}
 \end{proof}
 
@@ -148,7 +149,7 @@ G\"odelgetallen van $\delta$ en~$!A$.
   We moeten voor iedere afleidingsregel~$R$ aantonen dat de relatie
   $\fn{FollowsBy}_R(d)$ primitief recursief is. Daarbij geldt
   $\fn{FollowsBy}_R(d)$ dan en slechts dan als $d$ het G\"odelgetal van
-  !!{derivation}~$\delta$ is en de eind-!!{formula}
+  een !!{derivation}~$\delta$ is en de eind-!!{formula}
   van~$\delta$ volgt door een correcte toepassing van~$R$ uit de
   directe sub-!!{derivation}s van~$\delta$.
 
@@ -179,8 +180,8 @@ G\"odelgetallen van $\delta$ en~$!A$.
   \end{multline*}
 
   Een ander eenvoudig voorbeeld is de regel~$\Intro\eq$. Deze regel
-  heeft geen premissen, zodat $(d)_0 = 0$, net als bij aannamen. Zij
-  heft ook geen aanname op, dus $n=0$. De !!{formula}~$!A$ moet echter
+  heeft geen premissen, zodat $(d)_0 = 0$, net als bij aannamen. Hij
+  heeft ook geen opheffingslabel, dus $n=0$. De !!{formula}~$!A$ moet echter
   de vorm $\eq[t][t]$ hebben voor een gesloten term~$t$. Een primitief
   recursieve definitie is hier
   \begin{multline*}
@@ -198,13 +199,13 @@ G\"odelgetallen van $\delta$ en~$!A$.
   \begin{multline*}
     (d)_0 = 1 \land {}\\\bexists{a<d}{(\fn{Discharge}(a, (d)_1, \fn{DischargeLabel}(d)) \land {}}\\\fn{EndFmla}(d) = (\Gn{(} \concat a \concat \Gn{\lif} \concat \fn{EndFmla}((d)_1) \concat \Gn{)}))
   \end{multline*}
-  Hierbij is $a$ het G\"odelgetal van~$!A$.
+  (Vat $a$ op als het G\"odelgetal van~$!A$.)
 
   Beschouw als volgend voorbeeld~\Intro{\lexists}. De laatste
   afleidingsstap in~$\delta$ is hier correct dan en slechts dan als er
   !!a{formula}~$!A$, een gesloten term~$t$ en !!a{variable}~$x$ zijn
   waarvoor $\Subst{!A}{t}{x}$ de eind-!!{formula} van
-  !!{derivation}~$\delta_1$ is en $\lexists[x][!A]$ de conclusie van
+  de !!{derivation}~$\delta_1$ is en $\lexists[x][!A]$ de conclusie van
   de laatste stap is. Bijgevolg geldt
   $\fn{FollowsBy}_{\Intro{\lexists}}(d)$ dan en slechts dan als
   \begin{multline*}
@@ -248,7 +249,7 @@ G\"odelgetallen van $\delta$ en~$!A$.
 
 \begin{prop}
   \ollabel{prop:deriv}
-  De relatie $\fn{Deriv}(d)$, die dan en slechts dan geldt als $d$ het
+  De relatie $\fn{Deriv}(d)$, die geldt als $d$ het
   G\"odelgetal van een correcte !!{derivation}~$\delta$ is, is
   primitief recursief.
 \end{prop}
@@ -264,8 +265,8 @@ G\"odelgetallen van $\delta$ en~$!A$.
 \end{proof}
 
 \begin{prop}
-  \ollabel{prop:openassum} De relatie $\fn{OpenAssum}(z, d)$, die dan
-  en slechts dan geldt als $z$ het G\"odelgetal is van
+  \ollabel{prop:openassum} De relatie $\fn{OpenAssum}(z, d)$, die geldt
+  als $z$ het G\"odelgetal is van
   !!a{undischarged} aanname~$!A$ van de !!{derivation}~$\delta$ met
   G\"odelgetal~$d$, is primitief recursief.
 \end{prop}

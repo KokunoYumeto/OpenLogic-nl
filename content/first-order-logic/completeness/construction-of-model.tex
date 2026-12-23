@@ -20,11 +20,11 @@
   verzameling~$\Gamma^*$. In dit geval is de definitie van een
   model~$\Struct{M(\Gamma^*)}$ eenvoudig. We nemen de verzameling gesloten
   termen van~$\Lang{L'}$ als domein. Aan elk !!{constant} kennen we
-  zichzelf toe en, meer algemeen, zorgen we er voor elke gesloten term~$t$
-  voor dat $\Value{t}{M(\Gamma^*)} = t$. Aan de !!{predicate}s kennen we
-  extensies toe zodat een atomaire !!{sentence} waar is in
-  $\Struct{M(\Gamma^*)}$ dan en slechts dan als zij tot~$\Gamma^*$ behoort.
-  Daardoor zijn alle atomaire !!{sentence}s in~$\Gamma^*$ waar in
+  het symbool zelf toe, en meer algemeen zorgen we ervoor dat voor elke gesloten term~$t$
+  geldt dat $\Value{t}{M(\Gamma^*)} = t$. Aan de !!{predicate}s kennen we
+  zo extensies toe dat een atomaire !!{sentence} waar is in
+  $\Struct{M(\Gamma^*)}$ dan en slechts dan als hij tot~$\Gamma^*$ behoort.
+  Daardoor zijn uiteraard alle atomaire !!{sentence}s in~$\Gamma^*$ waar in
   $\Struct{M(\Gamma^*)}$. De overige zinnen zijn waar mits de
   verzameling~$\Gamma^*$ waarvan we uitgaan consistent, volledig en
   verzadigd is.}{We kunnen nu !!a{valuation} definiëren die alle
@@ -37,7 +37,7 @@
 \iftag{FOL}{%
 \begin{defn}[Termmodel]
 \ollabel{defn:termmodel}
-Laat $\Gamma^*$ !!a{complete}, consistente en verzadigde verzameling
+Laat $\Gamma^*$ !!a{complete}s, consistente en verzadigde verzameling
 !!{sentence}s zijn in een taal~$\Lang L$. Het \emph{termmodel}~$\Struct
 M(\Gamma^*)$ van $\Gamma^*$ is de !!{structure} die als volgt wordt
 gedefinieerd:
@@ -82,10 +82,10 @@ We gaan nu na dat inderdaad $\Value{t}{M(\Gamma^*)} = t$ geldt.
 uit \olref{defn:termmodel} zijn. Dan geldt $\Value{t}{M(\Gamma^*)} = t$.
 \end{lem}
 \begin{proof} 
- Het bewijs verloopt door inductie naar $t$. Het basisgeval, waarin $t$
+ Het bewijs verloopt met inductie naar $t$. Het basisgeval, waarin $t$
  !!a{constant} is, volgt rechtstreeks uit de definitie van het termmodel.
  Veronderstel voor de inductiestap dat $t_1, \ldots, t_n$ gesloten termen
- zijn waarvoor $\Value{t_i}{M(\Gamma^*)} = t_i$ en dat $f$ een $n$-aire
+ zijn waarvoor $\Value{t_i}{M(\Gamma^*)} = t_i$ en dat $f$ een $n$-plaatsig
  !!{function} is. Dan
 \begin{align*}
 \Value{f(t_1,\ldots,t_n)}{M(\Gamma^*)} &= \Assign{f}{M(\Gamma^*)}(\Value{t_1}
@@ -94,7 +94,7 @@ uit \olref{defn:termmodel} zijn. Dan geldt $\Value{t}{M(\Gamma^*)} = t$.
 &= \Assign{f}{M(\Gamma^*)}(t_1, \dots, t_n) \\
 &= f(t_1,\dots, t_n),
 \end{align*} 
-en dus geldt de bewering door inductie voor elke gesloten term~$t$.
+en dus geldt de bewering met inductie voor elke gesloten term~$t$.
 \end{proof}
 }
 
@@ -109,7 +109,7 @@ en dus geldt de bewering door inductie voor elke gesloten term~$t$.
     $\lforall[x][!A(x)]$ waar te maken.}{} Dit komt doordat in het algemeen
   niet elk !!{element} van~$\Domain{M}$ de waarde van een gesloten term is
   ($\Struct{M}$ hoeft niet gedekt te zijn). Daarom is de
-  vervulbaarheidsrelatie via variabelenbedelingen gedefinieerd. Voor ons
+  vervullingsrelatie via bedelingen gedefinieerd. Voor ons
   termmodel~$\Struct{M(\Gamma^*)}$ zou dat echter niet nodig zijn, want dit
   model is gedekt. Dat is de inhoud van het volgende resultaat.
 \end{explain}
@@ -129,13 +129,13 @@ Laat $\Struct M(\Gamma^*)$ het termmodel uit \olref{defn:termmodel} zijn.
 \begin{tagenumerate}{prvEx,prvAll}
 \tagitem{prvEx}{%
   \iftag{probEx}{Opgave.}{Volgens \olref[syn][ass]{prop:sat-quant} geldt
-    $\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ dan en slechts dan als voor
-    ten minste één variabelenbedeling~$s$,
-    $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Omdat $\Domain{M(\Gamma^*)}$ uit de
+    $\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ dan en slechts dan als
+    $\Sat{M(\Gamma^*)}{!A(x)}[s]$ voor
+    ten minste één bedeling~$s$. Omdat $\Domain{M(\Gamma^*)}$ uit de
     gesloten termen van~$\Lang{L}$ bestaat, geldt dit dan en slechts dan
     als er ten minste één gesloten term~$t$ is waarvoor $s(x) = t$ en
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Volgens
-    \olref[fol][syn][ext]{prop:ext-formulas},
+    \olref[fol][syn][ext]{prop:ext-formulas}
     geldt $\Sat{M(\Gamma^*)}{!A(x)}[s]$ dan en slechts dan als
     $\Sat{M(\Gamma^*)}{!A(t)}[s]$, waarbij $s(x) = t$. Volgens
     \olref[fol][syn][ass]{prop:sentence-sat-true} geldt
@@ -143,11 +143,11 @@ Laat $\Struct M(\Gamma^*)$ het termmodel uit \olref{defn:termmodel} zijn.
     $\Sat{M(\Gamma^*)}{!A(t)}$, omdat $!A(t)$ een zin is.}}{}
 \tagitem{prvAll}{%
   \iftag{probAll}{Opgave.}{Volgens \olref[syn][ass]{prop:sat-quant} geldt
-    $\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ dan en slechts dan als voor
-    elke variabelenbedeling $s$, $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Bedenk
+    $\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ dan en slechts dan als
+    $\Sat{M(\Gamma^*)}{!A(x)}[s]$ voor elke bedeling $s$. Bedenk
     dat $\Domain{M(\Gamma^*)}$ uit de gesloten termen van~$\Lang{L}$
     bestaat. Voor elke gesloten term~$t$ is $s(x) = t$ dus zo'n
-    variabelenbedeling, en bij elke variabelenbedeling is $s(x)$ een
+    bedeling, en bij elke bedeling is $s(x)$ een
     zekere gesloten term~$t$. Volgens
     \olref[fol][syn][ext]{prop:ext-formulas} geldt
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$ dan en slechts dan als
@@ -166,17 +166,17 @@ Voltooi het bewijs van \olref[fol][com][mod]{prop:quant-termmodel}.
 \tagendprob
 
 \begin{lem}[Waarheidslemma]
-\ollabel{lem:truth} \iftag{FOL}{Veronderstel dat $!A$ geen~$\eq$ bevat. Dan}{}
-geldt $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ dan en slechts
+\ollabel{lem:truth} \iftag{FOL}{Veronderstel dat $!A$ geen~$\eq$ bevat. Dan geldt}{Er geldt}
+$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ dan en slechts
 dan als $!A \in \Gamma^*$.
 \end{lem}
 
 \begin{proof}
-We bewijzen beide richtingen gelijktijdig door inductie naar $!A$.
+We bewijzen beide richtingen gelijktijdig, met inductie naar $!A$.
 \begin{enumerate}
 \tagitem{prvFalse}{\indcase{!A}{\lfalse}
   {$\iftag{FOL}{\Sat/{M(\Gamma^*)}{\lfalse}}{\pSat/{v(\Gamma^*)}{\lfalse}}$
-    volgens de definitie van vervulling. Daarentegen is $\lfalse \notin
+    volgens de definitie van vervulling. Anderzijds is $\lfalse \notin
     \Gamma^*$, omdat $\Gamma^*$ consistent is.}}{}
 
 \tagitem{prvTrue}{\indcase{!A}{\ltrue}
@@ -277,7 +277,7 @@ We bewijzen beide richtingen gelijktijdig door inductie naar $!A$.
 \end{proof}
 
 
-\tagprob[FOL]{probOr,probAnd,probIf,probEx,probAll}
+\tagprob[FOL]{probOr,probAnd,probIf,probIff,probEx,probAll}
 
 \begin{prob}
 Voltooi het bewijs van \olref[fol][com][mod]{lem:truth}.
@@ -285,7 +285,7 @@ Voltooi het bewijs van \olref[fol][com][mod]{lem:truth}.
 
 \tagendprob
 
-\tagprob[notFOL]{probOr,probAnd,probIf}
+\tagprob[notFOL]{probOr,probAnd,probIf,probIff}
 
 \begin{prob}
 Voltooi het bewijs van \olref[pl][com][mod]{lem:truth}.

@@ -12,7 +12,7 @@
 \begin{explain}
 Turingmachines kunnen met \emph{transitiediagrammen} in beeld worden
 gebracht. Zo'n diagram bestaat uit toestanden die als knopen zijn
-getekend en door pijlen zijn verbonden. Elke knoop stelt een toestand
+getekend en door pijlen zijn verbonden. Elke knoop stelt, zoals te verwachten, een toestand
 van de machine voor. Elke pijl stelt een instructie voor die vanuit die
 toestand kan worden uitgevoerd; de bijzonderheden van de instructie
 staan boven of onder de bijbehorende pijl. Beschouw de volgende
@@ -70,7 +70,7 @@ aantal streepjes bestaat. Anders blijft de machine (in theorie)
 onbeperkt werken. Bij elke machine en invoer kunnen we de
 opeenvolgende \emph{configuraties} van de machine nalopen om de
 uitvoer te bepalen. Later geven we een formele definitie van een
-configuratie. Voorlopig kunnen we een configuratie opvatten als een
+configuratie. Voorlopig kunnen we een configuratie intuïtief opvatten als een
 van een reeks diagrammen die laten zien hoe de machine er op ieder
 moment van de uitvoering voorstaat. Een configuratie toont de inhoud
 van de band, de toestand van de machine en de plaats van de
@@ -87,12 +87,12 @@ weergeven:
 \[
 \TMendtape \TMstroke_0 \TMstroke \TMstroke \TMstroke \TMblank \ldots
 \]
-Deze configuratie is eenvoudig te lezen. De machine begint in
-toestand~$q_0$ en de kop staat op de meest linkse~$\TMstroke$. Dat
+Deze configuratie is eenvoudig te lezen. Zoals te zien is, begint de machine in
+toestand~$q_0$ en staat de kop op de meest linkse~$\TMstroke$. Dat
 geven we aan door de naam van de toestand als index bij de eerste
 $\TMstroke$ te zetten. De toepasselijke instructie is nu
 $\delta(q_0, \TMstroke) = \tuple{q_1, \TMstroke, \TMright}$.
-De machine beweegt dus één vak naar rechts en gaat over in
+De machine beweegt dus op de band naar rechts en gaat over in
 toestand~$q_1$.
 \[
 \TMendtape \TMstroke \TMstroke_1 \TMstroke \TMstroke \TMblank \ldots
@@ -100,7 +100,7 @@ toestand~$q_1$.
 De machine bevindt zich nu in toestand~$q_1$ en leest een
 $\TMstroke$. Daarom moeten we de instructie
 $\delta(q_1, \TMstroke) = \tuple{q_0,
-  \TMstroke, \TMright}$ uitvoeren. Dit levert de configuratie
+  \TMstroke, \TMright}$ ``volgen''. Dit levert de configuratie
 \[
 \TMendtape \TMstroke \TMstroke \TMstroke_0 \TMstroke \TMblank \ldots
 \]
@@ -144,9 +144,9 @@ invoer niet.
 \end{explain}
 
 \begin{explain}
-Het is van belang dat niet elke machine stopt. Als stoppen betekent
+Het is belangrijk te beseffen dat niet elke machine stopt. Als stoppen betekent
 dat de machine geen instructie meer kan uitvoeren, kunnen we een
-machine maken die nooit stopt door voor ieder symbool in iedere
+machine maken die nooit stopt, eenvoudig door voor ieder symbool in iedere
 toestand een uitgaande pijl aan te brengen. We kunnen de
 machine voor een even aantal streepjes onbeperkt laten doorlopen door een instructie toe te
 voegen voor het lezen van een $\TMblank$ in~$q_0$.
@@ -175,7 +175,7 @@ Machinetabellen vormen een andere manier om turingmachines weer te
 geven. In zo'n tabel staat het bandalfabet langs de $x$-as en staan de
 toestanden van de machine langs de $y$-as. In ieder vak op het
 snijpunt van een toestand en een symbool staat de rest van de
-instructie: het nieuwe symbool, de nieuwe toestand en de
+instructie: de nieuwe toestand, het nieuwe symbool en de
 bewegingsrichting. Uit een machinetabel is gemakkelijk af te lezen in
 welke toestand en bij welk gelezen symbool de machine stopt. Ieder
 leeg vak geeft een mogelijke combinatie aan waarbij de machine kan
@@ -207,7 +207,7 @@ in toestand~$q_0$.
 \begin{explain}
 Tot nu toe hebben we alleen machines beschouwd die invoer lezen en
 accepteren. Turingmachines kunnen echter zowel lezen als schrijven.
-Een voorbeeld daarvan---naast vele andere---is een
+Een voorbeeld daarvan (al zijn er heel, heel veel voorbeelden) is een
 \emph{verdubbelmachine}. Als een verdubbelmachine begint met een blok
 van~$n$ $\TMstroke$'s op de band, levert zij een blok van~$2n$
 $\TMstroke$'s als uitvoer.
@@ -217,16 +217,16 @@ $\TMstroke$'s als uitvoer.
   \ollabel{ex:doubler} Voordat we een verdubbelmachine bouwen, moeten
   we een \emph{strategie} voor de oplossing bepalen. De machine kan in
   de hier gebruikte vorm niet onthouden hoeveel $\TMstroke$'s zij
-  heeft gelezen. We hebben daarom een manier nodig om bij te houden
-  welke $\TMstroke$'s op de band al zijn verwerkt. We kunnen de
+  heeft gelezen. We hebben daarom een manier nodig om alle
+$\TMstroke$'s op de band bij te houden. We kunnen de
   uitvoer bijvoorbeeld met een~$\TMblank$ van de invoer scheiden. De
   machine wist dan de eerste $\TMstroke$ uit de invoer, gaat langs de
   rest van de invoer, laat een $\TMblank$ vrij en schrijft twee nieuwe
   $\TMstroke$'s. Vervolgens gaat de machine terug, zoekt de tweede
   $\TMstroke$ in de invoer en verdubbelt ook die. Voor iedere
   $\TMstroke$ in de invoer schrijft zij twee $\TMstroke$'s in de
-  uitvoer. Doordat de machine de invoer gaandeweg wist, wordt geen
-  $\TMstroke$ overgeslagen of tweemaal verdubbeld. Zodra de gehele
+  uitvoer. Doordat de machine de invoer gaandeweg wist, kunnen we garanderen dat geen
+$\TMstroke$ wordt overgeslagen of tweemaal verdubbeld. Zodra de gehele
   invoer is gewist, staan er nog $2n$ $\TMstroke$'s op de band. Het
   transitiediagram van de zo verkregen turingmachine is weergegeven
   in \olref{fig:doubler}.
@@ -288,8 +288,8 @@ $ABBA$ moet bijvoorbeeld de uitvoer $ABBAABBA$ opleveren.)
 \emph{Alfabetisch?} Ontwerp een turingmachine met alfabet
 $\{\TMendtape,\TMblank, A, B\}$ die voor een eindige rij $A$'s en
 $B$'s controleert of alle $A$'s links van alle $B$'s staan. De
-machine moet de invoerreeks op de band laten staan en stoppen als de
-reeks ‘alfabetisch’ is, of onbeperkt blijven doorlopen als dat niet zo
+machine moet de invoerrij op de band laten staan en stoppen als de
+rij ``alfabetisch'' is, of onbeperkt blijven doorlopen als dat niet zo
 is.
 \end{prob}
 

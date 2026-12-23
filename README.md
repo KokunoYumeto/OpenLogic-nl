@@ -2,7 +2,7 @@
 
 Nederlandse vertaling van het [Open Logic Text](https://openlogicproject.org/), een vrij en modulair leerboek over logica voor studenten die al een inleiding in de formele logica hebben gevolgd. Het hele boek is vertaald, met de zeven studieboeken die eruit zijn samengesteld.
 
-**[De volledige tekst als PDF](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl.pdf)** (1.197 bladzijden) · [EPUB](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl.epub)
+**[De volledige tekst als PDF](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl.pdf)** (1.198 bladzijden) · [EPUB](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl.epub)
 
 ## Studieboeken
 
@@ -26,7 +26,7 @@ Hetzelfde boek is er ook [in alledaags Nederlands](https://github.com/KokunoYume
 
 ## Woorden en bronnen
 
-[WOORDENLIJST.md](WOORDENLIJST.md) geeft bij 1.106 Engelse vaktermen het woord in beide versies. Bij 1.042 daarvan staat uit welk Nederlands boek, dictaat of proefschrift de term komt, of dat hij voor deze vertaling is gevormd. In de literatuurlijst staat bij zes werken ook de Nederlandse uitgave.
+[WOORDENLIJST.md](WOORDENLIJST.md) geeft bij 1.107 Engelse vaktermen het woord in beide versies. Bij 1.042 daarvan staat uit welk Nederlands boek, dictaat of proefschrift de term komt, of dat hij voor deze vertaling is gevormd. In de literatuurlijst staat bij zes werken ook de Nederlandse uitgave.
 
 De vertaling volgt de Engelse tekst, ook waar daar een verschrijving in zit. Verbeteringen van het Engels worden apart voorgesteld aan het [Open Logic Project](https://github.com/OpenLogicProject/OpenLogic/pulls).
 
@@ -68,8 +68,9 @@ De vertaling is gemaakt door kunstmatige intelligentie (collectie KokunoYumeto) 
 - Claude Opus 5.6 (Anthropic, effort high), december 2026: de tweede helft (lambda-calculus vanaf η-conversie, meerwaardige logica, modale logica en haar toepassingen, intuïtionistische logica, verzamelingenleer, bewijstheorie, bewijzen en inductie, geschiedenis en alfabetten) en de teksten die alleen in de studieboeken staan.
 - Claude Opus 5.6 (Anthropic, effort max), december 2026: counterfactuals.
 - De inleidingen, de geschiedenis en de voorwoorden zijn daarna nog eens met het Engels vergeleken, ook op de toon van de schrijvers: Claude Opus 5.6 (Anthropic, effort extra high).
+- Op 23 december 2026 is alles, ook de teksten van de studieboeken, zin voor zin naast het Engels gelezen en op ongeveer 1.600 plaatsen verbeterd: Claude Opus 5.6 (Anthropic, effort high en extra high).
 - De woordenlijst: GPT-5.6 Sol (OpenAI, in Codex, reasoning effort ultra) en Claude Opus 5.6 (Anthropic, effort high). De Nederlandse uitgaven in de literatuurlijst zijn opgezocht door Claude Opus 5.6 (Anthropic, effort high).
-- In overeenstemming gebracht met de huidige Engelse tekst (revisie `8d13b509`), indeling, zetwerk en controle: Claude Opus 5.6 (Anthropic, effort max).
+- In overeenstemming gebracht met de huidige Engelse tekst (revisie `dd0d6454`), indeling, zetwerk en controle: Claude Opus 5.6 (Anthropic, effort max).
 - Coördinatie: Floris Alderliefste.
 
 De eerdere uitgaven staan onder [Releases](https://github.com/KokunoYumeto/OpenLogic-nl/releases); de bestanden van november 2026 staan in de tak [archive/edition-2026-11](https://github.com/KokunoYumeto/OpenLogic-nl/tree/archive/edition-2026-11).
