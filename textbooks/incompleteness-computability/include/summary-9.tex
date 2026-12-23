@@ -1,35 +1,38 @@
 De \textbf{lambda-calculus} is een vroeg rekenmodel. De syntaxis is heel
-eenvoudig: je maakt $\lambd$-termen stap voor stap uit variabelen $x$, $y$, \dots{} en
-constanten $f$, $g$, \dots{} met twee bewerkingen: \textbf{applicatie} en
-\textbf{lambda-abstractie}. Zijn $M$ en~$N$ $\lambd$-termen, dan is de applicatie van $M$
-op~$N$, $(MN)$, ook een term. En is $M$ een term en $x$ een variabele, dan is
-$\lambd[x][M]$ een term. Je kunt de termen van de lambda-calculus zien als functies. Een
-applicatie $(MN)$ is dan wat eruit komt als je de functie $M$ op~$N$ gebruikt. En is $M$
-een term, dan is $\lambd[x][M]$ de functie van~$x$ die door~$M$ wordt beschreven. In
-$\lambd[x][M]$ is elke~$x$ gebonden door $\lambd[x]$, ongeveer zoals dat bijvoorbeeld in
-$\lforall[x][A]$ gebeurt.
+eenvoudig: je maakt $\lambd$-termen stap voor stap uit variabelen $x$, $y$,
+\dots{} en constanten $f$, $g$, \dots{} met twee bewerkingen,
+\textbf{applicatie} en \textbf{lambda-abstractie}. Zijn $M$ en~$N$
+$\lambd$-termen, dan is de applicatie van $M$ op~$N$, $(MN)$, ook een term. En
+is $N$ een term en $x$ een variabele, dan is $\lambd[x][M]$ een term.
+Intuïtief staan de termen van de lambda-calculus voor functies. Een applicatie
+$(MN)$ staat voor wat eruit komt als je de functie $M$ toepast op~$N$. En is
+$M$ een term, dan is $\lambd[x][M]$ de functie van~$x$ die door~$M$ wordt
+vastgelegd. In $\lambd[x][M]$ is elk voorkomen van~$x$ gebonden door
+$\lambd[x]$, op ongeveer dezelfde manier als in, zeg, $\lforall[x][A]$.
 
-Lambda-termen van de vorm $(\lambd[x][M])N$ kun je vereenvoudigen tot $\Subst{M}{N}{x}$.
-Je vervangt dan elke~$x$ die vrij in~$M$ voorkomt door~$N$. Zet je zulke stappen achter
-elkaar, dan heet dat \textbf{$\beta$-reductie}. We schrijven $M \red N$ als je $M$ in een
-eindig aantal stappen tot~$N$ kunt vereenvoudigen. Een term die je niet verder tot een
-andere kunt $\beta$-reduceren, heet een \textbf{normaalvorm}. Heeft een term een
-\textbf{normaalvorm}, dan heeft hij er maar één. (Dat volgt uit de \textbf{eigenschap van
-Church en Rosser}.) Niet elke term heeft een normaalvorm.
+Lambda-termen van de vorm $(\lambd[x][M])N$ kun je vereenvoudigen tot
+$\Subst{M}{N}{x}$: je vervangt elke vrije~$x$ in~$M$ door~$N$. Zet je zulke
+stappen achter elkaar, dan heet dat \textbf{$\beta$-reductie}. We schrijven $M
+\red N$ als je $M$ in een eindig aantal stappen tot~$N$ kunt vereenvoudigen.
+Een term die je niet verder tot een andere kunt $\beta$-reduceren, heet een
+\textbf{normaalvorm}. Heeft een term een \textbf{normaalvorm}, dan is er maar
+één. (Dat volgt uit de \textbf{Church--Rosser-eigenschap}.) Niet elke term
+reduceert tot een normaalvorm.
 
-Met bijzondere $\lambd$-termen kunnen we de natuurlijke getallen voorstellen. Het
-\textbf{Church-getal}~$\num{n}$ voor~$n$ is de term $\lambd[fx][f^n(x)]$. Daarbij staat
-$f^n(x)$ voor $(f(f(\dots(f x))))$, met $n$~keer de letter~$f$. Met die getallen kunnen we
-zeggen wanneer een functie~$h\colon \Nat \to \Nat$ \textbf{$\lambd$-definieerbaar} is: als
-er een term~$H$ is waarvoor $(H\, \num{n})$ door $\beta$-reductie de
-normaalvorm~$\num{m}$ krijgt, steeds als $h(n) = m$. Met \textbf{currying} kun je dit ook
-doen voor functies met meer dan één invoer.
+Met bepaalde $\lambd$-termen kunnen we de natuurlijke getallen weergeven. Het
+\textbf{Church-getal}~$\num{n}$ voor~$n$ is de term $\lambd[x][f^n(x)]$,
+waarbij $f^n(x)$ staat voor $(f(f(\dots(f x))))$ met $n$ keer een~$f$. Met die
+getallen kunnen we zeggen wanneer een functie~$h\colon \Nat \to \Nat$
+\textbf{$\lambd$-definieerbaar} is, namelijk als er een term~$H$ is waarvoor
+$(H\, \num{n})$ $\beta$-reduceert tot de normaalvorm~$\num{m}$, telkens als
+$h(n) = m$. Met \textbf{currying} kun je die definitie uitbreiden naar
+functies met meer dan één argument.
 
-De $\lambd$-definieerbare functies blijken precies de partieel recursieve functies te
-zijn. Dat bewijzen we in twee stappen. Eerst laten we zien dat de basisfuncties $\Zero$,
-$\Succ$ en~$\Proj{i}{j}$ $\lambd$-definieerbaar zijn. Daarna laten we zien dat je uit
-$\lambd$-definieerbare functies met samenstelling, primitieve recursie en onbegrensde
-minimalisatie weer $\lambd$-definieerbare functies krijgt. Dus zijn alle partieel
-recursieve functies $\lambd$-definieerbaar. Het omgekeerde kun je laten zien door
-$\lambd$-termen in getallen te coderen: elke $\lambd$-definieerbare functie is partieel
-recursief.
+De $\lambd$-definieerbare functies blijken precies de partieel recursieve
+functies te zijn. Dat bewijs je door te laten zien dat de basisfuncties
+$\Zero$, $\Succ$ en~$\Proj{i}{j}$ $\lambd$-definieerbaar zijn, en ook nog dat
+je uit $\lambd$-definieerbare functies met samenstelling, primitieve recursie
+en onbegrensd zoeken altijd weer $\lambd$-definieerbare functies krijgt. Dus
+zijn alle partieel recursieve functies $\lambd$-definieerbaar. Door
+$\lambd$-termen te coderen kun je ook het omgekeerde laten zien, dat elke
+$\lambd$-berekenbare functie partieel recursief is.

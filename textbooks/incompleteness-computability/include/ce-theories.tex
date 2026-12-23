@@ -11,7 +11,7 @@
 
 De onvolledigheidsstellingen en berekenbaarheid hebben veel met elkaar te maken. Dat merk je al aan
 hoeveel theorie over berekenbare functies we eerst nodig hadden om de eerste en de tweede
-onvolledigheidsstelling te bewijzen, in de versie die over bewijsbaarheid gaat. We definieerden primitief
+onvolledigheidsstelling te bewijzen, in de bewijstheoretische versie. We definieerden primitief
 recursieve functies, lieten zien dat je bewijsbaarheid daarmee in getallen kunt coderen, en bewezen
 dat $\Th{Q}$ alle primitief recursieve functies en relaties representeert, vooral de
 bewijsrelatie~$\Prf[\Th{T}]$ van elke axiomatiseerbare theorie~$\Th{T}$. Ook twee aannamen
@@ -78,19 +78,20 @@ recursieve) verzameling axioma's.
 \begin{proof}
   Omdat $\Th{T}$ !!{computably enumerable} is, is er een berekenbare opsomming~$f$ van $\Th{T}$. We mogen aannemen
   dat die opsomming primitief recursief is, volgens \olref[cmp][thy][eqc]{thm:ce-equiv},
-  geval~\olref[cmp][thy][eqc]{case:ran-prim}. We nummeren de opsomming vanaf~$0$, en noemen het
-  element met nummer~$n$ $!A_n$. Neem nu de verzameling
+  geval~\olref[cmp][thy][eqc]{case:ran-prim}. Laat $!A_n$ het $n$-de element van
+deze opsomming
+  zijn. Neem nu de verzameling
   \[
   \Gamma = \{!A_0, !A_1 \land !A_1, !A_2 \land (!A_2 \land !A_2), \dots\}
   \]
   Je ziet wel dat $\Gamma$ een verzameling axioma's voor~$\Th{T}$ is. Want elke stelling
   van~$\Th{T}$ staat als een of andere $!A_n$ in de opsomming, en volgt dan uit $!A_n \land \dots \land
   !A_n$ (met $n+1$ keer $!A_n$), het $(n+1)$-ste element van $\Gamma$. En $\Gamma$ is ook
-  beslisbaar: of $!A \in \Gamma$, lees je af aan hoe vaak dezelfde zin erin wordt herhaald. Heeft $!A$ de vorm $!B \land (!B \land
-  (\dots \land !B)\dots)$, laat $n+1$ dan het aantal keren zijn dat $!B$ erin staat.
-  En bestaat $!A$ niet uit gelijke delen met $\land$ ertussen, neem dan $n=0$ en $!B
-  \ident !A$. Dan geldt $!A \in \Gamma$ precies als $!B \ident !A_{n}$ (voor een van de
-  manieren om $!A$ zo te lezen).
+  beslisbaar. Om te testen of $!A \in \Gamma$, kijk je of $!A$ de vorm $!B \land (!B \land
+  (\dots \land !B)\dots)$ heeft, en zo ja, hoe vaak $!B$ er dan in staat. Laat
+$n$ dat aantal
+  zijn. Bestaat $!A$ niet uit gelijke delen met $\land$ ertussen, neem dan $n=0$ en $!B
+  \ident !A$. Dan geldt $!A \in \Gamma$ precies als $!B \ident !A_{n}$.
 
   Nu preciezer. Laat $f(n) = \Gn{!A_n}$ een primitief recursieve opsomming van~$\Th{T}$
   zijn. Je kunt nagaan dat de functies~$i$ en $b$ met $i(\Gn{!A}) = n$ en $b(\Gn{!A}) = \Gn{!B}$ primitief

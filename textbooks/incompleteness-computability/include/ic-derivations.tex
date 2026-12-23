@@ -2,11 +2,12 @@
 \chapter{Afleidingen in rekenkundige theorieën}\label{deriv:chap}
 
 
-We hebben laten zien dat alle algemeen recursieve functies representeerbaar zijn
-in~$\Th{Q}$, en we hebben de onvolledigheidsstellingen bewezen. Daarbij zeiden we een
-paar keer dat iets bewijsbaar is in $\Th{Q}$ of~$\Th{PA}$. Maar in de bewijzen daarvan
-legden we alleen in gewone woorden uit waarom dat zo is. Echte !!{derivation}s in
-natuurlijke deductie lieten we niet zien. In dit hoofdstuk geven we er een paar.
+Toen we lieten zien dat alle algemeen recursieve functies representeerbaar zijn
+in~$\Th{Q}$, en ook in de bewijzen van de onvolledigheidsstellingen, zeiden we van
+allerlei dingen dat ze bewijsbaar zijn in $\Th{Q}$ of~$\Th{PA}$. Maar in de bewijzen
+daarvan legden we alleen in gewone woorden uit waarom dat zo is, zonder echte
+!!{derivation}s in natuurlijke deductie te laten zien. In dit hoofdstuk geven we er een
+paar.
 
 In \olref[inc][req][bre]{lem:q-proves-add} bewezen we bijvoorbeeld dat voor alle $n$ en
 $m \in \Nat$ geldt dat $\Th{Q} \Proves (\num{n} + \num{m}) = \num{n+m}$. Dat deden we met
@@ -15,15 +16,15 @@ inductie naar~$m$.
 \begin{proof}[Bewijs van {\olref[inc][req][bre]{lem:q-proves-add}}]
 Het begin: $m = 0$. Dan moeten we bewijzen dat voor alle $n$ geldt dat $\Th{Q} \Proves
 \num{n} + \num{0} = \num{n+0}$. Nu is $\num{0}$ gewoon $\Obj 0$, en $\num{n+0}$ is
-$\num{n}$. We moeten dus laten zien dat $\Th{Q} \Proves (\num{n} + \Obj 0) = \num{n}$. De
+$\num{n}$, dus moeten we laten zien dat $\Th{Q} \Proves (\num{n} + \Obj 0) = \num{n}$. De
 !!{derivation}
 \begin{prooftree}
   \AxiomC{$\lforall[x][(x + \Obj 0) = x]$}
   \RightLabel{\Elim\lforall}
   \UnaryInfC{$(\num{n} + \Obj 0) = \num{n}$}
 \end{prooftree}
-is een !!{derivation} van $(\num{n} + \Obj 0) = \num{n}$ in natuurlijke deductie. Er is één
-aanname die niet is opgeheven, en dat is een axioma van~$\Th{Q}$.
+is een !!{derivation} van $(\num{n} + \Obj 0) = \num{n}$ in natuurlijke deductie, met één
+aanname die niet is opgeheven, en die aanname is een axioma van~$\Th{Q}$.
 
 De inductiestap. Stel dat voor elke $n$ geldt dat $\Th{Q} \Proves (\num{n} + \num{m}) =
 \num{n+m}$, met een !!{derivation} die we $\delta_{n,m}$ noemen. We moeten laten zien dat
@@ -43,20 +44,21 @@ $(\num{n} + \num{m}') = \num{n+m}'$ uit de axioma's van~$\Th{Q}$. Daarin mogen w
     \RightLabel{\Elim=}
     \BinaryInfC{$(\num{n}+\num{m}') = \num{n+m}'$}
 \end{prooftree}
-In de laatste stap, met $\Elim=$, kijken we naar de rechterkant $(\num{n} + \num{m})'$ van
-de rechter premisse. Daarin vervangen we de deelterm $\num{n} + \num{m}$ door de term
-$\num{n+m}$.
+In de laatste stap, met $\Elim=$, vervangen we de deelterm $\num{n} + \num{m}$ in de
+rechterkant $(\num{n} + \num{m})'$ van de rechter premisse door de term $\num{n+m}$.
 \end{proof}
 
 In \olref[inc][req][min]{lem:less-zero} lieten we zien dat $\Th{Q} \Proves
 \lforall[x][\lnot x < \Obj 0]$. Hoe ziet een echte !!{derivation} daarvan eruit?
 
 \begin{proof}[Bewijs van {\olref[inc][req][min]{lem:less-zero}}]
-Zo'n uitspraak over alle~$x$ bewijzen we met $\Intro\lforall$. Daarvoor hebben we een
+Zo'n uitspraak over alle~$x$ bewijzen we met $\Intro\lforall$, en daarvoor hebben we een
 !!{derivation} van $\lnot a < \Obj 0$ nodig. Kijk je naar axioma $!Q_8$, dan zie je dat we
-$\lnot\lexists[z][(z' + a) = \Obj 0]$ moeten bewijzen. Hebben we daar eenmaal een bewijs
-van, dan bewijzen we met $!Q_8$ ook $\lnot a < \Obj 0$. (Je weet nog wel: $!A \liff !B$ is een
-korte schrijfwijze voor $(!A \lif !B) \land (!B \lif !A)$.)
+daarvoor $\lnot\lexists[z][(z' + a) = \Obj 0]$ moeten bewijzen. Want hebben we
+daar eenmaal
+een bewijs van, dan kunnen we met $!Q_8$ ook $\lnot a < \Obj 0$ bewijzen. (Je
+weet nog wel:
+$!A \liff !B$ is een korte schrijfwijze voor $(!A \lif !B) \land (!B \lif !A)$.)
 \begin{prooftree}\footnotesize
   \AxiomC{$\lnot\lexists[z][(z' + a) = \Obj 0]$}
   \AxiomC{$\lforall[x][\lforall[y][(x < y \liff \lexists[z][(z' + x) = y])]]$}
@@ -76,18 +78,19 @@ korte schrijfwijze voor $(!A \lif !B) \land (!B \lif !A)$.)
   \UnaryInfC{$\lnot a<\Obj 0$}
 \end{prooftree}
 Dit is een !!{derivation} van $\lnot a<\Obj 0$ uit $\lnot\lexists[z][(z' + a) = \Obj 0]$
-(en~$!Q_8$). We noemen haar~$\delta_1$.
+(en~$!Q_8$). Die noemen we~$\delta_1$.
 
 Hoe bewijzen we nu $\lnot\lexists[z][(z' + a) = \Obj 0]$ uit de axioma's van~$\Th{Q}$? Er
-staat een ontkenning voor, dus hebben we een !!{derivation} van deze vorm nodig:
+staat een negatie voor, dus hebben we een !!{derivation} van deze vorm nodig:
 \begin{prooftree}
   \AxiomC{$\Discharge{\lexists[z][(z' + a) = \Obj 0]}{2}$}
   \DeduceC{$\lfalse$}
   \DischargeRule{\Intro\lnot}{2}
   \UnaryInfC{$\lnot\lexists[z][(z' + a) = \Obj 0]$}
   \end{prooftree}
-We moeten dus een tegenspraak halen uit een uitspraak die zegt dat er iets bestaat. Daarvoor
-nemen we een constante~$b$ in plaats van de variabele~$z$, en gebruiken we \Elim\lexists:
+Om een tegenspraak te halen uit een uitspraak die zegt dat er iets bestaat, nemen we een
+constante~$b$ voor de variabele~$z$ van de existentiële kwantor, en gebruiken we
+\Elim\lexists:
 \begin{prooftree}
   \AxiomC{$\Discharge{\lexists[z][(z' + a) = \Obj 0]}{2}$}
   \AxiomC{$\Discharge{(b'+a) = \Obj 0}{3}$}
@@ -98,19 +101,23 @@ nemen we een constante~$b$ in plaats van de variabele~$z$, en gebruiken we \Elim
   \DischargeRule{\Intro\lnot}{2}
   \UnaryInfC{$\lnot\lexists[z][(z' + a) = \Obj 0]$}
   \end{prooftree}
-Nu moeten we nog $\delta_2$ invullen: we moeten $\lfalse$ bewijzen uit $(b'+a) = \Obj 0$ en
-de axioma's van~$\Th{Q}$. Axioma $!Q_2$ zegt dat $\Obj 0$ niet de opvolger van een getal kan
-zijn. We kunnen dus laten zien dat $(b' + a)$ gelijk is aan de opvolger van een getal. Er
-staat een som, dus hebben we de axioma's voor optellen nodig. Als $\eq[a][\Obj 0]$, dan zegt
-$!Q_4$ dat $\eq[(b' + a)][b']$. Dan is $b' + a$ dus de opvolger van een getal, namelijk
-van~$b$. En als $\eq[a][c']$ voor een $c$, dan krijgen we $\eq[(b'+a)][(b'+c')]$ met
-\Elim\eq, en $\eq[(b'+c')][(b'+c)']$ met~$!Q_5$. Ook dan is $b'+a$ de opvolger van een getal,
-nu van $b'+c$. We bekijken deze twee gevallen dus apart. We moeten ook nog nagaan of $\Th{Q}$
-bewijst dat één van de twee gevallen geldt: $\Th{Q} \Proves a = \Obj 0 \lor \lexists[y][(a =
-y')]$. Maar dat volgt direct uit $!Q_3$ met \Elim\lforall. Hier zijn de twee gevallen.
+Nu moeten we $\delta_2$ nog invullen, dus $\lfalse$ bewijzen uit $(b'+a) = \Obj 0$ en de
+axioma's van~$\Th{Q}$. Axioma $!Q_2$ zegt dat $\Obj 0$ niet de opvolger van een getal kan
+zijn, dus één manier is laten zien dat $(b' + a)$ gelijk is aan de opvolger van een getal.
+En omdat daar een som staat, komen de axioma's voor optellen eraan te pas. Als
+$\eq[a][\Obj 0]$, dan zegt $!Q_5$ dat $\eq[(b' + a)][b']$, en dan is $b' + a$
+de opvolger van
+een getal, namelijk van~$b$. En als $\eq[a][c']$ voor een of andere $c$, dan geldt
+$\eq[(b'+a)][(b'+c')]$ met \Elim\eq, en $\eq[(b'+c')][(b'+c)']$ met~$!Q_6$. Dus ook dan is
+$b'+a$ de opvolger van een getal, nu van $b'+c$. Daarom bekijken we deze twee
+gevallen apart.
+We moeten ook nog nagaan of $\Th{Q}$ bewijst dat een van de twee gevallen geldt, dus of
+$\Th{Q} \Proves a = \Obj 0 \lor \lexists[y][(a = y')]$, maar dat volgt direct
+uit $!Q_3$ met
+\Elim\lforall. Hier zijn de twee gevallen.
 
 Geval 1: bewijs $\lfalse$ uit $\eq[a][\Obj 0]$ en $\eq[(b'+a)][\Obj 0]$ (en de axioma's $!Q_2$
-en $!Q_4$):
+en $!Q_5$):
 \begin{prooftree}\footnotesize
   \AxiomC{$\lforall[x][\lnot \Obj 0 = x']$}
   \RightLabel{\Elim\lforall}
@@ -134,7 +141,7 @@ Deze !!{derivation} noemen we~$\delta_3$. (De !!{derivation} van $\Obj 0 = (b' +
 $(b' + \Obj 0) = \Obj 0$ hebben we kort opgeschreven, met een dubbele streep.)
 
 Geval 2: bewijs $\lfalse$ uit $\lexists[y][a = y']$ en $\eq[(b'+a)][\Obj 0]$ (en de axioma's
-$!Q_2$ en $!Q_5$). Eerst laten we zien hoe je $\lfalse$ afleidt uit $\eq[a][c']$ en
+$!Q_2$ en $!Q_6$). Eerst laten we zien hoe je $\lfalse$ afleidt uit $\eq[a][c']$ en
 $\eq[(b'+a)][\Obj 0]$.
 \begin{prooftree}\footnotesize
   \AxiomC{$\lforall[x][\lnot \Obj 0 = x']$}
@@ -157,8 +164,9 @@ $\eq[(b'+a)][\Obj 0]$.
           \insertBetweenHyps{\hskip -.5em}
   \BinaryInfC{$\lfalse$}
 \end{prooftree}
-Deze noemen we $\delta_4$. De !!{derivation} $\delta_5$ die we nodig hebben, krijgen we met
-$\Elim\lexists$. Daarbij heffen we de aanname $\eq[a][c']$ op:
+Deze noemen we $\delta_4$. De !!{derivation} $\delta_5$ die we nodig hebben,
+krijgen we door
+$\Elim\lexists$ te gebruiken en de aanname $\eq[a][c']$ op te heffen:
 \begin{prooftree}
   \AxiomC{$\lexists[y][a=y']$}
   \AxiomC{$\Discharge{a = c'}{6} \quad \eq[(b'+a)][\Obj 0]$}
@@ -209,22 +217,26 @@ Zetten we alles bij elkaar, dan ziet het hele bewijs er zo uit:
 
 In het bewijs van \olref[inc][inp][ros]{thm:rosser} spraken we af dat $\ORProv(y)$ staat voor
 \[\lexists[x][(\OPrf(x, y) \land \lforall[z][(z < x \lif \lnot \ORefut(z, y))])].\] Hier is
-$\OPrf(x,y)$ de formule die in $\Th{Q}$ de bewijsrelatie van~$\Th{T}$ representeert.
-($\Th{T}$ is een consistente en axiomatiseerbare uitbreiding van~$\Th{Q}$.) En $\ORefut(z,
-y)$ is de formule die de weerleggingsrelatie representeert. Dat betekent het volgende. Is $n$
-het G\"odelgetal van een bewijs van~$!A$, dan $\Th{Q} \Proves \OPrf(\num{n}, \gn{!A})$, en
-anders $\Th{Q} \Proves \lnot\OPrf(\num{n}, \gn{!A})$. Net zo: is $n$ het G\"odelgetal van een
-bewijs van $\lnot !A$, dan $\Th{Q} \Proves \ORefut(\num{n}, \gn{!A})$, en anders $\Th{Q}
-\Proves \lnot\ORefut(\num{n}, \gn{!A})$. Met het diagonalisatielemma vinden we een zin $!R$
+$\OPrf(x,y)$ de formule die in $\Th{Q}$ de bewijsrelatie van~$\Th{T}$ representeert (en
+$\Th{T}$ is een consistente, axiomatiseerbare uitbreiding van~$\Th{Q}$), en
+$\ORefut(z, y)$ de
+formule die de weerleggingsrelatie representeert. Dat betekent: is $n$ het
+G\"odelgetal van
+een bewijs van~$!A$, dan geldt $\Th{Q} \Proves \OPrf(\num{n}, \gn{!A})$, en anders geldt
+$\Th{Q} \Proves \lnot\OPrf(\num{n}, \gn{!A})$. En net zo: is $n$ het G\"odelgetal van een
+bewijs van $\lnot !A$, dan geldt $\Th{Q} \Proves \ORefut(\num{n}, \gn{!A})$,
+en anders geldt
+$\Th{Q} \Proves \lnot\ORefut(\num{n}, \gn{!A})$. Met het dekpuntslemma vinden
+we een zin $!R$
 waarvoor $\Th{Q} \Proves !R \liff \lnot \ORProv(\gn{!R})$. De stelling van Rosser zegt dat
-$\Th{T} \Proves/ !R$ en $\Th{T} \Proves/ \lnot !R$. Allebei hebben we uit het ongerijmde
-bewezen: als $\Th{T} \Proves !R$, dan is $\Th{T}$ inconsistent, dus $\Th{T} \Proves \lfalse$.
-En als $\Th{T} \Proves \lnot !R$, dan ook.
+$\Th{T} \Proves/ !R$ en $\Th{T} \Proves/ \lnot !R$. Allebei hebben we uit het ongerijmde bewezen: als
+$\Th{T} \Proves !R$, dan is $\Th{T}$ inconsistent, dus $\Th{T} \Proves \lfalse$, en als
+$\Th{T} \Proves \lnot !R$, dan ook.
 
 \begin{proof}[Bewijs van {\olref[inc][inp][ros]{thm:rosser}}]
 Eerst bewijzen we een paar dingen over~$<$. Uit \olref[inc][req][min]{lem:less-nsucc} weten
 we voor elke~$n$ dat $\Th{Q} \Proves \lforall[x][(x < \num {n+1} \lif (\eq[x][\Obj 0] \lor
-\dots \lor \eq[x][\num n]))]$. Dus geldt (als $n>0$) natuurlijk ook $\Th{Q} \Proves
+\dots \lor \eq[x][\num n]))]$. Dus geldt (als $n>1$) natuurlijk ook $\Th{Q} \Proves
 \lforall[x][(x < \num {n} \lif (\eq[x][\Obj 0] \lor \dots \lor \eq[x][\num{n-1}]))]$. Daarmee
 leiden we $\eq[a][\Obj 0] \lor \dots \lor \eq[a][\num{n-1}]$ af uit $a < \num{n}$:
 \begin{prooftree}
@@ -240,12 +252,17 @@ leiden we $\eq[a][\Obj 0] \lor \dots \lor \eq[a][\num{n-1}]$ af uit $a < \num{n}
 \end{prooftree}
 Deze !!{derivation} noemen we $\lambda_1$.
 
-Nu laten we zien dat $\Th{T} \Proves/ !R$. We nemen aan dat $\Th{T} \Proves !R$ (met een
-!!{derivation}~$\delta$), en laten zien dat $\Th{T}$ dan inconsistent zou zijn. Laat $n$ het
-G\"odelgetal van~$\delta$ zijn. $\OPrf$ representeert de bewijsrelatie in~$\Th{Q}$. Dus is er
-een !!{derivation}~$\delta_1$ van $\OPrf(\num{n}, \gn{!R})$. We hebben aangenomen dat $\Th{T}$
-consistent is. Daarom is geen enkele $k < n$ het G\"odelgetal van een weerlegging van~$!R$.
-Dus geldt voor elke $k < n$ dat $\Th{Q} \Proves \lnot \ORefut(\num{k}, \gn{!R})$. De
+Om nu te laten zien dat $\Th{T} \Proves/ !R$, nemen we aan dat $\Th{T} \Proves
+!R$ (met een
+!!{derivation}~$\delta$), en laten we zien dat $\Th{T}$ dan inconsistent zou
+zijn. Laat $n$ het
+G\"odelgetal van~$\delta$ zijn. Omdat $\OPrf$ de bewijsrelatie in~$\Th{Q}$
+representeert, is er
+een !!{derivation}~$\delta_1$ van $\OPrf(\num{n}, \gn{!R})$. En omdat we
+hebben aangenomen dat
+$\Th{T}$ consistent is, is geen enkele $k < n$ het G\"odelgetal van een
+weerlegging van~$!R$.
+Dus geldt voor elke $k < n$ dat $\Th{Q} \Proves \lnot \ORefut(\num{k}, \gn{!R})$, en de
 !!{derivation} daarvan noemen we $\rho_k$. Zo krijgen we een !!{derivation} van
 $\ORProv(\gn{!R})$:
 \begin{prooftree}\footnotesize
@@ -284,18 +301,23 @@ $\ORProv(\gn{!R})$:
   \UnaryInfC{$\lexists[x][(\OPrf(x, \gn{!R}) \land \lforall[z][(z < x \lif \lnot \ORefut(z, \gn{!R}))])]$}
 \end{prooftree}
 (Hierboven staat $\Elim\lor^*$ voor een paar stappen achter elkaar met $\Elim\lor$.) We hebben
-laten zien: als $\Th{T} \Proves !R$, dan is er een !!{derivation} van~$\ORProv(\gn{!R})$. We
-weten dat $\Th{T} \Proves !R \liff \lnot \ORProv(\gn{!R})$. Dus geldt ook $\Th{T} \Proves
-\ORProv(\gn{!R}) \lif \lnot !R$. Dan zou $\Th{T} \Proves \lnot !R$, en was $\Th{T}$
-inconsistent.
+nu laten zien dat er, als $\Th{T} \Proves !R$, een !!{derivation}
+van~$\ORProv(\gn{!R})$ zou
+zijn. Omdat $\Th{T} \Proves !R \liff \lnot \ORProv(\gn{!R})$, geldt ook $\Th{T} \Proves
+\ORProv(\gn{!R}) \lif \lnot !R$. Dan zou dus gelden dat $\Th{T} \Proves \lnot !R$, en zou
+$\Th{T}$ inconsistent zijn.
 
-Nu laten we zien dat $\Th{T} \Proves/ \lnot !R$. Stel weer dat het wel zo is. Dan is er een
-!!{derivation} $\rho$ van $\lnot !R$ met G\"odelgetal $m$. Dat is een weerlegging van~$!R$. Dus
-is er een !!{derivation}~$\rho_1$ waaruit blijkt dat $\Th{Q} \Proves \ORefut(\num{m},
-\gn{!R})$. We hebben aangenomen dat $\Th{T}$ consistent is, dus $\Th{T} \Proves/ !R$. Geen
-enkele $k$ is dus het G\"odelgetal van een !!{derivation} van~$!R$. Daarom is er voor alle $k$
-een !!{derivation}~$\pi_k$ waaruit blijkt dat $\Th{Q} \Proves \lnot \OPrf(\num{k}, \gn{!R})$.
-Dan hebben we:
+Nu laten we zien dat $\Th{T} \Proves/ \lnot !R$. Stel weer dat $\Th{T}$ dat
+wel bewijst. Dan is
+er een !!{derivation} $\rho$ van $\lnot !R$ met G\"odelgetal $m$, een
+weerlegging van~$!R$ dus,
+en daarom geldt $\Th{Q} \Proves \ORefut(\num{m}, \gn{!R})$, met een
+!!{derivation}~$\rho_1$. We
+hebben aangenomen dat $\Th{T}$ consistent is, dus $\Th{T} \Proves/ !R$. Geen
+enkele $k$ is dus
+het G\"odelgetal van een !!{derivation} van~$!R$, en daarom geldt voor alle
+$k$ dat $\Th{Q}
+\Proves \lnot \OPrf(\num{k}, \gn{!R})$, met een !!{derivation}~$\pi_k$. Dan hebben we:
   
 \begin{prooftree}\footnotesize
   \AxiomC{}
@@ -384,10 +406,12 @@ en $\lambda_2$ is
   \DischargeRule{$\Elim\lor^2$}{3}
   \QuaternaryInfC{$a = \num{0} \lor \dots \lor a = \num{m} \lor \num{m} < a$}
 \end{prooftree}
-(Dat er een !!{derivation} $\lambda_3$ is, weten we uit \olref[inc][req][min]{lem:trichotomy}.
-We schrijven $\Intro\lor^*$ als we $\Intro\lor$ een paar keer achter elkaar gebruiken. En
-$\Elim\lor^2$ betekent dat we $\Elim\lor$ twee keer gebruiken, om $a = \num{0} \lor \dots \lor
-a = \num{m} \lor \num{m} < a$ af te leiden uit $(a < \num{m} \lor a = \num{m}) \lor \num{m} <
+(Dat er een !!{derivation} $\lambda_3$ is, weten we uit
+\olref[inc][req][min]{lem:trichotomy}.
+We schrijven $\Intro\lor^*$ als we $\Intro\lor$ een paar keer achter elkaar gebruiken, en
+$\Elim\lor^2$ als we $\Elim\lor$ twee keer gebruiken om $a = \num{0} \lor \dots \lor
+a = \num{m} \lor \num{m} < a$ af te leiden uit $(a < \num{m} \lor a = \num{m})
+\lor \num{m} <
 a$.)
 \end{proof}
 

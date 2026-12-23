@@ -1,12 +1,12 @@
-% Part: turing-machines 
-% Chapter: undecidability 
+% Part: turing-machines
+% Chapter: undecidability
 % Section: verification
 
 \documentclass[../../../include/open-logic-section]{subfiles}
 
 \begin{document}
 
-\olfileid[nl-gewoon]{tur}{und}{ver} 
+\olfileid[nl-gewoon]{tur}{und}{ver}
 \olsection{Klopt onze weergave wel?}
 
 \begin{explain}
@@ -45,13 +45,13 @@ $\Sat{M}{!E(M, w)}$ geldt precies als er een $n \in \Domain{M} = \Nat$ is zodat 
 invoer~$w$, na~$n$ stappen in een stopconfiguratie is.
 \end{explain}
 
-\begin{defn} 
+\begin{defn}
 Laat $!C(M, w, n)$ de !!{sentence}
-\[ 
+\[
 \Obj Q_q(\num{m}, \num{n}) \land \Obj S_{\sigma_0}(\num{0}, \num{n})
 \land \dots \land \Obj S_{\sigma_k}(\num{k}, \num{n}) \land
 \lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}))]
-\] 
+\]
 zijn, waarbij $q$ de toestand van $M$ op tijdstip~$n$ is, $M$ op tijdstip~$n$ vakje~$m$ leest, in
 vakje~$i$ op tijdstip~$n$ symbool~$\sigma_i$ staat voor $0 \le i \le k$, en $k$ het meest rechtse
 niet-lege vakje van de band op tijdstip~$0$ is, of het meest rechtse vakje waar de kop na $n$ stappen
@@ -66,7 +66,7 @@ $!C(M, w, n) \Entails !E(M, w)$.
 \begin{proof}
 Stel dat $M$ bij invoer~$w$ na $n$ stappen stopt. Dan zijn er een toestand~$q$, een vakje~$m$ en een
 symbool~$\sigma$ zodat:
-\begin{enumerate} 
+\begin{enumerate}
 \item Na $n$ stappen is $M$ in toestand~$q$, en leest ze vakje~$m$, waarin~$\sigma$ staat.
 \item De transitiefunctie $\delta(q, \sigma)$ is niet gedefinieerd.
 \end{enumerate}
@@ -79,7 +79,7 @@ en $\Obj S_{\sigma}(\num{m}, \num{n})$ bij. Uit die twee samen volgt $!E(M, w)$:
 want $\Obj Q_{q'}(\num{m}, \num{n}) \land S_{\sigma'}(\num{m},
 \num{n}) \Entails \bigvee_{\tuple{q, \sigma} \in X} (\Obj Q_q(\num{m},
 \num{n}) \land \Obj S_{\sigma}(\num{m}, \num{n}))$, omdat
-$\tuple{q',\sigma'} \in X$. 
+$\tuple{q',\sigma'} \in X$.
 \end{proof}
 
 \begin{explain}
@@ -104,7 +104,7 @@ Stel dat $n > 0$, en dat $M$, begonnen met $w$, na $n$ stappen in toestand~$q$ i
 Omdat $M$ na~$n$ stappen niet stopt, moet er in het programma van~$M$ een instructie staan van een van
 deze drie vormen:
 
-\begin{enumerate} 
+\begin{enumerate}
 \item \ollabel{right} $\delta(q, \sigma) = \tuple{q', \sigma', \TMright}$
 
 \item \ollabel{left} $\delta(q, \sigma) = \tuple{q', \sigma', \TMleft}$
@@ -114,14 +114,14 @@ deze drie vormen:
 
 We lopen de drie gevallen een voor een na.
 
-\begin{enumerate} 
+\begin{enumerate}
 \item Stel dat er een instructie van de vorm~\olref{right} is. Volgens
   \olref[rep]{defn:tm-descr}\olref[rep]{rep-right} betekent dat dat
-\begin{align*} 
+\begin{align*}
 & \lforall[x][\lforall[y][((\Obj Q_{q}(x,
   y) \land \Obj S_\sigma(x, y)) \lif {}]]\\
 & \qquad (\Obj Q_{q'}(x',
-  y') \land \Obj S_{\sigma'}(x, y') \land !A(x, y)))  
+  y') \land \Obj S_{\sigma'}(x, y') \land !A(x, y)))
 \intertext{een conjunct van $!T(M,w)$ is. Vullen we $\num{m}$ in voor~$x$ en $\num{n}$ voor~$y$, dan
   volgt daar de volgende !!{sentence} uit:}
 & (\Obj Q_{q}(\num{m}, \num{n}) \land \Obj S_{\sigma}(\num{m},
@@ -172,7 +172,7 @@ $\lforall[x][(\num{k}' < x \lif \Obj
 
 \item Stel dat er een instructie van de vorm~\olref{left} is. Volgens
   \olref[rep]{defn:tm-descr}\olref[rep]{rep-left} is dan
-\begin{align*} 
+\begin{align*}
 & \lforall[x][\lforall[y][((\Obj Q_{q}(x', y) \land \Obj
     S_{\sigma}(x', y)) \lif {}]]\\
 & \qquad (\Obj Q_{q'}(x, y') \land \Obj
@@ -191,7 +191,7 @@ $\lforall[x][(\num{k}' < x \lif \Obj
   volgt:}
 & ((\Obj Q_{q_i}(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\
 & \qquad   (\Obj Q_{q_j}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
-!A(\num{0}, \num{n}))) 
+!A(\num{0}, \num{n})))
 \intertext{Uit allebei die zinnen volgt}
 &  \Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{m},
   \num{n}') \land {}\\
@@ -237,15 +237,14 @@ Als $M$ bij invoer~$w$ stopt, dan is $!T(M, w) \lif
 \begin{proof}
 Uit \olref{lem:config} weten we dat op elk tijdstip~$n$ de beschrijving~$!C(M, w, n)$ van de
 configuratie van $M$ op tijdstip~$n$ uit~$!T(M, w)$ volgt. Stel dat $M$ na $k$ stappen stopt. Op dat
-moment leest ze een vakje~$m$, met~$m \in \Nat$. Dan beschrijft $!C(M, w, k)$ een stopconfiguratie
-van~$M$: hij heeft zowel $\Obj Q_q(\num{m}, \num{k})$ als $\Obj S_\sigma(\num{m}, \num{k})$ als
+moment leest ze een vakje~$m$, met~$m \in \Nat$. Dan beschrijft $!C(M, w, k)$ een stopconfiguratie van~$M$: die zin heeft zowel $\Obj Q_q(\num{m}, \num{k})$ als $\Obj S_\sigma(\num{m}, \num{k})$ als
 conjunct, en $\delta(q,\sigma)$ is niet gedefinieerd. Volgens \olref{lem:halt-config-implies-halt}
 geldt dus $!C(M, w, k) \Entails !E(M, w)$. Maar $!T(M, w) \Entails !C(M, w, k)$, dus hebben we
 $!T(M, w) \Entails !E(M, w)$, en daarom is $!T(M, w) \lif !E(M, w)$ geldig.
 \end{proof}
 
 
-\begin{explain} 
+\begin{explain}
 Om het helemaal rond te maken, moeten we ook de andere richting laten zien: als
 $!T(M, w) \lif !E(M, w)$ geldig is, dan stopt $M$ ook echt als ze met invoer~$w$ begint.
 \end{explain}

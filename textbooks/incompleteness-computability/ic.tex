@@ -49,7 +49,8 @@
 
 \OLEndChapterHook
 
-\chapter{Modellen van de rekenkunde}\label{mod:chap}
+\chapter{Modellen van de rekenkunde: structuren waarin de rekenregels
+kloppen}\label{mod:chap}
 
 \olimport*[model-theory/models-of-arithmetic]{introduction}
 
@@ -71,7 +72,8 @@
 
 \OLEndChapterHook
 
-\chapter{Tweede-ordelogica}\label{sol:chap}
+\chapter{Logica waarin we ook over eigenschappen en verzamelingen spreken
+(tweede-ordelogica)}\label{sol:chap}
 
 \olimport*[second-order-logic/syntax-and-semantics]{introduction}
 
@@ -118,7 +120,7 @@
 
 \olimport*[lambda-calculus/introduction]{currying}
 
-\olsection{Lambda-definieerbaarheid}
+\olsection{Functies uitrekenen met lambda-termen}
 
 \let\oldolsection\olsection
 \def\olsection#1{}
@@ -171,7 +173,7 @@ Een verzameling !!{sentence}s~$\Gamma$ is \emph{gesloten} precies als altijd gel
 $\Gamma \Entails !A$, dan $!A \in \Gamma$. De \emph{afsluiting} van een verzameling
 !!{sentence}s~$\Gamma$ is $\Setabs{!A}{\Gamma \Entails !A}$.
 
-We zeggen dat~$\Gamma$ wordt \emph{geaxiomatiseerd door} een verzameling zinnen~$\Delta$
+We zeggen dat~$\Gamma$ \emph{wordt geaxiomatiseerd door} een verzameling zinnen~$\Delta$
 als $\Gamma$ de afsluiting van~$\Delta$ is.
 \end{defn}
 
@@ -185,15 +187,17 @@ door de verzameling
 & \lforall[x][\lforall[y][\lforall[z][((x < y
       \land y < z) \lif x < z)]]]
 \end{align*}
-Daarmee leggen we precies de !!{structure}s vast die we bedoelen. In elk model van deze
-axioma's is~$<$ een strikte lineaire ordening. En omgekeerd: is $R$ een strikte lineaire
-ordening op een verzameling $X$, dan is de structuur $\Struct M$ met $\Domain M = X$ en
-$\Assign{<}{M} = R$ een model van deze theorie.
+Die beschrijft precies de !!{structure}s die we bedoelen. Elke strikte
+lineaire ordening is
+een model van dit axiomasysteem, en omgekeerd: is $R$ een lineaire ordening op een
+verzameling $X$, dan is de structuur $\Struct M$ met $\Domain M = X$ en
+$\Assign{<}{M} = R$
+een model van deze theorie.
 \end{ex}
 
 \begin{ex}
-De theorie van groepen heeft een taal met $\Obj 1$ (een !!{constant}) en $\cdot$ (een
-!!{function} met twee plaatsen). Ze wordt geaxiomatiseerd door
+De theorie van groepen in de taal met $\Obj 1$ (een !!{constant}) en $\cdot$ (een
+tweeplaatsig !!{function}) wordt geaxiomatiseerd door
 \begin{align*}
 & \lforall[x][(x \cdot \Obj 1) = x]\\
 & \lforall[x][\lforall[y][\lforall[z][\eq[(x \cdot (y \cdot z))][((x
@@ -203,7 +207,7 @@ De theorie van groepen heeft een taal met $\Obj 1$ (een !!{constant}) en $\cdot$
 \end{ex}
 
 \begin{ex}
-De Peano-rekenkunde wordt geaxiomatiseerd door de volgende zinnen in de taal van de
+De theorie van de Peano-rekenkunde wordt geaxiomatiseerd door de volgende zinnen in de taal van de
 rekenkunde~$\Lang L_A$.
 \begin{align*}
 & \lnot\lexists[x][x' = \Obj 0]\\
@@ -213,12 +217,12 @@ rekenkunde~$\Lang L_A$.
 & \lforall[x][\lforall[y][\eq[(x + y')][(x + y)']]]\\
 & \lforall[x][\eq[(x \times \Obj 0)][\Obj 0]]\\
 & \lforall[x][\lforall[y][\eq[(x \times y')][((x \times y) + x)]]]\\
-\intertext{en alle zinnen van de vorm}
+\intertext{en dan nog alle zinnen van de vorm}
 & (!A(\Obj 0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif \lforall[x][!A(x)]
 \end{align*}
-Van die laatste vorm zijn er oneindig veel zinnen, dus dit zijn oneindig veel axioma's. Die
-laatste vorm heet het \emph{inductieschema}. (Eigenlijk is het inductieschema een beetje
-ingewikkelder dan we hier laten zien.)
+Zinnen van die laatste vorm zijn er oneindig veel, dus is dit axiomasysteem oneindig. Die
+laatste vorm heet het \emph{inductieschema}. (Het inductieschema is eigenlijk iets
+ingewikkelder dan we hier laten merken.)
 
 Het derde axioma is een \emph{expliciete definitie} van~$<$.
 \end{ex}
