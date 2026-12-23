@@ -18,6 +18,10 @@ Zeven boeken, elk een keuze uit de tekst, met een eigen voorwoord:
 - _[Wat als?](textbooks/what-if)_, de vertaling van _What If?_ van Audrey Yap en Richard Zach: [voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/wi-screen-nl-gewoon.pdf), [om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/wi-print-nl-gewoon.pdf), [omslag voor de gedrukte versie (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/wi-print-cover-nl-gewoon.pdf).
 - _[Sequenten, bewijzen, typen](textbooks/sequents-proofs-types)_, de vertaling van _Sequents, Proofs, Types_ van Richard Zach: [voor het scherm (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/spt-screen-nl-gewoon.pdf), [om af te drukken (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/spt-print-nl-gewoon.pdf), [omslag voor de gedrukte versie (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/spt-print-cover-nl-gewoon.pdf).
 
+## Voordat je begint
+
+Bij elk hoofdstuk is er een stukje om vooraf te lezen: welke vraag zit erachter, waarom wil iemand het antwoord weten, en waar wordt het taai? Je kunt ze [hier lezen](vooraf/README.md) of [downloaden als boekje (PDF)](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/voordat-je-begint-nl-gewoon.pdf). Ze staan naast het boek en zijn niet van de schrijvers ervan.
+
 ## Wat staat erin
 
 De logica zelf: propositielogica, de logica van de eerste en van de tweede orde, modeltheorie en bewijstheorie. Andere logica's: modale logica en wat je ermee kunt zeggen over tijd en kennis, intuïtionistische logica, meerwaardige logica en counterfactuals, de als-danzinnen over wat had kunnen gebeuren. Verzamelingen, relaties en functies, en de verzamelingenleer die uit axioma's wordt opgebouwd. Berekenen: recursieve functies, turingmachines, de lambda-calculus en de onvolledigheidsstellingen van Gödel. En verder: bewijzen schrijven, inductie, een stuk geschiedenis met korte levensverhalen, en de alfabetten die je tegenkomt.
@@ -79,6 +83,7 @@ De vertaling is gemaakt door kunstmatige intelligentie (collectie KokunoYumeto) 
 - Claude Opus 5.6 (Anthropic, effort extra high), december 2026: modale logica en haar toepassingen, intuïtionistische en meerwaardige logica, verzamelingenleer en bewijstheorie, en de teksten die alleen in *Verzamelingenleer*, *Vierkantjes en ruitjes*, *Wat als?* en *Sequenten, bewijzen, typen* staan.
 - Claude Opus 5.6 (Anthropic, effort max), december 2026: counterfactuals, de laatste twee hoofdstukken over de lambda-calculus, bewijzen en inductie, de geschiedenis en de alfabetten, en de teksten die alleen in *Verzamelingen, logica, berekening*, *Onvolledigheid en berekenbaarheid* en *Logica voor gevorderden* staan.
 - Nagelezen: Claude Opus 5.6 (Anthropic, effort high); de nieuwe hoofdstukken zonder het Engels ernaast, om te horen of het gewoon Nederlands is. Daarna zijn de inleidingen, de geschiedenis en de voorwoorden nog eens met het Engels vergeleken, zodat je hoort hoe de schrijvers zelf praten: Claude Opus 5.6 (Anthropic, effort extra high).
+- De stukjes bij [Voordat je begint](vooraf/README.md), december 2026: Claude Opus 5.6 (Anthropic, effort extra high en max). Ze zijn vrij van rechten (CC0 1.0).
 - De woordenlijst: GPT-5.6 Sol (OpenAI, in Codex, reasoning effort ultra) en Claude Opus 5.6 (Anthropic, effort high). De Nederlandse uitgaven in de literatuurlijst zijn opgezocht door Claude Opus 5.6 (Anthropic, effort high).
 - In overeenstemming gebracht met de huidige Engelse tekst (revisie `8d13b509`), indeling, zetwerk en controle: Claude Opus 5.6 (Anthropic, effort max).
 - Coördinatie: Floris Alderliefste.

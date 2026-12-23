@@ -9,6 +9,7 @@ Het Open Logic Text bestaat in [verschillende talen](https://builds.openlogicpro
 - [Open Logic Text, volledige tekst](open-logic-complete-nl-gewoon.pdf): alles, in een leesbare volgorde en met de opmerkingen van de auteurs.
 - [Open Logic Text, testversie](open-logic-debug-nl-gewoon.pdf): dezelfde tekst, met de namen van de bestanden en van de eigen opdrachten van het Open Logic Text erbij.
 - [Open Logic Text in wetenschappelijk Nederlands](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/open-logic-complete-nl.pdf): dezelfde tekst, in de taal van Nederlandse logicadictaten ([bronnen](https://github.com/KokunoYumeto/OpenLogic-nl/tree/nl)).
+- [Voordat je begint](https://github.com/KokunoYumeto/OpenLogic-nl/releases/latest/download/voordat-je-begint-nl-gewoon.pdf): bij elk hoofdstuk een stukje om vooraf te lezen. Het staat naast het boek en is niet van de schrijvers ervan.
 
 ## Studieboeken
 
