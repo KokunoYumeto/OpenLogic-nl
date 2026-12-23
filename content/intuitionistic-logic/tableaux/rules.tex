@@ -1,0 +1,145 @@
+% Part: intuitionistic-logic
+% Chapter: tableaux
+% Section: rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{int}{tab}{rul}
+
+\olsection{Regels voor de intuïtionistische logica}
+
+De regels voor de connectieven $\land$ en $\lor$ zijn dezelfde als voor
+gewone propositionele !!{tableau}s met tekens, alleen met prefixen erbij.
+Steeds levert de regel, toegepast op een !!{formula} met teken
+$\sFmla{S}{!A}[\sigma]$, nieuwe !!{formula}s op die ook het
+prefix~$\sigma$ hebben. Dat is intuïtief duidelijk: als bijvoorbeeld $!A
+\land !B$ waar is in (een wereld die wordt benoemd door)~$\sigma$, dan
+zijn $!A$ en $!B$ waar in~$\sigma$ (en niet in een andere wereld). De
+regels voor $\land$ en $\lor$ staan bij elkaar in \olref{tab:prop-rules}.
+
+\begin{table}
+  \[\def\arraystretch{3}\begin{array}{|c|c|}
+    \hline
+    \AxiomC{\sFmla{\True}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\land}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\True}{!B}[\sigma]}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\land}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\False}{!B}[\sigma]$}
+    \DisplayProof
+    \\[2ex]
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lor}}
+    \UnaryInfC{$\sFmla{\True}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\True}{!B}[\sigma]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lor}}
+    \UnaryInfC{\sFmla{\False}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma]}
+    \DisplayProof
+    \\[2ex]
+    \hline
+  \end{array}\]
+  \caption{!!^{tableau}regels met prefixen voor $\land$ en $\lor$}
+  \ollabel{tab:prop-rules}
+\end{table}
+
+De sluitingsvoorwaarde lijkt op die voor gewone !!{tableau}s, maar we
+eisen dat niet alleen de !!{formula}s, maar ook de prefixen
+overeenstemmen. We kunnen zelfs iets ruimer zijn: omdat !!{formula}s in
+intuïtionistische modellen waar blijven als ze eenmaal waar zijn, is het
+onmogelijk dat $!A$ waar is in~$\sigma$ maar onwaar in een toegankelijk
+prefix~$\sigma.{*}$. Een tak is dus gesloten als hij zowel
+\[
+\sFmla{\True}{!A}[\sigma] \quad\text{als}\quad \sFmla{\False}{!A}[\sigma.{*}]
+\]
+bevat voor een zeker prefix $\sigma$ en een zekere !!{formula}~$!A$. Merk
+op dat als de tekens zijn omgekeerd, dus als de tak
+\[
+\sFmla{\False}{!A}[\sigma] \quad\text{en}\quad \sFmla{\True}{!A}[\sigma.{*}]
+\]
+bevat, hij alleen gesloten is als $*$ de lege rij is.
+
+Bovendien is een tak gesloten als hij~$\sFmla{\True}{\bot}[\sigma]$ bevat.
+
+Ook de regels voor het opstellen van aannamen zijn dezelfde als voor
+gewone !!{tableau}s, behalve dat we voor aannamen altijd het prefix~$1$
+gebruiken. (Het maakt niet uit welk prefix we gebruiken, zolang het maar
+voor alle aannamen hetzelfde is.) Zo zeggen we bijvoorbeeld dat
+\[
+!B_1, \dots, !B_n \Proves !A
+\]
+dan en slechts dan als er een gesloten tableau is voor de aannamen
+\[
+\sFmla{\True}{!B_1}[1], \dots, \sFmla{\True}{!B_n}[1],
+\sFmla{\False}{!A}[1].
+\]
+
+Voor de implicatie~$\lif$ wijken de regels af van het klassieke en het
+modale geval. De regel $\TRule{\lif}{\True}$ breidt een tak die
+$\sFmla{\True}{!A \lif !B}[\sigma]$ bevat uit met
+$\sFmla{\True}{!A}[\sigma.{*}]$ en $\sFmla{\False}{!B}[\sigma.{*}]$ op
+twee verschillende takken. De regel kan alleen worden toegepast voor een
+prefix~$\sigma.{*}$ dat \emph{al} voorkomt op de tak waarop hij wordt
+toegepast. Zo'n prefix noemen we ``gebruikt'' (op de tak). (Omdat
+$\sigma.{*}$ ook $\sigma$ zelf omvat, kan de regel altijd worden toegepast
+door de formules met teken en prefix $\sFmla{\True}{!A}[\sigma]$ en
+$\sFmla{\False}{!B}[\sigma]$ op afzonderlijke takken toe te voegen.)
+
+De regel $\TRule{\lif}{\False}$ breidt een tak die
+$\sFmla{\False}{!A \lif !B}[\sigma]$ bevat uit met zowel
+$\sFmla{\True}{!A}[\sigma.n]$ als $\sFmla{\False}{!B}[\sigma.n]$ op
+dezelfde tak, waarbij $\sigma.n$ een prefix is dat nieuw is op de tak.
+
+De regels voor $\lnot$ worden analoog gedefinieerd (met de definitie van
+$\lnot !A$ als $!A \lif \lfalse$).
+
+De regels staan in \olref{tab:rules-lif-lnot}.
+
+\begin{table}
+  \[\def\arraystretch{3}\begin{array}{|c|c|}
+    \hline
+    \AxiomC{\sFmla{\True}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\True}{\lnot}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma.{*}]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\False}{\lnot}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+    \DisplayProof
+    \\[1ex]
+    \text{$\sigma.{*}$ is gebruikt} & \text{$\sigma.n$ is nieuw}\\
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lif}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma.{*}] \quad \mid \quad
+      \sFmla{\True}{!B}[\sigma.{*}]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lif}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma.n]}
+    \DisplayProof
+    \\[1ex]
+    \text{$\sigma.{*}$ is gebruikt} & \text{$\sigma.n$ is nieuw}\\
+    \hline
+  \end{array}\]
+  \caption{!!^{tableau}regels met prefixen voor $\lnot$ en $\lif$}
+  \ollabel{tab:rules-lif-lnot}
+\end{table}
+
+\end{document}

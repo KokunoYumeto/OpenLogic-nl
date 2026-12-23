@@ -1,0 +1,55 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{nml}{prf}{snd}
+
+\olsection{Correctheid}
+
+Een !!{derivation}{}ssysteem heet correct als alles wat ermee kan worden
+afgeleid, geldig is. Bij modale systemen, dus bij !!{derivation}s waarin we
+naast \Ax{K} ook instanties van zekere !!{formula}s $!A_1$, \dots,~$!A_n$
+mogen gebruiken, willen we dat elke !!{derivable}s formule waar is in elk model
+waarin $!A_1$, \dots, $!A_n$ waar zijn.
+
+\begin{thm}[Correctheidsstelling]\ollabel{thm:soundness}
+  Als elke instantie van $!A_1$, \dots, $!A_n$ geldig is in respectievelijk de
+  klassen van modellen $\mClass{C}_1$, \dots, $\mClass{C}_n$, dan volgt uit
+  $\Log{K}!A_1\dots !A_n \Proves !B$ dat $!B$ geldig is in de klasse van
+  modellen $\mClass{C}_1 \cap \dots \cap \mClass{C}_n$.
+\end{thm}
+
+\begin{proof}
+  Met inductie naar de lengte van bewijzen. Kortheidshalve stellen we
+  $\mClass{C} = \mClass{C}_1 \cap \dots \cap \mClass{C}_n$.
+  \begin{enumerate}
+  \item Inductiebasis: als $!B$ een bewijs van lengte~$1$ heeft, is $!B$ ofwel
+    een tautologische instantie, ofwel een instantie
+    van~\Ax{K}\iftag{prvDiamond}{ of van~\Dual{},}{,} ofwel een instantie van
+    een van $!A_1$, \dots,~$!A_n$. In het eerste geval is $!B$ geldig in
+    $\mClass{C}$, omdat tautologische instanties volgens
+    \olref[syn][tau]{prop:valid-taut} geldig zijn in \emph{elke} klasse van
+    modellen. In het tweede geval geldt hetzelfde volgens
+    \olref[syn][sch]{prop:Kvalid}\iftag{prvDiamond}{ en
+      \olref[syn][sch]{prop:Dual-valid}}{}. In het derde geval ten slotte is
+    $!B$ geldig in $\mClass{C}_i$. Omdat $\mClass{C} \subseteq \mClass{C}_i$,
+    is $!B$ volgens \olref[syn][val]{prop:subset-class} ook geldig in
+    $\mClass{C}$.
+  \item Inductiestap: stel dat $!B$ een bewijs van lengte $k>1$ heeft. Als $!B$
+    een tautologische instantie is of een instantie van een van $!A_1$, \dots,
+    $!A_n$, gaan we te werk als in de vorige stap. Stel dus dat $!B$ met \MP{}
+    is verkregen uit eerdere !!{formula}s $!C \lif !B$ en $!C$. Dan hebben
+    $!C \lif !B$ en $!C$ bewijzen van lengte $<k$, en volgens de
+    inductiehypothese zijn ze geldig in~$\mClass{C}$. Volgens
+    \olref[syn][sch]{prop:soundMP} is $!B$ dan ook geldig in $\mClass{C}$. Stel
+    ten slotte dat $!B$ met \Nec{} is verkregen uit $!C$ (zodat $!B =
+    \Box!C$). Volgens de inductiehypothese is $!C$ geldig in $\mClass{C}$, en
+    volgens \olref[syn][val]{prop:Nec-rule} is~$!B$ dat dan ook.
+  \end{enumerate}
+\end{proof}
+
+\end{document}

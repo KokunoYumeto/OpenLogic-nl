@@ -1,0 +1,67 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sth}{story}{blv}
+
+\olsection{Bijlage: Freges Basiswet V}
+
+In \olref[rus]{sec} legden we uit dat Russell zijn paradox formuleerde
+als een probleem voor het systeem dat Frege in zijn \emph{Grundgesetze}
+uiteenzette. In Freges systeem werd Naïeve Comprehensie niet
+rechtstreeks geformuleerd. In deze bijlage leggen we daarom heel kort uit
+wat Freges systeem \emph{wel} bevatte, en hoe dat zich verhoudt tot
+Naïeve Comprehensie en tot de paradox van Russell.
+
+Freges systeem is van de \emph{tweede orde} en was bedoeld om het begrip
+\emph{omvang van een begrip} te formuleren.\footnote{Strikt genomen
+probeert Frege een algemener begrip te formaliseren: het
+``waardeverloop'' van een functie. De omvang van een begrip is een
+bijzonder geval van dat algemenere begrip. Zie \citet[pp.\ 8--9]{Heck2012}
+voor de details.} Met een notatie die op Frege is geïnspireerd, schrijven
+we $\fregeext{x}{F(x)}$ voor \emph{de omvang van het begrip~$F$}. Dit
+hulpmiddel neemt een \emph{predicaat}, ``$F$'', en maakt daarvan een
+\emph{term} (van de eerste orde), ``$\fregeext{x}{F(x)}$''. Hiermee gaf
+Frege de volgende \emph{definitie} van het elementschap:
+\[
+	a \in b =_\text{df} \exists G(b = \fregeext{x}{G(x)} \land Ga)
+\]
+Ruwweg: $a \in b$ dan en slechts dan als $a$ onder een begrip valt
+waarvan de omvang $b$ is. (Merk op dat de kwantor ``$\exists G$'' van de
+tweede orde is.) Frege hield ook vast aan het volgende principe, bekend
+als \emph{Basiswet V}:
+$$\fregeext{x}{F(x)} = \fregeext{x}{G(x)} \liff \forall x (Fx \liff Gx)$$
+Ruwweg: begrippen hebben dezelfde omvang dan en slechts dan als ze
+coëxtensief zijn. (Ook hier staan ``$F$'' en ``$G$'' allebei op de plaats
+van een predicaat.) Een eenvoudig principe verbindt nu het elementschap
+met het hebben van een eigenschap:
+
+\begin{lem}[in de \emph{Grundgesetze}]\ollabel{lem:Fregeextensions}
+$\forall F \forall a(a \in \fregeext{x}{F(x)} \liff Fa)$
+\end{lem}
+
+\begin{proof} 
+Neem een vaste $F$ en $a$. Nu geldt $a \in \fregeext{x}{F(x)}$ dan en
+slechts dan als $\exists G(\fregeext{x}{F(x)}
+= \fregeext{x}{G(x)} \land Ga)$ (volgens de definitie van het
+elementschap), dan en slechts dan als $\exists G(\forall x(Fx \liff Gx)
+\land Ga)$ (volgens Basiswet V), dan en slechts dan als $Fa$ (volgens
+elementaire tweede-ordelogica).
+\end{proof}
+
+En daaruit volgt Naïeve Comprehensie bijna onmiddellijk:
+
+\begin{lem}[in de \emph{Grundgesetze}]
+$\forall F \exists s \forall a (a \in s \liff Fa)$
+\end{lem}
+
+\begin{proof}
+Neem een vaste $F$. Nu levert \olref{lem:Fregeextensions} dat
+$\forall a (a \in \fregeext{x}{F(x)} \liff Fa)$, dus
+$\exists s\forall a(a \in s \liff Fa)$ met existentiële generalisatie.
+Het resultaat volgt, omdat $F$ willekeurig was.
+\end{proof}
+
+De paradox van Russell krijgen we door voor $F$ het begrip te nemen dat wordt gegeven door $\forall x(Fx \liff x \notin x)$. 
+
+\end{document}

@@ -1,0 +1,196 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: rules-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{pt}{seq}{rp}
+
+\olsection{Regels en \usetoken{p}{proof}}
+
+We geven eerst enkele definities en leggen de terminologie vast.
+
+Neem bijvoorbeeld de twee regels van \Log{G3c} waarmee we sequenten met
+$!A \land !B$ kunnen !!{prove} uit sequenten met $!A$ en~$!B$:
+\[
+\Axiom$ !A, !B, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\qquad
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$ \Gamma \fCenter \Delta, !B$
+\RightLabel{\RightR{\land}}
+\BinaryInf$ \Gamma \fCenter \Delta, !A \land !B $
+\DisplayProof
+\]
+De sequenten boven de streep heten de \emph{premissen}, de sequent eronder
+heet de \emph{conclusie}. De !!{formula}s in $\Gamma$ en $\Delta$ heten in
+elke regel de \emph{context} of de \emph{bijformules}. De !!{formula} in
+de conclusie die niet tot de context behoort, heet de
+\emph{hoofdformule}, en de !!{formula}s in de premissen die niet tot de
+context behoren, heten de \emph{actieve} !!{formula}s (of
+\emph{hulpformules}).
+
+De kwantorregels zijn iets ingewikkelder. In \Log{G1c} luiden de regels
+voor $\lforall$ bijvoorbeeld:
+\[\Axiom$ !A(t), \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$ \lforall[x][!A(x)],\Gamma \fCenter \Delta$
+\DisplayProof
+\qquad
+\Axiom$ \Gamma \fCenter \Delta, !A(a) $
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$ \Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+\DisplayProof
+\]
+In de regel \LeftR{\lforall} is de actieve !!{formula}~$!A(t)$, waarbij
+$t$~een gesloten term is, dat wil zeggen een term zonder variabelen. Zo'n
+afleidingsstap is correct, dus in overeenstemming met de schematische
+regel \LeftR{\lforall}, als er een !!{formula}~$!A$, een variabele~$x$ en
+een gesloten term~$t$ zijn zodanig dat de hoofdformule in de conclusie
+$\lforall[x][!A]$ is en de actieve !!{formula} in de
+premisse~$\Subst{!A}{t}{x}$. De regel \RightR{\lforall} werkt net zo, maar daar is niet elke
+term~$t$ toegestaan: de actieve !!{formula} in de premisse moet~$\Subst{!A}{a}{x}$ zijn,
+waarbij $a$ !!a{constant} is. Dit constantsymbool
+heet de \emph{eigenvariabele} van de afleidingsstap \RightR{\lforall}. De
+afleidingsstap is alleen correct als $a$ niet in de onderste sequent
+voorkomt, dus als $a$ niet voorkomt in $\Gamma$, $\Delta$ of~$!A$. Dit
+heet de \emph{eigenvariabelevoorwaarde}.
+
+Sequentensystemen als \Log{G1c} en \Log{G3c} bestaan uit een verzameling
+van zulke schematisch gegeven regels, samen met enkele (eveneens
+schematisch gegeven) sequenten die als axioma gelden. !!^{proof}s in zo'n
+systeem zijn eindige bomen van sequenten die met de afleidingsregels
+inductief worden voortgebracht uit axioma's. Elk blad is een axioma, en
+elke andere sequent volgt uit de sequenten er direct boven volgens een van
+de afleidingsregels van het systeem.
+
+\begin{defn}\ollabel{defn:proof}
+\emph{!!^{proof}s} in een sequentensysteem zijn eindige bomen van
+sequenten, inductief gedefinieerd als volgt:
+\begin{enumerate}
+  \item\ollabel{defn:prf:axiom} Elk axioma is !!a{proof}.
+  \item\ollabel{defn:prf:one-prem} Als $\pi_1$ !!a{proof} is dat eindigt
+  in een sequent~$S_1$, en $S$ een sequent is die uit~$S_1$ volgt volgens
+  een regel~$R$ met één premisse, dan is
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \DeduceC{$S_1$}
+  \RightLabel{$R$}
+  \UnaryInfC{$S$}
+  \DisplayProof
+  \]
+  !!a{proof}.
+  \item\ollabel{defn:prf:two-prem} Als $\pi_1$ en $\pi_2$ !!{proof}s zijn
+  die eindigen in de sequenten~$S_1$ en~$S_2$, en $S$ een sequent is die
+  uit~$S_1$ en~$S_2$ volgt volgens een regel~$R$ met twee premissen, dan is
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \DeduceC{$S_1$}
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \DeduceC{$S_2$}
+  \RightLabel{$R$}
+  \BinaryInfC{$S$}
+  \DisplayProof
+  \]
+  !!a{proof}.
+\end{enumerate}
+\end{defn}
+
+\Olref{defn:proof} definieert !!{proof}s als bomen van sequenten. We
+stellen ons voor dat deze bomen ``naar boven'' groeien. De bovenste knopen
+van de boom (de bladeren) zijn axioma's en heten \emph{beginsequenten}. De
+onderste sequent heet de \emph{eindsequent}. Als $\pi$ !!a{proof} is met
+eindsequent~$S$, schrijven we ook $\pi \Proves S$. Als er !!a{proof} is
+van een sequent~$S$, schrijven we $\Proves S$, waarbij we links van het
+teken $\Proves$ kunnen aangeven in welk systeem dat bewijs bestaat,
+bijvoorbeeld $\Log{G1c} \Proves !A, !B \Sequent !A \land !B$. Elke sequent
+in !!a{proof} is, met uitzondering van de beginsequenten, de
+\emph{conclusie} van een afleidingsstap volgens een of andere regel~$R$.
+De ene of de twee sequenten die in !!a{proof} direct boven een sequent
+staan (dus de ouders van de knoop), heten de \emph{premissen} van de
+afleidingsstap.
+
+De !!{proof}s die worden gebruikt in de inductieve opbouw van
+!!a{proof}, heten de \emph{deel!!{proof}s} ervan. De deel!!{proof}s die
+eindigen in de premissen van een afleidingsstap, heten de \emph{directe
+deel!!{proof}s} van die afleidingsstap.
+
+Vaak is het nodig de complexiteit van !!{proof}s uit te drukken in een
+natuurlijk getal. We zouden eenvoudigweg het aantal sequenten in
+!!a{proof} kunnen tellen, maar vaak is de !!{height} van !!a{proof} een
+bruikbaardere maat: dat is het maximale aantal sequenten tussen de
+eindsequent en een beginsequent. We kunnen ook een inductieve definitie
+geven.
+
+\begin{defn}
+De \emph{!!{height}}~$\pheight{\pi}$ van !!a{proof}~$\pi$ is als volgt
+inductief gedefinieerd.
+\begin{enumerate}
+  \item Als $\pi$ uit één axioma bestaat, dan $\pheight{\pi} = 0$.
+  \item Als $\pi$ eindigt met een afleidingsstap met één premisse en
+  $\pi_1$ het directe deel!!{proof} is, dan
+  $\pheight{\pi} = \pheight{\pi_1} + 1$.
+  \item Als $\pi$ eindigt met een afleidingsstap met twee premissen en
+  $\pi_1$ en~$\pi_2$ de directe deel!!{proof}s zijn, dan $\pheight{\pi} =
+  \max(\pheight{\pi_1}, \pheight{\pi_2}) + 1$.
+\end{enumerate}
+Als een sequent~$S$ !!a{proof} heeft van hoogte $\le n$, schrijven we
+$\Proves[n] S$.
+\end{defn}
+
+\begin{ex}
+In \Log{G3c} is elke sequent van de vorm $!C, \Gamma \Sequent \Delta, !C$
+een axioma, waarbij $!C$ atomair moet zijn. Stel dat $!D$ en $!E$ atomaire
+zinnen zijn. Dan zijn $!D, !E \Sequent !D$ en $!D, !E \Sequent !E$
+instanties van het axioma $!C, \Gamma \Sequent \Delta, !C$. Nemen we
+bijvoorbeeld $!C \ident !E$, $\Gamma = \{!D\}$ en $\Delta = \emptyset$ in
+$!C, \Gamma \Sequent \Delta, !C$, dan krijgen we precies de sequent
+$!D, !E \Sequent !E$. (Bedenk dat we met multi\emph{sets} werken, zodat
+$!D, !E \Sequent !E$ en $!E, !D \Sequent !D$ dezelfde sequent zijn.)
+
+Omdat $!D, !E \Sequent !D$ een instantie is van een axioma van~\Log{G3c},
+is deze sequent (op zichzelf) !!a{proof} in~\Log{G3c}, en volgens
+\olref{defn:proof}\olref{defn:prf:axiom} geldt dat ook voor
+$!D, !E \Sequent !E$. We noemen deze bewijzen $\pi_1$ en~$\pi_2$. Volgens
+\olref{defn:prf:two-prem} kunnen we uit deze twee !!{proof}s een nieuw
+bewijs ($\pi_3$) maken met de regel~$\RightR{\land}$, die twee premissen
+heeft:
+\[
+\Axiom$!D, !E \fCenter !D$
+\Axiom$!D, !E \fCenter !E$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!D, !E  \fCenter !D \land !E $
+\DisplayProof
+\]
+Uit $\pi_3$ verkrijgen we op zijn beurt het !!{proof}~$\pi_4$
+\[
+\Axiom$!D, !E \fCenter !D$
+\Axiom$!D, !E \fCenter !E$
+\RightLabel{\RightR{\land}}
+\insertBetweenHyps{\hspace{5ex}}
+\BinaryInf$!D, !E  \fCenter !D \land !E $
+\LeftSubproofLabel{$\pi_3$}
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!D \land !E  \fCenter !D \land !E$
+\RightSubproofLabel{$\pi_4$}
+\DisplayProof
+\]
+met de regel~$\LeftR{\land}$, die één premisse heeft (volgens
+\olref{defn:proof}\olref{defn:prf:one-prem}). Het directe deel!!{proof} van
+de laatste afleidingsstap in~$\pi_4$ is~$\pi_3$. De directe
+deel!!{proof}s van de afleidingsstap $\RightR{\land}$ zijn $\pi_1$
+en~$\pi_2$. De deel!!{proof}s van $\pi_4$ zijn $\pi_1$, $\pi_2$, $\pi_3$
+en $\pi_4$ zelf. Er geldt $\pheight{\pi_1} =
+\pheight{\pi_2} = 0$, $\pheight{\pi_3} = 1$ en $\pheight{\pi_4} = 2$.
+Hiermee is aangetoond dat $\Log{G3c} \Proves[4] !D \land !E  \fCenter !D
+\land !E$ voor alle atomaire $!D$ en~$!E$.
+\end{ex}
+
+\end{document}

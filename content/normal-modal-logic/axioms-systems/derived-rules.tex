@@ -1,0 +1,162 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: derived-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{nml}{prf}{der}
+
+\olsection{Afgeleide regels}
+
+Het vinden en opschrijven van !!{derivation}s is uiteraard moeilijk, omslachtig
+en eentonig. Zo willen we heel vaak overgaan van $!A \lif !B$ naar $\Box !A
+\lif \Box !B$, dus regel~\RK{} toepassen. Daarvoor moeten we \Nec{} toepassen,
+dan de juiste instantie van~\Ax{K} noteren, en dan~\MP{} toepassen. Om van $!A
+\lif !B$ en $!B \lif !C$ over te gaan naar $!A \lif !C$ moeten we de (lange)
+tautologische instantie
+\[
+(!A \lif !B) \lif ((!B \lif !C) \lif (!A \lif !C))
+\]
+noteren en \MP{} twee keer toepassen. Vaak willen we een sub!!{formula}
+vervangen door een formule waarvan we weten dat zij equivalent is, bijvoorbeeld
+\iftag{prvDiamond}{$\Diamond !A$ door $\lnot\Box\lnot !A$}{$\Box !A$ door
+$\lnot\Diamond\lnot !A$}, of $\lnot\lnot !A$ door $!A$. In plaats van de
+!!{derivation} helemaal uit te schrijven is het dus handiger alleen te noteren
+waarom de tussenstappen !!{derivable} zijn. Daarom verzamelen we hier enkele
+feiten over !!{derivability}.
+
+\begin{prop}
+  Als $\Log{K} \Proves !A_1$, \dots, $\Log{K} \Proves !A_n$, en $!B$ met de
+  propositielogica volgt uit $!A_1$, \dots, $!A_n$, dan $\Log{K} \Proves !B$.
+\end{prop}
+
+\begin{proof}
+  Als $!B$ met de propositielogica volgt uit $!A_1$, \dots,~$!A_n$, dan is
+  \[
+  !A_1 \lif (!A_2 \lif \cdots (!A_n \lif !B)\dots)
+  \]
+  een tautologische instantie. Door \MP{} $n$ keer toe te passen krijgen we een
+  !!{derivation} van~$!B$.
+\end{proof}
+
+Het gebruik van deze propositie geven we aan met~\PL.
+
+\begin{prop}
+  Als $\Log{K} \Proves !A_1 \lif (!A_2 \lif \cdots (!A_{n-1} \lif
+  !A_n)\dots)$, dan $\Log{K} \Proves \Box !A_1 \lif (\Box !A_2 \lif
+  \cdots (\Box !A_{n-1} \lif \Box !A_n)\dots)$.
+\end{prop}
+
+\begin{proof}
+  Met inductie naar $n$, net als in het bewijs van \olref[nor]{prop:rk}.
+\end{proof}
+
+Het gebruik van deze propositie geven we aan met~\RK. We laten nu met een
+voorbeeld zien hoe men met deze resultaten gemakkelijker kan vaststellen dat
+iets !!{derivable} is.
+
+\begin{prop}
+  $\Log{K} \Proves (\Box!A \land \Box!B) \lif \Box (!A \land !B)$
+\end{prop}
+
+\begin{proof}
+  \begin{derivation}
+    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\
+    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\
+    3. & $\Log{K} \Proves (\Box!A \land \Box!B) \lif \Box(!A \land !B)$ & \PL, 2
+  \end{derivation}
+\end{proof}
+
+\begin{prop}\ollabel{prop:rewriting}
+  Als $\Log{K} \Proves !A \liff !B$ en $\Log{K} \Proves
+  \Subst{!C}{!A}{q}$, dan $\Log{K} \Proves \Subst{!C}{!B}{q}$.
+\end{prop}
+
+\begin{proof}
+  Opgave.
+\end{proof}
+
+\begin{prob}
+  Bewijs \olref[nml][prf][der]{prop:rewriting} door met inductie naar de
+  complexiteit van~$!C$ te bewijzen dat uit $\Log{K} \Proves !A \liff !B$ volgt
+  dat $\Log{K} \Proves \Subst{!C}{!A}{q} \liff \Subst{!C}{!B}{q}$.
+\end{prob}
+
+Deze propositie komt vooral van pas als we $\Diamond$ in $\Box$ willen omzetten
+(of omgekeerd), of dubbele negaties binnen !!a{formula} willen wegwerken. In het
+vervolg geven we toepassingen van \olref{prop:rewriting} aan met ``$!A$ voor
+$!B$'' telkens wanneer we een !!{formula}~$!C(!A)$ herschrijven
+tot~$!C(!B)$. Met andere woorden, ``$!A$ voor $!B$'' is een afkorting voor:
+  \begin{derivation}
+    & $\Proves !C(!A)$ \\
+    & $\Proves !A \liff !B$\\
+    & $\Proves !C(!B)$ & volgens \olref{prop:rewriting}
+  \end{derivation}
+Bijvoorbeeld:
+
+\begin{prop}
+  $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$
+\end{prop}
+
+\begin{proof}
+  \iftag{prvDiamond}{
+  \begin{derivation}
+    1. & $\Log{K} \Proves \Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ &
+    \Dual\\
+    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\
+    3. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $p$ voor $\lnot\lnot p$\\
+  \end{derivation}
+  }{
+  \begin{derivation}
+    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\
+    2. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $p$ voor $\lnot\lnot p$\\
+  \end{derivation}
+  De formule op regel~$1$ is een instantie van $\lnot q \lif \lnot q$, met
+  $\Box\lnot\lnot p$ gesubstitueerd voor~$q$. $\Diamond\lnot p$ en
+  $\lnot\Box\lnot\lnot p$ zijn identiek, omdat $\Diamond$ gedefinieerd is
+  als~$\lnot\Box\lnot$.}
+\end{proof}
+
+In de bovenstaande !!{derivation} is de laatste stap, ``$p$ voor $\lnot\lnot
+p$'', een afkorting voor
+  \begin{derivation}
+    & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot
+    p$\\
+    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\
+    & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & volgens \olref{prop:rewriting}
+  \end{derivation}
+De rol van $!C(q)$, $!A$ en $!B$ in \olref{prop:rewriting} wordt hier
+respectievelijk vervuld door $\lnot \Box q \lif \Diamond \lnot p$, $\lnot\lnot
+p$ en~$p$.
+
+Als !!a{formula} een sub!!{formula} $\lnot\Diamond !A$ bevat, kunnen we die met
+\olref{prop:rewriting} vervangen door $\Box\lnot !A$, want $\Log{K} \Proves
+\lnot\Diamond !A \liff \Box\lnot !A$. Deze en soortgelijke vervangingen geven we
+eenvoudigweg aan met ``$\Box\lnot$ voor $\lnot\Diamond$''.
+
+De volgende propositie rechtvaardigt dat we resultaten over !!{derivability}
+schematisch mogen vaststellen. De vorige propositie laat bijvoorbeeld niet alleen
+zien dat $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$, maar dat $\Log{K}
+\Proves \lnot\Box !A \lif \Diamond \lnot !A$ voor een willekeurige~$!A$.
+
+\begin{prop}
+  Als $!A$ een substitutie-instantie van $!B$ is en $\Log{K} \Proves !B$, dan
+  $\Log{K} \Proves !A$.
+\end{prop}
+
+\begin{proof}
+  Het is een langdradig maar routinematig karwei om (met inductie naar de lengte
+  van de !!{derivation} van~$!B$) na te gaan dat het toepassen van een substitutie
+  op een hele !!{derivation} weer een correcte !!{derivation} oplevert. Om precies
+  te zijn: substitutie-instanties van tautologische instanties zijn zelf
+  tautologische instanties, substitutie-instanties van instanties
+  van~\iftag{prvDiamond}{\Dual{} en~}{}\Ax{K} zijn zelf instanties
+  van~\iftag{prvDiamond}{\Dual{} en~}{}\Ax{K}, en toepassingen van \MP{}
+  en~\Nec{} blijven correct als men in zowel de premisse(n) als de conclusie
+  !!{formula}s substitueert voor !!{propositional variable}s.
+\end{proof}
+
+
+\end{document}

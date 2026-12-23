@@ -1,0 +1,108 @@
+% Part: many-valued-logic
+% Chapter: infinite-valued-logics
+% Section: lukasiewicz
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{mvl}{inf}{luk}
+
+\olsection{\L ukasiewicz-logica}
+
+\begin{editorial}
+  Dit is een korte aanzet (``stub'') tot een paragraaf over de
+  oneindigwaardige \L ukasiewicz-logica.
+\end{editorial}
+
+\begin{defn}\ollabel{def:lukasiewicz} De oneindigwaardige \L
+ukasiewicz-logica~$\LogLuk[\infty]$ wordt gedefinieerd met de matrix:
+\begin{enumerate}
+  \item De propositionele standaardtaal $\Lang L_0$ met
+  $\lnot$, $\land$, $\lor$, $\lif$.
+  \item De verzameling waarheidswaarden $V_\infty$.
+  \item $1$ is de enige aangewezen waarde, dus $V^+ = \{1\}$.
+  \item De waarheidsfuncties worden gegeven door de volgende functies:
+  \begin{align*}
+    \tf{\lnot}[\LogLuk](x) & = 1 - x\\
+    \tf{\land}[\LogLuk](x,y) & = \min(x,y)\\
+    \tf{\lor}[\LogLuk](x,y) & = \max(x,y)\\
+    \tf{\lif}[\LogLuk](x,y) & = \min(1,1-(x-y)) = \begin{cases}
+      1 & \text{als } x \le y\\
+      1-(x-y) & \text{anders.}
+    \end{cases}
+    \end{align*}
+\end{enumerate}
+De $m$-waardige \L ukasiewicz-logica wordt op dezelfde wijze gedefinieerd, maar met $V = V_m$.
+\end{defn}
+
+\begin{prop}
+  De logica $\LogLuk[3]$ die is gedefinieerd in \olref[thr][luk]{def:lukasiewicz},
+  is dezelfde als $\LogLuk[3]$ zoals gedefinieerd in \olref{def:lukasiewicz}.
+\end{prop}
+
+\begin{proof}
+  Dit is te zien door de waarheidstafels voor de connectieven in
+  \olref[thr][luk]{def:lukasiewicz} te vergelijken met de waarheidstafels
+  die door de vergelijkingen in \olref{def:lukasiewicz} worden bepaald:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $1$ & $0$ \\ 
+      $1/2$ & $1/2$ \\
+      $0$ & $1$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogLuk[3]]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1/2$ & $1/2$ & $0$\\ 
+      $0$ & $0$ & $0$ & $0$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogLuk[3]]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1$ & $1$ \\ 
+      $1/2$ & $1$ & $1/2$ & $1/2$ \\
+      $0$ & $1$ & $1/2$ & $0$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogLuk[3]]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1$ & $1$ & $1/2$  \\ 
+      $0$ & $1$ & $1$ & $1$ 
+    \end{tabular}
+  \end{center}
+\end{proof}
+
+\begin{prop}\ollabel{prop:luk-infty-m}
+  Als $\Gamma \Entails[\LogLuk[\infty]] !B$, dan $\Gamma
+  \Entails[\LogLuk[m]] !B$ voor alle~$m \ge 2$.
+\end{prop}
+
+\begin{proof}
+  Opgave.
+\end{proof}
+
+\begin{prob}
+  Bewijs \olref[mvl][inf][luk]{prop:luk-infty-m}.
+\end{prob}
+
+De omkering geldt trouwens ook.
+
+De oneindigwaardige \L ukasiewicz-logica is de populairste fuzzy logic. In
+de literatuur over fuzzy logic wordt de implicatie vaak gedefinieerd als
+$\lnot !A \lor !B$. Het resultaat zou een oneindigwaardige sterke
+Kleene-logica zijn.
+
+\begin{prob}
+  Toon aan dat $(p \lif q) \lor (q \lif p)$ een
+  tautologie van~$\LogLuk[\infty]$ is.
+\end{prob}
+
+\end{document}

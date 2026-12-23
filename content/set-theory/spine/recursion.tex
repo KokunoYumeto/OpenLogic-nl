@@ -1,0 +1,137 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sth}{spine}{recursion}
+\olsection{De stelling(en) over transfiniete recursie}
+
+Eerst moeten we echter nagaan dat \olref[valpha]{defValphas} een geslaagde
+definitie is. Algemener moeten we bewijzen dat elke poging om een
+definitie met (transfiniete) recursie te geven, zal slagen. Dat is het
+doel van deze paragraaf.
+
+\emph{Waarschuwing: dit is lastige stof}. De algemene strekking is echter
+heel eenvoudig: transfiniete inductie plus Vervanging garanderen dat
+(verschillende versies van) transfiniete recursie geoorloofd
+zijn.\footnote{Ter herinnering: alle formules en termen mogen parameters
+bevatten (tenzij uitdrukkelijk anders vermeld).}
+
+\begin{defn}
+	Zij $\tau(x)$ een term, $f$ een functie en $\alpha$ een ordinaalgetal. We noemen $f$ een \emph{$\alpha$-benadering} voor $\tau$ dan en slechts dan als zowel $\dom{f} = \alpha$ als $(\forall \beta \in \alpha)f(\beta) = \tau(\funrestrictionto{f}{\beta})$.
+\end{defn}
+
+\begin{lem}[Begrensde recursie]\ollabel{transrecursionfun}
+Voor elke term $\tau(x)$ en elk ordinaalgetal $\alpha$ is er precies één $\alpha$-benadering voor $\tau$.
+\end{lem}
+\begin{proof}
+We laten zien dat er voor elke $\gamma \leq \alpha$ precies één
+$\gamma$-benadering is.
+
+Eerst tonen we de uniciteit aan. Laat $g$ en $h$ respectievelijk een
+$\gamma$- en een $\delta$-benadering zijn. Transfiniete inductie naar hun
+argumenten laat zien dat $g(\beta) = h(\beta)$ voor elke $\beta \in
+\dom{g} \cap \dom{h} = \gamma \cap \delta = \min(\gamma, \delta)$. Onze
+benaderingen zijn dus uniek (als ze bestaan) en stemmen in alle waarden
+overeen.
+
+Om het bestaan aan te tonen, gebruiken we nu eenvoudige transfiniete
+inductie (\olref[ordinals][opps]{simpletransrecursion}) naar
+ordinaalgetallen $\delta \leq \alpha$.
+
+De lege functie is triviaal een $\emptyset$-benadering.
+
+Als $g$ een $\gamma$-benadering is, dan is $g \cup
+\{\tuple{\gamma, \tau(g)}\}$ een $\ordsucc{\gamma}$-benadering.
+
+Als $\gamma$ een limietordinaalgetal is en $g_\delta$ een
+$\delta$-benadering is voor alle $\delta < \gamma$, laat dan $g =
+\bigcup_{\delta \in \gamma} g_\delta$. Dit is een functie, want onze
+verschillende $g_\delta$'s stemmen in alle waarden overeen. En als $\delta
+\in \gamma$, dan $g(\delta) = g_{\ordsucc{\delta}}(\delta) =
+\tau(\funrestrictionto{g_{\ordsucc{\delta}}}{\delta}) =
+\tau(\funrestrictionto{g}{\delta})$.
+
+Daarmee is het bewijs met transfiniete inductie voltooid.
+\end{proof}
+
+Als we onszelf toestaan een \emph{term} te definiëren in plaats van een
+functie, dan kunnen we de grens $\alpha$ uit het vorige resultaat
+weglaten. In de formulering en het bewijs van het volgende resultaat
+schrijven we, als $\sigma$ een term is, $\funrestrictionto{\sigma}{\alpha}
+= \Setabs{\tuple{\beta, \sigma(\beta)}}{\beta \in \alpha}$.
+
+\begin{thm}[Algemene recursie]\ollabel{transrecursionschema}
+Voor elke term $\tau(x)$ kunnen we een term $\sigma(x)$ expliciet
+definiëren waarvoor geldt dat $\sigma(\alpha) =
+\tau(\funrestrictionto{\sigma}{\alpha})$ voor elk ordinaalgetal~$\alpha$.
+\end{thm}
+
+\begin{proof}
+Volgens \olref{transrecursionfun} is er voor elke $\alpha$ precies één $\alpha$-benadering, $f_\alpha$, voor~$\tau$. Definieer $\sigma(\alpha)$ als $f_{\ordsucc{\alpha}}(\alpha)$. Dan geldt:
+\begin{align*}
+		\sigma(\alpha) &= 
+		f_{\ordsucc{\alpha}}(\alpha) \\&= 
+		\tau(\funrestrictionto{f_{\ordsucc{\alpha}}}{\alpha}) \\&= 
+		\tau(\Setabs{\tuple{\beta, f_{\ordsucc{\alpha}}(\beta)}}{\beta \in \alpha}) \\&= 
+		\tau(\Setabs{\tuple{\beta, f_{\ordsucc{\beta}}(\beta)}}{\beta \in \alpha})\\&=
+		\tau(\funrestrictionto{\sigma}{\alpha})
+	\end{align*}
+Hierbij gebruiken we dat $f_{\ordsucc{\beta}}(\beta) = f_{\ordsucc{\alpha}}(\beta)$ voor alle $\beta < \alpha$, net als in \olref{transrecursionfun}.
+\end{proof}
+\noindent 
+Merk op dat \olref{transrecursionschema} een \emph{schema} is. Wezenlijk is
+dat we niet mogen verwachten dat $\sigma$ een functie definieert, dat wil
+zeggen een bepaald soort \emph{verzameling}, want dan zou $\dom{\sigma}$
+de verzameling van alle ordinaalgetallen zijn, in tegenspraak met de
+paradox van Burali-Forti (\olref[ordinals][basic]{buraliforti}).
+
+We moeten echter nog laten zien dat \olref{transrecursionschema} onze
+definitie van de $V_\alpha$'s rechtvaardigt. Dat is misschien niet
+onmiddellijk duidelijk, maar het zal blijken uit een laatste, eenvoudige
+versie van transfiniete recursie.
+
+\begin{thm}[Eenvoudige recursie]\ollabel{simplerecursionschema} 
+Voor alle termen $\tau(x)$ en $\theta(x)$ en elke verzameling $A$ kunnen we
+een term $\sigma(x)$ expliciet definiëren waarvoor geldt:
+\begin{align*}
+	\sigma(\emptyset) &= A\\
+	\sigma(\ordsucc{\alpha}) &= \tau(\sigma(\alpha)) &&
+		\text{voor elk ordinaalgetal }\alpha\\
+	\sigma(\alpha) &= \theta(\ran{\funrestrictionto{\sigma}{\alpha}})&&
+	\text{als }\alpha\text{ een limietordinaalgetal is}
+\end{align*}
+\end{thm}
+
+\begin{proof}
+We definiëren eerst als volgt een term $\xi(x)$:
+\[
+	\xi(x) = 
+	\begin{cases}
+			A &\text{als $x$ geen functie is waarvan het}\\
+			&\hspace{1em}\text{domein een ordinaalgetal is; anders:}\\
+			\tau(x(\alpha)) & \text{als $\dom{x} = \ordsucc{\alpha}$}\\
+			\theta(\ran{x}) & \text{als $\dom{x}$ een limietordinaalgetal is}
+	\end{cases}
+\]
+Volgens \olref{transrecursionschema} is er een term $\sigma(x)$ waarvoor
+geldt dat $\sigma(\alpha) = \xi(\funrestrictionto{\sigma}{\alpha})$ voor
+elk ordinaalgetal $\alpha$; bovendien is
+$\funrestrictionto{\sigma}{\alpha}$ een functie met domein $\alpha$. We
+laten met eenvoudige transfiniete inductie
+(\olref[ordinals][opps]{simpletransrecursion}) zien dat $\sigma$ de
+vereiste eigenschappen heeft.
+
+Ten eerste: $\sigma(\emptyset) = \xi(\emptyset) = A$.
+
+Vervolgens: $\sigma(\ordsucc{\alpha}) = \xi(\funrestrictionto{\sigma}{\ordsucc{\alpha}}) = \tau(\funrestrictionto{\sigma}{\ordsucc{\alpha}}(\alpha)) = \tau(\sigma(\alpha))$.
+
+Ten slotte: $\sigma(\alpha) = \xi(\funrestrictionto{\sigma}{\alpha}) = \theta(\ran{\funrestrictionto{\sigma}{\alpha}})$, als $\alpha$ een limiet is.
+\end{proof}
+\noindent
+Om \olref[valpha]{defValphas} te rechtvaardigen, hoeven we nu alleen $A =
+\emptyset$, $\tau(x) = \Pow{x}$ en $\theta(x) = \bigcup x$ te nemen. En
+daarmee is de definitie van de $V_\alpha$'s dan eindelijk
+gerechtvaardigd!{}
+
+
+\end{document}

@@ -1,0 +1,74 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: S5-fmp
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{nml}{fil}{fmp}
+
+\olsection{\Log{K} en \Log{S5} hebben de eindigemodeleigenschap}
+
+\begin{defn}
+  Van een systeem $\Sigma$ van modale logica zegt men dat het de \emph{eindigemodeleigenschap} heeft als,
+  telkens wanneer !!a{formula}~$!A$ waar is in een wereld van een model van $\Sigma$, $!A$ ook waar is in een
+  wereld van een \emph{eindig} model van~$\Sigma$.
+\end{defn}
+
+\begin{prop}\ollabel{prop:K-fmp}
+  \Log{K} heeft de eindigemodeleigenschap.
+\end{prop}
+
+\begin{proof}
+  \Log{K} is de verzameling van geldige !!{formula}s, dus elk model is een model van~\Log{K}. Volgens
+  \olref[fil]{thm:filtrations} geldt: als $\mSat{M}{!A}[w]$, dan $\mSat{M^*}{!A}[w]$ voor elke filtratie
+  van~$\mModel{M}$ door de verzameling $\Gamma$ van sub!!{formula}s van~$!A$. Elke !!{formula} heeft maar eindig
+  veel sub!!{formula}s, dus $\Gamma$ is eindig. Volgens \olref[fin]{prop:filt-are-finite} geldt $\card{W^*} \le
+  2^n$, waarbij $n$ het aantal !!{formula}s in~$\Gamma$ is. En omdat \Log{K} geen beperking aan modellen
+  oplegt, is $\mModel{M^*}$ een \Log{K}-model.
+\end{proof}
+
+Om met filtraties te laten zien dat een logica~\Log{L} de eindigemodeleigenschap heeft, is het essentieel dat de
+filtratie van een \Log{L}-model zelf een \Log{L}-model is. Vaak vraagt dat heel wat werk, en niet elke filtratie
+levert een \Log{L}-model op. Voor universele modellen geldt het echter nog wel.
+
+\begin{prop}\ollabel{prop:univ-fin}
+  Laat $\mClass{U}$ de klasse van universele modellen zijn (zie \olref[frd][es5]{prop:S5=univ}) en
+  $\mClass{U}_\mathrm{Fin}$ de klasse van alle eindige universele modellen. Dan is elke !!{formula}~$!A$ geldig
+  in $\mClass{U}$ dan en slechts dan als zij geldig is in $\mClass{U}_\mathrm{Fin}$.
+\end{prop}
+
+\begin{proof}
+  Eindige universele modellen zijn universele modellen, dus de richting van links naar rechts is triviaal. Stel
+  voor de richting van rechts naar links dat~$!A$ onwaar is in een zekere wereld $w$ van een universeel model
+  $\mModel{M}$. Laat $\Gamma$ $!A$ en al haar subformules bevatten; het is duidelijk dat $\Gamma$ eindig is. Neem
+  een filtratie $\mModel{M^*}$ van $\mModel{M}$. Dan is $\mModel{M^*}$ volgens
+  \olref[fin]{prop:filt-are-finite} eindig, en volgens \olref[fil]{thm:filtrations} is $!A$ onwaar in $[w]$ in
+  $\mModel{M^*}$. Rest ons nog op te merken dat $\mModel{M^*}$ ook universeel is: gegeven $u$ en $v$ geldt volgens
+  de aanname $Ruv$, en volgens \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R} ook $R^*[u][v]$.
+\end{proof}
+
+\begin{cor}\ollabel{cor:S5fmp}
+  \Log{S5} heeft de eindigemodeleigenschap.
+\end{cor}
+
+\begin{proof}
+  Volgens \olref[frd][es5]{prop:S5=univ} geldt: als $!A$ waar is in een wereld van een reflexief en euclidisch
+  model, dan is $!A$ waar in een wereld van een universeel model. Volgens \olref{prop:univ-fin} is $!A$ dan waar in
+  een wereld van een eindig universeel model (namelijk de filtratie van het model door de verzameling van
+  sub!!{formula}s van~$!A$). Elk universeel model is ook reflexief en euclidisch, dus $!A$ is waar in een wereld
+  van een eindig reflexief euclidisch model.
+\end{proof}
+
+\begin{prob}
+  Toon aan dat elke filtratie van een serieel of reflexief model zelf ook (respectievelijk) serieel of reflexief
+  is.
+\end{prob}
+
+\begin{prob}
+  Zoek een niet-symmetrische (niet-transitieve, niet-euclidische) filtratie van een symmetrisch (transitief,
+  euclidisch) model.
+\end{prob}
+
+\end{document}

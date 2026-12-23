@@ -1,0 +1,45 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: pairs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{lam}{ldf}{pai}
+\olsection{Paren en de voorganger}
+
+\begin{defn}
+Het paar van $M$ en $N$ (geschreven als $\tuple{M,N}$) wordt als volgt gedefinieerd:
+\[
+\tuple{M,N} \ident \lambd[f][fMN].
+\]
+\end{defn}
+
+Intuïtief is dit een functie die een functie aanneemt en die functie toepast op de twee elementen van het paar. Volgens dit idee hebben we de volgende constructor, die twee termen aanneemt en het paar teruggeeft dat ze bevat:
+\[
+  \fn{Pair} \ident \lambd[mn][\lambd[f][fmn]]
+\]
+Bij een gegeven paar willen we ook de elementen kunnen terugvinden. Daarvoor hebben we twee toegangsfuncties nodig, die een paar als argument aannemen en het eerste of het tweede element ervan teruggeven:
+\begin{align*}
+  \fn{Fst} & \ident \lambd[p][p(\lambd[mn][m])]\\
+  \fn{Snd} & \ident \lambd[p][p(\lambd[mn][n])]
+\end{align*}
+
+\begin{prob}
+  Leg uit waarom de toegangsfuncties $\fn{Fst}$ en $\fn{Snd}$ werken.
+\end{prob}
+
+Met paren kunnen we nu de voorgangerfunctie !!{lambda define}:
+\[
+  \fn{Pred} \ident \lambd[n][\fn{Fst}(n (\lambd[p][\tuple{\fn{Snd}\, {p}, \fn{Succ}(\fn{Snd}\, {p})}]) \tuple{\num 0, \num 0})]
+\]
+We herinneren eraan dat $\num n\, f x$ reduceert tot $f^{n}(x)$; in dit geval is $f$ een functie die een paar $p$ aanneemt en een nieuw paar teruggeeft, bestaande uit de tweede component van $p$ en de opvolger van die tweede component;
+$x$ is het paar $\tuple{0,0}$. Het resultaat is dus $\tuple{0,0}$ voor $n=0$, en anders $\tuple{\num{n-1}, \num n}$. Vervolgens geeft $\fn{Pred}$ de eerste component van het resultaat terug.
+
+De aftrekking kan worden gedefinieerd door $\fn{Pred}$ op $a$ toe te passen, en wel $b$ keer:
+\[
+\fn{Sub} \ident \lambd[ab][b \fn{Pred}\, a].
+\]
+    
+\end{document}

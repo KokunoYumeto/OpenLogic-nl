@@ -1,0 +1,124 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: arithmetical-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{lam}{rep}{arf}
+\olsection{Rekenkundige functies die \usetoken{s}{lambda definable} zijn}
+
+\begin{prop}
+  \ollabel{prop:succ-ld}
+  De opvolgerfunctie~$\Succ$ is !!{lambda definable}.
+\end{prop}
+
+\begin{proof}
+Een term die de opvolgerfunctie !!{lambda define}s, is
+\begin{align*}
+  \fn{Succ} & \ident \lambd[a][\lambd[fx][f ({a} f x)]].
+  \intertext{Volgens onze notatieafspraken is dit een afkorting van}
+  \fn{Succ} & \ident \lambd[a][\lambd[f][\lambd[x][(f (({a} f) x))]]].
+  \intertext{$\fn{Succ}$ is een functie die een getal~$a$ als argument aanneemt en als waarde een andere functie heeft, $\lambd[fx][f ({a} f x)]$. Die functie is zelf geen Church-getal. Als het argument $a$ een Church-getal is, reduceert zij echter wel tot een Church-getal. Beschouw:}
+   (\lambd[a][\lambd[fx][f ({a} f x)]])\,\num{n} & \redone
+   \lambd[fx][f ({\num{n}} f x)].
+   \intertext{De ingebedde term $\num{n}fx$ is een redex, want $\num{n}$ is $\lambd[fx][f^nx]$. Dus $\num{n}fx \redone f^nx$, en voor de hele term geldt dus}
+   \fn{Succ}\, \num n & \red \lambd[fx][f(f^n(x))],
+\end{align*}
+dat wil zeggen $\num{n+1}$.
+\end{proof}
+
+\begin{ex}
+  We bekijken wat er gebeurt als we $\fn{Succ}$ toepassen op~$\num{0}$, dat wil zeggen op $\lambd[fx][x]$. We schrijven de termen volledig uit:
+  \begin{align*}
+    \fn{Succ}\, \num{0} & \ident (\lambd[a][\lambd[f][\lambd[x][(f (({a} f) x))]]])(\lambd[f][\lambd[x][x]])\\
+    & \redone \lambd[f][\lambd[x][(f (({(\lambd[f][\lambd[x][x]])} f) x))]] \\
+    & \redone \lambd[f][\lambd[x][(f ({(\lambd[x][x])} x))]] \\
+    & \redone \lambd[f][\lambd[x][(f x)]] \ident \num{1}\\
+  \end{align*}
+\end{ex}
+
+\begin{prob}
+  De term
+  \begin{align*}
+    \fn{Succ}' & \ident \lambd[{n}][\lambd[fx][{n} f (f x)]]
+  \end{align*}
+  !!{lambda define}s de opvolgerfunctie. Leg uit waarom.
+\end{prob}
+
+\begin{prop}
+  \ollabel{prop:add-ld}
+  De optelfunctie~$\Add$ is !!{lambda definable}.
+\end{prop}
+
+\begin{proof}
+De optelling is !!{lambda defined} door de termen
+\begin{align*}
+  \fn{Add} & \ident \lambd[{a}{b}][\lambd[fx][{a} f ({b} f x)]]
+\intertext{of ook}
+  \fn{Add}' & \ident \lambd[{a}{b}][{a}\, \fn{Succ} \, {b}].
+\intertext{De eerste optelling werkt als volgt. Eerst neemt $\fn{Add}$ twee getallen ${a}$ en ${b}$ aan. Het resultaat is een functie die $f$ en $x$ aanneemt en $af(bfx)$ teruggeeft. Als $a$ en $b$ Church-getallen $\num{n}$ en $\num{m}$ zijn, reduceert dit tot $f^{n+m}(x)$, wat identiek is aan $f^{n}(f^{m}(x))$. Of, stap voor stap:}
+  (\lambd[{a}{b}][\lambd[fx][{a} f ({b} f x)]])\num n\,\num m & \redone
+  \lambd[fx][\num{n}\, f (\num {m}\, f x)] \\
+  & \redone \lambd[fx][\num{n}\, f (f^m x)] \\
+  & \redone \lambd[fx][f^n (f^m x)] \ident \num {n+m}.
+\intertext{De tweede voorstelling van de optelling, $\fn{Add'}$, werkt anders. Toegepast op twee Church-getallen $\num{n}$ en $\num{m}$ geeft zij}
+\fn{Add}' \num n \,\num m
+& \redone \num{n}\, \fn{Succ}\, \num{m}.
+\intertext{Maar $\num{n} f x$ reduceert altijd tot $f^n(x)$. Dus}
+  \num{n}\,  \fn{Succ}\, \num{m} & \red \fn{Succ}^n(\num{m}).
+\end{align*}
+En omdat $\fn{Succ}$ de opvolgerfunctie !!{lambda define}s, en de opvolgerfunctie $n$ keer toegepast op~$m$ het getal $n+m$ geeft, reduceert dit op zijn beurt tot~$\num{n+m}$.
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:mult-ld}
+  De vermenigvuldiging is !!{lambda definable} door de term
+  \[
+  \fn{Mult} \ident \lambd[ab][\lambd[fx][a (b f) x]]
+  \]
+\end{prop}
+
+\begin{proof}
+  Om te zien hoe dit werkt, passen we $\fn{Mult}$ toe op Church-getallen $\num{n}$ en $\num{m}$: $\fn{Mult} \, \num{n} \, \num{m}$ reduceert tot $\lambd[fx][\num{n}(\num{m}\, f)x]$. De term $\num{m} f$ definieert een functie die $f$
+  $m$ keer op haar argument toepast. Bijgevolg past $\num{n} (\num{m} f) x$ de functie ``pas $f$ $m$ keer toe'' zelf $n$ keer op~$x$ toe. Met andere woorden, we passen $f$ in totaal $n\cdot m$ keer op $x$ toe. Maar de normale term die
+  daaruit ontstaat, is precies het Church-getal $\num{nm}$.
+\end{proof}
+
+\begin{editorial}
+We kunnen deze term met $\eta$-reductie nog verder vereenvoudigen:
+\[
+  \fn{Mult} \ident \lambd[ab][\lambd[f][a (b f)]].
+\]
+
+Maar dan moeten we eerst $\eta$-reductie uitleggen.
+\end{editorial}
+
+\begin{prop}\ollabel{prop:mult-exp-ld}
+De vermenigvuldiging en de machtsverheffing kunnen worden !!{lambda defined} door de termen
+\begin{align*}
+  \fn{Mult}' & \ident \lambd[ab][a (\fn{Add}\, b) \num{0}] \text{ en}\\
+  \fn{Exp}'  & \ident \lambd[be][e (\fn{Mult}\, b) \num{1}].
+\end{align*}
+\end{prop}
+
+\begin{proof}
+  Oefening.
+\end{proof}
+
+\begin{prob}
+  Leg uit waarom de definities van vermenigvuldiging en machtsverheffing in \olref{prop:mult-exp-ld} werken.
+\end{prob}
+
+\begin{editorial}
+Een verrassend eenvoudige definitie van de machtsverheffing als $\lambd$-term is:
+\[
+  \fn{Exp} \ident \lambd[be][e b].
+\]
+Het eerste argument $b$ is het grondtal en het tweede, $e$, is de exponent. Intuïtief is $e b$ volgens onze codering van getallen gelijk aan $b^e$. Zonder $\eta$-reductie werkt dit echter niet voor de exponent~$0$.
+\end{editorial}
+
+De voorganger en de aftrekking zijn op Church-getallen minder gemakkelijk te definiëren dan men zou denken: daarvoor moeten we paren coderen.
+
+\end{document}

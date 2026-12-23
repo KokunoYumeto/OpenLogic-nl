@@ -1,0 +1,262 @@
+% part: intuitionistic-logic
+% chapter: introduction
+% section: natural-deduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{int}{int}{ntd}
+
+\olsection{Natuurlijke deductie}
+
+Natuurlijke deductie zonder de regels $\FalseCl$ is een gebruikelijk
+!!{derivation}{}ssysteem voor de intuïtionistische logica. We herhalen
+hier de regels en geven de motivatie ervoor aan met behulp van de
+BHK-interpretatie. In elk van de gevallen kunnen we een regel opvatten als
+een regel die ons laat concluderen dat als er constructies van de
+premissen zijn, er ook een constructie van de conclusie is.
+
+Omdat !!{derivation}s in de natuurlijke deductie niet-opgeheven aannamen
+hebben, moeten we zo'n !!{derivation}, bijvoorbeeld van $!A$ uit
+!!{undischarged} aannamen~$\Gamma$, zien als een functie die constructies
+van alle $!B \in \Gamma$ omzet in een constructie van~$!A$. Als er
+!!a{derivation} van~$!A$ is zonder !!{undischarged} aannamen, dan is er
+een constructie van~$!A$ in de betekenis van de BHK-interpretatie. In deze
+bespreking laten we~$\Gamma$ echter weg waar zij niet nodig is.
+
+Een aanname~$!A$ is op zichzelf !!a{derivation} van~$!A$ uit de
+!!{undischarged} aanname~$!A$. Dit strookt met de BHK-interpretatie: de
+identieke functie op constructies zet elke constructie van~$!A$ om in een
+constructie van~$!A$.
+
+\subsection{Conjunctie}
+
+\begin{defish}
+\AxiomC{$!A$}
+\AxiomC{$!B$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!A \land !B$}
+\DisplayProof
+\hfill
+\begin{tabular}{l}
+\AxiomC{$!A \land !B$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!A$}
+\DisplayProof
+\\[3ex]
+\AxiomC{$!A \land !B$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!B$}
+\DisplayProof
+\end{tabular}
+\end{defish}
+
+Stel dat we constructies $N_1$ en $N_2$ van respectievelijk $!A_1$ en
+$!A_2$ hebben. Dan hebben we ook een constructie van $!A_1 \land !A_2$,
+namelijk het paar $\tuple{N_1, N_2}$.
+
+Een constructie van $!A_1 \land !A_1$ is volgens de BHK-interpretatie een
+paar $\tuple{N_1, N_2}$. Neem dus aan dat we zo'n paar hebben. Dan hebben
+we ook een constructie van elk van beide conjuncten: $N_1$ is een
+constructie van~$!A_1$ en $N_2$ is een constructie van $!A_2$.
+
+\subsection{Implicatie}
+
+\begin{defish}
+  \AxiomC{$\Discharge{!A}{u}$}
+  \DeduceC{$!B$}
+  \DischargeRule{$\Intro{\lif}$}{u}
+  \UnaryInfC{$!A \lif !B$}
+  \DisplayProof
+\hfill
+  \AxiomC{$!A \lif !B$}
+  \AxiomC{$!A$}
+  \RightLabel{$\Elim{\lif}$}
+  \BinaryInfC{$!B$}
+  \DisplayProof
+\end{defish}
+
+Als we !!a{derivation} hebben van~$!B$ uit de !!{undischarged}
+aanname~$!A$, dan is er een functie~$f$ die constructies van~$!A$ omzet in
+constructies van~$!B$. Diezelfde functie is een constructie van $!A \lif
+!B$. Dus als er van de premisse van $\Intro\lif$ een constructie is onder
+voorwaarde van een constructie van~$!A$, dan is er een constructie van de
+conclusie $!A \lif !B$.
+
+Stel omgekeerd dat er constructies~$N$ van $!A$ en $f$ van $!A \lif !B$
+zijn. Een constructie van $!A \lif !B$ is een functie die constructies van
+$!A$ omzet in constructies van~$!B$. Dus is $f(N)$ een constructie
+van~$!B$, en er is dus een constructie van de conclusie van $\Elim\lif$.
+
+\subsection{Disjunctie}
+
+\begin{defish}
+\begin{tabular}{l}
+\AxiomC{$!A$}
+\RightLabel{\Intro{\lor}}
+\UnaryInfC{$!A \lor !B$}
+\DisplayProof
+\\[3ex]
+\AxiomC{$!B$}
+\RightLabel{\Intro{\lor}}
+\UnaryInfC{$!A \lor !B$}
+\DisplayProof
+\end{tabular}
+\hfill
+\AxiomC{$!A \lor !B$}
+\AxiomC{$\Discharge{!A}{n}$}
+\DeduceC{$!C$}
+\AxiomC{$\Discharge{!B}{n}$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lor}}{n}
+\TrinaryInfC{$!C$}
+\DisplayProof
+\end{defish}
+
+Als we een constructie~$N_i$ van~$!A_i$ hebben, kunnen we die omzetten in
+een constructie~$\tuple{i, N_i}$ van~$!A_1 \lor !A_2$. Stel omgekeerd dat
+we een constructie van~$!A_1 \lor !A_2$ hebben, dus een paar $\tuple{i,
+N_i}$ waarbij $N_i$ een constructie van~$!A_i$ is, en ook functies $f_1$
+en $f_2$ die constructies van respectievelijk $!A_1$ en $!A_2$ omzetten in
+constructies van~$!C$. Dan is $f_i(N_i)$ een constructie van~$!C$, de
+conclusie van~$\Elim\lor$.
+
+\subsection{Absurditeit}
+
+\begin{defish}
+  \AxiomC{$\lfalse$}
+  \RightLabel{\FalseInt}
+  \UnaryInfC{$!A$}
+  \DisplayProof
+\end{defish}
+
+Als we !!a{derivation} hebben van~$\lfalse$ uit de !!{undischarged}
+aannamen~$!B_1$, \dots, $!B_n$, dan is er een functie~$f(M_1,
+\dots, M_n)$ die constructies van $!B_1$, \dots, $!B_n$ omzet in een
+constructie van~$\lfalse$. Omdat er van $\lfalse$ geen constructie is,
+kunnen er ook niet van alle $!B_1$, \dots, $!B_n$ constructies zijn.
+Daarom heeft $f$ ook de volgende eigenschap: \emph{als} $M_1$, \dots,
+$M_n$ constructies van respectievelijk $!B_1$, \dots, $!B_n$ zijn,
+\emph{dan} is $f(M_1, \dots, M_n)$ een constructie van~$!A$.
+
+\subsection{Regels voor $\lnot$}
+
+Omdat $\lnot !A$ is gedefinieerd als $!A \lif \lfalse$, hebben we strikt
+genomen geen regels voor~$\lnot$ nodig. Maar als we ze wel hadden, zouden
+ze er zo uitzien:
+
+\begin{defish}
+\AxiomC{$\Discharge{!A}{n}$}
+\noLine
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{n}
+\UnaryInfC{$\lnot !A$}
+\DisplayProof
+\hfill
+\AxiomC{$\lnot !A$}
+\AxiomC{$!A$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\DisplayProof
+\end{defish}
+
+
+\subsection{Voorbeelden van \printtoken{p}{derivation}}
+
+\begin{enumerate}
+\item $\Proves !A \lif (\lnot !A \lif \lfalse)$, dat wil zeggen $\Proves !A
+  \lif ((!A \lif \lfalse) \lif \lfalse)$
+  \begin{prooftree}
+    \AxiomC{$\Discharge{!A}{2}$}
+    \AxiomC{$\Discharge{!A \lif \lfalse}{1}$}
+    \RightLabel{\Elim\lif}
+    \BinaryInfC{$\lfalse$}
+    \DischargeRule{\Intro\lif}{1}
+    \UnaryInfC{$(!A \lif \lfalse)\lif \lfalse$}
+    \DischargeRule{\Intro\lif}{2}
+    \UnaryInfC{$!A \lif (!A \lif \lfalse) \lif \lfalse$}
+  \end{prooftree}
+
+\item $\Proves ((!A \land !B) \lif !C) \lif (!A \lif (!B \lif !C))$
+  \begin{prooftree}
+    \AxiomC{$\Discharge{(!A \land !B) \lif !C}{3}$}
+    \AxiomC{$\Discharge{!A}{2}$}
+    \AxiomC{$\Discharge{!B}{1}$}
+    \RightLabel{\Intro\land}
+    \BinaryInfC{$!A \land !B$}
+    \RightLabel{\Elim\lif}
+    \BinaryInfC{$!C$}
+    \DischargeRule{\Intro\lif}{1}
+    \UnaryInfC{$!B \lif !C$}
+    \DischargeRule{\Intro\lif}{2}
+    \UnaryInfC{$!A \lif (!B \lif !C)$}
+    \DischargeRule{\Intro\lif}{3}
+    \UnaryInfC{$((!A \land !B) \lif !C) \lif (!A \lif (!B \lif !C))$}
+  \end{prooftree}
+
+\item $\Proves \lnot(!A \land \lnot !A)$, dat wil zeggen $\Proves (!A \land (!A
+  \lif \lfalse))\lif \lfalse$
+  \begin{prooftree}
+    \AxiomC{$\Discharge{!A \land (!A \lif \lfalse)}{1}$}
+    \RightLabel{\Elim\land}
+    \UnaryInfC{$!A \lif \lfalse$}
+    \AxiomC{$\Discharge{!A \land (!A \lif \lfalse)}{1}$}
+    \RightLabel{\Elim\land}
+    \UnaryInfC{$!A$}
+    \RightLabel{\Elim\lif}
+    \BinaryInfC{$\lfalse$}
+    \DischargeRule{\Intro\lif}{1}
+    \UnaryInfC{$(!A \land (!A \lif \lfalse))\lif \lfalse$}
+  \end{prooftree}
+
+\item $\Proves \lnot\lnot(!A \lor \lnot !A)$, dat wil zeggen $\Proves ((!A \lor
+  (!A \lif \lfalse))\lif \lfalse)\lif \lfalse$
+  \begin{prooftree}\hskip-3em
+    \AxiomC{$\Discharge{(!A \lor (!A \lif \lfalse))\lif \lfalse}{2}$}
+    \AxiomC{$\Discharge{(!A \lor (!A \lif \lfalse))\lif \lfalse}{2}$}
+    \AxiomC{$\Discharge{!A}{1}$}
+    \RightLabel{\Intro\lor}
+    \UnaryInfC{$!A \lor (!A \lif \lfalse)$}
+    \RightLabel{\Elim\lif}
+    \BinaryInfC{$\lfalse$}
+    \DischargeRule{\Intro\lif}{1}
+    \UnaryInfC{$!A \lif \lfalse$}
+    \RightLabel{\Intro\lor}
+    \UnaryInfC{$!A \lor (!A \lif \lfalse)$}
+    \RightLabel{\Elim\lif}
+    \insertBetweenHyps{\hskip -4em}
+    \BinaryInfC{$\lfalse$}
+    \DischargeRule{\Intro\lif}{2}
+    \UnaryInfC{$((!A \lor (!A \lif \lfalse))\lif \lfalse)\lif \lfalse$}
+  \end{prooftree}
+\end{enumerate}
+
+\begin{prop}
+  Als $\Gamma \Proves !A$ in de natuurlijke deductie voor de
+  intuïtionistische logica, dan $\Gamma \Proves !A$ in de klassieke
+  logica. In het bijzonder geldt: als $!A$ een intuïtionistische stelling
+  is, dan is zij ook een klassieke stelling.
+\end{prop}
+
+\begin{proof}
+  Elke regel van de natuurlijke deductie is ook een regel van de
+  klassieke natuurlijke deductie. Elke !!{derivation} in de
+  intuïtionistische logica is dus ook !!a{derivation} in de klassieke
+  logica.
+\end{proof}
+
+\begin{prob}
+  Geef !!{derivation}s in de intuïtionistische logica van de volgende !!{formula}s:
+  \begin{enumerate}
+    \item $(\lnot !A \lor !B) \lif (!A \lif !B)$
+    \item $\lnot\lnot\lnot !A \lif \lnot !A$
+    \item $\lnot\lnot (!A \land !B) \liff (\lnot\lnot !A\land \lnot \lnot !B)$
+    \item $\lnot (!A \lor !B) \liff (\lnot !A \land \lnot !B)$
+    \item $(\lnot !A \lor \lnot !B) \lif \lnot (!A \land !B)$
+    \item $\lnot\lnot ( !A \land !B) \lif  (\lnot\lnot !A \lor
+    \lnot\lnot !B)$
+  \end{enumerate}
+\end{prob}
+
+\end{document}

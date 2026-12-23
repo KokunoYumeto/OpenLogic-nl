@@ -1,0 +1,253 @@
+% Part: methods
+% Chapter: proofs
+% Section: inference-patterns
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{mth}{prf}{pat}
+
+\olsection{Redeneerpatronen}
+
+Een bewijs is opgebouwd uit afzonderlijke gevolgtrekkingen. Wanneer we een gevolgtrekking maken, geven we dat meestal aan
+met een woord als ``dus'', ``daarom'' of ``bijgevolg''. De gevolgtrekking berust vaak op een of twee feiten waarover we in
+ons bewijs al beschikken: iets wat we hebben aangenomen, of iets wat we al met een gevolgtrekking hebben geconcludeerd.
+Voor de duidelijkheid kunnen we die feiten van een label voorzien, en in de gevolgtrekking geven we dan aan welke andere
+beweringen we gebruiken. Vaak bevat een gevolgtrekking ook een uitleg \emph{waarom} onze nieuwe conclusie volgt uit wat
+eraan voorafgaat. Sommige redeneerpatronen kom je in bewijzen heel vaak tegen; hieronder
+nemen we er een aantal door. Sommige redeneerpatronen, zoals bewijzen met inductie, zijn ingewikkelder (en worden later
+besproken).
+
+Eén redeneerpatroon hebben we al besproken: het uitpakken, of toepassen, van een definitie. Wanneer we een definitie
+uitpakken, formuleren we iets waarin het definiendum voorkomt opnieuw met behulp van het definiens. Stel bijvoorbeeld
+dat we in de loop van een bewijs al hebben vastgesteld dat $D = E$ (a). Dan kunnen we de definitie van $=$ voor
+verzamelingen toepassen en concluderen: ``Uit (a) volgt dus per definitie dat elk !!{element} van~$D$ !!a{element} van~$E$
+is, en omgekeerd.''
+
+Enigszins verwarrend is dat we de rechtvaardiging van een gevolgtrekking vaak niet opschrijven op het moment dat we haar
+maken, maar daarvoor. Stel dat we nog niet hebben bewezen dat $D = E$, maar dat wel willen. Als $D = E$ de conclusie is
+waar we naartoe willen, dan kunnen we ook dit doel anders formuleren door de definitie toe te passen: om $D = E$ te
+bewijzen, moeten we bewijzen dat elk !!{element} van~$D$ !!a{element} van~$E$ is, en omgekeerd. Ons bewijs krijgt dus de
+vorm: (a) bewijs dat elk !!{element} van~$D$ !!a{element} van~$E$ is; (b) elk !!{element} van~$E$ is !!a{element} van~$D$;
+(c) dus volgt uit (a) en (b) volgens de definitie van $=$ dat $D = E$. Maar zo zouden we het gewoonlijk niet opschrijven.
+In plaats daarvan schrijven we bijvoorbeeld zoiets als
+\begin{quote}
+We willen laten zien dat $D = E$. Volgens de definitie van~$=$ komt dat erop neer te laten zien dat elk !!{element}
+van~$D$ !!a{element} van~$E$ is, en omgekeerd.
+
+(a) \dots (een bewijs dat elk !!{element} van~$D$ !!a{element} van~$E$ is) \dots
+
+(b) \dots (een bewijs dat elk !!{element} van~$E$ !!a{element} van~$D$ is) \dots
+\end{quote}
+
+\subsection{Een conjunctie gebruiken}
+
+Misschien is het eenvoudigste redeneerpatroon wel dat we een van de conjuncten van een conjunctie als conclusie trekken.
+Met andere woorden: als we hebben aangenomen of al bewezen dat $p$ en~$q$, dan mogen we concluderen dat~$p$ (en ook
+dat~$q$). Deze gevolgtrekking is zo elementair dat zij vaak niet wordt vermeld. Zodra we bijvoorbeeld de definitie van $D
+= E$ hebben uitgepakt, hebben we vastgesteld dat elk !!{element} van~$D$ !!a{element} van~$E$ is, en omgekeerd. Daaruit
+kunnen we concluderen dat elk !!{element} van~$E$ !!a{element} van~$D$ is (dat is het deel ``en omgekeerd'').
+
+\subsection{Een conjunctie bewijzen}
+
+Soms heeft wat u moet bewijzen de vorm van een conjunctie; de opdracht luidt dan: ``bewijs $p$ en $q$.'' In dat geval hoeft
+u alleen maar twee dingen te doen: $p$ bewijzen, en daarna $q$ bewijzen. U kunt uw bewijs in twee delen splitsen en die
+voor de duidelijkheid van een label voorzien. Bij uw eerste aantekeningen kunt u ``(1) Bewijs $p$'' boven aan de bladzijde
+schrijven, en ``(2) Bewijs $q$'' halverwege. (Natuurlijk kan het zijn dat er niet uitdrukkelijk om een bewijs van een
+conjunctie wordt gevraagd, maar dat u merkt dat u er in uw bewijs een moet bewijzen. Moet u bijvoorbeeld bewijzen dat $D =
+E$, dan ontdekt u, zodra u de definitie van~$=$ hebt uitgepakt, dat u moet bewijzen: elk !!{element} van~$D$ is
+!!a{element} van~$E$ \emph{en} elk !!{element} van~$E$ is !!a{element} van~$D$.)
+
+\subsection{Een disjunctie bewijzen}
+
+Wanneer wat u bewijst de vorm heeft van een disjunctie (dat wil zeggen een bewering van de vorm ``$p$ of $q$''), is het
+voldoende te laten zien dat een van de disjuncten waar is. Maar het komt eigenlijk nooit voor dat een van beide disjuncten
+zomaar uit de aannamen van uw stelling volgt. Vaker zijn de aannamen van uw stelling zelf disjunctief, of laat u zien dat
+alle dingen van een bepaalde soort een van twee eigenschappen hebben, terwijl sommige van die dingen de ene en andere de
+andere eigenschap hebben. Dan komt een bewijs met gevalsonderscheid van pas (zie hieronder).
+
+\subsection{Conditioneel bewijs}
+
+Veel stellingen die u zult tegenkomen, hebben een conditionele vorm (laat zien dat als $p$ geldt, ook $q$ waar is). Zulke bewijzen zijn aangenaam eenvoudig op te zetten: neem gewoon het antecedent van de conditionele bewering (hier $p$) aan en
+bewijs daaruit de conclusie~$q$. Als uw stelling dus luidt: ``Als $p$, dan $q$'', dan begint u uw bewijs met ``neem $p$ aan''
+en moet u aan het eind $q$ hebben bewezen.
+
+Conditionele beweringen kunnen op verschillende manieren worden geformuleerd. In plaats van ``Als $p$, dan $q$'' kan een
+stelling dus ook zeggen dat ``$p$ alleen als $q$'', ``$q$ als $p$'' of ``$q$, mits $p$''. Dat betekent allemaal hetzelfde, en
+steeds moet u $p$ aannemen en uit die aanname $q$ bewijzen. U herinnert zich dat een biconditionele bewering (``$p$ dan en
+slechts dan als $q$'') eigenlijk uit twee samengevoegde conditionele beweringen bestaat: als $p$, dan $q$, en als $q$, dan
+$p$. U hoeft dus alleen maar twee keer een conditioneel bewijs te geven: een voor de eerste conditionele bewering en een
+voor de tweede. Soms kunt u een bewering met ``dan en slechts dan als'' echter ook bewijzen door een aantal andere
+beweringen met ``dan en slechts dan als'' aaneen te schakelen, zodat u begint met ``$p$'' en eindigt met ``$q$''; maar dan
+moet u er wel voor zorgen dat elke stap echt een ``dan en slechts dan als'' is.
+
+\subsection{Universele beweringen}
+
+Een universele bewering gebruiken is eenvoudig: wat voor alles waar is, is waar voor elk ding afzonderlijk. Als de
+hypothese van uw bewijs bijvoorbeeld $A \subseteq B$ is, dan betekent dat (als we de definitie van~$\subseteq$ uitpakken)
+dat voor elke $x \in A$ geldt dat $x \in B$. Weet u al dat $z \in A$, dan kunt u dus concluderen dat $z \in B$.
+
+Een universele bewering bewijzen lijkt misschien wat lastiger. Meestal hebben zulke beweringen de volgende vorm: ``Als $x$
+de eigenschap~$P$ heeft, dan heeft $x$ de eigenschap~$Q$'' of ``Alle $P$'s zijn $Q$'s.'' Natuurlijk past een bewering niet
+altijd precies in deze vorm, en het vergt enige oefening om uit te vinden wat u nu eigenlijk moet bewijzen. Maar: vaak moeten we bewijzen dat alle objecten met een bepaalde eigenschap ook een bepaalde andere eigenschap hebben.
+
+Om een universele bewering te bewijzen, voert u namen of variabelen in voor de dingen die de ene eigenschap hebben, en
+laat u vervolgens zien dat ze ook de andere eigenschap hebben. We zouden het zo kunnen zeggen: om iets te bewijzen voor
+\emph{alle}~$P$'s, moet u het bewijzen voor een \emph{willekeurige}~$P$. En de ingevoerde naam is een naam voor een
+willekeurige~$P$. Als namen voor zulke willekeurige dingen gebruiken we gewoonlijk losse letters, en daarvoor bestaan
+meestal afspraken: zo gebruiken we $n$ voor natuurlijke getallen, $!A$ voor !!{formula}s, $A$ voor verzamelingen, $f$ voor
+functies, enzovoort.
+
+De kunst is om in het hele bewijs de algemeenheid te bewaren. U begint met de aanname dat een willekeurig object (``$x$'')
+de eigenschap~$P$ heeft, en u laat zien (alleen op grond van definities of van wat u mag aannemen) dat $x$ de
+eigenschap~$Q$ heeft. Omdat u niet hebt vastgelegd wat $x$ precies is, behalve dat het de eigenschap $P$ heeft, kunt u dan
+beweren dat alles met eigenschap $P$ de eigenschap~$Q$ heeft. Kortom, $x$ is de plaatsvervanger van \emph{alle} dingen met eigenschap~$P$.
+
+\begin{prop}
+  Voor alle verzamelingen $A$ en $B$ geldt $A \subseteq A \cup B$.
+\end{prop}
+
+\begin{proof}
+  Laat $A$ en $B$ willekeurige verzamelingen zijn. We willen laten zien dat $A \subseteq A \cup B$. Volgens de definitie van
+  $\subseteq$ komt dat neer op: voor elke $x$, als $x \in A$, dan $x \in A \cup B$. Laat $x \in A$ dus een willekeurig
+  !!{element} van~$A$ zijn. We moeten laten zien dat $x \in A \cup B$. Omdat $x \in A$, geldt $x \in A$ of $x \in B$. Dus
+  $x \in \Setabs{x}{x \in A \lor x \in B}$. Maar dat betekent, volgens de definitie van $\cup$, dat $x \in A \cup B$.
+\end{proof}
+
+\subsection{Bewijs met gevalsonderscheid}
+
+Stel dat u een disjunctie als aanname hebt, of als conclusie die al is vastgesteld: u hebt aangenomen of bewezen dat $p$ of
+$q$ waar is. U wilt $r$ bewijzen. Dat doet u in twee stappen: eerst neemt u aan dat $p$ waar is en bewijst u~$r$, daarna
+neemt u aan dat $q$ waar is en bewijst u opnieuw~$r$. Dit werkt omdat we aannemen of weten dat een van de twee alternatieven
+geldt. De twee stappen laten zien dat elk van beide alternatieven voldoende is voor de waarheid van~$r$. (Zijn ze allebei
+waar, dan hebben we niet één maar twee redenen waarom $r$~waar is. Het is niet nodig apart te bewijzen dat $r$~waar is onder
+de aanname dat zowel $p$ als~$q$.) Om aan te geven wat we doen, kondigen we aan dat we ``gevallen onderscheiden''. Stel
+bijvoorbeeld dat we weten dat $x \in B \cup C$. $B \cup C$ is gedefinieerd als $\Setabs{x}{x \in B \text{ of } x \in C}$. Met
+andere woorden, per definitie geldt $x \in B$ of $x \in C$. Om hieruit te bewijzen dat $x \in A$, nemen we eerst aan dat $x
+\in B$ en bewijzen we uit deze aanname dat $x \in A$, en vervolgens nemen we aan dat $x \in C$ en bewijzen we ook daaruit dat
+$x \in A$. U schrijft dan ``We onderscheiden gevallen'' onder de aanname, daaronder ``Geval (1): $x \in B$'', en halverwege de
+bladzijde ``Geval (2): $x \in C$''. Daarna vult u de bovenste en de onderste helft van de bladzijde in.
+
+Een bewijs met gevalsonderscheid is vooral nuttig als wat u bewijst zelf disjunctief is. Een eenvoudig voorbeeld:
+
+\begin{prop}
+Stel dat $B \subseteq D$ en $C \subseteq E$. Dan $B \cup C \subseteq D \cup E$.
+\end{prop}
+
+\begin{proof}
+  Neem aan (a) dat $B \subseteq D$ en (b) dat $C \subseteq E$. Per definitie is elke $x \in B$ ook $\in D$ (c) en is elke $x \in
+  C$ ook $\in E$ (d). Om te laten zien dat $B \cup C \subseteq D \cup E$, moeten we laten zien dat als $x \in B \cup C$, dan
+  $x \in D \cup E$ (volgens de definitie van $\subseteq$). Er geldt $x \in B \cup C$ dan en slechts dan als $x \in B$ of $x \in
+  C$ (volgens de definitie van~$\cup$). Analoog geldt $x \in D \cup E$ dan en slechts dan als $x \in D$ of $x \in E$. We moeten
+  dus laten zien: voor elke $x$, als $x \in B$ of $x \in C$, dan $x \in D$ of $x \in E$.
+
+  \begin{quote}
+  Tot nu toe hebben we alleen definities uitgepakt!{} We hebben onze propositie opnieuw geformuleerd zonder $\subseteq$ en
+  $\cup$, en wat overblijft is het bewijs van een universele conditionele bewering. Zoals we hierboven hebben besproken, doen
+  we dat door aan te nemen dat $x$ iets is waarvoor het ``als''-deel waar is, en vervolgens te laten zien dat ook het
+  ``dan''-deel waar is. Met andere woorden, we nemen aan dat $x \in B$ of $x \in C$, en laten zien dat $x \in D$ of $x \in
+  E$.\footnote{Deze alinea legt alleen uit wat we doen; zij hoort niet bij het bewijs, en u hoeft niet zo in detail te treden
+  wanneer u uw eigen bewijzen opschrijft.}
+  \end{quote}
+
+  Stel dat $x \in B$ of $x \in C$. We moeten laten zien dat $x \in D$ of $x \in E$. We onderscheiden gevallen.
+
+  Geval 1: $x \in B$. Volgens (c) geldt $x \in D$. Dus $x \in D$ of $x \in E$. (Hier hebben we de gevolgtrekking gemaakt die in
+  de vorige deelparagraaf is besproken!)
+
+  Geval 2: $x \in C$. Volgens (d) geldt $x \in E$. Dus $x \in D$ of $x \in E$.
+ \end{proof}
+
+\subsection{Een existentiebewering bewijzen}
+
+Als u een existentiebewering moet bewijzen, heeft de vraag meestal de vorm ``bewijs dat er een~$x$ is waarvoor $\dots x
+\dots$'', dat wil zeggen dat een of ander object de eigenschap heeft die door ``$\dots x \dots$'' wordt beschreven. In dat
+geval moet u een geschikt object aanwijzen en laten zien dat het de vereiste eigenschap heeft. Dat klinkt eenvoudig, maar zo'n
+bewijs kan lastig zijn. Meestal houdt het in dat u een object \emph{construeert} of \emph{definieert} en bewijst dat het zo
+gedefinieerde object de vereiste eigenschap heeft. Het kan moeilijk zijn het juiste object te vinden, het kan moeilijk zijn te
+bewijzen dat het de vereiste eigenschap heeft, en soms is het zelfs lastig te laten zien dat u er überhaupt in bent geslaagd
+een object te definiëren!{}
+
+In het algemeen schrijft u dit op door het object te specificeren, bijvoorbeeld ``laat $x$ \dots{} zijn'' (waarbij \dots{}
+aangeeft welk object u bedoelt), eventueel te bewijzen dat $\dots$ inderdaad een object beschrijft dat bestaat, en dan te laten
+zien dat $x$ de eigenschap~$Q$ heeft. Een eenvoudig voorbeeld:
+
+\begin{prop}
+  Stel dat $x \in B$. Dan is er een~$A$ waarvoor $A \subseteq B$ en $A \neq \emptyset$.
+\end{prop}
+
+\begin{proof}
+  Neem aan dat $x \in B$. Zij $A = \{x\}$.
+  \begin{quote}
+    Hier hebben we de verzameling~$A$ gedefinieerd door haar !!{element}s op te sommen. Omdat we aannemen dat $x$ een object is,
+    en omdat we altijd een verzameling kunnen vormen door haar !!{element}s op te sommen, hoeven we hier niet te laten zien dat
+    we er inderdaad in zijn geslaagd een verzameling~$A$ te definiëren. We moeten echter nog wel laten zien dat $A$ de
+    eigenschappen heeft die de propositie vereist. Zonder dat is het bewijs niet volledig!{}
+  \end{quote}
+  Omdat $x \in A$, geldt $A \neq \emptyset$.
+  \begin{quote}
+    Dit berust op de definitie van $A$ als $\{x\}$ en op de voor de hand liggende feiten dat $x \in \{x\}$ en $x \notin
+    \emptyset$.
+  \end{quote}
+  Omdat $x$ het enige !!{element} van~$\{x\}$ is en $x \in B$, is elk !!{element} van~$A$ ook !!a{element} van~$B$. Volgens de
+  definitie van~$\subseteq$ geldt dus $A \subseteq B$.
+\end{proof}
+
+\subsection{Existentiebeweringen gebruiken}
+
+Stel dat u weet dat een existentiebewering waar is (u hebt haar bewezen, of het is een hypothese die u mag gebruiken),
+bijvoorbeeld ``voor zekere~$x$ geldt $x \in A$'' of ``er is een $x \in A$''. Als u haar in uw bewijs wilt gebruiken, kunt u gewoon
+doen alsof u een naam hebt voor een van de dingen die volgens uw hypothese bestaan. Omdat $A$ ten minste één ding bevat, zijn er
+dingen waarnaar die naam zou kunnen verwijzen. Misschien kunt u er natuurlijk geen aanwijzen of nader beschrijven (behalve dat
+het $\in A$ is). Maar voor het bewijs kunt u doen alsof u er een hebt aangewezen en het een naam geven. Het is belangrijk een
+naam te kiezen die u nog niet hebt gebruikt (en die niet in uw hypothesen voorkomt), anders kan het misgaan. In uw bewijs geeft
+u dit aan door van ``voor zekere $x$ geldt $x \in A$'' over te gaan op ``Zij $a \in A$''. Nu kunt u over~$a$ redeneren, andere
+hypothesen gebruiken, enzovoort, tot u bij een conclusie komt, $p$. Als $a$ in $p$ niet meer voorkomt, is $p$ onafhankelijk van
+de aanname dat $a \in A$, en hebt u laten zien dat $p$ alleen uit de aanname ``voor zekere $x$ geldt $x \in A$'' volgt.
+
+\begin{prop}
+Als $A \neq \emptyset$, dan $A \cup B \neq \emptyset$.
+\end{prop}
+
+\begin{proof}
+  Stel dat $A \neq \emptyset$. Dus voor zekere $x$ geldt $x \in A$.
+  \begin{quote}
+    Hier hebben we eerst alleen de hypothese van de propositie anders geformuleerd. In deze hypothese, $A \neq \emptyset$, zit een
+    existentiebewering verborgen, die u pas te zien krijgt als u een paar definities uitpakt. Volgens de definitie van $=$ geldt $A
+    = \emptyset$ dan en slechts dan als elke $x \in A$ ook $\in \emptyset$ is en elke $x \in \emptyset$ ook $\in A$. Als we beide
+    kanten ontkennen, krijgen we: $A \neq \emptyset$ dan en slechts dan als een of andere $x \in A$ $\notin \emptyset$ is of een of
+    andere $x \in \emptyset$ $\notin A$ is. Omdat niets $\in \emptyset$ is, kan het tweede disjunct nooit waar zijn, en ``$x \in A$ en
+    $x \notin \emptyset$'' komt neer op alleen $x \in A$. Dus $x \neq \emptyset$ dan en slechts dan als voor zekere $x$ geldt dat $x
+    \in A$. Dat is een existentiebewering. Die gebruiken we nu door een naam in te voeren voor een van de !!{element}s van~$A$:
+  \end{quote}
+  Zij $a \in A$.
+  \begin{quote}
+    Nu hebben we een naam ingevoerd voor een van de dingen~$\in A$. We redeneren verder over~$a$, maar we letten erop dat we alleen
+    aannemen dat $a \in A$, en verder niets:
+  \end{quote}
+  Omdat $a \in A$, geldt $a \in A \cup B$ volgens de definitie van~$\cup$. Dus voor zekere $x$ geldt $x \in A \cup B$, dat wil zeggen,
+  $A \cup B \neq \emptyset$.
+  \begin{quote}
+    In die laatste stap gingen we van ``$a \in A \cup B$'' over op ``voor zekere $x$ geldt $x \in A \cup B$''. Daarin komt $a$ niet
+    meer voor, dus weten we dat ``voor zekere $x$ geldt $x \in A \cup B$'' alleen al uit ``voor zekere $x$ geldt $x \in A$'' volgt.
+    Maar dat betekent dat $A \cup B \neq \emptyset$.
+  \end{quote}
+\end{proof}
+
+Het is misschien een goede gewoonte om gebonden variabelen als ``$x$'' gescheiden te houden van hypothetische namen als $a$, zoals wij
+deden. In de praktijk doen we dat echter vaak niet en gebruiken we gewoon $x$, bijvoorbeeld zo:
+\begin{quote}
+Stel dat $A \neq \emptyset$, dat wil zeggen, er is een $x \in A$. Volgens de definitie van $\cup$ geldt $x \in A \cup B$. Dus $A \cup B
+\neq \emptyset$.
+\end{quote}
+Wanneer u dit doet, moet u er echter extra op letten dat u voor verschillende existentiebeweringen verschillende $x$'en en $y$'s
+gebruikt. Het volgende is bijvoorbeeld \emph{geen} correct bewijs van ``Als $A \neq \emptyset$ en $B \neq \emptyset$, dan $A \cap B \neq
+\emptyset$'' (wat niet waar is).
+\begin{quote}
+Stel dat $A \neq \emptyset$ en $B \neq \emptyset$. Dus voor zekere $x$ geldt $x \in A$ en ook voor zekere $x$ geldt $x \in B$. Omdat $x \in
+A$ en $x \in B$, geldt $x \in A \cap B$ volgens de definitie van~$\cap$. Dus $A \cap B \neq \emptyset$.
+\end{quote}
+Ziet u waar de onjuiste stap wordt gezet, en kunt u uitleggen waarom het resultaat niet geldt?
+
+\end{document}

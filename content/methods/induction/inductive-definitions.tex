@@ -1,0 +1,96 @@
+% Part: methods
+% Chapter: induction
+% Section: inductive-definitions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{mth}{ind}{idf}
+
+\olsection{Inductieve definities}
+
+In de logica definiëren we soorten objecten heel vaak \emph{inductief}: we geven regels voor wat als een object van de te definiëren soort telt, en die regels leggen uit hoe we uit oude objecten van die soort
+nieuwe objecten van die soort krijgen. Zo definiëren we vaak bijzondere soorten symboolrijen, zoals de termen en !!{formula}s van een taal, met inductie. Beschouw als eenvoudig voorbeeld symboolrijen die bestaan
+uit de letters $\mathrm{a}$, $\mathrm{b}$, $\mathrm{c}$, $\mathrm{d}$, het symbool~$\circ$ en de haken $[$ en $]$, zoals ``$[[\mathrm{c} \circ \mathrm{d}][$'', ``$[\mathrm{a}[]\circ]$'', ``$\mathrm{a}$'' of
+``$[[\mathrm{a} \circ \mathrm{b}]\circ \mathrm{d}]$''. U hebt waarschijnlijk het gevoel dat er met de eerste twee rijen iets ``mis'' is: in de eerste zijn de haken helemaal niet ``in evenwicht'', en misschien vindt u dat
+de ``$\circ$'' uitdrukkingen moet ``verbinden'' die zelf ook iets betekenen. De derde en de vierde rij zien er beter uit: bij elke ``$[$'' hoort een sluitende ``$]$'' (als er al haken zijn), en bij elke $\circ$
+vinden we aan weerszijden ``nette'' uitdrukkingen, omgeven door een paar haken.
+
+We willen precies vastleggen wat als een ``nette term'' telt. Om te beginnen is elke letter op zichzelf net. Alles wat niet alleen maar een letter is, moet van de vorm ``$[t \circ s]$'' zijn, waarbij $s$ en $t$ zelf
+net zijn. Omgekeerd, als $t$ en $s$ net zijn, dan kunnen we een nieuwe nette term vormen door er een $\circ$ tussen te zetten en er een paar haken omheen te plaatsen. Met deze bewerkingen kunnen we de verzameling van
+nette termen \emph{definiëren}. Dit is een \emph{inductieve definitie}.
+
+\begin{defn}[Nette termen]
+  De verzameling van \emph{nette termen} wordt als volgt inductief gedefinieerd:
+  \begin{enumerate}
+  \item Elke letter $\mathrm{a}$, $\mathrm{b}$, $\mathrm{c}$, $\mathrm{d}$ is een nette term.
+  \item Als $s_1$ en $s_2$ nette termen zijn, dan is $[s_1 \circ s_2]$ een nette term.
+  \item Niets anders is een nette term.
+  \end{enumerate}
+\end{defn}
+
+Volgens deze definitie telt iets als een nette term dan en slechts dan als het in een eindig aantal stappen kan worden geconstrueerd volgens de twee voorwaarden (1) en~(2). In de eerste stap construeren we alle nette
+termen die alleen uit een letter bestaan, dus
+\[
+\mathrm{a}, \mathrm{b}, \mathrm{c}, \mathrm{d}
+\]
+In de tweede stap passen we (2) toe op de termen die we hebben geconstrueerd. We krijgen
+\[
+[\mathrm{a} \circ \mathrm{a}], [\mathrm{a} \circ \mathrm{b}],
+[\mathrm{b} \circ \mathrm{a}], \dots, [\mathrm{d} \circ \mathrm{d}]
+\]
+voor alle combinaties van twee letters. In de derde stap passen we (2) opnieuw toe, op elk tweetal nette termen dat we tot dan toe hebben geconstrueerd. Zo krijgen we nieuwe nette termen, zoals $[\mathrm{a} \circ
+[\mathrm{a} \circ \mathrm{a}]]$, waarbij $t$ de term $\mathrm{a}$ uit stap~1 is en $s$ de term $[\mathrm{a} \circ \mathrm{a}]$ uit stap~2, en $[[\mathrm{b} \circ \mathrm{c}] \circ [\mathrm{d} \circ \mathrm{b}]]$,
+geconstrueerd uit de twee termen $[\mathrm{b} \circ \mathrm{c}]$ en $[\mathrm{d} \circ \mathrm{b}]$ uit stap~2. Enzovoort. Clausule (3) voorkomt dat iets wat niet op deze manier is geconstrueerd, de verzameling van
+nette termen binnensluipt.
+
+Merk op dat we nog niet hebben bewezen dat elke symboolrij die net ``aanvoelt'', ook volgens deze definitie net is. Het moet echter duidelijk zijn dat alles wat we kunnen construeren inderdaad ``net aanvoelt'': de haken
+zijn in evenwicht, en $\circ$ verbindt delen die zelf net zijn.
+
+Het belangrijkste kenmerk van inductieve definities is dat, als u iets over alle nette termen wilt bewijzen, de definitie u vertelt welke gevallen u moet nagaan. Als bijvoorbeeld gegeven is dat $t$ een nette term is, zegt de
+inductieve definitie hoe $t$ eruit kan zien: $t$ kan een letter zijn, of $t$ kan $[s_1 \circ s_2]$ zijn voor een paar nette termen $s_1$ en~$s_2$. Vanwege clausule (3) zijn dat de enige mogelijkheden.
+
+Wanneer we beweringen bewijzen over alle elementen van een inductief gedefinieerde verzameling, wordt de sterke vorm van inductie bijzonder belangrijk. Stel bijvoorbeeld dat we willen bewijzen dat voor elke nette term van
+lengte~$n$ het aantal $[$ daarin~$< n/2$ is. Dit kunnen we opvatten als een bewering over alle~$n$: voor elke $n$ is het aantal $[$ in een willekeurige nette term van lengte~$n$ $< n/2$.
+
+\begin{prop}
+  Voor elke $n$ is het aantal $[$ in een nette term van lengte~$n$ $< n/2$.
+\end{prop}
+
+\begin{proof}
+Om dit resultaat met (sterke) inductie te bewijzen, moeten we laten zien dat de volgende conditionele bewering waar is:
+\begin{quote}
+  Als voor elke $l < k$ elke nette term van lengte~$l$ $< l/2$ keer een $[$ bevat, dan bevat elke nette term van lengte~$k$ $< k/2$ keer een $[$.
+\end{quote}
+Om deze conditionele bewering te laten zien, nemen we aan dat haar antecedent waar is, dat wil zeggen dat voor elke $l<k$ nette termen van lengte~$l$ $< l/2$ keer een $[$ bevatten. Deze aanname noemen we de
+inductiehypothese. We willen laten zien dat hetzelfde geldt voor nette termen van lengte~$k$.
+
+Stel dus dat $t$ een nette term van lengte~$k$ is. Omdat nette termen inductief zijn gedefinieerd, zijn er twee gevallen: (1)~$t$ is een letter op zichzelf, of (2)~$t$ is $[s_1 \circ s_2]$ voor zekere nette termen $s_1$
+en~$s_2$.
+\begin{enumerate}
+\item $t$ is een letter. Dan is $k = 1$, en het aantal $[$ in $t$ is~$0$. Omdat $0 < 1/2$, geldt de bewering.
+\item $t$ is $[s_1 \circ s_2]$ voor zekere nette termen $s_1$ en~$s_2$. Laat $l_1$ de lengte van~$s_1$ zijn en $l_2$ de lengte van~$s_2$. Dan is de lengte~$k$ van $t$ gelijk aan $l_1+l_2+3$ (de lengten van $s_1$ en
+  $s_2$ plus drie symbolen $[$, $\circ$, $]$). Omdat $l_1+l_2+3$ altijd groter is dan $l_1$, geldt $l_1 < k$. Analoog geldt $l_2 < k$. De inductiehypothese is dus van toepassing op de termen $s_1$ en~$s_2$: het
+  aantal~$m_1$ van $[$ in $s_1$ is $< l_1/2$, en het aantal~$m_2$ van $[$ in~$s_2$ is $< l_2/2$.
+
+  Het aantal $[$ in $t$ is het aantal $[$ in~$s_1$, plus het aantal $[$ in~$s_2$, plus~$1$, dus $m_1 + m_2 + 1$. Omdat $m_1 < l_1/2$ en $m_2 < l_2/2$, geldt:
+  \[
+  m_1 + m_2 + 1 < \frac{l_1}{2} + \frac{l_2}{2} + 1 = \frac{l_1+l_2+2}{2} < \frac{l_1+l_2+3}{2} = k/2.
+  \]
+\end{enumerate}
+In beide gevallen hebben we (op grond van de inductiehypothese) laten zien dat het aantal $[$ in $t$ $< k/2$ is. Met sterke inductie volgt de propositie.
+\end{proof}
+
+\begin{prob}
+  Definieer de verzameling van supernette termen door
+  \begin{enumerate}
+  \item Elke letter $\mathrm{a}$, $\mathrm{b}$, $\mathrm{c}$, $\mathrm{d}$ is een supernette term.
+  \item Als $s$ een supernette term is, dan is $[s]$ dat ook.
+  \item Als $s_1$ en $s_2$ supernette termen zijn, dan is $[s_1 \circ s_2]$ dat ook.
+  \item Niets anders is een supernette term.
+  \end{enumerate}
+  Toon aan dat het aantal $[$ in een supernette term~$t$ van lengte~$n$ $\le n/2 +1$ is.
+\end{prob}
+
+\end{document}

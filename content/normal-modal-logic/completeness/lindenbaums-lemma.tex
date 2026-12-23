@@ -1,0 +1,103 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: lindenbaums-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{nml}{com}{lin}
+
+\olsection{Lemma van Lindenbaum}
+
+Het lemma van Lindenbaum zegt dat elke $\Sigma$-consistente verzameling
+!!{formula}s bevat is in ten minste één \emph{volledige} $\Sigma$-consistente
+verzameling. Uit onze constructie van het canonieke model zal blijken dat er voor
+elke volledige $\Sigma$-consistente verzameling~$\Delta$ een wereld in het
+canonieke model is waarin precies de !!{formula}s uit~$\Delta$ waar zijn. Het
+lemma van Lindenbaum garandeert dus dat elke $\Sigma$-consistente verzameling in
+een of andere wereld van het canonieke model waar is.
+
+\begin{thm}[Lemma van Lindenbaum]\ollabel{thm:lindenbaum}
+  Als $\Gamma$ $\Sigma$-consistent is, dan is er een volledige
+  $\Sigma$-consistente verzameling $\Delta$ die~$\Gamma$ uitbreidt.
+\end{thm}
+
+\begin{proof}
+Laat $!A_0$, $!A_1$, \dots{} een lijst van alle formules van de taal zijn
+(herhalingen zijn toegestaan). Begin bijvoorbeeld met $\Obj p_0$, en zet in elk
+stadium $n \ge 1$ de eindig vele formules van lengte~$n$ op de lijst waarin alleen
+variabelen uit $\Obj p_0$, \dots,~$\Obj p_n$ voorkomen. We definiëren verzamelingen
+!!{formula}s $\Delta_n$ met inductie naar~$n$, en stellen daarna $\Delta =
+\bigcup_n \Delta_n$. Eerst stellen we $\Delta_0 = \Gamma$. Als $\Delta_n$ al
+gedefinieerd is, definiëren we $\Delta_{n+1}$ door:
+\[
+\Delta_{n+1} =
+\begin{cases}
+  \Delta_n \cup \{!A_n\}, & \text{als $\Delta_n \cup \{ !A_n\}$ $\Sigma$-consistent is;} \\
+  \Delta_n \cup \{ \lnot !A_n\}, & \text{anders.}
+\end{cases}
+\]
+Laat nu $\Delta = \bigcup_{n=0}^\infty \Delta_n$.
+
+We moeten laten zien dat deze definitie inderdaad een verzameling $\Delta$ met de
+vereiste eigenschappen oplevert, dus dat $\Gamma \subseteq \Delta$ en dat $\Delta$
+volledig $\Sigma$-consistent is.
+
+Het is duidelijk dat $\Gamma \subseteq \Delta$, want volgens de constructie
+$\Delta_0 \subseteq \Delta$, en $\Delta_0 = \Gamma$. Er geldt zelfs $\Delta_n
+\subseteq \Delta$ voor alle~$n$, omdat $\Delta$ de vereniging van alle~$\Delta_n$
+is. (Omdat we in elke stap van de constructie !!a{formula} toevoegen aan de al
+geconstrueerde verzameling, geldt $\Delta_n \subseteq \Delta_{n+1}$. Omdat
+$\subseteq$ transitief is, geldt dus $\Delta_n \subseteq \Delta_{m}$ telkens
+wanneer $n \le m$.) In elk stadium van de constructie voegen we $!A_n$ of $\lnot
+!A_n$ toe, en elke !!{formula} komt (ten minste één keer) voor in de lijst van
+alle~$!A_n$. Voor elke $!A$ geldt dus $!A \in \Delta$ of $\lnot !A \in \Delta$, en
+daarmee is $\Delta$ per definitie volledig.
+
+Ten slotte moeten we laten zien dat $\Delta$ $\Sigma$-consistent is. Daartoe laten
+we zien dat (a)~als $\Delta$ $\Sigma$-inconsistent was, een of andere $\Delta_n$
+$\Sigma$-inconsistent zou zijn, en dat (b)~alle $\Delta_n$ $\Sigma$-consistent
+zijn.
+
+Stel dus dat $\Delta$ $\Sigma$-inconsistent was. Dan $\Delta \Proves[\Sigma]
+\lfalse$, dat wil zeggen dat er $!A_1$, \dots,~$!A_k \in \Delta$ zijn waarvoor
+$\Sigma \Proves !A_1 \lif (!A_2 \lif \cdots (!A_k \lif \lfalse)\dots)$. Omdat
+$\Delta = \bigcup_{n=0}^\infty \Delta_n$, geldt voor elke $!A_i$ dat $!A_i \in
+\Delta_{n_i}$ voor een zekere~$n_i$. Laat $n$ het grootste van deze getallen zijn.
+Omdat $n_i \le n$, geldt $\Delta_{n_i} \subseteq \Delta_n$. Alle $!A_i$ zitten dus
+in één~$\Delta_n$. Dat zou betekenen dat $\Delta_n \Proves[\Sigma] \lfalse$, dus
+dat $\Delta_n$ $\Sigma$-inconsistent is.
+
+Dat elke $\Delta_n$ $\Sigma$-consistent is, laten we zien met een eenvoudige
+inductie naar~$n$. $\Delta_0 = \Gamma$, en we hebben aangenomen dat $\Gamma$
+$\Sigma$-consistent was. De bewering geldt dus voor $n = 0$. Stel nu dat zij geldt
+voor $n$, dus dat $\Delta_n$ $\Sigma$-consistent is. $\Delta_{n+1}$ is $\Delta_n
+\cup \{!A_n\}$ als die verzameling $\Sigma$-consistent is, en anders $\Delta_n \cup
+\{\lnot!A_n\}$. In het eerste geval is $\Delta_{n+1}$ duidelijk
+$\Sigma$-consistent. Volgens
+\olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-c}
+is echter $\Delta_n \cup \{!A_n\}$ of $\Delta_n \cup \{\lnot!A_n\}$ consistent, dus
+$\Delta_{n+1}$ is ook in het andere geval consistent.
+\end{proof}
+
+\begin{cor}\ollabel{cor:provability-characterization}
+  $\Gamma \Proves[\Sigma] !A$ dan en slechts dan als $!A \in \Delta$ voor elke
+  volledige $\Sigma$-consistente verzameling $\Delta$ die $\Gamma$ uitbreidt (ook
+  als $\Gamma = \emptyset$; in dat geval krijgen we een andere karakterisering van
+  het modale systeem $\Sigma$).
+\end{cor}
+
+\begin{proof}
+  Stel dat $\Gamma \Proves[\Sigma] !A$, en laat $\Delta$ een willekeurige volledige
+  $\Sigma$-consistente verzameling zijn die $\Gamma$ uitbreidt. Als $!A \notin
+  \Delta$, dan volgt uit de maximaliteit dat $\lnot!A \in \Delta$, en dus $\Delta
+  \Proves[\Sigma] !A$ (wegens monotoniciteit) en $\Delta \Proves[\Sigma] \lnot!A$
+  (wegens reflexiviteit), zodat $\Delta$ inconsistent is. Als omgekeerd $\Gamma
+  \Proves/[\Sigma] !A$, dan is $\Gamma \cup \{ \lnot!A\}$ $\Sigma$-consistent, en
+  volgens het lemma van Lindenbaum is er een volledige consistente verzameling
+  $\Delta$ die $\Gamma \cup \{ \lnot!A \}$ uitbreidt. Wegens de consistentie geldt
+  $!A \notin \Delta$.
+\end{proof}
+
+\end{document}

@@ -1,0 +1,116 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sth}{z}{sep}
+\olsection{Separatie}
+
+We beginnen met een principe dat Naïeve Comprehensie moet vervangen:
+
+\begin{axiom}[Separatieschema] Voor elke formule $\phi(x)$ is het
+volgende een axioma: voor elke $A$ bestaat de verzameling $\Setabs{x \in
+A}{\phi(x)}$.
+\end{axiom}
+
+Merk op dat dit niet één axioma is. Het is een \emph{schema} van
+axioma's. Er zijn \emph{oneindig veel} separatieaxioma's, één voor elke
+formule $\phi(x)$. Het schema kan evengoed als volgt worden opgeschreven
+(en dat is ook gebruikelijk):
+
+\begin{defish}
+Voor elke formule $\phi(x)$ waarin ``$S$'' niet voorkomt, is dit een
+axioma:
+\[
+	\forall A \exists S \forall x(x \in S \liff (\phi(x) \land x \in A)).
+\]
+\end{defish}
+
+In overeenstemming met de afspraak die aan het begin van
+\olref[sth][][]{part} is genoemd, mogen de formules~$\phi$ in de
+separatieaxioma's parameters bevatten.\footnote{Wat dit betekent, wordt
+uitgelegd in de bespreking direct na
+\olref[sfr][infinite][induction]{natinductionschema}.}
+
+Separatie wordt onmiddellijk gerechtvaardigd door onze
+cumulatief-iteratieve opvatting van verzamelingen. Neem, om dat in
+te zien, een verzameling $A$. Dan is $A$ gevormd bij een of ander
+stadium~$S$ (volgens \stageshier). Omdat $A$ bij stadium~$S$ is gevormd,
+zijn alle elementen van $A$ vóór stadium $S$ gevormd (volgens \stagesacc).
+Beschouw nu in het bijzonder alle verzamelingen die element van $A$ zijn
+en die bovendien aan $\phi$ voldoen; ook die zijn duidelijk allemaal vóór
+stadium~$S$ gevormd. Dus worden ook zij bij stadium~$S$ tot een
+verzameling $\Setabs{x \in A}{\phi(x)}$ gevormd (volgens \stagesacc).
+
+Anders dan Naïeve Comprehensie vermijdt dit de paradox van Russell. We
+kunnen immers niet zonder meer beweren dat de verzameling $\Setabs{x}{x
+\notin x}$ bestaat. Wel kunnen we, \emph{gegeven} een verzameling~$A$,
+beweren dat de verzameling $R_A = \Setabs{x \in A}{x \notin x}$ bestaat.
+Maar dat bewijst alleen dat $R_A \notin R_A$ en $R_A \notin A$, en geen
+van beide is erg verontrustend.
+
+Separatie heeft echter een onmiddellijk en opvallend gevolg:
+
+\begin{thm}\ollabel{thm:NoUniversalSet}
+Er is geen \emph{universele} verzameling; dat wil zeggen, $\Setabs{x}{x =
+x}$ bestaat niet.
+\end{thm}
+
+\begin{proof}
+Stel voor een bewijs uit het ongerijmde dat $V$ een universele
+verzameling is. Dan bestaat volgens Separatie $R = \Setabs{x \in V}{x
+\notin x} = \Setabs{x}{x \notin x}$, in tegenspraak met de paradox van
+Russell.
+\end{proof}
+
+Dat er geen universele verzameling is, en zelfs dat de hiërarchie van
+verzamelingen een open einde heeft, is een van de meest fundamentele
+gedachten achter de cumulatief-iteratieve opvatting. Het loont dus de
+moeite te zien dat we er intuïtief ook langs een andere weg toe hadden
+kunnen komen. Een universele verzameling moet !!a{element} van zichzelf
+zijn. Maar volgens onze cumulatief-iteratieve opvatting verschijnt elke
+verzameling (voor het eerst) in de hiërarchie bij het eerste stadium
+onmiddellijk na al haar !!{element}s. Daaruit volgt echter dat
+\emph{geen enkele} verzameling element van zichzelf is. Een verzameling
+die element van zichzelf is, zou immers voor het eerst moeten voorkomen
+onmiddellijk na het stadium waarbij ze voor het eerst voorkwam, en dat is
+absurd. (In \olref[sth][spine][rank]{defnsetrank} zullen we zien hoe we
+deze uitleg strenger kunnen maken met behulp van het begrip ``rang'' van
+een verzameling. Daarvoor hebben we echter eerst nog een paar axioma's
+nodig.)
+
+Hier volgen nog enkele gevolgen van Separatie en Extensionaliteit.
+
+\begin{prop}\ollabel{prop:emptyexists}
+Als er een verzameling bestaat, dan bestaat $\emptyset$.
+\end{prop}
+
+\begin{proof}
+Als $A$ een verzameling is, dan bestaat $\emptyset = \Setabs{x \in A}{x
+\neq x}$ volgens Separatie.
+\end{proof}
+
+\begin{prop}
+$A \setminus B$ bestaat voor alle verzamelingen $A$ en $B$.
+\end{prop}
+
+\begin{proof}
+$A \setminus B = \Setabs{x \in A}{x \notin B}$ bestaat volgens Separatie.
+\end{proof}
+
+Ook blijken (vrijwel) willekeurige doorsneden te bestaan:
+
+\begin{prop}\ollabel{prop:intersectionsexist}
+Als $A \neq \emptyset$, dan bestaat $\bigcap A = \Setabs{x}{(\forall y \in A)x \in y}$.
+\end{prop}
+
+\begin{proof}
+Laat $A \neq \emptyset$. Dan is er een $c \in A$, en $\bigcap A =
+\Setabs{x}{(\forall y \in A)x \in y} = \Setabs{x \in c}{(\forall y \in
+A)x \in y}$, en deze verzameling bestaat volgens Separatie.
+\end{proof}
+
+Let wel op de voorwaarde dat $A \neq \emptyset$. Want $\bigcap
+\emptyset$ zou de universele verzameling zijn (de eis is dan immers leeg
+vervuld), in tegenspraak met \olref{thm:NoUniversalSet}.
+
+\end{document}

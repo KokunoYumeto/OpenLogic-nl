@@ -1,0 +1,85 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: entailment
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{nml}{syn}{ent}
+
+\olsection{Semantisch gevolg}
+
+\begin{explain}
+  Nu waarheid in een wereld is gedefinieerd, kunnen we een gevolgrelatie
+  tussen !!{formula}s definiëren. !!^a{formula}~$!A$ volgt semantisch
+  uit~$!B$ dan en slechts dan als telkens wanneer $!B$ waar is, ook $!A$
+  waar is. Hier betekent ``telkens wanneer'' zowel ``welk model we ook
+  beschouwen'' als ``welke wereld in dat model we ook beschouwen''.
+\end{explain}
+
+\begin{defn}
+  Als $\Gamma$ een verzameling !!{formula}s is en $!A$ !!a{formula}, dan
+  is $!A$ een \emph{semantisch gevolg} van~$\Gamma$, in symbolen: $\Gamma
+  \Entails !A$, dan en slechts dan als voor elk model $\mModel{M} =
+  \tuple{W, R, V}$ en elke wereld $w \in W$ geldt: als $\mSat{M}{!B}[w]$
+  voor elke $!B \in \Gamma$, dan $\mSat{M}{!A}[w]$. Als $\Gamma$ uit één
+  enkele !!{formula}~$!B$ bestaat, schrijven we $!B \Entails !A$.
+\end{defn}
+
+\begin{ex}
+  Om te laten zien dat de ene !!{formula} een semantisch gevolg is van de
+  andere, moeten we over alle modellen redeneren met behulp van de definitie
+  van $\mSat{M}{}[w]$. Dat $p \lif \Diamond p \Entails \Box\lnot p \lif
+  \lnot p$, kunnen we bijvoorbeeld als volgt aantonen. Beschouw een model
+  $\mModel{M} = \tuple{W, R, V}$ en $w \in W$, en stel dat $\mSat{M}{p \lif
+    \Diamond p}[w]$. We moeten laten zien dat $\mSat{M}{\Box\lnot p \lif
+    \lnot p}[w]$. Stel van niet. Dan $\mSat{M}{\Box\lnot p}[w]$ en
+  $\mSat/{M}{\lnot p}[w]$. Omdat $\mSat/{M}{\lnot p}[w]$, geldt $\mSat{M}{
+    p}[w]$. Volgens de aanname geldt $\mSat{M}{p \lif \Diamond p}[w]$, dus
+  $\mSat{M}{\Diamond p}[w]$. Volgens de definitie van $\mSat{M}{\Diamond
+    p}[w]$ is er dan een $w'$ met $Rww'$ waarvoor $\mSat{M}{p}[w']$. Omdat
+  ook $\mSat{M}{\Box \lnot p}[w]$, geldt $\mSat{M}{\lnot p}[w']$, en dat is
+  een tegenspraak.
+
+  Om te laten zien dat !!a{formula}~$!A$ geen semantisch gevolg is van een
+  andere~$!B$, moeten we een tegenvoorbeeld geven: een model $\mModel{M} =
+  \tuple{W, R, V}$ waarin voor een zekere wereld~$w \in W$ geldt dat
+  $\mSat{M}{!B}[w]$ maar $\mSat/{M}{!A}[w]$. We laten zien dat $p \lif
+  \Diamond p \Entails/ \Box p \lif p$. Beschouw het model in
+  \olref{fig:counterex}. Er geldt $\mSat{M}{\Diamond p}[w_1]$ en dus
+  $\mSat{M}{p \lif \Diamond p}[w_1]$. Maar omdat $\mSat{M}{\Box p}[w_1]$ en
+  $\mSat/{M}{p}[w_1]$, geldt $\mSat/{M}{\Box p \lif p}[w_1]$.
+  \begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label=right:\mFalse{p}]{$w_1$}; 
+      \node[world] (w2) [label=right:\mTrue{p}, above left=of w1]{$w_2$}; 
+      \node[world] (w3) [label=right:\mTrue{p}, above right=of w1] {$w_3$};
+      \draw[->] (w1) to (w2);
+      \draw[->] (w1) to (w3);
+    \end{tikzpicture}
+  \end{center}
+  \caption{Tegenvoorbeeld voor $p \lif \Diamond p
+  \Entails \Box p \lif p$.}
+  \ollabel{fig:counterex}
+  \end{figure}
+
+  Vaak zijn heel eenvoudige tegenvoorbeelden al genoeg. Het model
+  $\mModel{M'} = \{W', R', V'\}$ met $W' = \{w\}$, $R' = \emptyset$ en
+  $V'(p) = \emptyset$ is ook een tegenvoorbeeld. Omdat $\mSat/{M'}{p}[w]$,
+  geldt $\mSat{M'}{p \lif \Diamond p}[w]$. Omdat vanuit~$w$ geen enkele
+  wereld toegankelijk is, geldt $\mSat{M'}{\Box p}[w]$, en dus
+  $\mSat/{M'}{\Box p \lif p}[w]$.
+\end{ex}
+
+\begin{prob}
+  Toon aan dat $\Box (!A \land !B) \Entails \Box !A$.
+\end{prob}
+
+\begin{prob}
+  Toon aan dat $\Box (p \lif q) \Entails/ p \lif \Box q$ en $p \lif \Box
+  q \Entails/\Box (p \lif q)$.
+\end{prob}
+
+\end{document}

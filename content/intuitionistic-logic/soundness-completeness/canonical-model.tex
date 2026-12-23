@@ -1,0 +1,66 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: canonical-model
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{int}{sc}{mod}
+
+\olsection{Het canonieke model}
+
+De werelden in ons model zijn eindige rijen~$\sigma$ van natuurlijke
+getallen, dus $\sigma \in \Nat^*$. Merk op dat $\Nat^*$ inductief wordt
+gedefinieerd door:
+\begin{enumerate}
+\item $\emptyseq \in \Nat^*$.
+\item Als $\sigma \in \Nat^*$ en $n \in \Nat$, dan $\sigma.n \in
+  \Nat^*$ (waarbij $\sigma.n$ gelijk is aan $\sigma \concat \tuple{n}$ en $\sigma \concat \sigma'$ de concatenatie van $\sigma$ en $\sigma'$ is).
+\item Niets anders is een element van $\Nat^*$.
+\end{enumerate}
+We kunnen $\Nat^*$ dus gebruiken om inductieve definities te geven.
+
+Laat $\tuple{!B_1, !C_1}$, $\tuple{!B_2, !C_2}$, \dots{} een opsomming
+zijn van alle paren !!{formula}s. Definieer voor een gegeven verzameling
+!!{formula}s~$\Delta$ de verzameling $\Delta(\sigma)$ als volgt met
+inductie:
+\begin{enumerate}
+\item $\Delta(\emptyseq) = \Delta$
+\item $\Delta(\sigma.n) = {}$
+  \[
+  \begin{cases}
+    (\Delta(\sigma) \cup \{!B_n\})^* &
+    \text{als $\Delta(\sigma) \cup \{!B_n\} \Proves/ !C_n$} \\
+    \Delta(\sigma) & \text{anders}
+  \end{cases}
+  \]
+\end{enumerate}
+Hier bedoelen we met $(\Delta(\sigma) \cup \{!B_n\})^*$ de
+priemverzameling van !!{formula}s die bestaat volgens
+\olref[lin]{lem:lindenbaum}, toegepast op de verzameling $\Delta(\sigma)
+\cup \{!B_n\}$ en de !!{formula}~$!C_n$. Merk op dat volgens deze
+definitie geldt: als $\Delta(\sigma) \cup \{!B_n\} \Proves/ !C_n$, dan
+$\Delta(\sigma.n) \Proves !B_n$ en $\Delta(\sigma.n) \Proves/ !C_n$. Merk
+ook op dat $\Delta(\sigma) \subseteq \Delta(\sigma.n)$ voor elke~$n$. Als
+$\Delta$ een priemverzameling is, dan is $\Delta(\sigma)$ dat ook voor
+alle~$\sigma$.
+
+\begin{defn}\ollabel{defn:canonical-model}
+  Stel dat $\Delta$ een priemverzameling is. Dan wordt het \emph{canonieke model} $\mModel{M(\Delta)}$ voor
+  $\Delta$ gedefinieerd door:
+  \begin{enumerate}
+  \item $W = \Nat^*$, de verzameling van eindige rijen natuurlijke getallen.
+  \item $R$ is de partiële ordening waarvoor geldt: $R\sigma\sigma'$
+    dan en slechts dan als $\sigma$ een beginstuk van~$\sigma'$ is (dat wil zeggen $\sigma' =
+    \sigma \concat \sigma''$ voor een zekere rij~$\sigma''$).
+  \item $V(p) = \Setabs{\sigma}{p \in \Delta(\sigma)}$.
+  \end{enumerate}
+\end{defn}
+
+Men gaat gemakkelijk na dat $R$ inderdaad een partiële ordening is. Ook
+is aan de monotonievoorwaarde voor~$V$ voldaan. Omdat $\Delta(\sigma)
+\subseteq \Delta(\sigma.n)$, krijgen we met inductie naar~$\sigma$ dat
+$\Delta(\sigma) \subseteq \Delta(\sigma')$ telkens als $R\sigma\sigma'$.
+
+\end{document}

@@ -1,0 +1,77 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sth}{ordinals}{ordtype}
+\olsection{Ordinaalgetallen als ordetypen}
+
+Gewapend met Vervanging, en dus nu werkend in $\ZFminus$, kunnen we eindelijk het resultaat bewijzen waar we op uit waren:
+
+\begin{thm}\ollabel{thmOrdinalRepresentation}
+Elke welordening is isomorf met precies één ordinaalgetal.
+\end{thm}
+
+\begin{proof}
+Zij $\tuple{A, <}$ een welordening. Volgens \olref[basic]{ordisoidentity}
+is ze isomorf met ten hoogste één ordinaalgetal. Stel dus voor een bewijs
+uit het ongerijmde dat $\tuple{A, <}$ met \emph{geen enkel} ordinaalgetal
+isomorf is. We maken $\tuple{A, <}$ eerst ``zo klein mogelijk''. In
+detail: als een echt beginstuk $\tuple{A_a, <_a}$ met geen enkel
+ordinaalgetal isomorf is, dan is er een kleinste $a \in A$ met die
+eigenschap; laat dan $B = A_a$ en $\mathord{\lessdot} = \mathord{<_a}$.
+Zo niet, laat dan $B = A$ en $\mathord{\lessdot} = \mathord{<}$.
+
+Per definitie is elk echt beginstuk van $B$ isomorf met een
+ordinaalgetal, dat om dezelfde reden als hierboven uniek is. Volgens
+Vervanging bestaat dus de volgende verzameling, en is ze een functie:
+\[
+	f = \Setabs{\tuple{\beta, b}}{b \in B\text{ en }\ordeq{\beta}{\tuple{B_b, \lessdot_b}}}
+\]
+Om het bewijs uit het ongerijmde te voltooien, laten we zien dat $f$ een
+isomorfisme $\alpha \to B$ is, voor een ordinaalgetal $\alpha$.
+
+Het is duidelijk dat $\ran{f} = B$. En volgens \olref[iso]{lemordsegments}
+behoudt $f$ de ordening, dat wil zeggen: $\gamma \in \beta$ dan en slechts
+dan als $f(\gamma) \lessdot f(\beta)$. Om te laten zien dat $\dom{f}$ een
+ordinaalgetal is, volstaat het volgens \olref[basic]{corordtransitiveord}
+te laten zien dat $\dom{f}$ transitief is. Neem dus een vaste $\beta \in
+\dom{f}$, dat wil zeggen $\ordeq{\beta}{\tuple{B_b, \lessdot_b}}$ voor een
+zekere $b$. Als $\gamma \in \beta$, dan $\gamma \in \dom{f}$ volgens
+\olref[iso]{wellordinitialsegment}; in het algemeen geldt dus $\beta
+\subseteq \dom{f}$.
+\end{proof}
+
+Dit resultaat rechtvaardigt de volgende definitie, die we al sinds
+\olref[vn]{sec} hadden willen geven:
+
+\begin{defn}
+Als $\tuple{A, <}$ een welordening is, dan is haar ordetype, $\ordtype{A,
+<}$, het unieke ordinaalgetal $\alpha$ waarvoor $\ordeq{\tuple{A, <
+}}{\alpha}$.
+\end{defn}
+
+Deze definitie rechtvaardigt bovendien twee mooie principes:
+
+\begin{cor}\ollabel{ordtypesworklikeyouwant}
+Als $\tuple{A, <}$ en $\tuple{B, \lessdot}$ welordeningen zijn, dan geldt:
+\begin{align*}
+	\ordtype{A, <} = \ordtype{B, \lessdot}&\text{ dan en slechts dan als }\ordeq{\tuple{A, <}}{\tuple{B, \lessdot}}\\
+	\ordtype{A, <} \in \ordtype{B, \lessdot}&\text{ dan en slechts dan als }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ voor een }b \in B
+\end{align*}
+\end{cor}
+
+\begin{proof}
+De gelijkheid geldt volgens \olref[basic]{ordisoidentity}. Laat, om de
+tweede bewering te bewijzen, $\ordtype{A, <} = \alpha$ en $\ordtype{B,
+\lessdot} = \beta$, en laat $f \colon \beta \to \tuple {B, \lessdot}$ ons
+isomorfisme zijn. Dan geldt:
+\begin{align*}
+	\alpha \in \beta&\text{ dan en slechts dan als }\funrestrictionto{f}{\alpha} \colon \alpha \to B_{f(\alpha)}\text{ een isomorfisme is}\\
+	&\text{ dan en slechts dan als }\ordeq{\tuple{A, <}}{\tuple{B_{f(\alpha)}, \lessdot_{f(\alpha)}}}\\
+	&\text{ dan en slechts dan als }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ voor een $b \in B$}
+\end{align*}
+volgens \olref[iso]{ordisounique}, \olref[iso]{wellordinitialsegment} en
+\olref[basic]{ordissetofsmallerord}.
+\end{proof}
+
+\end{document}

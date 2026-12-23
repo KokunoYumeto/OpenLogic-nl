@@ -1,0 +1,50 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: lists
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{lam}{ldf}{lst}
+\olsection{Lijsten}
+
+De lijst $[M_1, M_2, \ldots, M_n]$ kan als volgt worden gedefinieerd:
+\[
+  [M_1, M_2, \ldots, M_n] \ident \lambd[sz][s M_1 (s M_2 (\ldots (s M_n z)))]
+\]
+Informeel gezegd is de term die een lijst weergeeft de
+``accumulatorfunctie'' van de lijst: een functie die twee termen aanneemt. De
+eerste is een functie die de tot dan toe opgebouwde waarde en een nieuw element
+ontvangt en de nieuwe opgebouwde waarde teruggeeft; de tweede is de beginwaarde.
+De accumulatorfunctie verwerkt de elementen een voor een en geeft ten slotte het
+resultaat terug.
+
+\begin{digress}
+  Wie vertrouwd is met functioneel programmeren, zal de gelijkenis met de
+  \emph{right fold} herkennen: een lijst wordt gedefinieerd als de
+  right-foldfunctie van de elementen die zij bevat.
+\end{digress}
+
+Op grond van deze codering kunnen we gemakkelijk enkele nuttige functies definiëren:
+\begin{align*}
+  \fn{Sum} & \ident
+  \lambd[l][l \, (\lambd[xa][\fn{Add} \, x \, a])\,  \num{0}]\\
+  \fn{Len} & \ident
+  \lambd[l][l \, (\lambd[xa][\fn{Add} \, a \, \num{1}]) \num{0}]
+\end{align*}
+
+$\fn{Sum}$ berekent de som van een lijst Church-getallen. Dat gebeurt door over de
+lijst te accumuleren, met beginwaarde $\num{0}$, waarbij voor elk element
+$\fn{Add} \, x\, a$ als nieuwe waarde wordt teruggegeven (met $x$ het huidige
+element en $a$ de opgebouwde waarde). Het resultaat is de som van alle elementen.
+
+\begin{prob}
+  Wat doet $\fn{Len}$? Leg uit.
+\end{prob}
+
+\begin{prob}
+  Definieer een functie die een lijst omkeert.
+\end{prob}
+\end{document}
+

@@ -1,0 +1,72 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sth}{z}{pairs}
+\olsection{Paren}
+
+Het volgende axioma dat we bekijken, luidt:
+
+\begin{axiom}[Paren]
+Voor alle verzamelingen $a, b$ bestaat de verzameling $\{a, b\}$.
+\[
+	\forall a \forall b \exists P \forall x (x \in P \liff (x = a \lor x = b))
+\]
+\end{axiom}
+
+Dit axioma laat zich met de iteratieve opvatting als volgt
+rechtvaardigen. Stel dat $a$ beschikbaar is bij stadium $S$ en $b$ bij
+stadium $T$. Laat $M$ het latere van de stadia $S$ en $T$ zijn. Omdat $a$
+en $b$ dan allebei beschikbaar zijn bij stadium $M$, is de verzameling
+$\{a,b\}$ een mogelijke collectie die beschikbaar is bij elk stadium na
+$M$.
+
+Maar wacht even!{} Waarom zouden we aannemen dat er na $M$ nog stadia
+\emph{zijn}? Als die er niet zijn, mislukt onze rechtvaardiging. Om Paren
+te rechtvaardigen moeten we dus nog een principe toevoegen aan het verhaal
+dat we in \olref[sth][z][story]{sec} hebben verteld, namelijk:
+\begin{enumerate}
+	\item[] \stagessucc. Er is geen laatste stadium.
+\end{enumerate}
+Is dit principe gerechtvaardigd? Nergens in Shoenfields verhaal stond
+\emph{uitdrukkelijk} dat er geen laatste stadium is. Maar ook al is het
+(strikt genomen) een toevoeging aan ons verhaal, het past goed bij de
+grondgedachte dat verzamelingen in stadia worden gevormd. In het vervolg
+zullen we het eenvoudigweg aanvaarden. En dus aanvaarden we ook het
+paaraxioma.
+
+Gewapend met dit nieuwe axioma kunnen we het bestaan van een heleboel
+andere verzamelingen bewijzen. Bijvoorbeeld:
+
+\begin{prop}\ollabel{prop:pairsconsequences}
+Voor alle verzamelingen $a$ en $b$ bestaan de volgende verzamelingen:
+	\begin{enumerate}
+		\item\ollabel{singleton} $\{a\}$
+		\item\ollabel{binunion} $a \cup b$
+		\item\ollabel{tuples} $\tuple{a, b}$
+	\end{enumerate}
+\end{prop}
+
+\begin{proof}
+\olref{singleton}. Volgens Paren bestaat $\{a, a\}$, en dat is $\{a\}$
+volgens Extensionaliteit.
+
+\olref{binunion}. Volgens Paren bestaat $\{a, b\}$. Dan bestaat $a \cup b
+= \bigcup \{a, b\}$ volgens Vereniging.
+
+\olref{tuples}. Volgens \olref{singleton} bestaat $\{a\}$. Volgens Paren
+bestaat $\{a, b\}$. Dan bestaat $\{\{a\}, \{a, b\}\} = \tuple{a, b}$,
+opnieuw volgens Paren.
+\end{proof}
+
+\begin{prob}
+Toon aan dat voor alle verzamelingen $a, b, c$ de verzameling $\{a, b,
+c\}$ bestaat.
+\end{prob}
+
+\begin{prob}
+Toon aan dat voor alle verzamelingen $a_1, \ldots, a_n$ de verzameling
+$\{a_1, \ldots, a_n\}$ bestaat.
+\end{prob}
+
+\end{document}

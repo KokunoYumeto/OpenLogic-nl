@@ -1,0 +1,191 @@
+% Part: normal-modal-logic
+% Chapter: frame-definability
+% Section: properties-accessibility
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{nml}{frd}{acc}
+
+\olsection{Eigenschappen van toegankelijkheidsrelaties}
+
+Veel modale !!{formula}s blijken kenmerkend te zijn voor eenvoudige en
+zelfs vertrouwde eigenschappen van de toegankelijkheidsrelatie. In de ene richting
+houdt dat in dat elk model met een bepaalde eigenschap een
+bijbehorende !!{formula} (en al haar substitutie-instanties) waar maakt. We
+beginnen met vijf klassieke voorbeelden van soorten
+toegankelijkheidsrelaties en de formules waarvan ze de waarheid
+garanderen.
+
+\begin{thm}\ollabel{thm:soundschemas}
+  Laat $\mModel{M} = \tuple{W, R, V}$ een model zijn. Als $R$ de
+  eigenschap aan de linkerkant van \olref{tab:five} heeft, dan is elke
+  instantie van de !!{formula} aan de rechterkant waar in~$\mModel{M}$.
+\end{thm}
+
+\begin{table}[t]
+    \begin{tabular}{| l || l |}
+      \hline
+      {\emph{Als $R$ deze eigenschap heeft: \dots}} & {\emph{dan is \dots waar in~$\mModel{M}$:}} \\
+      \hline \hline
+      \emph{serieel}: $\forall u \exists v Ruv$ & \hbox to.43\textwidth
+           {$\Box p \lif \Diamond p$ \hfill (\Ax{D})} \\
+      \hline
+      \emph{reflexief}: $\forall w Rww$  
+      & \hbox to.43\textwidth
+          {$\Box p \lif p$ \hfill (\Ax{T})} \\
+      \hline
+      \emph{symmetrisch}: &  \hbox to .43\textwidth
+           {$p \lif \Box\Diamond p$ \hfill (\Ax{B})} \\
+           $\forall u\forall v(Ruv \lif Rvu)$ & \\
+      \hline
+      \emph{transitief}: & \hbox to.43\textwidth
+           {$\Box p \lif \Box \Box p$ \hfill (\Ax{4})} \\
+      $\forall u \forall v \forall w ((Ruv \land Rvw) \lif Ruw)$ & \\
+      \hline 
+      \emph{euclidisch}: & \hbox to .43\textwidth
+        {$\Diamond p \lif \Box\Diamond p$ \hfill (\Ax{5})} \\
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif Ruv)$ &\\
+      \hline
+    \end{tabular}
+    \caption{Vijf correspondenties.}
+    \ollabel{tab:five}
+  \end{table}
+
+
+\begin{proof}
+  We behandelen het geval van \Ax{B}. Om te laten zien dat het schema waar
+  is in een model, moeten we laten zien dat al zijn instanties waar zijn in
+  alle werelden van het model. Laat $!A \lif \Box\Diamond !A$ dus een
+  gegeven instantie van \Ax{B} zijn, en zij $w \in W$ een willekeurige
+  wereld. Neem aan dat het antecedent $!A$ waar is in $w$; we willen
+  aantonen dat $\Box \Diamond !A$ waar is in $w$. We moeten dus laten zien
+  dat $\Diamond !A$ waar is in alle $w'$ die toegankelijk zijn vanuit $w$.
+  Voor elke $w'$ met $Rww'$ geldt wegens de aangenomen symmetrie ook $Rw'w$
+  (zie \olref{fig:Bsymm}). Omdat $\mSat{M}{!A}[w]$, geldt
+  $\mSat{M}{\Diamond !A}[w']$. Omdat $w'$ een willekeurige wereld met
+  $Rww'$ was, volgt $\mSat{M}{\Box\Diamond!A}[w]$.
+
+  De andere gevallen laten we als oefening.
+\end{proof}
+
+\begin{prob}
+  Voltooi het bewijs van \olref[nml][frd][acc]{thm:soundschemas}.
+\end{prob}
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={below:$\mSat{{}}{\formula{A}}$\\
+          $\mSat{{}}{\Box\Diamond \formula{A}}$}] {$w$}; 
+      \node[world] (w2) [label=below:{$\mSat{{}}{\Diamond \formula{A}}$},
+        right=of w1] {$w'$}; 
+      \draw[->, bend left] (w1) to (w2); 
+      \draw[->, bend left] (w2) to (w1); 
+    \end{tikzpicture}
+  \end{center}
+\caption{Het argument op grond van symmetrie.}
+\ollabel{fig:Bsymm}
+\end{figure}
+
+Merk op dat de omkeringen van \olref{thm:soundschemas} niet gelden: als een
+schema waar is in een model, hoeft de toegankelijkheidsrelatie van dat
+model de bijbehorende eigenschap niet te hebben. Voor \Ax{T} en reflexieve
+modellen is het gemakkelijk een voorbeeld te geven van een model waarin
+\Ax{T} zelf niet opgaat: laat $W = \{w\}$ en $V(p) = \emptyset$. Dan is $R$
+niet reflexief, maar $\mSat{M}{\Box p}[w]$ en $\mSat/{M}{p}[w]$. Hier is er
+echter maar één instantie van \Ax{T} die niet waar is in~$\mModel{M}$;
+andere instanties, zoals $\Box \lnot p \lif \lnot p$, zijn dat wel. Het is
+moeilijker voorbeelden te geven waarin \emph{elke
+substitutie-instantie} van~\Ax{T} waar is in~$\mModel{M}$ terwijl
+$\mModel{M}$ niet reflexief is. Maar ook zulke modellen bestaan:
+
+\begin{prop}\ollabel{prop:reflexive}
+  Laat $\mModel{M} = \tuple{W, R, V}$ een model zijn met $W = \{u, v
+  \}$, waarbij de werelden $u$ en $v$ door $R$ met elkaar verbonden zijn:
+  zowel $Ruv$ als $Rvu$. Stel dat voor alle $p$ geldt: $u \in V(p)
+  \Leftrightarrow v \in V(p)$. Dan geldt:
+  \begin{enumerate}
+  \item Voor alle $!A$: $\mSat{M}{!A}[u]$ dan en slechts dan als
+    $\mSat{M}{!A}[v]$ (gebruik inductie naar $!A$).
+  \item Elke instantie van~\Ax{T} is waar in $\mModel{M}$.
+  \end{enumerate}
+  Omdat $\mModel{M}$ niet reflexief is (het model is zelfs
+  \emph{irreflexief}), geldt de omkering van \olref{thm:soundschemas} niet
+  voor \Ax{T} (voor sommige, maar niet alle, andere schema's die in
+  \olref{thm:soundschemas} worden genoemd, kunnen soortgelijke argumenten
+  worden gegeven).
+\end{prop}
+
+\begin{prob}
+  Bewijs de beweringen in \olref[nml][frd][acc]{prop:reflexive}.
+\end{prob}
+
+Hoewel we ons zullen richten op de vijf klassieke !!{formula}s \Ax{D},
+\Ax{T}, \Ax{B}, \Ax{4} en \Ax{5}, vermelden we in \olref{tab:anotherfive}
+nog enkele eigenschappen van toegankelijkheidsrelaties. De
+toegankelijkheidsrelatie~$R$ is partieel functioneel als vanuit elke wereld
+ten hoogste één wereld toegankelijk is. Als vanuit elke wereld precies één
+wereld toegankelijk is, noemen we haar functioneel. (De functionele
+relaties zijn dus precies de relaties die zowel serieel als partieel
+functioneel zijn.) Ze heten ``functioneel'' omdat de
+toegankelijkheidsrelatie zich gedraagt als een (partiële) functie. Een
+relatie is zwak dicht als er telkens wanneer $Ruv$ een~$w$ ``tussen'' $u$
+en~$v$ is. Zwak dichte relaties zijn dus in zekere zin het
+tegenovergestelde van transitieve relaties. Als men bij een transitieve
+relatie $v$ vanuit~$u$ met een omweg via~$w$ kan bereiken, dan kan men $v$
+ook rechtstreeks vanuit $u$ bereiken; als men bij een zwak dichte relatie
+$v$ rechtstreeks vanuit~$u$ kan bereiken, dan kan dat ook met een omweg via
+een zekere~$w$. Een relatie is zwak gericht als men, telkens wanneer men
+vanuit een wereld~$w$ de werelden $u$ en~$v$ kan bereiken, vanuit zowel $u$
+als~$v$ één en dezelfde wereld~$t$ kan bereiken. Dit wordt ook wel de
+``ruiteigenschap'' of ``confluentie'' genoemd.
+
+\begin{table}[t]
+    \begin{tabular}{| p{.50\textwidth} || p{.43\textwidth} |}
+      \hline
+      {\emph{Als $R$ deze eigenschap heeft: \dots}} & {\emph{dan is \dots waar in~$\mModel{M}$:}} \\
+      \hline \hline
+      \emph{partieel functioneel}: & 
+      \multirow{2}{*}{$\Diamond p \lif \Box p$} \\
+      $ \forall w \forall u \forall v ((Rwu \land Rwv) \lif u =v )$ & \\
+      \hline
+      \multirow{2}{*}{\emph{functioneel}: $\forall w \exists v \forall u(Rwu \liff \eq[u][v]) $} 
+      & \multirow{2}{*}{$\Diamond p \liff \Box p$} \\
+      & \\
+      \hline
+      \emph{zwak dicht}: &  \multirow{2}{*}{$\Box \Box p \lif
+        \Box p$} \\
+      $\forall u\forall v(Ruv \lif \exists w(Ruw \land Rwv))$ & \\
+      \hline
+      \emph{zwak samenhangend}: &
+      \multirow{3}{*}{\hbox to.43\textwidth{$
+        \begin{array}{@{}l@{}}
+          \Box ((p \land \Box p) \lif q) \lor {} \\
+          \qquad \Box ((q \land \Box q) \lif p)
+        \end{array}$ \hfill (\Ax{L})}
+      } \\
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif {}$ &\\
+      \qquad $(Ruv \lor u=v \lor Rvu))$ & \\
+      \hline 
+      \emph{zwak gericht}: & \multirow{3}{*}{\hbox to .43\textwidth
+        {$\Diamond\Box p \lif \Box\Diamond p$\hfill (\Ax{G})}} \\
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif {}$ & \\
+      \qquad $\exists t (Rut \land Rvt))$ & \\
+      \hline
+    \end{tabular}
+    \caption{Nog vijf correspondenties.}
+    \ollabel{tab:anotherfive}
+  \end{table}
+
+\begin{prob}
+  Laat $\mModel{M} = \tuple{W, R, V}$ een model zijn. Toon aan dat, als $R$
+  een eigenschap aan de linkerkant van
+  \olref[nml][frd][acc]{tab:anotherfive} heeft, elke instantie van de
+  bijbehorende formule aan de rechterkant waar is in~$\mModel{M}$.
+\end{prob}
+
+
+
+\end{document}

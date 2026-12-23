@@ -1,0 +1,326 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: translations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{pt}{nor}{tr}
+
+\olsection{Vertalingen tussen normale \Log{N2i}-\usetoken{p}{proof} en \Log{G2i}}
+
+!!^{proof}s in \Log{N2i} kunnen worden vertaald naar !!{proof}s in \Log{G2i}
+en omgekeerd. Allereerst geeft de vertaling van snedevrije
+\Log{2i}-!!{proof}s normale \Log{N2i}-!!{proof}s.
+
+Om het resultaat te formuleren hebben we wat terminologie nodig waarmee we
+antecedenten van sequenten in~\Log{N2i} en in~\Log{G2i} gemakkelijker met
+elkaar in verband kunnen brengen: een verzameling~$\Gamma'$ van gelabelde
+!!{formula}s \emph{hoort bij} de multiset~$\Gamma$ van ongelabelde
+!!{formula}s als voor elke !!{formula}~$!A$ het aantal !!{element}s
+van~$\Gamma'$ van de vorm $x : !A$ kleiner is dan of gelijk is aan de multipliciteit van~$!A$ in~$\Gamma$.
+
+\begin{cor}
+Als $\Log{G2i} \Proves \Gamma \Sequent \Delta$, dan is er een normaal
+\Log{N2c}-!!{proof}~$\delta$ van $\Gamma' \Sequent !C$, waarbij de
+verzameling~$\Gamma'$ van gelabelde !!{formula}s hoort bij de
+multiset~$\Gamma$, dat wil zeggen dat voor elke !!{formula}~$!A$ het aantal
+!!{element}s van~$\Gamma'$ van de vorm $x : !A$ kleiner is dan of gelijk is aan de
+multipliciteit van~$!A$ in~$\Gamma$ (dus aan het aantal exemplaren van~$!A$ in~$\Gamma$).
+\end{cor}
+
+\begin{proof}
+Dit blijkt als we het bewijs van \olref[nat][tgi]{prop:G2i-to-N2i} nalopen: we voegen
+!!{introduction}{}regels toe aan het eind van !!{proof}s, en
+!!{elimination}{}regels alleen bovenaan !!{proof}s. We voeren dus nooit een
+!!{introduction}{}regel in boven een !!{elimination}{}regel.
+\end{proof}
+
+De vertaling van de regel \Cut{} in
+\olref[nat][tgi]{prop:G2i-to-N2i} kan echter wel sneden invoeren in het
+\Log{N2i}-!!{proof}~$\delta$. Als een \Log{G2i}-!!{proof} eindigt
+met~\Cut{} met directe deel!!{proof}s $\pi_1$ en $\pi_2$ van respectievelijk
+$\Gamma_1 \Sequent !A$ en $!A, \Gamma_2 \Sequent \Delta_2$, dan enten we de
+vertaling $\delta_1$ van~$\pi_1$ op de axioma's $x:!A \Sequent !A$ die
+voorkomen in de vertaling~$\delta_2$ van~$\pi_2$. Als $\delta_1$ eindigt met
+een !!{introduction}{}regel met hoofdformule~$!A$, en het axioma
+$x:!A \Sequent !A$ in~$\delta_2$ de hoofdpremisse van een
+!!{elimination}{}regel is, dan levert dat een snede in~$\delta$ op.
+
+Het is ook mogelijk !!{proof}s in \Log{N2i} te vertalen naar !!{proof}s
+in~\Log{G2i}. In het bewijs van \olref[nat][tni]{prop:N2-to-G2} leidt de
+vertaling van \Elim{\land}, \Elim{\lif}, \Elim{\lnot} en
+\Elim{\lforall} tot afleidingsstappen~\Cut{} in het resulterende
+\Log{G2i}-!!{proof}. Als het \Log{N2i}-!!{proof} waarvan we uitgaan normaal
+is, kan dat echter worden vermeden.
+
+We noemen een rij $S_1$, \dots,~$S_n$ van voorkomens van sequenten in een
+\Log{N2i}-!!{proof}~$\delta$ een \emph{tak} als $S_1$ een axioma is en als
+$S_{i+1}$, telkens wanneer $S_i$ een hoofdpremisse van een afleidingsstap is,
+de conclusie daarvan is. Met andere woorden: een tak volgt sequenten
+in~$\delta$ van axioma's naar beneden, maar stopt bij nevenpremissen van
+!!{elimination}{}regels. Een \emph{hoofdtak} van~$\delta$ is een tak waarin $S_n$ de
+eindsequent is. Elk !!{proof}~$\delta$ moet ten minste één
+hoofdtak hebben, want elke regel heeft ten minste één hoofdpremisse (alleen
+\Intro{\land} heeft er twee).
+
+
+\begin{prop}\ollabel{prop:normal-N2i-to-G2i} Als $\delta$ een normaal
+$\Log{N2c}$- of $\Log{N2i}$-!!{proof} is van~$\Gamma \Sequent !A$, dan is er
+een (snedevrij) $\Log{G2c}$-!!{proof}
+($\Log{G2i}$-!!{proof})~$\pi$ van $\Gamma' \Sequent \Delta$, waarbij
+$\Gamma'$ de multiset van !!{formula}s is die uit $\Gamma$ ontstaat door de
+labels weg te laten, en waarbij $\Delta = \{!A\}$ als $!A$ niet~$\lfalse$ is,
+en $\Delta = \emptyset$ als dat wel zo is.
+\end{prop}
+
+\begin{proof}
+Dit keer gebruiken we inductie naar het aantal afleidingsstappen in het
+!!{proof}~$\delta$ van $\Gamma \Sequent !A$. Als er in~$\delta$ geen
+afleidingsstap is, dan is $\delta$ een axioma $x:!A \Sequent !A$, en is $\pi$
+het overeenkomstige axioma $!A \Sequent !A$, of $\lfalse \Sequent \ $ als $!A
+\ident \lfalse$.
+
+Als $\delta$ eindigt met een afleidingsregel, onderscheiden we gevallen:
+\begin{enumerate}
+  \item Als $R$ een !!{introduction}{}regel of~\FalseInt{} is, gaat de
+  vertaling precies zoals in het bewijs van
+  \olref[nat][tni]{prop:N2-to-G2}, en is~\Cut{} niet nodig.
+
+  \item Als de laatste regel~$R$ van~$\delta$ een !!{elimination}{}regel is,
+  merken we het volgende op:
+  \begin{enumerate}
+    \item Een hoofdtak van~$\delta$ gaat niet door
+    !!{introduction}{}regels, want anders zou er langs de hoofdtak een
+    !!{introduction}{}regel of~\FalseInt{} zijn gevolgd door een
+    !!{elimination}{}regel, en zou $\delta$ niet normaal zijn.
+    \item Omdat er langs hoofdtakken van~$\delta$ geen
+    !!{introduction}{}regels zijn, is er maar één hoofdtak. (Alleen
+    \Intro{\land} heeft twee hoofdpremissen, dus zouden meer hoofdtakken door
+    de premissen van een regel \Intro{\land} moeten gaan.)
+    \item Als de hoofdtak de hoofdpremisse van \Elim{\lor}
+    of \Elim{\lexists} bevat, dan is er maar één zo'n regel, en dat is de
+    laatste, dus~$R$. (Anders zou de hoofdtak een regel \Elim{\lor} of
+    \Elim{\lexists} bevatten waarvan de conclusie de hoofdpremisse van een
+    !!{elimination}{}regel is, en zou het bewijs niet normaal zijn, omdat we
+    een permutatieconversie konden toepassen.)
+  \item Behalve \Elim{\lor} en \Elim{\lexists} zijn er geen
+  !!{elimination}{}regels die aannamen opheffen, dus die de linkercontext van
+  sequenten veranderen. \Elim{\lor} en \Elim{\lexists} heffen alleen
+  aannamen op boven een nevenpremisse, en veranderen dus alleen de
+  linkercontext van hun nevenpremissen. Met andere woorden: als een sequent
+  $S_i$ op de hoofdtak van~$\delta$ context~$\Gamma_1$ heeft, dan heeft de
+  conclusie~$S_{i+1}$ van de afleidingsstap waarvan $S_i$ de hoofdpremisse is,
+  context $\Gamma_1' \supseteq \Gamma_1$.
+  \item Als $x: !C \Sequent !C$ de bovenste sequent~$S_1$ van de hoofdtak is,
+  dan geldt dus $x:!C \in \Gamma$.
+  \end{enumerate}
+  We onderscheiden nu gevallen naar de vorm van~$!C$. Omdat elke
+  $S_i$ in de hoofdtak hoofdpremisse van een !!{elimination}{}regel is,
+  geldt dat ook voor $x:!C \Sequent !C$.
+
+  \item $!C \ident !D \land !E$. Dan heeft $\delta$ de vorm
+  \[
+  \Axiom$x:!D \land !E \fCenter !D \land !E$
+  \RightLabel{\Elim{\land}[1]}
+  \UnaryInf$x:!D \land !E \fCenter !D$
+  \Deduce$x:!D \land !E, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \]
+  De hoofdtak, waarop $x:!D \land !E \Sequent !D$ ligt, bevat geen
+  hoofdpremisse van \Intro{\lif} of \Intro{\lnot} en ook geen nevenpremisse
+  van \Elim{\lor} of \Elim{\lexists}; daarom blijven de contextformules in
+  $x:!D \land !E$ langs de hoofdtak onveranderd. Dat verklaart waarom de
+  context van de eindsequent~$x:!D \land !E$ moet bevatten. Bovendien kunnen
+  we het !!{proof} $\delta$ omzetten in !!a{proof}~$\delta_1$ door het
+  deel!!{proof} dat eindigt met \Elim{\land} te vervangen door
+  $x:!D \Sequent !D$, en $x:!D \land !E$ in de context van elke sequent langs
+  de hoofdtak te vervangen door $x:!D$. We zetten dus
+  \[
+  \bottomAlignProof
+  \Axiom$x:!D \land !E \fCenter !D \land !E$
+  \RightLabel{\Elim{\land}[1]}
+  \UnaryInf$x:!D \land !E \fCenter !D$
+  \Deduce$x:!D \land !E, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \quad\text{ om in }\quad
+  \bottomAlignProof
+  \Axiom$x:!D \fCenter !D$
+  \Deduce$x:!D, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \]
+  De inductiehypothese is van toepassing op $\delta_1$, want het aantal
+  afleidingsstappen in $\delta$ is het aantal afleidingsstappen in $\delta'$
+  plus~$1$.
+
+  Volgens de inductiehypothese is er een \Log{G2i}-!!{proof} $\pi_1$ van
+  $x:!D, \Gamma_1 \Sequent !A$. We verkrijgen het !!{proof}~$\pi$ door
+  \LeftR{\land} toe te passen:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter !A$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter !A$
+  \DisplayProof
+  \]
+  Als $!A \ident \lfalse$, voegen we een \RightR{\Weakening} in,
+  bijvoorbeeld:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter $
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter !A$
+  \DisplayProof
+  \]
+  \item Als $!C \ident !D \lor !E$, moet dit de hoofdpremisse van
+  \Elim{\lor} zijn, en moet die afleidingsstap de laatste
+  afleidingsstap~$R$ op de hoofdtak zijn. Met andere woorden: $\delta$ heeft
+  de vorm
+  \[
+  \Axiom$x:!D \lor !E \fCenter !D \lor !E$
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$y:!D, \Gamma_1 \fCenter!A$
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \Deduce$z:!E, \Gamma_2 \fCenter !A$
+  \RightLabel{\Elim{\lor}}
+  \TrinaryInf$x:!D \lor !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  De inductiehypothese is van toepassing op de !!{proof}s $\delta_1$ en
+  $\delta_2$; we verkrijgen \Log{G2i}-!!{proof}s $\pi_1$ en $\pi_2$ van
+  $!D, \Gamma_1' \Sequent !A$ en $!E, \Gamma_2' \Sequent !A$. We passen
+  $\LeftR{\lor}$ toe om~$\pi$ te krijgen:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter !A$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter !A$
+  \RightLabel{\LeftR{\lor}}
+  \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  Als $\Elim{\lor}$ de aannamen $y: !D$ of $z: !E$ niet opheft (als die dus
+  niet in de context van de nevenpremissen voorkomen), of als~$!A$ toevallig
+  $\lfalse$ is, moeten we enkele regels \LeftR{\Weakening} en
+  \RightR{\Weakening} toevoegen. Bijvoorbeeld:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter $
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!D, \Gamma_1' \fCenter $
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$\Gamma_2' \fCenter $
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!E, \Gamma_2' \fCenter $
+  \RightLabel{\LeftR{\lor}}
+  \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+
+  \item $!C \ident !D \lif !E$. Dan heeft $\delta$ de vorm
+  \[
+  \Axiom$x:!D \lif !E \fCenter !D \lif !E$
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma_1 \fCenter!D$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$x:!D \lif !E, \Gamma_1 \fCenter !E$
+  \RightLabel{$\delta_2$}
+  \Deduce$x:!D \lif !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  Merk hier op dat de hoofdtak, waarop $x:!D \lif !E,
+  \Gamma_1 \Sequent !E$ ligt, geen hoofdpremisse van \Intro{\lif} of
+  \Intro{\lnot} bevat en ook geen nevenpremisse van \Elim{\lor} of
+  \Elim{\lexists}; daarom blijven de contextformules in $x:!D \lif !E,
+  \Gamma_1$ langs de hoofdtak onveranderd. Dat verklaart waarom de context van
+  de eindsequent~$x:!D \lif !E, \Gamma_1$ moet bevatten. Bovendien kunnen we
+  het !!{proof}fragment $\delta_2$ omzetten in een correct
+  !!{proof}~$\delta_2'$ door het deel!!{proof} dat eindigt met \Elim{\lif} te
+  vervangen door $x:!E \Sequent !E$, en $x:!D \lif !E,
+  \Gamma_1$ in de context van elke sequent langs de hoofdtak te vervangen door
+  $x:!E$. We zetten dus
+  \[
+  \bottomAlignProof
+  \Axiom$x:!D \lif !E, \Gamma_1 \fCenter !E$
+  \RightLabel{$\delta_2$}
+  \Deduce$x:!D \lif !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \quad\text{ om in }\quad
+  \bottomAlignProof
+  \Axiom$x:!E \fCenter !E$
+  \RightLabel{$\delta_2'$}
+  \Deduce$x:!E, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  De inductiehypothese is van toepassing op $\delta_1$ en $\delta_2'$, want
+  het aantal afleidingsstappen in $\delta$ is de som van de aantallen
+  afleidingsstappen in $\delta_1$ en~$\delta_2$, plus~$1$ voor de
+  afleidingsstap \Elim{\lif} aan het begin van de hoofdtak. (Als die
+  afleidingsstap ook de laatste afleidingsstap~$R$ in $\delta$ is, dan bevat
+  $\delta_1$ $0$ afleidingsstappen.)
+
+  Volgens de inductiehypothese zijn er \Log{G2i}-!!{proof}s $\pi_1$ van
+  $\Gamma_1 \Sequent !D$ en $\pi_2$ van $!E, \Gamma_1' \Sequent !A$.
+  We verkrijgen het !!{proof}~$\pi$ door \LeftR{\lif} toe te passen:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter !D$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter !A$
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  Als $!D$ en/of $!A \ident \lfalse$, voegen we een of twee regels
+  \RightR{\Weakening} in, bijvoorbeeld:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$\Gamma_1' \fCenter !D$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$!E, \Gamma_2' \fCenter !A$
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+
+\end{enumerate}
+De overige gevallen worden op dezelfde wijze behandeld en laten we als
+oefening.
+\end{proof}
+
+\begin{cor}
+Elke !!{formula} die in een normaal \Log{N1i}- of \Log{N2i}-!!{proof}
+voorkomt, is een sub!!{formula} van de eind!!{formula} of de eindsequent.
+\end{cor}
+
+\begin{proof}
+  Volgens \olref{prop:normal-N2i-to-G2i} kan elk normaal \Log{N2i}-!!{proof}
+  worden vertaald naar een \Log{G2i}-!!{proof}. Als we het bewijs nalopen, zien we dat elke
+  !!{formula} die in het \Log{N2i}-!!{proof} voorkomt, ook in
+  het \Log{G2i}-!!{proof} voorkomt. Omdat \Log{G2i} de regel \Cut{} niet
+  heeft, heeft het de sub!!{formula}-eigenschap.
+\end{proof}
+
+\end{document}

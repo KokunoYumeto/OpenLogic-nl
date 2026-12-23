@@ -1,0 +1,50 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{lam}{ldf}{int}
+\olsection{Inleiding}
+
+Op het eerste gezicht is de lambda-calculus alleen maar een zeer abstracte calculus van uitdrukkingen die functies voorstellen, en toepassingen van functies op andere functies. Niets in de syntaxis van de lambda-calculus wijst erop
+dat het om functies van een bepaald soort objecten gaat; in het bijzonder komen natuurlijke getallen in de syntaxis niet voor. De basisbewerkingen, applicatie en lambda-abstractie, zijn bewerkingen die op elke functie van
+toepassing zijn, en niet alleen op functies op de natuurlijke getallen.
+
+Toch is het met enig vernuft mogelijk om in de lambda-calculus rekenkundige functies te definiëren, dat wil zeggen functies op de natuurlijke getallen. Daarvoor definiëren we voor elk natuurlijk getal~$n \in \Nat$ een speciale
+$\lambd$-term~$\num n$, het \emph{Church-getal} voor~$n$. (Church-getallen zijn genoemd naar Alonzo Church.)
+
+\begin{defn}
+  Als $n \in \Nat$, dan stelt het bijbehorende \emph{Church-getal} $\num{n}$ het getal~$n$ voor:
+  \[
+    \num{n} \ident \lambd[fx][f^n(x)]
+  \]
+  Hier staat $f^n(x)$ voor het resultaat als we $f$ $n$ keer op~$x$ toepassen. Zo is $\num{0}$ de term $\lambd[fx][x]$, en $\num{3}$ de term $\lambd[fx][f(f(f\,x))]$.
+\end{defn}
+
+Het Church-getal $\num n$ wordt gecodeerd als een lambda-term die een functie voorstelt die twee argumenten $f$ en $x$ aanneemt en $f^n(x)$ teruggeeft. Het is duidelijk dat Church-getallen in normaalvorm zijn.
+
+Een voorstelling van natuurlijke getallen in de lambda-calculus is natuurlijk alleen nuttig als we ermee kunnen rekenen. In de lambda-calculus met Church-getallen rekenen betekent dat we een $\lambd$-term~$F$ op zo'n Church-getal
+toepassen en de samengestelde term~$F\, \num n$ tot een normaalvorm reduceren. Als hij altijd tot een normaalvorm reduceert, en als die normaalvorm altijd een Church-getal~$\num m$ is, dan kunnen we het getal~$m$ opvatten als de
+uitvoer van de berekening. We kunnen~$F$ dan zien als de definitie van een functie $f\colon \Nat \to \Nat$, namelijk de functie waarvoor $f(n) = m$ dan en slechts dan als $F\, \num n \red \num m$. Vanwege de Church--Rosser-eigenschap
+zijn normaalvormen uniek als ze bestaan. Als $F\, \num n \red \num m$, kan er dus geen andere term in normaalvorm zijn, en in het bijzonder geen ander Church-getal, waartoe $F \, \num n$ reduceert.
+
+Omgekeerd kunnen we bij een gegeven functie $f\colon \Nat \to \Nat$ vragen of er een term $F$ is die~$f$ op deze manier definieert. In dat geval zeggen we dat $F$ de functie~$f$ \emph{!!{lambda define}s}, en dat $f$ !!{lambda
+definable} is. Dit kunnen we generaliseren tot meerplaatsige en partiële functies.
+
+\begin{defn}
+Stel dat $f\colon \Nat^k \to \Nat$. We zeggen dat een lambda-term~$F$ de functie $f$ \emph{!!{lambda define}s} als voor alle $n_0$, \dots,~$n_{k-1}$ geldt dat
+\[
+F \, \num{n_0} \, \num{n_1} \dots \num{n_{k-1}} \red \num{f(n_0, n_1, \dots,
+  n_{k-1})}
+\]
+als $f(n_0, \dots, n_{k-1})$ gedefinieerd is, en dat $F \, \num{n_0} \, \num{n_1} \dots \num{n_{k-1}}$ anders geen normaalvorm heeft.
+\end{defn}
+
+Heel eenvoudige voorbeelden zijn de constante functies. De term $C_k \ident \lambd[x][\num{k}]$ !!{lambda define}s de functie $c_k\colon \Nat \to \Nat$ waarvoor $c(n) = k$. Want $C_k \, \num n \ident (\lambd[x][\num{k}])\num n \redone
+\num{k}$ voor elke~$n$. De identieke functie is !!{lambda defined} door $\lambd[x][x]$. Ingewikkelder functies zijn natuurlijk moeilijker te definiëren en vergen vaak veel vernuft. Het is dus misschien verrassend dat elke berekenbare
+functie !!{lambda definable} is. Het omgekeerde geldt ook: als een functie !!{lambda definable} is, is zij berekenbaar.
+
+\end{document}

@@ -1,0 +1,85 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: grafting
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{pt}{nat}{gra}
+
+\olsection{Bewijzen enten}
+
+!!^{proof}s in \Log{N1c} en~\Log{N1i} zijn !!{proof}s van !!{formula}s~$!A$
+uit aannamen~$!B$. Stel dat er voor $!B$ zelf ook !!a{proof} is. Hoe
+combineren we dan het !!{proof} van~$!B$ met het !!{proof} van $!A$
+uit~$!B$ tot !!a{proof} van~$!A$ dat de aanname~$!B$ niet gebruikt?
+
+Eén mogelijkheid is de aanname~$!B$ uit het !!{proof} van~$!A$ te
+verwijderen door~\Intro{\lif} toe te passen. Daarna kunnen we het !!{proof} van~$!B \lif !A$
+dat zo ontstaat, combineren met het !!{proof} van~$!B$, en
+dat geeft
+\[
+\AxiomC{$\Discharge{!B}{x}$}
+\DeduceC{$!A$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!A$}
+\DisplayProof
+\]
+Dit is recht toe recht aan, maar niet erg fraai: waarom zouden we $\lif$
+introduceren om hem meteen daarna weer te elimineren? Het zou mogelijk moeten
+zijn zo'n ``omweg'' via $!B \lif !A$ te vermijden. (Dat omwegen altijd kunnen
+worden vermeden, is precies de inhoud van de normalisatiestelling.)
+
+In \Log{N1c} en~\Log{N1i} kunnen we de omweg in dit geval heel eenvoudig
+vermijden: we vervangen de aannamen~$!B^x$ gewoon door het hele !!{proof}
+van~$!B$. Dit ``enten'' van !!{proof}s op de aannamen van andere is heel
+nuttig, en daarom leggen we het vast in een definitie.
+
+\begin{defn}
+Als $\delta_1$ een \Log{N1c}-!!{proof} (of \Log{N1i}-!!{proof}) is
+van~$!A$ uit de openstaande aanname~$!B^x$, en $\delta_2$ een
+\Log{N1c}-!!{proof} (\Log{N1i}-!!{proof}) is van~$!B$, dan is
+$\Subst{\delta_1}{\delta_2}{!B^x}$ het resultaat van het vervangen van elk
+niet opgeheven voorkomen van~$!B^x$ in~$\delta_1$ door~$\delta_2$.
+\end{defn}
+
+Mits in $\delta_1$ en $\delta_2$ geen verschillende !!{formula}s als aanname
+hetzelfde label hebben, en mits geen openstaande aanname van~$\delta_2$ een
+eigenvariabele van~$\delta_1$ bevat, is het resultaat
+$\Subst{\delta_1}{\delta_2}{!B^x}$ een correct !!{proof}, met als openstaande
+aannamen die van $\delta_1$ samen met die van~$\delta_2$. Bij het enten van
+!!{proof}s is aan deze voorwaarden meestal voldaan. Aan de eerste is voldaan
+zodra $\delta_1$ en $\delta_2$ deelbewijzen zijn van een groter !!{proof}.
+Als aan de tweede niet is voldaan, kunnen we de eigenvariabelen
+van~$\delta_1$ hernoemen zodat dat wel zo is.
+
+Een overeenkomstige definitie geldt voor \Log{N2c} en~\Log{N2i}.
+
+\begin{defn}
+Als $\delta_1$ een \Log{N2c}-!!{proof} (of \Log{N2i}-!!{proof}) is
+van~$x:!B, \Gamma_1 \Sequent !A$, en $\delta_2$ een
+\Log{N1c}-!!{proof} (\Log{N1i}-!!{proof}) is van~$\Gamma_2 \Sequent !B$,
+dan is $\Subst{\delta_1}{\delta_2}{x:!B}$ het resultaat van het vervangen van
+elk axioma $x:!B \Sequent !B$ in~$\delta_1$ door~$\delta_2$, waarbij
+$\Gamma_2$ wordt toegevoegd aan de context van elke sequent onder zulke
+axioma's.
+\end{defn}
+
+\begin{prop}
+Als $\delta_1 \Proves x:!B, \Gamma_1 \Sequent
+!A$ en $\delta_2 \Proves \Gamma_2 \Sequent !B$, dan
+$\Subst{\delta_1}{\delta_2}{x:!B} \Proves \Gamma_1, \Gamma_2 \Sequent
+!A$, mits geen eigenvariabele van~$\delta_1$ voorkomt in~$\Gamma_2$.
+\end{prop}
+
+
+\begin{proof}
+  Met inductie naar $\pheight{\delta}$.
+\end{proof}
+
+\end{document}

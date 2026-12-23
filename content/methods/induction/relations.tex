@@ -1,0 +1,132 @@
+% Part: methods
+% Chapter: induction
+% Section: relations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{mth}{ind}{rel}
+
+\olsection{Relaties en functies}
+
+Wanneer we een verzameling objecten (zoals de natuurlijke getallen of de nette termen) inductief hebben gedefinieerd, kunnen we ook \emph{relaties op} deze objecten met inductie definiëren. Beschouw bijvoorbeeld het volgende
+idee: een nette term~$t_1$ is een deelterm van een nette term~$t_2$ als hij er als deel in voorkomt. We gebruiken er een symbool voor: $t_1 \sqsubseteq t_2$. Natuurlijk is elke nette term een deelterm van zichzelf: $t
+\sqsubseteq t$. We kunnen van deze relatie als volgt een inductieve definitie geven:
+
+\begin{defn}
+  De relatie dat een nette term~$t_1$ een deelterm is van~$t_2$, $t_1 \sqsubseteq t_2$, wordt met inductie naar~$t_2$ als volgt gedefinieerd:
+  \begin{enumerate}
+  \item Als $t_2$ een letter is, dan $t_1 \sqsubseteq t_2$ dan en slechts dan als $t_1 = t_2$.
+  \item Als $t_2$ gelijk is aan $[s_1 \circ s_2]$, dan $t_1 \sqsubseteq t_2$ dan en slechts dan als $t_1 = t_2$, $t_1 \sqsubseteq s_1$ of $t_1 \sqsubseteq s_2$.
+  \end{enumerate}
+\end{defn}
+
+Deze definitie vertelt ons bijvoorbeeld dat $\mathrm{a} \sqsubseteq [\mathrm{b} \circ \mathrm{a}]$. Want volgens (2) geldt $\mathrm{a} \sqsubseteq [\mathrm{b} \circ \mathrm{a}]$ dan en slechts dan als $\mathrm{a} =
+[\mathrm{b} \circ \mathrm{a}]$, of $\mathrm{a} \sqsubseteq b$, of $\mathrm{a} \sqsubseteq \mathrm{a}$. De eerste twee zijn onwaar: $\mathrm{a}$ is duidelijk niet identiek aan $[\mathrm{b} \circ \mathrm{a}]$, en volgens~(1)
+geldt $\mathrm{a} \sqsubseteq \mathrm{b}$ dan en slechts dan als $\mathrm{a} = \mathrm{b}$, wat ook onwaar is. Maar eveneens volgens~(1) geldt $\mathrm{a} \sqsubseteq \mathrm{a}$ dan en slechts dan als $\mathrm{a} =
+\mathrm{a}$, en dat is waar.
+
+Het is belangrijk op te merken dat deze definitie alleen slaagt dankzij een feit dat we nog niet hebben bewezen: elke nette term~$t$ is ofwel een letter op zichzelf, ofwel er zijn \emph{uniek bepaalde} nette termen $s_1$ en
+$s_2$ waarvoor $t = [s_1 \circ s_2]$. ``Uniek bepaald'' betekent hier dat als $t = [s_1 \circ s_2]$, het niet \emph{ook} zo is dat $t$ $= [r_1 \circ r_2]$ met $s_1 \neq r_1$ of $s_2 \neq r_2$. Als dat zo was, zou
+clausule~(2) met zichzelf in strijd kunnen komen: lezen we $t_2$ als $[s_1 \circ s_2]$, dan zouden we $t_1 \sqsubseteq t_2$ kunnen krijgen, maar lezen we $t_2$ als $[r_1 \circ r_2]$, dan zouden we kunnen krijgen dat niet
+$t_1 \sqsubseteq t_2$. Voordat we bewijzen dat dit niet kan gebeuren, bekijken we een voorbeeld waarin het \emph{wel} kan gebeuren.
+
+\begin{defn}
+  Definieer \emph{haakloze termen} inductief door
+  \begin{enumerate}
+  \item Elke letter is een haakloze term.
+    \item Als $s_1$ en $s_2$ haakloze termen zijn, dan is $s_1 \circ s_2$ een haakloze term.
+    \item Niets anders is een haakloze term.
+  \end{enumerate}
+\end{defn}
+
+Haakloze termen zijn bijvoorbeeld $\mathrm{a}$, $\mathrm{b} \circ \mathrm{d}$ en $\mathrm{b} \circ \mathrm{a} \circ \mathrm{b}$. Als we ``deelterm'' voor haakloze termen nu op dezelfde manier zouden definiëren als hierboven,
+zou de tweede clausule luiden:
+\begin{center}
+  Als $t_2 = s_1 \circ s_2$, dan $t_1 \sqsubseteq t_2$ dan en slechts dan als $t_1 = t_2$, $t_1 \sqsubseteq s_1$ of $t_1 \sqsubseteq s_2$.
+\end{center}
+
+Nu is $\mathrm{b} \circ \mathrm{a} \circ \mathrm{b}$ van de vorm $s_1 \circ s_2$ met
+\begin{align*}
+  s_1 & = \mathrm{b} \text{ en} & s_2 & = \mathrm{a} \circ \mathrm{b}.
+\intertext{Maar die term is ook van de vorm $r_1 \circ r_2$ met}
+  r_1 & = \mathrm{b} \circ \mathrm{a} \text{ en} & r_2 &= \mathrm{b}.
+\end{align*}
+Is $\mathrm{a} \circ \mathrm{b}$ nu een deelterm van $\mathrm{b} \circ \mathrm{a} \circ \mathrm{b}$? Het antwoord is ja als we de eerste lezing volgen, en nee als we de tweede volgen.
+
+De eigenschap dat een nette term op maar één manier uit andere nette termen is opgebouwd, heet \emph{unieke leesbaarheid}. Omdat inductieve definities van relaties voor zulke inductief gedefinieerde objecten belangrijk zijn,
+moeten we bewijzen dat deze eigenschap geldt.
+
+\begin{prop}
+  Stel dat $t$ een nette term is. Dan is $t$ ofwel een letter op zichzelf, ofwel er zijn uniek bepaalde nette termen $s_1$, $s_2$ waarvoor~$t = [s_1 \circ s_2]$.
+\end{prop}
+
+\begin{proof}
+  Als $t$ een letter op zichzelf is, is aan de voorwaarde voldaan. Neem dus aan dat $t$ geen letter op zichzelf is. Uit de inductieve definitie blijkt dat $t$ dan van de vorm $[s_1 \circ s_2]$ moet zijn voor zekere nette
+  termen $s_1$ en~$s_2$. We moeten nog laten zien dat deze uniek bepaald zijn, dat wil zeggen: als $t = [r_1 \circ r_2]$, dan $s_1 = r_1$ en $s_2 = r_2$.
+
+  Stel dus dat $t = [s_1 \circ s_2]$ en ook $t = [r_1 \circ r_2]$ voor nette termen $s_1$, $s_2$, $r_1$, $r_2$. We moeten laten zien dat $s_1 = r_1$ en $s_2 = r_2$. Om te beginnen moeten $s_1$ en $r_1$ identiek zijn, want
+  anders is de ene een echt beginstuk van de andere. Maar volgens \olref[sti]{prop:initial} is dat onmogelijk als $s_1$ en~$r_1$ beide nette termen zijn. En als $s_1 = r_1$, dan is het duidelijk dat ook $s_2 = r_2$.
+\end{proof}
+
+Ook functies kunnen we inductief definiëren. Zo kunnen we de functie~$f$ die elke nette term afbeeldt op de maximale diepte van geneste $[\dots]$ daarin, als volgt definiëren:
+
+\begin{defn}
+  \ollabel{defn:depth} De \emph{diepte} van een nette term, $f(t)$, wordt als volgt inductief gedefinieerd:
+  \[
+  f(t) = \begin{cases}
+    0 & \text{ als $t$ een letter is}\\
+    \max(f(s_1), f(s_2)) + 1 & \text{ als $t = [s_1 \circ s_2]$.}
+  \end{cases}
+  \]
+\end{defn}
+
+Bijvoorbeeld
+\begin{align*}
+  f([\mathrm{a} \circ \mathrm{b}]) & = 
+    \max(f(\mathrm{a}),f(\mathrm{b})) + 1 = \\ 
+  &= \max(0, 0) + 1 = 1, \text{ en}\\
+  f([[\mathrm{a} \circ \mathrm{b}] \circ \mathrm{c}]) & = 
+    \max(f([\mathrm{a} \circ \mathrm{b}]), f(\mathrm{c})) + 1 = \\ 
+  & = \max(1,0) + 1 = 2.
+\end{align*}
+
+Hierbij nemen we natuurlijk aan dat $s_1$ en $s_2$ nette termen zijn, en maken we gebruik van het feit dat elke nette term ofwel een letter is, ofwel van de vorm $[s_1 \circ s_2]$. Weer is het belangrijk dat hij maar op één
+manier van deze vorm kan zijn. Om te zien waarom, kijken we opnieuw naar de haakloze termen die we eerder hebben gedefinieerd. De overeenkomstige ``definitie'' zou zijn:
+\[
+  g(t) = 
+  \begin{cases}
+    0 & \text{ als $t$ een letter is}\\
+   \max(g(s_1), g(s_2)) + 1 & \text{ als $t = s_1 \circ s_2$.}
+  \end{cases}
+\]
+Beschouw nu de haakloze term $\mathrm{a} \circ \mathrm{b} \circ \mathrm{c} \circ \mathrm{d}$. Die kan op meer dan één manier worden gelezen, bijvoorbeeld als $s_1 \circ s_2$ met
+\begin{align*}
+  s_1 & = \mathrm{a} \text{ en} & 
+  s_2 & = \mathrm{b} \circ \mathrm{c} \circ \mathrm{d},
+\intertext{of als $r_1 \circ r_2$ met}
+  r_1 & = \mathrm{a} \circ \mathrm{b} \text{ en} & 
+  r_2 &= \mathrm{c} \circ \mathrm{d}.
+\end{align*}
+Berekenen we $g$ volgens de eerste lezing, dan krijgen we
+\begin{align*}
+  g(s_1 \circ s_2) & =
+  \max(g(\mathrm{a}), g(\mathrm{b} \circ \mathrm{c} \circ \mathrm{d})) + 1 =\\ & =
+  \max(0,2) + 1 = 3
+  \intertext{terwijl we volgens de andere lezing krijgen:}
+  g(r_1 \circ r_2) & =
+  \max(g(\mathrm{a} \circ \mathrm{b}), g(\mathrm{c} \circ \mathrm{d})) + 1=\\ &
+  = \max(1,1) + 1 = 2
+\end{align*}
+Maar een functie moet altijd een unieke waarde opleveren; onze ``definitie'' van~$g$ definieert dus helemaal geen functie.
+
+\begin{prob}
+  Geef een inductieve definitie van de functie $l$, waarbij $l(t)$ het aantal symbolen in de nette term~$t$ is.
+\end{prob}
+
+\begin{prob}
+  Bewijs met structurele inductie naar nette termen $t$ dat $f(t) < l(t)$ (waarbij $l(t)$ het aantal symbolen in~$t$ is en $f(t)$ de diepte van $t$ zoals gedefinieerd in \olref[mth][ind][rel]{defn:depth}).
+\end{prob}
+
+\end{document}

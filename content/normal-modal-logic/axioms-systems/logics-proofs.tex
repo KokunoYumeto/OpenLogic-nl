@@ -1,0 +1,94 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: logics-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{nml}{prf}{prf}
+
+\olsection{\usetoken{P}{derivation} en modale systemen}
+
+We definiëren eerst wat !!a{derivation} is voor normale modale logica's.
+Ruwweg is !!a{derivation} een rij !!{formula}s waarin elk !!{element} ofwel
+(een substitutie-instantie van) een van een aantal \emph{axioma's} is, ofwel
+met een van enkele afleidingsregels volgt uit eerdere !!{element}s. Voor
+normale modale logica's tellen alle instanties van
+tautologieën\iftag{prvDiamond}{, \Ax{K} en~\Dual{}}{ en~\Ax{K}} als axioma's.
+Dit levert het modale systeem~$\Log{K}$ op, de kleinste normale modale logica.
+We kunnen echter ook axioma's willen toevoegen om andere systemen te krijgen.
+De regels zijn altijd modus ponens~\MP{} en necessitatie~\Nec.
+
+\begin{defn}
+  Gegeven een modaal systeem $\Log{K} !A_1 \dots !A_n$ en !!a{formula}~$!B$
+  zeggen we dat $!B$ \emph{!!{derivable}} is in $\Log{K} !A_1 \dots
+  !A_n$, genoteerd als $\Log{K} !A_1 \dots !A_n \Proves !B$, dan en slechts
+  dan als er !!{formula}s $!C_1$, \dots, $!C_k$ zijn waarvoor $!C_k = !B$ en
+  waarbij elke $!C_i$ ofwel een tautologische instantie is, ofwel een
+  instantie van een van $\Ax{K}$,\iftag{prvDiamond}{ $\Dual$,}{} $!A_1$,
+  \dots, $!A_n$, ofwel met de regel \MP{} of~\Nec{} uit eerdere !!{formula}s
+  volgt.
+\end{defn}
+
+Dankzij de volgende propositie kunnen we laten zien dat $!B \in \Sigma$ door
+een $\Sigma$-!!{derivation} van~$!B$ te geven.
+
+\begin{prop}
+  $\Log{K} !A_1 \dots !A_n = \Setabs{!B}{\Log{K} !A_1 \dots !A_n \Proves !B}$.
+\end{prop}
+
+\begin{proof}
+  Met inductie naar de lengte van !!{derivation}s laten we zien dat
+  $\Setabs{!B}{\Log{K} !A_1 \dots !A_n \Proves !B} \subseteq
+  \Log{K} !A_1 \dots !A_n$.
+
+  Als de !!{derivation} van~$!B$ lengte~$1$ heeft, bevat zij één enkele
+  !!{formula}. Die !!{formula} kan niet met \MP{} of \Nec{} uit eerdere
+  formules volgen, en moet dus een tautologische instantie zijn, een instantie
+  van \Ax{K},\iftag{prvDiamond}{ $\Dual$,}{} of een instantie van een van
+  $!A_1$, \dots,~$!A_n$. Maar $\Log{K}!A_1\dots!A_n$ bevat deze ook, dus $!B
+  \in \Log{K}!A_1 \dots !A_n$.
+
+  Als de !!{derivation} van $!B$ lengte~$> 1$ heeft, kan $!B$ bovendien met
+  \MP{} of \Nec{} zijn verkregen uit !!{formula}s die niet de laatste regel van
+  de !!{derivation} zijn. Als $!B$ (met \MP) volgt uit $!C$ en $!C \lif !B$,
+  dan geldt volgens de inductiehypothese dat $!C$ en $!C \lif !B \in
+  \Log{K}!A_1 \dots !A_n$. Maar elke modale logica is gesloten onder modus
+  ponens, dus $!B \in \Log{K}!A_1 \dots !A_n$. Als $!B \equiv \Box !C$ met \Nec{}
+  volgt uit $!C$, dan geldt volgens de inductiehypothese dat $!C \in
+  \Log{K}!A_1 \dots !A_n$. Maar elke normale modale logica is gesloten onder
+  $\Nec$, dus $!B \in \Log{K}!A_1\dots!A_n$.
+
+  Voor de omgekeerde inclusie laten we zien dat
+  $\Sigma = \Setabs{!B}{\Log{K} !A_1 \dots !A_n \Proves !B }$ een normale
+  modale logica is die alle instanties van $!A_1$, \dots, $!A_n$ bevat. De
+  inclusie volgt dan, omdat $\Log{K} !A_1 \dots !A_n$ per definitie de kleinste
+  logica van die soort is.
+  \begin{enumerate}
+    \item Elke tautologie~$!B$ is een tautologische instantie, dus
+      $\Log{K}!A_1\dots!A_n \Proves !B$, en dus bevat $\Sigma$ alle
+      tautologieën.
+    \item Als $\Log{K}!A_1\dots!A_n \Proves !C$ en
+      $\Log{K}!A_1\dots!A_n \Proves !C \lif !B$, dan
+      $\Log{K}!A_1\dots!A_n \Proves !B$: combineer de !!{derivation} van $!C$
+      met die van $!C \lif !B$ en voeg de regel~$!B$ toe. De laatste regel
+      wordt gerechtvaardigd door \MP{}. Dus is $\Sigma$ gesloten onder modus
+      ponens.
+    \item Als $!B$ !!a{derivation} heeft, dan heeft ook elke
+      substitutie-instantie van~$!B$ !!a{derivation}: pas de substitutie toe op
+      elke !!{formula} in de !!{derivation}. (Opgave: bewijs met inductie naar
+      de lengte van !!{derivation}s dat het resultaat ook een correcte
+      !!{derivation} is.) Dus is $\Sigma$ gesloten onder uniforme substitutie.
+      (Daarmee is vastgesteld dat $\Sigma$ aan alle voorwaarden voor een modale
+      logica voldoet.)
+    \item Er geldt $\Log{K}!A_1\dots!A_n \Proves \Ax{K}$, dus $K \in \Sigma$.
+    \tagitem{prvDiamond}{Er geldt
+      $\Log{K}!A_1\dots!A_n \Proves \Dual$, dus $\Dual \in \Sigma$.}{}
+    \item Als $\Log{K}!A_1\dots!A_n \Proves !C$, dan wordt de extra
+      regel~$\Box !C$ gerechtvaardigd door~\Nec. Bijgevolg is $\Sigma$ gesloten
+      onder~\Nec. Dus is $\Sigma$ normaal.
+  \end{enumerate}
+\end{proof}
+
+\end{document}

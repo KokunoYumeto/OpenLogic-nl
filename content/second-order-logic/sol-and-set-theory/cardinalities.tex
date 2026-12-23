@@ -20,11 +20,7 @@ oneindig, !!{enumerable} of !!{nonenumerable} is.
 \begin{prop}
 De formule $\fn{Inf}(X) \ident$
 \begin{multline*}
-\lexists[u][(\lforall[x][(X(x) \lif X(u(x)))] \land {} \\
-  \lforall[x][\lforall[y][((X(x) \land X(y) \land
-    \eq[u(x)][u(y)]) \lif \eq[x][y])]] \land {} \\
-  \lexists[y][(X(y) \land \lforall[x][(X(x)
-    \lif \eq/[y][u(x)])])])]
+\lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {} \\\lexists[y][(X(y) \land \lforall[x][(X(x) \lif \eq/[y][u(x)])]])]
 \end{multline*}
 is vervuld ten opzichte van een bedeling~$s$ dan en slechts dan als
 $s(X)$ oneindig is.
@@ -33,11 +29,7 @@ $s(X)$ oneindig is.
 \begin{prop}
 De formule $\fn{Count}(X) \ident $
 \begin{multline*}
-\lnot\lexists[x][X(x)] \lor
-\lexists[z][\lexists[u][(X(z) \land
-  \lforall[x][(X(x) \lif X(u(x)))] \land {} \\
-  \lforall[Y][(((Y \subseteq X \land Y(z)) \land
-    \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X = Y)])]]
+\lexists[z][\lexists[u][(X(z) \land \lforall[x][(X(x) \lif X(u(x)))] \land {} \\\lforall[Y][((Y(z) \land \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X = Y])]])
 \end{multline*}
 is vervuld ten opzichte van een bedeling~$s$ dan en slechts dan als
 $s(X)$ !!{enumerable} is.
@@ -55,15 +47,7 @@ grootte is~$\aleph_1$. Dit is de kleinste grootte die een verzameling
 kan hebben zonder aftelbaar te zijn, dat wil zeggen zonder
 grootte~$\aleph_0$ te hebben. We kunnen ``$X$ heeft grootte
 $\aleph_0$'' definiëren als $\fn{Aleph}_0(X) \liff \fn{Inf}(X) \land
-\fn{Count}(X)$. $X$ heeft grootte $\aleph_1$ dan en slechts dan als
-het zelf niet aftelbaar is en iedere niet-aftelbare deelverzameling
-ervan gelijkmachtig is met de hele verzameling. De aftelbare
-deelverzamelingen zijn eindig of hebben grootte~$\aleph_0$. De hele
-verzameling is zelf niet van grootte~$\aleph_0$. Dit kunnen we
-uitdrukken met de formule
-$\fn{Aleph_1}(X) \ident \lnot\fn{Count}(X) \land
-\lforall[Y][((Y \subseteq X \land \lnot\fn{Count}(Y)) \lif
-  \cardeq{X}{Y})]$. Grootte $\aleph_2$ wordt op dezelfde manier
+\fn{Count}(X)$. $X$ heeft grootte $\aleph_1$ dan en slechts dan als al haar deelverzamelingen eindig zijn of grootte~$\aleph_0$ hebben, terwijl zij zelf niet van grootte~$\aleph_0$ is. Dit kunnen we dus uitdrukken met de formule $\fn{Aleph_1}(X) \ident \lforall[Y][(Y \subseteq X \lif (\lnot\fn{Inf}(Y) \lor \fn{Aleph}_0(Y)))] \land \lnot \fn{Aleph}_0(X)$. Grootte $\aleph_2$ wordt op dezelfde manier
 gedefinieerd, enzovoort.
 
 Eén grootte is van bijzonder belang: de zogeheten machtigheid van het

@@ -1,0 +1,75 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: truth-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{int}{sc}{tru}
+
+\olsection{Het waarheidslemma}
+
+Het volgende lemma legt een verband tussen vervulling in het canonieke
+model en de vraag welke !!{formula}s !!{element}s zijn van de
+priemverzameling $\Delta$.
+
+\begin{lem}\ollabel{lem:truth}
+  Als $\Delta$ een priemverzameling is, dan $\mSat{M(\Delta)}{!A}[\sigma]$
+  dan en slechts dan als $\Delta(\sigma) \Proves !A$.
+\end{lem}
+
+\begin{proof}
+  Met inductie naar~$!A$.
+  \begin{enumerate}
+    \item \indcase{!A}{\lfalse}{Omdat $\Delta(\sigma)$ een
+      priemverzameling is, is zij consistent, dus $\Delta(\sigma) \Proves/
+      \indfrm$. Per definitie geldt
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}
+      \item \indcase{!A}{p}{Volgens de definitie van $\mSat{{}}{}$ geldt
+        $\mSat{M(\Delta)}{\indfrm}[\sigma]$ dan en slechts dan als $\sigma \in V(p)$,
+        dat wil zeggen als $\Delta(\sigma) \Proves \indfrm$.}
+      \item \indcase!{!A}{\lnot !B}{}
+      \item \indcase{!A}{!B \land
+        !C}{$\mSat{M(\Delta)}{\indfrm}[\sigma]$ dan en slechts dan als
+        $\mSat{M(\Delta)}{!B}[\sigma]$ en
+        $\mSat{M(\Delta)}{!C}[\sigma]$. Volgens de inductiehypothese geldt
+        $\mSat{M(\Delta)}{!B}[\sigma]$ dan en slechts dan als $\Delta(\sigma) \Proves
+        !B$, en analoog voor~$!C$. Maar $\Delta(\sigma) \Proves !B$
+        en $\Delta(\sigma) \Proves !C$ dan en slechts dan als $\Delta(\sigma)
+        \Proves \indfrm$.}
+      \item \indcase{!A}{!B \lor
+        !C}{$\mSat{M(\Delta)}{\indfrm}[\sigma]$ dan en slechts dan als
+        $\mSat{M(\Delta)}{!B}[\sigma]$ of
+        $\mSat{M(\Delta)}{!C}[\sigma]$. Volgens de inductiehypothese
+        geldt dit dan en slechts dan als $\Delta(\sigma) \Proves !B$ of
+        $\Delta(\sigma) \Proves !C$. We moeten laten zien dat dit op zijn
+        beurt geldt dan en slechts dan als $\Delta(\sigma) \Proves
+        \indfrm$. De richting van links naar rechts is duidelijk. De
+        richting van rechts naar links volgt doordat $\Delta(\sigma)$ een
+        priemverzameling is.}
+      \item \indcase{!A}{!B \lif !C}{Eerst de contrapositie van de
+        richting van links naar rechts. Neem aan dat $\Delta(\sigma) \Proves/ !B
+        \lif !C$. Dan ook $\Delta(\sigma) \cup \{!B\} \Proves/
+        !C$. Omdat $\tuple{!B, !C}$ voor een zekere~$n$ gelijk is aan
+        $\tuple{!B_n, !C_n}$, geldt $\Delta(\sigma.n) = (\Delta(\sigma) \cup
+        \{!B\})^*$, en $\Delta(\sigma.n) \Proves !B$ maar $\Delta(\sigma.n) \Proves/
+        !C$. Volgens de inductiehypothese geldt $\mSat{M(\Delta)}{!B}[\sigma.n]$
+        en $\mSat/{M(\Delta)}{!C}[\sigma.n]$. Omdat
+        $R\sigma(\sigma.n)$, betekent dit dat
+        $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.
+
+        Neem nu aan dat $\Delta(\sigma) \Proves !B \lif !C$, en laat
+        $R\sigma\sigma'$. Omdat $\Delta(\sigma) \subseteq
+        \Delta(\sigma')$, geldt: als $\Delta(\sigma') \Proves
+        !B$, dan $\Delta(\sigma') \Proves !C$. Met andere woorden, voor
+        elke $\sigma'$ met $R\sigma\sigma'$ geldt
+        $\Delta(\sigma') \Proves/ !B$ of $\Delta(\sigma') \Proves
+        !C$. Volgens de inductiehypothese betekent dit dat telkens als
+        $R\sigma\sigma'$, geldt dat $\mSat/{M(\Delta)}{!B}[\sigma']$ of
+        $\mSat{M(\Delta)}{!C}[\sigma']$, dat wil zeggen
+        $\mSat{M(\Delta)}{\indfrm}[\sigma]$.}
+  \end{enumerate}
+\end{proof}
+
+\end{document}

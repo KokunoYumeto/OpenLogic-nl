@@ -16,16 +16,14 @@ gebonden variabele: de ene ontstaat uit de andere door die variabele
 te ‘hernoemen’. Dit heet \emph{$\alpha$-conversie}.
 
 \begin{defn}[Hernoeming van een gebonden variabele, $\aconvone$]
-  Stel dat een term $M$ een voorkomen van $\lambd[x][N]$ bevat, waarbij
-  $x \neq y \text{ en } y \notin \FV{N}$, en dat
+  Stel dat een term $M$ een voorkomen van $\lambd[x][N]$ bevat, waarbij $y \notin \FV{N}$, en dat
   $\Subst{N}{y}{x}$ gedefinieerd is. Vervang dit voorkomen dan door
   \begin{equation*}
     \lambd[y][\Subst{N}{y}{x}]
   \end{equation*}
   Als de resulterende term $M'$ is, heet deze vervanging een
   \emph{hernoeming van een gebonden variabele}, genoteerd als
-  $M \redone[\alpha] M'$. De omgekeerde stap geldt eveneens als één
-  hernoeming van een gebonden variabele.
+  $M \redone[\alpha] M'$.
 \end{defn}
 
 \begin{defn}[Compatibiliteit van een relatie]
@@ -41,7 +39,7 @@ te ‘hernoemen’. Dit heet \emph{$\alpha$-conversie}.
 We kunnen de definitie nu als volgt herformuleren:
 \begin{defn}[Hernoeming van een gebonden variabele, $\aconvone$]
   \emph{Hernoeming van een gebonden variabele} ($\redone[\alpha]$) is
-  de kleinste symmetrische, compatibele relatie op termen die aan de
+  de kleinste compatibele relatie op termen die aan de
   volgende voorwaarde voldoet:
   \begin{align*}
     &\lambd[x][N] \redone[\alpha] \lambd[y][\Subst{N}{y}{x}] && \text{als
@@ -51,7 +49,7 @@ We kunnen de definitie nu als volgt herformuleren:
 \end{defn}
 
 ‘Kleinste’ betekent hier dat de relatie alleen de paren bevat die uit
-compatibiliteit, symmetrie en de extra voorwaarde moeten volgen, en
+compatibiliteit en de extra voorwaarde moeten volgen, en
 geen andere paren. De relatie kan daarom ook als volgt worden
 gedefinieerd:
 
@@ -67,9 +65,7 @@ gedefinieerd:
     \ollabel{defn:aconvone3}
   \item Als $x \neq y$, $y \notin \FV{N}$ en $\Subst{N}{y}{x}$
     gedefinieerd is, dan
-    $\lambd[x][N] \redone[\alpha] \lambd[y][\Subst{N}{y}{x}]
-    \text{ en }
-    \lambd[y][\Subst{N}{y}{x}] \redone[\alpha] \lambd[x][N]$.
+    $\lambd[x][N] \redone[\alpha] \lambd[y][\Subst{N}{y}{x}]$.
     \ollabel{defn:aconvone4}
   \end{enumerate}
 \end{defn}
@@ -83,7 +79,7 @@ Vanaf nu gebruiken we de inductieve definitie.
 \end{defn}
 
 Ook hier betekent ‘kleinste’ dat de relatie alleen de paren bevat die
-door reflexiviteit, transitiviteit en $\aconvone$ vereist zijn. Dit
+door transitiviteit en $\aconvone$ vereist zijn. Dit
 leidt tot de volgende equivalente definitie:
 
 \begin{defn}[$\alpha$-conversie, $\aconv$] \ollabel{defn:aconv}
@@ -131,12 +127,9 @@ leidt tot de volgende equivalente definitie:
   \item Stel dat de laatste regel \olref{defn:aconvone4} is. Dan heeft
     $P$ de vorm $\lambd[x][N]$ en $Q$ de vorm
     $\lambd[y][\Subst{N}{y}{x}]$, waarbij $x \neq y$,
-    $y \notin \FV{N}$ en $\Subst{N}{y}{x}$ gedefinieerd is. Voor de
-    omgekeerde richting volstaat dezelfde berekening, omdat gelijkheid
-    symmetrisch is. We behandelen daarom de getoonde richting en
-    onderscheiden de gevallen waarin $x \in \FV{N}$ al dan niet geldt:
+    $y \notin \FV{N}$ en $\Subst{N}{y}{x}$ gedefinieerd is. We onderscheiden de gevallen waarin $x \in \FV{N}$ al dan niet geldt:
     \begin{enumerate}
-    \item Als $x \in \FV{N}$, dan:
+    \item Als $x \in FV(N)$, dan:
       \begin{align*}
         \FV{\lambd[y][\Subst{N}{y}{x}]} &=
         \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
@@ -145,7 +138,7 @@ leidt tot de volgende equivalente definitie:
         & = \FV{N} \setminus \{x\} \\
         & = \FV{\lambd[x][N]}
       \end{align*}
-    \item Als $x \notin \FV{N}$, dan:
+    \item Als $x \notin FV(N)$, dan:
       \begin{align*}
         \FV{\lambd[y][\Subst{N}{y}{x}]}
         & = \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
@@ -172,12 +165,7 @@ leidt tot de volgende equivalente definitie:
   \item Stel dat de laatste regel \olref{defn:aconvone4} is. Dan heeft
     $P$ de vorm $\lambd[x][N]$ en $Q$ de vorm
     $\lambd[y][\Subst{N}{y}{x}]$, waarbij $x \neq y$,
-    $y \notin \FV{N}$ en $\Subst{N}{y}{x}$ gedefinieerd is. Regel~4
-    bevat beide richtingen. De omgekeerde basisstap
-    $Q \aconvone P$ staat dus in dezelfde regel:
-    hier is $Q = \lambd[y][\Subst{N}{y}{x}]$ en
-    $P = \lambd[x][N]$. Dus geldt
-    $\lambd[y][\Subst{N}{y}{x}] \aconvone \lambd[x][N]$.
+    $y \notin \FV{N}$ en $\Subst{N}{y}{x}$ gedefinieerd is. Ten eerste geldt $y \notin \FV{\Subst{N}{y}{x}}$ volgens \olref[sub]{thm:clr}. Volgens \olref[sub]{thm:inv} is $\Subst{\Subst{N}{y}{x}}{x}{y}$ niet alleen gedefinieerd, maar ook gelijk aan~$N$. Volgens \olref{defn:aconvone4} geldt dan $\lambd[y][\Subst{N}{y}{x}] \aconvone \lambd[x][\Subst{\Subst{N}{y}{x}}{x}{y}] = \lambd[x][N]$.
   \end{enumerate}
 \end{proof}
 
@@ -255,35 +243,18 @@ de volgende stelling laat zien:
     $z$ die verschilt van $x$ en $y$, met $z \notin \FV{N}$ en
     $z \notin \FV{R}$. Volgens de inductiehypothese bestaat er een
     $N'$ waarvoor $N' \aeq N$ en $\Subst{N'}{z}{x}$ gedefinieerd is.
-    Dan geldt ook $\lambd[x][N] \aeq \lambd[x][N']$: pas regel
-    \olref{defn:aconvone}\olref{defn:aconvone1} op elke
-    hernoemingsstap toe. Verder geldt
+    Dan geldt ook $\lambd[x][N] \aeq \lambd[x][N']$, volgens \olref{defn:aconvone}\olref{defn:aconvone1}. Verder geldt
     $\lambd[x][N'] \aeq \lambd[z][\Subst{N'}{z}{x}]$ volgens
     \olref{defn:aconvone}\olref{defn:aconvone4}. Dit mag omdat
-    $z \ne x$, $z \notin \FV{N'}$ en $\Subst{N'}{z}{x}$
-    gedefinieerd is.
-    Pas de inductiehypothese nogmaals toe op dit nieuwe lichaam, nu
-    voor de andere vervanging. Kies een term~$K$ zo dat
-    $K \aeq \Subst{N'}{z}{x},\quad \Subst{K}{R}{y}\text{ gedefinieerd},
-    \quad \Subst{\lambd[z][K]}{R}{y}\text{ gedefinieerd}$.
-    Regel \olref{defn:aconvone1} tilt deze
-    conversie op tot de omvattende lambda. We nemen die lambda-term als
-    de gevraagde term. De laatste bewering volgt omdat de substitutie
-    in het lichaam gedefinieerd is, $z \neq y$ en $z \notin \FV{R}$.
+    $z \ne x$, $z \notin FV(N')$ en $\Subst{N'}{z}{x}$ gedefinieerd is. Ten slotte is $\Subst{\lambd[z][\Subst{N'}{z}{x}]}{R}{y}$ gedefinieerd, omdat $z \neq y$ en $z \notin FV(R)$.
 
-    Voor het uniekheidsdeel bekijken we eerst het genormaliseerde
-    geval. Neem een ander lichaam~$N''$ met $N'' \aeq K$ en een
-    vervangende term~$R''$ met $R'' \aeq R$, waarbij de betrokken substituties
-    gedefinieerd zijn. Dan:
+    Als er bovendien een andere $N''$ en $R''$ zijn die aan dezelfde voorwaarden voldoen, dan:
     \begin{multline*}
-      \Subst{(\lambd[z][N''])}{R''}{y}\\
-    \begin{aligned}
-      &= \lambd[z][\Subst{N''}{R''}{y}] \\
-      &\aeq \lambd[z][\Subst{N''}{R}{y}] && \text{volgens
+      \Subst{(\lambd[z][\Subst{N''}{z}{x}])}{R''}{y} =\\\begin{aligned} &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R''}{y}] \\&= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R}{y}] && \text{volgens
         \olref{lem:sub:R}}\\
-      &\aeq \lambd[z][\Subst{K}{R}{y}]
+      &=\lambd[z][\Subst{\Subst{N'}{z}{x}}{R}{y}]
       && \text{volgens de inductiehypothese}\\
-      &=\Subst{(\lambd[z][K])}{R}{y}.
+      &=\Subst{(\lambd[z][\Subst{N'}{z}{x}])}{R}{y}
     \end{aligned}
     \end{multline*}
   \item $M$ heeft de vorm $(PQ)$: oefening.
@@ -297,8 +268,7 @@ de volgende stelling laat zien:
 \begin{cor}\ollabel{cor:sub}
   Voor alle $M$, $R$ en~$y$ bestaat er een paar $M'$ en $R'$ waarvoor
   $M' \aeq M$, $R \aeq R'$ en $\Subst{M'}{R'}{y}$ gedefinieerd is.
-  Als er bovendien een ander paar $M'' \aeq M$ en $R'' \aeq R$ is
-  waarvoor $\Subst{M''}{R''}{y}$ gedefinieerd is, dan geldt
+  Als er bovendien een ander paar $M'' \aeq M$ en $R''$ is waarvoor $\Subst{M'}{R'}{y}$ gedefinieerd is, dan geldt
   $\Subst{M'}{R'}{y} \aeq \Subst{M''}{R''}{y}$.
 \end{cor}
 

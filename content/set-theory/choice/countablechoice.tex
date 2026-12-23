@@ -1,0 +1,155 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sth}{choice}{countablechoice}
+\olsection{Aftelbare Keuze}
+
+Zonder enig gebruik van Keuze of Welordening is eenvoudig te bewijzen:
+
+\begin{lem}[in $\Zminus$]
+Elke eindige verzameling heeft een keuzefunctie.
+\end{lem}
+
+\begin{proof}
+Laat $a = \{b_1, \ldots, b_n\}$. Stel voor het gemak dat elke $b_i \neq
+\emptyset$. Er zijn dus objecten $c_1, \ldots, c_n$ waarvoor $c_1 \in b_1,
+\ldots, c_n \in b_n$. Nu bestaat volgens
+\olref[z][pairs]{prop:pairsconsequences} de verzameling $\{\langle b_1,
+c_1\rangle , \ldots, \langle b_n, c_n\rangle\}$; en dat is een keuzefunctie
+voor~$a$.
+\end{proof}
+
+Maar zodra we oneindige verzamelingen bekijken, wordt het troebeler. Beschouw
+bijvoorbeeld deze ``minimale'' uitbreiding van het bovenstaande:
+
+\begin{defish}
+\emph{Aftelbare Keuze.} Elke \emph{aftelbare} verzameling heeft een keuzefunctie.
+\end{defish}
+
+Dit is een bijzonder geval van Keuze. En het blijkt dat dit principe tamelijk
+vaak werd gebruikt, zonder dat men zich daar kennelijk van bewust was. Hier
+zijn twee mooie voorbeelden.\footnote{Van \citet[\S9.4]{Potter2004} en Luca
+Incurvati.}
+
+\begin{ex}
+Een natuurlijke gedachte is: voor elke verzameling $A$ geldt
+$\cardle{\omega}{A}$, of $\cardeq{A}{n}$ voor een $n \in \omega$. Dit is één
+manier om het intuïtieve idee te formuleren dat elke verzameling eindig of
+oneindig is. Cantor en veel andere wiskundigen beweerden dit zonder het te
+bewijzen. Behoedzaam als we zijn, hebben wij dit bewezen in
+\olref[cardinals][classing]{generalinfinitycharacter}. Maar in dat bewijs
+werkten we in $\ZFC$, want we namen aan dat elke verzameling $A$ kan worden
+welgeordend, en dus dat het bestaan van $\card{A}$ gegarandeerd is. Dat wil
+zeggen: we namen Keuze uitdrukkelijk aan.
+
+\citet{Dedekind1888} gaf zelfs een eigen bewijs van deze bewering, en wel als
+volgt:
+
+\begin{thm}[in $\Zminus + \text{Aftelbare Keuze}$]
+Voor elke $A$ geldt $\cardle{\omega}{A}$, of $\cardeq{A}{n}$ voor een $n \in
+\omega$.
+\end{thm}
+
+\begin{proof}
+Stel dat $\cardneq{A}{n}$ voor alle $n \in \omega$. Dan is er in het bijzonder
+voor elke $n < \omega$ een deelverzameling $A_n \subseteq A$ met precies
+$\cardexpo{2}{n}$ elementen. Met deze rij $A_0, A_1, A_2, \ldots$ definiëren
+we voor elke $n$:
+\[
+	B_n = A_n \setminus \bigcup_{i < n} A_i.
+\]
+Merk nu het volgende op:
+\begin{align*}
+	\card{\bigcup_{i < n}A_n} 
+	&\leq \card{A_0} + \card{A_1} + \ldots + \card{A_{n-1}}\\
+	&=1 + 2 + \ldots + 2^{n-1}\\
+	& = 2^n - 1\\
+	& < 2^n = \card{A_n}
+\end{align*}
+Daarom heeft elke $B_n$ ten minste één element, $c_n$. Bovendien zijn de
+$B_n$'s paarsgewijs disjunct; als $c_n = c_m$, dan dus $n = m$. Maar elke $c_n
+\in A$. De functie $f(n) = c_n$ is dus een injectie $\omega \to A$.
+\end{proof}
+\noindent 
+Dedekind vermeldde niet dat hij Aftelbare Keuze had gebruikt. Maar zag \emph{u}
+waar dat gebeurde? Kijk nog eens. (Echt: \emph{kijk nog eens}.)
+
+Het bewijs gebruikte Aftelbare Keuze twee keer. We gebruikten het principe een
+keer om onze rij verzamelingen $A_0$, $A_1$, $A_2$, \dots\@ te krijgen. Daarna
+gebruikten we het nog eens om onze elementen $c_n$ uit elke~$B_n$ te kiezen.
+Bovendien is dit gebruik van Keuze niet te vermijden.
+\citet[p.~138]{Cohen1966} bewees dat het resultaat niet opgaat als we geen
+enkele versie van Keuze hebben. Dat wil zeggen: het is consistent met $\ZF$ dat
+er verzamelingen zijn die \emph{onvergelijkbaar} zijn met~$\omega$.
+\end{ex}
+
+\begin{ex} 
+In \citeyear{Cantor1878} stelde Cantor dat een aftelbare vereniging van
+aftelbare verzamelingen aftelbaar is. Hij gaf er geen bewijs bij, wat er
+misschien op wijst dat hij het bewijs voor de hand liggend vond. Behoedzaam als
+we zijn, hebben wij een algemenere versie van dit resultaat bewezen in
+\olref[card-arithmetic][simp]{kappaunionkappasize}. Maar in ons bewijs namen we
+Keuze uitdrukkelijk aan. En zelfs voor het bewijs van het minder algemene
+resultaat is Aftelbare Keuze nodig.
+
+\begin{thm}[in $\Zminus + \text{Aftelbare Keuze}$]
+Als $A_n$ aftelbaar is voor elke $n \in \omega$, dan is $\bigcup_{n <
+\omega} A_n$ aftelbaar.
+\end{thm}
+
+\begin{proof}
+Stel zonder verlies van algemeenheid dat elke $A_n \neq \emptyset$. Voor elke
+$n \in \omega$ is er dus !!a{surjection} $f_n \colon \omega \to A_n$. Definieer
+$f \colon \omega \times \omega \to \bigcup_{n < \omega} A_n$ door $f(m, n) =
+f_n(m)$. Het resultaat volgt omdat $\omega \times \omega$ aftelbaar is
+(\olref[sfr][siz][zigzag]{natsquaredenumerable}) en $f$ !!a{surjection} is.
+\end{proof}
+\noindent 
+Zag u waar Aftelbare Keuze werd gebruikt? Het gebeurt bij het kiezen van onze
+rij functies $f_0$, $f_1$, $f_2$, \dots\footnote{Op soortgelijke wijze
+gebruikten we Keuze in \olref[card-arithmetic][simp]{kappaunionkappasize}, toen
+we de aanwijzing gaven ``Neem voor elke $\beta \in \cardfont{a}$ een vaste
+!!{injection} $f_\beta$''.} En ook hier gaat het resultaat niet op als er geen
+enkel keuzeprincipe is. Preciezer: \citet{FefermanLevy1963} bewezen dat het
+consistent is met $\ZF$ dat een aftelbare vereniging van aftelbare
+verzamelingen machtigheid~$\beth_1$ heeft. Maar Russell verwoordde het punt
+veel grappiger:
+\begin{quote}
+  Een illustratie hiervan is de miljonair die telkens een paar sokken kocht
+  wanneer hij een paar laarzen kocht, en nooit op een ander moment, en die zo'n
+  hartstocht had voor het kopen van beide dat hij ten slotte $\aleph_0$ paar
+  laarzen en $\aleph_0$ paar sokken bezat\dots\@ Bij laarzen kunnen we rechts en
+  links onderscheiden, en daarom kunnen we een selectie maken van één uit elk
+  paar: we kunnen namelijk alle rechterlaarzen kiezen, of alle linkerlaarzen;
+  maar bij sokken dient zich geen dergelijk selectieprincipe aan, en we kunnen
+  er, tenzij we het multiplicatieve axioma [dus in feite Keuze] aannemen, niet
+  zeker van zijn dat er een klasse bestaat die uit één sok van elk paar bestaat.
+  \citep[p.~126]{Russell1919}
+\end{quote}
+Kortom: een of andere vorm van Keuze is nodig om het volgende te bewijzen: als
+u aftelbaar veel paren sokken hebt, dan hebt u (maar) aftelbaar veel sokken. En
+zonder Aftelbare Keuze (of iets gelijkwaardigs) hoeft een aftelbare vereniging
+van aftelbare verzamelingen inderdaad niet aftelbaar te zijn.
+\end{ex}
+
+De moraal is dat Aftelbare Keuze herhaaldelijk is gebruikt zonder dat de
+gebruikers zich daar goed van bewust waren. De filosofische vraag luidt: hoe
+zouden we Aftelbare Keuze kunnen \emph{rechtvaardigen}?
+
+Een poging tot een intuïtieve rechtvaardiging zou een beroep kunnen doen op een
+supertaak. Stel dat we de eerste keuze in $\nicefrac{1}{2}$ minuut maken, de
+tweede in $\nicefrac{1}{4}$ minuut, \dots, de $n$-de in $\nicefrac{1}{2^n}$
+minuut, \dots\@ Dan hebben we binnen $1$~minuut een $\omega$-rij van keuzen gemaakt en een keuzefunctie gedefinieerd.
+
+Maar wat zou zo'n gedachte-experiment ons nu echt kunnen vertellen? Om te
+beginnen moeten we dat idee van ``kiezen'' daarvoor nogal letterlijk nemen. En
+verder lijkt het wiskunde te verstrengelen met metafysische mogelijkheid.
+
+Belangrijker is dat het ons geen rechtvaardiging zal geven voor Keuze \emph{tout
+court}, maar \emph{alleen} voor Aftelbare Keuze. Want als we willen dat
+\emph{elke} verzameling een keuzefunctie heeft, dan moeten we een ``supertaak
+van willekeurige ordinale lengte'' kunnen uitvoeren. Botweg gezegd: dat idee is
+lachwekkend.
+
+\end{document}

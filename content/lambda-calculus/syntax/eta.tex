@@ -1,0 +1,69 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: eta
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{lam}{syn}{eta}
+\olsection{$\eta$-conversie}
+
+Er is nog een andere relatie op $\lambda$-termen. In \olref[fv]{sec} gebruikten we het voorbeeld $\lambd[x][(fx)]$, dat een argument aanneemt en er $f$ op toepast. Met andere woorden, het is dezelfde functie als~$f$:
+$\lambd[x][(fx)]N$ en $fN$ reduceren beide tot~$fN$. Met $\eta$-reductie (en $\eta$-uitbreiding) leggen we dit idee vast.
+
+\begin{defn}[$\eta$-contractie, $\eredone$]
+  \ollabel{defn:beredone}
+  \emph{$\eta$-contractie} ($\eredone$) is de kleinste compatibele relatie op termen die aan de volgende voorwaarde voldoet:
+  \[
+    \lambd[x][M x] \eredone M \text{ mits } x \notin FV(M)
+  \]
+\end{defn}
+
+\begin{defn}[$\beta\eta$-reductie, $\bered$] \ollabel{defn:bered}
+  \emph{$\beta\eta$-reductie} ($\bered$) is de kleinste reflexieve, transitieve relatie op termen die $\bredone$ en $\eredone$ bevat, dat wil zeggen de regels van reflexiviteit en transitiviteit plus de volgende twee regels:
+  \begin{enumerate}
+  \item Als $M \bredone N$, dan $M \bered N$. \ollabel{defn:bered3}
+  \item Als $M \eredone N$, dan $M \bered N$. \ollabel{defn:bered4}
+  \end{enumerate}
+
+\end{defn}
+
+\begin{defn}
+  We breiden de equivalentierelatie $\equal$ uit met de regel voor $\eta$-conversie:
+  \[
+  \lambd[x][f x] \equal f
+  \]
+  en noteren de uitgebreide relatie als $\equal[\eta]$.
+\end{defn}
+
+$\eta$-equivalentie is belangrijk omdat zij samenhangt met de extensionaliteit van lambda-termen:
+
+\begin{defn}[Extensionaliteit]
+  We breiden de equivalentierelatie $\equal$ uit met de regel (\ext):
+  \begin{center}
+  Als $Mx \equal Nx$, dan $M \equal N$, mits $x \notin FV(MN)$.
+  \end{center}
+  en noteren de uitgebreide relatie als $\equal[\ext]$.
+\end{defn}
+
+Ruwweg zegt de regel dat twee termen, opgevat als functies, als gelijk moeten worden beschouwd wanneer ze zich voor hetzelfde argument hetzelfde gedragen.
+
+We bewijzen nu dat de regel~$\eta$ precies de extensionaliteit oplevert, en niets anders.
+
+\begin{thm}
+  $M \equal[\ext] N$ dan en slechts dan als $M \equal[\eta] N$.
+\end{thm}
+
+\begin{proof}
+  Eerst bewijzen we dat $\equal[\eta]$ gesloten is onder de extensionaliteitsregel. Dat wil zeggen, de regel $ext$ voegt niets toe aan $\equal[\eta]$. Dan bevat $\equal[\eta]$ de relatie $\equal[\ext]$, en dus geldt: als $M
+  \equal[\ext] N$, dan $M \equal[\eta] N$.
+
+  Om te bewijzen dat $\equal[\eta]$ gesloten is onder \ext, merken we op dat we voor elke $M \equal N$ die met de regel \ext{} is afgeleid, $Mx \equal[\eta] Nx$ als premisse hebben. Dan geldt $\lambd[x][Mx] \equal[\eta]
+  \lambd[x][Nx]$ volgens een regel van $\equal$, en als we aan beide kanten $\eta$ toepassen, krijgen we $M \equal[\eta] N$.
+
+  Op dezelfde wijze bewijzen we dat de regel~$\eta$ in $\equal[ext]$ bevat is. Voor alle $\lambd[x][Mx]$ en $M$ met $x \notin FV(M)$ geldt $(\lambd[x][Mx])x \equal[\ext] Mx$, en daaruit volgt met de regel \ext{} dat
+  $\lambd[x][Mx] \equal[\ext] M$.
+\end{proof}
+
+\end{document}

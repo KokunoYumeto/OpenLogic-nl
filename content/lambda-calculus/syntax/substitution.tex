@@ -29,25 +29,13 @@ lambda-termen heet substitutie.
       \ollabel{defn:substitution-2}
     \item $\Subst{PQ}{N}{x}  = (\Subst{P}{N}{x}) (\Subst{Q}{N}{x})$.
       \ollabel{def:substitution-3}
-    \item De twee gedefinieerde abstractiegevallen zijn
-      $\Subst{(\lambd[y][P])}{N}{x} =
-      \lambd[y][\Subst{P}{N}{x}],\quad
-      \Subst{(\lambd[x][P])}{N}{x} = \lambd[x][P]$.
-      De eerste gelijkheid geldt als $x \neq y$ en $y \notin \FV{N}$;
-      de tweede geldt wanneer de bindervariabele gelijk is aan de te
-      vervangen variabele. In alle overige gevallen is de substitutie
-      ongedefinieerd.
+    \item $\Subst{(\lambd[y][P])}{N}{x} = \lambd[y][\Subst{P}{N}{x}]$ als $x \neq y$ en $y \notin \FV{N}$; anders is de substitutie ongedefinieerd.
       \ollabel{defn:substitution-4}
   \end{enumerate}
 \end{defn}
 
 \begin{explain}
-In het eerste abstractiegeval van
-\olref{defn:substitution}\olref{defn:substitution-4} eisen we $x
-\neq y$. We willen immers geen \emph{gebonden} voorkomens van de
-variabele~$x$ in~$M$ door~$N$ vervangen. Als de abstractie zelf de te
-vervangen variabele bindt, laat het tweede abstractiegeval de hele abstractie daarom
-ongewijzigd. Zo mag de substitutie
+In \olref{defn:substitution}\olref{defn:substitution-4} eisen we $x \neq y$. We willen immers geen \emph{gebonden} voorkomens van de variabele~$x$ in~$M$ door~$N$ vervangen. Zo mag de substitutie
 $\Subst{\lambd[x][x]}{y}{x}$ niet $\lambd[x][y]$ opleveren, maar
 gewoon $\lambd[x][x]$.
 
@@ -84,16 +72,13 @@ eerst de gebonden variabele~$y$ moeten ‘hernoemen’.
   \begin{enumerate}
   \item $M$ is een variabele: oefening.
   \item $M$ heeft de vorm $(PQ)$: oefening.
-  \item $M$ heeft de vorm $\lambd[y][P]$. Als de bindervariabele
-    gelijk is aan de te vervangen variabele, blijft de abstractie door
-    het tweede abstractiegeval ongewijzigd en volgt de conclusie
-    onmiddellijk. Neem nu het andere geval. Omdat
+  \item $M$ heeft de vorm $\lambd[y][P]$. Omdat
     $\Subst{\lambd[y][P]}{N}{x}$ gedefinieerd is, moet de uitkomst
     $\lambd[y][\Subst{P}{N}{x}]$ zijn. Dan moet
     $\Subst{P}{N}{x}$ gedefinieerd zijn; bovendien geldt $x \neq y$ en
-    $x \notin \FV{P}$. Dus:
+    $x \notin \FV{Q}$. Dus:
     \begin{multline*}
-      \FV{\Subst{\lambd[y][P]}{N}{x}} = \\
+      \FV{\Subst{\lambd[y][P]}{N}{x}} \\
     \begin{aligned}
       & = \FV{\lambd[y][\Subst{P}{N}{x}]} &&
       \text{volgens \olref{defn:substitution-4}}\\
@@ -121,8 +106,7 @@ eerst de gebonden variabele~$y$ moeten ‘hernoemen’.
   Door structurele inductie over de opbouw van $M$.
   \begin{enumerate}
   \item $M$ is een variabele: oefening.
-  \item $M$ heeft de vorm $PQ$. Omdat
-    $\Subst{(PQ)}{N}{x}$ gedefinieerd is, moet de uitkomst
+  \item $M$ heeft de vorm $PQ$. Omdat $\Subst{(PQ)}{N}{y}$ gedefinieerd is, moet de uitkomst
     $(\Subst{P}{N}{x})(\Subst{Q}{N}{x})$ zijn en moeten beide
     substituties gedefinieerd zijn. Omdat bovendien $x \in \FV{PQ}$,
     geldt $x \in \FV{P}$ of $x \in \FV{Q}$, of beide. De rest is een
@@ -132,16 +116,16 @@ eerst de gebonden variabele~$y$ moeten ‘hernoemen’.
     $\lambd[y][\Subst{P}{N}{x}]$ zijn, waarbij
     $\Subst{P}{N}{x}$ gedefinieerd is, $x \neq y$ en
     $y \notin \FV{N}$. Omdat bovendien
-    $x \in \FV{\lambd[y][P]}$, geldt ook $x \in \FV{P}$. Nu:
+    $y \in \FV{\lambd[x][P]}$, geldt ook $y \in \FV{P}$. Nu:
     \begin{multline*}
-      \FV{\Subst{(\lambd[y][P])}{N}{x}} = \\
+      \FV{\Subst{(\lambd[y][P])}{N}{x}} \\
       \begin{aligned}
       & = \FV{\lambd[y][\Subst{P}{N}{x}]} \\
       & = \FV{\Subst{P}{N}{x}} \setminus \{y\} \\
-      & = ((\FV{P} \setminus \{x\}) \cup \FV{N}) \setminus \{y\}
+      & = ((\FV{P} \setminus \{y\}) \cup (\FV{N} \setminus \{x\})
        && \text{volgens de inductiehypothese} \\
       & = (\FV{P} \setminus \{x, y\}) \cup \FV{N}
-       && y \notin \FV{N} \\
+       && x \notin \FV{N} \\
       & = (\FV{\lambd[y][P]} \setminus \{x\}) \cup \FV{N}
       \end{aligned}
       \end{multline*}
@@ -167,8 +151,7 @@ eerst de gebonden variabele~$y$ moeten ‘hernoemen’.
 
 
 \begin{thm}\ollabel{thm:inv}
-  Als $\Subst{M}{y}{x}$ en de daaropvolgende terugsubstitutie beide
-  gedefinieerd zijn en $y \notin \FV{M}$, dan geldt
+  Als $\Subst{M}{y}{x}$ gedefinieerd is en $y \notin \FV{M}$, dan geldt
   $\Subst{\Subst{M}{y}{x}}{x}{y} = M$.
 \end{thm}
 
@@ -184,11 +167,7 @@ eerst de gebonden variabele~$y$ moeten ‘hernoemen’.
       &= (PQ) \text{ volgens de inductiehypothese}
     \end{align*}
   \item $M$ heeft de vorm $\lambd[z][N]$. Omdat
-    $\Subst{\lambd[z][N]}{y}{x}$ en de daaropvolgende
-    terugsubstitutie beide gedefinieerd zijn, weten we dat
-    $z \neq x \text{ en } z \neq y$. Bovendien komt de terug te
-    vervangen variabele niet vrij voor in het lichaam, zodat we de
-    inductiehypothese daarop mogen toepassen. Dus:
+    $\Subst{\lambd[z][N]}{y}{x}$ gedefinieerd is, weten we dat $z \neq y$. Dus:
     \begin{align*}
       \Subst{\Subst{(\lambd[z][N])}{y}{x}}{x}{y}\\
       & = \Subst{(\lambd[z][\Subst{N}{y}{x}])}{x}{y} \\

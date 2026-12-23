@@ -1,0 +1,146 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: lindenbaum
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{int}{sc}{lin}
+
+\olsection{Het lemma van Lindenbaum}
+
+Om de volledigheidsstelling voor de intuïtionistische logica te bewijzen,
+nemen we aan dat $\Gamma \Proves/ !A$ en construeren we een model waarvoor
+$\mSat{M}{\Gamma}$ en~$\mSat/{M}{!A}$.
+
+In de klassieke logica kan de relatie van !!{derivability} worden
+teruggebracht tot het begrip consistentie: !!a{formula}~$!A$ is daar
+!!{derivable} uit een verzameling !!{formula}s dan en slechts dan als die
+verzameling samen met de negatie van~$!A$ inconsistent is. In de
+intuïtionistische logica is dat niet mogelijk. Als $\lnot!A$ inconsistent
+is, krijgen we daar alleen dat $\Proves \lnot\lnot !A$. Omdat
+$\lnot\lnot!A \lif !A$ intuïtionistisch niet in het algemeen geldt, kunnen
+we niet concluderen dat~$\Proves !A$.
+
+Bij de constructie van het model~$\mModel{M}$ moeten we daarom de
+niet-!!{derivability} van de !!{formula}~$!A$ in het oog houden. We kunnen
+dus geen volledige verzameling $\Gamma^* \supseteq \Gamma$ gebruiken om
+het model $\mModel{M}$ op te bouwen, want voor elke volledige verzameling
+$\Gamma^*$ geldt $\Gamma^* \Proves !A \lor \lnot !A$.
+
+In plaats van een volledige verzameling~$\Gamma^*$ gebruiken we het begrip
+priemverzameling van formules:
+
+\begin{defn}\ollabel{defn:prime}
+  Een verzameling !!{formula}s~$\Gamma$ is een \emph{priemverzameling} dan
+  en slechts dan als
+  \begin{enumerate}
+  \item\ollabel{defn:prime1} $\Gamma$ consistent is, dat wil zeggen $\Gamma \Proves/ \lfalse$;
+  \item\ollabel{defn:prime2} als $\Gamma \Proves !A$, dan $!A \in \Gamma$; en
+  \item\ollabel{defn:prime3} als $!A \lor !B \in \Gamma$, dan $!A \in
+    \Gamma$ of $!B \in \Gamma$.
+  \end{enumerate}
+\end{defn}
+
+\begin{lem}[Lemma van Lindenbaum]
+  \ollabel{lem:lindenbaum} Als $\Gamma \Proves/ !A$, dan is er een
+  $\Gamma^* \supseteq \Gamma$ waarvoor geldt dat $\Gamma^*$ een
+  priemverzameling is en $\Gamma^* \Proves/ !A$.
+\end{lem}
+
+\begin{proof}
+  Laat $!B_1 \lor !C_1$, $!B_2 \lor !C_2$, \dots{} een opsomming zijn van
+  alle !!{formula}s van de vorm~$!B \lor !C$. We definiëren een stijgende
+  rij verzamelingen !!{formula}s~$\Gamma_n$, waarbij elke $\Gamma_{n+1}$
+  gedefinieerd wordt als $\Gamma_n$ samen met één nieuwe !!{formula}.
+  $\Gamma^*$ wordt de vereniging van alle~$\Gamma_n$. De nieuwe
+  !!{formula}s worden zo gekozen dat $\Gamma^*$ een priemverzameling is en
+  nog steeds $\Gamma^* \Proves/ !A$. Dat betekent dat we bij elke stap de
+  eerste disjunctie~$!B_i \lor !C_i$ moeten zoeken waarvoor geldt:
+  \begin{enumerate}
+  \item\ollabel{gamma-1} $\Gamma_n \Proves !B_i \lor !C_i$
+  \item\ollabel{gamma-2} $!B_i \notin \Gamma_n$ en $!C_i \notin \Gamma_n$
+  \end{enumerate}
+  Aan $\Gamma_n$ voegen we $!B_i$ toe als $\Gamma_n \cup \{!B_i\}
+  \Proves/ !A$, en anders $!C_i$. We zullen moeten laten zien dat dit
+  werkt. Voorlopig definiëren we $i(n)$ als de kleinste $i$ waarvoor
+  \olref{gamma-1} en~\olref{gamma-2} gelden.
+
+  Definieer $\Gamma_0 = \Gamma$ en
+  \[
+  \Gamma_{n+1} = \begin{cases}
+    \Gamma_n \cup \{!B_{i(n)}\} &
+    \text{als $\Gamma_n \cup \{!B_{i(n)}\} \Proves/ !A$} \\
+    \Gamma_n \cup \{!C_{i(n)}\} & \text{anders}
+    \end{cases}
+  \]
+  Als $i(n)$ ongedefinieerd is, dus als telkens wanneer $\Gamma_n \Proves
+  !B \lor !C$ ook $!B \in \Gamma_n$ of $!C \in \Gamma_n$, dan stellen we
+  $\Gamma_{n+1} = \Gamma_n$. Laat nu $\Gamma^* = \bigcup_{n=0}^\infty
+  \Gamma_n$.
+
+  Eerst laten we zien dat voor alle $n$ geldt $\Gamma_n \Proves/ !A$. We
+  gebruiken inductie naar~$n$. Voor $n = 0$ geldt de bewering volgens de
+  aanname van de stelling, namelijk $\Gamma \Proves/ !A$. Als $n>0$,
+  moeten we laten zien dat als $\Gamma_n \Proves/ !A$, dan $\Gamma_{n+1}
+  \Proves/ !A$. Als $i(n)$ ongedefinieerd is, is $\Gamma_{n+1} = \Gamma_n$
+  en valt er niets te bewijzen. Stel dus dat $i(n)$ gedefinieerd is.
+  Schrijf voor het gemak $i = i(n)$.
+
+  We bewijzen de contrapositie van de bewering. Stel dat $\Gamma_{n+1}
+  \Proves !A$. Volgens de constructie is $\Gamma_{n+1} = \Gamma_n \cup
+  \{!B_i\}$ als $\Gamma_n \cup \{!B_i\} \Proves/ !A$, en anders
+  $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\}$. Het eerste kan duidelijk niet
+  het geval zijn, want dan zou $\Gamma_{n+1} \Proves/ !A$. Dus $\Gamma_n
+  \cup \{!B_i\} \Proves !A$ en $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\}$.
+  Volgens de definitie van $i(n)$ geldt $\Gamma _n \Proves !B_i \lor
+  !C_i$. We hebben $\Gamma_n \cup \{!B_i\} \Proves !A$. Ook hebben we
+  $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\} \Proves !A$. Dus $\Gamma_n
+  \Proves !A$, en dat wilden we laten zien.
+
+  Als $\Gamma^* \Proves !A$, dan zou er een eindige deelverzameling
+  $\Gamma' \subseteq \Gamma^*$ zijn waarvoor $\Gamma' \Proves !A$. Elke
+  $!D \in \Gamma'$ moet voor een zekere~$i$ in $\Gamma_i$ zitten. Laat $n$
+  de grootste van deze $i$ zijn. Omdat $\Gamma_i \subseteq \Gamma_n$ als
+  $i \le n$, geldt $\Gamma' \subseteq \Gamma_n$. Maar dan $\Gamma_n
+  \Proves !A$, in tegenspraak met ons bewijs hierboven dat $\Gamma_n
+  \Proves/ !A$.
+
+  Tot slot laten we zien dat $\Gamma^*$ een priemverzameling is, dus dat
+  zij voldoet aan de voorwaarden \olref{defn:prime1}, \olref{defn:prime2}
+  en~\olref{defn:prime3} van \olref{defn:prime}.
+
+  Ten eerste geldt $\Gamma^* \Proves/ !A$, dus $\Gamma^*$ is consistent, en
+  dus geldt \olref{defn:prime1}.
+
+  We laten nu zien dat als $\Gamma^* \Proves !B \lor !C$, dan $!B
+  \in \Gamma^*$ of $!C \in \Gamma^*$. Dit bewijst \olref{defn:prime3},
+  want als $!B \lor !C \in \Gamma^*$, dan ook $\Gamma^* \Proves !B
+  \lor !C$. Neem dus aan dat $\Gamma^* \Proves !B \lor !C$, maar $!B
+  \notin \Gamma^*$ en $!C \notin \Gamma^*$. Omdat $\Gamma^* \Proves
+  !B \lor !C$, geldt $\Gamma_n \Proves !B \lor !C$ voor een zekere~$n$.
+  $!B \lor !C$ komt voor in de opsomming van alle disjuncties, zeg als
+  $!B_j \lor !C_j$. $!B_j \lor !C_j$ voldoet aan de eigenschappen in de
+  definitie van $i(n)$, namelijk $\Gamma_n \Proves !B_j
+  \lor !C_j$, terwijl $!B_j \notin \Gamma_n$ en $!C_j \notin \Gamma_n$.
+  In elk stadium voldoet ten minste één disjunctie $!B_i \lor !C_i$ minder
+  aan de voorwaarden (omdat we in elk stadium ofwel $!B_i$ ofwel $!C_i$
+  toevoegen), dus in een zeker stadium~$m$ is $j = i(m)$. Maar
+  dan $!B \in \Gamma_{m+1}$ of $!C \in \Gamma_{m+1}$, in tegenspraak
+  met de aanname dat $!B \notin \Gamma^*$ en $!C \notin
+  \Gamma^*$.
+
+  Stel nu dat $\Gamma^* \Proves !B$. Dan $\Gamma^* \Proves !B \lor
+  !B$. Maar we hebben zojuist bewezen dat als $\Gamma^* \Proves !B \lor
+  !B$, dan $!B \in \Gamma^*$. Dus voldoet $\Gamma^*$
+  aan~\olref{defn:prime2} van~\olref{defn:prime}.
+\end{proof}
+
+\begin{prob}
+Toon aan dat als $\Gamma \Proves/ \bot$, dan $\Gamma$ consistent is in de
+klassieke logica, dat wil zeggen dat er een valuatie is die alle formules
+in~$\Gamma$ waar maakt.
+\end{prob}
+
+\end{document}

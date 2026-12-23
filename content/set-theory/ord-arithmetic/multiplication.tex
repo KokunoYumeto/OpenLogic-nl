@@ -1,0 +1,109 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sth}{ord-arithmetic}{mult}
+
+\olsection{Vermenigvuldiging van ordinaalgetallen}
+
+We gaan nu over op de vermenigvuldiging van ordinaalgetallen, die we
+ongeveer net zo aanpakken als de optelling. Stel dus dat we $\alpha$ met
+$\beta$ willen vermenigvuldigen. U kunt zich daarbij een rechthoekig
+rooster voorstellen met breedte $\alpha$ en hoogte $\beta$; het product van
+$\alpha$ en $\beta$ is dan wat we krijgen door een rij te doorlopen, dan de
+volgende rij, enzovoort\ldots tot we het hele rooster hebben doorlopen.
+Anders gezegd: het product van $\alpha$ en $\beta$ ontstaat door
+\emph{elk} element van $\beta$ te vervangen door een kopie van $\alpha$.
+
+Om dit formeel te maken, gebruiken we gewoon de omgekeerd lexicografische
+ordening op het cartesisch product van $\alpha$ en $\beta$:
+
+\begin{defn}
+Voor alle ordinaalgetallen $\alpha, \beta$ is hun product $\alpha \ordtimes \beta = \ordtype{\alpha \times \beta, \rlexless}$.
+\end{defn}
+\noindent
+Opnieuw moeten we nagaan dat dit een welgevormde definitie is:
+
+\begin{lem}\ollabel{ordtimeslessiswo}
+$\tuple{\alpha \times \beta, \rlexless}$ is een welordening, voor alle
+ordinaalgetallen $\alpha$ en $\beta$.
+\end{lem}
+
+\begin{proof}
+Precies zoals bij \olref[add]{ordsumlessiswo}.
+\end{proof}
+\noindent
+En het is niet moeilijk te bewijzen dat de vermenigvuldiging zich als volgt
+gedraagt:
+
+\begin{lem}\ollabel{ordtimesrecursion}
+Voor alle ordinaalgetallen $\alpha, \beta$ geldt:
+\begin{align*}
+	\alpha \ordtimes 0 &= 0\\
+	\alpha \ordtimes (\beta \ordplus 1) &= 
+		(\alpha \ordtimes \beta) \ordplus \alpha\\
+	\alpha  \ordtimes \beta &= 
+		\supstrict_{\delta < \beta}(\alpha \ordtimes \delta) && 
+		\text{als $\beta$ een limietordinaalgetal is}.
+\end{align*}
+\end{lem}
+
+\begin{proof}
+Dit laten we als oefening.
+\end{proof}
+
+Net als bij de optelling hadden we de vermenigvuldiging van
+ordinaalgetallen dan ook met deze recursievergelijkingen kunnen definiëren,
+in plaats van een directe definitie te geven. En eveneens net als bij de
+optelling is een deel van het gedrag vertrouwd:
+
+\begin{lem}\ollabel{ordinalmultiplicationisnice}
+Als $\alpha, \beta, \gamma$ ordinaalgetallen zijn, dan geldt:
+\begin{enumerate}
+	\item\ollabel{ordtimes1} als $\alpha \neq 0$ en $\beta < \gamma$,
+	dan $\alpha \ordtimes \beta < \alpha \ordtimes \gamma$;
+	\item\ollabel{ordtimes2} als $\alpha \neq 0$ en $\alpha \ordtimes
+	\beta = \alpha\ordtimes\gamma$, dan $\beta = \gamma$;
+	\item\ollabel{ordtimes3}  $\alpha \ordtimes (\beta \ordtimes
+	\gamma) = (\alpha \ordtimes \beta) \ordtimes \gamma$;
+	\item\ollabel{ordtimes4}  als $\alpha \leq \beta$, dan $\alpha
+	\ordtimes \gamma \leq \beta \ordtimes \gamma$;
+	\item\ollabel{ordtimes5}  $\alpha \ordtimes (\beta \ordplus
+	\gamma) = (\alpha \ordtimes \beta )\ordplus (\alpha\ordtimes
+	\gamma)$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Dit laten we als oefening.
+\end{proof}
+
+U kunt naar hartenlust nog andere resultaten bewijzen (of opzoeken). Maar
+gegeven \olref[ord-arithmetic][add]{ordsumnotcommute} zou het volgende geen
+verrassing moeten zijn:
+
+\begin{prop}
+De vermenigvuldiging van ordinaalgetallen is niet commutatief: $2 \ordtimes
+\omega  = \omega < \omega \ordtimes 2$.
+\end{prop}
+
+\begin{proof}
+$2 \ordtimes \omega = \supstrict_{n < \omega}(2\ordtimes  n) = \omega \in \supstrict_{n < \omega}(\omega \ordplus n) = \omega \ordplus \omega = \omega \ordtimes 2$.
+\end{proof}
+\noindent 
+Ook hier is de intuïtieve verklaring heel eenvoudig. Om $2 \ordtimes
+\omega$ te berekenen, vervangen we elk natuurlijk getal door twee
+entiteiten. We zouden hetzelfde ordetype krijgen als we gewoon alle
+``halve'' getallen tussen de natuurlijke getallen zouden voegen, dat wil
+zeggen als we de natuurlijke ordening op $\Setabs{\nicefrac{n}{2}}{n \in
+\omega}$ zouden bekijken. En zo gesteld is het ordetype duidelijk hetzelfde
+als dat van $\omega$ zelf. Maar om $\omega \ordtimes 2$ te berekenen, leggen
+we twee kopieën van $\omega$ neer, de ene na de andere.
+
+\begin{prob}
+Bewijs \olref[sth][ord-arithmetic][mult]{ordtimeslessiswo},
+\olref[sth][ord-arithmetic][mult]{ordtimesrecursion} en
+\olref[sth][ord-arithmetic][mult]{ordinalmultiplicationisnice}.
+\end{prob}
+
+\end{document}

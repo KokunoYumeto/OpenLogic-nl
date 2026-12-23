@@ -1,0 +1,29 @@
+% Part: methods
+% Chapter: induction
+% Section: strong-induction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{mth}{ind}{str}
+
+\olsection{Sterke inductie}
+
+Bij het hierboven besproken inductieprincipe bewijzen we $P(0)$, en ook dat als $P(k)$, dan $P(k+1)$. In het tweede deel nemen we aan dat $P(k)$ waar is en gebruiken we deze aanname om $P(k+1)$ te bewijzen. We zouden
+natuurlijk evengoed $P(k-1)$ kunnen aannemen en daarmee $P(k)$ bewijzen; waar het om gaat, is dat we de gevolgtrekking van elk getal naar zijn opvolger kunnen maken, dus dat we de bewering in kwestie voor elk getal
+kunnen bewijzen onder de aanname dat zij voor zijn voorganger geldt.
+
+Er is een variant van het inductieprincipe waarbij we niet alleen aannemen dat de bewering geldt voor de voorganger $k-1$ van $k$, maar voor alle getallen kleiner dan~$k$, en deze aanname gebruiken om de bewering
+voor~$k$ vast te stellen. Ook dit geeft ons de bewering $P(n)$ voor alle~$n \in \Nat$. Want zodra we $P(0)$ hebben vastgesteld, hebben we daarmee vastgesteld dat $P$ geldt voor alle getallen kleiner dan~$1$. En als we
+weten dat als $P(l)$ voor alle $l<k$, dan $P(k)$, dan weten we dit in het bijzonder voor $k=1$. We kunnen dus concluderen dat $P(1)$. Daarmee hebben we $P(0)$ en $P(1)$ bewezen, dus $P(l)$ voor alle $l<2$, en omdat we
+ook de conditionele bewering hebben dat als $P(l)$ voor alle $l<2$, dan $P(2)$, kunnen we concluderen dat~$P(2)$, enzovoort.
+
+Als we de algemene conditionele bewering ``voor alle $k$ geldt: als $P(l)$ voor alle $l<k$, dan $P(k)$'' kunnen vaststellen, hoeven we $P(0)$ zelfs niet meer vast te stellen, want dat volgt eruit. Bedenk namelijk dat een
+algemene bewering als ``voor alle $l<k$ geldt $P(l)$'' waar is als er geen $l<k$ zijn. Dit is een geval van lege kwantificatie: ``alle $A$'s zijn $B$'s'' is waar als er geen $A$'s zijn, en $\lforall[x][(!A(x) \lif
+!B(x))]$ is waar als geen enkele $x$ voldoet aan~$!A(x)$. In dit geval zou de geformaliseerde versie ``$\lforall[l][(l < k \lif P(l))]$'' zijn, en die is waar als er geen $l < k$ zijn. En als $k=0$, is dat precies het
+geval: er is geen $l<0$, dus ``voor alle $l<0$ geldt $P(0)$'' is waar, wat $P$ ook is. Een bewijs van ``als $P(l)$ voor alle $l<k$, dan $P(k)$'' stelt dus vanzelf ook~$P(0)$ vast.
+
+Deze variant is nuttig als de bewering voor~$k$ niet vast te stellen is met een beroep op alleen de bewering voor $k-1$, maar misschien de aanname vereist dat zij waar is voor een of meer $l<k$.  
+
+\end{document}

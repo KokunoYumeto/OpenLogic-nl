@@ -1,0 +1,72 @@
+% part: intuitionistic-logic
+% chapter: semantics
+% section: relational-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{int}{sem}{rel}
+
+\olsection{\usetoken{P}{relational model}}
+
+Om een precieze semantiek voor de intuïtionistische propositielogica te
+geven, moeten we definiëren wat geldt als een model ten opzichte waarvan
+we !!{formula}s kunnen evalueren. Op grond van zo'n definitie kunnen dan
+ook semantische begrippen als geldigheid en semantisch gevolg worden
+gedefinieerd. Een van die semantieken wordt gegeven door
+!!{relational model}s.
+
+\begin{defn}
+  !!^a{relational model} voor de intuïtionistische propositielogica is een
+  drietal $\mModel{M} = \tuple{W, R, V}$, waarbij
+  \begin{enumerate}
+  \item $W$ een niet-lege verzameling is,
+  \item $R$ een partiële ordening (dat wil zeggen een reflexieve, antisymmetrische en transitieve tweeplaatsige relatie) op~$W$ is, en
+  \item $V$ een functie is die aan elke !!{propositional
+    variable}~$p$ een deelverzameling van~$W$ toekent, zo dat
+  \item $V$ monotoon is met betrekking tot $R$, dat wil zeggen: als $w
+    \in V(p)$ en $Rww'$, dan $w' \in V(p)$.
+  \end{enumerate}
+\end{defn}
+
+\begin{defn}\ollabel{defn:true-at-w}
+  We definiëren het begrip dat $!A$ \emph{waar is in $w$ in
+    $\mModel{M}$}, $\mSat{M}{!A}[w]$, als volgt inductief:
+  \begin{enumerate}
+  \item \indcase{!A}{p}{$\mSat{M}{\indfrm}[w]$ dan en slechts dan als $w \in V(p)$.}
+  \item \indcase{!A}{\lfalse}{$\mSat{M}{\indfrm}[w]$ geldt niet}.
+  \item \indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ dan en slechts dan als er geen
+    $w'$ met $Rww'$ is waarvoor $\mSat{M}{!B}[w']$}.
+  \item \indcase{!A}{!B \land !C}{$\mSat{M}{\indfrm}[w]$ dan en slechts dan als
+    $\mSat{M}{!B}[w]$ en $\mSat{M}{!C}[w]$}.
+  \item \indcase{!A}{!B \lor !C}{$\mSat{M}{\indfrm}[w]$ dan en slechts dan als
+    $\mSat{M}{!B}[w]$ of $\mSat{M}{!C}[w]$ (of beide)}.
+  \item \indcase{!A}{!B \lif !C}{$\mSat{M}{\indfrm}[w]$ dan en slechts dan als voor elke
+    $w'$ met $Rww'$ geldt: niet $\mSat{M}{!B}[w']$, of
+    $\mSat{M}{!C}[w']$} (of beide).
+  \end{enumerate}
+  We schrijven $\mSat/{M}{!A}[w]$ als niet $\mSat{M}{!A}[w]$. Als $\Gamma$
+  een verzameling !!{formula}s is, dan betekent $\mSat{M}{\Gamma}[w]$ dat
+  $\mSat{M}{!B}[w]$ voor alle $!B \in \Gamma$.
+\end{defn}
+
+\begin{prob}
+  Toon aan dat volgens \olref[int][sem][rel]{defn:true-at-w} geldt:
+  $\mSat{M}{\lnot !A}[w]$ dan en slechts dan als $\mSat{M}{!A \lif \lfalse}[w]$.
+\end{prob}
+
+\begin{prop}\ollabel{prop:true-monotonic}
+  Waarheid in werelden is monotoon met betrekking tot~$R$, dat wil zeggen:
+  als $\mSat{M}{!A}[w]$ en $Rww'$, dan $\mSat{M}{!A}[w']$.
+\end{prop}
+
+\begin{proof}
+  Opgave.
+\end{proof}
+
+\begin{prob}
+  Bewijs \olref[int][sem][rel]{prop:true-monotonic}.
+\end{prob}
+
+\end{document}

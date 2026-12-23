@@ -1,0 +1,211 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: multiple-designation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{mvl}{thr}{mul}
+
+\olsection{Niet alleen $\True$ aanwijzen}
+
+De logica's die we tot nu toe hebben gezien, hadden alle $V^+ = \{\True\}$
+als verzameling aangewezen waarheidswaarden: iets geldt als waar dan en
+slechts dan als het de waarheidswaarde~$\True$ heeft. Maar men zou iets
+ook als waar kunnen beschouwen als het gewoon niet~$\False$ is. Dan krijgt
+men een logica door in de matrix bijvoorbeeld te bepalen dat $V^+ =
+\{\True, \Undef\}$.
+
+\begin{defn}
+De \emph{logica van de paradox}~$\LogLP$ wordt gedefinieerd met de matrix:
+\begin{enumerate}
+  \item De propositionele standaardtaal $\Lang L_0$ met
+  $\lnot$, $\land$, $\lor$, $\lif$.
+  \item De verzameling waarheidswaarden $V = \{\True, \Undef, \False\}$.
+  \item $\True$ en $\Undef$ zijn aangewezen, dus $V^+ = \{\True, \Undef\}$.
+  \item De waarheidsfuncties zijn dezelfde als in de sterke Kleene-logica.
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+Halld\'ens \emph{logica van de onzin}~$\LogHal$ wordt gedefinieerd met de matrix:
+\begin{enumerate}
+  \item De propositionele standaardtaal $\Lang L_0$ met
+  $\lnot$, $\land$, $\lor$, $\lif$ en een $1$-plaatsig connectief~$+$.
+  \item De verzameling waarheidswaarden $V = \{\True, \Undef, \False\}$.
+  \item $\True$ en $\Undef$ zijn aangewezen, dus $V^+ = \{\True, \Undef\}$.
+  \item De waarheidsfuncties zijn dezelfde als in de zwakke Kleene-logica,
+  met daarbij de operator ``is betekenisloos'':
+  \begin{center}
+    \begin{tabular}{c|c} 
+    $\tf{+}$ & \\ 
+    \hline  
+    $\True$ & $\False$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\False$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+Anders dan de Kleene-logica's waarmee ze de waarheidstafels delen, hebben
+deze logica's \emph{wel} tautologieën.
+
+\begin{prop}\ollabel{prop:LP-taut-CL} De tautologieën van $\LogLP$ zijn
+  dezelfde als de tautologieën van de klassieke propositielogica.
+\end{prop}
+
+\begin{proof}
+  Volgens \olref[syn][sub]{prop:mvl-cl} geldt: als $\Entails[\LogLP] !A$, dan
+  $\Entails[\LogCL] !A$. Om het omgekeerde aan te tonen, laten we zien dat
+  als er !!a{valuation}~$\pAssign v\colon \PVar \to \{\False, \True,
+  \Undef\}$ is waarvoor $\pValue v(!A)[\LogKs] = \False$, er dan
+  !!a{valuation}~$\pAssign {v'}\colon \PVar \to \{\False, \True\}$ is
+  waarvoor $\pValue {v'}(!A)[\LogCL] = \False$. Dit bewijst het resultaat
+  voor $\LogLP$, want $\LogKs$ en $\LogLP$ hebben dezelfde karakteristieke
+  waarheidsfuncties, en $\False$ is de enige waarheidswaarde van $\LogLP$
+  die niet aangewezen is (dat is het enige verschil tussen $\LogLP$
+  en~$\LogKs$). Als dus $\Entails/[\LogLP] !A$, dan geldt voor een
+  zekere !!{valuation}~$\pAssign v$ dat $\pValue v(!A)[\LogLP] = \pValue
+  v[\LogKs](!A) = \False$. Volgens de bewering die we bewijzen, geldt dan
+  $\pValue{v'}[\LogCL](!A) = \False$, dat wil zeggen $\Entails/[\LogCL] !A$.
+
+  Om de bewering te bewijzen, definiëren we eerst $\pAssign {v'}$ door
+  \[
+    \pAssign {v'}(p) = 
+    \begin{cases}
+    \True & \text{als } \pAssign {v}(p) \in \{\True, \Undef\}\\
+    \False & \text{anders}
+  \end{cases}
+  \]
+  Met inductie naar $!A$ laten we nu zien dat (a)~als $\pValue v(!A)[\LogKs]
+  = \False$, dan $\pValue {v'}(!A)[\LogCL] = \False$, en (b)~als
+  $\pValue v(!A)[\LogKs] = \True$, dan $\pValue {v'}(!A)[\LogCL] =
+  \True$.
+  \begin{enumerate}
+    \item Inductiebasis: $!A \ident p$. Volgens
+    \olref[syn][val]{defn:pValue} geldt $\pValue v(!A)[\LogKs]
+    = \pAssign v(p) = \pValue {v'}(!A)[\LogCL]$, en daaruit volgen zowel (a)
+    als~(b).
+
+    Beschouw voor de inductiestap de volgende gevallen:
+    \item $!A \ident \lnot !B$.
+    \begin{enumerate}
+      \item Stel dat $\pValue v(\lnot!B)[\LogKs] = \False$. Volgens de
+      definitie van $\tf{\lnot}[\LogKs]$ geldt $\pValue v(!B)[\LogKs]  =
+      \True$. Volgens de inductiehypothese, geval~(b), krijgen we $\pValue
+      {v'}(!B)[\LogCL]  = \True$, dus $\pValue {v'}(\lnot !B)[\LogCL] = \False$.
+      \item Stel dat $\pValue v(\lnot!B)[\LogKs] = \True$. Volgens de
+      definitie van $\tf{\lnot}[\LogKs]$ geldt $\pValue v(!B)[\LogKs]  =
+      \False$. Volgens de inductiehypothese, geval~(a), krijgen we $\pValue
+      {v'}(!B)[\LogCL]  = \False$, dus $\pValue {v'}(\lnot !B)[\LogCL] = \True$.
+    \end{enumerate}
+
+    \item $!A \ident (!B \land !C)$.
+    \begin{enumerate}
+      \item Stel dat $\pValue v(!B \land !C)[\LogKs] = \False$. Volgens de
+      definitie van $\tf{\land}[\LogKs]$ geldt $\pValue v(!B)[\LogKs]  =
+      \False$ of $\pValue v(!B)[\LogKs]  = \False$. Volgens de
+      inductiehypothese, geval~(a), krijgen we $\pValue {v'}(!B)[\LogCL]  = \False$
+      of $\pValue {v'}(!C)[\LogCL]  = \False$, dus $\pValue {v'}(!B \land
+      !C)[\LogCL] = \False$.
+      \item Stel dat $\pValue v(!B \land !C)[\LogKs] = \True$. Volgens de
+      definitie van $\tf{\land}[\LogKs]$ geldt $\pValue v(!B)[\LogKs]  =
+      \True$ en $\pValue v(!B)[\LogKs]  = \True$. Volgens de
+      inductiehypothese, geval~(b), krijgen we $\pValue {v'}(!B)[\LogCL]  = \True$
+      en $\pValue {v'}(!C)[\LogCL]  = \True$, dus $\pValue {v'}(!B \land
+      !C)[\LogCL] = \True$.
+    \end{enumerate}
+  \end{enumerate}
+
+  De andere twee gevallen verlopen analoog en laten we als oefening. Het
+  kan ook anders: het bewijs hierboven levert het resultaat voor alle
+  !!{formula}s die alleen $\lnot$ en~$\land$ bevatten. Nu kan men zich
+  beroepen op het feit dat zowel in $\LogKs$ als in $\LogCL$ voor elke
+  $\pAssign v$ geldt dat $\pValue v(!B \lor
+  !C) = \pValue v(\lnot(\lnot!B \land \lnot !C))$ en $\pValue v(!B \lif
+  !C) = \pValue v(\lnot(!B \land \lnot !C))$.
+\end{proof}
+
+\begin{prob}
+  Maak het bewijs van \olref[mvl][thr][mul]{prop:LP-taut-CL} af, dat wil
+  zeggen: bewijs (a) en~(b) voor de gevallen $!A \ident (!B \lor !C)$
+  en $!A \ident (!B \lif !C)$.
+\end{prob}
+
+\begin{prob}
+Bewijs dat elke klassieke tautologie een tautologie in~$\LogHal$ is.
+\end{prob}
+
+Hoewel deze logica's dezelfde tautologieën hebben als de klassieke logica,
+zijn hun gevolgrelaties anders. $\LogLP$ is bijvoorbeeld
+\emph{paraconsistent}: er geldt $\lnot p, p \Entails/ q$, en dus gaat het
+principe ex falso sequitur quodlibet, $\lnot !A, !A \Entails !B$, niet in
+het algemeen op. (Voor sommige gevallen van $!A$ en $!B$ geldt het wel,
+bijvoorbeeld als $!B$~een tautologie is.)
+
+\begin{prob}
+  Welke van de volgende relaties gelden in (a)~$\LogLP$
+  en in (b)~$\LogHal$? Geef voor elk een waarheidstafel.
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $\lnot q, p \lif q \Entails \lnot p$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $\lnot p, p \Entails q$
+    \item $p \Entails p \lor q$
+    \item $p \lif q, q\lif r \Entails p \lif r$
+  \end{enumerate}
+\end{prob}
+
+Wat gebeurt er als we $\Undef$ in $\LogLuk[3]$ aanwijzen?
+
+\begin{defn}
+  De logica \emph{$3$-waardige R-mingle}~$\LogRM[3]$ wordt gedefinieerd met de matrix:
+  \begin{enumerate}
+    \item De propositionele standaardtaal $\Lang L_0$ met
+    $\lfalse$, $\lnot$, $\land$, $\lor$, $\lif$.
+    \item De verzameling waarheidswaarden $V = \{\True, \Undef, \False\}$.
+    \item $\True$ en $\Undef$ zijn aangewezen, dus $V^+ = \{\True, \Undef\}$.
+    \item De waarheidsfuncties zijn dezelfde als in de \L ukasiewicz-logica~$\LogLuk[3]$.
+  \end{enumerate}
+\end{defn}
+
+\begin{prob}
+  Welke van de volgende relaties gelden in $\LogRM[3]$?
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $\lnot p, p \Entails q$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+Verschillende waarheidstafels kunnen soms dezelfde logica (gevolgrelatie)
+voortbrengen als alleen de aangewezen waarden worden veranderd. Dat gebeurt
+bijvoorbeeld als we in de G\"odel-logica $V^+ = \{\True, \Undef\}$ nemen in
+plaats van~$\{\True\}$.
+
+\begin{prop}\ollabel{prop:gl-udes}
+  De matrix met $V = \{\False, \Undef,\True\}$, $V^+=\{\True,
+  \Undef\}$ en de waarheidsfuncties van de $3$-waardige G\"odel-logica
+  definieert de klassieke logica.
+\end{prop}
+
+\begin{proof}
+  Opgave.
+\end{proof}
+
+\begin{prob}
+  Bewijs \olref[mvl][thr][mul]{prop:gl-udes} door voor de logica~$\Log L$,
+  die net zo is gedefinieerd als de G\"odel-logica maar met
+  $V^+=\{\True,\Undef\}$, te laten zien dat als $\Gamma \Entails/[\Log L]
+  !B$, dan $\Gamma \Entails/[\LogCL] !B$. Gebruik de ideeën van
+  \olref[mvl][thr][mul]{prop:LP-taut-CL}, maar bewijs niet de eigenschappen
+  (a) en~(b). Laat in plaats daarvan zien dat $\pValue v(!A)[\LogGod] = \False$
+  dan en slechts dan als $\pValue {v'}(!A)[\LogCL] = \False$ (en dus dat $\pValue
+  v(!A)[\LogGod] \in \{\True,\Undef\}$ dan en slechts dan als $\pValue {v'}(!A)[\LogCL] =
+  \True$). Leg uit waarom de propositie hiermee is bewezen.
+\end{prob}
+
+\end{document}

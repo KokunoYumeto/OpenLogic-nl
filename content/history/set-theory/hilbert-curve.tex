@@ -1,0 +1,144 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{his}{set}{hilbertcurve}
+
+\olsection{Appendix: de ruimtevullende krommen van Hilbert}
+
+In hoofdstuk \olref[pathology]{sec} vermeldden we dat Cantors bewijs dat een lijn en een vierkant
+precies evenveel punten hebben (\olref[his][set][cantorplane]{thm:cantorplane}), Peano ertoe bracht zich
+af te vragen of er misschien een ruimtevullende \emph{kromme} bestaat. In 1890 vond hij een bevestigend
+antwoord. In deze paragraaf leggen we (met enig handgewapper) uit hoe men de ruimtevullende kromme van
+Hilbert construeert (met een piepkleine aanpassing).\footnote{Een strengere uitleg is te vinden in
+\cite{Rose2010}. De aanpassing komt erop neer dat we de rode stukken van de onderstaande krommen
+toevoegen. Daardoor is iets gemakkelijker na te gaan dat de kromme continu is.}
+
+We moeten een functie, $h$, definiëren als de limiet van een rij functies $h_1$, $h_2$, $h_3$, \dots\@
+Eerst beschrijven we de constructie. Daarna laten we zien dat zij de ruimte vult. Ten slotte laten we
+zien dat het een kromme is.
+
+Als beeld van $h$ nemen we het eenheidsvierkant, $\unitsquare$. Dit is onze eerste benadering van $h$,
+dus $h_1$:
+\begin{center}
+\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 40pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[oldiagcolorC, thick] (20pt, 0)--(20pt, 20pt);
+	\draw[oldiagcolorC, thick] (60pt, 0)--(60pt, 20pt);		
+	\begin{scope}[xshift=20pt, yshift=20pt]
+	\draw [black, thick, l-system={Hilbert curve, step=40pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+Om het overzicht te bewaren hebben we een rooster van $2 \times 2$ over het vierkant gelegd. We kunnen
+ons voorstellen dat de kromme in het kwart linksonder begint, naar linksboven gaat, dan naar rechtsboven
+en ten slotte naar rechtsonder. Dit is het tweede stadium van de constructie, dus $h_2$:
+\begin{center}
+\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 20pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[oldiagcolorC, thick] (0pt, 10pt)--(10pt, 10pt);
+	\draw[oldiagcolorC, thick] (70pt, 10pt)--(80pt, 10pt);
+	\draw[thick, oldiagcolorE] (10pt, 30pt)--(10pt, 50pt); 
+	\draw[thick, oldiagcolorE] (30pt, 50pt)--(50pt, 50pt); 
+	\draw[thick, oldiagcolorE] (70pt, 50pt)--(70pt, 30pt); \begin{scope}[xshift=10pt, yshift=30pt]
+	\draw [thick, rotate=270,black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=10pt, yshift=50pt]
+	\draw [thick, black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=50pt, yshift=50pt]
+	\draw [thick, black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=70pt, yshift=10pt]
+	\draw [thick, rotate=90,black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+De verschillende kleuren helpen om uit te leggen hoe $h_2$ is geconstrueerd. Eerst plaatsen we verkleinde
+kopieën van het niet-!!{colorC}s deel van $h_1$ linksonder, linksboven, rechtsboven en rechtsonder in
+ons vierkant (in het zwart getekend). Dan verbinden we deze vier figuren (met !!{colorE}s lijnen). Ten
+slotte verbinden we onze figuur met de rand van het vierkant (met !!{colorC}s lijnen).
+
+Nu $h_3$. Zoals $h_2$ werd gemaakt van vier verbonden, verkleinde kopieën van het niet-rode deel van
+$h_1$, zo bestaat $h_3$ uit vier verkleinde kopieën van het niet-rode deel van $h_2$ (in het zwart
+getekend), die vervolgens met elkaar worden verbonden (met !!{colorE}s lijnen) en ten slotte met de rand
+van het vierkant (met !!{colorC}s lijnen).
+\begin{center}
+\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 10pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[thick, oldiagcolorC](5pt, 0pt)--(5pt, 5pt); 
+	\draw[thick, oldiagcolorC] (75pt, 0pt)--(75pt, 5pt); 
+	\draw[thick, oldiagcolorE] (75pt, 45pt)--(75pt, 35pt);
+	\draw[thick, oldiagcolorE] (5pt, 35pt)--(5pt, 45pt); 
+	\draw[thick, oldiagcolorE] (35pt, 45pt)--(45pt, 45pt); 
+	\draw[thick, oldiagcolorE] (75pt, 45pt)--(75pt, 35pt); \begin{scope}[xshift=5pt, yshift=35pt]
+	\draw [rotate=270, thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=5pt, yshift=45pt]
+	\draw [thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=45pt, yshift=45pt]
+	\draw [thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=75pt, yshift=5pt]
+	\draw [thick, rotate=90,black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+Zo zien we het algemene patroon waarmee $h_{n+1}$ uit $h_n$ wordt gedefinieerd. De kromme $h$ \emph{zelf}
+definiëren we ten slotte door de puntsgewijze limiet te nemen van deze opeenvolgende functies $h_1$,
+$h_2$, \dots\@ Dat wil zeggen, voor elke $x \in \unitsquare$:
+\begin{align*}
+	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
+\end{align*}
+We tonen nu aan dat deze kromme de ruimte vult. Wanneer we de kromme $h_n$ tekenen, leggen we een rooster
+van $2^n \times 2^n$ over $\unitsquare$. Volgens de stelling van Pythagoras is de diagonaal van elk
+roosterhokje even lang als:
+\[
+\sqrt{\left(\nicefrac{1}{2^{n}}\right)^2+\left(\nicefrac{1}{2^{n}}\right)^2} = 2^{(\frac{1}{2}-n)}
+\]
+en het is duidelijk dat $h_n$ door elk roosterhokje gaat. Elk punt in $\unitsquare$ ligt dus \emph{ten
+hoogste} op afstand $2^{(\frac{1}{2}-n)}$ van een punt op $h_n$. Nu is $h$ gedefinieerd als de limiet van
+de functies $h_1$, $h_2$, $h_3$, \dots\@ De maximale afstand van een punt tot $h$ is dus:
+\[
+\lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
+\]
+Met andere woorden, elk punt in $\unitsquare$ heeft afstand $0$ tot~$h$, dus elk punt van $\unitsquare$
+ligt \emph{op} de kromme. Dus $h$ vult de ruimte!{}
+
+We moeten nog aantonen dat $h$ inderdaad een \emph{kromme} is. Daarvoor moeten we dat begrip definiëren.
+De moderne definitie bouwt voort op die van Jordan uit 1887 (dus maar een paar jaar voordat de eerste
+ruimtevullende kromme werd gegeven):
+
+\begin{defn}
+Een kromme is een continue afbeelding van $\unitline$ naar $\Real^2$.
+\end{defn}
+
+Dit is vrij intuïtief: een kromme is, intuïtief gezien, een ``vloeiende'' afbeelding van een standaardlijn
+naar het vlak $\Real^2$. Onze functie, $h$, is inderdaad een afbeelding van $\unitline$ naar $\Real^2$. We
+hoeven dus alleen nog aan te tonen dat $h$ continu is. In \olref[limits]{sec} hebben we continuïteit
+gedefinieerd met de notatie met $\epsilon$ en~$\delta$. In gewone taal willen we het volgende vaststellen:
+\emph{Als u een punt $p$ in $\unitsquare$ opgeeft, met een gewenste nauwkeurigheid $\epsilon$, dan kunnen we
+een open stuk van $\unitline$ vinden waarvoor geldt dat voor elke $x$ in dat open stuk $h(x)$ minder dan
+$\epsilon$ van $p$ af ligt.}
+
+Neem dus aan dat u $p$ en $\epsilon$ hebt opgegeven. Dat komt erop neer dat u in $\unitsquare$ een cirkel
+tekent met middelpunt $p$ en straal $\epsilon$. (De cirkel kan over de rand van $\unitsquare$ heen steken,
+maar dat is niet erg.) We hebben, toen we de functie $h_n$ beschreven, een rooster van $2^n \times 2^n$
+over $\unitsquare$ getekend. Het is duidelijk dat er, hoe klein $\epsilon$ ook is, een $n$ is waarvoor een
+afzonderlijk hokje van het rooster van $2^n \times 2^n$ op $\unitsquare$ geheel binnen de cirkel met
+middelpunt $p$ en straal $\epsilon$ ligt.
+
+Neem dus die $n$, en laat $I$ het grootste open deel van $\unitline$ zijn dat $h_n$ geheel in het
+betreffende roosterhokje afbeeldt. (Het is duidelijk dat $(a,b)$ bestaat, want we hebben al opgemerkt dat
+$h_n$ door elk hokje van het rooster van $2^n\times 2^n$ gaat.) Het volstaat nu te laten zien dat het punt
+$h(x)$ in datzelfde roosterhokje ligt zodra $x \in I$. En \emph{daarvoor} volstaat het te laten zien dat
+$h_m(x)$ in datzelfde roosterhokje ligt voor elke $m > n$. Maar dat is duidelijk. Als we nagaan wat er met
+$h_m$ gebeurt voor $m > n$, zien we dat precies ``hetzelfde deel'' van het eenheidsinterval in hetzelfde
+roosterhokje wordt afgebeeld; het wordt alleen op een steeds meer uitgerekte, kronkelige manier in dat
+gebied afgebeeld. 
+
+\end{document}

@@ -1,0 +1,113 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: type-preservation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{int}{pty}{tpr}
+
+\olsection{Typebehoud}
+
+De reductie- en permutatieconversies die we hebben bekeken, kunnen ook
+rechtstreeks voor de systemen \Log{tN2i} en \Log{tN3i} worden gedefinieerd. Het
+systeem \Log{tN3i} definieert het type van een $\lambd$-term~$N$ ten opzichte
+van de context~$\Gamma$ als de !!{formula}~$!A$ waarvoor $\Gamma \Sequent N
+: !A$ !!a{proof} heeft in \Log{tN3i}. Dat de $\beta$-reductieregels voor
+$\lambd$-termen precies de spiegeling zijn van de reductie- en
+permutatieconversies van !!{proof}s, heeft een belangrijk gevolg: het type van
+een $\lambd$-term ten opzichte van een context~$\Gamma$ blijft na
+$\beta$-conversie hetzelfde. Deze eigenschap heet \emph{typebehoud}.
+
+\begin{prop}
+Als $N$ type~$!A$ heeft ten opzichte van $\Gamma$ en $N \redone N'$, dan heeft
+$N'$ type~$!A$ ten opzichte van~$\Gamma$.
+\end{prop}
+
+\begin{proof}
+  Met inductie naar~$N$ en naar de hoogte van !!{proof}s~$\delta$ van $\Gamma
+  \Sequent N : !A$ kunnen we gemakkelijk het volgende vaststellen: als $M$ een
+  deelterm van~$N$ is, dan bevat $\delta$ een deel!!{proof}~$\delta_1$ dat
+  eindigt in $\Gamma' \Sequent M : !B$. Als $M$ een redex is, dan is er een
+  conversie van toepassing op~$\delta_1$. Door de reductie op $\delta_1$ toe te
+  passen verkrijgen we !!a{proof}~$\delta_1'$ van $\Gamma' \Sequent M'
+  : !B$. Als we de conversies van \Log{tN3i} nalopen, zien we dat $M'$ het
+  reductum van~$M$ is. Als we $\delta_1$ in~$\delta$ vervangen door
+  $\delta_1'$, krijgen we !!a{proof}~$\delta'$ van $\Gamma \Sequent N' : !A$,
+  waarbij $N'$ uit~$N$ ontstaat door de deelterm~$M$ te vervangen door~$M'$.
+
+  Beschouw bijvoorbeeld de reductieconversie voor~\Intro{\land} gevolgd door
+  \Elim{\land}:
+  \[
+  \bottomAlignProof
+  \AxiomC{}
+  \Deduce$\Gamma \fCenter N_1 : !B_1$
+  \AxiomC{}
+  \Deduce$\Gamma \fCenter N_2 : !B_2$
+  \RightLabel{\Intro{\land}}
+  \BinaryInf$\Gamma \fCenter \pair{N_1}{N_2} : !B_1 \land !B_2$
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInf$\Gamma \fCenter \proj{i}{\pair{N_1}{N_2}} : !B_i$
+  \DisplayProof
+  \quad\redone\quad
+  \bottomAlignProof
+  \AxiomC{}
+  \Deduce$\Gamma \fCenter N_i : !B_i$
+  \DisplayProof
+  \]
+  We zien dat de bewijsterm van het !!{proof} rechts, dus van $\delta_1'$,
+  $N_i$ is. Dat is precies het resultaat van $\beta$-conversie op de
+  bewijsterm $\proj{i}{\pair{N_1}{N_2}}$ van het !!{proof}
+  links~($\delta_1$).
+
+  Of beschouw een afleidingsstap \Intro{\lif} gevolgd door een afleidingsstap
+  \Elim{\lif}, en de reductieconversie die daarop wordt toegepast:
+  \begin{multline*}
+  \bottomAlignProof
+  \AxiomC{$\delta_2$}
+  \Deduce$x: !B_1, \Gamma \fCenter N : !B_2$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter \lambd[\typeof{x}{!B_1}][N] : !B_1 \lif !B_2$
+  \AxiomC{}
+  \RightLabel{$\delta_3$}
+  \Deduce$\Gamma \fCenter M : !B_1$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$\Gamma \fCenter (\lambd[\typeof{x}{!B_1}][N] M) : !B_2$
+  \DisplayProof
+  \quad\redone\\
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_3$}
+  \Deduce$\Gamma \fCenter M : !B_1$
+  \RightLabel{$\Subst{\delta_2}{\delta_3}{x:!B_1}$}
+  \Deduce$\Gamma \fCenter \Subst{N}{M}{x} : !B_2$
+  \DisplayProof
+  \end{multline*}
+  Weer is de bewijsterm van het !!{proof} rechts precies het resultaat van
+  $\beta$-reductie van de bewijsterm van het !!{proof} links. Natuurlijk moet
+  nog zorgvuldig worden nagegaan (met inductie naar de hoogte van~$\delta_2$)
+  dat we werkelijk !!a{proof}
+  $\Subst{\delta_2}{\delta_3}{x:!B_1}$ van $\Gamma \Sequent
+  \Subst{N}{M}{x} : !B_2$ krijgen als we in~$\delta_2$ alle axioma's van de vorm
+  $\Gamma' \Sequent x:!B_1$ vervangen door het !!{proof}~$\delta_3$
+  van $\Gamma \Sequent M:!B_1$.
+\end{proof}
+
+De nauwe correspondentie tussen !!{proof}s en $\lambd$-termen heeft nog een
+gevolg. Als $N$ een $\lambd$-term van type $!A$ ten opzichte van een
+context~$\Gamma$ is en een redex~$M$ bevat (dus geen normaalvorm is), dan bevat
+het overeenkomstige \Log{tN3i}-bewijs~$\delta$ van
+$\Gamma \Sequent N : !A$ een deel!!{proof} (dat eindigt in $\Gamma'
+\Sequent M: !B$) waarop een conversie kan worden toegepast. Als $N \redone
+N'$ doordat $M$ wordt vervangen door zijn reductum, dan is het overeenkomstige
+resultaat van de reductie van~$\delta$ !!a{proof} van $\Gamma \Sequent
+N' : !A$. Dus $\beta$-reduceert elke $\lambd$-term die niet in normaalvorm is,
+tot een andere. Deze eigenschap heet \emph{voortgang}.
+
+Voortgang en typebehoud garanderen samen dat $\beta$-reductie van
+$\lambd$-termen nooit ``vastloopt'': als een term goed getypeerd is en niet in
+normaalvorm, dan reduceert hij tot een andere goed getypeerde term (en die term
+heeft hetzelfde type).
+
+\end{document}

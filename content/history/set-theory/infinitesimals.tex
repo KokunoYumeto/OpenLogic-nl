@@ -1,0 +1,90 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{his}{set}{infinitesimals}
+\olsection{Infinitesimalen en differentiëren}
+
+Aan het eind van de zeventiende eeuw ontdekten Newton en Leibniz (onafhankelijk
+van elkaar) de infinitesimaalrekening. Een bijzonder belangrijke toepassing daarvan
+was het \emph{differentiëren}. Ruwweg gezegd probeert men met differentiëren
+greep te krijgen op de ``mate van verandering'', ofwel de helling, van een functie
+in een punt.
+
+Dat idee laat zich aanschouwelijk maken. Beschouw de functie
+$f(x) = \nicefrac{x^2}{4} + \nicefrac{1}{2}$, hieronder in het zwart getekend:
+\begin{center}
+\begin{tikzpicture}[scale=1]
+	\draw[->, gray] (-1,0) -- (4.25,0) node[right] {$x$};
+	\draw[->, gray] (0,-0.25) -- (0,5.25) node[above] {$f(x)$};
+	
+	\foreach \x/\xtext in {1/1, 2/2, 3/3, 4/4}
+	\draw[shift={(\x,0)}, gray] (0pt,2pt) -- (0pt,-2pt) node[below] {$\xtext$};
+	
+	\foreach \y/\ytext in {1/1, 2/2, 3/3, 4/4, 5/5}
+	\draw[shift={(0,\y)}, gray] (2pt,0pt) -- (-2pt,0pt) node[left] {$\ytext$};
+	
+	\draw[oldiagcolorC] (0.5, 9/16) -- (3.5, 57/16) -- (3.5, 9/16)--cycle;
+	\draw[oldiagcolorD] (.5, 9/16) -- (2.5, 33/16) -- (2.5, 9/16) -- cycle;
+	\draw[oldiagcolorE] (.5, 9/16) -- (1.5, 17/16) -- (1.5, 9/16) -- cycle;
+	\draw[thick] (-1,.75) parabola bend (0,0.5) (4,4.5);
+	\end{tikzpicture}
+\end{center}
+Stel dat we de helling van de functie in $c = \nicefrac{1}{2}$ willen bepalen. We
+tekenen eerst een driehoek waarvan de schuine zijde de helling in dat punt
+benadert, bijvoorbeeld de rode driehoek hierboven. Als $\beta$ de lengte van de
+basis van onze driehoek is, dan is de hoogte
+$f(\nicefrac{1}{2}+\beta) - f(\nicefrac{1}{2})$, zodat de helling van de schuine
+zijde gelijk is aan:
+\[
+\frac{f(\nicefrac{1}{2}+\beta) - f(\nicefrac{1}{2})}{\beta}.
+\]
+De helling van onze !!{colorC}s driehoek, met basis~$3$, is dus precies~$1$. De
+schuine zijde van een kleinere driehoek, de !!{colorD}s driehoek met basis~$2$,
+geeft een betere benadering; de helling daarvan is $\nicefrac{3}{4}$. Een nog
+kleinere driehoek, de !!{colorE}s driehoek met basis~$1$, geeft een nog betere
+benadering, met helling $\nicefrac{1}{2}$.
+
+Steeds kleinere driehoeken geven steeds betere benaderingen. We zouden dus zoiets
+kunnen zeggen als: de schuine zijde van een driehoek met een \emph{infinitesimale}
+basis geeft de helling in $c = \nicefrac{1}{2}$ zelf. Zo zouden we een formule
+verkrijgen voor de (eerste) afgeleide van de functie $f$ in het punt $c$:
+\[
+{f'}(c) = \frac{f(c+\beta) - f(c)}{\beta} \text{ waarbij $\beta$ infinitesimaal is.}
+\]
+En dat is, ruwweg, wat Newton en Leibniz zeiden.
+
+Maar nu ze dat hebben gezegd, moeten we hun vragen: wat is een
+\emph{infinitesimaal}? Daarmee ontstaat een ernstig dilemma. Als $\beta = 0$, dan
+is $f'$ niet goed gedefinieerd, want dan delen we door $0$. Maar als $\beta > 0$,
+dan krijgen we alleen een \emph{benadering} van de helling, en niet de helling zelf.
+
+Deze zorg is geen anachronisme. In de woorden van Berkeley, die de volgelingen van
+Newton bekritiseert:
+\begin{quote}
+Ik geef toe dat men tekens om het even wat kan laten aanduiden, of niets, en dat
+$\beta$ in de oorspronkelijke notatie $c + \beta$ dus een toename had kunnen
+betekenen, of niets. Maar welke van beide betekenissen men er ook aan geeft, men
+moet in overeenstemming met die betekenis redeneren, en niet uitgaan van een
+dubbele betekenis; dat laatste zou een klaarblijkelijk sofisme zijn.
+(\citealt[\S{}XIII]{Berkeley1734}, variabelen aangepast aan de voorafgaande tekst)
+\end{quote}
+Wie de infinitesimaalrekening tegen Berkeley wil verdedigen, zou kunnen antwoorden
+dat het spreken over ``infinitesimalen'' alleen beeldspraak is. Zolang we maar een
+\emph{echt kleine} driehoek nemen, krijgen we een benadering van de raaklijn die
+\emph{goed genoeg} is, zou men kunnen zeggen. Ook daarop had Berkeley een antwoord.
+Voor de techniek mag dat goed genoeg zijn, maar het ondermijnt de \emph{status} van
+de wiskunde, want
+\begin{quote}
+ons wordt gezegd: \emph{in rebus mathematicis errores qu\`{a}m minimi non sunt
+contemnendi}. [In de wiskunde mogen zelfs de kleinste fouten niet worden
+veronachtzaamd.] \citep[\S{}IX]{Berkeley1734}
+\end{quote}
+De gecursiveerde passage is een vrijwel letterlijk citaat uit Newtons eigen
+\emph{Quadratuur van krommen} (1704).
+
+De filosofische bezwaren van Berkeley snijden diep. Toch was de
+infinitesimaalrekening een overweldigend succes, en wiskundigen bleven haar
+gebruiken zonder tot fouten te vervallen.
+
+\end{document}

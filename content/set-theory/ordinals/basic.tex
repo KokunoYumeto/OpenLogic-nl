@@ -1,0 +1,218 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sth}{ordinals}{basic}
+\olsection{Basiseigenschappen van de ordinaalgetallen}
+
+We merkten op dat de eerste paar ordinaalgetallen de natuurlijke getallen
+zijn. De belangrijkste reden om een theorie van de ordinaalgetallen te
+ontwikkelen, is het inductieprincipe dat op de natuurlijke getallen geldt,
+uit te breiden. We werken daarnaartoe met een reeks elementaire
+resultaten.
+
+\begin{lem}\ollabel{ordmemberord}
+Elk !!{element} van een ordinaalgetal is een ordinaalgetal.
+\end{lem}
+
+\begin{proof}
+Zij $\alpha$ een ordinaalgetal met $b \in \alpha$. Omdat $\alpha$
+transitief is, geldt $b \subseteq \alpha$. Dus $\in$ welordent $b$, omdat
+$\in$ de verzameling $\alpha$ welordent.
+
+Stel, om in te zien dat $b$ transitief is, dat $x \in c \in b$. Dan $c \in
+\alpha$, omdat $b \subseteq \alpha$. En weer omdat $\alpha$ transitief is,
+geldt $c \subseteq \alpha$, zodat $x \in \alpha$. Dus $x, c, b \in
+\alpha$. Maar $\in$ welordent $\alpha$, zodat $\in$ volgens
+\olref[sth][ordinals][wo]{wo:strictorder} een transitieve relatie op
+$\alpha$ is. Uit $x \in c \in b$ volgt dus $x \in b$. Omdat $x$
+willekeurig was, geldt $c \subseteq b$.
+\end{proof}
+
+\begin{cor}\ollabel{ordissetofsmallerord}
+$\alpha = \Setabs{\beta \in \alpha}{\beta \text{ is een ordinaalgetal}}$, voor
+elk ordinaalgetal~$\alpha$.
+\end{cor}
+
+\begin{proof}
+Dit volgt onmiddellijk uit \olref{ordmemberord}.
+\end{proof}
+
+De volgende twee hoofdresultaten, \olref{ordinductionschema} en
+\olref{ordtrichotomy}, komen er ruwweg op neer dat de ordinaalgetallen
+zelf welgeordend zijn door de elementrelatie:
+
+\begin{thm}[Transfiniete inductie]\ollabel{ordinductionschema}
+Voor elke formule $\phi(x)$ geldt: 	
+\[
+	\text{als }\exists \alpha \phi(\alpha)\text{, dan }\exists \alpha(\phi(\alpha)
+	\land  (\forall \beta \in \alpha) \lnot \phi(\beta))
+\]
+waarbij de weergegeven kwantoren stilzwijgend tot ordinaalgetallen zijn
+beperkt.
+\end{thm}
+
+\begin{proof}
+Stel dat $\phi(\alpha)$ voor een ordinaalgetal $\alpha$. Als $ (\forall
+\beta \in \alpha) \lnot \phi(\beta)$, dan zijn we klaar. Zo niet, dan
+heeft $\alpha$, omdat het een ordinaalgetal is, een $\in$-kleinste
+!!{element} waarvoor $\phi$ geldt, en dat is volgens
+\olref{ordmemberord} een ordinaalgetal.
+\end{proof}
+\noindent
+Merk op dat we \olref{ordinductionschema} evengoed kunnen uitdrukken met
+het schema:
+\[
+\text{als }\forall \alpha((\forall \beta \in \alpha)\phi(\beta) \lif 
+\phi(\alpha))\text{, dan }\forall \alpha\phi(\alpha)
+\]
+We hoeven daarvoor alleen in \olref{ordinductionschema}
+$\lnot\phi(\alpha)$ te nemen en vervolgens elementaire logische
+omvormingen uit te voeren.
+
+\begin{thm}[Trichotomie]\ollabel{ordtrichotomy} 
+$\alpha \in \beta \lor \alpha = \beta \lor \beta \in \alpha$, voor alle
+ordinaalgetallen $\alpha$ en $\beta$.
+\end{thm}
+
+\begin{proof}
+Het bewijs gaat met dubbele inductie, dat wil zeggen dat we
+\olref{ordinductionschema} twee keer gebruiken. We noemen $x$
+\emph{vergelijkbaar} met $y$ dan en slechts dan als $x \in y \lor x = y
+\lor y \in x$.
+
+Stel voor de inductie dat elk ordinaalgetal in~$\alpha$ vergelijkbaar is
+met \emph{elk} ordinaalgetal. Stel voor een verdere inductie dat $\alpha$
+vergelijkbaar is met elk ordinaalgetal in~$\beta$. We zullen laten zien dat
+$\alpha$ vergelijkbaar is met~$\beta$. Met inductie naar~$\beta$ volgt dan
+dat $\alpha$ vergelijkbaar is met elk ordinaalgetal; en dus met inductie
+naar~$\alpha$ dat \emph{elk} ordinaalgetal vergelijkbaar is met \emph{elk}
+ordinaalgetal, zoals te bewijzen was. Het volstaat aan te nemen dat $\alpha
+\notin \beta$ en $\beta \notin \alpha$, en te laten zien dat $\alpha =
+\beta$.
+
+Neem, om te laten zien dat $\alpha \subseteq \beta$, een vaste $\gamma \in
+\alpha$; dit is volgens \olref{ordmemberord} een ordinaalgetal. Volgens de
+eerste inductiehypothese is $\gamma$ dus vergelijkbaar met $\beta$. Maar
+als $\gamma = \beta$ of $\beta \in \gamma$, dan $\beta \in \alpha$ (zo
+nodig gebruiken we dat $\alpha$ transitief is), in strijd met onze aanname;
+dus $\gamma \in \beta$. Omdat $\gamma$ willekeurig was, geldt $\alpha
+\subseteq \beta$.
+
+Een volkomen analoge redenering, nu met de tweede inductiehypothese, laat
+zien dat $\beta \subseteq \alpha$. Dus $\alpha = \beta$.
+\end{proof}\noindent Daarom zullen we soms $\alpha <\beta$ schrijven in
+plaats van $\alpha \in \beta$, want $\in$ gedraagt zich als een
+ordeningsrelatie. Daar zijn geen diepe redenen voor: het is vertrouwd, en
+het is gemakkelijker $\alpha \leq \beta$ te schrijven dan $\alpha \in
+\beta \lor \alpha = \beta$.\footnote{We zouden $\alpha
+\mathrel{\underline{\in}} \beta$ kunnen schrijven, maar dat zou volstrekt
+ongebruikelijk zijn.}
+
+Hier zijn twee snelle gevolgen van onze laatste resultaten. Het eerste
+brengt onze nieuwe notatie in praktijk:
+
+\begin{cor}\ollabel{ordordered}
+Als $\exists \alpha\phi(\alpha)$, dan $\exists \alpha(\phi(\alpha)
+\land \forall \beta(\phi(\beta) \lif \alpha \leq \beta))$.
+Bovendien geldt voor alle ordinaalgetallen $\alpha, \beta, \gamma$ zowel
+$\alpha \notin \alpha$ als $\alpha \in \beta \in \gamma \lif \alpha \in
+\gamma$.
+\end{cor}
+
+\begin{proof}
+Precies zoals \olref[wo]{wo:strictorder}.
+\end{proof}
+
+\begin{prob}
+Werk de ``volkomen analoge redenering'' in het bewijs van
+\olref[sth][ordinals][basic]{ordtrichotomy} uit.
+\end{prob}
+
+\begin{cor}\ollabel{corordtransitiveord}
+$A$ is een ordinaalgetal dan en slechts dan als $A$ een transitieve
+verzameling van ordinaalgetallen is.
+\end{cor}
+
+\begin{proof}
+\emph{Van links naar rechts.} Volgens \olref{ordmemberord}. \emph{Van
+rechts naar links.} Als $A$ een transitieve verzameling van
+ordinaalgetallen is, dan welordent $\in$ de verzameling $A$ volgens
+\olref{ordinductionschema} en \olref{ordtrichotomy}.
+\end{proof}
+
+We lazen \olref{ordinductionschema} en \olref{ordtrichotomy} als de
+mededeling dat $\in$ de ordinaalgetallen welordent. Met dit soort
+beweringen moeten we echter \emph{zeer voorzichtig} zijn, en wel vanwege
+het volgende resultaat:
+
+\begin{thm}[Paradox van Burali-Forti]\ollabel{buraliforti}
+Er is geen verzameling van alle ordinaalgetallen.
+\end{thm}
+
+\begin{proof}
+Stel voor een bewijs uit het ongerijmde dat $O$ de verzameling van alle
+ordinaalgetallen is. Als $\alpha \in \beta \in O$, dan is $\alpha$ volgens
+\olref{ordmemberord} een ordinaalgetal, dus $\alpha \in O$. Dus $O$ is
+transitief, en daarom is $O$ volgens \olref{corordtransitiveord} een
+ordinaalgetal. Dus $O \in O$, in tegenspraak met \olref{ordordered}.
+\end{proof}
+\noindent
+Dit resultaat is genoemd naar \citeauthor{Burali-Forti1897}. Maar het was
+Cantor die in 1899, in een brief aan Dedekind, voor het eerst duidelijk de
+\emph{tegenspraak} zag in de veronderstelling dat er een verzameling van
+alle ordinaalgetallen is. Van Heijenoort legt uit:
+\begin{quote}
+  Burali-Forti zelf vatte de tegenspraak op als een bewijs, door middel
+  van een \emph{reductio ad absurdum}, van het resultaat dat de
+  natuurlijke ordening van de ordinaalgetallen alleen maar een partiële
+  ordening is.
+  \citep[p.~105]{Heijenoort1967}
+\end{quote}
+Als we Burali-Forti's vergissing buiten beschouwing laten, kunnen we het
+voorgaande als volgt samenvatten. Ordinaalgetallen zijn verzamelingen die
+elk afzonderlijk door de elementrelatie worden welgeordend, en die ook
+gezamenlijk door de elementrelatie worden welgeordend (zonder gezamenlijk
+een verzameling te vormen).
+
+Ter afronding volgen hier nog enkele basiseigenschappen van de
+ordinaalgetallen die uit \olref{ordinductionschema} en
+\olref{ordtrichotomy} volgen.
+
+\begin{prop}
+Elke strikt dalende rij ordinaalgetallen is eindig.
+\end{prop}
+
+\begin{proof}
+Een oneindige strikt dalende rij ordinaalgetallen $\alpha_0 > \alpha_1 > \alpha_2 > \ldots$ heeft geen $<$-minimaal
+element, in tegenspraak met \olref{ordinductionschema}.
+\end{proof}
+
+\begin{prop}\ollabel{ordinalsaresubsets}
+$\alpha \subseteq \beta \lor \beta \subseteq \alpha$, voor alle
+ordinaalgetallen $\alpha, \beta$.
+\end{prop}
+
+\begin{proof}
+Als $\alpha \in \beta$, dan $\alpha \subseteq \beta$, omdat $\beta$
+transitief is. Analoog geldt: als $\beta \in \alpha$, dan $\beta
+\subseteq \alpha$. En als $\alpha = \beta$, dan $\alpha \subseteq \beta$ en
+$\beta \subseteq \alpha$. Met \olref{ordtrichotomy} zijn we dus klaar.
+\end{proof}
+
+\begin{prop}\ollabel{ordisoidentity}
+$\alpha = \beta$ dan en slechts dan als $\ordeq{\alpha}{\beta}$, voor alle
+ordinaalgetallen $\alpha, \beta$.
+\end{prop}
+
+\begin{proof}
+De ordinaalgetallen zijn welordeningen; dit volgt dus onmiddellijk uit
+Trichotomie (\olref[basic]{ordtrichotomy}) en
+\olref[iso]{wellordnotinitial}.
+\end{proof}
+
+\begin{prob}\ollabel{probunionordinalsordinal}
+Bewijs dat $\bigcup X$ een ordinaalgetal is als elk element van $X$ een ordinaalgetal is.
+\end{prob}
+
+\end{document}

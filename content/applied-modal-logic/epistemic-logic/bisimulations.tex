@@ -1,0 +1,103 @@
+% Part: applied-modal-logic
+% Chapter: epistemic-logic
+% Section: bisimulations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{aml}{el}{bsd}
+
+\olsection{Bisimulaties}
+
+Een resterende vraag over de uitdrukkingskracht van onze epistemische
+taal betreft de verhouding tussen modellen en de formules die erin
+gelden. Uit onze resultaten over framecorrespondentie bleek dat als
+bepaalde formules geldig zijn op een frame, dat frame daardoor ook
+bepaalde eigenschappen heeft. Maar kunnen we met onze modale taal
+bijvoorbeeld ook onderscheid maken tussen een wereld met een reflexieve
+pijl en een oneindige keten van werelden die elk naar de volgende leiden?
+Met andere woorden, is er een formule $A$ die in maar één van deze twee
+werelden geldt?
+
+Bisimulatie is een relatie tussen relationele modellen waarmee we kunnen
+uitdrukken dat ze in feite dezelfde structuur hebben. Zoals we zullen
+zien, geeft zij een vorm van gelijkwaardigheid tussen modellen weer die
+in onze epistemische taal kan worden gevat.
+
+\begin{defn}[Bisimulatie]
+Laat $M_1 = \tuple{W_1, R_1, V_1}$ en $M_2 = \tuple{W_2, R_2, V_2}$ twee
+relationele modellen zijn, en laat $\mathcal{R} \subseteq W_1 \times W_2$
+een tweeplaatsige relatie zijn. We noemen $\mathcal{R}$ een
+\emph{bisimulatie} als voor elke $\tuple{w_1, w_2} \in \mathcal{R}$
+geldt:
+
+\begin{enumerate}
+  \item $w_1 \in V_1(p)$ dan en slechts dan als $w_2 \in V_2(p)$, voor alle
+  !!{propositional variable}s~$p$.
+  \item Voor alle agenten $a \in A$ en werelden $v_1 \in W_1$: als
+  $R_{1_a} w_1 v_1$, dan is er een $v_2 \in W_2$ waarvoor
+  $R_{2_a} w_2 v_2$ en $\tuple{v_1, v_2} \in
+  \mathcal{R}$.
+  \item Voor alle agenten $a \in A$ en werelden $v_2 \in W_2$: als
+   $R_{2_a} w_2 v_2$, dan is er een $v_1 \in W_1$ waarvoor
+   $R_{1_a} w_1 v_1$ en $\tuple{v_1, v_2} \in
+   \mathcal{R}$.
+\end{enumerate}
+
+Als er een bisimulatie tussen $M_1$ en $M_2$ is die de werelden
+$w_1$ en $w_2$ verbindt, schrijven we ook $\tuple{M_1, w_1} \leftrightarroweq
+\tuple{M_2, w_2}$ en noemen we $\tuple{M_1, w_1}$ en $\tuple{M_2, w_2}$
+\emph{bisimilair}.
+\end{defn}
+
+De verschillende clausules van de bisimulatierelatie waarborgen
+verschillende dingen. Clausule~1 waarborgt dat bisimilaire werelden
+dezelfde modaalvrije formules vervullen, omdat zij ervoor zorgt dat de
+werelden op alle !!{propositional variable}s overeenstemmen. De andere
+twee clausules, soms respectievelijk ``heen'' en ``terug'' (Engels:
+\emph{forth} en \emph{back}) genoemd, waarborgen dat de
+toegankelijkheidsrelaties dezelfde structuur hebben.
+
+\begin{thm}
+Als $\tuple{M_1, w_1} \leftrightarroweq \tuple{M_2, w_2}$, dan geldt voor
+elke !!{formula}~$!A$ dat $\mSat{M_1}{!A}[w_1]$ dan en slechts dan als
+$\mSat{M_2}{!A}[w_2]$.
+\end{thm}
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) {$w_1$}; 
+      \node[world] (w2) [above left=of w1]{$w_2$}; 
+      \node[world] (w3) [above right=of w1] {$w_3$};
+      \draw[<->] (w1) to node {$a$} (w2);
+      \draw[->,loop below] (w1) to node {$a$} (w1);
+      \draw[<->] (w1) to [swap] node {$a$} (w3);
+      \draw[->,loop above] (w2) to node {$a$} (w2) ;
+      \draw[->,loop above] (w3) to node {$a$} (w3) ;
+      
+      \node[world](v1)[right of=w1, xshift=1.5in]{$v_1$};
+      \node[world](v2)[above of=v1]{$v_2$};
+      \draw[<->] (v1) to node {$a$} (v2);
+      \draw[->,loop below] (v1) to node {$a$} (v1);
+      \draw[->,loop above] (v2) to node {$a$} (v2) ;
+
+      \draw[-,dotted] (w1) to (v1) ;
+      \draw[-,dotted,bend left=45] (w2) to (v2) ;
+      \draw[-,dotted,bend left=30] (w3) to (v2) ;
+    \end{tikzpicture}
+  \end{center}
+  \caption{Twee bisimilaire modellen.}
+  \ollabel{fig:bisimilar}
+\end{figure}
+
+Hoewel de twee modellen in \olref{fig:bisimilar} niet helemaal aan
+elkaar gelijk zijn, is er een bisimulatie die de werelden $w_1$ en~$v_1$
+verbindt. Deze bisimulatie verbindt ook zowel $w_2$ als $w_3$ met~$v_2$;
+het idee is dat niets wat in onze modale taal kan worden uitgedrukt,
+werkelijk
+onderscheid tussen die twee kan maken. Dat zou echter anders liggen
+als $w_2$ en~$w_3$ verschillende !!{propositional variable}s vervulden. 
+
+\end{document}

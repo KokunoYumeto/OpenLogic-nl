@@ -1,0 +1,147 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: interpretation-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{pt}{seq}{irl}
+
+\olsection{Interpretatie van de regels}
+
+Breng de interpretatie van een sequent in herinnering: een sequent
+$\Gamma \Sequent \Delta$ is waar in !!a{structure}~$\Struct{M}$ als ten
+minste één $!A \in \Gamma$ onwaar is of ten minste één~$!A \in \Delta$
+waar is. We kunnen de logische regels van~\Log{G3c} lezen als een
+vastlegging van de waarheidsvoorwaarden van hun hoofdformules. Neem
+\RightR{\lif}. De hoofdformule daarvan is $!A \lif !B$. Zij is waar als
+$!A$ onwaar is of~$!B$ waar is. De sequent $\ \Sequent !A \lif !B$ is dus
+waar dan en slechts dan als $!A \Sequent !B$ waar is. Als we de
+bijformules $\Gamma$, $\Delta$ aan de antecedenten en succedenten van deze
+sequenten toevoegen, krijgen we precies de conclusie en de premisse van de
+regel \RightR{\lif}. Voor~\LeftR{\lif} is de situatie vergelijkbaar. $!A
+\lif !B$ is onwaar als $!A$~waar is en $!B$~onwaar. Dus is $!A \lif !B
+\Sequent \ $ waar dan en slechts dan als zowel $\ \Sequent !A$ als
+$!B \Sequent \ $ waar is. De conclusie van \LeftR{\lif} is equivalent met
+de conjunctie van de premissen ervan. Dit patroon waarborgt dat de regels
+van~\Log{G3c} correct zijn (als alle premissen waar zijn, is de conclusie
+waar). Het waarborgt ook de volledigheid.
+
+In feite kunnen de waarheidsvoorwaarden van elk waarheidsfunctioneel
+connectief op deze manier worden beschreven als een verzameling sequenten.
+Dat volgt uit het feit dat elke waarheidsfunctie in de klassieke logica kan
+worden beschreven door !!a{formula} in conjunctieve normaalvorm: een
+conjunctie van disjuncties van atomaire !!{formula}s en negaties daarvan.
+Laat bijvoorbeeld $!A \oplus !B$ waar zijn dan en slechts dan als precies
+één van $!A$ en $!B$ waar is, dus de ``exclusieve of''. Dan is
+$!A \oplus !B$ waar dan en slechts dan als $(!A \lor !B) \land
+(\lnot !A \lor \lnot !B)$ dat is, en onwaar als $(\lnot !A \lor !B)
+\land (!A \lor \lnot !B)$ waar is. We zouden voor $\oplus$ dus de volgende
+regels in de sequentencalculus kunnen invoeren:
+\begin{align*}
+&
+\Axiom$!A, \Gamma \fCenter \Delta, !B$
+\Axiom$!B, \Gamma \fCenter \Delta, !A$
+\RightLabel{\LeftR{\oplus}}
+\BinaryInf$!A \oplus !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\\
+&
+\Axiom$\Gamma \fCenter \Delta, !A, !B$
+\Axiom$!A, !B, \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\oplus}}
+\BinaryInf$\Gamma \fCenter \Delta, !A \oplus !B$
+\DisplayProof
+\end{align*}
+en ook deze regels zouden correct en volledig zijn. De conclusies ervan
+zijn waar dan en slechts dan als alle premissen waar zijn.
+
+\begin{prob}
+Stel dat $!A \downarrow !B$ waar is dan en slechts dan als noch $!A$
+noch~$!B$ waar is (``NOR''). Hoe zouden de \Log{G3c}-regels daarvoor
+luiden? (Zoek twee sequenten die tegelijk waar zijn dan en slechts dan als
+$!A \downarrow !B$ waar is. Dat geeft de regel \RightR{\downarrow}. Zoek
+vervolgens één sequent die waar is dan en slechts dan als
+$!A \downarrow !B$ onwaar is. Dat geeft de regel \LeftR{\downarrow}.)
+\end{prob}
+
+In \Log{G3c} heeft elk connectief en elke kwantor precies twee regels: een
+linkerregel en een rechterregel. In \Log{G1c} zijn er echter twee regels
+\LeftR{\land} en twee regels \RightR{\lor}. De reden is dat Gentzens
+oorspronkelijke systeem~\Log{LK}, waarop \Log{G1c} is geënt, een
+variant~\Log{LJ} had voor een belangrijke niet-klassieke logica, namelijk
+de intuïtionistische logica. Om een systeem te krijgen dat correct en
+volledig is voor de intuïtionistische logica, geldt in~\Log{LJ} de
+beperking dat het succedent van een sequent ten hoogste één !!{formula}
+mag bevatten. Daardoor kan men de regel \RightR{\lor} van~\Log{G3c} niet
+gebruiken, want de premisse daarvan bevat zowel $!A$ als~$!B$ in het
+succedent. Gentzen gebruikte daarom voor \Log{LJ} een paar regels
+\RightR{\lor}, en voor~\Log{LK} dezelfde. Zo is ook de intuïtionistische
+versie~\Log{G1i} gewoon~\Log{G1c} met de beperking dat elk succedent ten
+hoogste één !!{formula} bevat. (Ook \Log{G3c} heeft een intuïtionistische
+versie, maar sommige regels daarvan wijken af van de overeenkomstige regels
+in~\Log{G3c}. Zo gebruikt ook die versie een paar regels \RightR{\lor}.)
+
+Dat de structurele regels van~\Log{G1c} correct zijn, is eenvoudig in te
+zien. Als bijvoorbeeld $\Gamma \Sequent \Delta$ rechts een onware
+!!{formula} of links een ware !!{formula} bevat, dan bevat
+$\Gamma \Sequent \Delta, !A$ die ook: het is dezelfde formule, en of $!A$
+waar of onwaar is, doet er niet toe. Als de premisse
+van~\RightR{\Weakening} waar is, is de conclusie dus ook waar. Merk op dat
+het omgekeerde hier niet geldt. De conclusie kan waar zijn omdat $!A$ waar
+is, en dan is niet gegarandeerd dat de premisse waar is.
+
+Waarom zijn er eigenlijk structurele regels? Contractie
+(\RightR{\Contraction}, \LeftR{\Contraction}) is bijvoorbeeld nodig om
+$\ \Sequent !A \lor \lnot !A$ te !!{prove}. Als we beginnen met
+$!A \Sequent !A$, krijgen we met~\RightR{\lnot} eerst
+$\Sequent !A, \lnot !A$. Daarna kunnen we de twee versies van
+\RightR{\lor} na elkaar gebruiken, een keer om uit $\lnot !A$ de formule
+$!A \lor \lnot !A$ te krijgen, en een keer om $!A \lor \lnot !A$ te
+krijgen uit~$!A$. Het resultaat is
+$\ \Sequent !A \lor \lnot !A, !A \lor \lnot !A$. Om in~\Log{G1c}
+$\Sequent !A \lor \lnot !A$ te krijgen, moeten we dus twee voorkomens van
+dezelfde !!{formula} in !!a{proof} kunnen ``samentrekken'':
+\[
+\Axiom$!A \fCenter !A$
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\fCenter !A, \lnot !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$\fCenter !A, !A \lor \lnot !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$\fCenter !A \lor \lnot !A, !A \lor \lnot !A$
+\RightLabel{\RightR{\Contraction}}
+\UnaryInf$\fCenter !A \lor \lnot !A$
+\DisplayProof
+\]
+Er zijn inderdaad geldige sequenten die in~\Log{G1c} zonder verzwakking of
+contractie niet te !!{prove} zijn. Zo moet !!a{proof} van de sequent
+$!A \Sequent !B \lif !A$ in~\Log{G1c} eindigen met \RightR{\lif} (want
+alleen $!B \lif !A$ kan hoofdformule zijn), en daarvoor is
+$!B, !A \Sequent !A$ als premisse nodig. Om die uit het axioma
+$!A \Sequent !A$ te krijgen, is op zijn beurt \LeftR{\Weakening} nodig:
+\[
+\Axiom$!A \fCenter !A$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!B, !A \fCenter !A$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!A \fCenter !B \lif !A$
+\DisplayProof
+\]
+
+In \Log{G3c} zijn de contractie- en verzwakkingsregels helemaal niet nodig.
+Verzwakking is ingebouwd in de axioma's. Contractie kan meestal worden
+vermeden door in regels met twee premissen de twee exemplaren van de context
+$\Gamma$, $\Delta$ samen te voegen tot één. Zowel \Log{G1c} als \Log{G3c}
+heeft zulke regels ``met gedeelde context''. Bij de regels met één premisse
+is contractie alleen nodig voor \RightR{\lor}, \LeftR{\land},
+\RightR{\lexists} en~\LeftR{\lforall}. Door de versies van deze regels
+in~\Log{G3c} wordt contractie geheel overbodig. Er is een systeem \Log{G2c}
+(zie \olref{tab:G2c}) waarin de regels met twee premissen onafhankelijke
+contexten hebben. In \Log{G2c} is contractie nog belangrijker dan
+in~\Log{G1c}.
+
+\subfile{rules-G2c}
+
+\end{document}

@@ -1,0 +1,76 @@
+% Part: methods
+% Chapter: proofs
+% Section: reading-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{mth}{prf}{rea}
+\olsection{Bewijzen lezen}
+
+Bewijzen in leerboeken en artikelen geven maar zelden alle details die we tot nu toe in onze voorbeelden hebben opgenomen. Schrijvers wijzen er
+vaak niet op dat ze gevallen onderscheiden of een indirect bewijs geven, of vermelden niet dat ze een definitie gebruiken. Wanneer u een bewijs in
+een leerboek leest, zult u die details dus vaak zelf moeten invullen om het bewijs te begrijpen. Dat is ook een goede oefening om vertrouwd te raken
+met de verschillende stappen die u in een bewijs moet zetten. We bekijken een voorbeeld.
+
+\begin{prop}[Absorptie]
+Voor alle verzamelingen $A$, $B$ geldt
+\[
+A \cap (A \cup B) = A
+\]
+\end{prop}
+
+\begin{proof}
+Als $z \in A \cap (A \cup B)$, dan $z \in A$, dus $A \cap (A \cup B) \subseteq A$. Stel nu dat $z \in A$. Dan ook $z \in A \cup B$, en daarom ook $z \in A
+\cap (A \cup B)$.
+\end{proof}
+
+Het bovenstaande bewijs van de absorptiewet is heel beknopt. Er wordt geen enkele gebruikte definitie vermeld, er staat geen ``we moeten bewijzen dat''
+voordat we het bewijzen, enzovoort. Laten we het uitpakken. De bewezen propositie is een algemene bewering over willekeurige verzamelingen $A$ en $B$, en
+waar in het bewijs $A$ of $B$ staat, zijn dat variabelen voor willekeurige verzamelingen. De algemene beweringen die het bewijs vaststelt, zijn precies wat
+nodig is om te bewijzen dat verzamelingen identiek zijn, namelijk dat elk !!{element} van de linkerkant van de gelijkheid !!a{element} van de rechterkant is,
+en omgekeerd.
+
+\begin{quote}
+``Als $z \in A \cap (A \cup B)$, dan $z \in A$, dus $A \cap (A \cup B) \subseteq A$.''
+\end{quote}
+
+Dit is de eerste helft van het bewijs van de gelijkheid: hier wordt vastgesteld dat een willekeurige~$z$ die !!a{element} van de linkerkant is, ook !!a{element}
+van de rechterkant is, dat wil zeggen dat $A \cap (A \cup B) \subseteq A$. Neem aan dat $z \in A \cap (A \cup B)$. Omdat $z$ een !!{element} van de doorsnede
+van twee verzamelingen is dan en slechts dan als het een !!{element} van beide verzamelingen is, kunnen we concluderen dat $z \in A$ en ook $z \in A \cup B$.
+In het bijzonder geldt $z \in A$, en dat wilden we laten zien. Omdat er voor de eerste helft verder niets hoeft te gebeuren, weten we dat de rest van het bewijs
+een bewijs van de tweede helft moet zijn, dus een bewijs dat $A \subseteq A \cap (A \cup B)$.
+
+\begin{quote}
+``Stel nu dat $z \in A$. Dan ook $z \in A \cup B$, en daarom ook $z \in A \cap (A \cup B)$.''
+\end{quote}
+
+We beginnen met de aanname dat $z \in A$, omdat we laten zien dat voor elke~$z$ geldt: als $z \in A$, dan $z \in A \cap (A \cup B)$. Om te laten zien dat $z \in A
+\cap (A \cup B)$, moeten we (volgens de definitie van ``$\cap$'') laten zien dat (i) $z \in A$ en ook (ii) $z \in A \cup B$. Nu is (i) gewoon onze aanname, dus
+daar valt niets meer aan te bewijzen, en daarom komt het bewijs er niet op terug. Bij (ii) bedenken we dat $z$ !!a{element} van een vereniging van verzamelingen is
+dan en slechts dan als het een !!{element} van ten minste een van die verzamelingen is. Omdat $z \in A$, en $A \cup B$ de vereniging van $A$ en $B$ is, is dat hier
+het geval. Dus $z \in A \cup B$. We hebben zowel (i) $z \in A$ als (ii) $z \in A \cup B$ laten zien, dus volgens de definitie van ``$\cap$'' geldt $z \in A \cap (A
+\cup B)$. Het bewijs vermeldt die definities niet; er wordt aangenomen dat de lezer zich ze al eigen heeft gemaakt. Is dat bij u niet zo, dan zult u moeten teruggaan
+om ze weer in herinnering te brengen. Vervolgens moet u ook inzien waarom uit $z \in A$ volgt dat $z \in A \cup B$, en waarom uit $z \in A$ en $z \in A \cup B$ volgt
+dat $z \in A \cap (A \cup B)$.
+
+Hier is een andere versie van het bovenstaande bewijs, waarin alles expliciet is gemaakt:
+\begin{proof}{}
+[Volgens de definitie van $=$ voor verzamelingen moeten we, om te laten zien dat $A \cap (A \cup B) = A$, het volgende laten zien: (a) $A \cap (A \cup B) \subseteq A$ en
+(b) $A \subseteq A \cap (A \cup B)$. (a): Volgens de definitie van $\subseteq$ moeten we laten zien dat als $z \in A \cap (A \cup B)$, dan $z \in A$.] Als $z \in A
+\cap (A \cup B)$, dan $z \in A$ [want volgens de definitie van $\cap$ geldt $z \in A \cap (A \cup B)$ dan en slechts dan als $z \in A$ en $z \in A \cup B$], dus $A
+\cap (A \cup B) \subseteq A$. [(b): Volgens de definitie van $\subseteq$ moeten we laten zien dat als $z \in A$, dan $z \in A \cap (A \cup B)$.] Stel nu [(1)] dat $z
+\in A$. Dan ook [(2)] $z \in A \cup B$ [want volgens (1) geldt $z \in A$ of $z \in B$, en dat betekent volgens de definitie van $\cup$ dat $z \in A \cup B$], en daarom
+ook $z \in A \cap (A \cup B)$ [want de definitie van $\cap$ vereist dat $z \in A$, dus (1), en $z \in A \cup B$, dus (2)].
+\end{proof}
+
+\begin{prob}
+Werk het volgende bewijs van $A \cup (A \cap B) = A$ uit. Vermeld daarbij alle redeneerpatronen die worden gebruikt, waarom elke stap volgt uit aannamen of uit
+beweringen die eerder zijn vastgesteld, en waar we ons op welke definities moeten beroepen.
+\begin{proof}
+  Als $z \in A \cup (A \cap B)$, dan $z \in A$ of $z \in A \cap B$. Als $z \in A \cap B$, dan $z \in A$. Elke $z \in A$ is ook $\in A \cup (A \cap B)$.
+\end{proof}
+\end{prob}
+
+\end{document}

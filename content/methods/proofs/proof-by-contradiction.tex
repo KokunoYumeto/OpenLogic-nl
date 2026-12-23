@@ -1,0 +1,152 @@
+% Part: methods
+% Chapter: proofs
+% Section: proof-by-contradiction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{mth}{prf}{con}
+
+\olsection{Bewijs uit het ongerijmde}
+
+Een bewijs uit het ongerijmde is in eerste instantie een redeneerpatroon om negatieve beweringen te bewijzen. Stel dat u wilt laten zien dat een
+bewering~$p$ \emph{onwaar} is, dat wil zeggen dat u~$\lnot p$ wilt laten zien. De kansrijkste strategie is dan (a) aan te nemen dat $p$~waar is, en
+(b) te laten zien dat deze aanname leidt tot iets waarvan u weet dat het onwaar is. ``Iets waarvan u weet dat het onwaar is'' kan een resultaat zijn dat
+in strijd is met, dus in tegenspraak met, $p$ zelf, of met een andere hypothese van de bewering waar het om gaat. Bij een bewijs van ``als $q$, dan $\lnot
+p$'' neemt u bijvoorbeeld aan dat $q$~waar is en bewijst u daaruit~$\lnot p$. Bewijst u $\lnot p$ uit het ongerijmde, dan betekent dat dat u naast~$q$ ook
+$p$ aanneemt. Als u uit $p$ kunt bewijzen dat $\lnot q$, hebt u laten zien dat de aanname~$p$ leidt tot iets wat in tegenspraak is met uw andere
+aanname~$q$, want $q$~en $\lnot q$ kunnen niet allebei waar zijn. Natuurlijk moet u in uw bewijs van de tegenspraak ook andere redeneerpatronen gebruiken, en
+definities uitpakken. We bekijken een voorbeeld.
+
+\begin{prop}
+  Als $A \subseteq B$ en $B = \emptyset$, dan heeft $A$ geen !!{element}s.
+\end{prop}
+
+\begin{proof}
+  Stel dat $A \subseteq B$ en $B = \emptyset$. We willen laten zien dat $A$ geen !!{element}s heeft.
+  \begin{quote}
+    Omdat dit een conditionele bewering is, nemen we het antecedent aan en willen we het consequent bewijzen. Het consequent luidt: $A$ heeft geen
+    !!{element}s. Dat kunnen we iets explicieter maken: er is geen~$x \in A$.
+  \end{quote}
+  $A$ heeft geen !!{element}s dan en slechts dan als het niet zo is dat er een~$x$ is waarvoor $x \in A$.
+  \begin{quote}
+    We hebben dus vastgesteld dat wat we willen bewijzen eigenlijk een negatieve bewering~$\lnot p$ is, namelijk: het is niet zo dat er een $x \in A$ is. Om
+    een bewijs uit het ongerijmde te geven, moeten we de bijbehorende positieve bewering~$p$ aannemen, dus dat er een $x \in A$ is, en daaruit een
+    tegenspraak bewijzen. We geven aan dat we een bewijs uit het ongerijmde geven door te schrijven ``neem voor een bewijs uit het ongerijmde aan dat'' of
+    ook alleen maar ``stel van niet'', en vervolgens de aanname~$p$ te formuleren.
+  \end{quote}
+  Stel van niet: er is een $x \in A$.
+  \begin{quote}
+    Dit is nu de nieuwe aanname waarmee we een tegenspraak zullen verkrijgen. We hebben nog twee aannamen: dat $A \subseteq B$ en dat $B = \emptyset$. De
+    eerste geeft ons dat $x \in B$:
+  \end{quote}
+  Omdat $A \subseteq B$, geldt $x \in B$.
+  \begin{quote}
+    Maar omdat $B = \emptyset$, moet elk !!{element} van $B$ (bijvoorbeeld $x$) ook !!a{element} van~$\emptyset$ zijn.
+  \end{quote}
+  Omdat $B = \emptyset$, geldt $x \in \emptyset$. Dat is een tegenspraak, want per definitie heeft $\emptyset$ geen !!{element}s.
+  \begin{quote}
+    Hiermee is het bewijs al af: uit de aannamen die we hebben opgesteld, zijn we uitgekomen bij wat we nodig hebben (een tegenspraak), en dat betekent dat de
+    aannamen niet allemaal waar kunnen zijn. Omdat de eerste twee aannamen ($A \subseteq B$ en $B = \emptyset$) niet ter discussie staan, moet de laatst
+    ingevoerde aanname (er is een $x \in A$) wel onwaar zijn. Maar als we grondig willen zijn, kunnen we dit uitschrijven.
+  \end{quote}
+  Onze aanname dat er een $x \in A$ is, moet dus onwaar zijn, en daarmee is uit het ongerijmde bewezen dat $A$ geen !!{element}s heeft.
+\end{proof}
+
+Elke positieve bewering is triviaal equivalent met een negatieve: $p$ dan en slechts dan als $\lnot\lnot p$. Bewijzen uit het ongerijmde kunnen we dus ook
+gebruiken om positieve beweringen ``indirect'' vast te stellen, en wel als volgt: om~$p$ te bewijzen, lezen we het als de negatieve bewering $\lnot\lnot p$.
+Als we uit $\lnot p$ een tegenspraak kunnen bewijzen, hebben we uit het ongerijmde vastgesteld dat $\lnot\lnot p$, en dus~$p$.
+
+In het laatste voorbeeld wilden we een negatieve bewering bewijzen, namelijk dat $A$ geen !!{element}s heeft. De aanname die we voor het bewijs uit het
+ongerijmde deden (namelijk dat er een $x \in A$ is) was dus een positieve bewering. Zij gaf ons iets om mee te werken, namelijk de hypothetische $x \in A$, waarover
+we verder redeneerden tot we bij $x \in \emptyset$ uitkwamen.
+
+Bewijst u een positieve bewering indirect, dan is de aanname die u voor het bewijs uit het ongerijmde doet, negatief. Maar heel vaak kunt u een positieve bewering
+gemakkelijk herformuleren als een negatieve, en een negatieve als een positieve. Ons vorige bewijs zou in wezen hetzelfde zijn geweest als we ``$A =
+\emptyset$'' hadden bewezen in plaats van het negatieve consequent ``$A$ heeft geen !!{element}s''. (Volgens de definitie van $=$ is ``$A = \emptyset$'' een
+algemene bewering, want uitgepakt luidt zij ``elk !!{element} van~$A$ is een !!{element} van~$\emptyset$, en omgekeerd''.) Maar men ziet gemakkelijk dat zij
+equivalent is met de negatieve bewering ``niet: er is een $x \in A$''.
+
+Soms is het dus gemakkelijker om met $\lnot p$ als aanname te werken dan om~$p$ rechtstreeks te bewijzen. Zelfs als een direct bewijs even eenvoudig of nog
+eenvoudiger is (zoals in de volgende voorbeelden), gaan sommigen liever indirect te werk. Als de dubbele negatie u in verwarring brengt, vat een bewijs uit het
+ongerijmde van een bewering dan op als een bewijs van een tegenspraak uit de \emph{tegenovergestelde} bewering. Een bewijs uit het ongerijmde van $\lnot p$ is dus
+een bewijs van een tegenspraak uit de aanname~$p$, en een bewijs uit het ongerijmde van~$p$ is een bewijs van een tegenspraak uit~$\lnot p$.
+
+\begin{prop}
+$A \subseteq A \cup B$.
+\end{prop}
+
+\begin{proof}
+  We willen laten zien dat $A \subseteq A \cup B$.
+  \begin{quote}
+    Op het eerste gezicht is dit een positieve bewering: elke $x \in A$ zit ook in $A \cup B$. De negatie daarvan luidt: een of andere $x \in A$ is $\notin A \cup
+    B$. We kunnen de bewering dus indirect bewijzen door deze negatie aan te nemen en te laten zien dat zij tot een tegenspraak leidt.
+    \end{quote}
+  Stel van niet, dat wil zeggen, $A \nsubseteq A \cup B$.
+  \begin{quote}
+    We hebben een definitie van $A \subseteq A \cup B$: elke $x \in A$ is ook $\in A \cup B$. Om te begrijpen wat $A \nsubseteq A \cup B$ betekent, moeten we op de
+    uitgepakte definitie wat elementaire logische bewerkingen toepassen: het is onwaar dat elke $x \in A$ ook $\in A \cup B$ is, dan en slechts dan als er \emph{een of
+    andere}~$x \in A$ is die $\notin C$ is. (Hier moet u heel voorzichtig zijn: veel pogingen van studenten tot een bewijs uit het ongerijmde mislukken doordat
+    ze de negatie van een bewering als ``alle $A$'s zijn $B$'s'' verkeerd analyseren.) Met andere woorden, $A \nsubseteq A \cup B$ dan en slechts dan als er een $x$ is
+    waarvoor $x \in A$ en $x \notin A \cup B$. Vanaf daar is het gemakkelijk.
+  \end{quote}
+  Er is dus een $x \in A$ waarvoor $x \notin A \cup B$. Volgens de definitie van $\cup$ geldt $x \in A \cup B$ dan en slechts dan als $x \in A$ of $x \in B$. Omdat $x
+  \in A$, geldt $x \in A \cup B$. Dat is in tegenspraak met de aanname dat $x \notin A \cup B$.
+\end{proof}
+
+\begin{prob}
+Bewijs \emph{indirect} dat $A \cap B \subseteq A$.
+\end{prob}
+
+\begin{prop}
+Als $A \subseteq B$ en $B \subseteq C$, dan $A \subseteq C$.
+\end{prop}
+
+\begin{proof}
+  Stel dat $A \subseteq B$ en $B \subseteq C$. We willen laten zien dat $A \subseteq C$.
+  \begin{quote}
+    Laten we indirect te werk gaan: we nemen de negatie aan van wat we willen vaststellen.
+  \end{quote}
+  Stel van niet, dat wil zeggen, $A \nsubseteq C$.
+  \begin{quote}
+    Net als eerder redeneren we dat $A \nsubseteq C$ dan en slechts dan als niet elke $x \in A$ ook $\in C$ is, dat wil zeggen, als een of andere $x \in A$ $\notin C$ is.
+    Maakt u zich geen zorgen: met wat oefening hoeft u niet meer hard na te denken om zulke negaties uit te pakken.
+  \end{quote}
+  Met andere woorden, er is een~$x$ waarvoor $x \in A$ en $x \notin C$.
+  \begin{quote}
+    Nu kunnen we dit gebruiken om tot onze tegenspraak te komen. Natuurlijk moeten we daarbij de andere twee aannamen gebruiken.
+  \end{quote}
+  Omdat $A \subseteq B$, geldt $x \in B$. Omdat $B \subseteq C$, geldt $x \in C$. Maar dat is in tegenspraak met $x \notin C$.
+\end{proof}
+
+\begin{prop}
+Als $A \cup B = A \cap B$, dan $A = B$.
+\end{prop}
+
+\begin{proof}
+  Stel dat $A \cup B = A \cap B$. We willen laten zien dat $A = B$.
+  \begin{quote}
+    Het begin is nu routine:
+  \end{quote}
+  Neem voor een bewijs uit het ongerijmde aan dat $A \neq B$.
+  \begin{quote}
+    Onze aanname voor het bewijs uit het ongerijmde is dat $A \neq B$. Omdat $A = B$ dan en slechts dan als $A \subseteq B$ en $B \subseteq A$, krijgen we dat $A \neq B$
+    dan en slechts dan als $A \nsubseteq B$ \emph{of} $B \nsubseteq A$. (Merk op hoe belangrijk het is om voorzichtig te zijn wanneer we negaties bewerken!{}) Om uit deze
+    disjunctie een tegenspraak te bewijzen, geven we een bewijs met gevalsonderscheid en laten we zien dat in elk geval een tegenspraak volgt.
+  \end{quote}
+  Er geldt $A \neq B$ dan en slechts dan als $A \nsubseteq B$ of $B \nsubseteq A$. We onderscheiden gevallen.
+  \begin{quote}
+    In het eerste geval nemen we aan dat $A \nsubseteq B$, dat wil zeggen dat voor zekere $x$ geldt $x \in A$ maar $\notin B$. $A \cap B$ is gedefinieerd als de !!{element}s
+    die $A$ en $B$ gemeen hebben, dus als iets in een van beide niet zit, zit het ook niet in de doorsnede. $A \cup B$ is $A$ samen met $B$, dus alles wat in een van beide zit,
+    zit ook in de vereniging. Daaruit zien we dat $x \in A \cup B$ maar $x \notin A \cap B$, en dus dat $A \cap B \neq A \cup B$.
+  \end{quote}
+
+  Geval 1: $A \nsubseteq B$. Dan geldt voor zekere $x$ dat $x \in A$ maar $x \notin B$. Omdat $x \notin B$, geldt $x \notin A \cap B$. Omdat $x \in A$, geldt $x \in A \cup B$.
+  Dus $A \cap B \neq A \cup B$, in tegenspraak met de aanname dat $A \cap B = A \cup B$.
+
+  Geval 2: $B \nsubseteq A$. Dan geldt voor zekere $y$ dat $y \in B$ maar $y \notin A$. Net als eerder geldt $y \in A \cup B$ maar $y \notin A \cap B$, en dus $A \cap B \neq A
+  \cup B$, opnieuw in tegenspraak met $A \cap B = A \cup B$.
+\end{proof}
+
+\end{document}

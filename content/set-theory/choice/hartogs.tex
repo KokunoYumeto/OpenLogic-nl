@@ -1,0 +1,84 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sth}{choice}{hartogs}
+\olsection{Vergelijkbaarheid en het lemma van Hartogs}
+
+Dat waren de voordelen. Nu de nadelen. Zonder Keuze wordt het een
+\emph{rommeltje}. Waarom, blijkt uit een mooi resultaat van
+\cite{Hartogs1915}:
+
+\begin{lem}[\emph{in $\ZF$}]\ollabel{HartogsLemma}
+Voor elke verzameling $A$ is er een ordinaalgetal $\alpha$ waarvoor $\cardnless{\alpha}{A}$.
+\end{lem}
+
+\begin{proof}
+Als $B \subseteq A$ en $R \subseteq B^2$, dan $\tuple{B, R} \subseteq
+V_{\setrank{A}+4}$ volgens
+\olref[ord-arithmetic][using-addition]{rankcomputation}. Beschouw nu, met
+behulp van Separatie:
+\[
+	C = \Setabs{\tuple{B, R} \in V_{\setrank{A}+5}}{B\subseteq A 
+	\text{ en $\tuple{B, R}$ is een welordening}}
+\]
+Vorm met Vervanging en \olref[ordinals][ordtype]{thmOrdinalRepresentation} de
+verzameling:
+\[
+	\alpha = \Setabs{\ordtype{B, R}}{\tuple{B, R} \in C}.
+\]
+Volgens \olref[ordinals][basic]{corordtransitiveord} is $\alpha$ een
+ordinaalgetal, want het is een transitieve verzameling van ordinaalgetallen.
+Als immers $\gamma \in \beta \in \alpha$, dan $\beta = \ordtype{B, R}$ voor
+een $B \subseteq R$, waaruit met
+\olref[ordinals][iso]{wellordinitialsegment} volgt dat $\gamma =
+\ordtype{B_b, R_b}$ voor een $b \in B$, zodat $\gamma \in \alpha$.
+
+Stel voor een bewijs uit het ongerijmde dat er !!a{injection} $f \colon
+\alpha \to A$ is. Laat dan:
+\begin{align*}
+	B &= \ran{f}\\
+	R &= \Setabs{\tuple{f(\alpha), f(\beta)} \in A \times A}{\alpha \in \beta}.
+\end{align*}
+Het is duidelijk dat $\alpha = \ordtype{B, R}$ en $\tuple{B, R} \in C$. Dus
+$\alpha \in \alpha$, en dat is een tegenspraak.
+\end{proof}
+
+Hieruit volgt een diep resultaat:
+
+\begin{thm}[\emph{in $\ZF$}]
+De volgende beweringen zijn equivalent:
+\begin{enumerate}
+	\item\ollabel{equivwo} Het welordeningsaxioma
+	\item\ollabel{equivcompare} $\cardle{A}{B}$ of $\cardle{B}{A}$, voor
+	alle verzamelingen $A$ en $B$
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+\emph{\olref{equivwo} $\Rightarrow$ \olref{equivcompare}.} Neem vaste $A$ en
+$B$. Volgens \olref{equivwo} zijn er welordeningen $\tuple{A, R}$ en
+$\tuple{B, S}$. Laat, met een beroep op
+\olref[ordinals][ordtype]{thmOrdinalRepresentation}, $f \colon \alpha \to
+\tuple{A, R}$ en $g \colon \beta \to \tuple{B, S}$ isomorfismen zijn. Volgens
+\olref[sth][ordinals][basic]{ordinalsaresubsets} geldt $\alpha \subseteq \beta$ of $\beta \subseteq \alpha$. Als $\alpha \subseteq \beta$, dan is $\comp{f^{-1}}{g} \colon A \to B$ !!a{injection}, en dus $\cardle{A}{B}$; analoog geldt: als $\beta \subseteq \alpha$, dan $\cardle{B}{A}$.
+
+\emph{\olref{equivcompare} $\Rightarrow$ \olref{equivwo}.} Neem een vaste $A$;
+volgens \olref{HartogsLemma} is er een ordinaalgetal $\beta$ waarvoor
+$\cardnless{\beta}{A}$. Volgens \olref{equivcompare} geldt dan
+$\cardle{A}{\beta}$. Er is dus een !!{injection} $f \colon A \to \beta$, en met
+deze injectie kunnen we de elementen van $A$ welordenen, door de ordening
+$\Setabs{\tuple{a, b} \in A \times A}{f(a) \in f(b)}$ te definiëren.
+\end{proof}
+\noindent
+Hieruit volgt onmiddellijk: als Welordening niet geldt, dan zijn sommige
+verzamelingen wat hun grootte betreft \emph{letterlijk onvergelijkbaar}. Als
+Welordening niet geldt, wordt het rekenen met transfiniete kardinaalgetallen
+dus een rommeltje. We zullen bijvoorbeeld het idee moeten opgeven dat, als $A$
+en $B$ oneindig zijn, dan $\cardeq{\cardeq{A \disjointsum B}{A \times
+B}}{M}$, waarbij $M$ de grootste van $A$ en $B$ is (zie
+\olref[card-arithmetic][simp]{cardplustimesmax}). Het probleem is eenvoudig:
+als we de grootte van $A$ en $B$ niet kunnen \emph{vergelijken}, dan is het
+onzinnig te vragen welke van de twee groter is.
+
+\end{document}

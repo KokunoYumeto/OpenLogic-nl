@@ -1,0 +1,79 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sth}{choice}{woproblem}
+\olsection{Het welordeningsprobleem}
+
+Er hangt kennelijk nogal wat af van de vraag of we Welordening aanvaarden.
+Maar de discussie over dit principe heeft zich vooral gericht op een
+equivalent principe, het keuzeaxioma. Daarop richten wij nu dus onze aandacht
+(en we bewijzen de equivalentie).
+
+In \citeyear{Cantor1883} sprak Cantor zijn steun uit voor het
+welordeningsaxioma. Hij noemde het ``een denkwet die mij fundamenteel lijkt,
+rijk aan gevolgen, en bijzonder opmerkelijk door haar algemene geldigheid''
+(geciteerd in \citeauthor{Potter2004} \citeyear[p.~243]{Potter2004}). Maar
+uiteindelijk raakte Cantor ervan overtuigd dat het ``axioma'' een bewijs nodig
+had. En de wiskundige gemeenschap eveneens.
+
+Het probleem werd ``opgelost'' door Zermelo, in \citeyear{Zermelo1904}. Om zijn
+oplossing uit te leggen, hebben we enkele definities nodig.
+
+\begin{defn}
+Een functie $f$ is een \emph{keuzefunctie} dan en slechts dan als $f(x) \in x$ voor alle $x \in \dom{f}$. We noemen $f$ een \emph{keuzefunctie voor $A$} dan en slechts dan als $f$ een keuzefunctie is met $\dom{f} = A \setminus \{\emptyset\}$.
+\end{defn}
+
+Intuïtief \emph{kiest} een keuzefunctie voor $A$ voor elke (niet-lege)
+verzameling $x \in A$ een bepaald element, $f(x)$, uit $x$. Het keuzeaxioma
+luidt dan:
+
+\begin{axiom}[Keuze]
+	Elke verzameling heeft een keuzefunctie.
+\end{axiom}
+
+Zermelo liet zien dat Welordening uit Keuze volgt, en omgekeerd:
+
+\begin{thm}[in $\ZF$]\ollabel{thmwochoice}
+Welordening en Keuze zijn equivalent.
+\end{thm}
+
+\begin{proof}
+\emph{Van links naar rechts.} Zij $A$ een verzameling van verzamelingen. Dan
+bestaat $\bigcup A$ volgens het verenigingsaxioma, en dus is er volgens
+Welordening een $<$ die $\bigcup A$ welordent. Laat nu $f(x) = \text{het $<$-kleinste
+element van }x$. Dit is een keuzefunctie voor $A$.
+
+\emph{Van rechts naar links.} Neem een vaste $A$. Volgens Keuze is er een
+keuzefunctie, $f$, voor $\Pow{A} \setminus \{\emptyset\}$. Definieer met
+transfiniete recursie een functie:
+\begin{align*}
+	g(0) &= f(A)\\
+	g(\alpha) &= 
+		\begin{cases}
+			\text{stop!{}} &\text{als }A = \funimage{g}{\alpha}\\
+			f(A \setminus \funimage{g}{\alpha}) & \text{anders}\\	
+		\end{cases}
+\end{align*}
+De aanwijzing ``stop!'' is alleen een afkorting voor wat anders een
+omslachtiger definitie zou zijn. Dat wil zeggen: laat, zodra voor het eerst $A
+= \funimage{g}{\alpha}$, $g(\delta) = A$ voor alle $\delta \leq \alpha$. In
+eerste instantie kunnen we er alleen zeker van zijn dat dit een \emph{term} definieert (zie de opmerkingen na \olref[sth][spine][recursion]{transrecursionschema}); maar we zullen laten zien dat we inderdaad een functie hebben.
+
+Omdat $f$ een keuzefunctie is, geldt voor elke $\alpha$ (waarvoor $g$
+gedefinieerd is) dat $g(\alpha) = f(A \setminus \funimage{g}{\alpha}) \in A
+\setminus \funimage{g}{\alpha}$, dat wil zeggen $g(\alpha) \notin
+\funimage{g}{\alpha}$. Als $g(\alpha) = g(\beta)$, dan dus $g(\beta) \notin
+\funimage{g}{\alpha}$, dat wil zeggen $\beta \notin \alpha$, en analoog $\alpha
+\notin \beta$. Dus $\alpha = \beta$, volgens Trichotomie. Dus $g$ is
+!!{injective}.
+
+Merk vervolgens op dat we inderdaad stoppen!{} Dat wil zeggen: er is een (kleinste) ordinaalgetal $\alpha$ waarvoor $A = g[\alpha]$. Stel namelijk van niet; omdat $g$ !!{injective} is, zou dan $\cardless{\alpha}{\Pow{A} \setminus \{\emptyset\}}$ voor elk ordinaalgetal $\alpha$, in tegenspraak met \olref[hartogs]{HartogsLemma}. Daarom geldt ook $\ran{g} = A$.
+
+Als we deze feiten samennemen, is $g$ !!a{bijection} van een ordinaalgetal naar $A$. We kunnen $g$ nu gebruiken om $A$ te welordenen.
+\end{proof}
+
+Welordening en Keuze staan of vallen dus samen. Maar de vraag blijft: staan ze
+of vallen ze?
+
+\end{document}

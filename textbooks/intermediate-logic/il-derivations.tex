@@ -1,0 +1,413 @@
+\chapter{\usetoken{P}{derivation} in rekenkundige theorieën}
+
+
+Toen we lieten zien dat alle algemeen recursieve functies in~$\Th{Q}$
+representeerbaar zijn, en ook in de bewijzen van de onvolledigheidsstellingen,
+beweerden we dat allerlei zaken in $\Th{Q}$ en~$\Th{PA}$ bewijsbaar zijn. De
+bewijzen van die beweringen gaven de redenering echter alleen informeel, zonder
+echte !!{derivation}s in natuurlijke deductie te tonen. In dit hoofdstuk geven we
+een aantal van die !!{derivation}s.
+
+Zo bewezen we in \olref[inc][req][bre]{lem:q-proves-add} dat voor alle $n$ en
+$m \in \Nat$ geldt: $\Th{Q} \Proves (\num{n} +
+\num{m}) = \num{n+m}$. We deden dat met inductie naar $m$.
+
+\begin{proof}[Bewijs van {\olref[inc][req][bre]{lem:q-proves-add}}]
+Basisgeval: $m = 0$. Dan moet worden bewezen dat voor alle $n$ geldt:
+$\Th{Q} \Proves \num{n} + \num{0} = \num{n+0}$. Omdat $\num{0}$ gewoon
+$\Obj 0$ is en $\num{n+0}$ gelijk is aan $\num{n}$, komt dit erop neer te laten
+zien dat $\Th{Q} \Proves (\num{n} + \Obj 0) = \num{n}$. De !!{derivation}
+\begin{prooftree}
+  \AxiomC{$\lforall[x][(x + \Obj 0) = x]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$(\num{n} + \Obj 0) = \num{n}$}
+\end{prooftree}
+is een !!{derivation} in natuurlijke deductie van $(\num{n} + \Obj 0) = \num{n}$
+met één niet-opgeheven aanname, en die niet-opgeheven aanname is een axioma
+van~$\Th{Q}$.
+
+Inductiestap: stel dat voor elke $n$ geldt $\Th{Q} \Proves (\num{n} +
+\num{m}) = \num{n+m}$ (zeg met !!a{derivation} $\delta_{n,m}$). We moeten laten
+zien dat ook $\Th{Q} \Proves (\num{n} + \num{m+1}) =
+\num{n+m+1}$. Merk op dat $\num{m+1} \ident \num{m}'$ en dat
+$\num{n+m+1} \ident \num{n+m}'$. We zoeken dus !!a{derivation} van
+$(\num{n} + \num{m}') = \num{n+m}'$ uit de axioma's van~$\Th{Q}$. In onze
+!!{derivation} mogen we de !!{derivation} $\delta_{n,m}$ gebruiken, die volgens de
+inductiehypothese bestaat.
+\begin{prooftree}
+  \AxiomC{}
+  \RightLabel{$\delta_{n,m}$}
+  \DeduceC{$(\num{n} + \num{m}) = \num{n+m}$}
+  \AxiomC{$\lforall[x][\lforall[y][(x+y') = (x+y)']]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\lforall[y][(\num{n}+y') = (\num{n}+y)']$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$(\num{n}+\num{m}') = (\num{n}+\num{m})'$}
+    \RightLabel{\Elim=}
+    \BinaryInfC{$(\num{n}+\num{m}') = \num{n+m}'$}
+\end{prooftree}
+In de laatste afleidingsstap $\Elim=$ vervangen we de deelterm $\num{n} +
+\num{m}$ van de rechterkant $(\num{n} + \num{m})'$ van de rechterpremisse
+door de term $\num{n+m}$.
+\end{proof}
+
+In \olref[inc][req][min]{lem:less-zero} lieten we zien dat $\Th{Q} \Proves
+\lforall[x][\lnot x < \Obj 0]$. Hoe ziet een echte !!{derivation} daarvan eruit?
+
+\begin{proof}[Bewijs van {\olref[inc][req][min]{lem:less-zero}}]
+Om zo'n universele bewering te bewijzen, gebruiken we $\Intro\lforall$, en
+daarvoor is !!a{derivation} van $\lnot a < \Obj 0$ nodig. Als we naar axioma
+$!Q_8$ kijken, betekent dit dat we $\lnot \exists z (z' + a) = \Obj 0$ moeten
+bewijzen. Als we namelijk een bewijs van het laatste hadden, zouden we met
+$!Q_8$ het eerste kunnen bewijzen (bedenk dat $A \liff B$ een afkorting is voor
+$(A \lif B) \land (B \lif
+A)$).
+\begin{prooftree}\footnotesize
+  \AxiomC{$\lnot\lexists[z][(z' + a) = \Obj 0]$}
+  \AxiomC{$\lforall[x][\lforall[y][(x < y \liff \lexists[z][(z' + x) = y])]]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\lforall[y][(a < y \liff \lexists[z][(z' + a) = y])]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$a < \Obj 0 \liff \lexists[z][(z' + a) = \Obj 0]$}
+  \RightLabel{\Elim\land}
+  \UnaryInfC{$a < \Obj 0 \lif \lexists[z][(z' + a) = \Obj 0]$}
+  \AxiomC{$\Discharge{a < \Obj 0}{1}$}
+  \RightLabel{\Elim\lif}
+  \BinaryInfC{$\lexists[z][(z' + a) = \Obj 0]$}
+  \RightLabel{\Elim\lnot}
+  \insertBetweenHyps{\hskip -3em}
+  \BinaryInfC{$\lfalse$}
+  \DischargeRule{\Intro\lnot}{1}
+  \UnaryInfC{$\lnot a<\Obj 0$}
+\end{prooftree}
+Dit is !!a{derivation} van $\lnot a<\Obj 0$ uit $\lnot\lexists[z][(z' +
+a) = \Obj 0]$ (en~$!Q_8$); we noemen haar~$\delta_1$.
+
+Hoe bewijzen we nu $\lnot\lexists[z][(z' + a) = \Obj 0]$ uit de axioma's
+van~$\Th{Q}$? Om zo'n ontkennende bewering te bewijzen, hebben we !!a{derivation}
+nodig van de vorm
+\begin{prooftree}
+  \AxiomC{$\Discharge{\lexists[z][(z' + a) = \Obj 0]}{2}$}
+  \DeduceC{$\lfalse$}
+  \DischargeRule{\Intro\lnot}{2}
+  \UnaryInfC{$\lnot\lexists[z][(z' + a) = \Obj 0]$}
+  \end{prooftree}
+Om uit een existentiële bewering een tegenspraak af te leiden, voeren we een
+constante~$b$ in voor de existentieel gekwantificeerde variabele~$z$ en gebruiken
+we \Elim\lexists:
+\begin{prooftree}
+  \AxiomC{$\Discharge{\lexists[z][(z' + a) = \Obj 0]}{2}$}
+  \AxiomC{$\Discharge{(b'+a) = \Obj 0}{3}$}
+  \RightLabel{$\delta_2$}
+    \DeduceC{$\lfalse$}
+    \DischargeRule{\Elim\exists}{3}
+    \BinaryInfC{$\lfalse$}
+  \DischargeRule{\Intro\lnot}{2}
+  \UnaryInfC{$\lnot\lexists[z][(z' + a) = \Obj 0]$}
+  \end{prooftree}
+We moeten nu $\delta_2$ nog invullen, dus $\lfalse$ bewijzen uit
+$(b'+a) = \Obj 0$ en de axioma's van~$\Th{Q}$. $Q_2$ zegt dat $\Obj 0$ niet de
+opvolger van een getal kan zijn. We kunnen daarom laten zien dat $(b' + a)$ gelijk
+is aan de opvolger van een getal. Omdat die uitdrukking zelf een som is, moeten
+de axioma's voor de optelling een rol spelen. Als $\eq[a][\Obj 0]$, zou $Q_5$
+zeggen dat $\eq[(b'
++ a)][b']$, dus dat $b' + a$ de opvolger van een getal is, namelijk van~$b$. Als
+daarentegen $\eq[a][c']$ voor zekere $c$, dan volgt
+$\eq[(b'+a)][(b'+c')]$ met \Elim\eq, en $\eq[(b'+c')][(b'+c)']$
+met~$Q_6$. Ook dan is $b'+a$ de opvolger van een getal, in dit geval van
+$b'+c$. De strategie is dus de opgave in deze twee gevallen te splitsen. We moeten
+ook nagaan dat $\Th{Q}$ bewijst dat een van deze gevallen zich voordoet, dus dat
+$\Th{Q} \Proves a = 0 \lor \lexists[y][(a = y')]$, maar dat volgt rechtstreeks uit
+$Q_3$ met \Elim\lforall. Dit zijn de twee gevallen:
+
+Geval 1: bewijs $\lfalse$ uit $\eq[a][\Obj 0]$ en $\eq[(b'+a)][\Obj
+  0]$ (en de axioma's $Q_2$ en $Q_5$):
+\begin{prooftree}\footnotesize
+  \AxiomC{$\lforall[x][\lnot \Obj 0 = x']$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\lnot \Obj 0 = b'$}
+  \AxiomC{$\lforall[x][(x+\Obj 0) = x]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$(b' + \Obj 0) = b'$}
+  \AxiomC{$a = \Obj 0$}
+  \AxiomC{$(b'+a) = \Obj 0$}
+  \RightLabel{\Elim=}
+  \BinaryInfC{$(b' + \Obj 0) = \Obj 0$}
+  \doubleLine
+  \UnaryInfC{$\Obj 0 = (b' + \Obj 0)$}
+      \insertBetweenHyps{\hskip -.5em}
+  \RightLabel{\Elim=}
+  \BinaryInfC{$\Obj 0 = b'$}
+  \RightLabel{\Elim\lnot}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+Noem deze !!{derivation}~$\delta_3$. (We hebben de !!{derivation} van
+$\Obj 0 = (b' + \Obj 0)$ uit $(b' + \Obj 0) = \Obj 0$ met een dubbele
+afleidingsstreep afgekort.)
+
+Geval 2: bewijs $\lfalse$ uit $\lexists[y][a = y']$ en
+$\eq[(b'+a)][\Obj 0]$ (en de axioma's $Q_2$ en $Q_6$). We laten eerst zien hoe we
+$\lfalse$ afleiden uit $\eq[a][c']$ en $\eq[(b'+a)][\Obj 0]$.
+\begin{prooftree}\footnotesize
+  \AxiomC{$\lforall[x][\lnot \Obj 0 = x']$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\lnot \Obj 0 = (b'+c)'$}
+  \AxiomC{$a = c'$}
+  \AxiomC{$(b'+a) = \Obj 0$}
+  \RightLabel{\Elim=}
+          \insertBetweenHyps{\hskip -.3em}
+  \BinaryInfC{$\Obj (b'+c') = \Obj 0$}
+  \AxiomC{$\lforall[x][\lforall[y][(x+y') = (x+y)']]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\lforall[y][(b'+y') = (b'+y)']$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$(b' + c') = (b'+c)'$}
+  \RightLabel{\Elim=}
+        \insertBetweenHyps{\hskip .5em}
+  \BinaryInfC{$\Obj 0 = (b' + c)'$}
+  \RightLabel{\Elim\lnot}
+          \insertBetweenHyps{\hskip -.5em}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+Noem deze $\delta_4$. We krijgen de gevraagde !!{derivation} $\delta_5$ door
+$\Elim\lexists$ toe te passen en de aanname $\eq[a][c']$ op te heffen:
+\begin{prooftree}
+  \AxiomC{$\lexists[y][a=y']$}
+  \AxiomC{$\Discharge{a = c'}{6} \quad \eq[(b'+a)][\Obj 0]$}
+  \RightLabel{$\delta_4$}
+  \DeduceC{$\lfalse$}
+  \DischargeRule{\Elim\exists}{6}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+
+
+Als we alles samenvoegen, ziet het volledige bewijs er zo uit:
+\begin{prooftree}\footnotesize
+  \AxiomC{$\Discharge{\lexists[z][(z' + a) = \Obj 0]}{2}$}
+  \AxiomC{$\begin{gathered}
+  \lforall[x][(x = 0 \lor {}]\\
+  \lexists[y][(a = y')])
+  \end{gathered}$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\begin{gathered}a = 0 \lor {}\\
+  \lexists[y][(a = y')]
+  \end{gathered}$}
+  \AxiomC{$\begin{gathered}[b]
+      \Discharge{a = \Obj 0}{7} \\
+      \Discharge{(b'+a) = \Obj 0}{3}
+      \end{gathered}$}
+    \RightLabel{$\delta_3$}
+    \DeduceC{$\lfalse$}
+    \AxiomC{$\begin{gathered}[b]
+        \Discharge{\lexists[y][a=y']}{7} \\
+        \Discharge{(b'+a) = \Obj 0}{3}
+        \end{gathered}$\quad}
+    \RightLabel{$\delta_5$}
+    \DeduceC{$\lfalse$}
+    \DischargeRule{\Elim\lor}{7}
+    \insertBetweenHyps{\hskip -.5em}
+    \TrinaryInfC{$\lfalse$}
+    \RightSubproofLabel{$\delta_2$}
+    \DischargeRule{\Elim\exists}{3}
+    \BinaryInfC{$\lfalse$}
+  \DischargeRule{\Intro\lnot}{2}
+  \UnaryInfC{$\lnot\lexists[z][(z' + a) = \Obj 0]$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$\lnot a<\Obj 0$}
+  \RightLabel{\Intro\lforall}
+  \UnaryInfC{$\lforall[x][\lnot x < \Obj 0]$}
+\end{prooftree}
+\end{proof}
+
+In het bewijs van \olref[inc][inp][ros]{thm:rosser} definieerden we
+$\ORProv(y)$ als \[\lexists[x][(\OPrf(x, y) \land \lforall[z][(z < x
+    \lif \lnot \ORefut(z, y))])].\] $\OPrf(x,y)$ is de formule die de bewijsrelatie van~$\Th{T}$
+(een consistente, axiomatiseerbare uitbreiding van~$\Th{Q}$) in $\Th{Q}$
+representeert, en $\ORefut(z, y)$ is de formule die de weerleggingsrelatie
+representeert. Dat betekent dat als $n$ het G\"odelgetal van een bewijs van~$!A$
+is, $\Th{Q} \Proves
+\OPrf(\num{n}, \gn{!A})$, en anders $\Th{Q} \Proves
+\lnot\OPrf(\num{n}, \gn{!A})$. Net zo geldt dat als $n$ het G\"odelgetal van een
+bewijs van $\lnot !A$ is, $\Th{Q} \Proves \ORefut(\num{n},
+\gn{!A})$, en anders $\Th{Q} \Proves \lnot\ORefut(\num{n},
+\gn{!A})$. Met het diagonalisatielemma vinden we een zin $!R$ waarvoor
+$\Th{Q} \Proves !R \liff \lnot \ORProv(\gn{!R})$. De stelling van Rosser zegt dat
+$\Th{T} \Proves/ !R$ en $\Th{T} \Proves/ \lnot !R$. Beide beweringen zijn indirect
+bewezen: we laten zien dat als $\Th{T} \Proves !R$,
+$\Th{T}$ inconsistent is, dus $\Th{T} \Proves \lfalse$, en evenzo
+als $\Th{T} \Proves \lnot !R$.
+
+\begin{proof}[Bewijs van {\olref[inc][inp][ros]{thm:rosser}}]
+Eerst bewijzen we iets over~$<$. Uit
+\olref[inc][req][min]{lem:less-nsucc} weten we dat voor elke~$n$ geldt
+$\Th{Q} \Proves
+\lforall[x][(x < \num {n+1} \lif (\eq[x][\Obj 0] \lor \dots \lor
+  \eq[x][\num n]))]$. Dus geldt natuurlijk ook (als $n>1$)
+$\Th{Q} \Proves \lforall[x][(x < \num {n} \lif (\eq[x][\Obj 0] \lor
+  \dots \lor \eq[x][\num{n-1}]))]$. Daarmee kunnen we
+$\eq[a][\Obj 0] \lor \dots \lor \eq[a][\num{n-1}]$ afleiden uit $a < \num{n}$:
+\begin{prooftree}
+  \AxiomC{$a < \num{n}$}
+  \AxiomC{}
+  \DeduceC{$\lforall[x][(x < \num{n} \lif (x = \num{0} \lor 
+      \dots \lor x = \num{n-1}))]$}
+  \RightLabel{\Elim\forall}
+  \UnaryInfC{$a < \num{n} \lif (a = \num{0} \lor 
+      \dots \lor a = \num{n-1})$}
+  \RightLabel{\Elim\lif}
+  \BinaryInfC{$a = \num{0} \lor \dots \lor a = \num{n-1}$}
+\end{prooftree}
+Deze !!{derivation} noemen we $\lambda_1$.
+
+Om nu te laten zien dat $\Th{T} \Proves/ !R$, nemen we aan dat $\Th{T}
+\Proves !R$ (met !!a{derivation}~$\delta$), en laten we zien dat $\Th{T}$ dan
+inconsistent zou zijn. Laat $n$ het G\"odelgetal van~$\delta$ zijn. Omdat $\OPrf$
+de bewijsrelatie in~$\Th{Q}$ representeert, is er !!a{derivation}~$\delta_1$ van
+$\OPrf(\num{n},
+\gn{!R})$. Verder is geen enkele $k < n$ het G\"odelgetal van een weerlegging
+van~$!R$, want we nemen aan dat $\Th{T}$ consistent is. Voor elke $k < n$ geldt dus
+$\Th{Q} \Proves \lnot \ORefut(\num{k}, \gn{!R})$; laat
+$\rho_k$ de overeenkomstige !!{derivation} zijn. We krijgen !!a{derivation} van
+$\ORProv(\gn{!R})$:
+\begin{prooftree}\footnotesize
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$\OPrf(\num{n}, \gn{!R})$}
+
+  \AxiomC{$\Discharge{a < \num{n}}{1}$}
+  \RightLabel{$\lambda_1$}
+  \DeduceC{$\begin{gathered}[b]
+      a= \num{0} \lor \dots {} \\
+      {} \lor a = \num{n-1}
+      \end{gathered}$}
+  \AxiomC{$\dots$}
+
+  \AxiomC{$\Discharge{a=\num{k}}{2}$}
+  \AxiomC{}
+  \RightLabel{$\rho_k$}
+  \DeduceC{$\lnot \ORefut(\num{k}, \gn{!R})$}
+  \RightLabel{\Elim=}
+  \BinaryInfC{$\lnot \ORefut(a, \gn{!R})$}
+  \AxiomC{$\dots$}
+  \DischargeRule{$\Elim\lor^*$}{2}
+  \doubleLine
+  \insertBetweenHyps{\hskip -1pt}
+  \QuaternaryInfC{$\lnot \ORefut(a, \gn{!R})$}
+  \DischargeRule{\Intro\lif}{1}
+  \UnaryInfC{$a < \num{n} \lif \lnot \ORefut(a, \gn{!R})$}
+  \RightLabel{\Intro\lforall}
+  \UnaryInfC{$\lforall[z][(z < \num{n} \lif \lnot \ORefut(z, \gn{!R}))]$}
+
+    \insertBetweenHyps{\hskip -5pt}
+  \RightLabel{\Intro\land}
+  \BinaryInfC{$\OPrf(\num{n}, \gn{!R}) \land \lforall[z][(z < \num{n} \lif \lnot \ORefut(\num{z}, \gn{!R}))]$}
+  \RightLabel{\Intro\lexists}
+  \UnaryInfC{$\lexists[x][(\OPrf(x, \gn{!R}) \land \lforall[z][(z < x \lif \lnot \ORefut(z, \gn{!R}))])]$}
+\end{prooftree}
+(Hierboven korten we meervoudige toepassingen van $\Elim\lor$ af met
+$\Elim\lor^*$.) We hebben laten zien dat er !!a{derivation}
+van~$\ORProv(\gn{!R})$ zou zijn als $\Th{T} \Proves !R$. Omdat
+$\Th{T} \Proves R \liff
+\lnot \ORProv(\gn{!R})$, en dus ook $\Th{T} \Proves \ORProv(\gn{!R}) \lif
+\lnot R$, zou dan $\Th{T} \Proves \lnot !R$, en zou $\Th{T}$ inconsistent zijn.
+
+Nu laten we zien dat $\Th{T} \Proves/ \lnot !R$. Stel weer dat dat niet zo is.
+Dan is er !!a{derivation} $\rho$ van $\lnot !R$ met G\"odelgetal
+$m$ (een weerlegging van~$!R$), en dus $\Th{Q} \Proves
+\ORefut(\num{m}, \gn{!R})$ met !!a{derivation}~$\rho_1$. Omdat we aannemen dat
+$\Th{T}$ consistent is, geldt $\Th{T} \Proves/ !R$. Voor alle $k$ geldt dus dat $k$
+geen G\"odelgetal van !!a{derivation} van~$!R$ is, en daarom $\Th{Q} \Proves \lnot
+\OPrf(\num{k}, \gn{!R})$ met !!a{derivation}~$\pi_k$. We hebben dus:
+
+\begin{prooftree}\footnotesize
+  \AxiomC{}
+  \RightLabel{$\lambda_2$}
+  \DeduceC{$\begin{gathered}[b] a = \num{0} \lor \dots \lor\\
+      a = \num{m} \lor \num{m} < a\end{gathered}$}
+  \AxiomC{$\dots$}
+  \AxiomC{$\begin{gathered}\Discharge{\OPrf(a, \gn{!R})}{1}\\
+    \Discharge{a = \num{k}}{2}\end{gathered}$}
+  \RightLabel{$\pi_k'$}
+  \DeduceC{$\lfalse$}
+  \RightLabel{$\lfalse_I$}
+  \UnaryInfC{$\num{m}<a$}
+  \AxiomC{$\dots$}
+  \AxiomC{$\Discharge{\num{m} < a}{2}$}
+  \DischargeRule{$\Elim\lor^*$}{2}
+  \insertBetweenHyps{\hspace{-.1em}}
+  \doubleLine
+  \QuinaryInfC{$\num{m} < a$}
+  \AxiomC{}
+  \RightLabel{$\rho_1$}
+  \DeduceC{$\ORefut(\num{m}, \gn{!R})$}
+  \RightLabel{\Intro\land}
+    \insertBetweenHyps{\hspace{-.1em}}
+  \BinaryInfC{$\num{m}
+    < a \land \ORefut(\num{m}, \gn{!R})$}
+  \RightLabel{\Intro\exists}
+  \UnaryInfC{$\exists z(z
+    < a \land \ORefut(z, \gn{!R}))$}
+  \DischargeRule{\Intro\lif}{1}
+  \UnaryInfC{$\OPrf(a, \gn{!R}) \lif \exists z(z
+    < a \land \ORefut(z, \gn{!R}))$}
+  \RightLabel{\Intro\forall}
+  \UnaryInfC{$\forall x(\OPrf(x, \gn{!R}) \lif \exists z(z
+    < x \land \ORefut(z, \gn{!R})))$}
+  \DeduceC{$\lnot\exists x(\OPrf(x, \gn{!R}) \land \forall z(z
+    < x \lif \lnot \ORefut(z, \gn{!R})))$}
+\end{prooftree}
+waarbij $\pi_k'$ de !!{derivation}
+\begin{prooftree}
+  \AxiomC{}
+  \RightLabel{$\pi_k$}
+  \DeduceC{$\lnot \OPrf(\num{k}, \gn{!R})$}
+  \AxiomC{$a = \num{k}$}
+  \AxiomC{$\OPrf(a, \gn{!R})$}
+  \RightLabel{\Elim=}
+  \BinaryInfC{$\OPrf(\num{k}, \gn{!R})$}
+  \RightLabel{\Elim\lnot}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+is en $\lambda_2$ de volgende:
+\begin{prooftree}\footnotesize
+  \AxiomC{}
+  \RightLabel{$\lambda_3$}
+  \DeduceC{$\begin{gathered}[b](a < \num{m} \lor {}\\a = \num{m}) \lor {}\\ \num{m} < a\end{gathered}$}
+
+  \AxiomC{$\Discharge{a < \num{m}}{3}$}
+  \RightLabel{$\lambda_1$}
+  \DeduceC{$\begin{gathered}[b]a = \num{0} \lor \dots \lor {}\\
+  a = \num{m-1}\end{gathered}$}
+  \doubleLine
+  \UnaryInfC{$\begin{gathered}[b]
+      a = \num{0} \lor \dots \lor \\
+      a = \num{m} \lor \num{m} < a
+    \end{gathered}$}
+
+  \AxiomC{$\Discharge{a = \num{m}}{3}$}
+  \doubleLine
+  \UnaryInfC{$\begin{gathered}[b]
+      a = \num{0} \lor \dots \lor \\
+      a = \num{m} \lor \num{m} < a
+    \end{gathered}$}
+  
+  \AxiomC{$\Discharge{\num{m} < a}{3}$}
+  \doubleLine
+  \RightLabel{$\Intro\lor^*$}
+  \UnaryInfC{$\begin{gathered}[b]
+      a = \num{0} \lor \dots \lor \\
+      a = \num{m} \lor \num{m} < a
+    \end{gathered}$}
+
+  \doubleLine
+  \DischargeRule{$\Elim\lor^2$}{3}
+  \QuaternaryInfC{$a = \num{0} \lor \dots \lor a = \num{m} \lor \num{m} < a$}
+\end{prooftree}
+(De !!{derivation} $\lambda_3$ bestaat volgens
+\olref[inc][req][min]{lem:trichotomy}. We korten herhaald gebruik van
+$\Intro\lor$ af met $\Intro\lor^*$, en het dubbele gebruik van $\Elim\lor$ om
+$a = \num{0} \lor \dots \lor a = \num{m} \lor \num{m} < a$ af te leiden uit
+$(a < \num{m} \lor a = \num{m}) \lor \num{m} < a$ met $\Elim\lor^2$.)
+\end{proof}
+
+\OLEndChapterHook

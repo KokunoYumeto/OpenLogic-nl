@@ -10,19 +10,18 @@
 \olsection{Functies die \printtoken{s}{lambda definable} zijn, zijn gesloten onder primitieve recursie}
 
 Bij primitieve recursie moeten we eindelijk enig werk verrichten. We
-moeten in stappen te werk gaan. Neem, net als eerder, aan dat we al de
-termen $G'$ en $H'$ hebben die respectievelijk de functies $g$ en~$h$
-!!{lambda define}. We zoeken een term $F$ die de als volgt gedefinieerde
+moeten in stappen te werk gaan. Neem, net als eerder, aan dat we al de termen $G$ en $H$ hebben die respectievelijk de functies $g$ en~$h$
+!!{lambda define}. We zoeken een term $H$ die de als volgt gedefinieerde
 functie~$f$ !!{lambda define}s:
 \begin{align*}
 f(0, \vec z) & = g(\vec z) \\
-f(x+1, \vec z) & = h(x, f(x,\vec z), \vec z).
+f(x+1, \vec z) & = h(z, f(x,\vec z), \vec z).
 \end{align*}
 Algemeen volstaat het dus, gegeven de lambda-termen $G'$ en~$H'$, een
 term~$F$ te vinden waarvoor
 \begin{align*}
-F(\num{0}, \vec z) & \equiv G'(\vec z) \\
-F(\overline{n+1}, \vec z) & \equiv H'(\num{n}, F(\num{n}, \vec z), \vec z)
+F(\num{0}, \vec z) & \equiv G(\vec z) \\
+F(\overline{n+1}, \vec z) & \equiv H(\num{n}, F(\num{n}, \vec z), \vec z)
 \end{align*}
 geldt voor ieder natuurlijk getal~$n$. Omdat $G'$ en~$H'$ de functies
 $g$ en~$h$ !!{lambda define}, zal, wanneer we de Church-getallen
@@ -35,7 +34,7 @@ F(\num 0) & \equiv G \\
 F(\overline {n+1}) & \equiv H(\num{n},F(\num{n}))
 \intertext{geldt voor ieder natuurlijk getal $n$, waarbij}
 G & = \lambd[\vec z][G'(\vec z)] \text{ en}\\
-H(u,v) & = \lambd[\vec z][H'(u,v(\vec z),\vec z)].
+H(u,v) & = \lambd[\vec z][H'(u,v(u,\vec z),\vec z)].
 \end{align*}
 Met andere woorden: met deze lambdatruc hoeven we ons niet om de extra
 parameters $\vec z$ te bekommeren; zij worden in de lambda-notatie
@@ -128,7 +127,7 @@ F(\num{n+1}) & \red (\num{n+1}(T, \tuple{\num 0, G}))_1 \\
 & \equiv (\tuple{\num{n+1}, H(\num{n}, F(\num{n}))})_1 \\
 & \equiv H(\num{n}, F(\num{n})).
 \end{align*}
-Hier hebben we bij de overgang van de tweede naar de derde regel de
+Hier hebben we in de voorlaatste regel de
 inductiehypothese gebruikt. Voor de eerste bewering geldt
 \begin{align*}
 \num{n+1} (T, \tuple{\num 0, G}) &

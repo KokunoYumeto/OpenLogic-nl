@@ -1,0 +1,140 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sth}{z}{infinity-again}	
+\olsection{Oneindigheid}
+
+We hebben al genoeg axioma's om te garanderen dat er oneindig veel
+verzamelingen zijn (als er tenminste verzamelingen zijn). Stel namelijk
+dat er een verzameling bestaat; dan bestaat $\emptyset$ (volgens
+\olref[sth][z][sep]{prop:emptyexists}). Voor elke verzameling~$x$ bestaat
+nu de verzameling $x \cup \{x\}$ volgens
+\olref[sth][z][pairs]{prop:pairsconsequences}. Als we dit een paar keer
+toepassen, krijgen we dus de volgende verzamelingen:
+\begin{enumerate}
+	\item[0.] $\emptyset$ 
+	\item[1.] $ \{\emptyset\}$ 
+	\item[2.] $\{\emptyset, \{\emptyset\}\}$ 
+	\item[3.] $\{\emptyset, \{\emptyset\}, \{\emptyset, \{\emptyset\}\}\}$ 
+	\item[4.] $\{\emptyset, \{\emptyset\}, \{\emptyset, \{\emptyset\}\}, \{\emptyset, \{\emptyset\}, \{\emptyset, \{\emptyset\}\}\}\}$
+\end{enumerate}
+en we kunnen nagaan dat deze verzamelingen allemaal verschillend zijn.
+
+We zijn om een aantal redenen vanaf $0$ gaan nummeren. Een daarvan is de
+volgende. Het is niet zo moeilijk na te gaan dat de verzameling met het
+nummer ``$n$'' precies $n$ elementen heeft en (intuïtief) bij het
+$n$-de stadium wordt gevormd.
+
+Maar. Dit geeft ons weliswaar \emph{oneindig veel} verzamelingen, maar het
+garandeert niet dat er een \emph{oneindige verzameling} is, dat wil zeggen
+een verzameling met oneindig veel elementen. En dat is echt van belang:
+als we geen (Dedekind-)oneindige verzameling kunnen vinden, kunnen we geen
+Dedekindalgebra construeren. En we willen een Dedekindalgebra, om die als
+de verzameling van de natuurlijke getallen te kunnen behandelen.
+(Vergelijk \olref[sfr][infinite][dedekindsproof]{sec}.)
+
+Belangrijk is dat de axioma's die we tot nu toe hebben vastgelegd, het
+bestaan van een oneindige verzameling \emph{niet} garanderen. We moeten
+dus een nieuw axioma vastleggen:
+
+\begin{axiom}[Oneindigheid]
+Er is een verzameling, $I$, waarvoor geldt dat $\emptyset \in I$ en dat $x \cup \{x\} \in I$ telkens wanneer $x \in I$.
+\begin{align*}
+	\exists I( & (\exists o \in I)\forall x\ x \notin o \land {}\\
+	& (\forall x \in I)(\exists s \in I)\forall z(z \in s \liff (z \in x \lor z = x)))
+\end{align*}
+\end{axiom}
+
+Men ziet gemakkelijk dat de verzameling $I$ die het oneindigheidsaxioma
+ons geeft, Dedekind-oneindig is. Haar aangewezen element is $\emptyset$,
+en de injectie op $I$ is gegeven door $s(x) = x\cup \{x\}$. Nu liet
+\olref[sfr][infinite][dedekind]{thm:DedekindInfiniteAlgebra} zien hoe we
+uit een Dedekind-oneindige verzameling een Dedekindalgebra kunnen halen;
+die zullen we behandelen als onze verzameling van natuurlijke getallen.
+Preciezer:
+\begin{defn}\ollabel{defnomega}
+Zij $I$ een verzameling die het oneindigheidsaxioma ons geeft. Zij $s$ de
+functie $s(x) = x \cup \{x\}$. Stel $\omega =
+\closureofunder{s}{\emptyset}$. We noemen de elementen van $\omega$ de
+\emph{natuurlijke getallen}, en zeggen dat $n$ het resultaat is van $n$
+toepassingen van $s$ op $\emptyset$.
+\end{defn}
+
+U kunt nu terugbladeren en nagaan dat de verzameling die enkele alinea's
+geleden het nummer ``$n$'' kreeg, wordt behandeld \emph{als} het getal
+$n$.
+
+Wat deze afspraak te betekenen heeft, bespreken we in
+\olref[sth][z][nat]{sec}. Voorlopig stelt ze ons in staat een intuïtief
+resultaat te bewijzen:
+
+\begin{prop}\ollabel{naturalnumbersarentinfinite}
+Geen enkel natuurlijk getal is Dedekind-oneindig.
+\end{prop}
+
+\begin{proof}
+Het bewijs gaat met inductie, dat wil zeggen met
+\olref[sfr][infinite][induction]{thm:dedinfiniteinduction}. Het is
+duidelijk dat $0 = \emptyset$ niet Dedekind-oneindig is. Voor de
+inductiestap bewijzen we de contrapositie: als (absurd genoeg) $s(n)$
+Dedekind-oneindig is, dan is $n$ Dedekind-oneindig.
+
+Stel dus dat $s(n)$ Dedekind-oneindig is, dat wil zeggen dat er een
+!!{injection} $f$ is met $\ran{f}\subsetneq \dom{f} = s(n) = n \cup
+\{n\}$. We onderscheiden twee gevallen.
+
+\emph{Geval 1: $n \notin \ran{f}$.} Dan is $\ran{f} \subseteq n$ en $f(n)
+\in n$. Stel $g = \funrestrictionto{f}{n}$; dan is $\ran{g} = \ran{f}
+\setminus \{f(n)\} \subsetneq n = \dom{g}$. Dus $n$ is Dedekind-oneindig.
+
+\emph{Geval 2: $n \in \ran{f}$.} Neem een vaste $m \in \dom{f} \setminus \ran{f}$, en definieer een functie $h$ met domein $s(n) = n \cup \{n\}$:
+\[
+h(x) = 
+	\begin{cases}
+		f(x) & \text{als }f(x) \neq n\\
+		m & \text{als }f(x)=n
+	\end{cases}
+\]
+Dan stemmen $h$ en $f$ overal overeen, behalve dat $h(f^{-1}(n)) = m \neq
+n = f(f^{-1}(n))$. Omdat $f$ !!a{injection} is, geldt $n \notin \ran{h}$;
+en $\ran{h} \subsetneq \dom{h} = s(n)$. Met de redenering van geval 1
+volgt nu dat $n$ Dedekind-oneindig is.
+\end{proof}
+
+Blijft de vraag hoe we het oneindigheidsaxioma zouden kunnen
+\emph{rechtvaardigen}. Het korte antwoord is dat we nog een principe
+moeten toevoegen aan het verhaal dat we aan het vertellen zijn. Dat
+principe luidt:
+\begin{enumerate}
+	\item[] \stagesinf. Er is een oneindig stadium. Dat wil zeggen: er is een stadium dat (a) niet het eerste stadium is, en waar (b) enkele stadia aan voorafgaan, maar dat (c) geen onmiddellijke voorganger heeft.
+\end{enumerate}
+Het oneindigheidsaxioma volgt rechtstreeks uit dit principe. We weten dat
+het natuurlijke getal $n$ bij stadium $n$ wordt gevormd. De verzameling
+$\omega$ wordt dus bij het eerste oneindige stadium gevormd. En $\omega$
+zelf laat zien dat het oneindigheidsaxioma waar is.
+
+Daarmee zijn we echter alleen teruggeworpen op de vraag hoe we
+\stagesinf{} zouden kunnen rechtvaardigen. Net als \stagessucc{} maakte
+dit principe geen uitdrukkelijk deel uit van het verhaal dat we over de
+cumulatief-iteratieve hiërarchie vertelden. Maar er is meer: niets in het
+idee van een iteratieve hiërarchie, waarin verzamelingen stadium voor
+stadium worden gevormd, dwingt ons te denken dat bij het proces een
+\emph{oneindig} stadium hoort. Het lijkt volkomen coherent te denken dat
+de stadia geordend zijn zoals de natuurlijke getallen.
+
+Dit leidt echter tot een voor de hand liggend probleem. In
+\olref[sfr][infinite][dedekindsproof]{sec} bespraken we Dedekinds
+``bewijs'' dat er een Dedekind-oneindige verzameling (van gedachten)
+bestaat. Misschien vond u dat niet erg bevredigend. Maar als \stagesinf{}
+ons niet wordt ``opgedrongen'' door de iteratieve opvatting van
+verzamelingen (of door ``de wetten van het denken''), dan zitten we nog
+steeds zonder intrinsieke rechtvaardiging voor de bewering dat er een
+Dedekind-oneindige verzameling bestaat.
+
+Hierover valt natuurlijk veel meer te zeggen. Maar hopelijk kunt u nu
+beginnen na te denken over wat ervoor \emph{nodig} zou kunnen zijn om een
+axioma (of principe) te rechtvaardigen. In het vervolg nemen we
+\stagesinf{} eenvoudigweg als gegeven aan.
+
+\end{document}

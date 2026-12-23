@@ -1,0 +1,44 @@
+% Part: applied-modal-logic
+% Chapter: temporal-logic
+% Section: extra-operators
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{aml}{tl}{ext}
+
+\olsection{Aanvullende operatoren voor de tijdslogica}
+
+Naast de eenplaatsige operatoren voor verleden en toekomst bevatten
+tijdslogica's soms ook de tweeplaatsige operatoren $\Since $ en~$\Until$, die
+``sinds'' en ``totdat'' moeten symboliseren. Dat betekent dat we $\Since $
+en~$\Until$ opnemen in de taal van de tijdslogica en de volgende
+clausule toevoegen aan de definitie van een tijdslogische !!{formula}:
+
+\begin{itemize}
+\item[] Als $!A$ en $!B$ !!{formula}s zijn, dan zijn $(\Since  !A !B)$ en
+  $(\Until !A !B)$ allebei !!{formula}s.
+\end{itemize}
+
+De semantiek van deze operatoren is dan als volgt:
+
+\begin{defn}\ollabel{defn:since-until}
+  \emph{De waarheid van !!a{formula}~$!A$ op~$t$} in een~$\mModel M$:
+  \begin{enumerate}
+  \item\ollabel{defn:sub:mmodels-since} \indcase{!A}{\Since  !B
+    !C}{$\mSat{M}{\indfrm}[t]$ dan en slechts dan als $\mSat{M}{!B}[t']$ voor een zekere $t' \in
+    T$ met $t' \prec t$, en voor alle $s$ met $t' \prec s \prec t$ geldt
+    $\mSat{M}{!C}[s]$}
+   \item\ollabel{defn:sub:mmodels-until} \indcase{!A}{\Until !B
+    !C}{$\mSat{M}{\indfrm}[t]$ dan en slechts dan als $\mSat{M}{!B}[t']$ voor een zekere $t' \in
+    T$ met $t \prec t'$, en voor alle $s$ met $t \prec s \prec t'$ geldt
+    $\mSat{M}{!C}[s]$}
+  \end{enumerate}
+\end{defn}
+
+Intuïtief kan $\Since  !B !C$ worden gelezen als ``Sinds $!B$ het geval
+was, is $!C$~het geval geweest'', en $\Until !B !C$ als ``Totdat $!B$ het
+geval is, zal $!C$~het geval zijn.''
+
+\end{document}

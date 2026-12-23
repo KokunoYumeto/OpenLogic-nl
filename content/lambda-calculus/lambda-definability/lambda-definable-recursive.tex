@@ -1,0 +1,30 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: lambda-definable-recursive
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{lam}{dfl}{ldr}
+\olsection{Functies die \usetoken{s}{lambda definable} zijn, zijn recursief}
+
+Niet alleen zijn alle partieel recursieve functies !!{lambda definable}, het omgekeerde geldt ook. Dat wil zeggen: alle functies die !!{lambda definable} zijn, zijn partieel recursief.
+
+\begin{thm}
+  \ollabel{thm:lambda-computable} Als een partiële functie $f$ !!{lambda definable} is, is zij partieel recursief.
+\end{thm}
+
+\begin{proof}
+  We schetsen het bewijs alleen. Eerst coderen we $\lambd$-termen rekenkundig: we kennen op systematische wijze Gödelgetallen toe aan $\lambd$-termen, met behulp van de gebruikelijke codering van rijen met priemmachten. Dan definiëren we een
+  partieel recursieve functie $\fn{normalize}(t)$ die het Gödelgetal~$t$ van een lambda-term als argument aanneemt en het Gödelgetal van de normaalvorm teruggeeft als die bestaat, en anders ongedefinieerd is. Vervolgens definiëren we twee
+  partieel recursieve functies $\fn{toChurch}$ en $\fn{fromChurch}$, die natuurlijke getallen afbeelden op de Gödelgetallen van de bijbehorende Church-getallen, en omgekeerd.
+
+  Met deze recursieve functies kunnen we de functie~$f$ als partieel recursieve functie definiëren. Er is een $\lambd$-term~$F$ die~$f$ !!{lambda define}s. Om $f(n_1, \dots, n_k)$ te berekenen, bepalen we eerst de Gödelgetallen van de
+  bijbehorende Church-getallen met behulp van $\fn{toChurch}(n_i)$, en voegen die achter $\Gn{F}$ toe om het Gödelgetal van de term $F \num{n_1}\dots\num{n_k}$ te krijgen. Op dit Gödelgetal passen we nu $\fn{normalize}$ toe. Als $f(n_1,
+  \dots, n_k)$ gedefinieerd is, heeft $F \num{n_1}\dots\num{n_k}$ een normaalvorm (die een Church-getal moet zijn), en anders heeft de term geen normaalvorm (zodat
+  \[\fn{normalize}(\Gn{F\num{n_1}\dots\num{n_k}})\] ongedefinieerd is).
+  Ten slotte passen we $\fn{fromChurch}$ toe op het Gödelgetal van de genormaliseerde term.
+\end{proof}
+
+\end{document}

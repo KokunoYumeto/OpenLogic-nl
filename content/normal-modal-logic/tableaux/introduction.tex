@@ -1,0 +1,49 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{nml}{tab}{int}
+
+\olsection{Inleiding}
+
+!!^{tableau}s zijn bepaalde (naar beneden vertakkende) bomen van !!{signed formula}s, dat wil zeggen paren
+die bestaan uit een teken voor een waarheidswaarde ($\True$ of $\False$) en !!a{sentence}
+\[
+\sFmla{\True}{!A} \text{ of } \sFmla{\False}{!A}.
+\]
+!!^a{tableau} begint met een aantal \emph{aannamen}. Elke volgende !!{signed formula} ontstaat door een van
+de afleidingsregels toe te passen. Sommige afleidingsregels voegen een of meer !!{signed formula}s toe aan
+een uiteinde van de boom; andere voegen twee nieuwe uiteinden toe, zodat er twee takken ontstaan. De regels
+leveren !!{signed formula}s op waarvan de !!{formula} minder complex is dan die van de !!{signed formula}
+waarop de regel werd toegepast. Als een tak zowel $\sFmla{\True}{!A}$ als $\sFmla{\False}{!A}$ bevat, zeggen
+we dat de tak \emph{gesloten} is. Als elke tak in !!a{tableau} gesloten is, is het hele !!{tableau} gesloten.
+Een gesloten !!{tableau} vormt een !!{derivation} die laat zien dat de verzameling !!{signed formula}s waarmee
+het !!{tableau} begon, onvervulbaar is. Hiermee kunnen we een relatie $\Proves$ definiëren: $\Gamma \Proves
+!A$ dan en slechts dan als er een eindige verzameling~$\Gamma_0 = \{!B_1, \dots, !B_n\} \subseteq \Gamma$ is
+waarvoor er een gesloten !!{tableau} is voor de aannamen
+\[
+\{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}.
+\]
+
+Voor modale logica's moeten we zowel het begrip !!{signed formula} uitbreiden als regels toevoegen
+voor~\iftag{prvBox}{$\Box$\iftag{prvDiamond}{ en
+    $\Diamond$}{}}{$\Diamond$}. Behalve een teken ($\True$ of $\False$) hebben !!{formula}s in modale
+!!{tableau}s ook een \emph{prefix}~$\sigma$. De prefixen zijn niet-lege rijen van positieve gehele getallen,
+dus $\sigma \in (\PosInt)^* \setminus \{\emptyseq\}$. We schrijven zulke prefixen zonder $\tuple{\ }$
+eromheen, en scheiden de afzonderlijke !!{element}s met~$.$'s in plaats van met $,$'s. Als $\sigma$ een
+prefix is, dan is $\sigma.n$ gelijk aan $\sigma \concat \tuple{n}$. Als bijvoorbeeld $\sigma = 1.2.1$, dan is
+$\sigma.3$ gelijk aan $1.2.1.3$. Zo is
+\[
+\sFmla{\True}{\Box !A \lif !A}[1.2]
+\]
+een \emph{!!{signed formula} en prefix} (kortweg een \emph{!!{formula} met prefix}).
+
+Intuïtief is het prefix de naam van een wereld in een model dat de !!{formula}s op een tak van
+!!a{tableau} zou kunnen vervullen, en als $\sigma$ een zekere wereld aanduidt, dan duidt $\sigma.n$ een wereld
+aan die toegankelijk is vanuit (de wereld die wordt aangeduid door)~$\sigma$.
+
+\end{document}

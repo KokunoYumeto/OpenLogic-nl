@@ -1,0 +1,70 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: antecedent-strengthening
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{cnt}{min}{agg}
+
+\olsection{Versterking van het antecedent}
+
+Met ``versterking van het antecedent'' wordt de gevolgtrekking
+$!A \lif !C \Entails (!A \land !B) \lif !C$ bedoeld. Zij is geldig voor de
+materiële implicatie, maar niet voor counterfactuals. Stel dat het waar is
+dat deze lucifer zou gaan branden als ik hem zou afstrijken. (Er mankeert
+dus niets aan de lucifer of aan het strijkvlak, ik zal de lucifer niet
+breken, enzovoort.) Dan is het nog niet waar dat de lucifer zou gaan
+branden als ik hem in de ruimte zou afstrijken. De volgende
+gevolgtrekking is dus ongeldig:
+\begin{quote}
+  Als de lucifer werd afgestreken, zou hij gaan branden.
+
+  Dus als de lucifer in de ruimte werd afgestreken, zou hij gaan branden.
+\end{quote}
+
+De analyse van Lewis en Stalnaker verklaart dit: de dichtstbijzijnde
+wereld waarin ik de lucifer afstrijk en dat in de ruimte doe, ligt veel
+verder van de werkelijke wereld af dan de dichtstbijzijnde wereld waarin
+ik de lucifer afstrijk. In de laatste gaat de lucifer inderdaad branden,
+in de eerste niet. En zo hoort het ook.
+
+\begin{ex}
+  In de sferensemantiek is de gevolgtrekking ongeldig: er geldt $p
+  \cif r \Entails/ (p \land q) \cif r$. Beschouw het model $\mModel{M}
+  = \tuple{W, O, V}$ met $W = \{w, w_1, w_2\}$, $O_w = \{\{w\}, \{w,
+  w_1\}, \{w, w_1, w_2\}\}$, $V(p) = \{w_1, w_2\}$, $V(q) = \{w_2\}$
+  en $V(r) = \{w_1\}$. Er is een $p$-toelatende sfeer $S = \{w,
+  w_1\}$, en $p \lif r$ is waar in alle werelden daarvan, dus $\mSat{M}{p
+    \cif r}[w]$. Er is ook een $(p \land q)$-toelatende sfeer $S' =
+  \{w, w_1, w_2\}$, maar $\mSat/{M}{(p \land q) \lif r}[w_2]$, dus
+  $\mSat/{M}{(p \land q) \cif r}[w]$ (zie \olref{fig:antecedent-strengthening}).
+
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[layerwidth=1.5,scale=.6]\tiny
+  \spheresystem{3}
+  \propositionintersect{-10}{3}{30}{5}
+  \begin{scope}
+    \clip plot[smooth,tension=1] coordinates
+          {(0,4.5) (30:.95) (4.5,-3.5)} -- (4.5,4.5) ;
+    \spherefill{2}
+  \end{scope}
+  \draw[proposition] plot[dashed,smooth,tension=1] coordinates
+          {(0,4.5) (30:.95) (4.5,-3.5)} ;
+  \proposition{30}{2}{30}{5}
+  \path (0,0) node[world] {$w$};
+  \spherepos{30}{2}{node[world] {$w_1$}}
+  \spherepos{-10}{3}{node[world] {$w_2$}}
+  \spherepos{-10}{4}{node {$q$}}
+  \spherepos{30}{4}{node {$r$}}
+  \draw (1,4.5) node[below] {$p$};
+\end{tikzpicture}
+\caption{Tegenvoorbeeld voor versterking van het antecedent}
+\ollabel{fig:antecedent-strengthening}
+\end{center}
+\end{figure}
+\end{ex}
+
+\end{document}

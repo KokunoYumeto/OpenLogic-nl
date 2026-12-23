@@ -1,0 +1,88 @@
+% Part: history
+% Chapter: set-theory
+% Section: limits
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+	
+\olfileid[nl]{his}{set}{limits}	
+
+\olsection{Strenge definitie van limieten}
+
+Tegenwoordig lost men dit probleem gewoonlijk op door de infinitesimalen af te
+schaffen. Dat gaat als volgt.
+
+We zagen dat we betere benaderingen van de helling krijgen naarmate $\beta$ kleiner
+wordt. Sterker nog, als $\beta$ willekeurig dicht bij $0$ komt, ``nadert'' de waarde
+van $f'(c)$ ``onbeperkt'' tot de helling die we zoeken. In plaats van na te gaan wat
+er gebeurt \emph{bij} $\beta = 0$, hoeven we dus alleen te kijken naar de
+\emph{tendens} van $f'(c)$ als $\beta$ tot $0$ nadert.
+
+Zo geformuleerd is de algemene opgave: duidelijk maken wat beweringen van de volgende
+vorm betekenen:
+\begin{center}
+Als $x$ nadert tot $c$, dan nadert $g(x)$ onbeperkt tot $\ell$.
+\end{center}
+Dat kunnen we korter schrijven als:
+\[
+\lim_{x \rightarrow c}g(x) = \ell.
+\]
+In de negentiende eeuw gaf Weierstrass, voortbouwend op eerder werk van Cauchy, een
+volkomen strenge definitie van deze uitdrukking. Het idee is inderdaad dat we $g(x)$
+zo dicht bij~$\ell$ kunnen brengen als we willen, door $x$ voldoende dicht bij~$c$ te
+kiezen. Nauwkeuriger gezegd spreken we af dat $\lim_{x \rightarrow c} g(x) = \ell$ het
+volgende betekent:
+\[
+(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(|x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
+\]
+De verticale strepen geven hier de absolute waarde aan. Dat wil zeggen: $|x| = x$ als
+$x \geq 0$, en $|x| =-x$ als $x < 0$; \emph{die} functie kunnen we als volgt tekenen:
+\begin{center}
+\begin{tikzpicture}[scale=1]
+	\draw[->, gray] (-2.5,0) -- (2.5,0) node[right] {$x$};
+	\draw[->, gray] (0,-.2) -- (0,2.5) node[above] {$|x|$};
+	
+	\foreach \x/\xtext in {-2/-2, -1,1, 1/1, 2/2}
+	\draw[shift={(\x,0)}] (0pt,2pt) -- (0pt,-2pt) node[below] {{$\xtext$}};
+	
+	\foreach \y/\ytext in {1/1, 2/2}
+	\draw[shift={(0,\y)}] (2pt,0pt) -- (-2pt,0pt) node[left] {{$\ytext$}};
+	
+	\draw[thick] (-2.5, 2.5)--(0,0)--(2.5, 2.5);
+	\end{tikzpicture}
+\end{center}
+De definitie zegt dus ruwweg: u kunt uw ``fout'' kleiner maken dan $\epsilon$ (dat wil
+zeggen $|g(x) - \ell| < \epsilon$) door argumenten te kiezen die niet meer dan $\delta$
+van~$c$ af liggen (dat wil zeggen $|x - c| < \delta$).
+
+Nu we het begrip limiet hebben gedefinieerd, kunnen we het gebruiken om
+infinitesimalen helemaal te vermijden. We spreken af dat de helling van $f$ in $c$
+wordt gegeven door:
+\[
+	{f}'(c) = \lim_{x \rightarrow 0}\left(\frac{f(c +x) - f(c)}{x}\right) \text{ als er een limiet bestaat}.
+\]
+Het is wel belangrijk om in te zien waarom onze definitie het voorbehoud ``als er een
+limiet bestaat'' nodig heeft. Neem als eenvoudig voorbeeld $f(x) = |x|$, waarvan we
+zojuist de grafiek zagen. Het is duidelijk dat $f'(0)$ niet goed gedefinieerd is:
+naderen we $0$ ``van rechts'', dan is de helling steeds $1$; naderen we $0$ ``van
+links'', dan is de helling steeds $-1$; de limiet is dus ongedefinieerd. We kunnen
+daarom toevoegen dat een functie~$f$ \emph{differentieerbaar} is in~$x$ dan en slechts
+dan als zo'n limiet bestaat.
+
+We hebben gezien hoe we met het begrip \emph{limiet} het differentiëren kunnen
+behandelen. Met hetzelfde begrip kunnen we definiëren wat een \emph{continue} functie
+is. (In feite had Bolzano dat in 1817 al ingezien.) Continuïteit wordt volgens Cauchy en
+Weierstrass als volgt behandeld. Ruwweg: een functie~$f$ is continu (in een punt) mits
+u een bepaalde nauwkeurigheid die u van de uitvoer van de functie eist, kunt
+garanderen door een bepaalde nauwkeurigheid van de invoer te eisen. Preciezer: $f$ is
+continu in $c$ mits het verschil tussen $f(c + x)$ en $f(c)$ zelf tot $0$ nadert als $x$
+tot nul nadert. Anders gezegd: $f$ is \emph{continu} in $c$ dan en slechts dan als
+$f(c) = \lim_{x \rightarrow c} f(x)$.
+
+Als we nog verder gingen, zouden we in de reële analyse terechtkomen, terwijl ons
+onderwerp de verzamelingenleer is. We houden hier dus halt, en geven de moraal van het verhaal. In
+de negentiende eeuw leerden wiskundigen het zonder infinitesimalen te stellen, door een
+beroep te doen op een streng gedefinieerd begrip \emph{limiet}.
+
+\end{document}

@@ -70,21 +70,19 @@ tweede-ordevariabelen $X$ en~$u$.)
   Als $s$ een bedeling is voor !!a{structure}~$\Struct M$
   en $m \in \Domain{M}$, dan is de bedeling~$\Subst{s}{m}{x}$ de
   bedeling die wordt gedefinieerd door
-  \[\Subst{s}{m}{x}(y) = \begin{cases}
+  \[\Subst{s}{m}{y} = \begin{cases}
     m & \text{als } y \ident x\\
     s(y) & \text{anders}.
   \end{cases}\]
-  Als $X$ een $n$-plaatsige relatie!!{variable} is en $R \subseteq
-  \Domain{M}^n$, dan is $\Subst{s}{R}{X}$ de bedeling die
+  Als $X$ een $n$-plaatsige relatie!!{variable} is en $M \subseteq \Domain{M}^n$, dan is $\Subst{s}{M}{X}$ de bedeling die
   wordt gedefinieerd door
-  \[\Subst{s}{R}{X}(y) = \begin{cases}
-    R & \text{als } y \ident X\\
+  \[\Subst{s}{M}{y} = \begin{cases} M & \text{als } y \ident X\\
     s(y) & \text{anders}.
   \end{cases}\]
   Als $u$ een $n$-plaatsige functie!!{variable} is en
   $f\colon \Domain{M}^n \to \Domain{M}$, dan is $\Subst{s}{f}{u}$ de
   bedeling die wordt gedefinieerd door
-  \[\Subst{s}{f}{u}(y) = \begin{cases}
+  \[\Subst{s}{f}{y} = \begin{cases}
     f & \text{als } y \ident u\\
     s(y) & \text{anders}.
   \end{cases}\]
@@ -101,13 +99,11 @@ van \olref[fol][syn][sat]{defn:satisfaction}, aangevuld met:
   s(X^n)$.}
 \tagitem{prvAll}{%
   \indcase{!A}{\lforall[X][!B]}{$\Sat{M}{\indfrm}[s]$ dan en slechts
-  dan als voor elke $R \subseteq \Domain{M}^n$,
-  $\Sat{M}{!B}[\Subst{s}{R}{X}]$.}}{}
+  dan als voor elke $M \subseteq \Domain{M}^n$, $\Sat{M}{!B}[\Subst{s}{M}{X}]$.}}{}
 
 \tagitem{prvEx}{%
   \indcase{!A}{\lexists[X][!B]}{$\Sat{M}{\indfrm}[s]$ dan en slechts
-  dan als er ten minste één $R \subseteq \Domain{M}^n$ bestaat
-  waarvoor $\Sat{M}{!B}[\Subst{s}{R}{X}]$.}}{}
+  dan als er ten minste één $M \subseteq \Domain{M}^n$ bestaat waarvoor $\Sat{M}{!B}[\Subst{s}{M}{X}]$.}}{}
 
 \tagitem{prvAll}{%
   \indcase{!A}{\lforall[u][!B]}{$\Sat{M}{\indfrm}[s]$ dan en slechts
@@ -180,17 +176,14 @@ van \olref[fol][syn][sat]{defn:satisfaction}, aangevuld met:
   \lforall[X][\lexists[Y][(\lexists[y][\Atom{Y}{y}] \land
       \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]]
   \]
-  nooit vervuld. In elke !!{structure}~$\Struct{M}$ omvat de universele
-  keuze voor de gebonden variabele ook de bedeling
-  $s(X) = \Domain{M}$; bij die keuze is de binnenformule onwaar.
+  nooit vervuld: in elke !!{structure}~$\Struct{M}$ maakt de bedeling $s(X) = \Domain{M}$ de !!{sentence} onwaar.
   Daarentegen wordt de zin
   \[
   \lexists[X][\lexists[Y][(\lexists[y][\Atom{Y}{y}] \land
       \lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})])]]
   \]
   onder elke bedeling~$s$ vervuld, want we kunnen altijd een
-  $R \subseteq \Domain{M}$ vinden waarvoor $R \neq \Domain{M}$
-  (bijvoorbeeld $R = \emptyset$).
+  $M \subseteq \Domain{M}$ vinden waarvoor $M \neq \Domain{M}$ (bijvoorbeeld $M = \emptyset$).
 \end{ex}
 
 \begin{ex}
@@ -211,8 +204,7 @@ van \olref[fol][syn][sat]{defn:satisfaction}, aangevuld met:
   connectieven kunnen definiëren:
   \begin{enumerate}
     \item Bewijs dat $!A \land !B$ in de tweede-ordelogica equivalent
-    is met $\lforall[X][((!A \lif (!B \lif \lforall[x][X(x)]))\lif
-    \lforall[x][X(x)])]$.
+    is met $\lforall[X][(!A \lif (!B \lif \lforall[x][X(x)])\lif \lforall[x][X(x)])]$.
     \item Vind een tweede-ordeformule die alleen $\lforall$ en $\lif$
     gebruikt en equivalent is met $!A \lor !B$.
   \end{enumerate}

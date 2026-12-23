@@ -13,7 +13,7 @@
 Zodra we weten wat !!{formula}s zijn, kunnen we reeds vooruitlopen op
 de semantiek van de eerste-ordelogica. De fundamentele definitie is
 hier die van !!a{structure}. Voor onze eenvoudige taal heeft
-!!a{structure}~$\Struct M$ slechts drie componenten: een niet-lege
+!!a{structure}~$\Struct M$ maar drie componenten: een niet-lege
 verzameling $\Domain{M}$, het \emph{!!{domain}} geheten; het object dat
 $\Obj a$ in~$\Struct M$ aanduidt; en de objecten waarvoor $\Obj P$ in
 $\Struct M$ waar is. Het door~$\Obj a$ aangeduide object noteren we als
@@ -23,7 +23,7 @@ precies uit deze drie zaken: $\Domain{M}$,
 $\Assign{\Obj a}{M} \in \Domain{M}$ en
 $\Assign{\Obj P}{M} \subseteq \Domain{M}$. Het algemene geval is
 ingewikkelder, want dan zijn er vele !!{predicate}s en !!{constant}s,
-kunnen de !!{predicate}s meer dan één plaats hebben en zijn er ook
+kunnen de !!{constant}s meer dan één plaats hebben en zijn er ook
 !!{function}s.
 
 Dit volstaat voor een definitie van vervulling voor !!{formula}s die
@@ -50,8 +50,7 @@ $\lnot\lnot \Atom{\Obj P}{\Obj a}$ wel en
 $(\lnot \Atom{\Obj P}{\Obj a} \land \Atom{\Obj P}{\Obj a})$ niet,
 enzovoort.
 
-Het probleem ontstaat bij de definitie voor kwantoren. We zouden
-willen zeggen: ``$\lexists[\Obj v_0][\Atom{\Obj P}{\Obj v_0}]$ wordt
+De moeilijkheden beginnen zodra we een definitie voor de kwantoren willen geven. We zouden graag iets zeggen als: ``$\lexists[\Obj v_0][\Atom{\Obj P}{\Obj v_0}]$ wordt
 vervuld dan en slechts dan als $\Atom{\Obj P}{\Obj v_0}$ wordt
 vervuld.'' De !!{structure}~$\Struct{M}$ zegt echter niet hoe we met
 !!{variable}s moeten omgaan. We bedoelen eigenlijk dat
@@ -62,7 +61,7 @@ kunnen toekennen. Daartoe voeren we \emph{bedelingen} voor
 !!{variable}s in.
 Een bedeling is eenvoudigweg een functie~$s$ die
 !!{variable}s naar !!{element}s van~$\Domain{M}$ afbeeldt (in ons
-voorbeeld naar een van $0$, $1$ of~$2$). Omdat we niet vooraf weten
+voorbeeld naar een van $1$, $2$ of~$3$). Omdat we niet vooraf weten
 welke !!{variable}s in !!a{formula} zullen voorkomen, kunnen we de
 !!{variable}s waaraan $s$ een waarde toekent niet beperken. De
 eenvoudige oplossing is te eisen dat $s$ aan \emph{alle}
@@ -82,7 +81,7 @@ atomaire !!{formula}s met !!{variable}s:
   \item $\Sat{M}{\lnot !A}[s]$ dan en slechts dan als niet $\Sat{M}{!A}[s]$.
   \item $\Sat{M}{(!A \land !B)}[s]$ dan en slechts dan als $\Sat{M}{!A}[s]$ en $\Sat{M}{!B}[s]$.
 \end{enumerate}
-Dit lost één probleem op: we kunnen nu zeggen wanneer $\Struct{M}$ de
+Goed, dat lost één probleem op: we kunnen nu zeggen wanneer $\Struct{M}$ de
 formule $\Atom{\Obj P}{\Obj v_0}$ bij de waarde~$s(\Obj v_0)$ vervult.
 Voor een juiste definitie van $\lexists[\Obj v_0][\Atom{\Obj P}{\Obj
 v_0}]$ is nog één stap nodig. We willen dat
@@ -102,15 +101,13 @@ toekent. Onze definitie luidt nu:
 Werkt dit? Stel dat $s(\Obj v_i) = 0$ voor alle~$i \in \Nat$. Dan
 geldt $\Sat{M}{\lexists[\Obj v_0][\Atom{\Obj P}{\Obj v_0}]}[s]$ dan en
 slechts dan als er een $m \in \Domain{M}$ bestaat waarvoor
-$\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[\Subst{s}{m}{\Obj v_0}]$. Zo'n waarde
-bestaat: we kunnen $m = 1$ of $m = 2$ kiezen. Dit blijft waar wanneer
+$\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[\Subst{s}{m}{\Obj v_0}]$. En die is er: we kunnen $m = 1$ of $m = 2$ kiezen. Dit blijft waar wanneer
 de waarde~$s(\Obj v_0)$ die aan~$\Obj v_0$ wordt toegekend door~$s$
 zelf---hier $0$---niet voldoet. We hebben immers
 $\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[\Subst{s}{1}{\Obj v_0}]$, maar niet
 $\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[s]$.
 
-Dit is inderdaad verwarrend en omslachtig. De extra complexiteit is
-echter nodig voor een precieze, inductieve definitie van vervulling
+Als dit verwarrend en omslachtig lijkt: dat is het ook. Maar de extra complexiteit is nodig voor een precieze, inductieve definitie van vervulling
 voor alle !!{formula}s. Een dergelijke definitie is op haar beurt
 nodig om de semantische begrippen precies te definiëren. Er bestaan
 andere werkwijzen, maar die zijn alle even (on)elegant.

@@ -1,0 +1,142 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{int}{pty}{int}
+
+\olsection{Inleiding}
+
+De lambda-calculus is een eenvoudig berekeningsmodel. Hij werkt met termen
+die uit variabelen zijn opgebouwd. Als $N$ en $M$ termen zijn, dan is $(NM)$
+ook een term (``$N$ toegepast op~$M$''). Als $N$ een term is, dan is
+$\lambd[x][N]$ een term. Als $N$ de variabele~$x$ bevat, dan worden de
+overeenkomstige voorkomens van~$x$ in $\lambd[x][N]$ gebonden door de operator
+$\lambd[x]$ en zijn ze dus niet langer vrij. Van een term van de vorm
+$(\lambd[x][N]M)$ zeggen we dat hij $\beta$-contraheert tot
+$\Subst{N}{M}{x}$ (het resultaat van het vervangen van elk vrij voorkomen van
+$x$ in~$N$ door $M$). Een term $N$ $\beta$-converteert naar~$N'$ als $N'$ uit
+$N$ ontstaat door $\beta$-contractie van een deelterm; we schrijven dan
+$N \redone N'$. Een berekening in de $\lambd$-calculus is een rij $N \redone N_1
+\redone N_2 \redone \dots$. Als deze rij eindigt in een term $N_k$ waarvan
+geen deelterm $\beta$-gecontraheerd kan worden, dan heet die term
+\emph{normaal}, of een normaalvorm van~$N$. Zulke rijen kunnen we ons
+voorstellen als de berekeningen in de $\lambd$-calculus. De berekening stopt
+als zij een normaalvorm oplevert, en die normaalvorm is het resultaat van de
+berekening. Dit eenvoudige berekeningsmodel blijkt Turing-volledig te zijn:
+elke partieel recursieve functie kan door een term in de $\lambd$-calculus
+worden berekend.
+
+Haskell Curry en William Howard ontdekten onafhankelijk van elkaar een
+sterke gelijkenis tussen natuurlijke deductie en de $\lambd$-calculus.
+Intuïtief is een term $\lambd[x][N]$ een functie: $x$ is het argument, en $N$
+zegt hoe we bij gegeven~$x$ de waarde berekenen. Een term
+$(\lambd[x][N]M)$ is dan de toepassing van de functie $\lambd[x][N]$ op een
+argument~$M$, en $\beta$-contractie zegt hoe we die uitrekenen: vervang $x$ in
+$N$ door~$M$ (en reken verder met de term die zo ontstaat). Vat dit nu op als
+functies met een vast domein en codomein. Als $\lambd[x][N]$ domein $A$ en
+codomein~$B$ heeft, dan moeten we ons voorstellen dat de variabele~$x$ alleen
+argumenten uit~$A$ aanneemt en dat $N$ waarden in~$B$ oplevert. Bijgevolg zou
+$(\lambd[x][N]M)$ alleen betekenis moeten hebben als $\lambd[x][N]$ een
+functie $A \to B$ is en $M \in A$. Als we deze informatie aan de
+$\lambd$-calculus toevoegen, verkrijgen we de \emph{getypeerde}
+$\lambd$-calculus. In de getypeerde $\lambd$-calculus is niet elke uitdrukking
+$(\lambd[x][N]M)$ toegestaan, maar alleen die waarin de ``typen'' van
+$\lambd[x][N]$ en $M$ bij elkaar passen, dus waarin $\lambd[x][N]$ type
+$A \lif B$ heeft en $M$ type~$A$. Het type van $\lambd[x][N]$ is alleen
+$A \to B$ als $x$ type $A$ heeft en $N$ type~$B$ heeft. In het
+algemeen is niet elke uitdrukking $(M_1M_2)$ toegestaan. Alleen die termen
+$(M_1M_2)$ zijn toegestaan waarin $M_1$ type $A \to B$ heeft en $M_2$
+type~$A$; in dat geval heeft $(M_1M_2)$ type~$B$.
+
+Deze typeringsregels komen duidelijk overeen met !!{derivation}s in
+natuurlijke deductie, waarbij de typen worden weergegeven door !!{formula}s
+en de !!{derivation}s zelf met $\lambd$-termen overeenkomen. Zo komt
+!!a{derivation} van $!A \lif !B$ overeen met een term
+$\lambd[\typeof{x}{!A}][N]$, die het functietype $!A \lif !B$ heeft. De
+afleidingsregels van natuurlijke deductie komen overeen met typeringsregels in
+de getypeerde lambda-calculus. Zo geldt:
+\begin{prooftree}
+  \AxiomC{$\Discharge{!A}{x}$}
+  \DeduceC{$!B$}
+  \DischargeRule{\Intro\lif}{x}
+  \UnaryInfC{$!A \lif !B$}
+  \DisplayProof\bottomAlignProof
+  \quad\text{komt overeen met}\quad
+  \Axiom$x: !A \fCenter N: !B$
+  \UnaryInf$ \fCenter \lambd[\typeof{x}{!A}][N] : !A \lif !B$
+\end{prooftree}
+waarbij de regel rechts het volgende betekent: als $x$ van type~$!A$ is en $N$ van type~$!B$,
+dan is $\lambd[\typeof{x}{!A}][N]$ van type~$!A \lif !B$.
+
+De regel $\Elim\lif$ komt overeen met de typeringsregel voor samengestelde
+termen:
+\[
+  \AxiomC{$!A \lif !B$}
+  \AxiomC{$!A$}
+  \RightLabel{\Elim\lif}
+  \BinaryInfC{$!B$}
+  \DisplayProof
+  \quad\text{komt overeen met}\quad
+  \Axiom$\fCenter M_1: !A \lif !B$
+  \Axiom$\fCenter M_2: !A$
+  \BinaryInf$ \fCenter (M_1M_2) : !B$
+  \DisplayProof
+\]
+Als een regel \Intro\lif{} onmiddellijk wordt gevolgd door een regel
+\Elim\lif{}, kan de !!{derivation} worden vereenvoudigd:
+\begin{gather*}
+  \AxiomC{$\Discharge{!A}{x}$}
+  \DeduceC{$!B$}
+  \DischargeRule{\Intro\lif}{x}
+  \UnaryInfC{$!A \lif !B$}
+  \AxiomC{}
+  \DeduceC{$!A$}
+  \RightLabel{\Elim\lif}
+  \BinaryInfC{$!B$}
+  \DisplayProof
+  \quad\redone\quad
+  \AxiomC{}
+  \DeduceC{$!A$}
+  \DeduceC{$!B$}
+  \DisplayProof
+\end{gather*}
+Dat komt overeen met $\beta$-contractie van lambda-termen:
+\[
+(\lambd[\typeof{x}{!A}][N]M) \quad\redone\quad
+\Subst{N}{M}{x}.
+\]
+
+Vergelijkbare overeenkomsten bestaan er tussen de regels voor $\land$ en
+``producttypen'', en tussen de regels voor $\lor$ en ``somtypen''.
+
+Deze overeenkomst tussen termen in de simpel getypeerde lambda-calculus en
+!!{derivation}s in natuurlijke deductie heet de ``Curry--Howard''-correspondentie, en ook wel
+de correspondentie van ``bewijzen als programma's'' of van ``proposities als typen''.
+!!^{formula}s (proposities) komen overeen met typen en bewijzen met termen, maar er is meer. We
+kunnen de overeenkomsten als volgt samenvatten:
+\begin{center}
+  \begin{tabular}{c c c}
+    logica & programma \\
+    \hline
+    propositie/!!{formula} & type \\
+    bewijs & term \\
+    aanname & variabele \\
+    opgeheven aanname & gebonden variabele \\
+    niet-opgeheven aanname & vrije variabele \\
+    $!A \lif !B$ & functietype \\
+    $!A \land !B$ & producttype \\
+    $!A \lor !B$ & somtype \\
+    $\lfalse$ & leeg type \\
+    \hline
+  \end{tabular}
+\end{center}
+
+De Curry--Howard-correspondentie is een van de hoekstenen van automatische
+bewijsassistenten en van typecheckers voor programma's, want controleren of
+een bewijs getuige is van een propositie (zoals we hierboven hebben gedaan),
+komt neer op controleren of een programma (term) het opgegeven type heeft.
+\end{document}

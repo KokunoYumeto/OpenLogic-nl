@@ -1,0 +1,82 @@
+% Part: lambda-calculus
+% Chapter: church-rosser
+% Section: parallel-beta-eta-reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{lam}{cr}{pbe}
+
+\olsection{Parallelle $\beta\eta$-reductie}
+
+In deze paragraaf bewijzen we de Church--Rosser-eigenschap voor parallelle $\beta\eta$-reductie, het parallelle reductiebegrip dat bij $\beta\eta$-reductie hoort.
+
+\begin{defn}[Parallelle $\beta\eta$-reductie, $\beredpar$] \ollabel{defn:beredpar}
+  \emph{Parallelle $\beta\eta$-reductie} ($\beredpar$) op termen wordt als volgt inductief gedefinieerd:
+  \begin{enumerate}
+    \item \ollabel{defn:beredpar1} $x \beredpar x$.
+    \item \ollabel{defn:beredpar2} Als $N \xrightarrow{\beta} N'$, dan $\lambd[x][N] \beredpar \lambd[x][N']$.
+    \item \ollabel{defn:beredpar3} Als $P \beredpar P'$ en $Q \beredpar Q'$, dan $PQ \beredpar P'Q'$.
+    \item \ollabel{defn:beredpar4} Als $N \beredpar N'$ en $Q \beredpar Q'$, dan $(\lambd[x][N])Q \beredpar \Subst{N'}{Q'}{x}$.
+    \item \ollabel{defn:beredpar5} Als $N \beredpar N'$, dan $\lambd[x][Nx] \beredpar N'$, mits $x \notin FV(N)$.
+  \end{enumerate}
+\end{defn}
+
+\begin{thm}\ollabel{thm:refl}
+  $M \beredpar M$.
+\end{thm}
+
+\begin{proof}
+  Oefening.
+\end{proof}
+
+\begin{prob}
+  Bewijs \olref[lam][cr][pbe]{thm:refl}.
+\end{prob}
+
+\begin{defn}[volledige $\beta\eta$-ontwikkeling]\ollabel{defn:becd}
+  De \emph{volledige $\beta\eta$-ontwikkeling}~$\becd{M}$ van~$M$ wordt als volgt gedefinieerd:
+  \begin{align}
+    \becd{x} &= x \ollabel{defn:becd1} \\
+    \becd{(\lambd[x][N])} &= \lambd[x][\becd{N}] \ollabel{defn:becd2}\\
+    \becd{(PQ)} &= \becd{P}\becd{Q} && \text{als $P$ geen $\lambd$-abstract is} 
+    \ollabel{defn:becd3} \\
+    \becd{((\lambd[x][N])Q)} &= \Subst{\becd{N}}{\becd{Q}}{x}
+                             \ollabel{defn:becd4} \\
+    \becd{(\lambd[x][Nx])} &= \becd{N} \ollabel{defn:becd5} & \text{als $x \notin FV(N)$}
+  \end{align}
+\end{defn}
+
+\begin{lem}\ollabel{lem:comp}
+  Als $M \beredpar M'$ en $R \beredpar R'$, dan $\Subst{M}{R}{y} \beredpar \Subst{M'}{R'}{y}$.
+\end{lem}
+
+\begin{proof}
+  Met inductie naar de !!{derivation} van $M \beredpar M'$.
+
+  De eerste vier gevallen verlopen precies als in \olref[pb]{lem:comp}. Als de laatste regel \olref{defn:beredpar5} is, dan is $M$ gelijk aan $\lambd[x][Nx]$ en $M'$ aan $N'$ voor zekere $x$ en~$N'$, waarbij $x \notin FV(N)$ en $N
+  \beredpar N'$. We willen laten zien dat $\Subst{(\lambd[x][Nx])}{R}{y} \beredpar \Subst{N'}{R'}{y}$, dat wil zeggen $\lambd[x][\Subst{N}{R}{y} x] \beredpar \Subst{N'}{R'}{y}$. Dit volgt met
+  \olref{defn:beredpar}\olref{defn:beredpar5} en de inductiehypothese.
+\end{proof}
+
+\begin{lem}\ollabel{lem:cont}
+  Als $M \beredpar M'$, dan $M' \beredpar \becd{M}$.
+\end{lem}
+
+\begin{proof}
+  Met inductie naar de !!{derivation} van $M \beredpar M'$.
+
+  De eerste vier gevallen verlopen als in \olref[pb]{lem:cont}. Als de laatste regel \olref{defn:beredpar5} is, dan is $M$ gelijk aan $\lambd[x][Nx]$ en $M'$ aan $N'$ voor zekere $x$, $N$, $N'$, waarbij $x \notin FV(N)$ en $N
+  \beredpar N'$. We willen laten zien dat $N' \beredpar \becd{(\lambd[x][Nx])}$, dat wil zeggen $N' \beredpar \becd{N}$, en dat volgt onmiddellijk uit de inductiehypothese.
+\end{proof}
+
+\begin{thm}\ollabel{thm:cr}
+  $\beredpar$ heeft de Church--Rosser-eigenschap.
+\end{thm}
+
+\begin{proof}
+  Volgt onmiddellijk uit \olref{lem:cont}.
+\end{proof}
+
+\end{document}

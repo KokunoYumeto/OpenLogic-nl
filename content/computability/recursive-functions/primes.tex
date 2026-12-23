@@ -12,12 +12,7 @@
 Begrensde kwantificatie en begrensde minimalisatie leveren veel
 middelen om aan te tonen dat gebruikelijke functies en relaties
 primitief recursief zijn. Beschouw bijvoorbeeld de relatie ``$x$
-deelt $y$'', genoteerd als $x \mid y$. De relatie $x \mid y$ geldt als
-$y$ een geheel veelvoud is van~$x$. Als de deler niet nul is, betekent
-dit dat deling van $y$ door~$x$ zonder rest mogelijk is. (Voor $x$ en
-$y$ geldt het tegendeel als bij deling
-van het tweede getal door het eerste een rest $> 0$ overblijft; dan
-schrijven we $x \nmid y$.) Met andere woorden: $x \mid y$ dan en slechts
+deelt $y$'', genoteerd als $x \mid y$. De relatie $x \mid y$ geldt als deling van $y$ door~$x$ zonder rest mogelijk is, dat wil zeggen als $y$ een geheel veelvoud is van~$x$. (Als zij niet geldt, dat wil zeggen als bij deling van $x$ door~$y$ de rest $> 0$ is, schrijven we $x \nmid y$.) Met andere woorden: $x \mid y$ dan en slechts
 dan als er een~$z$ bestaat waarvoor $x \cdot z = y$. Zo'n $z$ moet, als
 het bestaat, uiteraard $\leq y$ zijn. Dus geldt $x \mid y$ dan en slechts
 dan als er een $z \le y$ bestaat waarvoor $x \cdot z = y$. We kunnen de
@@ -31,7 +26,7 @@ Daarmee hebben we aangetoond dat $x \mid y$ primitief recursief is.
 Een natuurlijk getal~$x$ is \emph{priem} als het noch $0$ noch $1$ is
 en alleen deelbaar is door $1$ en zichzelf. Met andere woorden: zodra
 $y \mid x$, geldt ofwel $y = 1$, ofwel~$y=x$. Om te toetsen of $x$
-priem is, hoeven we slechts na te gaan of $y \mid x$ voor alle $y \le x$,
+priem is, hoeven we alleen na te gaan of $y \mid x$ voor alle $y \le x$,
 want als $y > x$, dan geldt automatisch~$y \nmid x$. De relatie
 $\fn{Prime}(x)$, die dan en slechts dan geldt als $x$ priem is, kan dus
 worden gedefinieerd door
@@ -46,8 +41,7 @@ functie $p(x)$ die het $x$-de priemgetal in die rij geeft, dus $p(0) =
 2$, $p(1) = 3$, $p(2) = 5$, enzovoort. Voor het gemak schrijven we
 $p(x)$ vaak als $p_x$; zo is $p_0=2$, $p_1=3$, enzovoort.
 
-Als we beschikten over een functie
-$\fn{nextPrime}(x)$ die het eerste priemgetal groter dan~$x$ geeft, dan
+Als we beschikten over een functie $\fn{nextPrime(x)}$ die het eerste priemgetal groter dan~$x$ geeft, dan
 kan $p$ gemakkelijk door primitieve recursie worden gedefinieerd:
 \begin{align*}
   p(0) & = 2\\
@@ -56,18 +50,14 @@ kan $p$ gemakkelijk door primitieve recursie worden gedefinieerd:
 Omdat $\fn{nextPrime}(x)$ de kleinste $y$ is waarvoor $y > x$ en
 $y$~priem is, kan deze waarde gemakkelijk door onbegrensd zoeken worden
 berekend. Dankzij een resultaat van Euclides kan de functie echter ook
-door begrensde minimalisatie worden gedefinieerd: er bestaat altijd een
-priemgetal dat groter is dan $x$ en hoogstens $\fact{x}+1$ is.
+door begrensde minimalisatie worden gedefinieerd: er bestaat altijd een priemgetal tussen $x$ en $\fact{x}+1$.
 \[
-  \fn{nextPrime}(x) =
-  \bmin{y \leq \fact{x}+1}{(y > x \land \fn{Prime}(y))}.
+  \fn{nextPrime(x)} = \bmin{y \leq \fact{x}+1}{(y > x \land \fn{Prime}(y))}.
 \]
 Hieruit volgt dat $\fn{nextPrime}(x)$ en dus ook $p(x)$ niet alleen
 berekenbaar, maar primitief recursief zijn.
 
-(Voor wie het bewijs van de stelling van Euclides wil zien: voor nul en
-één volgt de beweerde grens meteen uit het priemgetal twee. Neem nu een
-groter natuurlijk getal. Zij $p_n$ het grootste priemgetal $\le x$ en
+(Voor wie het bewijs van de stelling van Euclides wil zien: zij $p_n$ het grootste priemgetal $\le x$ en
 beschouw het product $p = p_0\cdot p_1 \cdot \dots \cdot p_n$ van alle
 priemgetallen~$\le x$. Ofwel is $p+1$ priem, ofwel bestaat er een
 priemgetal dat groter is dan $x$ en kleiner dan~$p+1$. Waarom?

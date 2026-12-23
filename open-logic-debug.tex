@@ -17,9 +17,6 @@
 \newcommand*{\ollangid}{nl}
 \newcommand*{\ollanguage}{dutch}
 
-\usepackage{lmodern}
-
-\newcommand*{\oljobname}{open-logic-debug}
 
 \usepackage{gitinfo2}
 
@@ -96,6 +93,13 @@
 % textbook p. 287, "Rules for \lfalse", 21 Dec 2026)
 % (only where the box is a tcolorbox, as in the textbooks; the complete text frames it with framed)
 \AddToHook{env/defish/begin}{\if@nobreak\ifdefined\tcbset\tcbset{defstyle/.append style={breakable=false}}\fi\fi}
+% no negative stretch on a page: memoir puts \vskip-\parskip after a heading, and LaTeX after a figure placed in the
+% text, to cancel the \parskip of the paragraph that follows; \parskip is 0pt plus 1pt, so this glue only takes away
+% stretch, and where no paragraph follows (two figures in a row) the page's stretch could become negative: a page
+% short of material then pulled its text up over its heading (Tamil complete text, section 53.9, 21 Dec 2026). Only
+% the natural size of \parskip is taken away now.
+\patchcmd{\@xsect}{\vskip-\parskip}{\vskip-\dimexpr\parskip\relax}{}{\PackageWarning{OLP}{\string\@xsect\space not patched}}
+\patchcmd{\@addtocurcol}{\vskip-\parskip}{\vskip-\dimexpr\parskip\relax}{}{\PackageWarning{OLP}{\string\@addtocurcol\space not patched}}
 % PDF bookmarks (Codex, 21 Dec 2026): a formula in a heading is written out instead of dropped ("β-reduction" and
 % "βη-reduction" both read "-reduction", and "Q" vanished from the titles on representability in Q), and the term
 % token in the title "Q has no complete, consistent, axiomatizable extensions" gives the translated term, not its key
@@ -109,9 +113,19 @@
   \def\Nat{ℕ}\def\Int{ℤ}\def\Rat{ℚ}\def\Real{ℝ}\def\True{T}\def\False{F}\def\ZFminus{ZF⁻}%
   \def\lambd{λ}\def\Ax#1{#1}%
   \def\Th#1{#1}\def\Log#1{#1}\def\mathbf#1{#1}\def\mathrm#1{#1}\def\mathsf#1{#1}\def\mathbb#1{#1}%
-  \def\@printtoken#1{\ifx^#1\expandafter\OLP@pdftok@S\else\expandafter\OLP@pdftok@s\fi{#1}}}
-\def\OLP@pdftok@S#1#2{\usetoken{S}{#2}}
-\def\OLP@pdftok@s#1{\usetoken{s}{#1}}
+  \let\@printtoken\OLP@pdftok}
+% the !! token of a heading in a bookmark: !!{x}, !!^{x} (capitalized), !!a{x} and !!^a{x} (with the article); the
+% flags are compared as whole arguments, so that a token that begins with "a" is not taken for the article (French
+% complete text: "La théorie d'une structure" read "La théorie d'structure", 21 Dec 2026); a plural !!{x}s keeps a
+% literal s in the bookmark (no heading uses it)
+\ExplSyntaxOn
+\cs_set:Npn \OLP@pdftok #1
+  { \str_if_eq:nnTF {#1} {^} { \OLP@pdftok@cap } { \str_if_eq:nnTF {#1} {a} { \OLP@pdftok@art } { \usetoken {s} {#1} } } }
+\cs_set:Npn \OLP@pdftok@cap #1
+  { \str_if_eq:nnTF {#1} {a} { \OLP@pdftok@Art } { \usetoken {S} {#1} } }
+\cs_set:Npn \OLP@pdftok@art #1 { \usetoken {a} {#1} ~ \usetoken {s} {#1} }
+\cs_set:Npn \OLP@pdftok@Art #1 { \usetoken {A} {#1} ~ \usetoken {s} {#1} }
+\ExplSyntaxOff
 \makeatother
 % Fitting, as in the textbooks: a display, proof tree or table wider than the line is scaled down to the line;
 % what fits is set as before. The page numbers of the contents get a box as wide as four digits.
@@ -119,7 +133,7 @@
 % a web address (\url) may break between any two of its characters, so that an address alone on its line stays
 % inside the margin (xurl; 21 Dec 2026)
 \usepackage{xurl}
-\setlength{\emergencystretch}{3em}
+\setlength{\emergencystretch}{5em}
 \makeatletter
 \ExplSyntaxOn
 \dim_new:N \g__olpfit_dim
@@ -220,7 +234,7 @@
 \newif\ifOLP@wide
 \expandafter\let\expandafter\OLP@alignstar\csname align*\endcsname
 \expandafter\let\expandafter\OLP@endalignstar\csname endalign*\endcsname
-\renewenvironment{align*}{\collect@body\OLP@align}{}
+\renewenvironment{align*}{\collect@body\OLP@align}{\ignorespacesafterend}
 \long\def\OLP@align#1{\OLP@in{\intertext}{#1}%
   \ifin@
     \global\OLP@widefalse
@@ -250,7 +264,7 @@
   \endgroup}
 \expandafter\let\expandafter\OLP@multlinestar\csname multline*\endcsname
 \expandafter\let\expandafter\OLP@endmultlinestar\csname endmultline*\endcsname
-\renewenvironment{multline*}{\collect@body\OLP@multline}{}
+\renewenvironment{multline*}{\collect@body\OLP@multline}{\ignorespacesafterend}
 \long\def\OLP@multline#1{\OLP@checkplain{#1}%
   \ifOLP@plain\sbox\OLP@fitbox{$\displaystyle\begin{gathered}#1\end{gathered}$}\fi
   \ifOLP@plain\ifdim\wd\OLP@fitbox>\linewidth\else\OLP@plainfalse
@@ -288,19 +302,6 @@
   \fi}
 \makeatother
 
-% Het deel over verzamelingenleer staat nog niet in deze versie; verwijzingen ernaar noemen het in woorden
-\NewCommandCopy{\OLPnlolref}{\olref}
-\RenewDocumentCommand{\olref}{o o o m}{%
-  \IfNoValueTF{#3}
-    {\IfNoValueTF{#2}{\IfNoValueTF{#1}{\OLPnlolref{#4}}{\OLPnlolref[#1]{#4}}}{\OLPnlolref[#1][#2]{#4}}}
-    {\ifcsname OLPnl#1:#2:#3:#4\endcsname\csname OLPnl#1:#2:#3:#4\endcsname\else\OLPnlolref[#1][#2][#3]{#4}\fi}}
-\expandafter\def\csname OLPnlsth:::part\endcsname{het deel over verzamelingenleer}
-\expandafter\def\csname OLPnlsth:ord-arithmetic::chap\endcsname{het hoofdstuk over rekenen met ordinaalgetallen}
-\expandafter\def\csname OLPnlhis:set:limits:sec\endcsname{de paragraaf over limieten in het deel over geschiedenis}
-\expandafter\def\csname OLPnlhis:set:mythology:sec\endcsname{het deel over geschiedenis}
-\expandafter\def\csname OLPnlmth:ind:idf:sec\endcsname{de paragraaf over inductieve definities in het deel over methoden}
-\expandafter\def\csname OLPnlmth:ind:sti:sec\endcsname{de paragraaf over structurele inductie in het deel over methoden}
-
 \begin{document}
 
 \begin{titlingpage}
@@ -310,16 +311,13 @@
 \MakeUppercase{\OLTname}
 \vskip 3ex
 \normalfont\huge
-Compilación de depuración
-\ifdefined\ollangid
-  \quad (español~/ \ollangid)
-\fi
+Wetenschappelijk Nederlands, controleversie\quad (\ollangid)
 \vskip 4ex
 \textbf{\href{http://openlogicproject.org/}{\OLPname}}
 \vskip 4ex
 \Large
-Traducción hecha por inteligencia artificial (colección KokunoYumeto)\\
-Revisión\gitRel: \gitAbbrevHash{} (\gitBranch)\\
+Vertaald door kunstmatige intelligentie (collectie KokunoYumeto)\\
+Revisie\gitRel: \gitAbbrevHash{} (\gitBranch)\\
 \gitAuthorDate
 
 \end{raggedleft}
@@ -338,14 +336,7 @@ Revisión\gitRel: \gitAbbrevHash{} (\gitBranch)\\
 \tableofcontents*
 
 % include complete text
-\olimport[content/sets-functions-relations]{sets-functions-relations-complete}
-\olimport[content/propositional-logic]{propositional-logic}
-\olimport[content/first-order-logic]{first-order-logic}
-\olimport[content/model-theory]{model-theory}
-\olimport[content/computability]{computability}
-\olimport[content/turing-machines]{turing-machines}
-\olimport[content/incompleteness]{incompleteness}
-\olimport[content/second-order-logic]{second-order-logic}
+\olimport[content]{content}
 
 \end{document}
 

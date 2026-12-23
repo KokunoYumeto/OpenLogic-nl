@@ -1,0 +1,119 @@
+% Part: applied-modal-logic
+% Chapter: epistemic-logic
+% Section: truth-at-w
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{aml}{el}{trw}
+
+\olsection{Waarheid in een wereld}
+
+Net als bij normale modale logica's bepaalt elk epistemisch model welke
+!!{formula}s in welke werelden van het model als waar gelden. We
+gebruiken dezelfde notatie, ``het model $\mModel{M}$ maakt de
+!!{formula}~$!A$ waar in de wereld~$w$'', voor het grondbegrip van de
+relationele semantiek. De relatie wordt inductief gedefinieerd en is voor
+alle niet-modale operatoren identiek aan het geval van de normale modale
+logica.
+
+\begin{defn}\ollabel{defn:mmodels}
+  \emph{De waarheid van !!a{formula}~$!A$ in~$w$} in een~$\mModel M$, in symbolen
+  $\mSat{M}{!A}[w]$, wordt als volgt inductief gedefinieerd:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\mSat{M}{\lfalse}[w]$ geldt nooit}.}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\mSat{M}{\ltrue}[w]$ geldt altijd}.}{}
+  \item $\mSat{M}{p}[w]$ dan en slechts dan als $w \in V(p)$
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ dan en slechts dan als
+    $\mSat/{M}{!B}[w]$}.}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[w]$ dan en slechts dan als
+    $\mSat{M}{!B}[w]$ en $\mSat{M}{!C}[w]$}.}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[w]$ dan en slechts dan als
+    $\mSat{M}{!B}[w]$ of $\mSat{M}{!C}[w]$} (of beide).}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[w]$ dan en slechts dan als
+    $\mSat/{M}{!B}[w]$ of $\mSat{M}{!C}[w]$}.}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[w]$ dan en slechts dan als
+    ofwel zowel $\mSat{M}{!B}[w]$ als $\mSat{M}{!C}[w]$, ofwel
+    noch $\mSat{M}{!B}[w]$ noch $\mSat{M}{!C}[w]$}.}{}
+  \item\ollabel{defn:sub:mmodels-box}
+    \indcase{!A}{\Knows_a !B}{$\mSat{M}{\indfrm}[w]$ dan en slechts dan als
+    $\mSat{M}{!B}[w']$ voor alle $w' \in W$ met $R_a ww'$}
+  \end{enumerate}
+\end{defn}
+
+Hier moeten we echter nadenken over beperkingen op onze
+toegankelijkheidsrelaties. Volgens clausule~\olref{defn:sub:mmodels-box}
+is !!a{formula}~$\Knows_a !B$ immers waar in~$w$ zodra er geen~$w'$ zijn
+met $R_a ww'$. Het is dezelfde clausule als in de normale modale logica:
+als een wereld geen opvolgers heeft, zijn alle $\Box$-formules daar leeg
+waar. Dat lijkt bijzonder tegenintuïtief als $\Knows$ \emph{kennis} moet
+weergeven. We zijn immers geneigd te denken dat er \emph{geen}
+omstandigheden zijn waarin een agent tegelijk $!A$ en $\lnot !A$ zou
+kunnen weten.
+
+Een oplossing is ervoor te zorgen dat de toegankelijkheidsrelatie in de
+epistemische logica altijd \emph{reflexief} is. Dat komt ruwweg overeen
+met het idee dat de werkelijke wereld verenigbaar is met de informatie
+van een agent. Epistemische logica's gebruiken in de praktijk meestal S5,
+maar andere kunnen zwakkere systemen gebruiken, afhankelijk van wat de
+relatie $\Knows_a$ precies moet weergeven.
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={[align=right]right:\mTrue{p}\\ \mFalse{q}}]{$w_1$}; 
+      \node[world] (w2) [label={[align=right]right:\mTrue{p}\\ \mTrue{q}},
+        above right=of w1]{$w_2$}; 
+      \node[world] (w3) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}},
+        below right=of w1] {$w_3$};
+      \draw[<->] (w1) to node {$a$} (w2);
+      \draw[->,loop left] (w1) to node {$a,b$} (w1);
+      \draw[<->] (w1) to [swap] node {$b$} (w3);
+      \draw[->,loop above] (w2) to node {$a,b$} (w2) ;
+      \draw[->,loop below] (w3) to node {$a,b$} (w3) ;
+    \end{tikzpicture}
+  \end{center}
+  \caption{Een eenvoudig epistemisch model.}
+  \ollabel{fig:simple}
+\end{figure}
+
+\begin{prob}
+  Ga na welke van de volgende uitspraken gelden in
+  \olref[aml][el][trw]{fig:simple}:
+  \begin{enumerate}
+    \item $\mSat{M}{\lnot q}[w_1]$;
+    \item $\mSat{M}{\Knows_a \lnot q}[w_1]$;
+    \item $\mSat{M}{\Knows_b \lnot q}[w_1]$;
+    \item $\mSat{M}{\Knows_b q \lor \Knows_b \lnot q}[w_2]$;
+    \item $\mSat{M}{\Knows_a( \Knows_b q \lor \Knows_b \lnot q)}[w_2]$;
+    \item $\mSat{M}{\EKnows_{\{a,b\}} \lnot q}[w_3]$;
+    \end{enumerate}
+\end{prob}
+
+Nu we de basisdefinitie van waarheid in een wereld hebben gegeven, kunnen
+we de andere semantische begrippen uit de normale modale logica, zoals
+modale geldigheid en semantisch gevolg, eenvoudigweg overnemen, toegepast
+op deze nieuwe interpretatie van de modale operatoren.
+
+We kunnen nu ook waarheidsvoorwaarden geven voor de operator~$\CKnows_G$
+voor gemeenschappelijke kennis. Zoals bekend uit
+\olref[sfr][rel][ops]{sec} is de \emph{transitieve afsluiting}~$R^+$ van
+een relatie~$R$ gedefinieerd als
+\begin{align*}
+  R^+ &= \bigcup_{ n \in \mathbb{N}} R^n, 
+\intertext{waarbij}
+  R^0 & = R \text{ en}\\ 
+  R^{n+1} & = \Setabs{\tuple{x, z}}{\exists y (R^n xy \land Ryz)}.
+\end{align*}
+Voor een groep agenten $G$ definiëren we dan $R_G = ( \bigcup_{b
+\in G} R_b )^+$ als de transitieve afsluiting van de vereniging van de
+toegankelijkheidsrelaties van alle agenten.
+
+\begin{defn}
+Als $G' \subseteq G$, dan geldt per definitie $\mSat{M}{\CKnows_{G'} !A}[ w]$
+dan en slechts dan als voor elke $w'$ waarvoor $R_{G'} w w'$ geldt dat
+$\mSat{M}{!A}[w']$.
+\end{defn}
+
+\end{document}

@@ -1,0 +1,260 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: admissible-derivable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{pt}{seq}{adm}
+
+\olsection{Toelaatbare en afleidbare regels}
+
+Veel resultaten van de bewijstheorie gaan over de vraag of alles wat met een
+bepaalde regel kan worden bewezen, ook zonder die regel kan worden bewezen,
+of maken gebruik van zulke resultaten. De snede-eliminatiestelling is het
+bekendste voorbeeld. Zij laat zien dat elke sequent die met de regels van een
+sequentensysteem met~\Cut{} kan worden bewezen, ook zonder~\Cut{} kan worden
+bewezen. Omdat zo'n eigenschap zo belangrijk is, heeft zij een naam.
+
+\begin{defn}
+Een regel~$R$ is \emph{toelaatbaar} in een sequentensysteem als elke
+sequent die in dat systeem samen met de regel~$R$ kan worden bewezen, ook
+zonder~$R$ kan worden bewezen.
+\end{defn}
+
+\begin{ex}\ollabel{ex:land-deriv}
+De regel $\LeftR{\land}$ heeft in \Log{G1c} een andere vorm dan in
+\Log{G3c}. In \Log{G1c} zijn er twee versies van de regel, een met het
+linkerconjunct $!A$ van de hoofdformule~$!A \land !B$ in de premisse, en een
+met het rechterconjunct~$!B$:
+\[
+\Axiom$ !A, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_1$}
+\UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\qquad
+\Axiom$!B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_2$}
+\UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+\Log{G3c} heeft daarentegen maar één regel:
+\[
+\Axiom$ !A, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_3$}
+\UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+We kunnen ons nu afvragen: ``Is de regel $\LeftR{\land}_3$ van \Log{G3c}
+toelaatbaar in \Log{G1c}?'' Dat is zo: we kunnen elke afleidingsstap met
+$\LeftR{\land}_3$ rechtstreeks nabootsen met alleen de regels
+van~\Log{G1c}. Naast $\LeftR{\land}_1$ en $\LeftR{\land}_2$ hebben we ook de
+structurele regel~$\LeftR{\Contraction}$ nodig:
+\[
+\Axiom$!A, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_1$}
+\UnaryInf$!A \land !B, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_2$}
+\UnaryInf$!A \land !B, !A \land !B, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\Contraction}}
+\UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+\end{ex}
+
+Dat een regel toelaatbaar is, kan men laten zien door afleidingsstappen met
+die regel na te bootsen met andere regels. Maar dat is niet de enige manier,
+en sommige regels zijn wel toelaatbaar, maar niet zo na te bootsen. Regels
+waarbij dat wel kan, heten \emph{afleidbaar}.
+
+\begin{defn}
+Een regel~$R$,
+\[
+\AxiomC{$S_1$}
+\AxiomC{$\dots$}
+\AxiomC{$S_n$}
+\RightLabel{$R$}
+\TrinaryInfC{$S$}
+\DisplayProof
+\]
+heet \emph{afleidbaar} in een systeem als er een schematisch !!{proof} is
+van de sequent~$S$ met de regels en axioma's van het systeem samen met extra
+beginsequenten van de vorm van~$S_1$, \dots,~$S_n$.
+\end{defn}
+
+Het !!{proof} in \olref{ex:land-deriv} laat zien dat $\LeftR{\land}_3$ een
+afleidbare regel is in~\Log{G1c}, want het is een schematisch !!{proof} van
+de conclusie van $\LeftR{\land}_3$ uit de premissen van $\LeftR{\land}_3$
+als beginsequenten, met alleen regels van \Log{G1c}. (Van de axioma's van
+\Log{G1c} is geen gebruikgemaakt.)
+
+\begin{prop}\ollabel{prop:lor-G3-adm}
+De regels $\LeftR{\land}$ en $\RightR{\lor}$ van~\Log{G3c} zijn afleidbaar
+in~\Log{G1c}.
+\end{prop}
+
+\begin{proof}
+  Het bewijs voor $\LeftR{\land}$ staat in \olref{ex:land-deriv}. Het
+  bewijs voor $\RightR{\lor}$ laten we als oefening.
+\end{proof}
+
+\begin{prob}
+Laat zien dat de regel $\RightR{\lor}$ van \Log{G3c} afleidbaar is
+in~\Log{G1c}.
+\end{prob}
+
+\begin{prob}
+Stel dat $\liff$ een gedefinieerde !!{operator} is: $!A \liff !B$ is een
+afkorting van $(!A \lif !B) \land (!B \lif !A)$. Laat zien dat de regels
+\begin{enumerate}
+\item \Axiom$\Gamma, !A, !B \fCenter \Delta$
+\Axiom$\Gamma \fCenter \Delta, !A, !B$
+\RightLabel{\LeftR{\liff}}
+\BinaryInf$\Gamma \fCenter \Delta, !A \liff !B$
+\DisplayProof
+\item
+\Axiom$!A, \Gamma \fCenter \Delta, !B$
+\Axiom$!B, \Gamma \fCenter \Delta, !A$
+\RightLabel{\RightR{\liff}}
+\BinaryInf$\Gamma \fCenter \Delta, !A \liff !B$
+\DisplayProof
+\end{enumerate}
+afleidbaar zijn in (a)~\Log{G1c} en (b)~\Log{G3c}.
+\end{prob}
+
+
+\begin{ex}\ollabel{ex:weak-adm}
+De regel $\RightR{\Weakening}$ van \Log{G1c},
+\[
+\Axiom$ \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A$
+\DisplayProof
+\]
+is toelaatbaar in~\Log{G3c}. Het idee van het bewijs is eenvoudig: stel dat
+er !!a{proof}~$\pi$ is van de premisse $\Gamma \Sequent \Delta$
+in~\Log{G3c}. Voeg de !!{formula}~$!A$ toe aan het succedent van elke
+sequent in~$\pi$. Axioma's blijven axioma's, en correcte afleidingsstappen
+blijven correct. De eind!!{formula} van het nieuwe !!{proof} is
+$\Gamma \Sequent \Delta, !A$.
+
+De regel $\RightR{\Weakening}$ is echter niet afleidbaar in~\Log{G3c}. Want stel dat dat wel zo
+was, dus dat we !!a{proof} van $\Gamma \Sequent \Delta, !A$
+konden vinden met alleen de axioma's en regels van~\Log{G3c} en eventueel de
+extra beginsequent~$\Gamma \Sequent \Delta$. Als dit !!{proof} zuiver
+schematisch is, zoals vereist is om $\RightR{\Weakening}$ afleidbaar te
+laten zijn, dan zouden we er !!a{proof} van~$\Sequent !A$ van kunnen maken
+door $\Gamma$ en~$\Delta$ weg te laten. De extra
+beginsequenten~$\Gamma \Sequent \Delta$ zouden daardoor overgaan in de lege
+sequent~$\quad \Sequent \quad$. De lege sequent bevat helemaal geen
+!!{formula}s, terwijl alle regels van~\Log{G3c} ten minste één actieve
+!!{formula} in hun premissen vereisen; daarom kan de lege sequent geen
+premisse zijn van een afleidingsstap in dit schematische !!{proof}. Het
+!!{proof} kan dus alleen schematisch zijn als het de extra sequent
+$\Gamma \Sequent \Delta$ in feite niet als beginsequent gebruikt. Met andere
+woorden: het zou een schematische afleiding van $\Gamma \Sequent
+\Delta, !A$ zijn met alleen de axioma's en regels van~\Log{G3c}, en we
+zouden hebben aangetoond dat elke sequent van deze vorm !!a{proof} heeft
+in~\Log{G3c}. Maar dat is onmogelijk, want \Log{G3c} is correct en kan dus
+alleen sequenten bewijzen die waar zijn in elke !!{structure}. Nemen we
+$\Gamma = \Delta = \emptyset$ en $!A \ident \lfalse$, dan zou \Log{G3c}
+bijvoorbeeld de sequent $\quad \Sequent \lfalse$ moeten bewijzen, en dat is
+niet zo.
+\end{ex}
+
+We geven nu een mooi inductief bewijs van het resultaat dat verzwakking een
+toelaatbare regel is in~\Log{G3c}. Er geldt zelfs een iets sterker
+resultaat, zoals het intuïtieve argument laat zien: door $!A$ toe te voegen
+aan de rechterkant van elke sequent van~$\pi$ veranderen we de structuur van
+het !!{proof} niet, en we maken in het bijzonder de hoogte niet groter.
+Omdat dit van belang is, verdient het een eigen definitie.
+
+\begin{defn}
+Een regel~$R$,
+\[
+\AxiomC{$S_1$}
+\AxiomC{$\dots$}
+\AxiomC{$S_n$}
+\RightLabel{$R$}
+\TrinaryInfC{$S$}
+\DisplayProof
+\]
+is \emph{!!{height}{}behoudend toelaatbaar} (of
+\emph{!!{hp}-toelaatbaar}) in een systeem als geldt: zodra
+$\Proves[h_i] S_i$ voor $i = 1$, \dots,~$n$, dan $\Proves_m S$ met
+$m = \max(h_1, \dots, h_n)$.
+\end{defn}
+
+Merk op dat het voor hoogtebehoudende toelaatbaarheid van een regel volstaat
+dat er, wanneer de premissen~$S_i$ !!{proof}s~$\pi_i$ hebben met
+!!{height}~$h_i = \pheight{\pi_i}$, !!a{proof}~$\pi$ van de conclusie is
+waarvan de !!{height}~$\pheight{\pi}$ niet groter is dan het maximum
+van de~$h_i$. In het bijzonder volstaat bij maar één premisse~$S_1$ dat
+$\pheight{\pi} \le \pheight{\pi_1}$. In het geval van $\RightR{\Weakening}$
+en $\LeftR{\Weakening}$ geldt zelfs $\pheight{\pi} = \pheight{\pi_1}$, maar
+dat is niet nodig.
+
+\begin{prop}\ollabel{prop:weak-G3c-adm}
+De regels $\RightR{\Weakening}$ en $\LeftR{\Weakening}$ van \Log{G1c} zijn
+!!{height}{}behoudend toelaatbaar in~\Log{G3c}.
+\end{prop}
+
+\begin{proof}
+  We moeten laten zien dat als $\Log{G3c} \Proves \Gamma \Sequent \Delta$
+  met !!a{proof}~$\pi$ van !!{height}~$\pheight{\pi} = n$, er een
+  \Log{G3c}-!!{proof} $\pi'$ van $\Gamma \Sequent \Delta, !A$ is met
+  $\pheight{\pi'} = n$. We bewijzen dit met inductie naar~$n$. Als $n=0$,
+  dan is $\pi$ alleen het axioma $\Gamma \Sequent \Delta$ (een zekere
+  atomaire $!C$ komt dus zowel in $\Gamma$ als in~$\Delta$ voor), en dan is
+  $\Gamma \Sequent \Delta, !A$ dat ook. Als $n = \pheight{\pi} >0$, dan
+  heeft het !!{proof}~$\pi$ een laatste afleidingsstap. We onderscheiden
+  gevallen naar de regel die daarin is gebruikt. We geven maar één
+  voorbeeld: stel dat de laatste afleidingsstap $\RightR{\land}$ was. Dan
+  $\Delta = \Delta', !B \land !C$, en de directe deel!!{proof}s $\pi_1$
+  en~$\pi_2$ van de laatste afleidingsstap hebben respectievelijk de
+  eindsequenten $\Gamma \Sequent \Delta', !B$ en $\Gamma \Sequent
+  \Delta', !C$. Met andere woorden: $\pi$ ziet er zo uit:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma \fCenter \Delta', !B$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$\Gamma \fCenter \Delta', !C$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$\Gamma \fCenter \Delta', !B \land !C$
+  \DisplayProof
+  \]
+  Bovendien geldt $n =
+  \max(\pheight{\pi_1}, \pheight{\pi_2}) + 1$. Dus $\pheight{\pi_1} <
+  n$ en $\pheight{\pi_2} < n$, en de inductiehypothese is van toepassing:
+  er zijn !!{proof}s $\pi_1'$ en~$\pi_2'$ van $\Gamma \Sequent
+  \Delta', !B, !A$ en $\Gamma \Sequent \Delta', !C, !A$. Met de regel
+  $\RightR{\land}$ verkrijgen we !!a{proof}~$\pi'$ van $\Gamma
+  \Sequent \Delta', !B \land !C, !A$:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$\Gamma \fCenter \Delta', !B, !A$
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$\Gamma \fCenter \Delta', !C, !A$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !A$
+  \DisplayProof
+  \]
+  Er geldt $\pheight{\pi'} =
+  \max(\pheight{\pi_1'}, \pheight{\pi_2'}) + 1 = \max(\pheight{\pi_1},
+  \pheight{\pi_2}) + 1 = \pheight{\pi}$.
+\end{proof}
+
+\olref{prop:weak-G3c-adm} is buitengewoon nuttig. Voor herhaalde toepassing
+ervan voeren we een notatie in: als $\pi$ !!a{proof} is van~$\Gamma \Sequent
+\Delta$, dan is $\pi[\Pi \Sequent \Lambda]$ het resultaat van het toepassen
+van de toelaatbaarheid van verzwakking links met alle !!{formula}s in~$\Pi$
+en van de toelaatbaarheid van verzwakking rechts met alle !!{formula}s
+in~$\Lambda$. Het is !!a{proof} van $\Gamma, \Pi
+\Sequent \Delta, \Lambda$.
+
+\end{document}

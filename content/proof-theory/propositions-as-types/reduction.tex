@@ -1,0 +1,198 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{int}{pty}{red}
+
+\olsection{Reductie}
+
+In !!{derivation}s in natuurlijke deductie is een !!{introduction}{}regel
+gevolgd door een !!{elimination}{}regel een omweg die kan worden
+``gereduceerd''. Zo vallen $\Intro{\land}$ en een daaropvolgende
+$\Elim{\land}$ tegen elkaar weg: de conclusie van $\Elim{\land}$ is altijd een
+van de conjuncten van de conjunctie die \Intro{\land} oplevert, en de premissen
+van $\Intro{\land}$ zijn beide conjuncten. Als we !!a{derivation} van een van
+beide conjuncten nodig hebben, kunnen we dus gewoon die !!{derivation}
+gebruiken, zonder de conjunctie eerst te introduceren en daarna weer te
+elimineren. Er geldt
+\begin{gather*}
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A_2$}
+  \RightLabel{$\Intro{\land}$}
+  \BinaryInfC{$!A_1 \land !A_2$}
+  \RightLabel{$\Elim{\land}_i$}
+  \UnaryInfC{$!A_i$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \quad
+  \AxiomC{}
+  \RightLabel{$\delta_i$}
+  \DeduceC{$!A_i$}
+  \DisplayProof
+\end{gather*}
+
+Deze vereenvoudiging suggereert een vergelijkbare reductierelatie op de bijbehorende
+bewijstermen. Als $N_1$ de
+bewijsterm voor~$\delta_1$ is en $N_2$ die voor~$\delta_2$, dan kunnen we
+zeggen dat de bewijsterm voor het linkerbewijs (in één stap) reduceert tot de
+bewijsterm voor het rechterbewijs:
+\[
+  \proj{i}{\pair{N_1}{N_2}} \redone[\beta] N_i
+\]
+In de getypeerde lambda-calculus is dit de regel voor \emph{bètareductie} voor
+het producttype.
+
+In natuurlijke deductie heet een paar afleidingsstappen zoals een
+\Intro{\land} gevolgd door \Elim{\land}, dus een paar dat kan worden
+gereduceerd, een \emph{snede}. In de getypeerde lambda-calculus heet de term
+links van $\redone$ een \emph{redex} en de term rechts het
+\emph{reductum}. Anders dan in de ongetypeerde lambda-calculus, waar alleen
+$(\lambd[x][N])Q$ als redex geldt, is de syntaxis in de getypeerde
+lambda-calculus uitgebreid met termen met $\pair{N}{M}$,
+$\proj{i}{N}$, $\inj{i}{!A}{N}$, $\dcase{N}{x_1}{M_1}{x_2}{M_2}$ en
+$\abort{!A}{N}$, met de overeenkomstige redexen.
+
+Op dezelfde wijze is er een reductie voor de disjunctie:
+\begin{gather*}
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\Intro{\lor}$}
+  \UnaryInfC{$!A_1 \lor !A_2$}
+  \AxiomC{$\Discharge{!A_1}{x_1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \AxiomC{$\Discharge{!A_2}{x_2}$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!C$}
+  \DischargeRule{$\Elim{\lor}$}{x_1,x_2}
+  \TrinaryInfC{$!C$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \quad
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\delta_i$}
+  \DeduceC{$!C$}
+  \DisplayProof
+\end{gather*}
+Die komt overeen met een reductie op bewijstermen:
+\begin{gather*}
+  \dcase{\inj[!A_i]{i}{M}}{x_1}{N_1}{x_2}{N_2} \redone \Subst{N_i}{M}{x_i}
+\end{gather*}
+waarbij $M$ de bewijsterm van~$\delta$ is en $N_i$ de bewijsterm
+van~$\delta_i$. Dit is de regel voor bètareductie voor somtypen. Hier betekent
+$\Subst{M}{N_i}{x}$ dat alle vrije voorkomens van de variabele~$x$ in $M$
+worden vervangen door~$N_i$.
+
+De reductie voor het functietype komt overeen met het verwijderen van een omweg
+die bestaat uit $\Intro\lif$ gevolgd door $\Elim\lif$.
+\begin{gather*}
+  \bottomAlignProof
+  \AxiomC{$\Discharge{!A}{x}$}
+  \RightLabel{$\delta$}
+  \DeduceC{$!B$}
+  \DischargeRule{$\Intro{\lif}$}{x}
+  \UnaryInfC{$!A \lif !B$}
+  \AxiomC{}
+  \RightLabel{$\delta'$}
+  \DeduceC{$!A$}
+  \RightLabel{$\Elim{\lif}$}
+  \BinaryInfC{$!B$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \quad
+  \AxiomC{}
+  \RightLabel{$\delta'$}
+  \DeduceC{$!A$}
+  \RightLabel{$\delta$}
+  \DeduceC{$!B$}
+  \DisplayProof
+\end{gather*}
+Voor bewijstermen komt dit neer op gewone bètareductie:
+\begin{gather*}
+  (\lambd[\typeof{x}{!A}][N]M)
+  \redone \Subst{N}{M}{x}
+\end{gather*}
+
+Naast reductieconversies op !!{proof}s kunnen we permutatieconversies bekijken.
+Die zijn van toepassing op (deel)!!{proof}s die eindigen met een
+\Elim{\lor} gevolgd door een andere !!{elimination}{}regel, bijvoorbeeld:
+\begin{multline*}
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\Intro{\lor}$}
+  \UnaryInfC{$!A_1 \lor !A_2$}
+  \AxiomC{$\Discharge{!A_1}{x_1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \AxiomC{$\Discharge{!A_2}{x_2}$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \DischargeRule{$\Elim{\lor}$}{x_1,x_2}
+  \TrinaryInfC{$!C_1 \land !C_2$}
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInfC{$!C_i$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \\
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\Intro{\lor}$}
+  \UnaryInfC{$!A_1 \lor !A_2$}
+  \AxiomC{$\Discharge{!A_1}{x_1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInfC{$!C_i$}
+  \AxiomC{$\Discharge{!A_2}{x_2}$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInfC{$!C_i$}
+  \DischargeRule{$\Elim{\lor}$}{x_1,x_2}
+  \TrinaryInfC{$!C_i$}
+  \DisplayProof
+\end{multline*}
+Als de bewijstermen van $\delta$, $\delta_1$ en $\delta_2$ respectievelijk
+$M$, $N_1$ en $N_2$ zijn, dan is de overeenkomstige reductieregel voor
+bewijstermen, dus voor $\lambd$-termen:
+\[
+  \proj{i}{\dcase{M}{x_1}{N_1}{x_2}{N_2}} \redone 
+\dcase{M}{x_1}{\proj{i}{N_1}}{x_2}{\proj{i}{N_2}}
+\]
+
+Natuurlijk kunnen we omwegen niet alleen aan het eind van !!{proof}s
+elimineren, maar ook binnen !!{proof}s, door de reductieconversie toe te passen
+op een deel!!{proof} dat eindigt met een omweg. Op dezelfde wijze is
+$\beta$-reductie van toepassing op deeltermen van $\lambd$-termen. Als $N$ een
+deelterm van $M$ is en $N \redone
+N'$, dan kunnen we de deelterm $N$ in~$M$ vervangen door $N'$, en zo $M'$
+verkrijgen. Ook dan schrijven we $M \redone M'$. Als er een rij $M = M_1
+\redone M_2 \redone M_2 \redone \dots \redone M_k = M'$ is (met inbegrip van
+het geval $k=1$, dus $M = M'$), schrijven we $M \red M'$.
+
+!!^a{proof} waarin op geen enkel deel!!{proof} een conversie kan worden
+toegepast, heet \emph{normaal}. Op dezelfde wijze heet een $\lambd$-term
+waarin op geen enkele deelterm een conversie kan worden toegepast,
+\emph{normaal}. Een normale $\lambd$-term heet ook een \emph{normaalvorm}.
+
+\end{document}

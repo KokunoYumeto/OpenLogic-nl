@@ -1,0 +1,127 @@
+% Part: applied-modal-logic
+% Chapter: epistemic-logic
+% Section: public-announcement-logic-semantics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{aml}{el}{psm}
+
+\olsection{Semantiek van de logica van openbare aankondigingen}
+
+Relationele modellen voor logica's van openbare aankondigingen zijn
+dezelfde als in de epistemische logica. De semantiek van de operator voor
+openbare aankondiging is echter nieuw.
+
+\begin{defn}\ollabel{defn:mmodels} \emph{De waarheid van !!a{formula}~$!A$
+  in~$w$} in een~$\mModel M = \tuple{W, R, V}$, in symbolen
+  $\mSat{M}{!A}[w]$, wordt als volgt inductief gedefinieerd:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\mSat{M}{\lfalse}[w]$ geldt nooit}.}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\mSat{M}{\ltrue}[w]$ geldt altijd}.}{}
+  \item $\mSat{M}{p}[w]$ dan en slechts dan als $w \in V(p)$
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ dan en slechts dan als
+    $\mSat/{M}{!B}[w]$}.}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[w]$ dan en slechts dan als
+    $\mSat{M}{!B}[w]$ en $\mSat{M}{!C}[w]$}.}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[w]$ dan en slechts dan als
+    $\mSat{M}{!B}[w]$ of $\mSat{M}{!C}[w]$} (of beide).}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[w]$ dan en slechts dan als
+    $\mSat/{M}{!B}[w]$ of $\mSat{M}{!C}[w]$}.}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[w]$ dan en slechts dan als
+    ofwel zowel $\mSat{M}{!B}[w]$ als $\mSat{M}{!C}[w]$, ofwel
+    noch $\mSat{M}{!B}[w]$ noch $\mSat{M}{!C}[w]$}.}{}
+  \item\ollabel{defn:sub:mmodels-box}
+    \indcase{!A}{\Knows_a !B}{$\mSat{M}{\indfrm}[w]$ dan en slechts dan als
+    $\mSat{M}{!B}[w']$ voor alle $w' \in W$ met $R_a ww'$}
+  \item\ollabel{defn:sub:mmodels-pal}
+    \indcase{!A}{[!B] !C}{$\mSat{M}{\indfrm}[w]$ dan en slechts dan als
+    uit $\mSat{M}{!B}[w]$ volgt dat $\mSat{M \mid !B}{!C}[w]$}
+
+
+  Hierbij is $\mModel M \mid !B = \tuple{W', R', V'}$ als volgt
+  gedefinieerd:
+  \begin{enumerate}
+    \item $W' = \Setabs{ u \in W}{\mSat{M}{!B}[u]}$. De werelden van
+      $\mModel M \mid !B$ zijn dus de werelden in~$\mModel M$ waarin $!B$
+      geldt.
+    \item $R'_a = R_a \cap (W' \times W')$. De toegankelijkheidsrelatie
+      van elke agent wordt eenvoudigweg beperkt tot de werelden die
+      in~$W'$ overblijven.
+    \item $V'(p) = \Setabs{ u \in W'}{u \in V(p) }$. Evenzo blijven de
+      propositionele valuaties in de werelden dezelfde. Dat geeft het
+      idee weer dat informatiegebeurtenissen de waarheidswaarde van
+      propositievariabelen niet veranderen.
+  \end{enumerate}
+
+  \end{enumerate}
+\end{defn}
+
+Kenmerkend voor logica's van openbare aankondigingen is dus dat de
+waarheid van !!a{formula} in~$\mModel M$ soms alleen kan worden bepaald
+door naar een ander model dan~$\mModel M$ zelf te verwijzen.
+
+Merk ook op dat onze semantiek de aankondigingsoperator behandelt als een
+$\Box$-operator. Als !!a{formula}~$!A$ in een wereld niet naar waarheid
+kan worden aangekondigd, geldt $[!A]!B$ daar dus triviaal, net zoals alle
+$\Box$-!!{formula}s in eindpunten gelden.
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={below left:$p, \lnot q$}]{$w_1$}; 
+      \node[world] (w2) [left=of w1, label={left:$\lnot p, \lnot q$}]{$w_2$}; 
+      \node[world] (w3) [above=of w1, label={right:$p, q$}] {$w_3$};
+      \draw[<->] (w1) to [swap] node {$b$} (w2);
+      \draw[->,loop below] (w1) to node {$a, b$} (w1);
+      \draw[<->] (w1) to [swap] node {$a$} (w3);
+      \draw[->,loop above] (w2) to node {$a, b$} (w2) ;
+      \draw[->,loop above] (w3) to node {$a, b$} (w3) ;
+      
+      \node[world](v1)[right of=w1, xshift=1.25in, label={right:$p, \lnot q$}]{$w'_1$};
+      \node[world](v3)[above of=v1,label={right:$p,q$}]{$w'_3$};
+      \draw[<->] (v1) to node {$a$} (v3);
+      \draw[->,loop below] (v1) to node {$a,b$} (v1);
+      \draw[->,loop above] (v3) to node {$a,b$} (v3) ;
+      
+      \node(m)[below=of w1]{$\mModel M$};
+      \node(m')[below=of v1]{$\mModel M \mid p$}; 
+
+      \draw[-,dotted] (w1) to node {\footnotesize aankondiging van $p$}(v1) ;
+     
+    \end{tikzpicture}
+  \end{center}
+  \caption{Voor en na de openbare aankondiging van $p$.}
+  \ollabel{fig:announcement-example}
+\end{figure}
+
+We kunnen de openbare aankondiging van !!a{formula} zien als het
+verkleinen van een model: het model wordt beperkt tot de werelden waarin
+de !!{formula} waar was. \olref{fig:announcement-example} geeft een
+voorbeeld van de gevolgen van de openbare aankondiging van~$p$.
+Opmerkelijk aan dat model is dat agent~$b$ door de aankondiging te weten
+komt dat~$p$, terwijl dat voor agent~$a$ niet geldt (omdat $a$ al wist
+dat~$p$ waar was).
+
+Formeler gezegd geldt $\mSat{M}{\lnot \Knows_b p}[w_1]$, maar $\mSat{M
+\mid p}{\Knows_b p}[w'_1]$. Daaruit volgt dat $\mSat{M}{[p] \Knows_b
+p}[w_1]$. Maar over het resultaat van de aankondiging kunnen we nog
+sterkere beweringen doen. Er geldt zelfs
+$\mSat{M}{[p]\CKnows_{\{a,b\}} p}[w_1]$. Met andere woorden, nadat $p$ is
+aangekondigd, is het \emph{gemeenschappelijke kennis}.
+
+We kunnen ons echter afvragen of dit in het algemeen geldt, dus of het naar
+waarheid aankondigen van~$!A$ er \emph{altijd} toe leidt dat $!A$
+gemeenschappelijke kennis wordt. Misschien is het verrassend dat het
+antwoord nee is. Het is zelfs mogelijk !!{formula}s naar waarheid aan te
+kondigen die niet langer waar zijn zodra ze zijn aangekondigd. Beschouw
+bijvoorbeeld wat er gebeurt als $p \land \lnot \Knows_b p$ in~$w_1$ in
+\olref{fig:announcement-example} wordt aangekondigd. In feite zijn
+$\mModel M \mid p$ en $\mModel M \mid (p \land \lnot \Knows_b p)$
+hetzelfde model. Maar zoals we al hebben opgemerkt, geldt $\mSat{M \mid
+p}{\Knows_b p}[w'_1]$. Dus $\mSat{M \mid (p \land \lnot \Knows_b
+p)}{\lnot (p \land \lnot \Knows_b p)}[w'_1]$, en dit is dus !!a{formula}
+die onwaar wordt zodra zij is aangekondigd. 
+
+\end{document}

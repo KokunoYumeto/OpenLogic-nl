@@ -1,0 +1,96 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: terms-to-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{int}{pty}{tp}
+
+\olsection{\usetoken{P}{derivation} terugvinden uit bewijstermen}
+
+Nu bekijken we de andere richting: een bewijsterm~$N$ terugvertalen naar
+!!a{proof} in \Log{N2i}. In het algemeen kan dat alleen ten opzichte van een
+context die een paar $x : !A$ bevat voor elke variabele~$x$ die vrij voorkomt
+in de gegeven bewijsterm. Maar laten we beginnen met een voorbeeld zonder
+vrije variabelen, namelijk de term
+\[
+\lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}]
+\]
+Deze is van de vorm $\lambd[\typeof{x}{!A \land !B}][N_1]$. Omdat~\Intro{\lif}
+de enige regel van \Log{tN2i} is die een term van deze vorm oplevert, weten we
+dat het !!{proof} dat door~$N$ wordt gecodeerd, moet eindigen
+met~\Intro{\lif}, dus in
+  \[
+  \Axiom$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !C$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif !C$
+  \DisplayProof
+  \]
+We weten nog niet wat $!C$ is, maar wel dat het antecedent
+$!A \land !B$ is, en dat de context van de premisse $x:!A \land !B$ moet
+bevatten.
+
+Nu ligt de bewijsterm die bij de premisse hoort al vast:
+$\pair{\proj{2}{x}}{\proj{1}{x}}$. Het !!{proof} dat \emph{die} codeert, moet
+eindigen met \Intro{\land}. We weten nog steeds niet wat $!C$ is, maar omdat
+het de conclusie van~\Intro{\land} is, weten we dat het een conjunctie moet
+zijn, dus $!C \ident (!C_1 \land !C_2)$. We zetten de reconstructie voort:
+  \[
+  \Axiom$x : !A\land !B \fCenter \proj{2}{x} : !C_1$
+  \Axiom$x : !A\land !B \fCenter \proj{1}{x} : !C_2$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !C_1 \land !C_2$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!C_1 \land !C_2)$
+  \DisplayProof
+  \]
+De bewijsterm $\pi_2(x)$ betekent dat de bovenste sequent links is verkregen
+met \Elim{\land}[2], dus dat de premisse van de vorm $!D
+\land !C_1$ is. Voor de rechterkant kunnen we vaststellen dat de
+afleidingsstap die tot $!C_2$ leidt, \Elim{\land}[1] moet zijn, en dat de
+premisse van de vorm $!C_2 \land !E$ is.
+  \[
+  \Axiom$x : !A\land !B \fCenter x: !D\land !C_1$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{2}{x} : !C_1$
+  \Axiom$x : !A\land !B \fCenter x: !C_2\land !E$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{1}{x} : !C_2$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !C_1 \land !C_2$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!C_1 \land !C_2)$
+  \DisplayProof
+  \]
+Omdat de bewijstermen van de bovenste sequenten nu variabelen zijn, weten we
+dat het axioma's moeten zijn. Dat bepaalt $!C_1$, $!C_2$, $!D$ en
+$!E$: $!D \ident !A$ en $!C_1 \ident !B$, want anders is de linkersequent geen
+axioma, en $!C_2 \ident !A$ en $!E \ident !B$, want anders is de rechtersequent
+dat niet. We hebben het bewijs volledig teruggevonden:
+  \[
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{2}{x} : !B$
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{1}{x} : !A$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !B \land !A$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!B \land !A)$
+  \DisplayProof
+  \]
+
+
+\end{document}

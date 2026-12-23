@@ -1,0 +1,102 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: proofs-about-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sfr}{set}{prf}
+\olsection{Bewijzen over verzamelingen}
+
+\begin{editorial}
+Deze paragraaf is vervangen door \verb|content/methods/proofs| en is
+standaard uit dit hoofdstuk verwijderd.
+\end{editorial}
+
+\begin{explain}
+Verzamelingen en de notaties die we tot nu toe hebben ingevoerd, geven ons
+handige afkortingen om verzamelingen te specificeren en relaties ertussen
+uit te drukken. Vaak zal het ook nodig zijn beweringen over zulke relaties te
+bewijzen. Als u niet vertrouwd bent met wiskundige bewijzen, is dit misschien
+nieuw voor u. Daarom lopen we een eenvoudig voorbeeld door. We
+bewijzen dat voor alle verzamelingen $X$ en $Y$ geldt dat $X \cap
+(X \cup Y) = X$. Hoe bewijst men zo'n identiteit tussen verzamelingen?
+Bedenk dat verzamelingen uitsluitend door hun !!{element}s worden bepaald, dat wil
+zeggen dat verzamelingen identiek zijn dan en slechts dan als zij dezelfde !!{element}s hebben. In dit
+geval moeten we dus bewijzen dat (a) elk !!{element} van $X \cap (X \cup
+Y)$ ook een !!{element} van $X$ is, en omgekeerd dat (b) elk
+!!{element} van $X$ ook een !!{element} van $X \cap (X \cup Y)$ is. Met
+andere woorden: we laten zien dat zowel (a) $X \cap (X \cup Y) \subseteq X$ als
+(b) $X \subseteq X \cap (X \cup Y)$.
+
+Een algemene bewering als ``elk !!{element}~$z$ van $X \cap (X
+\cup Y)$ is ook een !!{element} van $X$'' bewijst men door eerst aan te
+nemen dat een willekeurige $z \in X \cap (X \cup Y)$ gegeven is, en op grond van
+deze aanname te bewijzen dat $z \in X$. Misschien kent u dit patroon als het
+``algemene conditionele bewijs''. In dit bewijs moeten we ook gebruikmaken van de
+definities die in de aanname en de conclusie een rol spelen, in dit
+geval die van ``$\cap$'' en ``$\cup$''. Geval (a) kunnen we dus als volgt
+beargumenteren:
+
+\begin{quote}
+(a) We willen eerst laten zien dat $X \cap (X \cup Y) \subseteq X$, dat wil
+zeggen, volgens de definitie van $\subseteq$, dat voor elke~$z$ geldt: als $z \in X \cap (X \cup Y)$, dan
+$z \in X$. Neem dus aan dat $z \in X \cap (X \cup
+Y)$. Omdat $z$ een !!{element} van de doorsnede van twee verzamelingen is dan en slechts dan als
+het een !!{element} van beide verzamelingen is, kunnen we concluderen dat $z \in X$ en
+ook $z \in X \cup Y$. In het bijzonder geldt $z \in X$, en dat wilden
+we laten zien.
+\end{quote}
+
+Hiermee is de eerste helft van het bewijs voltooid. Merk op dat we in de laatste
+stap hebben gebruikt dat, als een conjunctie ($z \in X$ en $z \in X
+\cup Y$) uit een aanname volgt, elk van de conjuncten uit diezelfde
+aanname volgt. Misschien kent u deze regel als
+``conjunctie-eliminatie'', of $\land$Elim. Laten we nu (b) bewijzen:
+
+\begin{quote}
+(b) We bewijzen nu dat $X \subseteq X \cap (X \cup Y)$, dat wil zeggen, volgens de
+definitie van $\subseteq$, dat voor elke~$z$ geldt: als $z \in X$, dan ook $z \in X \cap
+(X \cup Y)$. Neem aan dat $z \in X$. Om te laten zien dat $z \in X
+\cap (X \cup Y)$, moeten we (volgens de definitie van ``$\cap$'') laten zien dat
+(i) $z \in X$ en ook dat (ii) $z \in X \cup Y$. Hier is (i) gewoon onze
+aanname, dus daar valt verder niets te bewijzen. Voor (ii) brengen we in herinnering dat $z$
+een !!{element} van een vereniging van verzamelingen is dan en slechts dan als het een !!{element} van ten
+minste een van die verzamelingen is. Omdat $z \in X$, en $X \cup Y$ de vereniging van
+$X$ en $Y$ is, is dat hier het geval. Dus $z \in X \cup Y$. We hebben
+zowel (i) $z \in X$ als (ii) $z \in X \cup Y$ laten zien, en dus geldt volgens de definitie van
+``$\cap$'' dat $z \in X \cap (X \cup Y)$.
+\end{quote}
+
+Dit was enigszins langdradig, maar het illustreert hoe we over
+verzamelingen en hun relaties redeneren. Gewoonlijk zijn we niet zo expliciet; in
+het bijzonder herhalen we vaak niet alle definities. In een tekst voor gevorderden
+zou een bewijs van ons resultaat veel beknopter zijn. Het zou
+er ongeveer zo kunnen uitzien.
+\end{explain}
+
+
+\begin{prop}[Absorptie]
+Voor alle verzamelingen $X$, $Y$ geldt
+\[
+X \cap (X \cup Y) = X
+\]
+\end{prop}
+
+\begin{proof}
+(a) Stel dat $z \in X \cap (X \cup Y)$. Dan $z \in X$, dus $X \cap (X
+  \cup Y) \subseteq X$.
+
+(b) Stel nu dat $z \in X$. Dan ook $z \in X \cup Y$, en daarom
+  ook $z \in X \cap (X \cup Y)$. Dus $X \subseteq X \cap (X \cup
+  Y)$.
+\end{proof}
+
+\begin{prob}
+Bewijs in detail dat $X \cup (X \cap Y) = X$. Geef daarna een verkort,
+beknopt bewijs. (Aanwijzing: voor de richting $X \cup (X \cap Y) \subseteq X$
+hebt u een bewijs met gevalsonderscheid nodig, ook wel $\lor$Elim genoemd.)
+\end{prob}
+
+\end{document}

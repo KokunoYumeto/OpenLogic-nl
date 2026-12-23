@@ -1,0 +1,63 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+	
+	
+\olfileid[nl]{sth}{replacement}{finiteaxiomatizability}
+\olsection{Bijlage: eindige axiomatiseerbaarheid}
+We sluiten dit hoofdstuk af met enkele resultaten die we uit Vervanging halen. Het eerste resultaat is van \citet{Montague1961}; merk op dat het geen bewijs \emph{binnen} $\ZF$ is, maar een bewijs \emph{over} $\ZF$:
+\begin{thm}\ollabel{zfnotfinitely}
+	$\ZF$ is niet eindig axiomatiseerbaar. Algemener: als $\Th{T}$ eindig is en $\Th{T} \Proves \ZF$, dan is $\Th{T}$ inconsistent.
+	
+	(Hier beperken we ons stilzwijgend tot eerste-ordezinnen waarvan $\in$ het enige primitieve niet-logische teken is, en schrijven we $\Th{T} \Proves \ZF$ om aan te geven dat $\Th{T} \Proves \phi$ voor alle $\phi \in \ZF$.)
+\end{thm}
+\begin{proof}
+	Neem een vaste eindige $\Th{T}$ waarvoor $\Th{T} \Proves \ZF$. Dan bewijst $\Th{T}$ Reflectie, dat wil zeggen \olref[sth][replacement][ref]{reflectionschema}. Omdat $\Th{T}$ eindig is, kunnen we haar herschrijven als één conjunctie, $\theta$. Als we met deze formule reflecteren, krijgen we $\Th{T} \Proves \exists \beta(\theta \liff \theta^{V_\beta})$. Omdat vanzelfsprekend $\Th{T} \Proves \theta$, volgt dat $\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$.
+	
+	Laat $\psi(X)$ nu een afkorting zijn van:
+\[
+		\theta^X \land X\text{ is transitief} \land (\forall Y \in X)(Y\text{ is transitief}\lif \lnot \theta^{Y})
+	\]
+	Ruwweg zegt dit: $X$ is een transitief model van $\theta$, en is in dat opzicht $\in$-minimaal. We weten dat $\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$. Uit basisfeiten over rangen binnen $\ZF$, en dus binnen $\Th{T}$, volgt nu:
+\begin{equation}
+		\Th{T} \Proves \exists M \psi(M). \tag{*}\label{Mpsi}
+	\end{equation}
+	Volgens het eerste conjunct van $\psi(X)$ geldt: telkens wanneer $\Th{T} \Proves \sigma$, dan $\Th{T} \Proves \forall X(\psi(X) \lif \sigma^X)$. Dus volgens \eqref{Mpsi}:
+\begin{align*}
+		\Th{T} &\Proves \forall X(\psi(X) \lif (\exists N \psi(N))^X)\\
+	\intertext{Hieruit, en opnieuw uit \eqref{Mpsi}, volgt:}
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \psi(N))^M)
+	\intertext{Dus in het bijzonder:}
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)((N\text{ is transitief})^N \land (\theta^N)^M))
+	\intertext{Met een elementaire redenering over transitiviteit volgt dus:}
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)(N\text{ is transitief} \land \theta^N))
+	\end{align*}
+	Dus $\Th{T}$ is inconsistent.\footnote{Voor deze ``elementaire redenering'' moeten bepaalde ``absoluutheidsfeiten'' voor transitieve verzamelingen worden bewezen.}
+\end{proof}
+
+Hier volgt een soortgelijk resultaat, opgemerkt door \citet[223]{Potter2004}:
+
+\begin{prop}\ollabel{finiteextensionofZ}
+	Laat $\Th{T}$ een uitbreiding van $\Z$ met eindig veel nieuwe axioma's zijn. Als $\Th{T} \Proves \ZF$, dan is $\Th{T}$ inconsistent. (Hier gelden dezelfde stilzwijgende beperkingen als bij \olref{zfnotfinitely}.)
+\end{prop}
+\begin{proof}
+	Schrijf $\theta$ voor de conjunctie van alle axioma's van $\Th{T}$, \emph{behalve} de (oneindig vele) instanties van Separatie. Als we $\psi$ uit $\theta$ definiëren zoals in \olref{zfnotfinitely}, kunnen we laten zien dat $\Th{T} \Proves \exists M \psi(M)$.
+	
+	Net als in \olref{zfnotfinitely} kunnen we het schema aantonen dat, telkens wanneer $\Th{T} \Proves \sigma$, ook $\Th{T} \Proves \forall X(\psi(X) \lif \sigma^X)$. Daarna maken we ons bewijs af, precies zoals in \olref{zfnotfinitely}.
+	
+	Het schema aantonen kost echter iets meer werk dan in \olref{zfnotfinitely}. De instanties van Separatie zitten immers in $\Th{T}$, maar zijn geen conjuncten van $\theta$. Die hindernis kunnen we nemen door te bewijzen dat $\Th{T} \Proves \forall X(X\text{ is transitief} \lif \sigma^X)$ voor elke instantie $\sigma$ van Separatie. Dit laten we aan de lezer over.
+\end{proof}
+\begin{prob}
+	Toon aan dat voor elke instantie $\sigma$ van Separatie geldt: $\Z \Proves \forall X(X\text{ is transitief} \lif \sigma^X)$. (Dit schema hebben we gebruikt in \olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ}.)
+\end{prob}
+\begin{prob}
+	Toon aan dat voor elke $\phi \in \Z$ geldt dat $\ZF \Proves \phi^{V_{\omega+\omega}}$.
+\end{prob}
+\begin{prob}
+	Ga de overige schematische resultaten na die worden gebruikt in de bewijzen van \olref[sth][replacement][finiteaxiomatizability]{zfnotfinitely} en \olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ}.
+\end{prob}
+
+Zoals opgemerkt in \olref[sth][replacement][absinf]{sec} laat dit zien dat Vervanging strikt sterker is dan
+\olref[ordinals][ordtype]{thmOrdinalRepresentation}. Of, iets strikter gezegd: als $\Z$ + ``elke welordening is isomorf met precies één ordinaalgetal'' consistent is, dan is er een instantie van Vervanging die deze theorie niet bewijst.
+
+\end{document}

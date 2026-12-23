@@ -1,0 +1,122 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: primitive-recursive-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{lam}{ldf}{prf}
+\olsection{Primitief recursieve functies zijn \usetoken{s}{lambda definable}}
+
+We herinneren eraan dat de primitief recursieve functies de functies zijn die uit de basisfuncties $\Zero$, $\Succ$ en $\Proj{n}{i}$ kunnen worden gedefinieerd met samenstelling en primitieve recursie.
+
+\begin{lem}
+  \ollabel{lem:basic}
+  De primitief recursieve basisfuncties $\Zero$, $\Succ$ en de projecties~$\Proj{n}{i}$ zijn !!{lambda definable}.
+\end{lem}
+
+\begin{proof}
+Ze zijn !!{lambda defined} door de volgende termen:
+\begin{align*}
+  \fn{Zero} & \ident \lambd[a][\lambd[fx][x]]\\
+  \fn{Succ} & \ident \lambd[a][\lambd[fx][f (a f x)]] \\
+  \fn{Proj}^n_i & \ident \lambd[x_0\dots x_{n-1}][x_i]
+\end{align*}
+\end{proof}
+
+\begin{lem}
+  \ollabel{lem:comp} Stel dat de $k$-plaatsige functie~$f$ en de $n$-plaatsige functies $g_0$, \dots,~$g_{k-1}$ !!{lambda definable} zijn door termen $F$, $G_0$, \dots, $G_{k-1}$, en dat $h$ daaruit door samenstelling is gedefinieerd. Dan
+  is $h$ !!{lambda definable}.
+\end{lem}
+
+\begin{proof}
+  $h$ kan worden !!{lambda defined} door de term
+  \[
+  H \ident \lambd[x_0 \dots x_{n-1}][F\, (G_0 x_0 \dots
+    x_{n-1}) \dots (G_{k-1} x_0 \dots x_{n-1})]
+  \]
+  De verificatie hiervan laten we als oefening.
+\end{proof}
+
+\begin{prob}
+  Maak het bewijs van \olref[lam][ldf][prf]{lem:comp} af door te laten zien dat $H\num{n_0}\dots\num{n_{n-1}} \red \num{h(n_0, \dots, n_{n-1})}$.
+\end{prob}
+
+Merk op dat in \olref{lem:comp} niet wordt vereist dat $f$ en $g_0$, \dots,~$g_{k-1}$ primitief recursief zijn; er wordt alleen vereist dat ze totaal en !!{lambda definable} zijn.
+
+\begin{lem}\ollabel{lem:prim}
+  Stel dat $f$ een $n$-plaatsige functie is en~$g$ een $n+2$-plaatsige functie, dat ze !!{lambda definable} zijn door termen $F$ en~$G$, en dat de functie~$h$ uit $f$ en $g$ door primitieve recursie is gedefinieerd. Dan is ook $h$
+  !!{lambda definable}.
+\end{lem}
+
+\begin{proof}
+  We herinneren eraan dat $h$ wordt gedefinieerd door
+  \begin{align*}
+    h(x_1, \dots, x_n, 0) &= f(x_1, \dots, x_n)\\
+    h(x_1, \dots, x_n, y+1) & = g(x_1, \dots, x_n, y, h(x_1, \dots, x_n, y)).
+  \end{align*}
+  Informeel gezegd itereert de primitief recursieve definitie de toepassing van de functie $g$ $y$ keer, en past zij die toe op $f(x_1, \dots, x_n)$. Dat doet denken aan de definitie van Church-getallen, die ook als iteratoren zijn
+  gedefinieerd.
+
+  Eenvoudshalve geven we de definitie en het bewijs voor één extra argument~$x$. De functie $h$ is !!{lambda defined} door:
+  \begin{align*}
+    H \ident & \lambd[x][\lambd[y][\fn{Snd} (y
+        D \tuple{\num{0}, F x})]]
+    \intertext{waarbij }
+    D \ident & \lambd[p][\tuple{\fn{Succ} (\fn{Fst}\, p), (G x
+          (\fn{Fst}\, p) (\fn{Snd}\, p))}]
+  \end{align*}
+  De toestand die we bij de iteratie bijhouden, is een paar. De eerste component is de huidige $y$, en de tweede is de bijbehorende waarde van~$h$. Bij elke iteratiestap maken we een paar van nieuwe waarden van $y$ en $h$; wanneer de iteratie
+  klaar is, geven we de tweede component van het paar terug, en dat is de uiteindelijke waarde van $h$. We bewijzen nu dat dit inderdaad een voorstelling van primitieve recursie is.
+
+  We willen bewijzen dat voor alle $n$ en $m$ geldt $H\,\num{n}\,\num{m} \red \num{h(n,m)}$. Daarvoor laten we eerst zien dat als $D_n \ident \Subst{D}{\num{n}}{x}$, dan $D_n^m \tuple{\num{0}, F\, \num{n}} \red \tuple{\num{m}, \num{h(n,
+  m)}}$. We bewijzen dit met inductie naar~$m$.
+
+  Als $m=0$, willen we dat $D_n^0 \tuple{\num{0}, F\, \num{n}} \red \tuple{\num{0}, \num{h(n, 0)}}$. Maar $D_n^0 \tuple{\num{0}, F\, \num{n}}$ is gewoon $\tuple{\num{0}, F\, \num{n}}$. Omdat $F$ de functie~$f$ !!{lambda define}s, reduceert
+  dit tot $\tuple{\num{0}, \num{f(n)}}$, en omdat $f(n) = h(n, 0)$, is dit $\tuple{\num{0}, \num{h(n,0)}}$.
+
+  Stel nu dat $D_n^m \tuple{\num{0}, F\, \num{n}} \red \tuple{\num{m}, \num{h(n, m)}}$. We willen laten zien dat $D_n^{m+1} \tuple{\num{0}, F\, \num{n}} \red \tuple{\num{m+1}, \num{h(n, m+1)}}$.
+  \begin{align*}
+    D_n^{m+1} \tuple{\num{0}, F\, \num{n}}
+    & \ident D_n(D_n^{m} \tuple{\num{0}, F\, \num{n}})\\
+    & \red D_n\,\tuple{\num{m}, \num{h(n, m)}} \text{\qquad (volgens de IH)}\\
+    & \ident (\lambd[p][
+      \tuple{
+        \fn{Succ} (\fn{Fst}\, p), (G \, \num{n} (\fn{Fst}\, p) (\fn{Snd}\, p))
+    }]) \tuple{\num{m}, \num{h(n,m)}}\\
+    & \redone
+    \tuple{\fn{Succ} (\fn{Fst}\, \tuple{\num{m}, \num{h(n,m)}}),\\
+      & \qquad (G \, \num{n} (\fn{Fst}\, \tuple{\num{m}, \num{h(n,m)}}) (\fn{Snd}\, \tuple{\num{m}, \num{h(n,m)}}))}\\
+    & \red 
+    \tuple{\fn{Succ}\, \num{m}, (G \, \num{n} \,\num{m} \, \num{h(n,m)})}\\
+    & \red \tuple{\num{m+1}, \num{g(n, m, h(n, m))}}
+  \end{align*}
+  Omdat $g(n, m, h(n, m)) = h(n, m+1)$, zijn we klaar.
+
+  Beschouw ten slotte
+  \begin{align*}
+    H\,\num n\,\num m &\ident \lambd[x][\lambd[y][\fn{Snd} (y
+        (\lambd[p].\tuple{\fn{Succ} (\fn{Fst}\, p), (G\, x\,
+          (\fn{Fst}\, p)\, (\fn{Snd}\, p))}) \tuple{\num{0}, F x})]]\\
+    & \qquad\,\num n\, \num m\\
+    & \red \fn{Snd} (\num m \,
+    \underbrace{(\lambd[p].\tuple{\fn{Succ} (\fn{Fst}\, p), (G \,\num n\,
+      (\fn{Fst}\, p) (\fn{Snd}\, p))})}_{D_n} \tuple{\num{0}, F \num n})\\
+    & \ident \fn{Snd} (\num m \, D_n\, \tuple{\num{0}, F \num n})\\
+    & \red \fn{Snd} \,(D_n^m  \tuple{\num{0}, F \num n})\\
+    & \red \fn{Snd} \,\tuple{\num{m}, \num{h(n, m)}} \\
+    & \red \num{h(n,m)}. 
+  \end{align*}
+\end{proof}
+
+\begin{prop}
+  Elke primitief recursieve functie is !!{lambda definable}.
+\end{prop}
+
+\begin{proof}
+  Volgens \olref{lem:basic} zijn alle basisfuncties !!{lambda definable}, en volgens \olref{lem:comp} en \olref{lem:prim} zijn de functies die !!{lambda definable} zijn, gesloten onder samenstelling en primitieve recursie.
+\end{proof}
+
+\end{document}
+

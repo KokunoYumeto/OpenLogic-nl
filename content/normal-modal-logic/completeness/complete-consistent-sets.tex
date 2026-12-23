@@ -1,0 +1,135 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: complete-consistent-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{nml}{com}{ccs}
+
+\olsection{Volledige $\Sigma$-consistente verzamelingen}
+
+Stel dat $\Sigma$ een verzameling modale !!{formula}s is; men kan daarbij denken
+aan de axioma's of definiërende principes van een normale modale logica. Een
+verzameling $\Gamma$ is $\Sigma$-consistent dan en slechts dan als $\Gamma
+\Proves/[\Sigma] \lfalse$, dus als er geen !!{derivation} uit $\Sigma$ is van~$!A_1
+\lif (!A_2 \lif \cdots (!A_n \lif \lfalse)\dots)$, waarbij elke $!A_i \in \Gamma$.
+We gaan een ``canoniek'' model construeren waarin elke wereld een bijzonder soort
+$\Sigma$-consistente verzameling is: een verzameling die niet alleen
+$\Sigma$-consistent is, maar ook maximaal, omdat zij de waarheidswaarde van elke
+modale !!{formula} vastlegt: voor elke $!A$ geldt ofwel $!A \in \Gamma$ ofwel
+$\lnot !A \in \Gamma$.
+
+\begin{defn}
+  Een verzameling $\Gamma$ is \emph{volledig $\Sigma$-consistent} dan en slechts
+  dan als zij $\Sigma$-consistent is en voor elke~$!A$ geldt dat $!A \in \Gamma$
+  of $\lnot !A \in \Gamma$.
+\end{defn}
+
+Volledige $\Sigma$-consistente verzamelingen $\Gamma$ hebben een aantal nuttige
+eigenschappen. Zo zijn ze deductief gesloten: als $\Gamma \Proves[\Sigma] !A$, dan
+$!A \in \Gamma$. Dat betekent in het bijzonder dat elke instantie van een
+!!{formula}~$!A \in \Sigma$ ook $\in \Gamma$ is. Bovendien weerspiegelt het behoren
+tot $\Gamma$ de waarheidsvoorwaarden van de propositionele connectieven. Dat zal
+belangrijk zijn als we het ``canonieke model'' definiëren.
+
+\begin{prop}\ollabel{prop:ccs-properties}
+  Stel dat $\Gamma$ volledig $\Sigma$-consistent is. Dan geldt:
+  \begin{enumerate}
+  \item \ollabel{prop:ccs-closed}
+    $\Gamma$ is deductief gesloten in~$\Sigma$.
+  \item \ollabel{prop:ccs-sigma}
+    $\Sigma \subseteq \Gamma$.
+  \tagitem{prvFalse}{\ollabel{prop:ccs-lfalse}
+    $\lfalse \notin \Gamma$}{}
+  \tagitem{prvTrue}{\ollabel{prop:ccs-ltrue}
+    $\ltrue \in \Gamma$}{}
+  \item \ollabel{prop:ccs-lnot}
+    $\lnot!A \in \Gamma$ dan en slechts dan als $!A \notin
+    \Gamma$.
+  \tagitem{prvAnd}{\ollabel{prop:ccs-land}
+    $!A \land !B \in \Gamma$ dan en slechts dan als $!A \in \Gamma$ en $!B
+    \in \Gamma$}{}
+  \tagitem{prvOr}{\ollabel{prop:ccs-lor}
+    $!A \lor !B \in \Gamma$ dan en slechts dan als $!A \in \Gamma$ of $!B
+    \in \Gamma$}{}
+  \tagitem{prvIf}{\ollabel{prop:ccs-lif}
+    $!A \lif !B \in \Gamma$ dan en slechts dan als $!A \notin \Gamma$ of
+    $!B \in \Gamma$}{}
+  \tagitem{prvIff}{\ollabel{prop:ccs-liff}
+    $!A \liff !B \in \Gamma$ dan en slechts dan als ofwel $!A \in \Gamma$ en
+    $!B \in \Gamma$, ofwel $!A \notin \Gamma$ en $!B \notin \Gamma$}{}
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item Stel dat $\Gamma \Proves[\Sigma] !A$ maar $!A \notin \Gamma$. Omdat
+    $\Gamma$ volledig $\Sigma$-consistent is, geldt dan $\lnot!A \in \Gamma$.
+    Daardoor zou $\Gamma$ inconsistent zijn, want $!A, \lnot !A \Proves[\Sigma]
+    \lfalse$.
+
+  \item Als $!A \in \Sigma$, dan $\Gamma \Proves[\Sigma] !A$, en dus $!A \in
+    \Gamma$ omdat $\Gamma$ deductief gesloten is, dus volgens
+    geval~\olref{prop:ccs-closed}.
+
+  \tagitem{prvFalse}{Als $\lfalse \in \Gamma$, dan $\Gamma
+    \Proves[\Sigma] \lfalse$, en dan zou $\Gamma$ $\Sigma$-inconsistent
+    zijn.}{}
+
+  \tagitem{prvTrue}{$\Gamma \Proves[\Sigma] \ltrue$, dus $\ltrue \in
+    \Gamma$ omdat $\Gamma$ deductief gesloten is, dus volgens
+    geval~\olref{prop:ccs-closed}.}{}
+
+\item Als $\lnot!A \in \Gamma$, dan wegens de consistentie $!A \notin \Gamma$;
+    en als $!A \notin \Gamma$, dan $\lnot !A \in \Gamma$, omdat $\Gamma$ volledig
+    $\Sigma$-consistent is.
+
+  \tagitem{prvAnd}{\iftag{probAnd}{Opgave.}{Stel dat $!A \land !B \in
+      \Gamma$. Omdat $(!A \land !B) \lif !A$ een tautologische instantie is,
+      geldt $!A \in \Gamma$ omdat $\Gamma$ deductief gesloten is, dus volgens
+      geval~\olref{prop:ccs-closed}. Voor $!B \in \Gamma$ gaat het analoog. Stel
+      omgekeerd dat zowel $!A \in \Gamma$ als $!B \in \Gamma$. Omdat $\Gamma$
+      deductief gesloten is, volgt dan $(!A \land !B) \in \Gamma$, want $!A \lif
+      (!B \lif (!A \land !B))$ is een tautologische instantie.}}{}
+
+  \tagitem{prvOr}{\iftag{probOr}{Opgave.}{Stel dat $!A \lor !B \in
+      \Gamma$, en dat $!A \notin \Gamma$ en $!B \notin \Gamma$. Omdat $\Gamma$
+      volledig $\Sigma$-consistent is, geldt $\lnot!A \in \Gamma$ en $\lnot !B
+      \in \Gamma$. Dan $\lnot(!A \lor !B) \in \Gamma$, want $\lnot !A \lif (\lnot
+      !B \lif \lnot (!A \lor !B))$ is een tautologische instantie. Dat zou
+      betekenen dat $\Gamma$ $\Sigma$-inconsistent is, en dat is een
+      tegenspraak.}}{}
+
+  \tagitem{prvIf}{\iftag{probIf}{Opgave.}{Stel dat $!A \lif !B \in
+      \Gamma$ en $!A \in \Gamma$. Dan $\Gamma \Proves[\Sigma] !B$, en dus $!B \in
+      \Gamma$, omdat $\Gamma$ deductief gesloten is. Als omgekeerd $!A \lif !B
+      \notin \Gamma$, dan $\lnot (!A \lif !B) \in \Gamma$, omdat $\Gamma$ volledig
+      $\Sigma$-consistent is. Omdat $\lnot(!A \lif !B) \lif !A$ een tautologische
+      instantie is en $\Gamma$ deductief gesloten is, geldt $!A \in \Gamma$. Omdat
+      $\lnot(!A \lif !B) \lif \lnot !B$ een tautologische instantie is, geldt
+      $\lnot !B \in \Gamma$. Dan $!B \notin \Gamma$, omdat $\Gamma$
+      $\Sigma$-consistent is.}}{}
+
+  \tagitem{prvIff}{\iftag{probIff}{Opgave.}{Stel dat $!A \liff !B \in
+      \Gamma$. Als $!A \in \Gamma$, dan $!B \in \Gamma$, want $(!A \liff !B) \lif
+      (!A \lif !B)$ is een tautologische instantie. Evenzo geldt: als $!B \in
+      \Gamma$, dan $!A \in \Gamma$. Dus ofwel zowel $!A \in \Gamma$ als $!B \in
+      \Gamma$, ofwel noch $!A \in \Gamma$ noch $!B \in \Gamma$.
+
+      Stel omgekeerd dat $!A \lif !B \notin \Gamma$. Omdat $\Gamma$ volledig
+      $\Sigma$-consistent is, geldt $\lnot (!A \liff !B) \in \Gamma$. Omdat
+      $\lnot(!A \liff !B) \lif (!A \lif \lnot !B)$ een tautologische instantie is,
+      volgt uit $!A \in \Gamma$ dat $\lnot !B \in \Gamma$, en omdat $\Gamma$
+      $\Sigma$-consistent is, dat $!B \notin \Gamma$. Evenzo geldt: als $!B \in
+      \Gamma$, dan $!A \notin \Gamma$. Dus is noch $!A \in \Gamma$ en $!B \in
+      \Gamma$, noch $!A \notin \Gamma$ en $!B \notin \Gamma$ het geval.}}{}
+  \end{enumerate}
+\end{proof}
+
+\begin{probtag}{probAnd,probOr,probIf,probIff}
+  Voltooi het bewijs van \olref[nml][com][ccs]{prop:ccs-properties}.
+\end{probtag}
+
+\end{document}

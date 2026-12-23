@@ -1,0 +1,57 @@
+% Part: lambda-calculus
+% Chapter: church-rosser
+% Section: definitions-and-properties
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{lam}{cr}{dap}
+
+\olsection{Definitie en eigenschappen}
+
+In dit hoofdstuk voeren we het begrip Church--Rosser-eigenschap in, en ook enkele algemene eigenschappen van deze eigenschap.
+
+\begin{defn}[Church--Rosser-eigenschap, CR]
+  Een relatie $\xredone$ op termen heeft de \emph{Church--Rosser-eigenschap} dan en slechts dan als er, telkens wanneer $M \xredone P$ en $M \xredone Q$, een~$N$ bestaat waarvoor $P \xredone N$ en $Q \xredone N$.
+\end{defn}
+
+We kunnen de lambda-calculus opvatten als een berekeningsmodel waarin termen in normaalvorm de ``waarden'' zijn en een reduceerbaarheidsrelatie op termen de ``rekenregels'' levert. De Church--Rosser-eigenschap zegt dat, ook
+wanneer een berekening op meer dan één manier kan worden voortgezet, de uitdrukking toch maar één waarde heeft.
+
+Neem een voorbeeld uit de elementaire algebra: $4 \times (1+2) + 3$ kan op meer dan één manier worden berekend. We kunnen deze uitdrukking reduceren tot $4 \times 3+3$ (als we eerst $1+2$ tot~$3$ reduceren) of tot $4 \times 1+4
+\times 2+3$ (als we eerst $4 \times (1+2)$ reduceren met behulp van distributiviteit). Beide kunnen echter verder worden gereduceerd tot $12+3$.
+
+Als we voor $\xredone$ de $\beta$-reductie nemen, zien we gemakkelijk dat uit de Church--Rosser-eigenschap volgt dat de normaalvorm van een term, als hij er een heeft, uniek is. Stel namelijk dat $M$ kan worden gereduceerd tot
+$P$ en tot $Q$, die beide normaalvormen zijn. Volgens de Church--Rosser-eigenschap is er een $N$ waartoe zowel $P$ als $Q$ reduceert. Omdat $P$ en $Q$ volgens de aanname normaalvormen zijn, kan de reductie van $P$ en $Q$ tot
+$N$ alleen de triviale reductie zijn, dat wil zeggen dat $P$, $Q$ en $N$ identiek zijn. Dat rechtvaardigt dat we spreken van \emph{de} normaalvorm van een term.
+
+Als we de lambda-calculus als berekeningsmodel opvatten, kunnen we de normaalvorm van een term dus zien als het ``eindresultaat'' van de berekening die met die term begint. Het bovenstaande gevolg betekent dat een berekening ten
+hoogste één eindresultaat heeft, net zoals de berekening van $4 \times (1+2)+3$ maar één resultaat heeft, namelijk~$15$.
+
+\begin{thm} \ollabel{thm:str}
+  Als een relatie $\xredone$ de Church--Rosser-eigenschap heeft, en $\xred$ de kleinste transitieve relatie is die $\xredone$ bevat, dan heeft $\xred$ ook de Church--Rosser-eigenschap.
+\end{thm}
+
+\begin{proof}
+  Stel dat
+  \begin{align*}
+    M & \xredone P_1 \xredone \dots \xredone P_m \text{ en}\\
+    M & \xredone Q_1 \xredone \dots \xredone Q_n.
+  \end{align*}
+  We bewijzen de stelling door een rooster $N$ van termen te construeren met hoogte $m + 1$ en breedte $n + 1$. Met $N_{i,j}$ duiden we de term in de $i$-de rij en de $j$-de kolom aan.
+
+  We construeren $N$ zo dat $N_{i,j} \xredone N_{i+1,j}$ en $N_{i,j} \xredone N_{i,j+1}$. Het rooster wordt als volgt gedefinieerd:
+  \begin{align*}
+    N_{0,0} &= M \\
+    N_{i,0} &= P_i && \text{als } 1 \le i \le m \\
+    N_{0,j} &= Q_j && \text{als } 1 \le j \le n \\
+  \intertext{en in de overige gevallen:}
+    N_{i,j} &= R
+  \end{align*}
+  waarbij $R$ een term is waarvoor $N_{i-1,j} \xredone R$ en $N_{i,j-1} \xredone R$. Volgens de Church--Rosser-eigenschap van $\xredone$ bestaat zo'n term altijd.
+
+  Nu geldt $N_{m,0} \xredone \dots \xredone N_{m,n}$ en $N_{0,n} \xredone \dots \xredone N_{m,n}$. Merk op dat $N_{m,0}$ gelijk is aan $P$ en $N_{0,n}$ aan $Q$. Volgens de definitie van $\xred$ volgt de stelling.
+\end{proof}
+
+\end{document}

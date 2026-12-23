@@ -1,0 +1,245 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: lukasiewicz
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{mvl}{thr}{luk}
+
+\olsection{\L ukasiewicz-logica}
+
+Een van de eerste gepubliceerde en uitgewerkte voorstellen voor een
+meerwaardige logica is dat van de Poolse filosoof Jan \L ukasiewicz uit 1921. Zijn uitgangspunt was Aristoteles' probleem van de zeeslag. Het
+lijkt erop dat de zin ``Morgen vindt er een zeeslag plaats''
+\emph{vandaag} waar noch onwaar is: de waarheidswaarde ervan staat nog
+niet vast. \L ukasiewicz stelde voor om aan zulke zinnen over toekomstige
+contingenties een derde waarheidswaarde toe te kennen.
+\begin{quote}
+Ik kan zonder tegenspraak aannemen dat mijn aanwezigheid in Warschau op
+een bepaald moment volgend jaar, bijvoorbeeld op 21 december om twaalf uur
+'s middags, op dit moment positief noch negatief is bepaald. Het is dus
+mogelijk, maar niet noodzakelijk, dat ik op het genoemde tijdstip in
+Warschau aanwezig zal zijn. Onder deze aanname kan de propositie ``Ik zal
+volgend jaar op 21 december om twaalf uur 's middags in Warschau zijn'' op
+dit moment waar noch onwaar zijn. Want als zij nu waar was, zou mijn
+toekomstige aanwezigheid in Warschau noodzakelijk moeten zijn, en dat is
+in tegenspraak met de aanname. Als zij daarentegen nu onwaar was, zou mijn
+toekomstige aanwezigheid in Warschau onmogelijk moeten zijn, en ook dat is
+in tegenspraak met de aanname. Daarom is de beschouwde propositie op dit
+moment waar noch onwaar en moet zij een derde waarde hebben, die verschilt
+van ``0'' oftewel onwaarheid en van ``1'' oftewel waarheid. Deze waarde
+kunnen we aanduiden met ``$\frac{1}{2}$''. Zij vertegenwoordigt ``het
+mogelijke'' en voegt zich als derde waarde bij ``het ware'' en ``het
+onware''.
+\end{quote}
+Voor de derde waarheidswaarde van \L ukasiewicz gebruiken we
+$\Undef$.\footnote{\L ukasiewicz gebruikt ``mogelijk'' hier op een manier
+die tegenwoordig ongebruikelijk is, namelijk in de betekenis van mogelijk
+maar niet noodzakelijk.}
+
+In deze interpretatie zijn de waarheidsfuncties voor de connectieven
+$\lnot$, $\land$ en $\lor$ gemakkelijk te bepalen. De negatie van een zin
+over een toekomstige contingentie is zelf ook een zin over een toekomstige
+contingentie, dus $\tf{\lnot}(\Undef) = \Undef$. Als het ene conjunct van
+een conjunctie onbepaald is en het andere waar, is de conjunctie ook
+onbepaald. Afhankelijk van hoe het met het toekomstig contingente conjunct
+afloopt, kan de conjunctie immers waar blijken te zijn, maar ook onwaar.
+Dus
+\[
+    \tf{\land}(\True, \Undef) =
+\tf{\land}(\Undef, \True) =
+\Undef.
+\]
+Maar als het andere conjunct onwaar is, kan de conjunctie niet waar
+blijken te zijn, dus
+\[\tf{\land}(\False, \Undef) =
+\tf{\land}(\False, \Undef) = \False.\]
+De overige waarden (als de argumenten vaststaande waarheidswaarden zijn,
+$\True$ of $\False$) zijn als in de klassieke logica.
+
+Voor de implicatie ligt het iets lastiger. Stel dat $q$ een bewering over
+een toekomstige contingentie is. Als $p$ onwaar is, zal $p \lif q$ waar
+zijn, hoe het met $q$ ook afloopt, dus moeten we
+$\tf{\lif}(\False, \Undef) = \True$ stellen. En als $p$ waar is, zal
+$q \lif p$ waar zijn, wat $q$ ook blijkt te zijn, dus
+$\tf{\lif}(\Undef, \True) = \True$. Als $p$ waar is, kan $p
+\lif q$ waar of onwaar blijken te zijn, dus $\tf{\lif}(\True,
+\Undef) = \Undef$. Op dezelfde wijze kan $q \lif p$ waar of onwaar blijken
+te zijn als $p$ onwaar is, dus $\tf{\lif}(\Undef, \False) = \Undef$. Dan
+blijft het geval over waarin $p$ en $q$ allebei toekomstige contingenties
+zijn. Op grond van de motivatie zouden we in dit geval eigenlijk $\Undef$
+moeten toekennen. Maar dan zou $!A \lif !A$ \emph{geen} tautologie zijn.
+\L ukasiewicz had er geen moeite mee $!A \lor \lnot !A$ en $\lnot(!A
+\land \lnot !A)$ op te geven, maar weigerde $!A \lif !A$ op te geven.
+Daarom bepaalde hij dat $\tf{\lif}(\Undef, \Undef) =
+\True$.
+
+\begin{defn}\ollabel{def:lukasiewicz}
+De driewaardige \L ukasiewicz-logica wordt gedefinieerd met de matrix:
+\begin{enumerate}
+  \item De propositionele standaardtaal $\Lang L_0$ met
+  $\lnot$, $\land$, $\lor$, $\lif$.
+  \item De verzameling waarheidswaarden $V = \{\True, \Undef, \False\}$.
+  \item $\True$ is de enige aangewezen waarde, dus $V^+ = \{\True\}$.
+  \item De waarheidsfuncties staan in de volgende tabellen:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogLuk[3]]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\False$\\ 
+      $\False$ & $\False$ & $\False$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogLuk[3]]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\True$ & $\True$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogLuk[3]]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\True$ & $\True$ & $\Undef$  \\ 
+      $\False$ & $\True$ & $\True$ & $\True$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+Men ziet gemakkelijk dat elke !!{formula}~$!A$ die alleen $\lnot$,
+$\land$ en $\lor$ bevat, de waarheidswaarde~$\Undef$ krijgt als aan al
+haar !!{propositional variable}s de waarde~$\Undef$ is toegekend. De
+klassieke tautologieën $p \lor \lnot p$ en $\lnot(p \land \lnot p)$ zijn
+bijvoorbeeld dus geen tautologieën in $\LogLuk[3]$, want $\pValue{v}(!A)
+= \Undef$ telkens als $\pAssign v(p) = \Undef$.
+
+Voor !!{valuation}s waarvoor $\pAssign v(p) = \True$ of $\False$, valt
+$\pValue v(!A)$ samen met de klassieke waarheidswaarde van~$!A$.
+
+\begin{prop}
+  Als $\pAssign v(p) \in \{\True, \False\}$ voor alle $p$ in~$!A$, dan
+  $\pValue v(!A)[\LogLuk[3]] = \pValue v(!A)[\LogCL]$.
+\end{prop}
+
+\begin{prob}\label{mvl:thr:luk:prob:luk-iff} Stel dat we in~$\LogLuk[3]$
+  definiëren: $\pValue v(!A \liff !B) = \pValue v((!A \lif !B) \land (!B \lif
+  !A))$. Welke waarheidstafel zou $\liff$ dan hebben?
+\end{prob}
+
+Veel klassieke tautologieën zijn \emph{wel} ook tautologieën in \LogLuk[3],
+bijvoorbeeld $\lnot p \lif (p \lif q)$. Net als in de klassieke logica
+kunnen we dat met waarheidstafels nagaan:
+\begin{center}
+\begin{tabular}{cc|cccccc}
+  $p$ & $q$ & $\lnot$ & $p$ & $\lif$ & $\smash{(}p$ & $\lif$ & $q\smash{)}$ \\ \hline
+  \True & \True & \False & \True & \True & \True & \True & \True \\
+  \True & \Undef & \False & \True & \True & \True & \Undef & \Undef \\
+  \True & \False & \False & \True & \True & \True & \False & \False \\
+  \Undef & \True & \Undef & \Undef & \True & \Undef & \True & \True \\
+  \Undef & \Undef & \Undef & \Undef & \True & \Undef & \True & \Undef \\
+  \Undef & \False & \Undef & \Undef & \True & \Undef & \Undef & \False \\
+  \False & \True & \True & \False & \True & \False & \True & \True \\
+  \False & \Undef & \True & \False & \True & \False & \True & \Undef \\
+  \False & \False & \True & \False & \True & \False & \True & \False \\  
+\end{tabular}
+\end{center}
+
+\begin{prob}
+  Toon aan dat de volgende !!{formula}s tautologieën zijn in \LogLuk[3]:
+  \begin{enumerate}
+    \item $p \lif (q \lif p)$
+    \item\label{mvl:thr:luk:prob:luk-taut-2} $\lnot(p \land q) \liff (\lnot p \lor \lnot q)$
+    \item\label{mvl:thr:luk:prob:luk-taut-3} $\lnot(p \lor q) \liff (\lnot p \land \lnot q)$
+  \end{enumerate}
+  (Vat in \olref[mvl][thr][luk]{prob:luk-taut-2} en
+  \olref[mvl][thr][luk]{prob:luk-taut-3} $!A \liff !B$ op als een
+  afkorting voor $(!A \lif !B) \land (!B \lif !A)$, of verwijs naar uw
+  oplossing van \olref[mvl][thr][luk]{prob:luk-iff}.)
+\end{prob}
+
+\begin{prob}
+  Toon aan dat de volgende klassieke tautologieën geen tautologieën zijn in~\LogLuk[3]:
+  \begin{enumerate}
+    \item $(\lnot p \land p) \lif q$
+    \item $((p \lif q) \lif p) \lif p$
+    \item $(p \lif (p \lif q)) \lif (p \lif q)$
+  \end{enumerate}
+\end{prob}
+
+Men zou nu kunnen denken dat, hoewel niet alle klassieke tautologieën
+tautologieën zijn in~$\LogLuk[3]$, ze toch in elk geval onder elke
+!!{valuation} de waarde~$\True$ of de waarde~$\Undef$ krijgen. Dat is niet
+zo. Een tegenvoorbeeld is
+\[
+  \lnot(p \lif \lnot p) \lor \lnot(\lnot p \lif p)
+\]
+want deze formule is $\False$ als $p$ gelijk is aan~$\Undef$.
+
+\begin{prob}
+  Welke van de volgende relaties gelden in de \L ukasiewicz-logica? Geef voor elk een waarheidstafel.
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $\lnot\lnot p \Entails p$
+    \item $p \land q \Entails p$
+    \item $p \Entails p \land p$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+\L ukasiewicz hoopte op grond van zijn driewaardige systeem een logica van
+de mogelijkheid op te bouwen. Daartoe voerde hij een eenplaatsig connectief
+$\Diamond !A$ in (voor ``$!A$ is mogelijk'') en een bijbehorend $\Box !A$
+(voor ``$!A$ is noodzakelijk''):
+\begin{center}
+  \begin{tabular}{c|c} 
+    $\tf{\Diamond}$ & \\ 
+    \hline  
+    $\True$ & $\True$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\False$ 
+  \end{tabular}
+  \quad
+  \begin{tabular}{c|c} 
+    $\tf{\Box}$ & \\ 
+    \hline  
+    $\True$ & $\True$ \\ 
+    $\Undef$ & $\False$ \\
+    $\False$ & $\False$ 
+  \end{tabular}
+\end{center}
+Met andere woorden, $p$ is mogelijk dan en slechts dan als nog niet
+vaststaat dat $p$ onwaar is, en $p$ is noodzakelijk dan en slechts dan als
+al vaststaat dat $p$ waar is.
+
+\begin{prob}
+  Toon aan dat $\Box p \liff \lnot\Diamond \lnot p$ en $\Diamond p \liff
+  \lnot \Box \lnot p$ tautologieën zijn in~\LogLuk[3], uitgebreid met de
+  waarheidstafels voor $\Box$ en~$\Diamond$.
+\end{prob}
+
+De tekortkomingen van deze voorgestelde modale logica bleken echter al
+snel. Hoe de zaken ook lopen, $p \land \lnot p$ kan nooit waar blijken te
+zijn. Dus ook als het nu nog niet vaststaat (en dus onbepaald is), moet
+het als onmogelijk gelden, dat wil zeggen dat $\lnot \Diamond(p
+\land \lnot p)$ een tautologie moet zijn. Maar als $\pAssign v(p) =
+\Undef$, dan $\pValue v(\lnot \Diamond(p \land \lnot p)) =
+\Undef$. \L ukasiewicz had gelijk dat twee waarheidswaarden niet genoeg
+zijn om modale onderscheidingen als die tussen mogelijkheid en
+noodzakelijkheid recht te doen, maar ook een derde waarheidswaarde
+invoeren is niet genoeg.
+
+\end{document}

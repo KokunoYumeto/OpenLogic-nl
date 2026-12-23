@@ -1,0 +1,114 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: sphere-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{con}{min}{sph}
+
+\olsection{Sferenmodellen}
+
+Men kan een formele semantiek voor counterfactuals geven door van de
+informele analyse van Lewis een wiskundige structuur te maken. De sferen
+rond een wereld~$w$ zijn dan verzamelingen werelden. Omdat de sferen
+genest zijn, moeten de verzamelingen werelden rond~$w$ lineair geordend
+zijn door de deelverzamelingsrelatie.
+
+\begin{defn}
+  Een \emph{sferenmodel} is een drietal~$\mModel{M} = \tuple{W, O, V}$,
+  waarbij $W$ een niet-lege verzameling werelden is, $V\colon \PVar \to
+  \Pow{W}$ een valuatie, en $O\colon W \to \Pow{\Pow{W}}$ een functie die
+  aan elke wereld~$w$ een \emph{sferensysteem}~$O_w$ toekent. Voor elke
+  $w$ is $O_w$ een verzameling van verzamelingen werelden die aan de
+  volgende voorwaarden voldoet:
+  \begin{enumerate}
+  \item $O_w$ is \emph{gecentreerd} op~$w$: $\{w\} \in O_w$.
+  \item $O_w$ is \emph{genest}: voor alle $S_1$, $S_2 \in O_w$ geldt $S_1
+    \subseteq S_2$ of $S_2 \subseteq S_1$; $O_w$ is dus lineair geordend
+    door~$\subseteq$.
+  \item $O_w$ is gesloten onder niet-lege verenigingen.
+  \item $O_w$ is gesloten onder niet-lege doorsneden.
+  \end{enumerate}
+\end{defn}
+
+Het idee achter $O_w$ is dat de werelden ``rond'' $w$ in lagen liggen, al
+naar gelang hun afstand tot~$w$. De binnenste sfeer bestaat alleen uit $w$
+zelf, dus uit de verzameling~$\{w\}$: $w$ ligt dichter bij~$w$ dan de
+werelden in elke andere sfeer. Als $S \subsetneq S'$, dan liggen de
+werelden in $S' \setminus S$ verder van $w$ af dan de werelden in~$S$:
+$S' \setminus S$ is de ``laag'' tussen $S$ en de werelden buiten~$S'$. Let
+wel, een sfeer moet worden opgevat als het geheel van alle werelden binnen
+haar buitenste oppervlak; sferen zijn dus niet alleen de afzonderlijke
+lagen.
+
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[layerwidth=1.5,scale=.6]\tiny
+  \spheresystem{3}
+  \propositionintersect{0}{3}{60}{6}
+  \path (0,0) node[world] {$w$};
+  \spherepos{-30}{2}{node[world] {$w_2$}}
+  \spherepos{220}{2}{node[world] {$w_3$}}
+  \spherepos{90}{2}{node[world] {$w_1$}}
+  \spherepos[shift={(.1,0)}]{10}{3}{node[world] {$w_5$}}
+  \spherepos[shift={(.1,0)}]{-10}{3}{node[world] {$w_6$}}
+  \spherepos{225}{3}{node[world] {$w_4$}}
+  \spherepos{20}{4}{node[world] {$w_7$}}
+  \path (5,0) node[left] {$p$};
+\end{tikzpicture}
+\caption{Diagram van een sferenmodel}
+\ollabel{fig:sphere-model}
+\end{center}
+\end{figure}
+
+Het diagram in \olref{fig:sphere-model} hoort bij het sferenmodel met
+$W = \{w, w_1, \dots, w_7\}$ en $V(p) = \{w_5, w_6, w_7\}$. De binnenste
+sfeer is $S_1 = \{w\}$. De werelden het dichtst bij $w$ zijn
+$w_1, w_2, w_3$, dus de volgende, grotere sfeer is
+$S_2 = \{w, w_1, w_2, w_3\}$. Verder naar buiten liggen $w_4$, $w_5$
+en~$w_6$, dus de buitenste sfeer is $S_3 = \{w, w_1, \dots, w_6\}$. Het
+sferensysteem rond $w$ is $O_w = \{S_1, S_2, S_3\}$. De wereld~$w_7$ ligt
+in geen enkele sfeer rond~$w$. De dichtstbijzijnde werelden waarin
+$p$~waar is, zijn $w_5$ en~$w_6$; de kleinste $p$-toelatende sfeer is
+dus~$S_3$.
+
+Om te definiëren wanneer een formule~$!A$ vervuld is in een wereld~$w$ van
+een sferenmodel~$\mModel M$, dus wanneer $\mSat{M}{!A}[w]$, breiden we de
+definitie voor modale !!{formula}s uit met een clausule voor $!B \cif !C$:
+
+\begin{defn}
+  $\mSat{M}{!B \cif !C}[w]$ dan en slechts dan als
+  \begin{enumerate}
+  \item\ollabel{sphere-vac} voor alle $u \in \bigcup O_w$ geldt
+    $\mSat/{M}{!B}[u]$, of
+  \item\ollabel{sphere-nonvac} er een $S \in O_w$ is waarvoor geldt:
+    \begin{enumerate}
+      \item $\mSat{M}{!B}[u]$ voor een zekere $u \in
+        S$, en
+      \item voor alle $v \in S$ geldt
+        $\mSat/{M}{!B}[v]$ of $\mSat{M}{!C}[v]$.
+    \end{enumerate}
+  \end{enumerate}
+\end{defn}
+
+Volgens deze definitie geldt $\mSat{M}{!B \cif !C}[w]$ dan en slechts dan
+als ofwel het antecedent~$!B$ overal in de sferen rond~$w$ onwaar is,
+ofwel er een sfeer~$S$ is waarin $!B$ waar is en de materiële implicatie
+$!B \lif !C$ waar is in alle werelden van die ``$!B$-toelatende'' sfeer.
+Merk op dat we in de definitie niet hebben geëist dat $S$ de
+\emph{binnenste} $!B$-toelatende sfeer is, anders dan men op grond van de
+intuïtieve uitleg zou verwachten. Maar als een sfeer~$S$ voldoet aan de
+voorwaarde in~\olref{sphere-nonvac}, dan voldoen alle sferen die in
+$S$~bevat zijn er ook aan, en in het bijzonder dus de binnenste sfeer.
+
+Merk ook op dat de definitie van een sferenmodel niet vereist dat er een
+binnenste $!B$-toelatende sfeer \emph{is}: er kan een oneindige rij
+$S_1 \supsetneq S_2 \supsetneq \dots \supsetneq \{w\}$ van
+$!B$-toelatende sferen zijn, en dan is er geen binnenste $!B$-toelatende
+sfeer. In dat geval geldt $\mSat{M}{!B \cif !C}[w]$ dan en slechts dan als
+er een~$i$ is waarvoor $!B \lif !C$ overal in de sferen $S_i$, $S_{i+1}$,
+\dots{} geldt.
+
+\end{document}

@@ -1,0 +1,77 @@
+% Part: applied-modal-logic
+% Chapter: temporal-logic
+% Section: possible-histories
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{aml}{tl}{poss}
+
+\olsection{Mogelijke geschiedenissen}
+
+De relationele modellen voor de tijdslogica die we tot nu toe hebben
+gebruikt, zijn zeer flexibel, omdat we geen beperkingen hoeven op te
+leggen aan de toegankelijkheidsrelatie. Tijdslogische modellen kunnen
+dus vertakken in het verleden en in de toekomst. Maar misschien willen we
+een meer ``modale'' opvatting van vertakking bekijken, waarin we rijen
+gebeurtenissen beschouwen als mogelijke geschiedenissen. Daarvoor hoeven
+we onze taal niet per se te veranderen, al kunnen we ook onze ``gewone''
+modale operatoren $\Box$ en~$\Diamond$ toevoegen. Ook zouden we
+epistemische toegankelijkheidsrelaties kunnen toevoegen, om weer te geven
+hoe de kennis van agenten in de loop van de tijd verandert.
+
+\begin{defn}
+  Een \emph{model met mogelijke geschiedenissen} voor de taal van de
+  tijdslogica is een drietal
+  $\mModel{M} = \tuple{T, C, V}$, waarbij
+  \begin{enumerate}
+    \item $T$ een niet-lege verzameling is, waarvan we de elementen opvatten
+    als toestanden in de tijd.
+    \item $C$ een verzameling is van berekeningspaden, of \emph{mogelijke
+      geschiedenissen}, van een systeem. Met andere woorden, $C$~is een
+      verzameling rijen~$\sigma$ van toestanden $s_1$, $s_2$,~$s_3$, \dots, waarbij
+      elke $s_i \in T$.
+    \item $V$ een functie is die aan elke !!{propositional
+      variable}~$p$ een verzameling~$V(p)$ van tijdstippen toekent.
+  \end{enumerate}
+  Om het eenvoudiger te maken nemen we in het algemeen ook aan dat met
+  een geschiedenis ook alle staarten daarvan in~$C$ zitten. Als
+  bijvoorbeeld $s_1$, $s_2$,~$s_3$ een rij in~$C$ is, dan zijn $s_2$, $s_3$
+  en~$s_3$ dat ook. Als twee toestanden $s_i$ en~$s_j$ in een
+  rij~$\sigma$ voorkomen, zeggen we bovendien dat $s_i \prec_\sigma s_j$ als $i < j$.
+  Als $t \in V(p)$, zeggen we dat $p$ \emph{waar} is \emph{op}~$t$.
+\end{defn}
+
+De enige verandering die ertoe doet, is dat we de waarheid van
+!!a{formula} op een tijdstip~$t$ in een model~$\mModel M$ evalueren ten
+opzichte van een geschiedenis~$\sigma$ waarin $t$ als toestand voorkomt.
+Aan de semantiek van !!{propositional variable}s en van de
+waarheidsfunctionele connectieven hoeven we echter niets te veranderen.
+Die blijft precies zoals in \olref[sem]{defn:tmodels}, omdat daarin
+nergens naar~$\sigma$ wordt verwezen. Wel definiëren we nu de operator
+voor de toekomst~$\Ftemp$ opnieuw en voegen we de operator~$\Diamond$
+toe, met betrekking tot deze geschiedenissen.
+
+\begin{defn}\ollabel{defn:phmodels}
+  \emph{De waarheid van !!a{formula}~$!A$ op~$t, \sigma$} in~$\mModel M$, in symbolen
+  $\mSat{M}{!A}[t, \sigma]$:
+  \begin{enumerate}
+  \item\ollabel{defn:sub:phmodels-f} \indcase{!A}{\Ftemp
+    !B}{$\mSat{M}{\indfrm}[t, \sigma]$ dan en slechts dan als $\mSat{M}{!B}[t', \sigma]$
+    voor een zekere $t' \in T$ waarvoor $t \prec_\sigma t'$.}
+  \item\ollabel{defn:sub:phmodels-diamond} \indcase{!A}{\Diamond
+    !B}{$\mSat{M}{\indfrm}[t, \sigma]$ dan en slechts dan als $\mSat{M}{!B}[t, \sigma']$
+    voor een zekere $\sigma' \in C$ waarin $t$ voorkomt.}
+  \end{enumerate}
+\end{defn}
+
+Andere tijdsoperatoren en modale operatoren kunnen op dezelfde wijze
+worden gedefinieerd. Wel kunnen we nu beweringen weergeven waarin tijd
+en modaliteit worden gecombineerd. Zo kunnen we ``$p$~zal niet gebeuren,
+maar het had kunnen gebeuren'' symboliseren met de formule
+$\lnot \Ftemp p \land \Diamond \Ftemp p$. Die geldt op een punt en in een
+geschiedenis waarin $p$ in geen latere toestand waar wordt, terwijl er
+een alternatieve geschiedenis is waarin $p$ wel waar zal worden. 
+
+\end{document}

@@ -1,0 +1,113 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sth}{replacement}{absinf}
+\olsection{Vervanging en ``absolute oneindigheid''}
+
+We laten \limofsize{} nu achter ons en verkennen een andere familie van
+(intrinsieke) pogingen om Vervanging te rechtvaardigen, die het idee dat
+verzamelingen in stadia worden gevormd wel serieus nemen.
+
+Toen we het iteratieve proces voor het eerst schetsten, gaven we enkele
+principes die uitlegden wat er bij elk stadium gebeurt. Dat waren
+\stageshier, \stagesord{} en \stagesacc. Later voegden we enkele principes
+toe die ons iets vertelden over het aantal stadia: \stagessucc{} zei dat
+het vormen van verzamelingen nooit eindigt, en \stagesinf{} zei dat het
+proces door een oneindig-ste stadium gaat.
+
+Het is redelijk te opperen dat die laatste twee principes volgen uit een
+breder principe, zoals:
+\begin{enumerate}
+	\item[] \stagesinex. Er zijn absoluut oneindig veel stadia; de
+	hiërarchie is zo hoog als ze maar zou kunnen zijn.
+\end{enumerate}
+Dit is natuurlijk een informeel principe. Maar zelfs als het niet
+onmiddellijk uit de cumulatief-iteratieve opvatting van verzamelingen
+\emph{volgt}, lijkt het er toch zeker mee te \emph{stroken}. Op zijn minst
+behoudt het, anders dan \limofsize, het idee dat verzamelingen stadium
+voor stadium worden gevormd.
+
+De hoop is nu dat we \stagesinex{} kunnen gebruiken als hefboom voor een
+rechtvaardiging van Vervanging. We bekijken hoe dat zou kunnen.
+
+In \olref[ordinals][idea]{sec} zagen we dat het gemakkelijk is een
+welordening te construeren die (moreel gezien) isomorf zou moeten zijn met
+$\omega+\omega$. Anders gezegd: we kunnen ons gemakkelijk een iteratief
+proces voorstellen dat stadium voor stadium verloopt en waarvan het ordetype (moreel gezien) $\omega+\omega$ is. Als we \stagesinex{} eenmaal
+hebben aanvaard, dan moeten we dus zeker ook aanvaarden dat de hiërarchie
+ten minste een $\omega+\omega$-de stadium heeft, dat wil zeggen
+$V_{\omega+\omega}$, want zo ver \emph{zou} de hiërarchie toch zeker
+kunnen doorgaan.
+
+Deze gedachte laat zich als volgt veralgemenen: voor elke welordening moet
+het proces waarin de iteratieve hiërarchie wordt opgebouwd, minstens zo ver
+doorlopen als die welordening. En dat zouden we kunnen garanderen door
+\olref[ordinals][ordtype]{thmOrdinalRepresentation} eenvoudigweg als
+\emph{axioma} te behandelen. Dat zou ons zeggen dat elke welordening
+isomorf is met een Von Neumann-ordinaalgetal. Omdat elk Von
+Neumann-ordinaalgetal gelijk is aan zijn eigen rang, zegt
+\olref[ordinals][ordtype]{thmOrdinalRepresentation} ons dan dat, telkens
+wanneer we in onze verzamelingenleer een welordening kunnen beschrijven,
+het iteratieve proces waarin verzamelingen worden opgebouwd verder moet
+doorlopen dan die welordening.
+
+Dit idee lijkt zeker een gevolg van \stagesinex. Als we Vervanging uit dit
+idee willen afleiden, stuiten we helaas op een eenvoudige technische
+hindernis: Vervanging is strikt sterker dan
+\olref[ordinals][ordtype]{thmOrdinalRepresentation}. (Deze opmerking is van
+\citet[\S13.2]{Potter2004}; we bewijzen haar in \olref[sth][replacement][finiteaxiomatizability]{sec}.)
+
+De slotsom is dat, als we \stagesinex{} zo willen opvatten dat het
+Vervanging oplevert, het niet \emph{alleen} kan zeggen dat de hiërarchie
+elke welordening voorbijstreeft. Het moet een sterkere bewering doen dan
+dat. Daartoe stelde \cite{Shoenfield:AST} een zeer natuurlijke versterking
+van het idee voor, die luidt: de hiërarchie is met geen enkele verzameling
+\emph{cofinaal}.\footnote{G\"odel lijkt een soortgelijke gedachte te hebben
+geopperd; zie \citet[p.~223]{Potter2004}. Voor een bespreking van G\"odel
+en \citeauthor{Shoenfield:AST}, zie \citet[90--5]{Incurvati2020}.} Iets
+uitvoeriger: als $\tau$ een afbeelding is die verzamelingen naar stadia van
+de hiërarchie stuurt, dan put het beeld van een verzameling $A$ onder
+$\tau$ de hiërarchie nooit uit. Anders gezegd (schematisch):
+\begin{enumerate}
+	\item[] \stagescofin. Als $A$ een verzameling is en $\tau(x)$ een
+	stadium is voor elke $x \in A$, dan is er een stadium dat na elke
+	$\tau(x)$ voor $x \in A$ komt.
+\end{enumerate}
+Het is duidelijk dat $\ZF$ een passend geformaliseerde versie van
+\stagescofin{} bewijst. Omgekeerd kunnen we informeel betogen dat
+\stagescofin{} Vervanging rechtvaardigt.\footnote{Het zou moeilijker zijn
+Vervanging te bewijzen met een of andere formalisering van \stagescofin,
+want $\Z$ is op zichzelf niet sterk genoeg om de stadia te definiëren, en
+het is dus niet duidelijk hoe men \stagescofin\ zou formaliseren. Eén
+mogelijkheid is echter te werken in een uitbreiding van $\LT$, zoals
+besproken in \olref[sth][replacement][extrinsic]{sec}.} Stel namelijk dat
+$(\forall x \in A)\lexists![y][\phi(x,y)]$. Voor elke $x \in A$ is
+dan $\sigma(x)$ de $y$ waarvoor $\phi(x,y)$; laat $\tau(x)$ het stadium zijn
+waarbij $\sigma(x)$ voor het eerst wordt gevormd. Volgens \stagescofin{}
+is er een stadium $V$ waarvoor $(\forall x \in A)\tau(x)\in V$. Omdat nu
+elke $\tau(x) \in V$ en $\sigma(x) \subseteq \tau(x)$, kunnen we met
+Separatie $\Setabs{y \in V}{(\exists x \in A)\sigma(x) = y} =
+\Setabs{y}{(\exists x \in A)\phi(x,y)}$ verkrijgen.
+
+\begin{prob}
+	Formaliseer \stagescofin{} binnen $\ZF$.
+\end{prob}
+
+\stagescofin{} rechtvaardigt dus Vervanging. En het is op zijn minst
+aannemelijk dat \stagesinex{} op zijn beurt \stagescofin{} rechtvaardigt.
+Stel namelijk dat \stagescofin{} niet opgaat. Dan is de hiërarchie cofinaal
+met een of andere verzameling~$A$, dat wil zeggen dat we een afbeelding
+$\tau$ hebben waarbij er voor elk stadium~$S$ een $x \in A$ is waarvoor $S
+\in \tau(x)$. In dat geval hebben we wel een manier om vat te krijgen op de
+vermeende ``absolute oneindigheid'' van de hiërarchie: ze wordt
+\emph{uitgeput} door het beeld van $\tau$ toegepast op $A$. En dat doet
+afbreuk aan de gedachte dat de hiërarchie ``absoluut oneindig'' is. Met
+contrapositie: uit \stagesinex{} volgt \stagescofin, dat op zijn beurt
+Vervanging rechtvaardigt.
+
+Dit is een werkelijk veelbelovende poging tot een intrinsieke
+rechtvaardiging van Vervanging. Maar of ze uiteindelijk slaagt of niet,
+moeten we aan uw oordeel overlaten.
+
+\end{document}

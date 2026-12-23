@@ -1,0 +1,103 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sth}{ordinals}{opps}
+\olsection{Opvolger- en limietordinaalgetallen}
+
+In de volgende hoofdstukken zullen we veelvuldig gebruikmaken van
+ordinaalgetallen. Het is daarom handig enkele eenvoudige begrippen in te
+voeren.
+
+\begin{defn}
+Voor elk ordinaalgetal $\alpha$ is zijn \emph{opvolger} $\ordsucc{\alpha}
+=\alpha \cup \{\alpha\}$. We noemen $\alpha$ een
+\emph{opvolgerordinaalgetal} als $\ordsucc{\beta} = \alpha$ voor een
+ordinaalgetal~$\beta$. We noemen $\alpha$ een \emph{limietordinaalgetal}
+dan en slechts dan als $\alpha$ niet leeg is en ook geen
+opvolgerordinaalgetal is.
+\end{defn}
+\noindent
+Het volgende resultaat laat zien dat dit het juiste begrip
+\emph{opvolger} is:
+
+\begin{prop}
+Voor elk ordinaalgetal $\alpha$ geldt:
+\begin{enumerate}
+	\item $\alpha \in \ordsucc{\alpha}$;
+	\item $\ordsucc{\alpha}$ is een ordinaalgetal;
+	\item er is geen ordinaalgetal $\beta$ waarvoor $\alpha \in \beta \in
+	\ordsucc{\alpha}$.
+	\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Het is triviaal dat $\alpha \in \alpha \cup \{\alpha\} =
+\ordsucc{\alpha}$. Evenzo is $\ordsucc{\alpha}$ een transitieve
+verzameling van ordinaalgetallen, en dus een ordinaalgetal volgens
+\olref[basic]{corordtransitiveord}. En het is onmogelijk dat $\alpha \in
+\beta \in \ordsucc{\alpha}$, want dan zou $\beta \in \alpha$ of $\beta =
+\alpha$, in tegenspraak met \olref[basic]{ordordered}.
+\end{proof}
+\noindent
+Dit rechtvaardigt ook een variant van bewijzen met transfiniete inductie:
+
+\begin{thm}[Eenvoudige transfiniete inductie]\ollabel{simpletransrecursion}
+Zij $\phi(x)$ een formule waarvoor geldt:
+\begin{enumerate}
+	\item $\phi(\emptyset)$; en
+	\item voor elk ordinaalgetal $\alpha$: als $\phi(\alpha)$, dan
+	$\phi(\ordsucc{\alpha})$; en
+	\item als $\alpha$ een limietordinaalgetal is en $(\forall \beta \in
+	\alpha)\phi(\beta)$, dan $\phi(\alpha)$.
+\end{enumerate}
+Dan $\forall \alpha \phi(\alpha)$.
+\end{thm}
+
+\begin{proof}
+We bewijzen de contrapositie. Stel dus dat er een ordinaalgetal is waarvoor
+$\lnot\phi$ geldt; zij $\gamma$ het kleinste daarvan. Dan is $\gamma =
+\emptyset$, of $\gamma = \ordsucc{\alpha}$ voor een $\alpha$ waarvoor
+$\phi(\alpha)$ geldt, of $\gamma$ is een limietordinaalgetal en $(\forall
+\beta \in \gamma)\phi(\beta)$.
+\end{proof}
+\noindent
+Een laatste stukje notatie zal later nog van pas komen:
+
+\begin{defn}\ollabel{defsupstrict}
+Als $X$ een verzameling van ordinaalgetallen is, dan $\supstrict(X) =
+\bigcup_{\alpha \in X} \ordsucc{\alpha}$.
+\end{defn}
+\noindent
+Hier staat ``lsub'' voor ``least strict upper bound'', de kleinste strikte
+bovengrens.\footnote{Sommige boeken gebruiken hiervoor ``$\text{sup}(X)$''.
+Maar andere boeken gebruiken ``$\text{sup}(X)$'' voor de kleinste
+\emph{niet-strikte} bovengrens, dat wil zeggen gewoon voor $\bigcup X$. Als
+$X$ een grootste element $\alpha$ heeft, lopen deze begrippen uiteen: de
+kleinste \emph{strikte} bovengrens is dan $\ordsucc{\alpha}$, terwijl de
+kleinste \emph{niet-strikte} bovengrens gewoon $\alpha$ is.} Het volgende
+resultaat verklaart dat:
+
+\begin{prop}
+Als $X$ een verzameling van ordinaalgetallen is, dan is $\supstrict(X)$
+het kleinste ordinaalgetal dat groter is dan elk ordinaalgetal in $X$.
+\end{prop}
+
+\begin{proof}
+Laat $Y = \Setabs{\ordsucc{\alpha}}{\alpha \in X}$, zodat $\supstrict(X) =
+\bigcup Y$. Omdat ordinaalgetallen transitief zijn en elk element van een
+ordinaalgetal een ordinaalgetal is, is $\supstrict(X)$ een transitieve
+verzameling van ordinaalgetallen, en dus een ordinaalgetal volgens
+\olref[basic]{corordtransitiveord}.
+
+Als $\alpha \in X$, dan $\ordsucc{\alpha} \in Y$, dus $\ordsucc{\alpha}
+\subseteq \bigcup Y = \supstrict(X)$, en daarom $\alpha \in
+\supstrict(X)$. Dus $\supstrict(X)$ is strikt groter dan elk
+ordinaalgetal in $X$.
+
+Omgekeerd: als $\alpha \in \supstrict(X)$, dan $\alpha \in \ordsucc{\beta}
+\in Y$ voor een $\beta \in X$, zodat $\alpha \leq \beta \in X$. Dus
+$\supstrict(X)$ is de \emph{kleinste} strikte bovengrens van $X$.
+\end{proof}
+
+\end{document}

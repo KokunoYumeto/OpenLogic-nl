@@ -1,0 +1,109 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sth}{spine}{foundation}
+
+\olsection{Fundering}
+
+We zijn pas \emph{bijna} klaar, en nog niet \emph{helemaal}, omdat niets
+in $\ZFminus$ garandeert dat \emph{elke} verzameling in een of andere
+$V_\alpha$ zit, dat wil zeggen dat elke verzameling bij een of ander
+stadium wordt gevormd.
+
+Nu kan het ons in tamelijk eenvoudige (wiskundige) zin niets
+\emph{schelen} of er buiten de hiërarchie nog verzamelingen zijn. (Als die
+er zijn, kunnen we ze gewoon negeren.) Maar we hebben ons \emph{begrip}
+van verzameling gemotiveerd met de gedachte dat elke verzameling bij een of
+ander stadium wordt gevormd (zie \stageshier{} in \olref[z][story]{sec}).
+We willen dus de mogelijkheid uitsluiten dat er verzamelingen buiten de
+hiërarchie vallen. Daarom moeten we een nieuw axioma toevoegen, dat
+waarborgt dat elke verzameling ergens in de hiërarchie voorkomt.
+
+Omdat de $V_\alpha$'s onze stadia zijn, zouden we kunnen overwegen
+eenvoudigweg het volgende als axioma toe te voegen:
+
+\begin{defish}
+\emph{Regulariteit.} $\forall A \exists \alpha\, A \subseteq V_\alpha$
+\end{defish}
+
+Dit zou een volkomen redelijke aanpak zijn. Om redenen die we in de
+volgende paragraaf uitleggen, nemen we in plaats daarvan echter een ander
+axioma aan:
+
+\begin{axiom}[Fundering]
+$(\forall A \neq \emptyset)(\exists B \in A)A \cap B = \emptyset$.
+\end{axiom}
+
+Met enige moeite kunnen we (in $\ZFminus$) laten zien dat Regulariteit uit
+Fundering volgt:
+\begin{defn}
+Laat voor elke verzameling $A$:
+\begin{align*}
+	\text{cl}_0(A) &= A,\\
+	\text{cl}_{n+1}(A) &= \bigcup \text{cl}_n(A),\\
+	\text{trcl}(A) &= \bigcup_{n < \omega} \text{cl}_{n}(A).
+\end{align*}
+We noemen $\text{trcl}(A)$ de \emph{transitieve afsluiting} van $A$.
+\end{defn}
+\noindent
+De naam ``transitieve afsluiting'' is goed gekozen:
+\begin{prop}\ollabel{subsetoftrcl}
+$A \subseteq \trcl{A}$ en $\trcl{A}$ is een transitieve verzameling.
+\end{prop}
+
+\begin{proof}
+Het is duidelijk dat $A = \text{cl}_0(A) \subseteq \text{trcl}(A)$. En als
+$x \in b \in \trcl{A}$, dan $b \in \text{cl}_n(A)$ voor een $n$, dus $x
+\in \text{cl}_{n+1}(A) \subseteq \text{trcl}(A)$.
+\end{proof}
+
+\begin{lem}\ollabel{lem:TransitiveWellFounded}
+Als $A$ een transitieve verzameling is, dan is er een $\alpha$ waarvoor $A
+\subseteq V_\alpha$.
+\end{lem}
+
+\begin{proof}
+Met de definitie van ``$\supstrict(X)$'' uit
+\olref[ordinals][opps]{defsupstrict} in gedachten definiëren we twee
+verzamelingen:
+\begin{align*}
+	D  &= \Setabs{x \in A}{\forall \delta\ x \nsubseteq V_\delta}\\
+	\alpha &= \supstrict\Setabs{\delta}{(\exists x \in A)
+	(x \subseteq V_\delta \land (\forall \gamma \in \delta)x \nsubseteq V_\gamma)}
+\end{align*}
+Stel dat $D = \emptyset$. Als $x \in A$, dan is er dus een $\delta$ waarvoor $x \subseteq V_\delta$ en, wegens de welordening van de ordinaalgetallen, $(\forall \gamma \in \delta)x \nsubseteq V_\gamma$; daarom $\delta \in \alpha$, en dus $x \in V_\alpha$ volgens
+\olref[spine][Valphabasic]{Valphabasicprops}. Dus $A \subseteq
+V_{\alpha}$, zoals we wilden aantonen.
+
+Het volstaat dus te laten zien dat $D = \emptyset$. Stel voor een bewijs
+uit het ongerijmde van niet. Volgens Fundering is er een $B \in D
+\subseteq A$ waarvoor $D \cap B = \emptyset$. Als $x \in B$, dan $x \in
+A$, omdat $A$ transitief is, en omdat $x \notin D$, volgt dat $\exists
+\delta\ x \subseteq V_\delta$. Laat nu dus
+\[
+	\beta = \supstrict\Setabs{\delta}{(\exists x \in b)(x \subseteq V_\delta \land (\forall \gamma < \delta)x \nsubseteq V_\gamma)}.
+\]
+Net als hierboven volgt dat $B \subseteq V_\beta$, in tegenspraak met de
+bewering dat $B \in D$.	
+\end{proof}
+
+\begin{thm}\ollabel{zfentailsregularity}
+Regulariteit geldt.
+\end{thm}
+
+\begin{proof}
+Neem een vaste $A$. Nu $A \subseteq \trcl{A}$ volgens \olref{subsetoftrcl}, en $\trcl{A}$ is transitief. Volgens \olref{lem:TransitiveWellFounded} is er dus een $\alpha$ waarvoor $A \subseteq \trcl{A} \subseteq V_\alpha$.
+\end{proof}
+
+Deze resultaten laten zien dat $\ZFminus$ de implicatie
+$\emph{Fundering}\Rightarrow\emph{Regulariteit}$ bewijst. In
+\olref[spine][rank]{zfminusregularityfoundation} zullen we laten zien dat
+$\ZFminus$ ook $\emph{Regulariteit}\Rightarrow\emph{Fundering}$ bewijst.
+Fundering en Regulariteit zijn dus \emph{equivalent} (modulo $\ZFminus$).
+Maar dat betekent dat we Fundering, gegeven $\ZFminus$, kunnen
+rechtvaardigen door op te merken dat het equivalent is met Regulariteit.
+En Regulariteit kunnen we onmiddellijk rechtvaardigen op grond van
+\stageshier{}. 
+
+\end{document}

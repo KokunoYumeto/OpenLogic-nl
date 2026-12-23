@@ -1,0 +1,59 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{pt}{nor}{int}
+
+\olsection{Inleiding}
+
+Wie een implicatie~$!A \lif !B$ heeft bewezen, kan die misschien met
+\Elim{\lif} gebruiken in !!a{proof} van~$!B$. Daarvoor is natuurlijk ook
+!!a{proof}~$\delta_1$ van~$!A$ nodig. Het !!{proof}~$\delta_1$ van~$!A \lif
+!B$ eindigt hoogstwaarschijnlijk met~\Intro{\lif}, een regel die
+!!a{proof}~$\delta_2$ van~$!B$ uit de openstaande aanname~$!A$ omzet in een
+bewijs van~$!A \lif !B$. Als dat zo is, heeft het uiteindelijke !!{proof} de
+vorm
+\[
+\AxiomC{$\Discharge{!A}{x}$}
+\RightLabel{$\delta_2$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+Deze strategie is weliswaar efficiënt, omdat iets wordt hergebruikt dat er
+al was (!!a{proof} van~$!A \lif !B$), maar het !!{proof} zelf is dat niet.
+Het lijkt een omweg om $!A \lif !B$ te introduceren en meteen daarna weer te
+elimineren. Er zou een directere manier moeten zijn om~$!B$ te !!{prove}.
+
+Die is er inderdaad altijd. ``Omwegen'' zoals deze, waarbij een
+!!{introduction}{}regel onmiddellijk wordt gevolgd door een
+!!{elimination}{}regel, kunnen altijd uit~!!{proof}s in natuurlijke deductie
+worden verwijderd. Dit heet \emph{normalisatie}, en het resultaat is een
+\emph{normaal} !!{proof} (of !!a{proof} \emph{in normaalvorm}).
+
+Het bewijs van dit resultaat is, net als dat van de snede-eliminatiestelling
+in de sequentencalculus, tamelijk ingewikkeld, en we moeten er veel gevallen
+voor nagaan. Voor de klassieke logica, \Log{N1c}, is het moeilijker te
+bewijzen dan voor de intuïtionistische, \Log{N1i}. Zoals snede-eliminatie
+laat zien dat men met de regel \Cut{} in de sequentencalculus niet meer kan
+!!{prove} dan zonder, zo laat normalisatie zien dat men met omwegen niet meer
+kan bewijzen dan wanneer men ze vermijdt. Er zijn nog meer overeenkomsten:
+normale !!{proof}s kunnen veel langer zijn dan het kortste !!{proof} met
+omwegen van hetzelfde resultaat, net zoals !!{proof}s in de sequentencalculus
+met sneden veel korter kunnen zijn dan het kortste snedevrije !!{proof}. De
+sub!!{formula}-eigenschap, dat men een resultaat altijd kan !!{prove} met
+!!a{proof} waarin alleen sub!!{formula}s van dat resultaat voorkomen, volgt
+voor natuurlijke deductie uit normalisatie, net zoals zij voor de
+sequentencalculus uit snede-eliminatie volgt.
+
+\end{document}

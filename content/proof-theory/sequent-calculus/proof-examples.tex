@@ -1,0 +1,347 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: proof-examples
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{pt}{seq}{ex}
+
+\olsection{Voorbeelden van bewijzen}
+
+Om !!{proof}s van sequenten te geven, is het meestal handig om vanuit de
+eindsequent naar boven te werken: men kiest !!a{formula} daarin als de actieve !!{formula},
+schrijft de premissen van de bijbehorende regel boven de
+sequent, en herhaalt dit tot men bij axioma's uitkomt. Stel bijvoorbeeld
+dat we de volgende sequent willen bewijzen:
+\[(!C \land !D) \lif !E \Sequent !C \lif (!D \lif !E)\]
+Bekijk $!C \lif (!D \lif !E)$: deze formule heeft de vorm $!A \lif !B$ en
+staat rechts in de sequent. Als we de hele sequent in overeenstemming
+brengen met de regel $\RightR{\lif}$ van \Log{G1c},
+\[\Axiom$ !A, \Gamma \fCenter \Delta, !B$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A \lif !B $
+\DisplayProof\]
+dan ligt het voor de hand om $\Gamma = \{!C \lif (!D \lif !E)\}$, $\Delta =
+\emptyset$, $!A \ident !C$ en $!B \ident !D \lif !E$ te nemen. De laatste
+afleidingsstap van een bewijs zou dus kunnen zijn:
+\[\Axiom$ !C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof\]
+Als we dit herhalen, nu met $!D \lif !E$ als actieve formule, krijgen we
+\[\Axiom$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof\]
+Nu moeten we $(!C \land !D) \lif !E$ aanpakken, en daarvoor gebruiken we de
+regel $\LeftR{\lif}$ van \Log{G1c},
+\[\Axiom$ \Gamma \fCenter \Delta, !A$
+\Axiom$ !B, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$ !A \lif !B, \Gamma \fCenter \Delta$
+\DisplayProof\]
+Dat brengt ons bij
+\[\Axiom$!D, !C \fCenter !E, !C \land !D$
+\Axiom$!D, !C, !E \fCenter !E$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof\]
+Als we de !!{formula} $!C \land !D$ in de sequent linksboven als hoofdformule nemen en de regel
+$\RightR{\land}$ gebruiken, krijgen we
+\[
+\Axiom$!D, !C \fCenter !E, !C$
+\Axiom$!D, !C \fCenter !E, !D$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!D, !C \fCenter !E, !C \land !D$
+\Axiom$!D, !C, !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\BinaryInf$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof
+\]
+Tot zover gaat het goed. Merk op dat alles wat we hebben gedaan ook in
+\Log{G3c} werkt, want de regels die we tot nu toe hebben gebruikt, zijn in
+\Log{G1c} en~\Log{G3c} hetzelfde. We hebben nu een fragment van
+!!a{proof} waarin alle bovenste sequenten links en rechts dezelfde
+!!{formula} bevatten. Maar het zijn nog niet echt axioma's.
+
+In \Log{G1c} moeten we voor de bovenste sequenten !!{proof}s geven uit
+axioma's van de vorm $!A \Sequent !A$. Dat gaat gemakkelijk met de
+verzwakkingsregels. De bovenste sequent uiterst links, $!D, !C \Sequent !E, !C$, kan
+bijvoorbeeld als volgt worden bewezen:
+\[
+\Axiom$!C \fCenter !C$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !C$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !E, !C$
+\DisplayProof
+\]
+Al met al hebben we !!a{proof} in \Log{G1c} dat er zo uitziet:
+\[
+\Axiom$!C \fCenter !C$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !C$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !E, !C$
+\Axiom$!D \fCenter !D$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !D$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !E, !D$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!D, !C \fCenter !E, !C \land !D$
+\Axiom$!E \fCenter !E$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!C, !E \fCenter !C$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!D, !C, !E \fCenter !E$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof
+\]
+De structuur van dit bewijs (en in het bijzonder de hoogte ervan) hangt
+niet af van wat de !!{formula}s $!C$, $!D$ en~$!E$ zijn. We kunnen deze
+symbolen in het !!{proof} hierboven vervangen door willekeurige
+!!{formula}s, en het resultaat is nog steeds !!a{proof} in~\Log{G1c}. Het
+bewijs in \Log{G1c} is \emph{schematisch}.
+
+In \Log{G3c} zijn de axioma's sequenten van de vorm $!A, \Gamma \Sequent
+\Delta, !A$, waarbij $!A$ atomair moet zijn. Hoewel $!D, !C \Sequent
+!E, !C$ eruitziet als een axioma van \Log{G3c} ($\Gamma = \{!D\}$; $\Delta =
+\{!E\}$), is het dus alleen \emph{echt} een axioma als $!C$ inderdaad
+atomair is. Ons bewijsfragment is alleen een volledig bewijs in \Log{G3c}
+als $!C$, $!D$ en $!E$ atomaire !!{formula}s zijn.
+
+Strikt genomen hebben we dus niet aangetoond dat
+\[\Log{G1c} \Proves (!C \land !D) \lif !E \fCenter !C \lif (!D \lif
+!E),\]
+maar in de praktijk is dit alles wat we hoeven te doen (en kunnen doen).
+Elke sequent van de vorm $!A, \Gamma \Sequent \Delta, !A$ is namelijk
+bewijsbaar in \Log{G3c}, ook als $!A$ zelf niet atomair is. Dat kunnen we
+aantonen met inductie naar de diepte~$\depth{!A}$ van~$!A$.
+
+\begin{defn}\ollabel{defn:depth}
+De \emph{diepte}~$\depth{!A}$ van !!a{formula} is als volgt gedefinieerd:
+\begin{enumerate}
+  \item Als $!A$ atomair is, dan $\depth{!A} = 0$.
+  \item Als $!A \ident \lnot !B$, $!A \ident \lforall[x][A]$ of
+  $!A \ident \lexists[x][A]$, dan $\depth{!A} = \depth{!B} + 1$.
+  \item Als $!A \ident (!B \land !C)$, $(!B \lor !C)$ of $(!B \lif
+  !C)$, dan $\depth{!A} = \max(\depth{!B},\depth{!C}) + 1$.
+\end{enumerate}
+\end{defn}
+
+Het is niet moeilijk te bewijzen dat $\depth{A(x)} = \depth{A(t)}$ voor
+elke term~$t$. Voor ons is van belang dat in elke regel de diepte van de
+hoofdformule altijd groter is dan die van de actieve !!{formula}s. Zo
+geldt bijvoorbeeld:
+\begin{align*}
+\depth{P(x)} = \depth{P(a)} & = 0,\\
+\depth{\lforall[x][P(x)]} & = 1,\\
+\depth{(\lforall[x][P(x)] \lif P(a))} & = \max(1,0) + 1 = 2.
+\end{align*}
+Hiervan kunnen we gebruikmaken om resultaten te bewijzen met inductie
+naar~$\depth{!A}$, zoals het volgende.
+
+\begin{prop}\ollabel{prop:G1c-axioms}
+Voor elke~$!A$ is er !!a{proof} in $\Log{G1c}$ van $!A \Sequent !A$
+waarin alle axioma's atomair zijn.
+\end{prop}
+
+\begin{proof}
+  Met inductie naar~$\depth{!A}$. Als $\depth{!A} = 0$, dan is $!A$
+  atomair en is $!A \Sequent !A$ zelf al !!a{proof} in~\Log{G1c} van de
+  vereiste vorm. Als $\depth{!A} > 0$, dan is $!A$ opgebouwd uit
+  !!{formula}s van kleinere diepte, bijvoorbeeld $!A \ident \lnot !B$,
+  $!A \ident (!B \land !C)$ of $!A \ident \lforall[x][A(x)]$. De
+  inductiehypothese luidt dat voor alle $!D$ met
+  $\depth{!D} < \depth{!A}$ geldt dat
+  $\Log{G1c} \Proves !D \Sequent !D$ vanuit atomaire axioma's.
+
+  Als $!A \ident \lnot !B$, dan $\depth{!B} < \depth{!A}$, en volgens de
+  inductiehypothese is er in \Log{G1c} !!a{proof}~$\pi_1$ van $!B \Sequent !B$ vanuit atomaire
+  axioma's. Dat kunnen we als volgt uitbreiden tot
+  !!a{proof} van $\lnot !B \Sequent \lnot !B$:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B \fCenter !B$
+  \RightLabel{\LeftR{\lnot}}
+  \UnaryInf$\lnot !B, !B \fCenter $
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\lnot !B \fCenter \lnot !B$
+  \DisplayProof
+\]
+
+  Als $!A \ident (!B \land !C)$, dan $\depth{!B} < \depth{!A}$ en
+  $\depth{!C} < \depth{!A}$. Volgens de inductiehypothese zijn er in \Log{G1c}
+  !!{proof}s~$\pi_1$ en~$\pi_2$ van $!B \Sequent !B$ en $!C \Sequent !C$ vanuit atomaire
+  axioma's. Die kunnen we als volgt uitbreiden
+  tot !!a{proof} van $!B \land !C \Sequent !B \land !C$:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B \fCenter !B$
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!B, !C \fCenter !B$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!B \land !C, !C\fCenter !B$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!B \land !C, !B \land !C \fCenter !B$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!C \fCenter !C$
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!B, !C \fCenter !C$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!B \land !C, !C \fCenter !C$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!B \land !C, !B \land !C \fCenter !C$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$!B \land !C \fCenter !B \land !C$
+  \RightLabel{\LeftR{\Contraction}}
+  \UnaryInf$!B \land !C \fCenter !B$
+  \DisplayProof
+  \]
+
+  Stel nu dat $!A \ident \lforall[x][B(x)]$. Neem !!a{constant}~$c$ dat
+  niet voorkomt in $\lforall[x][B(x)]$. Dan $\depth{B(c)} =
+  \depth{!B(x)} < \depth{!A}$, en volgens de inductiehypothese is er in \Log{G1c}
+  !!a{proof}~$\pi_1$ van $!B(c) \Sequent !B(c)$ vanuit atomaire axioma's. Dat kunnen we als
+  volgt uitbreiden tot !!a{proof} van
+  $\lforall[x][B(x)] \Sequent \lforall[x][B(x)]$:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B(c) \fCenter !B(c)$
+  \RightLabel{\LeftR{\lforall}}
+  \UnaryInf$\lforall[x][!B(x)] \fCenter !B(c)$
+  \RightLabel{\RightR{\lforall}}
+  \UnaryInf$\lforall[x][!B(x)] \fCenter \lforall[x][!B(x)]$
+  \DisplayProof
+\]
+
+  De overige gevallen laten we als oefening.
+\end{proof}
+
+\begin{prob}
+  Voltooi het bewijs van \olref{prop:G1c-axioms} door de gevallen uit te
+  werken waarin $!A \ident (!B \lor !C)$, $!A \ident (!B \lif !C)$ en
+  $!A \ident \lexists[x][B(x)]$.
+\end{prob}
+
+Voor ons doel hadden we in het geval waarin $!A \ident \lnot !B$ ook het
+!!{proof}
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!B \fCenter !B$
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\fCenter !B, \lnot !B$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !B \fCenter \lnot !B$
+\DisplayProof
+\]
+kunnen gebruiken. Er zijn echter sequentensystemen waarin dat niet zou
+hebben gewerkt. De intuïtionistische sequentencalculus \Log{G1i} is gelijk
+aan \Log{G1c}, met de beperking dat er rechts in een sequent ten hoogste
+één !!{formula} mag staan. Als $\Delta = \emptyset$, dan zou het eerste
+!!{proof} ook !!a{proof} in~\Log{G1i} zijn, maar het tweede niet, omdat
+een van de sequenten rechts zowel $!B$ als~$\lnot !B$ bevat.
+
+Merk op dat we zelfs in \Log{G1c} de regels niet in een andere volgorde
+hadden kunnen gebruiken in het geval waarin
+$!A \ident \lforall[x][!B(x)]$. Het volgende is \emph{geen} !!{proof}:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B(c) \fCenter !B(c)$
+  \RightLabel{\RightR{\lforall}}
+  \UnaryInf$!B(c) \fCenter \lforall[x][!B(x)]$
+  \RightLabel{\LeftR{\lforall}}
+  \UnaryInf$\lforall[x][!B(x)] \fCenter \lforall[x][!B(x)]$
+  \DisplayProof
+\]
+want de eigenvariabelevoorwaarde voor~$\RightR{\lforall}$ is geschonden.
+
+\begin{prop}\ollabel{prop:G3c-axioms}
+Elke sequent van de vorm $!A, \Gamma
+\Sequent \Delta, !A$ (waarbij $!A$ \emph{niet} noodzakelijk atomair is) is
+bewijsbaar in~\Log{G3c}.
+\end{prop}
+
+\begin{proof}
+Het bewijs lijkt sterk op dat van \olref{prop:G1c-axioms}, maar we moeten
+voorzichtig zijn met de inductiehypothese. Het geval waarin $n =
+\depth{!A} = 0$ is opnieuw eenvoudig. Als $n=0$, dan is $!A$ atomair en is
+$!A, \Gamma \Sequent \Delta, !A$ een axioma van~\Log{G3c}.
+
+Stel nu dat $n>0$. We onderscheiden weer gevallen. De inductiehypothese
+luidt: voor alle $!D$ met $\depth{!D} < n$ en alle $\Pi$ en $\Lambda$
+geldt $\Log{G3c} \Proves !D, \Pi \Sequent \Lambda, !D$. We behandelen hier
+het geval $!A \ident (!B \land !C)$. We gebruiken de inductiehypothese
+twee keer: een keer voor $!D = !B$, $\Pi = !C, \Gamma$ en $\Lambda
+= \Delta$, wat !!a{proof}~$\pi_1$ geeft van $!B, !C, \Gamma \Sequent
+\Delta, !B$, en een keer voor $!D = !C$, $\Pi = !B, \Lambda$ en $\Lambda
+= \Delta$, wat !!a{proof}~$\pi_2$ geeft van $!B, !C, \Gamma \Sequent
+\Delta, !C$. Het !!{proof} van~$!B \land !C, \Gamma \Sequent
+\Delta, !B \land !C$ is dan:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!B, !C, \Gamma \fCenter \Delta, !B$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!B \land !C, \Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!B, !C, \Gamma \fCenter \Delta, !C$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!B \land !C, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!B \land !C, \Gamma \fCenter \Delta, !B \land !C$
+\DisplayProof
+\]
+
+Kies voor $!A \ident \lforall[x][!B(x)]$ !!a{constant} dat niet voorkomt
+in~$\lforall[x][!B(x)]$, $\Gamma$ of~$\Delta$. Pas de inductiehypothese toe
+voor $!D = !B(c)$, $\Pi = \lforall[x][!B(x)], \Gamma$ en
+$\Lambda = \Delta$. Dat geeft !!a{proof}~$\pi_1$ van $!B(c),
+\lforall[x][!B(x)], \Gamma \Sequent \Delta, !B(c)$, waaruit we het
+volgende verkrijgen:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!B(c), \lforall[x][!B(x)], \Gamma \fCenter \Delta, !B(c)$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$\lforall[x][!B(x)], \Gamma \fCenter \Delta, !B(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$\lforall[x][!B(x)], \Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\DisplayProof
+\]
+Aan de eigenvariabelevoorwaarde voor $\RightR{\lforall}$ is voldaan door de
+manier waarop we~$c$ hebben gekozen.
+\end{proof}
+
+\begin{prob}
+  Zet het bewijs van \olref{prop:G3c-axioms} voort door de gevallen uit te
+  werken waarin $!A \ident (!B \lif !C)$ en $!A \ident
+  \lexists[x][B(x)]$.
+\end{prob}
+
+\end{document}

@@ -1,0 +1,55 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: truth-values
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{lam}{ldf}{tvr}
+\olsection{Waarheidswaarden en relaties}
+
+In de zuivere lambda-calculus kunnen we waarheidswaarden als volgt coderen:
+\begin{align*}
+  \fn{true} & \ident \lambd[x][\lambd[y][x]]\\
+  \fn{false} & \ident \lambd[x][\lambd[y][y]]
+\end{align*}
+
+Waarheidswaarden worden voorgesteld als \emph{selectoren}, dat wil zeggen functies die twee argumenten aannemen en een ervan teruggeven. De waarheidswaarde $\fn{true}$ kiest haar eerste argument, en $\fn{false}$ haar tweede. Zo reduceert
+$\fn{true}\, M N$ altijd tot $M$, terwijl $\fn{false}\, M N$ altijd tot~$N$ reduceert.
+
+\begin{defn}
+We noemen een relatie $R \subseteq \Nat^k$ !!{lambda definable} als er een term~$R$ is waarvoor geldt
+\begin{align*}
+  R\, \num{n_1} \dots \num{n_k} & \bred \fn{true}
+  \intertext{als $R(n_1, \dots, n_k)$, en}
+  R\, \num{n_1} \dots \num{n_k} & \bred \fn{false}
+\end{align*}
+in de overige gevallen.
+\end{defn}
+
+De relatie $\fn{IsZero} = \{0\}$, die geldt voor $0$ en voor $0$ alleen, is bijvoorbeeld !!{lambda definable} door
+\[
+  \fn{IsZero} \ident \lambd[n][n (\lambd[x][\fn{false}])\, \fn{true}].
+\]
+Hoe werkt dit? Omdat Church-getallen als iteratoren zijn gedefinieerd (functies die hun eerste argument $n$~keer op het tweede toepassen), kiezen we $\fn{true}$ als beginwaarde, en bij elke iteratiestap geven we $\fn{false}$ terug, wat het
+resultaat van de vorige iteratie ook was. Deze stap wordt $n$ keer op de beginwaarde toegepast, en het resultaat is $\fn{true}$ dan en slechts dan als de stap helemaal niet wordt toegepast, dus als $n = 0$.
+
+Op grond van deze voorstelling van waarheidswaarden kunnen we ook enkele waarheidsfuncties definiëren. Hier zijn er twee, de voorstellingen van de negatie en de conjunctie:
+\begin{align*}
+  \fn{Not} & \ident \lambd[x][x\, \fn{false}\, \fn{true}]\\
+  \fn{And} & \ident \lambd[x][\lambd[y][xy \,\fn{false}]]
+\end{align*}
+De functie ``$\fn{Not}$'' neemt één argument aan, en geeft $\fn{true}$ terug als het argument $\fn{false}$ is, en $\fn{false}$ als het argument~$\fn{true}$ is. De functie ``$\fn{And}$'' neemt twee waarheidswaarden als argument aan en moet
+$\fn{true}$ teruggeven dan en slechts dan als beide argumenten~$\fn{true}$ zijn. Waarheidswaarden worden voorgesteld als selectoren (zoals hierboven beschreven). Als $x$ een waarheidswaarde is en op twee argumenten wordt toegepast, is het
+resultaat dus het eerste argument als $x$ gelijk is aan $\fn{true}$, en anders het tweede. Nu neemt $\fn{And}$ haar twee argumenten $x$ en $y$ aan, en geeft zij op haar beurt $y$ en $\fn{false}$ door aan haar eerste argument~$x$. Als we
+aannemen dat $x$ een waarheidswaarde is, is het resultaat~$y$ als $x$ gelijk is aan $\fn{true}$, en $\fn{false}$ als $x$ gelijk is aan $\fn{false}$, en dat is precies wat we willen.
+
+Merk op dat we hier aannemen dat alleen waarheidswaarden als argumenten van $\fn{And}$ worden gebruikt. Krijgt zij andere termen, dan kan het heel goed zijn dat het resultaat (dat wil zeggen de normaalvorm, als die bestaat) geen
+waarheidswaarde is.
+
+\begin{prob}
+  Definieer de functies $\fn{Or}$ en $\fn{Xor}$, die de waarheidsfuncties van de inclusieve en de exclusieve disjunctie voorstellen, met behulp van de codering van waarheidswaarden als $\lambd$-termen.
+\end{prob}
+
+\end{document}

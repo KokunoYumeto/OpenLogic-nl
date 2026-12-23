@@ -1,0 +1,164 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{pt}{seq}{qua}
+
+\olsection{Reguliere bewijzen en substitutie}
+
+De kwantorregels brengen enkele complicaties met zich mee door de
+``eigenvariabelevoorwaarden'' die gelden voor de regels \LeftR{\lexists}
+en~\RightR{\lforall}. De meeste daarvan kunnen we ondervangen door ervoor te
+zorgen dat het !!{constant}~$a$ in deze afleidingsstappen nooit opnieuw
+wordt gebruikt. Daartoe voeren we de volgende definitie in.
+
+\begin{defn}
+!!^a{proof}~$\pi$ in \Log{G1c} of \Log{G3c} is \emph{regulier} als
+\begin{enumerate}
+  \item geen eigenvariabele~$a$ wordt gebruikt als eigenvariabele van meer
+  dan één afleidingsstap \LeftR{\lexists} of~\RightR{\lforall}, en
+  \item als $a$ de eigenvariabele is van een afleidingsstap
+  \LeftR{\lexists} of~\RightR{\lforall}, dan komt $a$ in~$\pi$ alleen boven
+  die afleidingsstap voor.
+\end{enumerate}
+\end{defn}
+
+\begin{lem}\ollabel{lem:subst-regular} Als $\pi$ regulier is en eindigt in
+$\Gamma \Sequent \Delta$, als $c$ !!a{constant} is dat in~$\pi$ niet als
+eigenvariabele wordt gebruikt, en als $t$~een term is die geen
+eigenvariabelen van~$\pi$ bevat, dan is $\Subst{\pi}{t}{c}$, dat uit~$\pi$
+ontstaat door elk voorkomen van~$c$ te vervangen door~$t$, een regulier
+!!{proof}. De eindsequent van $\Subst{\pi}{t}{c}$ is $\Subst{\Gamma}{t}{c}
+\Sequent \Subst{\Delta}{t}{c}$, waarbij $\Subst{\Gamma}{t}{c} =
+\Setabs{!A(t)}{!A(c) \in \Gamma}$.
+\end{lem}
+
+\begin{proof}
+  Met inductie naar $\pheight{\pi}$. Als $\pheight{\pi} = 0$, dan bestaat
+  $\pi$ alleen uit een axioma. Dan is ook $\Subst{\pi}{t}{c}$ een axioma,
+  want elke !!{formula}~$!A(c)$ daarin gaat over in $!A(t)$.
+
+  Als $\pheight{\pi} > 0$, onderscheiden we gevallen naar de laatste
+  afleidingsstap in~$\pi$. De gevallen voor de structurele regels (in
+  \Log{G1c}) en de logische regels voor de propositionele connectieven zijn
+  eenvoudig en laten we als oefening. We beschouwen de gevallen waarin
+  $\pi$ eindigt met een kwantorstap.
+  \begin{enumerate}
+    \item Als de laatste afleidingsstap $\RightR{\lforall}$ is, dan is
+    $\pi$ van de vorm
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi'$}
+    \Deduce$\Gamma(c) \fCenter \Delta'(c), !A(a,c)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma(c) \fCenter \Delta'(c), \lforall[x][!A(x,c)]$
+    \DisplayProof
+    \]
+    Volgens de inductiehypothese is $\Subst{\pi'}{t}{c}$ een regulier
+    !!{proof} van $\Gamma(t) \fCenter \Delta'(t), !A(a,t)$. Omdat $a$ een
+    eigenvariabele van~$\pi$ is, komt $a$~niet voor in~$t$. Daarom is de
+    laatste afleidingsstap in $\Subst{\pi}{t}{c}$,
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\pi'}{t}{c}$}
+    \Deduce$\Gamma(t) \fCenter \Delta'(t), !A(a,t)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma(t) \fCenter \Delta'(t), \lforall[x][!A(x,t)]$
+    \DisplayProof
+    \]
+    correct: de conclusie bevat~$a$ niet.
+    \item Als de laatste afleidingsstap $\LeftR{\lforall}$ in \Log{G3c}
+    is, dan is $\pi$ van de vorm
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi'$}
+    \Deduce$!A(s(c),c), \lforall[x][!A(x,c)], \Gamma(c) \fCenter \Delta'(c)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x,c)], \Gamma(c) \fCenter \Delta'(c)$
+    \DisplayProof
+    \]
+    Volgens de inductiehypothese is $\Subst{\pi'}{t}{c}$ een regulier
+    !!{proof} van $!A(s(t),t), \lforall[x][!A(x,t)], \Gamma(t) \fCenter
+    \Delta'(t)$. De laatste afleidingsstap in
+    $\Subst{\pi}{t}{c}$,
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\pi'}{t}{c}$}
+    \Deduce$!A(s(t),t), \lforall[x][!A(x,t)], \Gamma(t) \fCenter \Delta'(t)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x,t)], \Gamma(t) \fCenter \Delta'(t)$
+    \DisplayProof
+    \]
+    is correct. Het geval van \LeftR{\lforall} in~\Log{G1c} verloopt
+    analoog, maar is iets minder ingewikkeld.
+    \item De laatste afleidingsstap is \RightR{\lexists} of
+    \LeftR{\lexists}: oefening.
+  \end{enumerate}
+  In elk van deze gevallen hebben we een sequent toegevoegd aan het eind
+  van een regulier !!{proof} (of van twee reguliere !!{proof}s, bij regels
+  met twee premissen). De nieuwe sequent verschilt alleen van de eindsequent
+  van $\pi$ doordat $c$ is vervangen door de term~$t$. Bovendien zijn de
+  eigenvariabelen van $\pi$ en $\Subst{\pi}{t}{c}$ dezelfde. Omdat we hebben
+  aangenomen dat $t$ geen eigenvariabele van~$\pi$ bevat, bevat de nieuwe
+  eindsequent geen eigenvariabele van $\Subst{\pi}{t}{c}$. Dus is
+  $\Subst{\pi}{t}{c}$ regulier.
+\end{proof}
+
+\begin{prop}
+Als $\pi$ !!a{proof} in \Log{G1c} of \Log{G3c} is, dan is er een regulier
+!!{proof}~$\pi'$ met dezelfde structuur (en in het bijzonder dezelfde
+!!{height}), dat alleen van $\pi$ verschilt doordat eigenvariabelen zijn
+vervangen.
+\end{prop}
+
+\begin{proof}
+Alleen voor dit bewijs noemen we een eigenvariabelestap van~$\pi$
+\emph{schoon} als de eigenvariabele ervan niet de eigenvariabele van een
+andere afleidingsstap is en ook nergens in~$\pi$ voorkomt behalve in het
+directe deel!!{proof} van die afleidingsstap; anders noemen we hem
+\emph{vuil}. Laat $n$ het aantal vuile eigenvariabelestappen in~$\pi$ zijn.
+We laten met inductie naar~$n$ zien dat $\pi$~kan worden omgezet in het
+vereiste reguliere !!{proof}~$\pi'$. Als $n=0$, dan zijn alle
+eigenvariabelestappen in~$\pi$ schoon, dus is $\pi$ regulier en valt er
+niets te bewijzen. In het andere geval kiezen we een hoogste eigenvariabelestap, bijvoorbeeld
+\RightR{\lforall}. Het deel!!{proof}~$\pi_1$ van~$\pi$ dat
+daarin eindigt, is van de vorm
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\Gamma \fCenter \Delta, !A(c)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+    \DisplayProof
+    \]
+Merk op dat $c$ een eigenvariabele is en dus niet voorkomt in~$\Gamma$,
+$\Delta$ of $\lforall[x][!A(x)]$. Het bewijs $\pi_2$ is regulier, want het
+bevat helemaal geen eigenvariabelestappen. Laat $a$ !!a{constant} zijn dat
+niet in~$\pi$ voorkomt. Volgens \olref{lem:subst-regular} is
+$\Subst{\pi_2}{a}{c}$ een regulier bewijs van $\Gamma \fCenter \Delta,
+!A(a)$, waarop we~$\RightR{\lforall}$ kunnen toepassen. Als we $\pi_1$
+in~$\pi$ vervangen door het bewijs $\pi_1'$,
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\pi_2}{a}{c}$}
+    \Deduce$\Gamma \fCenter \Delta, !A(a)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+    \DisplayProof
+    \]
+dan hebben we een vuile eigenvariabelestap vervangen door een schone, en
+het enige verschil is dat de eigenvariabele $c$ is vervangen door~$a$. Het
+bewijs dat zo ontstaat, heeft $n-1$ vuile eigenvariabelestappen, en het
+resultaat volgt uit de inductiehypothese.
+\end{proof}
+
+We zullen ons niet uitdrukkelijk op de zojuist bewezen propositie beroepen,
+maar we nemen steeds aan dat alle !!{proof}s die we beschouwen, regulier
+zijn: als ze dat niet zijn, kunnen we altijd eigenvariabelen vervangen om
+ze regulier te maken.
+
+\end{document}

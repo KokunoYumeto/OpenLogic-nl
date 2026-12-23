@@ -1,0 +1,87 @@
+% Part: normal-modal-logic
+% Chapter: frame-definability
+% Section: first-order-definability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{nml}{frd}{fol}
+
+\olsection{Definieerbaarheid in de eerste-ordelogica}
+
+We hebben gezien dat een aantal eigenschappen van toegankelijkheidsrelaties
+van frames door modale !!{formula}s kan worden gedefinieerd. Zo wordt de
+symmetrie van frames gedefinieerd door de !!{formula}~\Ax{B}, $p \lif
+\Box\Diamond p$. De voorwaarden die we tot nu toe zijn tegengekomen, kunnen
+alle worden uitgedrukt door eerste-orde!!{formula}s in een !!{language} met
+één enkel tweeplaatsig !!{predicate}. Symmetrie wordt bijvoorbeeld
+gedefinieerd door $\lforall[x][\lforall[y][(\Atom{Q}{x,y} \lif \Atom{Q}{y,
+x})]]$, want een eerste-orde!!{structure}~$\Struct{M}$ met $\Domain{M} =
+W$ en $\Assign{Q}{M} = R$ vervult deze formule dan en slechts dan als $R$
+symmetrisch is. Dit leidt tot de volgende definitie:
+
+\begin{defn}
+  Een klasse~$\mClass{F}$ van frames is \emph{eerste-orde definieerbaar} als
+  er een !!{sentence}~$!A$ is in de eerste-ordetaal met één enkel
+  tweeplaatsig !!{predicate}~$Q$ waarvoor geldt: $\mModel{F} =
+  \tuple{W, R} \in \mClass{F}$ dan en slechts dan als $\Sat{M}{!A}$ in de
+  eerste-orde!!{structure}~$\Struct{M}$ met $\Domain{M} = W$ en
+  $\Assign{Q}{M} = R$.
+\end{defn}
+
+De tot nu toe behandelde eigenschappen en de modale !!{formula}s die ze
+definiëren, blijken uitzonderlijk te zijn. Niet elke !!{formula} definieert
+een eerste-orde definieerbare klasse van frames, en niet elke eerste-orde
+definieerbare klasse van frames is definieerbaar door een modale formule.
+
+Een tegenvoorbeeld voor het eerste is de formule van L\"ob:
+\begin{equation}
+\Box(\Box p \lif p) \lif \Box p. \tag{\Ax{W}}
+\end{equation}
+\Ax{W} definieert de klasse van transitieve en omgekeerd welgefundeerde
+frames. Een relatie is welgefundeerd als er geen oneindige rij $w_1$, $w_2$,
+\dots{} is waarvoor $Rw_2w_1$, $Rw_3w_2$, \dots. Zo is de relatie $<$
+op~$\Nat$ welgefundeerd, maar de relatie $<$ op~$\Int$ niet. Een relatie is
+omgekeerd welgefundeerd dan en slechts dan als haar inverse welgefundeerd
+is. De omgekeerd welgefundeerde relaties zijn dus de relaties waarvoor er
+geen oneindige rij $w_1$, $w_2$, \dots{} is met $Rw_1w_2$, $Rw_2w_3$, \dots.
+
+Er is echter geen eerste-orde!!{formula} die de transitieve, omgekeerd
+welgefundeerde relaties definieert. Stel namelijk dat~$\Sat{M}{!F}$ dan en
+slechts dan als $R = \Assign{Q}{M}$ transitief en omgekeerd welgefundeerd
+is. Laat $!A_n$ de volgende !!{formula} zijn:
+\[
+(\Atom{Q}{a_1,a_2} \land \dots \land
+    \Atom{Q}{a_{n-1},a_{n}})
+\]
+Beschouw nu de verzameling !!{formula}s
+\[
+\Gamma = \{!F, !A_1, !A_2, \dots\}.
+\]
+Elke eindige deelverzameling van $\Gamma$ is vervulbaar: laat $k$ het
+grootste getal zijn waarvoor $!A_k$ in de deelverzameling zit, en neem
+$\Domain{M_k} = \{1, \dots, k\}$, $\Assign{a_i}{M_k} = i$ en
+$\Assign{Q}{M_k} = <$. Omdat $<$ op $\{1, \dots, k\}$ transitief en
+omgekeerd welgefundeerd is, geldt $\Sat{M_k}{!F}$. Volgens de constructie
+geldt $\Sat{M_k}{!A_i}$ voor alle $i \le k$. Volgens de
+compactheidsstelling voor de eerste-ordelogica is $\Gamma$ dan vervulbaar in
+een zekere !!{structure}~$\Struct{M}$. Omdat $\Sat{M}{!F}$, is de relatie
+$\Assign{Q}{M}$ volgens de aanname omgekeerd welgefundeerd. Maar het is
+duidelijk dat $\Assign{a_1}{M}$, $\Assign{a_2}{M}$, \dots{} een oneindige
+rij zouden vormen van de soort die is uitgesloten als een relatie omgekeerd
+welgefundeerd is.
+
+Een tegenvoorbeeld voor de tweede bewering is de eigenschap van
+universaliteit: voor alle $u$ en $v$ geldt $Ruv$. De universele frames zijn
+eerste-orde definieerbaar door de formule
+$\lforall[x][\lforall[y][\Atom{Q}{x,y}]]$. Er is echter geen modale formule
+die precies op de universele frames geldig is. Dit volgt uit een resultaat
+dat ook op zichzelf interessant is: de formules die geldig zijn op de
+universele frames, zijn precies de formules die geldig zijn op de reflexieve,
+symmetrische en transitieve frames. Er zijn reflexieve, symmetrische en
+transitieve frames die niet universeel zijn, en dus is elke !!{formula} die
+geldig is op alle universele frames, ook geldig op sommige frames die niet
+universeel zijn.
+
+\end{document}

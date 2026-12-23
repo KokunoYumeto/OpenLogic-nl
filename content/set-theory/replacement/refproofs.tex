@@ -1,0 +1,179 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sth}{replacement}{refproofs}
+\olsection{Bijlage: resultaten rond Vervanging}
+
+In deze paragraaf bewijzen we Reflectie binnen $\ZF$. Ook bewijzen we in
+welke zin Reflectie equivalent is met Vervanging. En we bewijzen een
+interessant gevolg van dit alles, over de sterkte van Reflectie en
+Vervanging. \emph{Waarschuwing: dit is met afstand het meest gevorderde
+stuk wiskunde in dit leerboek.}
+
+We beginnen met een lemma waarin we kortheidshalve een \emph{streep boven}
+een letter gebruiken voor rijen variabelen of objecten. Dus:
+``$\overline{a}_k$'' is een afkorting van ``$a_{k_1}$, \dots, $a_{k_n}$'',
+waarbij $n$ uit de context blijkt.
+
+\begin{lem}\ollabel{lemreflection}
+Laat $\phi_i(\overline{v}_i, x)$ voor elke $1 \leq i \leq k$ een
+formule zijn. Dan is er voor elke $\alpha$ een $\beta > \alpha$ waarvoor
+geldt dat voor alle $\overline{a}_1, \ldots, \overline{a}_k \in V_\beta$ en
+elke $1 \leq i \leq k$:
+\[
+	\exists x\phi_i(\overline{a}_i, x) \rightarrow (\exists x \in V_\beta) \phi_i(\overline{a}_i, x)
+\]
+\end{lem}
+
+\begin{proof}
+We definiëren als volgt een term $\mu$: $\mu(\overline{a}_1, \ldots,
+\overline{a}_k)$ is het kleinste stadium, $V$, dat voldoet aan alle
+volgende implicaties, voor $1 \leq i \leq k$:
+\[
+\exists x\phi_i(\overline{a}_i, x) \rightarrow (\exists x \in V) \phi_i(\overline{a}_i, x)
+\]
+Men gaat gemakkelijk na dat $\mu(\overline{a}_1, \ldots, \overline{a}_k)$ bestaat voor alle $\overline{a}_1, \ldots, \overline{a}_k$. Definieer nu met behulp van Vervanging en onze recursiestelling:
+\begin{align*}
+	S_0 & = V_{\alpha+1}\\
+	S_{n+1} & = S_n \cup \bigcup
+	\Setabs{\mu(\overline{a}_1, \ldots, \overline{a}_k)}
+	{\overline{a}_1, \ldots, \overline{a}_k \in S_n} \\
+	S &= \bigcup_{m < \omega} S_n.
+\end{align*}
+Elke $S_n$, en dus ook $S$ zelf, is een stadium na $V_\alpha$. Neem nu
+vaste $\overline{a}_1$, \dots,~$\overline{a}_k \in S$; er is dus een $n <
+\omega$ waarvoor $\overline{a}_1$, \dots, $\overline{a}_k \in S_n$. Neem
+een vaste $1 \leq i \leq k$, en stel dat $\exists x
+\phi_i(\overline{a}_i,x)$. Dan volgt uit de constructie dat $(\exists x \in
+\mu(\overline{a}_1, \ldots, \overline{a}_k))\phi_i(\overline{a}_i, x)$, dus
+$(\exists x \in S_{n+1})\phi_i(\overline{a}_i, x)$ en daarom $(\exists x \in
+S)\phi_i(\overline{a}_i, x)$. Dus $S$ is onze $V_\beta$.
+\end{proof}
+\noindent 
+We kunnen \olref[sth][replacement][ref]{reflectionschema} nu vrij
+rechtstreeks bewijzen:
+
+\begin{proof}[Bewijs] 
+Neem een vaste $\alpha$. We mogen zonder verlies van algemeenheid aannemen
+dat $\exists$, $\lnot$ en $\land$ de enige logische tekens van $\phi$ zijn
+(want daarin laat alles zich uitdrukken). Laat $\psi_1, \ldots, \psi_k$ een
+opsomming zijn van alle subformules van $\phi$ naar complexiteit, zodat
+$\psi_k = \phi$. Volgens \olref{lemreflection} is er een $\beta > \alpha$
+waarvoor geldt dat voor alle $\overline{a}_i \in V_\beta$ en elke $1 \leq i
+\leq k$:
+\begin{align}\label{reflectionnicelybehaved}
+	\exists x\psi_i(\overline{a}_i, x) \rightarrow 
+	(\exists x \in V_\beta) \psi_i(\overline{a}_i, x)\tag{*}
+\end{align}
+Met inductie naar de complexiteit van $\psi_i$ laten we zien dat
+$\psi_i(\overline{a}_i) \leftrightarrow \psi_i^{V_\beta}(\overline{a}_i)$
+voor alle $\overline{a}_i \in V_\beta$. Als $\psi_i$ atomair is, is dit
+triviaal. Uit de biconditionele formule volgt ook dat, als $\psi_i$ een
+negatie of conjunctie is van subformules met deze eigenschap, $\psi_i$ zelf
+deze eigenschap heeft. Het enige interessante geval betreft dus
+kwantificatie. Neem een vaste $\overline{a}_i \in V_\beta$; dan:
+\begin{align*}
+	(\exists x \psi_i(\overline{a}_i, x))^{V_\beta}
+	&\text{ dan en slechts dan als }
+	(\exists x \in V_\beta)\psi_i^{V_\beta}(\overline{a}_i, x)
+	&&\text{per definitie}\\
+	&\text{ dan en slechts dan als }
+	(\exists x \in V_\beta)\psi_i(\overline{a}_i,  x)
+	&&\text{volgens de inductiehypothese}\\
+	&\text{ dan en slechts dan als }
+	\exists x \psi_i(\overline{a}_i, x)
+	&&\text{volgens \eqref{reflectionnicelybehaved}}
+\end{align*}
+Daarmee is de inductie voltooid; het resultaat volgt, want $\psi_k =
+\phi$.
+\end{proof}
+
+We hebben Reflectie bewezen in $\ZF$. Ons bewijs volgde in wezen
+\citet{Montague1961}. We willen nu in $\Z$ bewijzen dat Vervanging uit
+Reflectie volgt. Het bewijs volgt \citet{Levy1960}, maar met een
+vereenvoudiging.
+
+Omdat we in $\Z$ werken, kunnen we Reflectie niet precies in de
+bovenstaande vorm presenteren. We formuleerden Reflectie immers met de
+notatie ``$V_\alpha$'', en die is in $\Z$ niet te definiëren (zie
+\olref[sth][spine][zf]{sec}). In plaats daarvan geven we dus een ogenschijnlijk
+zwakkere formulering van Vervanging, die luidt:
+
+\begin{defish}
+\emph{Zwakke Reflectie.} Voor elke formule $\phi$ is er een transitieve
+verzameling $S$ waarvoor geldt dat $0$, $1$ en alle parameters van $\phi$
+!!{element}s van $S$ zijn, en dat $(\forall \overline{x} \in S)(\phi \liff
+\phi^S)$.
+\end{defish}
+
+Om hiermee Vervanging te bewijzen, volgen we eerst \citet[eerste deel van
+stelling 2]{Levy1960} en laten we zien dat we twee formules tegelijk kunnen
+``reflecteren'':
+
+\begin{lem}[in $\Z + \text{Zwakke Reflectie}$]\ollabel{lem:reflect}
+Voor alle formules $\psi, \chi$ is er een transitieve verzameling $S$
+waarvoor geldt dat $0$ en $1$ (en alle parameters van de formules)
+!!{element}s van $S$ zijn, en dat $(\forall \overline{x} \in S)((\psi \liff
+\psi^S) \land (\chi \liff \chi^S))$.
+\end{lem}
+
+\begin{proof}
+Zij $\phi$ de formule $(z = 0 \land \psi) \lor (z = 1 \land \chi)$.
+
+Hier gebruiken we een afkorting; ``$z = 0$'' moeten we uitschrijven als
+``$\forall t\, t \notin z$'', en ``$z =1$'' als ``$\forall s(s \in z \liff
+\forall t\, t \notin s)$''. Maar omdat $0, 1 \in S$ en $S$ transitief is,
+zijn deze formules \emph{absoluut} voor $S$; dat wil zeggen dat ze op
+hetzelfde object van toepassing zijn, of we hun kwantoren nu tot $S$
+beperken of niet.\footnote{Formeler: als $\xi$ een van deze beide formules
+is, dan $\xi(z) \liff \xi^S(z)$.}
+
+Volgens Zwakke Reflectie is er een geschikte $S$ waarvoor geldt:
+\begin{align*}
+	(\forall z, \overline{x} \in S)(&\phi \liff \phi^S)\\
+	\text{d.w.z. }(\forall z, \overline{x} \in S)(&((z = 0 \land \psi) \lor (z = 1 \land \chi)) \liff {}\\
+	&\phantom{(}((z = 0 \land \psi) \lor (z = 1 \land \chi))^S)\\
+	\text{d.w.z. }(\forall z, \overline{x} \in S)(&((z = 0 \land \psi) \lor (z = 1 \land \chi))\liff {}\\
+	&\phantom{(}((z = 0 \land \psi^S) \lor (z = 1 \land \chi^S)))\\
+	\text{d.w.z. }(\forall \overline{x} \in S)(&(\psi \liff \psi^S) \land (\chi \liff \chi^S))
+\end{align*}
+De derde bewering volgt uit de tweede omdat ``$z = 0$'' en ``$z=1$''
+absoluut zijn voor $S$; de vierde bewering volgt omdat $0 \neq 1$.
+\end{proof}\noindent We kunnen nu Vervanging verkrijgen door
+\citet[stelling 6]{Levy1960} te volgen en te vereenvoudigen:
+
+\begin{thm}[in $\Z$ + Zwakke Reflectie]\label{thm:replacement} 
+Voor elke formule $\phi(v,w)$ en elke $A$ geldt: als $(\forall x \in A)\lexists![y][\phi(x,y)]$, dan bestaat
+$\Setabs{y}{(\exists x \in A)\phi(x,y)}$.
+\end{thm}
+
+\begin{proof}
+Neem een vaste $A$ waarvoor $(\forall x \in A)\lexists![y][\phi(x,y)]$, en
+definieer de formules:
+\begin{align*}
+	\psi &\text{ is } (\phi(x, z) \land A = A)\\
+	\chi &\text{ is } \lexists[y][\phi(x, y)]
+\end{align*}
+Omdat $A$ een parameter van $\psi$ is, is er volgens \olref{lem:reflect}
+een transitieve~$S$ waarvoor $0, 1, A \in S$ (samen met eventuele andere
+parameters), en waarvoor geldt:
+\[
+	(\forall x,z \in S)((\psi \liff \psi^S) \land (\chi \liff \chi^S))
+\]
+Dus in het bijzonder:
+\begin{align*}
+	(\forall  x, z \in S)(&\phi(x, z) \liff \phi^S(x, z))\\
+	(\forall x \in S)(&\exists y\phi(x, y) \liff (\exists y \in S)\phi^S(x, y)) 
+\end{align*}
+Door deze te combineren, en op te merken dat $A \subseteq S$ omdat $A \in S$ en $S$ transitief is, krijgen we:
+\begin{align*}
+	(\forall x \in A)(&\exists y\phi(x, y) \liff (\exists y \in S)\phi(x, y))
+\end{align*}
+Nu geldt $(\forall x \in A)(\lexists![y \in S])\phi(x, y)$, omdat $(\forall
+x \in A)\lexists![y][\phi(x, y)]$. Separatie levert nu $\Setabs{y \in
+S}{(\exists x \in A) \phi(x, y)} = \Setabs{y}{(\exists x \in A) \phi(x,
+y)}$ op.
+\end{proof}
+
+\end{document}

@@ -1,0 +1,69 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{cnt}{min}{int}
+
+\olsection{Inleiding}
+
+Stalnaker en Lewis hebben elk een analyse gegeven van counterfactuals als
+``Als de lucifer werd afgestreken, zou hij gaan branden.'' Het zijn
+voorstellen over hoe de waarheidsvoorwaarden van zulke zinnen moeten
+worden begrepen. Aan beide ligt hetzelfde idee ten grondslag: om na te
+gaan of een counterfactual waar is, bekijken we de mogelijke werelden
+waarin het antecedent waar is en die verder zo weinig mogelijk afwijken
+van hoe de wereld werkelijk is. Als het consequent in die mogelijke
+werelden waar is, dan is de counterfactual waar. Stel bijvoorbeeld dat ik
+een lucifer en een lucifersboekje in mijn hand houd. In de werkelijke
+wereld kijk ik er alleen naar en vraag ik me af wat er zou gebeuren als ik
+de lucifer zou afstrijken. De minimale verandering ten opzichte van de
+werkelijke wereld waarbij ik de lucifer wel afstrijk, is dat ik besluit in
+actie te komen en de lucifer afstrijk. Die verandering is minimaal omdat
+verder niets verandert: ik spring niet ook nog in de lucht, mijn haar vat
+geen vlam door het afstrijken, ik verlies niet plotseling alle kracht in
+mijn vingers, ik word niet op hetzelfde moment vanuit een hinderlaag met
+een waterpistool natgespoten, enzovoort. In die alternatieve mogelijkheid
+gaat de lucifer branden. Dus is het waar dat de lucifer zou gaan branden
+als ik hem zou afstrijken.
+
+Bij deze intuïtieve analyse past een formele semantiek voor logica's van
+counterfactuals. Lewis voerde voor de counterfactual het symbool
+``$\boxright$'' in, Stalnaker gebruikte het symbool~``$>$''. Wij
+gebruiken~$\cif$ en voegen het als tweeplaatsig connectief toe aan de
+propositielogica. Naast !!{formula}s van de vorm $!A \lif !B$ hebben we
+dus ook !!{formula}s van de vorm~$!A \cif !B$. De formele semantiek is,
+net als de relationele semantiek voor de modale logica, gebaseerd op
+modellen waarin !!{formula}s in werelden worden geëvalueerd, en de
+voorwaarde die $\mSat{M}{!A \cif !B}[w]$ definieert, wordt gegeven in
+termen van $\mSat{M}{!A}[w']$ en $\mSat{M}{!B}[w']$ voor bepaalde (andere)
+werelden~$w'$. Welke $w'$? Intuïtief de wereld of werelden het dichtst
+bij~$w$ waarvoor geldt dat~$\mSat{M}{!A}[w']$. Daarvoor moet ook een
+relatie van ``nabijheid'' in het model worden opgenomen.
+
+Lewis bedacht een verhelderende manier om counterfactuele situaties
+grafisch weer te geven. Elke mogelijke wereld ligt in het midden van een
+verzameling geneste sferen die andere werelden bevatten; we tekenen die
+sferen als concentrische cirkels. De werelden tussen twee sferen liggen
+alle even dicht bij de wereld in het midden, die in een sfeer daarbinnen
+liggen dichterbij, en die in een sfeer daarbuiten verder weg.
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.6,-1)}]{90}{1}{30}{4}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\end{center}
+De dichtstbijzijnde $!A$-werelden zijn de werelden $w'$ waarin~$!A$
+vervuld is en die in de kleinste sfeer rond de centrale wereld~$w$ liggen
+(het grijze gebied). Intuïtief is $!A \cif !B$ vervuld in~$w$ als $!B$
+waar is in alle dichtstbijzijnde $!A$-werelden.
+
+\end{document}

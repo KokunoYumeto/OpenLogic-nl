@@ -1,0 +1,114 @@
+% Part: proof-theory
+% Chapter: proof-search
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{pt}{ps}{int}
+
+\olsection{Inleiding}
+
+De axioma's en afleidingsregels van bewijssystemen als \Log{G3c} of
+\Log{N1i} bepalen welke bomen van sequenten of !!{formula}s als correcte
+!!{proof}s gelden. Als zo'n boom van sequenten of !!{formula}s gegeven is
+(eventueel met extra informatie, zoals welke regels er bij elke stap worden
+toegepast, of labels voor aannamen en voor de afleidingsregels die ze
+opheffen), dan kunnen we met de definities van axioma's en regels controleren of
+de gegeven boom een correct !!{proof} is. Een ander, en doorgaans moeilijker,
+probleem is om !!a{proof} van een gegeven sequent, of van een gegeven
+!!{formula} uit gegeven aannamen, te \emph{vinden}. Dat is het probleem van het
+\emph{bewijszoeken}.
+
+Er is een heel simpele procedure om bewijzen te zoeken. We kunnen !!{formula}s
+opvatten als rijen symbolen uit een eindig alfabet. Ook sequenten en bomen van
+sequenten of !!{formula}s kunnen we opvatten als rijen !!{formula}s
+(eventueel met speciale haken die de vertakkingen van de boom aangeven). Met de
+axioma's en regels kunnen we mechanisch controleren of een rij symbolen een
+correct !!{proof} voorstelt. We kunnen dus mechanisch \emph{alle mogelijke}
+correcte !!{proof}s voortbrengen (door alle rijen symbolen voort te brengen uit
+het alfabet waarmee we !!{proof}s weergeven, en van elke kandidaat te
+controleren of deze een correct !!{proof} voorstelt). De simpele zoekprocedure
+is dan: breng alle correcte !!{proof}s voort, totdat we er een vinden dat
+!!a{proof} is van de gegeven sequent (of van de gegeven !!{formula} met
+openstaande aannamen die onder de gegeven aannamen voorkomen).
+
+Beter is de voor de hand liggende methode waarmee u met de hand !!a{proof} zou zoeken: u begint
+met de eindsequent, kiest !!a{formula}, en past een
+afleidingsregel van onder naar boven toe. Zo ontstaan een of twee premissen die, als daar
+!!{proof}s van waren, samen met de laatste afleidingsstap !!a{proof} van
+de gegeven sequent zouden vormen. Een vergelijkbare (maar ingewikkelder)
+methode zou u gebruiken om !!a{proof} te vinden in een systeem van natuurlijke
+deductie.
+
+Maar deze methode is niet onfeilbaar: als u de verkeerde regel kiest, of !!{formula}s in de
+verkeerde volgorde, kunt u op een doodlopende weg terechtkomen. Zij is ook niet volledig
+vastgelegd: op elk punt kan er meer dan
+één !!{formula} zijn die u kunt kiezen, of meer dan één regel die u van onder
+naar boven kunt toepassen. Een \emph{bewijszoekalgoritme} is een volledig
+vastgelegde procedure die !!a{proof} vindt als er een bestaat (en dus onfeilbaar
+is).
+
+Sommige bewijssystemen lenen zich voor eenvoudiger bewijszoekalgoritmen dan
+andere. In sequentensystemen bepalen de !!{main operator} van !!a{formula} en
+de kant waarop die !!{formula} voorkomt, links of rechts, welke regel u van onder naar boven
+moet toepassen. Als u bijvoorbeeld !!a{proof} zoekt van $\Gamma \Sequent
+\Delta, !A \land !B$, waarin $!A \land
+!B$ rechts voorkomt, moet u \RightR{\land} van onder naar boven toepassen en de
+twee overeenkomstige premissen $\Gamma \Sequent \Delta, !A$ en
+$\Gamma \Sequent \Delta, !B$ opstellen. Is uw systeem echter \Log{G1c}, dan maakt
+de aanwezigheid van contractie het moeilijker, omdat u dan meer mogelijkheden hebt: u zou ook
+\RightR{\Contraction} van onder naar boven kunnen
+toepassen en in plaats daarvan de premisse $\Gamma \Sequent \Delta, !A \land
+!B, !A \land !B$ kunnen opstellen, en vervolgens de premisse $\Gamma \Sequent
+\Delta, !A \land !B, !A \land !B, !A \land !B$, enzovoort. In
+\Log{G2c} is het nog erger. Als u daar de regel \RightR{\land} van onder naar boven toepast,
+moet u ook $\Gamma_1$ en $\Gamma_2$ met $\Gamma
+= \Gamma_1 \cup \Gamma_2$ en $\Delta_1$ en $\Delta_2$ met $\Delta
+= \Delta_1 \cup \Delta_2$ raden, en uw geluk beproeven met de premissen
+$\Gamma_1 \Sequent \Delta_1, !A$ en $\Gamma_2 \Sequent \Delta_2, !B$. Als u verkeerd raadt,
+kunt u later op een doodlopende weg terechtkomen, en dan moet u teruggaan naar het begin en
+andere $\Gamma_1$,
+$\Gamma_2$, $\Delta_1$ en $\Delta_2$ kiezen. Als de !!{formula} $!A \lor !B$ is, moet u een van
+de twee mogelijkheden voor \RightR{\lor} kiezen, wat een van de
+twee mogelijke premissen $\Gamma \Sequent \Delta,
+!A$ en $\Gamma \Sequent \Delta, !B$ oplevert. Ook dan zou u na een verkeerde keuze moeten teruggaan.
+
+Het systeem \Log{G3c} heeft deze problemen niet. Het heeft geen structurele
+regels, en de keuze van de afleidingsregel ligt vast door de
+!!{main operator} en de kant waarop de !!{formula} voorkomt. Daarom is
+\Log{G3c} geschikter voor bewijszoeken dan \Log{G1c} of
+\Log{G2c}. Als het zoeken slaagt, levert dat !!a{proof} in \Log{G3c} op, en dat
+!!{proof} kan dan worden vertaald naar \Log{G1c} of \Log{G2c} (en trouwens ook
+naar \Log{N1c}). Met een bewijszoekalgoritme voor
+\Log{G3c} en algoritmen die \Log{G3c}-!!{proof}s vertalen naar !!{proof}s in
+andere systemen, is het bewijszoeken dus ook voor die systemen opgelost.
+
+Hoe weten we dat een bewijszoekalgoritme onfeilbaar is? Daarvoor moeten we laten
+zien dat er geen !!{proof} kan bestaan als het algoritme er geen vindt. Als we
+een slecht algoritme kiezen, kan het immers gebeuren dat het geen bewijs vindt,
+ook al bestaat er een. Het simpele algoritme heeft dit probleem niet, omdat het
+alle mogelijke !!{proof}s doorzoekt. Maar een bewijszoekalgoritme hoort
+efficiënt te zijn en zo weinig mogelijk werk te verrichten.
+
+De kerngedachte bij het aantonen dat een bewijszoekalgoritme onfeilbaar is, is
+de volgende: als het algoritme mislukt, kunnen we uit de manier waarop het
+mislukt, afleiden dat de sequent onmogelijk !!a{proof} kan hebben. En dat laten
+we zien door aan te tonen dat de sequent niet geldig is. In de klassieke
+eerste-ordelogica zijn geldige sequenten $\Gamma \Sequent \Delta$ die waarvoor
+elke !!{structure} ten minste één !!{formula} in $\Gamma$ onwaar maakt of ten
+minste één !!{formula} in~$\Delta$ waar maakt. \Log{G3c} is \emph{correct}, dat
+wil zeggen dat het alleen geldige sequenten bewijst. Dit volgt met inductie naar
+!!{proof}s: axioma's zijn duidelijk geldig, en als de premissen van een regel
+geldig zijn, dan is de conclusie dat ook. Om te laten zien dat een
+bewijszoekalgoritme onfeilbaar is, laten we zien dat als het zoeken naar
+!!a{proof} van $\Gamma \Sequent \Delta$ mislukt, we !!a{structure} kunnen
+definiëren waarin alle !!{formula}s in $\Gamma$ waar zijn en alle !!{formula}s
+in~$\Delta$ onwaar. Daarmee is ook vastgesteld dat \Log{G3c} \emph{volledig} is,
+dat wil zeggen dat er een \Log{G3c}-!!{proof} van $\Gamma \Sequent \Delta$ is
+als deze sequent geldig is. Omdat elke mislukte zoektocht laat zien dat
+$\Gamma \Sequent \Delta$ ongeldig is, moet elke zoektocht naar een bewijs van een
+geldige sequent slagen.
+
+\end{document}

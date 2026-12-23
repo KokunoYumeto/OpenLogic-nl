@@ -1,0 +1,122 @@
+% Part: normal-modal-logic
+% Chapter: sequent-calculus
+% Section: rules-for-K
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{nml}{seq}{rul}
+
+\olsection{Regels voor \Log{K}}
+
+De regels voor de gewone propositionele connectieven zijn dezelfde als voor de gewone sequentencalculus~$\Log{LK}$. Ook de
+axioma's zijn dezelfde: elke sequent van de vorm $!A \Sequent !A$ geldt als axioma.
+
+Voor de modale operator\iftag{prvBox}{\iftag{prvDiamond}{en~$\Box$
+en}{~$\Box$}}{}\iftag{prvDiamond}{~$\Diamond$}{} hebben we de volgende aanvullende
+\iftag{notprvBox,notprvDiamond}{regel}{regels}:
+\[
+  \iftag{prvBox}{\iftag{prvDiamond}{
+    \Axiom$\Gamma \fCenter \Delta, !A$
+    \RightLabel{$\Box$}
+    \UnaryInf$\Box\Gamma \fCenter \Diamond\Delta, \Box!A$
+    \DisplayProof  
+    \qquad
+    \Axiom$!A, \Gamma \fCenter \Delta$
+    \RightLabel{$\Diamond$}
+    \UnaryInf$\Diamond!A, \Box\Gamma \fCenter \Diamond\Delta$
+    \DisplayProof
+}{
+\Axiom$\Gamma \fCenter !A$
+\RightLabel{$\Box$}
+\UnaryInf$\Box\Gamma \fCenter \Box!A$
+\DisplayProof
+}}{
+  \Axiom$!A \fCenter \Delta$
+  \RightLabel{$\Diamond$}
+  \UnaryInf$\Diamond!A \fCenter \Diamond\Delta$
+  \DisplayProof
+}
+\]
+Hierin is \iftag{prvBox}{$\Box\Gamma$ de rij !!{formula}s die uit~$\Gamma$ ontstaat door $\Box$ voor elke !!{formula}
+in~$\Gamma$ te zetten\iftag{prvDiamond}{, en
+}{}}{}\iftag{prvDiamond}{$\Diamond\Delta$ de rij !!{formula}s die uit~$\Delta$ ontstaat door $\Diamond$ voor elke
+!!{formula} in~$\Delta$ te zetten}{}. \iftag{notprvDiamond}{De rechterkant van de premisse van de regel $\Box$ mag ten
+hoogste één !!{formula}~$!A$ bevatten. }{}
+\iftag{notprvBox}{De linkerkant van de premisse van de regel $\Diamond$ mag ten hoogste één !!{formula}~$!A$ bevatten. }{}
+Een lege \iftag{prvBox}{$\Gamma$\iftag{prvDiamond}{~of~}{}}{}\iftag{prvDiamond}{$\Delta$}{} is toegestaan; in dat geval is
+ook het overeenkomstige deel
+\iftag{prvBox}{$\Box\Gamma$\iftag{prvDiamond}{~of~}{}}{}\iftag{prvDiamond}{$\Diamond\Delta$}{}
+van de conclusiesequent leeg.
+
+De beperking dat
+\iftag{prvBox}{$\Box$ rechts\iftag{prvDiamond}{ en
+}{}}{}\iftag{prvDiamond}{$\Diamond$ links}{}
+maar voor één enkele !!{formula}~$!A$ mag worden gezet, is noodzakelijk. Als we
+\iftag{prvBox}{rechts $\Box$ voor een willekeurig aantal !!{formula}s mochten
+zetten\iftag{prvDiamond}{ of }{}}{}\iftag{prvDiamond}{links $\Diamond$
+voor een willekeurig aantal !!{formula}s mochten zetten}{}, zouden we het volgende kunnen !!{derive}:
+  \[
+    \iftag{prvBox}{
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\RightR{\lnot}}
+      \UnaryInf$\fCenter !A, \lnot !A$
+      \RightLabel{$\Box*$}
+      \UnaryInf$\fCenter \Box!A, \Box\lnot !A$
+      \doubleLine
+      \RightLabel{\RightR{\lor}}
+      \UnaryInf$\fCenter \Box!A \lor \Box \lnot !A$
+      \DisplayProof}{}
+    \iftag{notprvBox,notprvDiamond}{}{\qquad}
+    \iftag{prvDiamond}{
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\LeftR{\lnot}}
+      \UnaryInf$\lnot !A, !A \fCenter$
+      \RightLabel{$\Diamond*$}
+      \UnaryInf$\Diamond\lnot !A,\Diamond!A \fCenter $
+      \RightLabel{\RightR{\lnot}}
+      \UnaryInf$\Diamond!A \fCenter \lnot\Diamond\lnot !A$
+      \RightLabel{\RightR{\lif}}
+      \UnaryInf$ \fCenter \Diamond!A \lif \lnot\Diamond\lnot !A$
+      \DisplayProof}{}
+  \]
+Maar \iftag{prvBox}{$\Box!A \lor \Box \lnot !A$\iftag{prvDiamond}{ en
+$\Diamond!A \lif \lnot\Diamond\lnot !A$ zijn}{ is}}{$\Diamond!A \lif
+\lnot\Diamond\lnot !A$ is} niet geldig in~$\Log{K}$.
+
+Stel dat we in de premisse naast~$!A$ bijformules toelieten, en dat
+\iftag{prvBox}{de regel $\Box$ rechts alleen voor~$!A$ een $\Box$ mocht zetten\iftag{prvDiamond}{, of
+}{}}{}\iftag{prvDiamond}{de regel $\Diamond$ links alleen voor~$!A$ een $\Diamond$ mocht zetten}{} (en niets met de
+bijformules deed). Dan zouden we het volgende kunnen !!{derive}:
+\[
+  \iftag{prvBox}{
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$\fCenter !A, \lnot !A$
+    \RightLabel{\RightR{\Exchange}}
+    \UnaryInf$\fCenter \lnot !A, !A$
+    \RightLabel{$\Box*$}
+    \UnaryInf$\fCenter \lnot!A, \Box !A$
+    \doubleLine
+    \RightLabel{\RightR{\lor}}
+    \UnaryInf$\fCenter \lnot!A \lor \Box !A$
+    \DisplayProof}{}
+  \iftag{notprvBox,notprvDiamond}{}{\qquad}
+  \iftag{prvDiamond}{
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\LeftR{\lnot}}
+    \UnaryInf$\lnot !A, !A \fCenter$
+    \RightLabel{$\Diamond*$}
+    \UnaryInf$\Diamond\lnot !A, !A \fCenter $
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$!A \fCenter \lnot\Diamond\lnot !A$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$ \fCenter !A \lif \lnot\Diamond\lnot !A$
+    \DisplayProof}{}
+\]
+Maar \iftag{prvBox}{$\lnot!A \lor \Box !A$ (equivalent met $!A
+\lif \Box!A$)\iftag{prvDiamond}{ en $!A \lif \lnot\Diamond\lnot !A$
+zijn}{ is}}{$!A \lif \lnot\Diamond\lnot !A$ is} niet geldig in~$\Log{K}$.
+
+\end{document}

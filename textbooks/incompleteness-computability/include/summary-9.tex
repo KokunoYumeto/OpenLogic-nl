@@ -1,0 +1,34 @@
+De \textbf{lambda-calculus} is een vroeg berekeningsmodel. De syntaxis is zeer eenvoudig:
+$\lambd$-termen worden inductief voortgebracht uit variabelen $x$, $y$, \dots{} en constanten
+$f$, $g$, \dots{} met de bewerkingen \textbf{applicatie} en \textbf{lambda-abstractie}. Als
+$M$ en~$N$ $\lambd$-termen zijn, dan is de applicatie van $M$ op~$N$, $(MN)$, een term. En als
+$N$ een term is en $x$ een variabele, dan is $\lambd[x][M]$ een term. Intuïtief staan termen van
+de lambda-calculus voor functies. Een applicatieterm ($MN)$ staat voor het resultaat van het
+toepassen van de functie $M$ op~$N$. En als $M$ een term is, dan is
+$\lambd[x][M]$ de functie van~$x$ die door~$M$ wordt vastgelegd. In
+$\lambd[x][M]$ wordt elk voorkomen van~$x$ door $\lambd[x]$ gebonden, ongeveer zoals in
+bijvoorbeeld $\lforall[x][A]$.
+
+Lambda-termen van de vorm $(\lambd[x][M])N$ kunnen worden vereenvoudigd tot
+$\Subst{M}{N}{x}$, door elk vrij voorkomen van~$x$ in~$M$ door~$N$ te vervangen. Opeenvolgende
+vereenvoudigingsstappen leiden tot het begrip \textbf{$\beta$-reductie}. We schrijven
+$M \red N$ als $M$ in een eindig aantal stappen tot~$N$ kan worden vereenvoudigd. Een term die
+niet tot een andere kan $\beta$-gereduceerd worden, heet een \textbf{normaalvorm}. De
+\textbf{normaalvorm} van een term is uniek als hij bestaat. (Dit volgt uit de
+\textbf{Church--Rosser-eigenschap}.) Niet elke term reduceert tot een normaalvorm.
+
+We kunnen bepaalde $\lambd$-termen gebruiken om de natuurlijke getallen weer te geven. Het
+\textbf{Church-getal}~$\num{n}$ voor~$n$ is de term
+$\lambd[x][f^n(x)]$, waarbij $f^n(x)$ staat voor $(f(f(\dots(f x))))$ met
+$n$ voorkomens van~$f$. Met deze getallen kunnen we definiëren wanneer een
+functie~$h\colon \Nat \to \Nat$ \textbf{$\lambd$-definieerbaar} is, namelijk als er een term~$H$
+is waarvoor $(H\, \num{n})$ $\beta$-reduceert tot de normaalvorm~$\num{m}$ telkens wanneer
+$h(n) = m$. Met \textbf{currying} kan deze definitie worden uitgebreid tot functies met meer
+dan één argument.
+
+De $\lambd$-definieerbare functies blijken precies de partieel recursieve functies te zijn. Dat
+wordt bewezen door te laten zien dat de basisfuncties $\Zero$, $\Succ$ en~$\Proj{i}{j}$
+$\lambd$-definieerbaar zijn, en dat de $\lambd$-definieerbare functies bovendien gesloten zijn
+onder samenstelling, primitieve recursie en onbegrensde minimalisatie. Daaruit volgt dat alle
+partieel recursieve functies $\lambd$-definieerbaar zijn. Met een codering van $\lambd$-termen
+kan ook het omgekeerde worden bewezen: elke $\lambd$-berekenbare functie is partieel recursief.

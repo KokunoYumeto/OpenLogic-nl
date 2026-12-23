@@ -1,0 +1,123 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: euclidean-filtrations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{nml}{fil}{euc}
+
+\olsection{Filtraties van euclidische modellen}
+
+De aanpak van \olref[acc]{sec} werkt niet voor modellen die euclidisch, of serieel en euclidisch zijn.
+Beschouw het model bovenaan in \olref{fig:ser-eucl}, dat zowel euclidisch als serieel is. Laat $\Gamma = \{p,
+\Box p \}$. Als we een filtratie door $\Gamma$ nemen, dan geldt $[w_1] = [w_3]$, omdat $w_1$ en $w_3$ de enige
+werelden zijn die voor~$\Gamma$ overeenstemmen. Elke filtratie zal ook de pijlen hebben die zij van
+$\mModel{M}$ erft, zoals weergegeven in \olref{fig:ser-eucl2}. Dat model is niet euclidisch. Bovendien kunnen
+we aan dat model geen pijlen toevoegen om het euclidisch te maken. We zouden dubbele pijlen tussen $[w_2]$ en
+$[w_4]$ moeten toevoegen, en dan ook tussen $w_2$ en~$w_5$. Maar $\Box p$ moet waar zijn in~$w_2$, terwijl
+$p$ onwaar is in~$w_5$.
+
+\begin{figure}[htpb]
+  \centering
+  \begin{tikzpicture}[modal]
+    \node[world] (w1)
+          [label={left: \mFalse{p}},
+            label={below: $\mSat{{}}{\Box p}$}] {$w_1$}; 
+    \node[world] (w2)
+          [label={right: \mTrue{p}},
+            label = {below: $\mSat{{}}{\Box p}$},
+            right=of w1] {$w_2$}; 
+    \draw[->] (w1) to (w2);
+    \draw[reflexive above] (w2) to (w2);  
+    \node[world] (w3)
+          [label={left: \mFalse{p}},
+            label={below: $\mSat{{}}{\Box p}$},
+            below=of w1] {$w_3$}; 
+    \node[world] (w4)
+          [label={right:\mTrue{p}},
+            label={below: $\mSat/{{}}{\Box p}$},
+            right=of w3] {$w_4$};
+    \draw[->] (w3) to (w4);
+    \draw[reflexive above] (w4) to (w4);     
+    \node[world] (w5)
+          [label={right: \mFalse{p}},
+            label=below:$\mSat/{{}}{\Box p}$,
+            right=of w4] {$w_5$}; 
+    \draw[->, bend left] (w4) to (w5);
+    \draw[->, bend left] (w5) to (w4);
+    \draw[reflexive above] (w5) to (w5);     
+  \end{tikzpicture}
+  \caption{Een serieel en euclidisch model.}
+  \ollabel{fig:ser-eucl}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[modal,every text node part/.style={align=center}]
+    \node[world] (w1)
+          [label={left: \mFalse{p}},
+            label={right:$[w_1]=[w_3]$},
+            label={below: $\mSat{{}}{\Box p}$}] {$[w_1]$}; 
+    \node[world] (w2)
+         [label={right: \mTrue{p}},
+           label = {below: $\mSat{{}}{\Box p}$},
+           right=of w1, yshift=1.5cm] {$[w_2]$}; 
+    \draw[->] (w1) to (w2);
+    \node[world] (w4)
+         [label={right:\mTrue{p}},
+           label={below: $\mSat/{{}}{\Box p}$},
+           right=of w1,yshift=-1.5cm] {$[w_4]$};
+    \draw[->] (w1) to (w4);
+    \draw[reflexive above] (w4) to (w4);     
+    \node[world] (w5)
+         [label={right: \mFalse{p}},
+             label=below:$\mSat/{{}}{\Box p}$,
+             right=of w4] {$[w_5]$}; 
+    \draw[->, bend left] (w4) to (w5);
+    \draw[->, bend left] (w5) to (w4);
+    \draw[reflexive above] (w5) to (w5);     
+  \end{tikzpicture}
+  \caption{De filtratie van het model in \olref{fig:ser-eucl}.}
+  \ollabel{fig:ser-eucl2}
+\end{figure}
+
+Voor een euclidische filtratie is het in het bijzonder niet genoeg om filtraties te beschouwen door willekeurige
+$\Gamma$'s die gesloten zijn onder sub!!{formula}s. In plaats daarvan moeten we verzamelingen
+$\Gamma$ beschouwen die \emph{modaal gesloten} zijn (zie \olref[pre]{defn:modallyclosed}). Zulke verzamelingen
+van zinnen zijn oneindig, en daarom volgt er niet onmiddellijk een eindigemodeleigenschap of de beslisbaarheid
+van het bijbehorende systeem uit.
+
+\begin{thm}\ollabel{thm:modal-closed-filt}
+  Laat $\Gamma$ modaal gesloten zijn, laat $\mModel{M}=\tuple{W,R,V}$, en laat $\mModel{M^*} =
+  \tuple{W^*,R^*,V^*}$ een grofste filtratie van $\mModel{M}$ zijn.
+  \begin{enumerate}
+  \item Als $\mModel{M}$ symmetrisch is, dan is $\mModel{M^*}$ dat ook.
+  \item Als $\mModel{M}$ transitief is, dan is $\mModel{M^*}$ dat ook.
+  \item Als $\mModel{M}$ euclidisch is, dan is $\mModel{M^*}$ dat ook.
+  \end{enumerate}
+\end{thm}
+
+\begin{proof}
+\begin{enumerate}
+  \item Opgave. Gebruik dat \Ax{B} en $\Ax{B_\Diamond}$ geldig zijn in alle symmetrische modellen.
+  \item Als $\mModel{M^*}$ een grofste filtratie is, dan geldt per definitie $R^*[u][v]$ dan en slechts dan
+    als $C_1(u,v)$. Stel voor de transitiviteit dat $C_1(u,v)$ en $C_1(v,w)$; we moeten laten zien dat
+    $C_1(u,w)$. \iftag{prvBox}{Stel dat $\mSat{M}{\Box !A}[u]$. Dan $\mSat{M}{\Box\Box!A}[u]$, omdat \Ax{4}
+      geldig is in alle transitieve modellen. Omdat $\Box\Box!A \in \Gamma$ wegens de geslotenheid, geldt
+      volgens $C_1(u,v)$ ook $\mSat{M}{\Box!A}[v]$, en volgens $C_1(v,w)$ ook $\mSat{M}{!A}[w]$.
+    }{}\iftag{prvDiamond}{Stel dat $\mSat{M}{!A}[w]$. Dan volgt $\mSat{M}{\Diamond !A}[v]$ uit $C_1(v,w)$,
+      omdat $\Diamond !A \in \Gamma$ wegens de modale geslotenheid. Uit $C_1(u,v)$ krijgen we
+      $\mSat{M}{\Diamond\Diamond !A}[u]$, omdat $\Diamond\Diamond!A \in \Gamma$ wegens de modale
+      geslotenheid. Omdat $\Ax{4}_\Diamond$ geldig is in alle transitieve modellen, geldt
+      $\mSat{M}{\Diamond!A}[u]$.}{}
+  \item Opgave. Gebruik dat zowel \Ax{5} als $\Ax{5_\Diamond}$ geldig is in alle euclidische modellen.
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Voltooi het bewijs van \olref[nml][fil][euc]{thm:modal-closed-filt}.
+\end{prob}
+
+\end{document}

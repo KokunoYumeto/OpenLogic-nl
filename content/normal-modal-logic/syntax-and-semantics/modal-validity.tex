@@ -1,0 +1,75 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: modal-validity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{nml}{syn}{val}
+
+\olsection{Geldigheid}
+
+\begin{explain}
+  Van bijzonder belang zijn de !!{formula}s die waar zijn in alle modellen,
+  dus in elke wereld van elk model. Zij geven de modale proposities weer
+  die waar zijn ongeacht hoe $\Box$ en $\Diamond$ worden geïnterpreteerd,
+  zolang de interpretatie maar ``normaal'' is, dat wil zeggen voortkomt uit
+  een of andere toegankelijkheidsrelatie tussen mogelijke werelden. Zulke
+  !!{formula}s noemen we \emph{geldig}. Zo is $\Box(p \land q) \lif \Box p$
+  geldig. Maar sommige !!{formula}s waarvan men op grond van de alethische
+  interpretatie van $\Box$ zou verwachten dat ze geldig zijn, zoals
+  $\Box p \lif p$, zijn dat niet. Relationele modellen zijn mede van belang
+  omdat verschillende interpretaties van $\Box$ en $\Diamond$ kunnen worden
+  weergegeven door verschillende soorten toegankelijkheidsrelaties. Dat
+  brengt ons ertoe geldigheid niet alleen te definiëren met betrekking tot
+  \emph{alle} modellen, maar ook met betrekking tot alle modellen \emph{van
+  een bepaalde soort}. Zo zal blijken dat $\Box p \lif p$ waar is in alle
+  modellen waarin elke wereld toegankelijk is vanuit zichzelf, dus waarin
+  $R$ reflexief is. Als we geldigheid definiëren met betrekking tot klassen
+  van modellen, kunnen we dit beknopt formuleren: $\Box p \lif p$ is geldig
+  in de klasse van reflexieve modellen.
+\end{explain}
+
+\begin{defn}
+  !!^a{formula}~$!A$ is \emph{geldig} in een klasse $\mClass{C}$ van
+  modellen als zij waar is in elk model in~$\mClass{C}$ (dus waar in elke
+  wereld van elk model in~$\mClass{C}$). Als $!A$ geldig is
+  in~$\mClass{C}$, schrijven we $\mClass{C} \Entails !A$, en we schrijven
+  $\Entails !A$ als $!A$ geldig is in de klasse van \emph{alle} modellen.
+\end{defn}
+
+\begin{prop}\ollabel{prop:subset-class}
+  Als $!A$ geldig is in $\mClass{C}$, dan is $!A$ ook geldig in elke klasse
+  $\mClass{C}' \subseteq \mClass{C}$.
+\end{prop}
+
+\begin{prop}\ollabel{prop:Nec-rule}
+  Als $!A$ geldig is, dan is $\Box!A$ dat ook.
+\end{prop}
+
+\begin{proof}
+  Neem aan dat $\Entails !A$. Om te laten zien dat $\Entails \Box!A$,
+  nemen we een model $\mModel{M} = \tuple{W, R, V}$ en $w \in W$. Als
+  $Rww'$, dan $\mSat{M}{!A}[w']$, omdat $!A$ geldig is, en dus geldt ook
+  $\mSat{M}{\Box!A}[w]$. Omdat $\mModel{M}$ en $w$ willekeurig waren, volgt
+  $\Entails \Box!A$.
+\end{proof}
+
+\begin{prob}
+  Toon aan dat de volgende formules geldig zijn:
+  \begin{enumerate}
+  \item $\Box p \lif \Box (q \lif p)$;
+  \item $\Box \lnot \lfalse$;
+  \item $\Box p \lif (\Box q \lif \Box p)$.
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+  Toon aan dat $!A \lif \Box!A$ geldig is in de klasse $\mClass{C}$ van
+  modellen $\mModel{M} = \tuple{W, R, V}$ met $W = \{w\}$. Toon evenzo aan
+  dat $!B \lif \Box !A$ en $\Diamond !A \lif !B$ geldig zijn in de klasse
+  van modellen $\mModel{M} = \tuple{W, R, V}$ met $R = \emptyset$.
+\end{prob}
+
+\end{document}

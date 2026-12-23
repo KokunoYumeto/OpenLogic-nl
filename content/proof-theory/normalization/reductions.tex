@@ -1,0 +1,342 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: reductions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{pt}{nor}{red}
+
+\olsection{Reductieconversies}
+
+Als een snede in !!a{proof} in \Log{N1i} lengte~$1$ heeft, is zij een segment
+dat uit één voorkomen van !!a{formula} bestaat, en is die !!{formula} zowel
+de conclusie van een !!{introduction}{}stap als de hoofdpremisse van een
+!!{elimination}{}stap. In het normalisatiebewijs worden zulke sneden
+``gereduceerd'' door het deel!!{proof} dat eindigt met zo'n paar van een
+!!{introduction}- en een !!{elimination}{}stap te vervangen door een nieuw
+!!{proof} waarin dat paar afleidingsstappen is geëlimineerd. Zo'n vervanging
+kan nieuwe sneden opleveren. We kunnen ons er echter van overtuigen dat de
+nieuwe sneden een lagere rang hebben dan de snede die wordt gereduceerd. Het
+nieuwe !!{proof} heeft dus ofwel een kleinere snedelengte (omdat een maximale
+snede van lengte~$1$ is verwijderd), ofwel een lagere snederang (als de
+maximale snede in kwestie de enige maximale snede was).
+
+Als het bijvoorbeeld om de afleidingsstappen \Intro{\lif} en
+\Elim{\lif} gaat, dan is $!A \ident !B \lif !C$ en is er een
+deel!!{proof}~$\delta_1$ dat eindigt in:
+\[
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_2$}
+\DeduceC{$!C$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\]
+Om deze snede te verwijderen, vervangen we het deelbewijs~$\delta_1$
+in~$\delta$ door het volgende:
+\[
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{$\Subst{\delta_2}{\delta_3}{!B^x}$}
+\DeduceC{$!C$}
+\DisplayProof
+\]
+Met $\Subst{\delta_2}{\delta_3}{!B^x}$ bedoelen we het !!{proof} dat
+uit~$\delta_2$ ontstaat door elke aanname~$!B$ met label~$x$ te vervangen door
+het hele !!{proof}~$\delta_3$. Dit !!{proof} heeft geen openstaande aannamen
+van de vorm~$!B$ met label~$x$ meer. Het heeft ook geen andere aannamen met
+label~$x$, want zoals gewoonlijk nemen we aan dat geen twee verschillende
+!!{formula}s als aanname met hetzelfde label voorkomen. Het nieuwe !!{proof}
+heeft dus dezelfde openstaande aannamen als~$\delta_1$; elke afleidingsstap
+in~$\delta_2$ die aannamen opheft, heft
+in~$\Subst{\delta_2}{\delta_3}{!B^x}$ dezelfde aannamen op; en van elke
+afleidingsstap in~$\delta_3$ die aannamen opheft, zijn er mogelijk meer
+exemplaren, die in~$\Subst{\delta_2}{\delta_3}{!B^x}$ de overeenkomstige
+aannamen opheffen.
+
+Elke snede die geheel binnen $\delta_2$, $\delta_3$ of $\delta_4$ ligt, of
+in~$\delta$ geheel buiten~$\delta_1$, is onveranderd: het gaat nog steeds om
+dezelfde !!{formula}s en dezelfde afleidingsstappen, zodat zij in het
+bijzonder dezelfde rang en lengte heeft als de overeenkomstige snede
+in~$\delta$. We hebben een maximale snede van lengte~$1$ verwijderd, en dus
+hebben we ofwel de snedelengte verkleind, ofwel de snederang verlaagd (als de
+snedelengte van~$\delta$ gelijk was aan~$1$ en dit de enige maximale snede
+was).
+
+Er kunnen echter twee dingen gebeuren:
+\begin{enumerate}
+  \item Door alle aannamen $!B^x$ te vervangen door $\delta_3$ hebben we
+  alle sneden in~$\delta_3$ vermenigvuldigd. Als daar maximale sneden bij
+  waren, kan de snedelengte van het nieuwe !!{proof} groter zijn dan de
+  snedelengte van het oude !!{proof}. We moeten garanderen dat dat niet
+  gebeurt. Dat doen we door reductieconversies alleen toe te passen op
+  \emph{meest rechtse} maximale sneden, dat wil zeggen op sneden waarvoor
+  geen enkele maximale snede op een tak door~$\delta$ rechts van de te
+  reduceren snede ligt. Als er een snede in~$\delta_3$ was, zou die rechts
+  liggen van de snede die hier wordt gereduceerd, en zouden we dus niet met
+  een meest rechtse snede bezig zijn. Door altijd meest rechtse sneden te
+  kiezen garanderen we dat we ofwel de snedelengte van het !!{proof}
+  verkleinen, ofwel zelfs de snederang verlagen.
+  \item Als een aanname $!B^x$ in $\delta_2$ de hoofdpremisse van een
+  !!{elimination}{}stap is, en de laatste afleidingsstap van~$\delta_3$
+  \Elim{\lor}, \Elim{\lexists} of een !!{introduction}{}stap is, dan hebben
+  we door~$\delta_3$ bij zo'n aanname op $\delta_2$ te enten een nieuwe snede
+  voortgebracht. Wat in~$\delta_2$ alleen een aanname was, is nu een snede van
+  lengte~$1$ (de conclusie van een !!{introduction}{}stap en de hoofdpremisse
+  van een !!{elimination}{}stap) of het laatste voorkomen van de !!{formula}
+  in een snedesegment (de hoofdpremisse van een !!{elimination}{}stap en de
+  conclusie van~\Elim{\lor} of \Elim{\lexists}). Als $!B^x$ een nevenpremisse
+  van \Elim{\lor} of \Elim{\lexists} was, dan was die aanname al het eerste
+  voorkomen van de !!{formula} in een segment, en mogelijk in een
+  snedesegment. In het nieuwe !!{proof} kan dat segment nu langer zijn. Merk
+  echter op dat de !!{formula} waaruit deze nieuwe snede of dit al bestaande
+  snedesegment bestaat, $!B$~is, en dat
+  $\depth{!B} < \depth{!B \lif !C}$. Hoewel we dus mogelijk sneden hebben
+  toegevoegd of de lengte van sneden hebben vergroot, is geen daarvan een
+  maximale snede. We hebben dus ofwel de snederang verlaagd, ofwel, als er nog
+  sneden van dezelfde rang over zijn, de snedelengte verkleind.
+\end{enumerate}
+
+Het reduceren van een snede van lengte~$1$ heet een \emph{reductieconversie}
+(of \emph{omwegconversie}). De patronen voor enkele paren van regels staan in
+\olref{tab:reduction-conversions}. (De overige laten we als oefening.)
+
+\begin{table}
+\begin{multline*}
+\bottomAlignProof
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!C$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\quad \longrightarrow\quad
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{$\Subst{\delta_2}{\delta_3}{!B^x}$}
+\shortDeduce
+\DeduceC{$!C$}
+\DisplayProof}
+\\[4ex]
+\shoveleft{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!C$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\DisplayProof}\qquad
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!C$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!C$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!C$}
+\DisplayProof}
+\\[4ex]
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{\Intro{\lor}[1]}
+\UnaryInfC{$!B \lor !C$}
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!D$}
+\AxiomC{$\Discharge{!C}{y}$}
+\RightLabel{$\delta_4$}
+\shortDeduce
+\DeduceC{$!D$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!D$}
+\DisplayProof
+\quad \longrightarrow\quad
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{$\Subst{\delta_3}{\delta_2}{!B^x}$}
+\shortDeduce
+\DeduceC{$!D$}
+\DisplayProof}
+\\[2ex]
+\shoveleft{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B(c)$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\Subst{\delta_2}{t}{c}$}
+\shortDeduce
+\DeduceC{$!B(t)$}
+\DisplayProof}
+\\[4ex]
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B(t)$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{x}$}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!D$}
+\DischargeRule{\Elim{\lexists}}{x}
+\BinaryInfC{$!D$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B(t)$}
+\RightLabel{$\Subst{\Subst{\delta_3}{t}{c}}{\delta_2}{!B(t)^x}$}
+\shortDeduce
+\DeduceC{$!D$}
+\DisplayProof}
+\end{multline*}
+\caption{Enkele reductieconversies voor \Log{N1i}.}
+\ollabel{tab:reduction-conversions}
+\end{table}
+
+\begin{prob}
+Geef de reductieconversie voor \Intro{\lnot} gevolgd door
+\Elim{\lnot}.
+\end{prob}
+
+We moeten nog één geval bekijken. De definitie van een snede omvat ook het
+geval waarin de lengte van de snede~$1$ is en $!A$ zowel de conclusie
+van~\FalseInt{} is als de hoofdpremisse van een !!{elimination}{}stap. Dit
+geval wordt op vergelijkbare wijze behandeld als het geval waarin $!A$ de
+conclusie van een !!{introduction}{}regel is. Vervang bijvoorbeeld
+\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\quad\text{door}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\UnaryInfC{$!C$}
+\DisplayProof
+\]
+In de gevallen waarin $!A \ident (!B \lor
+!C)$ of $!A \ident \lexists[x][!B(x)]$ moeten we een beetje voorzichtig
+zijn. Als we bijvoorbeeld het volgende zouden vervangen:
+\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!B \lor !C$}
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!D$}
+\AxiomC{$\Discharge{!C}{x}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!D$}
+\RightLabel{\Elim{\lor}}
+\TrinaryInfC{$!D$}
+\DisplayProof
+\quad\text{door}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!D$}
+\DisplayProof
+\]
+dan zouden we een nieuwe snede met snede!!{formula}~$!D$ kunnen invoeren, en
+er is geen garantie dat $\depth{!D} < \depth{!B \lor !C}$!{} We moeten hier
+dus op dezelfde wijze te werk gaan als bij een reductie van
+\Intro{\lor}/\Elim{\lor}, en vervangen door
+\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!B$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!D$}
+\DisplayProof
+\quad\text{of}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!C$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!D$}
+\DisplayProof
+\]
+
+\end{document}

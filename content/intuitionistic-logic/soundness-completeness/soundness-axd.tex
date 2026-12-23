@@ -1,0 +1,59 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: soundness-axd
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{int}{sc}{sax}
+
+\olsection{Correctheid van axiomatische \printtoken{p}{derivation}}
+
+\begin{editorial}
+  Het correctheidsbewijs berust op het feit dat alle axioma's
+  intuïtionistisch geldig zijn. Dat moet nog worden bewezen, bijvoorbeeld
+  in het hoofdstuk Semantiek.
+\end{editorial}
+
+\begin{thm}[Correctheid]
+  \ollabel{thm:soundness}
+  Als $\Gamma \Proves !A$, dan $ \Gamma \Entails !A$.
+\end{thm}
+
+\begin{proof}
+  We bewijzen dat als $\Gamma \Proves !A$, dan $\Gamma \Entails !A$. Het
+  bewijs gaat met inductie naar het aantal~$n$ van !!{formula}s in de
+  !!{derivation} van~$!A$ uit~$\Gamma$. We laten zien dat als $!A_1$,
+  \dots, $!A_n = !A$ !!a{derivation} uit~$\Gamma$ is, dan $\Gamma
+  \Entails !A_n$. Merk op dat als $!A_1$, \dots, $!A_n$ !!a{derivation}
+  is, dat ook geldt voor $!A_1$, \dots, $!A_k$ voor elke $k<n$.
+
+  Er zijn geen !!{derivation}s van lengte~$0$, dus voor $n=0$ is de
+  bewering leeg waar. De bewering geldt dus voor alle !!{derivation}s van
+  lengte~$<n$. We onderscheiden gevallen naar de rechtvaardiging
+  van~$!A_n$.
+
+  \begin{enumerate}
+  \item $!A_n$ is een axioma. Alle axioma's zijn geldig, dus $\Gamma \Entails
+    !A_n$ voor elke~$\Gamma$.
+  \item $!A_n \in \Gamma$. Dan geldt voor alle $\mModel{M}$ en $w$ met
+    $\mSat{M}{\Gamma}[w]$ natuurlijk $\mSat{M}{!A_n}[w]$, dat wil zeggen
+    $\Gamma \Entails !A$.
+  \item $!A_n$ volgt met \MP{} uit $!A_i$ en $!A_j \ident !A_i \lif
+    !A_n$. $!A_1$, \dots, $!A_i$ en $!A_1$, \dots, $!A_j$ zijn
+    !!{derivation}s uit~$\Gamma$, dus volgens de inductiehypothese geldt
+    $\Gamma \Entails !A_i$ en $\Gamma \Entails !A_i \lif !A_n$.
+
+    Stel dat $\mSat{M}{\Gamma}[w]$. Omdat $\mSat{M}{\Gamma}[w]$ en
+    $\Gamma \Entails !A_i \lif !A_n$, geldt $\mSat{M}{!A_i \lif
+      !A_n}[w]$. Per definitie betekent dit dat voor alle $w'$ met $Rww'$
+    geldt: als $\mSat{M}{!A_i}[w']$, dan $\mSat{M}{!A_n}[w']$. Omdat $R$
+    reflexief is, behoort $w$ tot de $w'$ met $Rww'$, en dus geldt: als
+    $\mSat{M}{!A_i}[w]$, dan $\mSat{M}{!A_n}[w]$. Omdat $\Gamma \Entails
+    !A_i$, geldt $\mSat{M}{!A_i}[w]$. Dus $\mSat{M}{!A_n}[w]$, wat we
+    wilden laten zien.
+  \end{enumerate}
+\end{proof}
+
+\end{document}

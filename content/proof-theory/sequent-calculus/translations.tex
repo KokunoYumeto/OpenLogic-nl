@@ -1,0 +1,100 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: translations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{pt}{seq}{tr}
+
+\olsection{Vertalingen tussen \Log{G1c} en \Log{G3c}}
+
+We hebben vermeld dat zowel \Log{G1c} als \Log{G3c} correct en volledig is
+voor de klassieke logica: elk van beide bewijst alle sequenten die waar zijn
+in elke !!{structure}, en geen andere. In het bijzonder bewijzen ze dezelfde
+sequenten. We kunnen dat feit nu bewijzen zonder de omweg via de
+correctheids- en volledigheidsstelling, met zuiver bewijstheoretische
+middelen. Zo'n bewijs levert \emph{transformaties} op van !!{proof}s in
+\Log{G1c} naar !!{proof}s in \Log{G3c} en omgekeerd.
+
+\begin{prop}
+Als $\Log{G1c} \Proves S$, dan $\Log{G3c} \Proves S$.
+\end{prop}
+
+\begin{proof}
+  We laten zien dat als $\pi$ !!a{proof} in \Log{G1c} is, er
+  !!a{proof}~$\pi'$ van~$S$ in \Log{G3c} is. Dat doen we met inductie naar
+  $n = \pheight{\pi}$.
+
+  Als $n = 0$, dan is $\pi$ een axioma. Het axioma $\lfalse \Sequent
+  \quad$ is ook een axioma in~\Log{G3c} (neem de context $\Gamma,
+  \Delta$ leeg). In \Log{G3c} zijn axioma's $!A \Sequent !A$ met een
+  willekeurige, niet alleen atomaire~$!A$ toegestaan. Maar in
+  \olref[ex]{prop:G3c-axioms} hebben we bewezen dat al zulke sequenten
+  !!{provable} zijn in~\Log{G3c}.
+
+  Als $n>0$, eindigt $\pi$ met een regel~$R$. De inductiehypothese
+  garandeert dat er in~\Log{G3c} !!{proof}s zijn van de premissen van die
+  regel, dus dat de directe deel!!{proof}s een vertaling hebben
+  in~\Log{G3c}. Als de regel~$R$ ook een regel van \Log{G3c} is, passen we
+  hem toe op de vertaalde !!{proof}s van de premissen. Van de regels die
+  niet ook een regel van~\Log{G3c} zijn, hebben we al laten zien dat ze in
+  elk geval toelaatbaar zijn. Was de regel~$R$ dus $\LeftR{\land}$ of $\RightR{\lor}$, pas dan
+  \olref[adm]{prop:lor-G3-adm} toe. Was het een verzwakkingsregel, pas dan
+  \olref[adm]{prop:weak-G3c-adm} toe. Was het een contractieregel, pas dan
+  \olref[inv]{prop:G3c-cont-adm} toe.
+\end{proof}
+
+\begin{prop}
+Als $\Log{G3c} \Proves S$, dan $\Log{G1c} \Proves S$.
+\end{prop}
+
+\begin{proof}
+  We gaan weer te werk met inductie naar de !!{height} van
+  !!a{proof}~$\pi$ van $S$. Elk axioma van \Log{G3c} kan in~\Log{G1c}
+  worden bewezen uit een axioma met een aantal toepassingen van de regels
+  \LeftR{\Weakening} en \RightR{\Weakening}:
+  \[
+  \Axiom$!C \fCenter !C$
+  \RightLabel{\LeftR{\Weakening}}
+  \Deduce$!C, \Gamma \fCenter !C$
+  \RightLabel{\RightR{\Weakening}}
+  \Deduce$!C, \Gamma \fCenter \Delta, !C$
+  \DisplayProof
+\qquad
+  \Axiom$\lfalse \fCenter$
+  \RightLabel{\LeftR{\Weakening}}
+  \Deduce$\lfalse, \Gamma \fCenter$
+  \RightLabel{\RightR{\Weakening}}
+  \Deduce$\lfalse, \Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  Als $\pi$ eindigt met een regel~$R$, levert de inductiehypothese
+  !!{proof}s in \Log{G1c} van de premissen, en kunnen we dezelfde
+  regel~$R$ op die !!{proof}s toepassen. De uitzonderingen zijn de regels
+  \LeftR{\land} en \RightR{\lor}, die in \Log{G1c} anders zijn dan
+  in~\Log{G3c}. De versies van \Log{G3c} zijn in \Log{G1c} als volgt
+  afleidbaar:
+  \[
+  \Axiom$!A, !B, \Gamma \fCenter \Delta$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!A \land !B, !B, \Gamma \fCenter \Delta$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!A \land !B, !A \land !B, \Gamma \fCenter \Delta$
+  \RightLabel{\LeftR{\Contraction}}
+  \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+\qquad
+  \Axiom$\Gamma \fCenter \Delta, !A, !B$
+  \RightLabel{\RightR{\lor}}
+  \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B, !B$
+  \RightLabel{\RightR{\lor}}
+  \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B, !A \lor !B$
+  \RightLabel{\RightR{\Contraction}}
+  \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B$
+    \DisplayProof
+  \]
+\end{proof}
+
+\end{document}

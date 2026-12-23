@@ -1,0 +1,291 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: rules-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{pt}{nat}{rp}
+
+\olsection{Regels en \usetoken{p}{proof}}
+
+We geven eerst enkele definities en leggen de terminologie vast.
+
+Beschouw de twee regels van \Log{N1c} en~\Log{N1i} waarin $!A
+\lif !B$ voorkomt.
+\[
+\bottomAlignProof
+\AxiomC{$\Discharge{!A}{x}$}
+\shortDeduce
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\DisplayProof
+\qquad
+\bottomAlignProof
+\AxiomC{$!A \lif !B$}
+\AxiomC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+De regel \Elim{\lif} is eenvoudig genoeg. De !!{formula}s boven de streep
+zijn de \emph{premissen}. De !!{formula} links is de \emph{hoofdformule}~$!A \lif !B$. Alle
+!!{elimination}{}regels hebben zo'n
+premisse, die altijd helemaal links staat. Zij heet de \emph{hoofdpremisse}
+van de afleidingsstap. Als er nog andere zijn, zoals hier, dan heten die
+\emph{nevenpremissen}. Ook de premisse of premissen van
+!!{introduction}{}regels heten hoofdpremissen. De !!{formula} onder de
+streep is de \emph{conclusie}.
+
+De regel \Intro{\lif} heeft maar één premisse, en hier is de conclusie de
+hoofdformule~$!A \lif !B$. Zo is het bij alle !!{introduction}{}regels: de
+conclusie is de hoofdformule, en de hoofdoperator daarvan is de operator die
+wordt ``geïntroduceerd''.
+
+De notatie $\Discharge{!A}{x}$ betekent het volgende. In !!a{proof} wordt de
+afleidingsstap \Intro{\lif} toegepast op !!a{formula}~$!B$ als premisse. Het
+deel!!{proof} dat in~$!B$ eindigt, heeft een aantal beginformules. Die heten
+\emph{aannamen}. !!^a{proof} van~$!B$ uit een of meer aannamen van de
+vorm~$!A$ is !!a{proof} dat $!B$ semantisch uit~$!A$ volgt. Als we de regel
+\Intro{\lif} toepassen, concluderen we~$!A
+\lif !B$, en die conclusie hangt niet langer af van de aanname~$!A$. Om dat
+aan te geven zijn de aannamen van de vorm~$!A$ in het !!{proof} met de
+afleidingsstap~\Intro{\lif} erbij \emph{opgeheven} of \emph{gesloten}. De
+regel zegt welke aannamen kunnen worden opgeheven. Bij \Intro{\lif} met
+conclusie $!A \lif !B$ zijn dat aannamen van de vorm~$!A$, dus aannamen die
+overeenkomen met het antecedent van de implicatie. Soms is het van belang aan
+te geven welke aannamen bij welke regel worden opgeheven, en daarvoor dient
+het opheffingslabel~$x$. Belangrijk is dat regels die aannamen opheffen, niet
+\emph{alle} aannamen van de vereiste vorm \emph{hoeven} op te heffen, en
+zelfs helemaal geen enkele. Zo is het volgende correct, hoewel de eerste
+\Intro{\lif} geen aannamen opheft:
+\[
+\AxiomC{$\Discharge{!A}{y}$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !A$}
+\DischargeRule{\Intro{\lif}}{y}
+\UnaryInfC{$!A \lif (!B \lif !A)$}
+\DisplayProof
+\]
+Als een regel geen aannamen opheft, laten we het opheffingslabel gewoon weg
+(zoals we hier hebben gedaan).
+
+In het !!{proof}
+\[
+\AxiomC{$\Discharge{!A}{x}$}
+\AxiomC{$\Discharge{!A}{y}$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!A \land !A$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!A$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !A$}
+\DischargeRule{\Intro{\lif}}{y}
+\UnaryInfC{$!A \lif (!A \lif !A)$}
+\DisplayProof
+\]
+heft de eerste afleidingsstap \Intro{\lif} de linkeraanname $!A^x$ op, en de tweede de
+rechteraanname~$!A^y$. Alle aannamen met label~$x$ worden dus
+opgeheven door de \Intro{\lif} met label~$x$, en alle aannamen met label~$y$
+door die met label~$y$. Dit werkt alleen als alle aannamen met hetzelfde
+label ook dezelfde !!{formula} zijn.
+
+De kwantorregels zijn iets ingewikkelder. In \Log{N1i} luiden de regels voor
+$\lexists$ bijvoorbeeld:
+\[
+\bottomAlignProof
+\AxiomC{$!A(t)$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!A(x)]$}
+\DisplayProof
+\qquad
+\bottomAlignProof
+\AxiomC{$\lexists[x][!A(x)]$} 
+\AxiomC{$\Discharge{!A(c)}{x}$}
+\shortDeduce
+\DeduceC{$!B$}
+\DischargeRule{\Elim{\lexists}}{x}
+\BinaryInfC{$!B$} \DisplayProof 
+\bottomAlignProof
+\]
+In de regel \Intro{\lexists} is de premisse~$!A(t)$, waarbij $t$~een
+gesloten term is, dat wil zeggen een term zonder variabelen. Zo'n
+afleidingsstap is correct, dus in overeenstemming met de schematische regel
+\Intro{\lexists}, als er een !!{formula}~$!A$, een variabele~$x$ en een
+gesloten term~$t$ zijn zodanig dat de conclusie $\lexists[x][!A]$ is en de
+premisse~$\Subst{!A}{t}{x}$. Met \Elim{\lexists} mogen we aannamen van de
+vorm~$!A(c)$ opheffen: bij elke afleidingsstap is er een zeker
+!!{constant}~$c$ waarvoor aannamen van de vorm $\Subst{!A}{c}{x}$ kunnen
+worden opgeheven. De opgeheven aannamen van één afleidingsstap moeten
+allemaal dezelfde~$c$ gebruiken. Dit constantsymbool heet de
+\emph{eigenvariabele} van de afleidingsstap \Elim{\lexists}. De
+afleidingsstap is alleen correct als $c$~niet voorkomt in een andere
+openstaande aanname dan de opgeheven~$!A(c)$, niet voorkomt in~$!B$ en niet
+voorkomt in~$!A$. Dit heet de \emph{eigenvariabelevoorwaarde}.
+
+!!^{proof}s in \Log{N1c} en~\Log{N1i} zijn eindige bomen van sequenten die
+met de afleidingsregels inductief worden voortgebracht uit axioma's. Elk blad
+is een aanname, eventueel voorzien van een opheffingslabel, en elke andere
+!!{formula} volgt uit de !!{formula}s er direct boven volgens een van de
+afleidingsregels van het systeem. Als een voorkomen van een !!{formula} als
+aanname in de boom boven een afleidingsstap niet is opgeheven door een
+afleidingsstap daarboven, heet het (bij die afleidingsstap)
+\emph{openstaand}.
+
+\begin{defn}\ollabel{defn:proof}
+\emph{!!^{proof}s} in \Log{N1c} en~\Log{N1i} zijn eindige bomen van
+!!{formula}s, als volgt inductief gedefinieerd:
+\begin{enumerate}
+  \item\ollabel{defn:prf:assumption} Elke !!{formula} met een
+  opheffingslabel zoals $x$ of $y$ is op zichzelf !!a{proof}. In
+  !!a{proof} dat uit één !!{formula} bestaat, geldt die !!{formula} als een
+  openstaande aanname.
+  \item\ollabel{defn:prf:one-prem} Als $R$ een regel is met een, twee of
+  drie premissen $!A_1$, $!A_2$, $!A_3$ en conclusie~$!A$, en
+  $\delta_1$, $\delta_2$, $\delta_3$ !!{proof}s zijn die eindigen in
+  respectievelijk $!A_1$, $!A_2$, $!A_3$, dan is respectievelijk
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \RightLabel{$R$}
+  \UnaryInfC{$!A$}
+  \DisplayProof
+\qquad
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A_2$}
+  \RightLabel{$R$}
+  \BinaryInfC{$!A$}
+  \DisplayProof
+\qquad
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A_2$}
+  \AxiomC{}
+  \RightLabel{$\delta_3$}
+  \DeduceC{$!A_2$}
+  \RightLabel{$R$}
+  \TrinaryInfC{$!A$}
+  \DisplayProof
+  \]
+  !!a{proof}, mits de labels van de aannamen in de !!{proof}s met elkaar
+  verenigbaar zijn (geen twee verschillende !!{formula}s hebben hetzelfde
+  opheffingslabel) en de afleidingsstappen correcte toepassingen van~$R$
+  zijn.
+  \item Bovenste voorkomens van !!{formula}s in het nieuwe !!{proof} gelden
+  als \emph{openstaande aannamen} van het !!{proof} als ze openstaande
+  aannamen zijn van $\delta_1$, $\delta_2$ of~$\delta_3$, met uitzondering
+  van de voorkomens die door de regel worden opgeheven. Als de regel het
+  label~$x$ heeft (of $x\, y$), dan zijn dat bij \Intro{\lif}
+  en~\Intro{\lnot} alle openstaande aannamen in~$\delta_1$ met label~$x$;
+  bij \Elim{\lexists} alle openstaande aannamen met label~$x$
+  in~$\delta_2$; en bij \Elim{\lor} alle openstaande aannamen met label~$x$
+  in~$\delta_2$ en alle openstaande aannamen met label~$y$ in~$\delta_3$.
+\end{enumerate}
+\end{defn}
+
+De !!{proof}s die worden gebruikt in de inductieve opbouw van !!a{proof},
+heten de \emph{deel!!{proof}s} ervan. De deel!!{proof}s die eindigen in de
+premissen van een afleidingsstap, heten de \emph{directe deel!!{proof}s} van
+die afleidingsstap. De regels van \Log{N2c} en \Log{N2i} staan in
+\olref{tab:N1}.
+
+\subfile{rules-N1}
+
+\begin{defn}
+De \emph{!!{height}}~$\pheight{\delta}$ van !!a{proof}~$\delta$ is als volgt
+inductief gedefinieerd.
+\begin{enumerate}
+  \item Als $\delta$ uit een aanname bestaat, dan $\pheight{\delta} = 0$.
+  \item Als $\delta$ eindigt met een afleidingsstap met één premisse en
+  $\delta_1$ het directe deel!!{proof} is, dan $\pheight{\delta} = \pheight{\delta_1} + 1$.
+  \item Als $\delta$ eindigt met een afleidingsstap met twee premissen en
+  $\delta_1$ en~$\delta_2$ de directe deel!!{proof}s zijn, dan $\pheight{\delta} =
+  \max(\pheight{\delta_1}, \pheight{\delta_2}) + 1$.
+  \item Als $\delta$ eindigt met \Elim{\lor} en $\delta_1$, $\delta_2$
+  en~$\delta_3$ de directe deel!!{proof}s zijn, dan $\pheight{\delta} =
+  \max(\pheight{\delta_1}, \pheight{\delta_2}, \pheight{\delta_3}) + 1$.
+\end{enumerate}
+Als een sequent~$S$ !!a{proof} heeft van hoogte $\le n$, schrijven we
+$\Proves[n] S$.
+\end{defn}
+
+\begin{ex}
+In \Log{N1i} geldt elke !!{formula} als !!a{proof} uit zichzelf als
+openstaande aanname. Dus is
+\[
+!A \land !B^x
+\]
+!!a{proof}~$\delta_1$. De hoogte ervan is~$0$. Uit $\delta_1$ kunnen we twee
+!!{proof}s~$\delta_2$ en~$\delta_3$ verkrijgen door een van de twee versies
+van~\Elim{\land} toe te passen:
+\[
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!B$}
+\DisplayProof
+\qquad
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!A$}
+\DisplayProof
+\]
+De directe deel!!{proof}s van de laatste afleidingsstap in~$\delta_2$ en
+in~$\delta_3$ zijn dezelfde: $!A \land !B$. In beide !!{proof}s is het
+voorkomen van $!A\land !B$ een openstaande aanname. Er geldt
+$\pheight{\delta_1} = \pheight{\delta_2} = 1$.
+
+De regel \Intro{\land} vereist twee premissen, van de vorm $!B$ en $!A$, om
+een conclusie van de vorm~$!B \land !A$ te rechtvaardigen. Dus is het
+volgende !!a{proof}~$\delta_4$:
+\[
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!B$}
+\LeftSubproofLabel{$\delta_2$}
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!A$}
+\RightSubproofLabel{$\delta_3$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !A$}
+\DisplayProof
+\]
+De hoogte ervan is $\pheight{\delta_4} = \max(\pheight{\delta_2},
+\pheight{\delta_3})+1 = \max(1,1) + 1 = 2$. Het heeft twee voorkomens van
+$!A \land !B$ als aanname, die allebei openstaan.
+
+Ten slotte kunnen we \Intro{\lif} toepassen om $\delta_5$ te verkrijgen:
+\[
+\AxiomC{$\Discharge{!A \land !B}{x}$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!B$}
+\LeftSubproofLabel{$\delta_2$}
+\AxiomC{$\Discharge{!A \land !B}{x}$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!A$}
+\RightSubproofLabel{$\delta_3$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !A$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$(!A \land !B) \lif (!B \land !A)$}
+\DisplayProof
+\]
+De hoogte ervan is $\pheight{\delta_4} + 1 = 3$. De afleidingsstap
+\Intro{\lif} heft alle voorkomens op van aannamen van de vorm $!A \land !B$
+met label~$x$, dus beide aannamen die in het directe deelbewijs nog
+openstonden. Omdat dat de enige aannamen van $\delta_5$ zijn, heeft het geen
+openstaande aannamen, en is het dus !!a{proof} \emph{van} zijn
+eind!!{formula} $(!A \land !B) \lif (!B \land !A)$.
+\end{ex}
+
+\end{document}

@@ -95,9 +95,7 @@ $\fn{DischargeLabel}(d) = (d)_{(d)_0 + 2}$ het opheffingslabel; en
 $\fn{LastRule}(d) = (d)_{(d)_0 + 3}$ het getal dat het type van de
 laatste afleidingsstap aangeeft. Andere bewerkingen zijn veel
 moeilijker. We schetsen ten minste hoe ze kunnen worden uitgevoerd.
-Het doel is voor de relatie ``$\delta$ is !!a{derivation} van~$!A$
-uit~$\Gamma$'', waarbij die hypotheseverzameling vast en primitief
-recursief is, te laten zien dat zij primitief recursief is in de
+Het doel is te laten zien dat de relatie ``$\delta$ is !!a{derivation} van~$!A$ uit~$\Gamma$'' primitief recursief is in de
 G\"odelgetallen van $\delta$ en~$!A$.
 \end{explain}
 
@@ -186,8 +184,7 @@ G\"odelgetallen van $\delta$ en~$!A$.
   de vorm $\eq[t][t]$ hebben voor een gesloten term~$t$. Een primitief
   recursieve definitie is hier
   \begin{multline*}
-    (d)_0 = 0 \land \fn{DischargeLabel}(d) = 0 \land
-    \fn{LastRule}(d) = 15 \land {}\\
+    (d)_0 = 0 \land \fn{DischargeLabel}(d) = 0 \land {}\\
     \bexists{t<d}{(\fn{ClTerm}(t) \land 
       \fn{EndFmla}(d) = {}\\
       \Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)})}.
@@ -196,21 +193,10 @@ G\"odelgetallen van $\delta$ en~$!A$.
   Een ingewikkelder voorbeeld is
   $\fn{FollowsBy}_{\Intro{\lif}}(d)$. Deze relatie geldt dan en slechts
   dan als de eind-!!{formula} van~$\delta$ de vorm $(!A \lif !B)$
-  heeft, de eind-!!{formula} van $\delta_1$ gelijk is aan~$!B$, en de
-  !!{derivation}~$\delta$ aan de volgende labelvoorwaarde voldoet: bij
-  een positief opheffingslabel~$n$ komt ten minste één aanname van de
-  vorm~$!A$ met dat label voor en hebben alle zo gelabelde aannamen die
-  vorm. Label nul betekent dat de stap geen aanname opheft. Dit kunnen
+  heeft, de eind-!!{formula} van $\delta_1$ gelijk is aan~$!B$, en iedere aanname in~$\delta$ met label~$n$ de vorm~$!A$ heeft. Dit kunnen
   we primitief recursief uitdrukken als
   \begin{multline*}
-    (d)_0 = 1 \land \fn{LastRule}(d) = 5 \land {}\\
-    \bexists{a<d}{(\fn{EndFmla}(d) =
-      (\Gn{(} \concat a \concat \Gn{\lif}
-      \concat \fn{EndFmla}((d)_1) \concat \Gn{)}) \land {}\\
-      [\fn{DischargeLabel}(d) = 0 \lor {}\\
-      (0 < \fn{DischargeLabel}(d) \land
-      \fn{Assum}(a, (d)_1, \fn{DischargeLabel}(d)) \land {}\\
-      \fn{Discharge}(a, (d)_1, \fn{DischargeLabel}(d)))])}
+    (d)_0 = 1 \land {}\\\bexists{a<d}{(\fn{Discharge}(a, (d)_1, \fn{DischargeLabel}(d)) \land {}}\\\fn{EndFmla}(d) = (\Gn{(} \concat a \concat \Gn{\lif} \concat \fn{EndFmla}((d)_1) \concat \Gn{)}))
   \end{multline*}
   Hierbij is $a$ het G\"odelgetal van~$!A$.
 
@@ -222,8 +208,7 @@ G\"odelgetallen van $\delta$ en~$!A$.
   de laatste stap is. Bijgevolg geldt
   $\fn{FollowsBy}_{\Intro{\lexists}}(d)$ dan en slechts dan als
   \begin{multline*}
-    (d)_0 = 1 \land \fn{DischargeLabel}(d) = 0 \land
-    \fn{LastRule}(d) = 13 \land {} \\
+    (d)_0 = 1 \land \fn{DischargeLabel}(d) = 0 \land {} \\
     \bexists{a < d}{\bexists{x<d}{\bexists{t<d}{
           (\fn{ClTerm}(t) \land \fn{Var}(x)  \land {}}}}\\
     \fn{Subst}(a,t,x) = \fn{EndFmla}((d)_1) \land
@@ -232,11 +217,10 @@ G\"odelgetallen van $\delta$ en~$!A$.
 
   We definiëren $\fn{Correct}(d)$ vervolgens als
   \begin{multline*}
-    \fn{Sent}(\fn{EndFmla}(d)) \land {}\\
-    [(\fn{LastRule}(d) = 1 \land
+    \fn{Sent}(\fn{EndFmla}(d)) \land {}\\(\fn{LastRule}(d) = 1 \land
     \fn{FollowsBy}_{\Intro\land}(d)) \lor \dots \lor {}\\
     (\fn{LastRule}(d) = 16 \land \fn{FollowsBy}_{\Elim\eq}(d)) \lor {}\\
-    \bexists{n<d}{\bexists{x<d}{(d = \tuple{0, x, n})}}].
+    \bexists{n<d}{\bexists{x<d}{(d = \tuple{0, x, n})}}.
   \end{multline*}
   De eerste regel waarborgt dat de eind-!!{formula} van~$d$ een zin
   is. De laatste regel behandelt het geval waarin $d$ alleen uit een
@@ -287,11 +271,8 @@ G\"odelgetallen van $\delta$ en~$!A$.
 \end{prop}
 
 \begin{proof}
-  Een voorkomen van een aanname is !!{discharged} als het met een
-  positief label~$n$ voorkomt in een sub-!!{derivation} van~$\delta$
-  die eindigt met een regel met opheffingslabel~$n$. Label nul heft
-  nooit een aanname op; het markeert juist een niet-opgeheven voorkomen.
-  De !!{formula}~$!A$ is dus
+  Een voorkomen van een aanname is !!{discharged} als het met label~$n$ voorkomt in een sub-!!{derivation} van~$\delta$
+  die eindigt met een regel met opheffingslabel~$n$. De !!{formula}~$!A$ is dus
   !!a{undischarged} aanname van~$\delta$ als ten minste één voorkomen
   ervan in~$\delta$ niet is !!{discharged}. Hierbij is voorzichtigheid
   geboden: $\delta$ kan zowel !!{discharged} als !!{undischarged}
@@ -300,43 +281,16 @@ G\"odelgetallen van $\delta$ en~$!A$.
   Beschouw een rij $\delta_0$, \dots, $\delta_k$ waarin $\delta_0 =
   \delta$, $\delta_k$ de aanname $\Discharge{!A}{n}$ is voor een
   zekere~$n$, en $\delta_{i+1}$ een directe sub-!!{derivation} van
-  $\delta_i$ is. Bij label nul is dit voorkomen per definitie niet
-  opgeheven. Bij een positief label blijft het voorkomen open als er
-  zo'n rij bestaat waarin geen $\delta_i$ eindigt met een
-  afleidingsstap met opheffingslabel~$n$. In beide gevallen is $!A$
+  $\delta_i$ is. Als er zo'n rij bestaat waarin geen $\delta_i$ eindigt met een afleidingsstap met opheffingslabel~$n$, dan is $!A$
   !!a{undischarged} aanname van~$\delta$.
 
   De primitief recursieve functie $\fn{SubtreeSeq}(d)$ levert een rij
-  G\"odelgetallen van alle sub-!!{derivation}s van~$\delta$. Iedere rij
-  G\"odelgetallen die één pad van de wortel van~$\delta$ naar een
-  aanname volgt, komt daarin in dezelfde volgorde als deelrij voor. De relatie ``is een
-  deelrij van'', $\fn{Subseq}(s,s')$, is primitief recursief. We
-  definiëren haar met een rij van strikt stijgende indexen als volgt:
-  $
-    \fn{Subseq}(s,s') \defiff
-    \bexists{u<\fn{sequenceBound}(\len{s'},\len{s}+1)+1}{(
-      \len{u}=\len{s} \land
-    \bforall{i<\len{s}}{((u)_i<\len{s'} \land
-      (s)_i=(s')_{(u)_i})} \land
-    \bforall{i<(\len{s}\tsub 1)}{(u)_i<(u)_{i+1}})}.
-  $
-  Ook ``is een directe sub-!!{derivation} van'' is primitief
+  G\"odelgetallen van alle sub-!!{derivation}s van~$\delta$. Iedere rij G\"odelgetallen van sub-!!{derivation}s van~$\delta$ is daar een deelrij van. De relatie ``is een deelrij van'' is primitief recursief: $\fn{Subseq}(s,s')$ geldt dan en slechts dan als $\bforall{i<\len{s}}{\lexists[j<\len{s'}][(s)_i = (s')_j]}$. Ook ``is een directe sub-!!{derivation} van'' is primitief
   recursief: $\fn{Subderiv}(d, d')$ geldt dan en slechts dan als
-  $\bexists{j<(d')_0}{d = (d')_{j+1}}$. De lengte van een pad en elke
-  code erop zijn hoogstens het getal dat de gehele !!{derivation}
-  codeert. De gebruikelijke rijcodegrens levert daarom een primitief
-  recursieve zoekgrens. We kunnen
+  $\bexists{j<(d')_0}{d = (d')_j}$. We kunnen
   $\fn{OpenAssum}(z, d)$ dus definiëren door
   \begin{multline*}
-    \bexists{s<\fn{sequenceBound}(d,d)+1}{(
-      \fn{Subseq}(s, \fn{SubtreeSeq}(d))
-      \land (s)_0 = d \land {} \\
-    \bexists{n<d}{((s)_{\len{s} \tsub 1} = \tuple{0, z, n} \land {}\\
-      \bforall{i<(\len{s} \tsub 1)}{
-        \fn{Subderiv}((s)_{i+1}, (s)_i)} \land {}\\
-      [n=0 \lor (0<n \land
-      \bforall{i<(\len{s} \tsub 1)}{
-        \fn{DischargeLabel}((s)_i) \neq n})])})}.
+    \bexists{s<\fn{SubtreeSeq}(d)}{(\fn{Subseq}(s, \fn{SubtreeSeq}(d)) \land (s)_0 = d \land {}}\\\bexists{n<d}{((s)_{\len{s} \tsub 1} = \tuple{0, z, n} \land {}}\\\bforall{i<(\len{s} \tsub 1)}{(\fn{Subderiv}((s)_{i+1}, (s)_i) \land {}}\\\fn{DischargeLabel}((s)_i) \neq n))).
   \end{multline*}
 \end{proof}
 

@@ -1,0 +1,89 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sth}{story}{approach}
+\olsection{De cumulatief-iteratieve benadering}
+
+Hoe we verzamelingen in stadia zullen ordenen, laat zich iets
+uitvoeriger als volgt weergeven:
+\begin{quote}
+	Verzamelingen worden gevormd in \emph{stadia}. Bij elk stadium $S$
+	zijn er bepaalde stadia die \emph{vóór} $S$ komen. Bij stadium $S$
+	wordt elke collectie die bestaat uit verzamelingen die zijn gevormd
+	bij stadia vóór $S$, tot een verzameling gevormd. Er zijn geen andere
+	verzamelingen dan de verzamelingen die bij de stadia worden gevormd.
+	\citep[p.~323]{Shoenfield:AST}
+\end{quote} 
+Dit is een schets van de \emph{cumulatief-iteratieve opvatting van
+verzamelingen}. Ze ligt ten grondslag aan de formele verzamelingenleer
+die we in \olref[sth][][]{part} presenteren.
+
+We werken dit wat verder uit. Zoals Shoenfield het proces beschrijft,
+vormen we bij elk stadium nieuwe verzamelingen uit de {verzamelingen} die
+ons uit eerdere stadia ter beschikking stonden. In het beeld van
+Shoenfield zijn er bij het beginstadium, stadium $0$, geen
+\emph{eerdere} stadia, en dus zijn er \emph{a fortiori} geen
+verzamelingen uit eerdere stadia beschikbaar.\footnote{Waarom zouden we
+aannemen dat er een eerste stadium \emph{is}? Zie de voetnoot bij
+\stagesord{} in \olref[z][story]{sec}.} We vormen dus maar één
+verzameling: de verzameling zonder !!{element}s $\emptyset$. Bij stadium
+$1$ is er precies één verzameling uit eerdere stadia beschikbaar, dus is
+er maar één nieuwe verzameling, $\{\emptyset\}$. Bij stadium $2$ zijn er
+twee verzamelingen uit eerdere stadia beschikbaar, en vormen we twee
+nieuwe verzamelingen: $\{\{\emptyset\}\}$ en
+$\{\emptyset, \{\emptyset\}\}$. Bij stadium $3$ zijn er vier
+verzamelingen uit eerdere stadia beschikbaar, en vormen we dus twaalf
+nieuwe verzamelingen\ldots. Het cumulatief-iteratieve beeld van de
+verzamelingen ziet er daarom ongeveer zo uit (de getallen geven de stadia
+aan):
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+	\tikzset{cut_here/.style={densely dotted}}
+	\draw (-4,6) -- (-1, 0)-- (2,6); 
+	\draw[cut_here] (-5,8)--(-4,6);
+	\draw[cut_here] (2,6)--(3,8);
+	\draw(-1.5, 1)--(-0.5, 1);
+	\draw(-2, 2)--(0, 2);
+	\draw(-2.5, 3)--(0.5,3);
+	\draw(-3, 4)--(1, 4);
+	\draw(-3.5, 5)--(1.5, 5);
+	\draw(-4, 6)--(2, 6);
+	\node[label] at (0, 0) {\small 0};
+	\node[label] at (0.5, 1) {\small 1};
+	\node[label] at (1, 2) {\small 2};
+	\node[label] at (1.5, 3) {\small 3};
+	\node[label] at (2, 4) {\small 4};
+	\node[label] at (2.5, 5) {\small 5};
+	\node[label] at (3, 6) {\small 6};
+	\end{tikzpicture}
+\end{center}
+Dus: waarom zouden we dit verhaal aanvaarden?
+
+Eén reden is dat het een mooi, hanteerbaar verhaal is. Nu het meest voor
+de hand liggende verhaal, Naïeve Comprehensie, is gesneuveld, kunnen we
+wel iets moois gebruiken.
+
+Maar het verhaal is niet \emph{alleen} mooi. We hebben een goede reden
+om te geloven dat elke verzamelingenleer die op dit verhaal berust,
+\emph{consistent} zal zijn. Die reden is de volgende.
+
+Volgens de cumulatief-iteratieve opvatting van verzamelingen vormen we
+verzamelingen bij stadia, en moeten hun !!{element}s objecten zijn die
+\emph{al} beschikbaar waren. Voor elk stadium~$S$ kunnen we dus de
+volgende verzameling vormen:
+\[
+	R_S = \Setabs{x}{x \notin x \text{ en $x$ vóór $S$ beschikbaar was}}
+\]
+Met de redenering uit het bewijs van de paradox van Russell stellen we nu
+vast dat $R_S$ zelf niet vóór stadium $S$ beschikbaar is. En dat is geen
+tegenspraak. Sterker nog, als we de cumulatief-iteratieve opvatting van
+verzamelingen aanvaarden, hadden we niet eens moeten \emph{verwachten}
+dat we de Russellverzameling zelf konden vormen. Dat zou immers de
+verzameling zijn van alle verzamelingen die geen element van zichzelf
+zijn en die ``ooit beschikbaar zullen zijn''. Kortom: dat we de
+Russellverzameling (bewijsbaar) niet kunnen vormen, is in het licht van
+het cumulatief-iteratieve verhaal niet \emph{verrassend}; het is precies
+wat we zouden \emph{voorspellen}. 
+
+\end{document}

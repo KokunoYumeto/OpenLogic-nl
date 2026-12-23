@@ -1,0 +1,129 @@
+% Part: many-valued-logic
+% Chapter: infinite-valued-logics
+% Section: goedel
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{mvl}{inf}{god}
+
+\olsection{G\"odel-logica's}
+
+\begin{editorial}
+  Dit is een korte aanzet (``stub'') tot een paragraaf over de
+  oneindigwaardige G\"odel-logica.
+\end{editorial}
+
+\begin{defn}\ollabel{def:goedel} De oneindigwaardige
+G\"odel-logica~$\LogGod[\infty]$ wordt gedefinieerd met de matrix:
+\begin{enumerate}
+  \item De propositionele standaardtaal $\Lang L_0$ met
+  $\lfalse$, $\lnot$, $\land$, $\lor$, $\lif$.
+  \item De verzameling waarheidswaarden $V_\infty$.
+  \item $1$ is de enige aangewezen waarde, dus $V^+ = \{1\}$.
+  \item De waarheidsfuncties worden gegeven door de volgende functies:
+  \begin{align*}
+    \tf{\lfalse} & = 0\\
+    \tf{\lnot}[\LogGod](x) & = \begin{cases}
+      1 & \text{als } x =0\\
+      0 & \text{anders}
+    \end{cases}\\
+    \tf{\land}[\LogGod](x,y) & = \min(x,y)\\
+    \tf{\lor}[\LogGod](x,y) & = \max(x,y)\\
+    \tf{\lif}[\LogGod](x,y) & = \begin{cases}
+      1 & \text{als } x \le y\\
+      y & \text{anders.}
+    \end{cases}
+    \end{align*}
+\end{enumerate}
+De $m$-waardige G\"odel-logica wordt op dezelfde wijze gedefinieerd, maar met $V = V_m$.
+\end{defn}
+
+\begin{prop}
+  De logica $\LogGod[3]$ die is gedefinieerd in \olref[thr][god]{defn:goedel},
+  is dezelfde als $\LogGod[3]$ zoals gedefinieerd in \olref{def:goedel}.
+\end{prop}
+
+\begin{proof}
+  Dit is te zien door de waarheidstafels voor de connectieven in
+  \olref[thr][god]{defn:goedel} te vergelijken met de waarheidstafels
+  die door de vergelijkingen in \olref{def:goedel} worden bepaald:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}[\LogGod[3]]$ & \\ 
+      \hline  
+      $1$ & $0$ \\ 
+      $1/2$ & $0$ \\
+      $0$ & $1$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogGod]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1/2$ & $1/2$ & $0$\\ 
+      $0$ & $0$ & $0$ & $0$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogGod]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1$ & $1$ \\ 
+      $1/2$ & $1$ & $1/2$ & $1/2$ \\
+      $0$ & $1$ & $1/2$ & $0$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogGod]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1$ & $1$ & $0$  \\ 
+      $0$ & $1$ & $1$ & $1$ 
+    \end{tabular}
+  \end{center}
+\end{proof}
+
+\begin{prop}\ollabel{prop:god-infty-m}
+  Als $\Gamma \Entails[\LogGod[\infty]] !B$, dan $\Gamma
+  \Entails[\LogGod[m]] !B$ voor alle~$m \ge 2$.
+\end{prop}
+
+\begin{proof}
+  Opgave.
+\end{proof}
+
+\begin{prob}
+  Bewijs \olref[mvl][inf][god]{prop:god-infty-m}.
+\end{prob}
+
+De omkering geldt trouwens ook.
+
+Net als bij $\LogGod[3]$ zijn alle intuïtionistisch geldige !!{formula}s
+tautologieën van $\LogGod[\infty]$, en dezelfde voorbeelden van formules
+die geen tautologie zijn, zijn ook geen tautologieën
+van~$\LogGod[\infty]$:
+\begin{align*}
+  & p \lor \lnot p && (p \lif q) \lif (\lnot p \lor q) \\
+  & \lnot\lnot p \lif p && \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+  & ((p \lif q) \lif p) \lif p && \lnot(p \lif q) \lif (p \land \lnot q)
+\end{align*}
+Het voorbeeld van een intuïtionistisch ongeldige !!{formula} die toch een
+tautologie van~$\LogGod[3]$ is, $(p \lif q) \lor (q \lif
+p)$, is ook een tautologie in~$\LogGod[\infty]$. Men kan
+$\LogGod[\infty]$ zelfs karakteriseren als de intuïtionistische logica
+waaraan het schema $(!A \lif !B) \lor (!B \lif !A)$ is toegevoegd. Dit is
+aangetoond door Michael Dummett, en daarom wordt $\LogGod[\infty]$ vaak de
+G\"odel--Dummett-logica~$\Log{LC}$ genoemd.
+
+\begin{prob}
+  Toon aan dat $(p \lif q) \lor (q \lif p)$ een
+  tautologie van~$\LogGod[\infty]$ is.
+\end{prob}
+
+\begin{prob}
+  Toon aan dat $(p \lif q) \lor (q \lif r) \lor (r \lif s)$, een
+  tautologie van $\LogGod[3]$, geen tautologie van~$\LogGod[\infty]$ is.
+\end{prob}
+
+\end{document}

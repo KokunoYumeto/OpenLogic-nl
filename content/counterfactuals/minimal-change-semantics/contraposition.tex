@@ -1,0 +1,64 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: contraposition
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{cnt}{min}{cpo}
+
+\olsection{Contrapositie}
+
+Materiële en strikte implicaties zijn equivalent met hun contrapositie.
+Voor counterfactuals geldt dat niet. Een voorbeeld van Kratzer:
+\begin{quote}
+  Als Goethe niet in 1832 was gestorven, zou hij nu (toch) dood zijn.
+
+  Als Goethe nu niet dood was, zou hij in 1832 zijn gestorven.
+\end{quote}
+De eerste zin is waar: mensen leven geen honderden jaren. De tweede is
+duidelijk onwaar: als Goethe nu niet dood was, zou hij nog leven en kon
+hij dus niet in 1832 zijn gestorven.
+
+\begin{ex}\ollabel{ex:contraposition-counterex}
+  In de sferensemantiek is contrapositie ongeldig: er geldt $p
+  \cif q \Entails/ \lnot q \cif \lnot p$. Lees $p$ als ``Goethe is niet
+  in 1832 gestorven'' en $q$ als ``Goethe is nu dood''. We kunnen dit
+  vastleggen in een model $\mModel{M_1} = \tuple{W, O, V}$ met $W =
+  \{w, w_1, w_2\}$, $O = \{\{w\}, \{w, w_1\}, \{w, w_1, w_2\}\}$,
+  $V(p) = \{w_1, w_2\}$ en $V(q) = \{w, w_1\}$. Dan is $w$ de werkelijke
+  wereld, waarin Goethe in 1832 is gestorven en nog steeds dood is; $w_1$
+  is de (nabije) wereld waarin Goethe bijvoorbeeld in 1833 is gestorven
+  en nog steeds dood is; en $w_2$ is een (verre) wereld waarin Goethe nog
+  leeft.
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.6,layerwidth=1.5]\tiny
+  \spheresystem{3}
+  \begin{scope}
+    \clip \propositionplot{0}{.8}{50}{4.5} -- (4.5,-4.5) -- (-4.5,-4.5) -- (-4.5,4.5) -- (4.5,4.5);
+    \spherelayer{3}
+  \end{scope}
+  \propositionintersect{0}{2}{110}{5.5}
+  \proposition{0}{.8}{50}{4.5}
+  \path (0,0) node[world] {$w$};
+  \spherepos{0}{2}{node[world] {$w_1$}}
+  \spherepos{-50}{3}{node[world] {$w_2$}}
+  \spherepos{28}{3}{node {$q$}}
+  \spherepos{42}{3}{node {$\lnot q$}}
+  \spherepos{-55}{4}{node {$p$}}
+  \spherepos{-67}{4}{node {$\lnot p$}}
+\end{tikzpicture}
+\caption{Tegenvoorbeeld voor contrapositie}
+\ollabel{fig:contraposition}
+\end{center}
+\end{figure}
+Er is een $p$-toelatende sfeer $S = \{w, w_1\}$, en $p \lif q$ is waar in
+alle werelden daarvan, dus $\mSat{M}{p \cif q}[w]$. De
+$\lnot q$-toelatende sfeer $\{w, w_1, w_2\}$ bevat echter een wereld,
+namelijk~$w_2$, waarin $q$ onwaar en $p$ waar is, dus
+$\mSat/{M}{\lnot q \lif \lnot p}[w_2]$.
+\end{ex}
+
+\end{document}

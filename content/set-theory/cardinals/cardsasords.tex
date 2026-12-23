@@ -1,0 +1,129 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sth}{cardinals}{cardsasords}
+\olsection{Kardinaalgetallen als ordinaalgetallen}
+
+In feite maakt onze theorie van de kardinaalgetallen gewoon (schaamteloos)
+gebruik van onze theorie van de ordinaalgetallen. Dat wil zeggen: we
+definiëren kardinaalgetallen eenvoudigweg als bepaalde ordinaalgetallen. In
+het bijzonder geven we de volgende definitie:
+
+\begin{defn}\ollabel{defcardinalasordinal}
+Als $A$ kan worden welgeordend, dan is $\card{A}$ het kleinste ordinaalgetal
+$\gamma$ waarvoor $\cardeq{A}{\gamma}$. Voor elk ordinaalgetal
+$\gamma$ zeggen we dat $\gamma$ een \emph{kardinaalgetal} is dan en slechts
+dan als $\gamma = \card{\gamma}$.
+\end{defn}
+
+We gebruikten zojuist de uitdrukking ``$A$ kan worden welgeordend''. Zoals
+bijna altijd in de wiskunde is het woord ``kunnen'' hier niet meer dan een
+losse omschrijving van een existentiële bewering: ``$A$ kan worden
+welgeordend'' betekent gewoon ``er is een relatie die $A$ welordent''.
+
+Maar \olref{defcardinalasordinal} heeft een addertje onder het gras. We
+zouden graag willen dat \emph{elke} verzameling een grootte heeft, dat wil
+zeggen dat $\card{A}$ bestaat voor elke~$A$. De definitie die we zojuist
+gaven, begint echter met een voorwaarde: ``\emph{Als} $A$ kan worden
+welgeordend\ldots''. Als er een verzameling $A$ is die niet kan worden
+welgeordend, dan definieert onze definitie eenvoudigweg geen
+object~$\card{A}$.
+
+Om \olref{defcardinalasordinal} te kunnen gebruiken, hebben we dus een
+garantie nodig dat elke verzameling kan worden welgeordend. Helaas is die
+garantie in~$\ZF$ niet beschikbaar. Als we \olref{defcardinalasordinal}
+willen gebruiken, zit er dus niets anders op dan een nieuw axioma toe te
+voegen, zoals:
+\begin{axiom}[Welordening]
+Elke verzameling kan worden welgeordend.
+\end{axiom}
+Of het welordeningsaxioma aanvaardbaar is, bespreken we in
+\olref[choice][]{chap}. Van nu af aan bedienen we ons er echter gewoon van.
+En met dit axioma is het heel eenvoudig te bewijzen dat kardinaalgetallen
+(zoals gedefinieerd in \olref{defcardinalasordinal}) bestaan en zich netjes
+gedragen:
+
+\begin{lem}\ollabel{lem:CardinalsExist}
+Voor elke verzameling $A$ geldt:
+\begin{enumerate}
+	\item\ollabel{cardaexists} $\card{A}$ bestaat en is uniek;
+	\item\ollabel{cardaapprox}  $\cardeq{\card{A}}{A}$;
+	\item\ollabel{cardaidem}  $\card{A}$ is een kardinaalgetal, dat wil
+	zeggen: $\card{A} = \card{\card{A}}$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Neem een vaste $A$. Volgens Welordening is er een welordening $\tuple{A,
+R}$. Volgens \olref[ordinals][ordtype]{thmOrdinalRepresentation} is
+$\tuple{A, R}$ isomorf met precies één ordinaalgetal, $\beta$. Dus
+$\cardeq{A}{\beta}$. Volgens transfiniete inductie is er een uniek kleinste
+ordinaalgetal, $\gamma$, waarvoor $\cardeq{A}{\gamma}$. Dus $\card{A} =
+\gamma$, waarmee \olref{cardaexists} en \olref{cardaapprox} zijn aangetoond.
+Merk voor \olref{cardaidem} op dat, als $\delta \in \gamma$, door onze keuze
+van $\gamma$ geldt dat $\cardless{\delta}{A}$, en dus ook
+$\cardless{\delta}{\gamma}$, omdat gelijkmachtigheid een equivalentierelatie
+is (\olref[sfr][siz][equ]{equinumerosityisequi}). Dus $\gamma =
+\card{\gamma}$.
+\end{proof}
+
+Het volgende resultaat garandeert het principe van Cantor, en nog wel meer.
+(Merk op dat kardinaalgetallen hun ordening van de ordinaalgetallen erven,
+dat wil zeggen: $\cardfont{a} < \cardfont{b}$ dan en slechts dan als
+$\cardfont{a} \in \cardfont{b}$. In deze formulering gebruiken we
+Frakturletters voor objecten waarvan we weten dat het kardinaalgetallen
+zijn. Dat is tamelijk gebruikelijk. Een gangbaar alternatief is Griekse
+letters te gebruiken, want kardinaalgetallen zijn ordinaalgetallen, maar die
+uit het midden van het alfabet te kiezen, bijvoorbeeld $\kappa, \lambda$.)
+\begin{lem}\ollabel{lem:CardinalsBehaveRight}
+Voor alle verzamelingen $A$ en $B$ geldt:
+\begin{align*}
+	\cardeq{A}{B} &\text{ dan en slechts dan als } \card{A} = \card{B}\\
+	\cardle{A}{B} &\text{ dan en slechts dan als } \card{A} \leq \card{B}\\
+	\cardless{A}{B}&\text{ dan en slechts dan als } \card{A} < \card{B}
+\end{align*}
+\end{lem}
+
+\begin{proof}
+We bewijzen de richting van links naar rechts van de tweede bewering (de
+overige gevallen verlopen analoog; we laten ze als oefening). Beschouw het
+volgende diagram:
+\begin{center}
+\begin{tikzpicture}
+	\node (nodea) {$A$};
+	\node[right = 6em of nodea] (nodeb) {$B$};
+	\node[below = 2em of nodea] (nodecarda) {$\card{A}$};
+	\node[below = 2em of nodeb] (nodecardb) {$\card{B}$};
+	\draw[->] (nodea)--(nodeb);
+	\draw[<->] (nodea)--(nodecarda);
+	\draw[<->] (nodeb)--(nodecardb);
+	\draw[->, dashed] (nodecarda)--(nodecardb);
+\end{tikzpicture}
+\end{center}
+De pijlen met een punt aan beide kanten geven !!{bijection}s aan, waarvan het bestaan wordt
+gegarandeerd door \olref{lem:CardinalsExist}. Omdat we aannemen dat
+$\cardle{A}{B}$, is er !!a{injection} $A\to B$. Als we nu de pijlen volgen
+van $\card{A}$ naar $A$ naar $B$ naar $\card{B}$, krijgen we !!a{injection}
+$\card{A} \to \card{B}$ (de gestreepte pijl).
+\end{proof}\noindent Met \olref{lem:CardinalsBehaveRight} kunnen we ook
+Schr\"{o}der-Bernstein opnieuw bewijzen. Dat is de bewering dat, als
+$\cardle{A}{B}$ en $\cardle{B}{A}$, dan $\cardeq{A}{B}$. We formuleerden dit
+als \olref[sfr][siz][sb]{thm:schroder-bernstein}, maar bewezen het pas, met
+enige moeite, in \olref[sfr][infinite][card-sb]{sec}. Beschouw nu:
+
+\begin{proof}[Nieuw bewijs van Schr\"oder-Bernstein]
+Als $\cardle{A}{B}$ en $\cardle{B}{A}$, dan $\card{A} \leq \card{B}$ en
+$\card{B} \leq \card{A}$ volgens \olref{lem:CardinalsBehaveRight}. Volgens
+Trichotomie en \olref{lem:CardinalsBehaveRight} geldt dus $\card{A} =
+\card{B}$ en $\cardeq{A}{B}$.
+\end{proof}
+\noindent
+Dit is weliswaar een heel eenvoudig bewijs, maar het steunt stilzwijgend
+zowel op Vervanging (om
+\olref[ordinals][ordtype]{thmOrdinalRepresentation} te verkrijgen) als op
+Welordening (om \olref{lem:CardinalsBehaveRight} te garanderen). Het bewijs
+uit \olref[sfr][infinite][card-sb]{sec} stond daarentegen veel meer op eigen
+benen (het kan zelfs in~$\Zminus$ worden uitgevoerd).
+
+\end{document}

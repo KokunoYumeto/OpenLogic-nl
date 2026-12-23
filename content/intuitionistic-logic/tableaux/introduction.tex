@@ -1,0 +1,68 @@
+% Part: intuitionistic-logic
+% Chapter: tableaux
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{int}{tab}{int}
+
+\olsection{Inleiding}
+
+!!^{tableau}s zijn bepaalde (naar beneden vertakkende) bomen van
+!!{signed formula}s, dat wil zeggen paren die bestaan uit een
+waarheidswaardeteken ($\True$ of $\False$) en !!a{sentence}:
+\[
+\sFmla{\True}{!A} \text{ of } \sFmla{\False}{!A}.
+\]
+!!^a{tableau} begint met een aantal \emph{aannamen}. Elke volgende
+!!{signed formula} ontstaat door een van de afleidingsregels toe te
+passen. Sommige afleidingsregels voegen een of meer !!{signed formula}s
+toe aan een uiteinde van de boom; andere voegen twee nieuwe uiteinden toe,
+zodat er twee takken ontstaan. De regels leveren !!{signed formula}s op
+waarin de !!{formula} minder complex is dan die in de !!{signed formula}
+waarop de regel werd toegepast. Als een tak zowel $\sFmla{\True}{!A}$ als
+$\sFmla{\False}{!A}$ bevat, zeggen we dat de tak \emph{gesloten} is. Als
+elke tak van !!a{tableau} gesloten is, is het hele !!{tableau} gesloten.
+Een gesloten !!{tableau} is !!a{derivation} die laat zien dat de
+verzameling !!{signed formula}s waarmee het !!{tableau} begon,
+onvervulbaar is. Hiermee kunnen we een relatie $\Proves$ definiëren:
+$\Gamma \Proves !A$ dan en slechts dan als er een eindige
+verzameling~$\Gamma_0 = \{!B_1, \dots, !B_n\} \subseteq \Gamma$ is
+waarvoor er een gesloten !!{tableau} bestaat voor de aannamen
+\[
+\{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}.
+\]
+
+Voor de intuïtionistische logica moeten we zowel het begrip
+!!{signed formula} uitbreiden als de regels voor de connectieven
+aanpassen. Naast een teken ($\True$ of $\False$) hebben !!{formula}s in
+modale !!{tableau}s ook \emph{prefixen}~$\sigma$. De prefixen zijn
+niet-lege rijen positieve gehele getallen, dus $\sigma \in
+(\PosInt)^* \setminus \{\emptyseq\}$. We schrijven zulke prefixen zonder
+de omringende $\tuple{\ }$ en scheiden de afzonderlijke !!{element}s met
+$.$ in plaats van $,$. Als $\sigma$ een prefix is, dan is $\sigma.n$
+gelijk aan $\sigma \concat \tuple{n}$; als bijvoorbeeld $\sigma = 1.2.1$,
+dan is $\sigma.3$ gelijk aan $1.2.1.3$. Zo is
+\[
+\sFmla{\True}{!A \lif (!B \lif !C)}[1.2]
+\]
+een \emph{!!{signed formula} en prefix} (of kortweg een \emph{!!{formula}
+met prefix}).
+
+Intuïtief benoemt het prefix een wereld in een model dat de !!{formula}s
+op een tak van !!a{tableau} zou kunnen vervullen. En als $\sigma$ een
+wereld benoemt, dan benoemt $\sigma.n$ een wereld die toegankelijk is
+vanuit (de wereld die wordt benoemd door)~$\sigma$.
+
+In intuïtionistische modellen is de toegankelijkheidsrelatie reflexief en
+transitief. Voor de prefixen betekent dit dat $\sigma$ toegankelijk is
+vanuit $\sigma$ zelf, en dat hetzelfde geldt voor elk prefix
+dat~$\sigma$ verlengt, dus voor elk prefix van de vorm
+$\sigma.n_1.\cdots.n_k$. We voeren de notatie $\sigma.*$ in om $\sigma$
+zelf en elke verlenging ervan aan te duiden. Met andere woorden, de
+prefixen $\sigma.*$ zijn precies de prefixen die toegankelijk zijn
+vanuit~$\sigma$.
+
+\end{document}

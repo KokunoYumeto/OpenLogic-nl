@@ -1,0 +1,112 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: types
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{int}{pty}{typ}
+
+\olsection{Typen}
+
+Een bewijsterm als $(MN)$ bepaalt op zichzelf niet uniek van welk bewijs hij
+de bewijsterm is. Dat komt doordat de vrije variabelen, dus de bewijstermen
+van axioma's, niet aangeven welke !!{formula}s er in de overeenkomstige
+axioma's staan. Als we die echter in een context~$\Gamma$ vastleggen,
+\emph{is} het bewijs wel uniek bepaald.
+
+\begin{defn}
+Een \emph{context} voor een bewijsterm~$N$ is een verzameling $\Gamma$ waarvoor
+geldt dat $\Gamma$ voor elke vrije variabele van~$N$ precies één paar
+$x : !A$ bevat.
+\end{defn}
+
+Merk op dat de definitie niet vereist dat $\Gamma$ \emph{alleen} voor vrije
+variabelen van~$N$ een paar $x:!A$ bevat. Zo is $\Gamma =
+\{x:!A, y:!B, z:!C\}$ een context voor $\pair{x}{y}$.
+
+\begin{defn}\ollabel{defn:type}
+  Stel dat $\Gamma$ een context voor~$N$ is. Het \emph{type} van~$N$ (ten
+  opzichte van~$\Gamma$) wordt als volgt inductief gedefinieerd:
+  \begin{enumerate}
+  \item Het type van $x$ is $!A$ dan en slechts dan als $x:!A \in \Gamma$.
+  \item Als $N$ type~$!B$ heeft ten opzichte van $x:!A, \Gamma$, dan is het type van
+  $\lambd[\typeof{x}{!A}][N]$ gelijk aan $!A \lif !B$.
+  \item Als $N$ type $!A \lif !B$ heeft en $M$ type~$!A$, dan heeft $(NM)$
+  type~$!B$.
+  \item Als $N$ type $!A$ heeft en $M$ type~$!B$, dan heeft $\pair{N}{M}$
+  type $!A \land !B$.
+  \item Als $N$ type~$!A_1 \land !A_2$ heeft, dan heeft $\proj{i}{N}$ type~$!A_i$.
+  \item Als $N$ type $!A$ heeft, dan heeft
+    $\inj[!B]{i}{N}$ type $!A \lor !B$ als $i=1$, en type $!B \lor
+    !A$ als $i=2$.
+  \item Als $M$ type $!A \lor !B$ heeft, $N_1$ type $!C$ ten opzichte
+  van $x_1:!A, \Gamma$, en $N_2$ type~$!C$ ten opzichte van $x_2:!B,
+  \Gamma$, dan heeft $\dcase{M}{x_1}{N_1}{x_2}{N_2}$ type~$!C$.
+  \item Als $N$ type~$\lfalse$ heeft, dan heeft
+    $\abort{!A}{N}$ type~$!A$.
+  \end{enumerate}
+\end{defn}
+
+\begin{prop}
+Elke bewijsterm~$N$ heeft precies één type ten opzichte van een
+context~$\Gamma$ voor~$N$, als hij tenminste een type heeft (dus een correcte
+bewijsterm is).
+\end{prop}
+
+\begin{proof}
+  Met inductie naar~$N$.
+\end{proof}
+
+We schrijven $\Gamma \Sequent N : !A$ als het type van $N$ ten opzichte van
+$\Gamma$ gelijk is aan~$!A$. De clausules in \olref{defn:type} zullen bekend
+voorkomen: het zijn precies de regels van \Log{tN2i}, met één klein verschil:
+de context~$\Gamma$ is overal dezelfde. We kunnen de definitie vastleggen als
+een calculus \Log{tN3i} met de regels in \olref{tab:tN3ip}.
+
+\subfile{rules-tN3}
+
+Bewijstermen zijn termen in een versie van de $\lambd$-calculus, de
+\emph{getypeerde $\lambd$-calculus met producten, sommen en het lege type}. De
+klassieke $\lambd$-calculus heeft alleen termen die zijn opgebouwd uit
+variabelen, \emph{$\lambd$-abstracten}~$\lambd[x][N]$ en applicatie $(MN)$, en
+de annotatie met~$!A$ van het getypeerde $\lambd$-abstract
+$\lambd[\typeof{x}{!A}][N]$ ontbreekt daarin. De $\lambd$-calculus is een
+berekeningsmodel dat Turing-volledig is (dat wil zeggen dat elke partieel
+berekenbare functie erin door een term kan worden gerepresenteerd). De versie
+van de $\lambd$-calculus die door bewijstermen en typeringsregels wordt gegeven,
+is een beperkt berekeningsmodel, maar de grondgedachten zijn dezelfde. De
+beperking zit in de typetoekenning: alleen \emph{goed getypeerde} termen, dus
+bewijstermen met een type (ten opzichte van een context~$\Gamma$), zijn
+toegestane termen. Zo is $\lambd[x][(xx)]$ een toegestane term in de klassieke
+ongetypeerde $\lambd$-calculus, maar is $\lambd[\typeof{x}{!A}][(xx)]$ voor
+geen enkele $!A$ goed getypeerd. Volgens de typeringsregels kan $(xx)$ namelijk
+alleen een type hebben als de eerste~$x$ type $!A \lif !B$ heeft en de tweede
+$x$ type~$!A$, en dat is onmogelijk, want $!A$ is een echte sub!!{formula}
+van~$!A \lif !B$.
+
+Intuïtief kunnen we typen opvatten als het soort ding dat door een term van
+dat type wordt benoemd. Een term van type $!A \land !B$ wijst dus een paar aan
+met een eerste component van type~$!A$ en een tweede component van type~$!B$,
+dus !!a{element} van het product~$!A \times !B$. Een term van type
+$!A \lif !B$ is een functie van dingen van type $!A$ naar dingen van
+type~$!B$. Een term van type $!A \lor !B$ is ofwel iets van type $!A$, ofwel
+iets van type~$!B$, samen met de informatie welke van de twee het is. Dat
+lijkt op de disjuncte vereniging van de twee verzamelingen $!A$ en $!B$,
+gedefinieerd als $\{\tuple{i,x}
+: i = 1 \text{ of } 2, x \in !A \text{ als } i = 1, x \in !B \text{ als
+} i=2\}$. Het type $\lfalse$ is de lege verzameling: als een term dat type
+heeft, kan hij niets benoemen. Omdat natuurlijke deductie (met inbegrip van
+\Log{tN3i}) consistent is, is er geen !!{proof} van~$\lfalse$ zonder
+openstaande aannamen, en dus is er geen gesloten bewijsterm (term zonder vrije
+variabelen) die type~$\lfalse$ heeft.
+
+De operatoren van de getypeerde $\lambd$-calculus leveren termen op die
+intuïtief het juiste soort ding benoemen, mits de termen waarop ze worden
+toegepast bepaalde dingen benoemen. Zo zegt ``als $N_1 : !A$ en $N_2 : !B$,
+dan $\pair{N_1}{N_2} : !A \land !B$'' dat als $N_1$ iets van type~$!A$ benoemt
+en $N_2$ iets van type~$!B$, $\pair{N_1}{N_2}$ iets van type $!A \land !B$
+benoemt.
+
+\end{document}

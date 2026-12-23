@@ -1,0 +1,92 @@
+% Part: methods
+% Chapter: induction
+% Section: induction-on-N
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{mth}{ind}{inN}
+
+\olsection{Inductie naar~$\Nat$}
+
+In haar eenvoudigste vorm is inductie een techniek om resultaten voor alle natuurlijke getallen te bewijzen. Zij maakt gebruik van het feit dat we uiteindelijk elk natuurlijk getal bereiken als we bij
+$0$ beginnen en er telkens~$1$ bij optellen. Om te bewijzen dat iets voor elk getal waar is, kunnen we dus (1)~vaststellen dat het waar is voor $0$, en (2)~laten zien dat het, zodra het waar is voor een
+getal~$n$, ook waar is voor het volgende getal~$n+1$. Als we ``het getal~$n$ heeft eigenschap $P$'' afkorten tot $P(n)$ (en ``het getal~$k$ heeft eigenschap $P$'' tot $P(k)$, enzovoort), dan bestaat een
+bewijs met inductie dat $P(n)$ voor alle $n \in \Nat$ uit:
+\begin{enumerate}
+\item een bewijs van $P(0)$, en
+\item een bewijs dat voor elke~$k$ geldt: als $P(k)$, dan $P(k+1)$.
+\end{enumerate}
+Om dit glashelder te maken: stel dat we zowel (1) als~(2) hebben. Dan zegt (1) dat $P(0)$ waar is. Als we ook~(2) hebben, weten we in het bijzonder dat als $P(0)$, dan $P(0+1)$, dat wil zeggen $P(1)$.
+Dit volgt uit de algemene bewering ``voor elke~$k$ geldt: als $P(k)$, dan $P(k+1)$'' door~$0$ voor~$k$ in te vullen. Met modus ponens krijgen we dus~$P(1)$. Opnieuw met (2), waarbij we nu $1$ voor~$n$ nemen,
+geldt: als $P(1)$, dan~$P(2)$. Omdat we zojuist~$P(1)$ hebben vastgesteld, volgt met modus ponens~$P(2)$. Enzovoort. Voor elk getal~$n$ komen we, als we dit $n$~keer hebben gedaan, uiteindelijk bij~$P(n)$ uit.
+Samen stellen (1) en~(2) dus~$P(n)$ vast voor elke $n \in \Nat$.
+
+We bekijken een voorbeeld. Stel dat we willen weten hoeveel verschillende sommen we met $n$ dobbelstenen kunnen gooien. Het lijkt misschien wat mal, maar laten we beginnen met $0$ dobbelstenen. Als u geen
+dobbelstenen hebt, is er maar één som die u kunt ``gooien'': helemaal geen ogen, en dat is samen~$0$. Het aantal verschillende mogelijke worpen is dus~$1$. Hebt u maar één dobbelsteen, dus $n=1$, dan zijn er
+zes mogelijke waarden, $1$ tot en met~$6$. Met twee dobbelstenen kunnen we elke som van $2$ tot en met $12$ gooien; dat zijn $11$ mogelijkheden. Met drie dobbelstenen kunnen we elk getal van $3$ tot en met
+$18$ gooien, dus $16$ verschillende mogelijkheden. $1$, $6$, $11$, $16$: dat lijkt op een patroon; is het antwoord misschien $5n+1$? Natuurlijk is $5n+1$ het grootst mogelijke aantal, want er zijn maar $5n+1$
+getallen van $n$, de laagste waarde die u met $n$ dobbelstenen kunt gooien (allemaal $1$), tot en met $6n$, de hoogste die u kunt gooien (allemaal $6$).
+
+\begin{thm}
+  Met $n$ dobbelstenen kan men alle $5n+1$ mogelijke waarden van $n$ tot en met $6n$ gooien.
+\end{thm}
+
+\begin{proof}
+Laat $P(n)$ de bewering zijn: ``Met $n$~dobbelstenen is het mogelijk elk getal van $n$ tot en met~$6n$ te gooien.'' Om inductie te gebruiken, bewijzen we:
+\begin{enumerate}
+\item De \emph{inductiebasis} $P(1)$, dat wil zeggen: met maar één dobbelsteen kunt u elk getal van $1$ tot en met $6$ gooien.
+\item De \emph{inductiestap}: voor alle $k$ geldt dat als $P(k)$, dan~$P(k+1)$.
+\end{enumerate}
+
+(1) bewijzen we door een dobbelsteen met $6$ zijden te bekijken. Alle 6 zijden zijn aanwezig, en elk getal van $1$ tot en met~$6$ staat op een van die zijden. Het is dus mogelijk om met één dobbelsteen elk getal
+van $1$ tot en met~$6$ te gooien.
+
+Om (2) te bewijzen, nemen we het antecedent van de conditionele bewering aan, dus $P(k)$. Deze aanname heet de \emph{inductiehypothese}. We gebruiken haar om~$P(k+1)$ te bewijzen. Het moeilijke is om een manier
+te vinden om de mogelijke waarden van een worp met $k+1$ dobbelstenen te zien in termen van de mogelijke waarden van worpen met $k$~dobbelstenen plus die van worpen met de extra $k+1$-ste dobbelsteen; maar dat moeten
+we wel doen als we de inductiehypothese willen gebruiken.
+
+De inductiehypothese zegt dat we met $k$~dobbelstenen elk getal van $k$ tot en met~$6k$ kunnen krijgen. Gooien we een~$1$ met onze $(k+1)$-ste dobbelsteen, dan komt er bij het totaal $1$ bij. We kunnen dus elke
+waarde van $k+1$ tot en met $6k+1$ gooien door eerst $k$~dobbelstenen te gooien en dan een~$1$ te gooien met de $(k+1)$-ste. Wat blijft er over? De waarden $6k+2$ tot en met $6k+6$. Die krijgen we door $k$ keer een
+$6$ te gooien en dan met onze $(k+1)$-ste dobbelsteen een getal van $2$ tot en met $6$. Samen betekent dit dat we met $k+1$ dobbelstenen elk van de getallen van $k+1$ tot en met $6(k+1)$ kunnen gooien. We hebben
+dus~$P(k+1)$ bewezen met behulp van de aanname~$P(k)$, de inductiehypothese.
+\end{proof}
+
+Heel vaak gebruiken we inductie wanneer we iets willen bewijzen over een reeks objecten (getallen, verzamelingen, enzovoort) die zelf ``inductief'' is gedefinieerd, dat wil zeggen door het $(n+1)$-ste object te
+definiëren met behulp van het $n$-de. We kunnen de som~$s_n$ van de natuurlijke getallen tot en met~$n$ bijvoorbeeld definiëren door
+\begin{align*}
+  s_0 & = 0\\
+  s_{n+1} & = s_n + (n+1)
+\end{align*}
+Deze definitie geeft:
+\begin{align*}
+  s_0 & = 0,\\
+  s_1 & = s_0 + 1 && = 1,\\
+  s_2 & = s_1 + 2 && = 1 + 2 = 3\\
+  s_3 & = s_2 + 3 && = 1 + 2 + 3 = 6, \text{ enzovoort}
+\end{align*}
+Nu kunnen we met inductie bewijzen dat $s_n = n(n+1)/2$.
+
+\begin{prop}
+  $s_n = n(n+1)/2$.
+\end{prop}
+
+\begin{proof}
+  We moeten bewijzen (1) dat $s_0 = 0\cdot(0 + 1)/2$ en (2) dat als $s_k = k(k+1)/2$, dan $s_{k+1} = (k+1)(k+2)/2$. (1) is duidelijk. Om (2) te bewijzen, nemen we de inductiehypothese aan: $s_k = k(k+1)/2$. Daarmee
+  moeten we laten zien dat $s_{k+1} = (k+1)(k+2)/2$.
+
+  Wat is $s_{k+1}$? Volgens de definitie geldt $s_{k+1} = s_k + (k+1)$. Volgens de inductiehypothese geldt $s_k = k(k+1)/2$. Dit kunnen we in de vorige vergelijking invullen, en dan hoeven we alleen nog wat met breuken
+  te rekenen:
+  \begin{align*}
+    s_{k+1} & = \frac{k(k+1)}{2} + (k+1) = {}\\
+    & = \frac{k(k+1)}{2} + \frac{2(k+1)}{2} = {}\\
+    & = \frac{k(k+1) + 2(k+1)}{2} = {}\\
+    & = \frac{(k+2)(k+1)}{2}.
+  \end{align*}
+\end{proof}
+
+De belangrijke les is hier dat inductie de aangewezen weg is als u iets bewijst over een inductief gedefinieerde rij $a_n$. En ook als dat niet zo is (zoals bij de mogelijke worpen met dobbelstenen), kunt u inductie
+gebruiken als u het geval voor~$k+1$ op een of andere manier in verband kunt brengen met het geval voor~$k$.
+
+\end{document}

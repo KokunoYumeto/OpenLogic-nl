@@ -1,0 +1,82 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sth}{ordinals}{replacement}
+\olsection{Vervanging}
+
+In \olref[sth][ordinals][vn]{sec} motiveerden we de invoering van
+ordinaalgetallen met de gedachte dat we ze kunnen behandelen als
+ordetypen, dat wil zeggen als canonieke plaatsvervangers van
+welordeningen. Om dat te laten slagen, zouden we moeten bewijzen dat
+\emph{elke welordening isomorf is met een of ander ordinaalgetal}. Dan
+zouden we $\ordtype{A, <}$ kunnen definiëren als het ordinaalgetal
+$\alpha$ waarvoor $\tuple{A, <} \isomorphic \alpha$.
+
+Helaas \emph{kunnen} we het gewenste resultaat niet bewijzen met alleen de
+axioma's die we tot nu toe hebben ingevoerd. (In
+\olref[replacement][strength]{sec} zullen we zien waarom, maar voorlopig
+gaat het erom dat het niet kan.) We hebben een nieuwe gedachte nodig, en
+hier is die:
+
+\begin{axiom}[Vervangingsschema]
+Voor elke formule $\phi(x, y)$ is het volgende een axioma:
+\begin{quote}
+	voor elke $A$ geldt: als $(\forall x \in A)\lexists![y][\phi(x,y)]$,
+	dan bestaat $\Setabs{y}{(\exists x \in A)\phi(x,y)}$.
+\end{quote}
+\end{axiom}
+\noindent
+Net als Separatie is dit een schema: het levert oneindig veel axioma's op,
+één voor elk van de oneindig vele verschillende $\phi$'s. En het kan
+evengoed als volgt worden opgeschreven (en dat is ook gebruikelijk):
+
+\begin{defish}
+Voor elke formule $\phi(x,y)$ waarin ``$B$'' niet voorkomt, is het volgende een axioma:
+\[
+\forall A[(\forall x \in A)\lexists![y][\phi(x,y)] \lif \exists B\forall y (y \in B \liff (\exists x \in A)\phi(x,y))]
+\]
+\end{defish}
+
+Op het eerste gezicht is dit echter een tamelijk ingewikkelde formule. Het
+volgende snelle gevolg van Vervanging drukt de intuïtieve gedachte
+waarmee we werken waarschijnlijk \emph{duidelijker} uit:\footnote{Een term
+is een uitdrukking die precies één object aanwijst (hoe haar vrije
+variabelen ook worden ingevuld). Zo is ``$\emptyset$'' een term die de lege
+verzameling aanwijst; ``$\{x\}$'' is een term die de verzameling met $x$
+als enige element aanwijst (wat $x$ ook is); en ``$x \cup y$'' is een term
+die de vereniging van $x$ en $y$ aanwijst (wat die ook zijn).}
+
+\begin{cor}
+Voor elke term $\tau(x)$ en elke verzameling $A$ bestaat deze verzameling:
+\[
+	\Setabs{\tau(x)}{x \in A} = \Setabs{y}{(\exists x \in A)y = \tau(x)}.
+\]
+\end{cor}
+
+\begin{proof}
+Omdat $\tau$ een \emph{term} is, geldt $\forall x \lexists![y][\tau(x) =
+y]$. A fortiori geldt $(\forall x \in A)\lexists![y][\tau(x) = y]$. Dus
+bestaat $\Setabs{y}{(\exists x \in A)\tau(x) = y}$ volgens Vervanging.
+\end{proof}
+\noindent
+Dit laat zien dat ``Vervanging'' een goede naam voor het axioma is:
+gegeven een verzameling $A$ kunnen we een nieuwe verzameling,
+$\Setabs{\tau(x)}{x \in A}$, vormen door elk element van $A$ te vervangen
+door zijn beeld onder~$\tau$. In navolging van de notatie voor het beeld
+van een verzameling onder een functie zouden we dan ook
+$\funimage{\tau}{A}$ kunnen schrijven voor $\Setabs{\tau(x)}{x \in A}$.
+
+Wezenlijk is echter dat $\tau$ een \emph{term} is. Het hoeft geen (naam
+van een) \emph{functie} te zijn in de betekenis van
+\olref[sfr][fun][rel]{sec}, dat wil zeggen een bepaalde verzameling
+geordende paren. Als $f$ immers een functie is (in die betekenis), dan is
+de verzameling $\funimage{f}{A} = \Setabs{f(x)}{x \in A}$ gewoon een
+bepaalde deelverzameling van $\ran{f}$, en het bestaan daarvan is al
+gegarandeerd door de axioma's van~$\Zminus$ alleen.\footnote{Beschouw
+gewoon $\Setabs{y \in \bigcup \bigcup f}{(\exists x \in A)y = f(x)}$.}
+Vervanging is daarentegen een \emph{krachtige} toevoeging aan onze
+axioma's, zoals we in \olref[sth][replacement][]{chap} zullen zien.
+
+
+\end{document}

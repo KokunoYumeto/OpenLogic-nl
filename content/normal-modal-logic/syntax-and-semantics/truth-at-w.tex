@@ -1,0 +1,133 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: truth-at-w
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{nml}{syn}{trw}
+
+\olsection{Waarheid in een wereld}
+
+Elk modaal model bepaalt welke modale !!{formula}s waar zijn in welke
+werelden van dat model. De relatie ``model $\mModel{M}$ maakt
+!!{formula}~$!A$ waar in wereld~$w$'' is het grondbegrip van de
+relationele semantiek. De relatie wordt inductief gedefinieerd en valt voor
+de niet-modale operatoren samen met de gebruikelijke karakterisering door
+waarheidstafels.
+
+\begin{defn}\ollabel{defn:mmodels}
+  Wanneer \emph{!!a{formula}~$!A$ waar is in~$w$} in een~$\mModel M$, in
+  symbolen: $\mSat{M}{!A}[w]$, wordt als volgt inductief gedefinieerd:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\mSat{M}{\lfalse}[w]$ geldt nooit}.}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\mSat{M}{\ltrue}[w]$ geldt altijd}.}{}
+  \item $\mSat{M}{p}[w]$ dan en slechts dan als $w \in V(p)$.
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ dan en
+    slechts dan als $\mSat/{M}{!B}[w]$}.}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[w]$ dan en
+    slechts dan als $\mSat{M}{!B}[w]$ en $\mSat{M}{!C}[w]$}.}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[w]$ dan en
+    slechts dan als $\mSat{M}{!B}[w]$ of $\mSat{M}{!C}[w]$} (of beide).}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[w]$ dan en
+    slechts dan als $\mSat/{M}{!B}[w]$ of $\mSat{M}{!C}[w]$}.}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[w]$ dan en
+    slechts dan als ofwel zowel $\mSat{M}{!B}[w]$ als $\mSat{M}{!C}[w]$,
+    ofwel noch $\mSat{M}{!B}[w]$ noch $\mSat{M}{!C}[w]$}.}{}
+  \item\ollabel{defn:sub:mmodels-box}
+    \indcase{!A}{\Box !B}{$\mSat{M}{\indfrm}[w]$ dan en slechts dan als
+    $\mSat{M}{!B}[w']$ voor alle $w' \in W$ met $Rww'$.}
+  \item\ollabel{defn:sub:mmodels-diamond}
+    \indcase{!A}{\Diamond !B}{$\mSat{M}{\indfrm}[w]$ dan en slechts dan als
+    $\mSat{M}{!B}[w']$ voor ten minste één $w' \in W$ met $Rww'$.}
+  \end{enumerate}
+\end{defn}
+
+Merk op dat volgens clausule~\olref{defn:sub:mmodels-box} een
+!!{formula}~$\Box !B$ altijd waar is in~$w$ als er geen~$w'$ zijn met
+$Rww'$. In dat geval is $\Box !B$ \emph{leeg} waar in~$w$: er valt niets te
+controleren. Ook kan $\Box !B$ vervuld zijn in~$w$ terwijl $!B$ dat niet
+is. Dat $!B$ waar is in~$w$, garandeert evenmin dat $\Diamond !B$ waar is
+in~$w$. Dat is wel zo als $Rww$, bijvoorbeeld als $R$ reflexief is. Als er
+geen $w'$ is waarvoor $Rww'$, dan geldt $\mSat/{M}{\Diamond !A}[w]$ voor
+elke~$!A$.
+
+\begin{prob}
+  Beschouw het model van \olref[nml][syn][rel]{fig:simple}. Welke van de
+  volgende uitspraken gelden?
+    \begin{enumerate}
+    \item $\mSat{M}{q}[w_1]$;
+    \item $\mSat{M}{\lnot q}[w_3]$;
+    \item $\mSat{M}{p \lor q}[w_1]$;
+    \item $\mSat{M}{\Box (p \lor q)}[w_1]$;
+    \item $\mSat{M}{\Box q}[w_3]$;
+    \item $\mSat{M}{\Box \bot}[w_3]$;
+    \item $\mSat{M}{\Diamond q}[w_1]$;
+    \item $\mSat{M}{\Box q}[w_1]$;
+    \item $\mSat{M}{\lnot \Box\Box \lnot q}[w_1]$.
+    \end{enumerate}
+\end{prob}
+
+\begin{tagblock}{prvDiamond}
+\begin{prop}\ollabel{prop:dual}
+  \begin{enumerate}
+  \item $\mSat{M}{\Box !A}[w]$ dan en slechts dan als
+    $\mSat{M}{\lnot\Diamond\lnot !A}[w]$.
+  \item $\mSat{M}{\Diamond !A}[w]$ dan en slechts dan als
+    $\mSat{M}{\lnot\Box\lnot !A}[w]$.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item Volgens de definitie van $\mSat{M}{}[w]$ geldt
+      $\mSat{M}{\lnot\Diamond\lnot !A}[w]$ dan en slechts dan als
+      $\mSat/{M}{\Diamond\lnot !A}[w]$. Er geldt $\mSat{M}{\Diamond\lnot
+      !A}[w]$ dan en slechts dan als voor een zekere $w'$ met $Rww'$ geldt
+      dat $\mSat{M}{\lnot !A}[w']$. Dus $\mSat/{M}{\Diamond\lnot !A}[w]$
+      dan en slechts dan als voor alle $w'$ met $Rww'$ geldt dat
+      $\mSat/{M}{\lnot !A}[w']$. Bovendien geldt $\mSat/{M}{\lnot !A}[w']$
+      dan en slechts dan als $\mSat{M}{!A}[w']$. Samen geeft dit:
+      $\mSat{M}{\lnot\Diamond\lnot !A}[w]$ dan en slechts dan als voor alle
+      $w'$ met $Rww'$ geldt dat $\mSat{M}{!A}[w']$. Dat is, opnieuw volgens
+      de definitie van $\mSat{M}{}[w]$, het geval dan en slechts dan als
+      $\mSat{M}{\Box !A}[w]$.
+    \item \iftag{probDiamond}{Opgave.}{$\mSat{M}{\lnot\Box\lnot !A}[w]$ dan
+      en slechts dan als $\mSat/{M}{\Box\lnot !A}$. Er geldt
+      $\mSat{M}{\Box\lnot !A}[w]$ dan en slechts dan als voor alle $w'$ met
+      $Rww'$ geldt dat $\mSat{M}{\lnot !A}[w']$. Dus
+      $\mSat/{M}{\Box\lnot !A}[w]$ dan en slechts dan als voor een zekere
+      $w'$ met $Rww'$ geldt dat $\mSat/{M}{\lnot !A}[w']$. Bovendien geldt
+      $\mSat/{M}{\lnot !A}[w']$ dan en slechts dan als $\mSat{M}{!A}[w']$.
+      Samen geeft dit: $\mSat{M}{\lnot\Box\lnot !A}[w]$ dan en slechts dan
+      als voor een zekere~$w'$ met $Rww'$ geldt dat $\mSat{M}{!A}[w']$. Dat
+      is, opnieuw volgens de definitie van $\mSat{M}{}[w]$, het geval dan
+      en slechts dan als $\mSat{M}{\Diamond !A}[w]$.}
+  \end{enumerate}
+\end{proof}
+
+\begin{probtag}{probDiamond}
+  Voltooi het bewijs van \olref[nml][syn][trw]{prop:dual}.
+\end{probtag}
+\end{tagblock}
+
+\begin{prob}
+  Laat $\mModel{M} = \tuple{W, R, V}$ een model zijn, en stel dat $w_1, w_2 \in
+  W$ zo zijn dat:
+  \begin{enumerate}
+  \item $w_1 \in V(p)$ dan en slechts dan als $w_2 \in V(p)$ (voor elke
+    !!{propositional variable} $p$); en
+  \item voor alle $w \in W$: $Rw_1w$ dan en slechts dan als $Rw_2w$.
+  \end{enumerate}
+  Toon met inductie naar !!{formula}s aan dat voor alle !!{formula}s $!A$
+  geldt: $\mSat{M}{!A}[w_1]$ dan en slechts dan als $\mSat{M}{!A}[w_2]$.
+\end{prob}
+
+\begin{probtag}{prvDiamond}
+  Laat $\mModel{M} = \tuple{W, R, V}$. Toon aan dat
+  $\mSat{M}{\lnot\Diamond !A}[w]$ dan en slechts dan als
+  $\mSat{M}{\Box\lnot!A}[w]$.
+\end{probtag}
+
+\end{document}

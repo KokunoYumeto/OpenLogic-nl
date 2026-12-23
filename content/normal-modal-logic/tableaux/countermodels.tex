@@ -1,0 +1,286 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: countermodels
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{nml}{tab}{cou}
+
+\olsection{Tegenmodellen uit \usetoken{p}{tableau}}
+
+\begin{explain}
+  Het bewijs van de volledigheidsstelling laat niet alleen zien dat uit $\Entails !A$ volgt dat $\Proves !A$; het
+  geeft ons ook een methode om tegenmodellen voor~$!A$ te construeren als $\Entails/ !A$. In het geval van~$\Log{K}$
+  vormt deze methode een \emph{beslissingsprocedure}. Stel namelijk dat $\Entails/ !A$. Dan geeft het bewijs van
+  \olref[cpl]{prop:complete-tableau} een methode om een volledig !!{tableau} te construeren. De methode eindigt zelfs
+  altijd. De propositionele regels voor~$\Log{K}$ voegen alleen !!{formula}s met prefix van lagere complexiteit toe,
+  dat wil zeggen dat elke propositionele regel op een tak maar één keer hoeft te worden toegepast voor elke formule met
+  waarheidswaardeteken $\sFmla{S}{!A}[\sigma]$. Nieuwe prefixen ontstaan alleen door toepassing van de
+  \iftag{notprvBox,notprvDiamond}{regel}{regels}
+  \iftag{prvBox}{$\TRule{\False}{\Box}$}{}\iftag{notprvBox,notprvDiamond}{}{
+    en }\iftag{prvDiamond}{$\TRule{\True}{\Diamond}$}{}, en ook die toepassing is maar één keer nodig (en levert
+  één enkel nieuw prefix op). Toepassing van de \iftag{notprvBox,notprvDiamond}{regel}{regels}
+  \iftag{prvBox}{$\TRule{\True}{\Box}$}{}\iftag{notprvBox,notprvDiamond}{}{
+    en }\iftag{prvDiamond}{$\TRule{\False}{\Diamond}$}{} is mogelijk meer dan eens nodig, maar per prefix niet meer
+    dan één keer, en er ontstaan maar eindig veel nieuwe prefixen. De constructie leidt dus na eindig veel stadia tot een
+  gesloten tak of tot een volledige tak.
+
+  Als er eenmaal een tableau met een open volledige tak is geconstrueerd, geeft het bewijs van
+  \olref[cpl]{thm:tableau-completeness} ons een expliciet model dat de oorspronkelijke verzameling !!{formula}s met
+  prefix vervult. Het is dus niet alleen zo dat, als $\Gamma \Entails !A$, er een gesloten !!{tableau} bestaat en
+  $\Gamma \Proves !A$. Als we op de juiste manier naar het gesloten !!{tableau} zoeken en uitkomen op een ``volledig''
+  !!{tableau}, weten we niet alleen dat $\Gamma \Entails/ !A$, maar kunnen we ook daadwerkelijk een tegenmodel
+  construeren.
+\end{explain}
+
+\iftag{prvBox}{
+\begin{ex}
+  We weten dat $\Proves/ \Box(p \lor q) \lif (\Box p \lor \Box
+  q)$. De constructie van een tableau begint met:
+  \begin{oltableau}
+    [\pFmla{\False}{\Box(p \lor q) \lif (\Box p \lor \Box q)}{1},
+      just = \TAss, checked
+      [\pFmla{\True}{\Box(p \lor q)}{1},
+        just = {\TRule{\False}{\lif}[1]}, 
+        [\pFmla{\False}{\Box p \lor \Box q}{1},
+          just = {\TRule{\False}{\lif}[1]}, checked
+          [\pFmla{\False}{\Box p}{1},
+            just = {\TRule{\False}{\lor}[3]}, checked
+            [\pFmla{\False}{\Box q}{1},
+              just = {\TRule{\False}{\lor}[3]}, checked
+              [\pFmla{\False}{p}{1.1}, 
+                just = {\TRule{\False}{\Box}[4]}, checked
+                [\pFmla{\False}{q}{1.2}, 
+                  just = {\TRule{\False}{\Box}[5]}, checked
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  Het !!{tableau} is natuurlijk nog niet af. In de volgende stap bekijken we de enige regel zonder vinkje: de !!{formula}
+  met prefix $\sFmla{\True}{\Box(p \lor q)}[1]$ op regel~$2$. Volgens de constructie van het gesloten tableau moeten we de
+  regel $\TRule{\True}{\Box}$ toepassen voor elk prefix dat op de tak wordt gebruikt, dus voor zowel $1.1$ als $1.2$:
+  \begin{oltableau}
+    [\pFmla{\False}{\Box(p \lor q) \lif (\Box p \lor \Box q)}{1},
+      just = \TAss, checked
+      [\pFmla{\True}{\Box(p \lor q)}{1},
+        just = {\TRule{\False}{\lif}[1]}, 
+        [\pFmla{\False}{\Box p \lor \Box q}{1},
+          just = {\TRule{\False}{\lif}[1]}, checked
+          [\pFmla{\False}{\Box p}{1},
+            just = {\TRule{\False}{\lor}[3]}, checked
+            [\pFmla{\False}{\Box q}{1},
+              just = {\TRule{\False}{\lor}[3]}, checked
+              [\pFmla{\False}{p}{1.1}, 
+                just = {\TRule{\False}{\Box}[4]}, checked
+                [\pFmla{\False}{q}{1.2}, 
+                  just = {\TRule{\False}{\Box}[5]}, checked
+                  [\pFmla{\True}{p \lor q}{1.1}, 
+                    just = {\TRule{\True}{\Box}[2]}
+                    [\pFmla{\True}{p \lor q}{1.2}, 
+                      just = {\TRule{\True}{\Box}[2]}
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  Nu hebben de regels 2, 8 en 9 geen vinkje. Maar er is geen nieuw prefix bij gekomen, dus we passen
+  $\TRule{\True}{\lor}$ toe op de regels~8 en~9, op alle takken die ontstaan (zolang ze niet sluiten):
+  \begin{oltableau}
+    [\pFmla{\False}{\Box(p \lor q) \lif (\Box p \lor \Box q)}{1},
+      just = \TAss, checked
+      [\pFmla{\True}{\Box(p \lor q)}{1},
+        just = {\TRule{\False}{\lif}[1]}, checked
+        [\pFmla{\False}{\Box p \lor \Box q}{1},
+          just = {\TRule{\False}{\lif}[1]}, checked
+          [\pFmla{\False}{\Box p}{1},
+            just = {\TRule{\False}{\lor}[3]}, checked
+            [\pFmla{\False}{\Box q}{1},
+              just = {\TRule{\False}{\lor}[3]}, checked
+              [\pFmla{\False}{p}{1.1}, 
+                just = {\TRule{\False}{\Box}[4]}, checked
+                [\pFmla{\False}{q}{1.2}, 
+                  just = {\TRule{\False}{\Box}[5]}, checked
+                  [\pFmla{\True}{p \lor q}{1.1}, 
+                    just = {\TRule{\True}{\Box}[2]}, checked
+                    [\pFmla{\True}{p \lor q}{1.2}, 
+                      just = {\TRule{\True}{\Box}[2]}, checked
+                      [\pFmla{\True}{p}{1.1},
+                        just = {\TRule{\True}{\lor}[8]}, checked, close
+                      ]
+                      [\pFmla{\True}{q}{1.1},
+                        just = {\TRule{\True}{\lor}[8]}, checked
+                        [\pFmla{\True}{p}{1.2},
+                          just = {\TRule{\True}{\lor}[9]}, checked]
+                        [\pFmla{\True}{q}{1.2},
+                          just = {\TRule{\True}{\lor}[9]}, checked, close]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  Er blijft één open tak over, en die is volledig. Op grond daarvan definiëren we het model met werelden $W = \{1, 1.1,
+  1.2\}$ (de enige prefixen die op de open tak voorkomen), de toegankelijkheidsrelatie $R = \{\tuple{1, 1.1}, \tuple{1,
+  1.2}\}$ en de toekenning $V(p) = \{1.2\}$ (omdat regel~11 $\sFmla{\True}{p}[1.2]$ bevat) en $V(q) = \{1.1\}$ (omdat
+  regel~10 $\sFmla{\True}{q}[1.1]$ bevat). Het model is afgebeeld in \olref{fig:counter-Box}, en u kunt nagaan dat het een
+  tegenmodel is voor $\Box(p \lor q) \lif (\Box p \lor \Box q)$.
+  \begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}}]{$1$}; 
+      \node[world] (w2) [label={[align=right]right:\mFalse{p}\\ \mTrue{q}},
+        above left=of w1]{$1.1$}; 
+      \node[world] (w3) [label={[align=right]right:\mTrue{p}\\ \mFalse{q}},
+        above right=of w1] {$1.2$};
+      \draw[->] (w1) to (w2);
+      \draw[->] (w1) to (w3);
+    \end{tikzpicture}
+  \end{center}
+  \caption{Een tegenmodel voor $\Box(p \lor q) \lif (\Box p \lor \Box
+    q)$.}
+  \ollabel{fig:counter-Box}
+\end{figure}
+\end{ex}
+}
+{
+\begin{ex}
+  We weten dat $\Proves/ (\Diamond p \land \Diamond q) \lif \Diamond(p
+  \land q)$. De constructie van een tableau begint met:
+  \begin{oltableau}
+    [\pFmla{\False}{(\Diamond p \land \Diamond q) \lif \Diamond(p \land q)}{1},
+      just = \TAss, checked
+      [\pFmla{\True}{\Diamond p \land \Diamond q}{1},
+        just = {\TRule{\False}{\lif}[1]}, checked
+        [\pFmla{\False}{\Diamond(p \land q)}{1},
+          just = {\TRule{\False}{\lif}[1]}
+          [\pFmla{\True}{\Diamond p}{1},
+            just = {\TRule{\True}{\land}[2]}, checked
+            [\pFmla{\True}{\Diamond q}{1},
+              just = {\TRule{\True}{\land}[2]}, checked
+              [\pFmla{\True}{p}{1.1}, 
+                just = {\TRule{\True}{\Diamond}[4]}, checked
+                [\pFmla{\True}{q}{1.2}, 
+                  just = {\TRule{\True}{\Diamond}[5]}, checked
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  Het !!{tableau} is natuurlijk nog niet af. In de volgende stap bekijken we de enige regel zonder vinkje: de !!{formula}
+  met prefix $\sFmla{\True}{\Diamond(p \land q)}[1]$ op regel~$3$. Volgens de constructie van het gesloten tableau moeten
+  we de regel $\TRule{\True}{\Diamond}$ toepassen voor elk prefix dat op de tak wordt gebruikt, dus voor zowel $1.1$ als
+  $1.2$:
+  \begin{oltableau}
+    [\pFmla{\False}{\Diamond(p \land q) \lif (\Diamond p \land \Diamond q)}{1},
+      just = \TAss, checked
+      [\pFmla{\True}{\Diamond p \land \Diamond q}{1},
+        just = {\TRule{\False}{\lif}[1]}, checked
+        [\pFmla{\False}{\Diamond (p \land q)}{1},
+          just = {\TRule{\False}{\lif}[1]}
+          [\pFmla{\True}{\Diamond p}{1},
+            just = {\TRule{\True}{\land}[2]}, checked
+            [\pFmla{\True}{\Diamond q}{1},
+              just = {\TRule{\True}{\land}[2]}, checked
+              [\pFmla{\True}{p}{1.1}, 
+                just = {\TRule{\True}{\Diamond}[4]}, checked
+                [\pFmla{\True}{q}{1.2}, 
+                  just = {\TRule{\True}{\Diamond}[5]}, checked
+                  [\pFmla{\False}{p \land q}{1.1}, 
+                    just = {\TRule{\False}{\Diamond}[3]}
+                    [\pFmla{\False}{p \land q}{1.2}, 
+                      just = {\TRule{\False}{\Diamond}[3]}
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  Nu hebben de regels 3, 8 en 9 geen vinkje. Maar er is geen nieuw prefix bij gekomen, dus we passen
+  $\TRule{\False}{\land}$ toe op de regels~8 en~9, op alle takken die ontstaan (zolang ze niet sluiten):
+  \begin{oltableau}
+    [\pFmla{\False}{(\Diamond p \land \Diamond q) \lif \Diamond(p \land q)}{1},
+      just = \TAss, checked
+      [\pFmla{\True}{\Diamond p \land \Diamond q}{1},
+        just = {\TRule{\False}{\lif}[1]}, checked
+        [\pFmla{\False}{\Diamond(p \land q)}{1},
+          just = {\TRule{\False}{\lif}[1]}
+          [\pFmla{\True}{\Diamond p}{1},
+            just = {\TRule{\True}{\land}[2]}, checked
+            [\pFmla{\True}{\Diamond q}{1},
+              just = {\TRule{\True}{\land}[2]}, checked
+              [\pFmla{\True}{p}{1.1}, 
+                just = {\TRule{\True}{\Diamond}[4]}, checked
+                [\pFmla{\True}{q}{1.2}, 
+                  just = {\TRule{\True}{\Diamond}[5]}, checked
+                  [\pFmla{\False}{p \land q}{1.1}, 
+                    just = {\TRule{\False}{\Diamond}[3]}, checked
+                    [\pFmla{\False}{p \land q}{1.2}, 
+                      just = {\TRule{\False}{\Diamond}[3]}, checked
+                      [\pFmla{\False}{p}{1.1},
+                        just = {\TRule{\False}{\land}[8]}, checked, close
+                      ]
+                      [\pFmla{\False}{q}{1.1},
+                        just = {\TRule{\False}{\land}[8]}, checked
+                        [\pFmla{\False}{p}{1.2},
+                          just = {\TRule{\False}{\land}[9]}, checked]
+                        [\pFmla{\False}{q}{1.2},
+                          just = {\TRule{\False}{\land}[9]}, checked, close]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  Er blijft één open tak over, en die is volledig. Op grond daarvan definiëren we het model met werelden $W = \{1, 1.1,
+  1.2\}$ (de enige prefixen die op de open tak voorkomen), de toegankelijkheidsrelatie $R = \{\tuple{1, 1.1}, \tuple{1,
+  1.2}\}$ en de toekenning $V(p) = \{1.1\}$ (omdat regel~6 $\sFmla{\True}{p}[1.1]$ bevat) en $V(q) = \{1.2\}$ (omdat
+  regel~7 $\sFmla{\True}{q}[1.1]$ bevat). Het model is afgebeeld in \olref{fig:counter-Diamond}, en u kunt nagaan dat het
+  een tegenmodel is voor $(\Diamond p \land \Diamond q) \lif \Diamond (p \land q)$.
+  \begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}}]{$1$}; 
+      \node[world] (w2) [label={[align=right]right:\mTrue{p}\\ \mFalse{q}},
+        above left=of w1]{$1.1$}; 
+      \node[world] (w3) [label={[align=right]right:\mFalse{p}\\ \mTrue{q}},
+        above right=of w1] {$1.2$};
+      \draw[->] (w1) to (w2);
+      \draw[->] (w1) to (w3);
+    \end{tikzpicture}
+  \end{center}
+  \caption{Een tegenmodel voor $(\Diamond p \land \Diamond q) \lif
+    \Diamond (p \land q)$.}
+  \ollabel{fig:counter-Diamond}
+\end{figure}
+\end{ex}
+}
+
+\end{document}

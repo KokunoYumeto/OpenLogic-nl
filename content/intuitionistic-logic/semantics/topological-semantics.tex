@@ -1,0 +1,98 @@
+% part: intuitionistic-logic
+% chapter: semantics
+% section: topological-semantics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{int}{sem}{top}
+
+\olsection{Topologische semantiek}
+
+We kunnen de intuïtionistische logica ook van een semantiek voorzien met
+behulp van het wiskundige begrip topologie.
+
+\begin{defn}
+  Laat $X$ een verzameling zijn. Een \emph{topologie op~$X$} is een
+  verzameling $\Top{O} \subseteq \Pow{X}$ die aan de onderstaande
+  eigenschappen voldoet. De !!{element}s van~$\Top{O}$ heten de \emph{open
+  verzamelingen} van de topologie. De verzameling $X$ samen met $\Top{O}$
+  heet een \emph{topologische ruimte}.
+  \begin{enumerate}
+  \item De lege verzameling en de hele ruimte zijn open: $\emptyset$, $X \in
+    \Top{O}$.
+  \item De open verzamelingen zijn gesloten onder eindige doorsneden: als $U$, $V \in
+    \Top{O}$, dan $U \cap V \in \Top{O}$.
+  \item De open verzamelingen zijn gesloten onder willekeurige verenigingen: als $U_i \in
+    \Top{O}$ voor alle $i \in I$, dan $\bigcup \Setabs{U_i}{i \in
+      I} \in \Top{O}$.
+  \end{enumerate}
+\end{defn}
+
+We mogen $X$ schrijven voor een topologie als de collectie open
+verzamelingen uit de context kan worden afgeleid. Merk wel op dat $X$ pas
+een topologie mag worden genoemd als zij van open verzamelingen is
+voorzien.
+
+\begin{defn}
+  Een \emph{topologisch model} van de intuïtionistische propositielogica is
+  een drietal $\mModel{X} = \tuple{X, \Top{O}, V}$, waarbij $\Top{O}$ een
+  topologie op~$X$ is en $V$ een functie die aan elke propositievariabele
+  een open verzameling in $\Top{O}$ toekent.
+
+  Gegeven een topologisch model~$\mModel{X}$ kunnen we $\Prop{X}{!A}$ als
+  volgt inductief definiëren:
+  \begin{enumerate}
+  \item $\Prop{X}{\lfalse} = \emptyset$
+  \item $\Prop{X}{p} = V(p)$
+  \item $\Prop{X}{!A \land !B} = \Prop{X}{!A} \cap \Prop{X}{!B}$
+  \item $\Prop{X}{!A \lor !B} = \Prop{X}{!A} \cup \Prop{X}{!B}$
+  \item $\Prop{X}{!A \lif !B} = \Interior{(X \setminus \Prop{X}{!A}) \cup
+    \Prop{X}{!B}}$
+  \end{enumerate}
+  Hierbij is $\Interior{V}$ de functie die een verzameling $V \subseteq X$
+  afbeeldt op haar \emph{inwendige}, dat wil zeggen op de vereniging van
+  alle open verzamelingen die zij bevat. Met andere woorden,
+  \[
+  \Interior{V} = \bigcup \Setabs{U}{U \subseteq V \text{ en } U \in \Top{O}}.
+  \]
+\end{defn}
+
+Merk op dat het inwendige van een verzameling altijd open is, omdat het
+een vereniging van open verzamelingen is. Dus is $\Prop{X}{!A}$ altijd een
+open verzameling.
+
+De topologische semantiek is weliswaar zeer abstract, maar er zijn manieren
+om erover te denken die haar kunnen motiveren. Stel dat de !!{element}s,
+of ``punten'', van $X$ punten zijn waarop beweringen kunnen worden
+geëvalueerd. De verzameling van alle punten waarop $!A$ waar is, is de
+propositie die door~$!A$ wordt uitgedrukt. Niet elke verzameling punten is
+een mogelijke propositie; alleen de !!{element}s van $\Top{O}$ zijn dat.
+$!A \Entails !B$ dan en slechts dan als $!B$ waar is op elk punt waarop~$!A$
+waar is, dat wil zeggen dan en slechts dan als $\Prop{X}{!A} \subseteq
+\Prop{X}{!B}$, voor alle~$X$. De absurde bewering~$\lfalse$ is nooit waar,
+dus $\Prop{X}{\lfalse} = \emptyset$.
+
+Hoe moeten de proposities die door $!B \land !C$, $!B \lor !C$ en $!B
+\lif !C$ worden uitgedrukt, zich verhouden tot die welke door $!B$ en~$!C$
+worden uitgedrukt, opdat de intuïtionistisch geldige wetten opgaan, dus
+opdat $!A \Proves !B$ dan en slechts dan als $\Prop{X}{!A} \subset
+\Prop{X}{!B}$? We eisen dat $\lfalse \Proves !A$ voor elke $!A$, en daaraan
+is voldaan omdat $\emptyset \subseteq U$ voor alle $U$. Omdat $!B \land !C
+\Proves !B$, eisen we dat $\Prop{X}{!B \land !C} \subseteq \Prop{X}{!B}$,
+en analoog dat $\Prop{X}{!B \land !C} \subseteq \Prop{X}{!C}$. De grootste
+verzameling die voldoet aan $W \subseteq U$ en $W \subseteq V$ is $U \cap
+V$. Omgekeerd geldt $!B \Proves !B \lor !C$ en $!C \Proves !B \lor !C$, en
+dus eisen we dat $\Prop{X}{!B} \subseteq \Prop{X}{!B \lor !C}$ en
+$\Prop{X}{!C} \subseteq \Prop{X}{!B \lor !C}$. De kleinste
+verzameling~$W$ waarvoor $U \subseteq W$ en $V \subseteq W$ is $U \cup V$.
+
+De definitie voor $\lif$ is lastig: $!A \lif !B$ drukt de zwakste
+propositie uit waaruit, in combinatie met $!A$, $!B$ semantisch volgt. Dat
+$!B$ volgt uit $!A \lif !B$ in combinatie met~$!A$, is duidelijk uit $(!A
+\lif !B) \land !A \Proves !B $. Dus moet $\Prop{X}{!A \lif !B}$ de
+grootste open verzameling zijn waarvoor $\Prop{X}{!A \lif !B} \cap
+\Prop{X}{!A} \subset \Prop{X}{!B}$, en dat leidt tot onze definitie.
+
+\end{document}

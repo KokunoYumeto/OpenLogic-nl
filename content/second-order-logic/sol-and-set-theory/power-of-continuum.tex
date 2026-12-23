@@ -67,7 +67,7 @@ drukt uit dat $s(x)$ met~$s(R)$ de verzameling $s(Z)$ codeert. De
   \fn{Pow}(Y, R, X) \ident \\
   \lforall[Z][(Z \subseteq X \lif \lexists[x][(Y(x) \land
     \fn{Codes}(x, R, Z))])] \land {} \\ \lforall[x][(Y(x) \lif
-  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)])]
+  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)]]
 \end{multline*}
 drukt uit dat $s(Y)$ met~$s(R)$ de machtsverzameling van~$s(X)$
 codeert, dat wil zeggen: de elementen van $s(Y)$ coderen met~$s(R)$
@@ -87,8 +87,7 @@ machtsverzameling van~$X$ codeert naar~$X$ zelf.
 De zin
 \begin{multline*}
   \lforall[X][\lforall[Y][\lforall[R][(\fn{Pow}(Y, R, X) \lif \\
-      \lnot \lexists[u][(\lforall[x][\lforall[y][((Y(x) \land Y(y) \land \eq[u(x)][u(y)]) \lif
-            \eq[x][y])]] \land {}\\
+      \lnot \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {}\\
         \lforall[x][(Y(x) \lif X(u(x)))])])]]]
 \end{multline*}
 is geldig.
@@ -103,9 +102,7 @@ omdat zij gelijk is aan de grootte van de punten op de reële
 getallenlijn,~$\Real$. Als het !!{domain} groot genoeg is om de
 machtsverzameling van !!a{denumerable}s verzameling te coderen, kunnen
 we uitdrukken dat een verzameling de grootte van het continuüm heeft:
-zij moet gelijkmachtig zijn met een verzameling~$Y$ die iedere
-deelverzameling van een verzameling~$X$ van grootte~$\aleph_0$
-precies één keer codeert. (Als het domein niet groot genoeg is, dus
+zij moet gelijkmachtig zijn met een verzameling~$Y$ die de machtsverzameling van een verzameling~$X$ van grootte~$\aleph_0$ codeert. (Als het domein niet groot genoeg is, dus
 geen deelverzameling bevat die gelijkmachtig is met~$\Real$, kan er
 ook geen relatie zijn die~$\Pow{X}$ codeert.)
 \end{explain}
@@ -124,21 +121,17 @@ uit dat $\cardeq{s(Y)}{\Real}$.
 
 \begin{proof}
   $\fn{Pow}(Y, R, X)$ drukt uit dat $s(Y)$ met~$s(R)$ de
-  machtsverzameling van~$s(X)$ codeert; $\fn{Aleph}_0(X)$ zegt dat
-  deze aftelbaar oneindig is. Bijgevolg is $s(Y)$ ten minste zo groot
+  machtsverzameling van~$s(X)$ codeert; $\fn{Aleph}_0(X)$ zegt dat deze aftelbaar is. Bijgevolg is $s(Y)$ ten minste zo groot
   als de machtigheid van het continuüm, maar mogelijk groter als
   meerdere elementen van $s(Y)$ dezelfde deelverzameling van~$X$
   coderen. De laatste conjunct sluit dit uit: hij eist dat de
-  associatie tussen elementen van $s(Y)$ en deelverzamelingen van
-  $s(X)$ via $s(R)$ !!{injective} is.
+  associatie tussen elementen van $s(Y)$ en deelverzamelingen van $s(Z)$ via $s(R)$ !!{injective} is.
 \end{proof}
 
 \begin{prop}
 $\cardeq{\Domain{M}}{\Real}$ dan en slechts dan als
 \begin{multline*}
-  \Sat{M}{\lexists[X][\lexists[Y][\lexists[R][(\fn{Aleph}_0(X) \land \fn{Pow}(Y, R, X) \land {} \\
-\lforall[x][\lforall[y][((Y(x) \land Y(y) \land \lforall[z][(R(x,z) \liff R(y,z))]) \lif \eq[x][y])]] \land {} \\
-\lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {} \\\lforall[x][Y(u(x))])])]]]}.
+  \Sat{M}{\lexists[X][\lexists[Y][\lexists[R][(\fn{Aleph}_0(X) \land \fn{Pow}(Y, R, X) \land \\\lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {} \\\lforall[y][(Y(y) \lif \lexists[x][\eq[y][u(x)]])])])]]]}.
         \end{multline*}
   \end{prop}
 

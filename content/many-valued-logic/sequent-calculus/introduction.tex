@@ -1,0 +1,84 @@
+% Part: many-valued-logic
+% Chapter: sequent-calculus
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{mvl}{seq}{int}
+
+\olsection{Inleiding}
+
+De sequentencalculus voor de klassieke logica is een efficiënt en eenvoudig
+!!{derivation}{}ssysteem. Als een meerwaardige logica is gedefinieerd door
+een matrix met eindig veel waarheidswaarden, dus als $V$ eindig is, kan er
+een sequentencalculus voor worden gegeven. Het idee daarvoor komt voort uit
+een beschouwing van de betekenis van sequenten en de vorm van de
+afleidingsregels in het klassieke geval.
+
+Zoals bekend kan een sequent
+\begin{align*}
+    !A_1, \dots, !A_n & \Sequent !B_1, \dots, !B_n
+\intertext{worden geïnterpreteerd als de !!{formula}}
+    (!A_1 \land \cdots \land !A_m) & \lif (!B_1 \lor \cdots \lor
+!B_n)
+\end{align*}
+Met andere woorden, !!a{valuation}~$\pAssign{v}$ \emph{vervult} een
+sequent $\Gamma \Sequent \Delta$ dan en slechts dan als $\pValue{v}(!A) =
+\False$ voor een zekere $!A \in \Gamma$ of $\pValue{v}(!A) = \True$ voor
+een zekere $!A \in \Delta$. In deze interpretatie zijn beginsequenten $!A
+\Sequent !A$ altijd vervuld, omdat $\pValue v(!A) = \True$ of
+$\pValue(!A) = \False$.
+
+Dit zijn de afleidingsregels voor de implicatie in~$\Log{LK}$, zonder de
+bijformules $\Gamma$ en $\Delta$:
+
+\begin{defish}
+    \Axiom$ \fCenter !A$
+    \Axiom$ !B \fCenter $
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$ !A \lif !B \fCenter $
+    \DisplayProof
+    \hfill
+    \Axiom$ !A \fCenter !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$ \fCenter !A \lif !B $
+    \DisplayProof
+\end{defish}
+
+Als we de semantische interpretatie van een sequent hierboven toepassen,
+kunnen we de regel $\LeftR{\lif}$ als volgt lezen: als $\pValue v(!A) = \True$
+en $\pValue v(!B) = \False$, dan $\pValue v(!A \lif !B) = \False$.
+Evenzo zegt de regel $\RightR{\lif}$: als $\pValue v(!A)
+= \False$ of $\pValue v(!B) = \True$, dan $\pValue v(!A \lif !B) =
+\True$. In feite gelden deze implicaties ook omgekeerd en zijn het dus
+bi-implicaties. Bij de regels $\LeftR{\land}$ en $\RightR{\lor}$ in hun
+gebruikelijke formulering zouden de overeenkomstige implicaties geen
+bi-implicaties zijn. Maar er zijn andere versies van deze regels waarbij
+dat wel zo is:
+
+\begin{defish}
+    \Axiom$!A, !B, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \hfill
+    \Axiom$ \Gamma \fCenter \Delta, !A, !B$
+    \RightLabel{\RightR{\lor}}
+    \UnaryInf$ \Gamma \fCenter \Delta, !A \lor !B$
+    \DisplayProof
+\end{defish}
+
+Toegepast op een $n$-waardige logica leidt dit basisidee tot een
+sequentencalculus
+met niet twee maar $n$ posities, één voor elke
+waarheidswaarde. Voor een driewaardige logica met $V = \{\False, \Undef,
+\True\}$ is een sequent een uitdrukking $\Gamma \mid \Pi \mid \Delta$. Zij
+wordt vervuld door !!a{valuation}~$\pAssign v$ dan en slechts dan als
+$\pValue{v}(!A) = \False$ voor een zekere $!A \in \Gamma$, of
+$\pValue{v}(!A) = \True$ voor een zekere $!A \in \Delta$, of
+$\pValue{v}(!A) = \Undef$ voor een zekere $!A \in \Pi$. Beginsequenten $!A
+\mid !A \mid !A$ zijn dus altijd vervuld.
+
+\end{document}

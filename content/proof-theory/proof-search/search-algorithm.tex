@@ -1,0 +1,150 @@
+% Part: proof-theory
+% Chapter: proof-search
+% Section: search-algorithm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{pt}{ps}{sal}
+
+\olsection{Zoekalgoritme voor \Log{G3c}}
+
+We beschrijven een zoekalgoritme voor \Log{G3c}. Het is niet het enig mogelijke,
+en zelfs niet het efficiëntste. Maar het is correct: als een sequent
+$\Gamma \Sequent \Delta$ !!a{proof} heeft, zal het uiteindelijk stoppen en
+!!a{proof} vinden. Het is ook onfeilbaar: als het stopt zonder !!a{proof} te
+hebben gevonden, of nooit stopt, dan is $\Gamma
+\Sequent \Delta$ om te beginnen al niet geldig.
+
+Een wezenlijk en noodzakelijk kenmerk van het algoritme is dat het ervoor zorgt
+dat elke !!{formula} in $\Gamma \Sequent \Delta$, of in een sequent die tijdens
+het bewijszoeken ontstaat, wordt ``gereduceerd'', dat wil zeggen als de
+hoofdformule van een van onder naar boven toegepaste afleidingsregel wordt
+behandeld, en dat dit zo vaak gebeurt als nodig is. Dit kenmerk noemen we
+\emph{eerlijkheid}.
+
+Het algoritme werkt in stappen. De uitvoer van elke stap is een boom van
+sequenten, en de uitvoer van de volgende stap ontstaat door in elke bovenste
+sequent die nog geen axioma is, !!a{formula} te reduceren.
+
+In stap $0$ beginnen we met $\Gamma \Sequent \Delta$. Om eerlijkheid te
+garanderen kennen we aan de !!{formula}s in $\Gamma$ en $\Delta$ getallen als
+index toe, zodanig dat verschillende !!{formula}s verschillende getallen
+krijgen. We kunnen de !!{formula}s bijvoorbeeld van links naar rechts nummeren.
+We schrijven de getallen als superscript. Als we bijvoorbeeld !!a{proof} zoeken
+van $!A, !B \Sequent !C$, dan is de uitvoer van stap~$0$ de sequent $!A^1, !B^2 \Sequent !C^3$.
+De grootste~$n$ die als superscript in zo'n
+geïndexeerde sequent voorkomt, is haar \emph{maximale index} ($3$~in het
+voorbeeld).
+
+Als de sequent kwantoren bevat, moeten we ook weten welke termen we moeten
+gebruiken als we $\lexists[x][!A(x)]$ rechts of $\lforall[x][!A(x)]$ links
+reduceren. We hebben alleen termen nodig die uit de !!{constant}s $\Obj c_0$,
+$\Obj c_1$, $\Obj c_2$, \dots{} zijn opgebouwd met functiesymbolen die
+in~$\Gamma$ en $\Delta$ voorkomen. We nemen aan dat de verzameling van al deze
+termen in een vaste opsomming is gegeven, zodat we bijvoorbeeld kunnen spreken
+van ``het eerste !!{constant} dat niet in
+$\Gamma \Sequent \Delta$ voorkomt''. Bij elke geïndexeerde sequent in de boom die
+het algoritme oplevert, hoort een verzameling !!{constant}s. De verzameling
+!!{constant}s die aan de sequent in stap~$0$ wordt toegekend, is de verzameling
+van alle !!{constant}s die erin voorkomen (als die er zijn), en $\{\Obj c_0\}$
+als de sequent geen !!{constant}s bevat.
+
+Stel dat het algoritme in stap~$n$ een boom van geïndexeerde sequenten heeft
+opgeleverd, met de bijbehorende verzamelingen !!{constant}s. In stap~$n+1$ doen
+we voor elke bovenste sequent het volgende.
+
+Als er een atomaire !!{formula}~$!A$ is die zowel links als rechts in de sequent
+voorkomt, of als links~$\lfalse$ voorkomt, doen we niets: zulke sequenten
+hebben !!{proof}s in~\Log{G3c}, en voor deze bovenste sequent valt er niets meer
+te doen.
+
+Als er geen niet-atomaire !!{formula} in de sequent voorkomt, breek het
+algoritme dan af. Er is geen bewijs van $\Gamma \Sequent \Delta$.
+
+Kies in alle andere gevallen de niet-atomaire !!{formula}~$!A$ met de kleinste index~$i$. De
+bovenste sequent in kwestie is dan $!A^i, \Pi
+\Sequent \Lambda$ of $\Pi \Sequent \Lambda, !A^i$. Laat $k$ de maximale index van
+de sequent zijn, en $C$ de verzameling !!{constant}s die eraan is toegekend.
+
+We ``reduceren'' $!A^i$, dat wil zeggen dat we nieuwe bovenste sequenten
+opstellen volgens de afleidingsregel die wordt bepaald door de
+!!{main operator} van~$!A$ en door de kant waarop $!A^i$ voorkomt, links of
+rechts.
+
+\begin{enumerate}
+  \item $!A \ident !B \land !C$ en komt links voor: voeg één nieuwe bovenste
+  sequent toe boven $(!B \land !C)^i, \Pi \Sequent \Lambda$:
+  \[
+  \Axiom$!B^{k+1}, !C^{k+2}, \Pi \fCenter \Lambda$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$(!B \land !C)^i, \Pi \fCenter \Lambda$
+  \DisplayProof
+  \]
+  De verzameling !!{constant}s die aan de nieuwe sequent wordt toegekend, is~$C$.
+  \item $!A \ident !B \land !C$ en komt rechts voor: voeg twee nieuwe bovenste
+  sequenten toe boven $\Pi \Sequent \Lambda, (!B \land !C)^i$:
+  \[
+  \Axiom$\Pi \fCenter \Lambda, !B^{k+1}$
+  \Axiom$\Pi \fCenter \Lambda, !C^{k+1}$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$\Pi \fCenter \Lambda, (!B \land !C)^i$
+  \DisplayProof
+  \]
+  De verzameling !!{constant}s die aan de nieuwe sequent wordt toegekend, is~$C$.
+
+  \item De gevallen $!A \ident \lnot !B$, $!A \ident !B \lor !C$ en
+  $!A \ident !B \lif !C$ verlopen analoog en laten we als oefening.
+
+  \item $!A \ident \lexists[x][!B(x)]$ en komt links voor: voeg één nieuwe
+  bovenste sequent toe boven $\lexists[x][!B(x)]^i, \Pi \Sequent \Lambda$:
+  \[
+  \Axiom$!B(c)^{k+1}, \Pi \fCenter \Lambda$
+  \RightLabel{\LeftR{\lexists}}
+  \UnaryInf$\lexists[x][!B(x)]^i, \Pi \fCenter \Lambda$
+  \DisplayProof
+  \]
+  waarbij $c$ het eerste !!{constant} is dat niet in~$C$ zit. De verzameling
+  !!{constant}s die aan de nieuwe sequent wordt toegekend, is $C \cup \{c\}$.
+  \item $!A \ident \lexists[x][!B(x)]$ en komt rechts voor: voeg één nieuwe
+  bovenste sequent toe boven $\Pi \Sequent \Lambda, \lexists[x][!B(x)]$:
+  \[
+  \Axiom$\Pi \fCenter \Lambda, \lexists[x][!B(x)]^{k+1}, !B(t)^{k+2}$
+  \RightLabel{\RightR{\lexists}}
+  \UnaryInf$\Pi \fCenter \Lambda, \lexists[x][!B(x)]^i$
+  \DisplayProof
+  \]
+  waarbij $t$ de eerste term is die alleen !!{constant}s in~$C$ bevat en die
+  onder deze sequent nog niet is gebruikt bij de reductie van
+  $\lexists[x][!B(x)]$ rechts (of het eerste !!{constant} in~$C$ als al zulke
+  termen al zijn gebruikt). De verzameling !!{constant}s die aan de nieuwe
+  sequent wordt toegekend, is $C$.
+  \item De gevallen waarin $!A \ident \lforall[x][!B(x)]$ verlopen analoog en
+  laten we als oefening.
+\end{enumerate}
+
+Als we in stap $n+1$ aan geen enkele bovenste sequent een nieuwe sequent hebben
+toegevoegd, stopt het algoritme met succes. We hebben dan !!a{proof} van~$\Gamma
+\Sequent \Delta$ gevonden, dat uit de boom in stap $n+1$ ontstaat door alle
+indices weg te laten. De bovenste sequenten zijn allemaal van de vorm
+$!A, \Pi \Sequent \Lambda, !A$ met $!A$ atomair, of van de vorm $\lfalse, \Pi
+\Sequent \Lambda$. Alle afleidingsstappen zijn correcte afleidingsstappen
+van~\Log{G3c}. Voor de propositionele stappen is dat duidelijk. Merk op dat bij
+elke stap de verzameling~$C$ van !!{constant}s die aan een sequent is toegekend,
+alle !!{constant}s bevat die in de sequent voorkomen. Bij de reductie met
+\LeftR{\lexists} en \RightR{\lforall} is daarom aan de eigenvariabelevoorwaarde
+voldaan: omdat de eigenvariabele~$c$ !!a{constant} was dat niet in de aan de
+conclusie toegekende verzameling~$C$ zat, kwam $c$ ook niet in de conclusie voor.
+Er geldt:
+
+\begin{prop}
+Het bewijszoekalgoritme voor \Log{G3c} is correct: als het met succes stopt,
+heeft de sequent~$\Gamma \Sequent \Delta$ waarmee we beginnen, !!a{proof}.
+\end{prop}
+
+
+
+
+
+\end{document}

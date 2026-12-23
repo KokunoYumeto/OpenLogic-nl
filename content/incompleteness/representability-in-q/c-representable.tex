@@ -1,0 +1,183 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: c-representable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{inc}{req}{cre}
+\olsection{Functies in $C$ zijn representeerbaar in $\Th{Q}$}
+
+We moeten laten zien dat elke functie in $C$ representeerbaar is in
+$\Th{Q}$. Uiteindelijk moeten we laten zien hoe we aan elke $k$-plaatsige
+functie $f(x_0,\dots,x_{k-1})$ in $C$ een formule
+$!A_f(x_0,\dots,x_{k-1},y)$ kunnen toekennen die haar representeert.
+
+\begin{lem}
+Voor alle natuurlijke getallen $n$ en $m$ geldt: als $n \neq m$, dan $Q \Proves \num
+n \neq \num m$.
+\end{lem}
+
+\begin{proof}
+Laat met inductie naar $n$ zien dat voor elke $m$ geldt: als $n \neq m$, dan
+$Q \Proves \eq/[\num n][\num m]$.
+
+In het basisgeval is $n = 0$. Als $m$ niet gelijk is aan $0$, dan $m = k +
+1$ voor een zeker natuurlijk getal $k$. Er is een axioma dat zegt dat
+$\lforall[x][\eq/[0][x']]$. Met een kwantoraxioma, waarbij we $x$ vervangen door
+  $\num k$, kunnen we $\eq/[0][\num k']$ concluderen. Maar $\num k'$ is gewoon
+  $\num m$.
+
+In de inductiestap mogen we aannemen dat de bewering waar is voor $n$, en
+beschouwen we $n+1$. Laat $m$ een willekeurig natuurlijk getal zijn. Er zijn twee
+mogelijkheden: ofwel $m = 0$, ofwel $m = k+1$ voor een zekere $k$. Het
+eerste geval behandelen we als hierboven. Stel in het tweede geval dat $n+1 \neq
+k+1$. Dan $n \neq k$. Volgens de inductiehypothese voor $n$ geldt
+$\Th{Q} \Proves \eq/[\num n][\num k]$. Er is een axioma dat zegt dat
+$\lforall[x][\lforall[y][\eq[x'][y'] \lif \eq[x][y]]]$. Met een
+kwantoraxioma krijgen we $\eq[\num n'][\num k'] \lif \eq[\num n][\num
+  k]$. Met propositielogica kunnen we in $\Th{Q}$ concluderen dat
+$\eq/[\num n][\num k] \lif \eq/[\num n'][\num k']$. Met modus
+ponens kunnen we $\eq/[\num n'][\num k']$ concluderen, en dat is wat we willen,
+want $\num k'$ is $\num m$.
+\end{proof}
+
+Merk op dat het lemma niet veel zegt: in wezen zegt het dat $\Th{Q}$ kan
+bewijzen dat verschillende standaardnummers verschillende objecten aanduiden. Zo
+bewijst $\Th{Q}$ dat $0'' \neq 0'''$. Maar om te laten zien dat dit in het algemeen
+geldt, is enige zorgvuldigheid nodig. Merk ook op dat we weliswaar inductie gebruiken,
+maar dat het inductie \emph{buiten} $\Th{Q}$ is.
+
+We zullen nul, opvolger, plus, maal, de karakteristieke functie van gelijkheid en de
+projecties kunnen representeren. In elk van deze gevallen ligt de representerende
+formule volkomen voor de hand; nul wordt bijvoorbeeld gerepresenteerd door de formule
+\[
+y = 0,
+\]
+opvolger door de formule
+\[
+x_0' = y,
+\]
+en plus door de formule
+\[
+x_0 + x_1 = y.
+\]
+Het werk zit in het aantonen dat $\Th{Q}$ de betrokken uitspraken kan bewijzen. Dat plus
+door de bovenstaande formule wordt gerepresenteerd, houdt bijvoorbeeld in dat $\Th{Q}$ voor
+elk paar natuurlijke getallen $m$ en $n$ bewijst dat
+\[
+\eq[\num n + \num m][\num {n+m}]
+\]
+en
+\[
+\lforall[y][(\eq[(\num n + \num m)][y] \lif \eq[y][\num {n+m}])].
+\]
+
+Hoe zit het met samenstelling? Stel dat $h$ is gedefinieerd door
+\[
+h(x_0,\dots,x_{l-1}) = f(g_0(x_0,\dots,x_{l-1}), \dots,
+g_{k-1}(x_0,\dots,x_{l-1})).
+\]
+waarbij we al formules $!A_f, !A_{g_0}, \dots,
+!A_{g_{k-1}}$ hebben gevonden die respectievelijk de functies $f,g_0,\dots,g_{k-1}$
+representeren. Dan kunnen we een formule $!A_h$ definiëren die $h$ representeert,
+door $!A_h(x_0,\dots,x_{l-1},y)$ te definiëren als
+\begin{multline*}
+  \lexists[z_0\dots][\lexists[z_{k-1}][(!A_{g_0}(x_0,\dots,x_{l-1},z_0) \land
+  \dots \land !A_{g_{k-1}}(x_0,\dots,x_{l-1},z_{k-1}) \land]]\\
+  !A_f(z_0,\dots,z_{k-1},y)).
+\end{multline*}
+
+Laten we ten slotte onbegrensd zoeken beschouwen. Stel dat $g(x,\vec z)$ regulier is en
+representeerbaar in $\Th{Q}$, zeg door de formule $!A_g(x,\vec
+z,y)$. Laat $f$ gedefinieerd zijn door $f(\vec z) = \mu x \; g(x,\vec z)$. We willen
+een formule $!A_f(\vec z,y)$ vinden die $f$ representeert. De volgende keuze ligt voor
+de hand:
+\[
+!A_f(\vec z,y) \ident !A_g(y,\vec z,0) \land \lforall[w][(w < y
+\lif \lnot !A_g(w,\vec z,0))].
+\]
+
+Met enkele aanvullende lemma's kan worden aangetoond dat dit werkt, zoals
+
+\begin{lem}
+  Voor elke variabele $x$ en elk natuurlijk getal $n$ bewijst $\Th{Q}$ dat $\eq[(x'
+  + \num n)][(x + \num n)']$.
+\end{lem}
+
+Het is opnieuw vermeldenswaard dat dit zwakker is dan de bewering dat $\Th{Q}$
+de formule $\lforall[x][\lforall[y][(x' + y) = (x +y)']]$ bewijst (en die bewering is onwaar).
+
+\begin{proof}
+Het bewijs verloopt zoals gewoonlijk met inductie naar $n$. In het basisgeval, $n =
+0$, moeten we laten zien dat $\Th{Q}$ bewijst dat $\eq[(x'+0)][(x+0)']$. We hebben echter:
+\begin{eqnarray*}
+& & \eq[(x' + 0)][x'] \quad \text{volgens axioma 4} \\
+& & \eq[(x + 0)][x] \quad \text{volgens axioma 4} \\
+& & \eq[(x+0)'][x'] \quad \text{volgens regel 2} \\
+& & \eq[(x' + 0)][(x + 0)'] \quad \text{regels 1 en 3}
+\end{eqnarray*}
+In de inductiestap mogen we aannemen dat we $\eq[(x' +
+  \num n)][(x + \num n)']$ in $\Th{Q}$ hebben afgeleid. Omdat $\num{n+1}$ gelijk is aan $\num
+n'$, moeten we laten zien dat $\Th{Q}$ bewijst dat $\eq[(x' + \num n')][(x + \num
+n')']$. De volgende keten van gelijkheden kan in $\Th{Q}$ worden afgeleid:
+\begin{eqnarray*}
+(x' + \num n') & \eq & (x' + \num n)' \quad \text{axioma 5} \\
+& \eq & (x + \num n')' \quad \text{volgens de inductiehypothese}
+\end{eqnarray*}
+\end{proof}
+
+\begin{lem}
+\begin{enumerate}
+\item $\Th{Q}$ bewijst $\lnot (x < \num 0)$.
+\item Voor elk natuurlijk getal $n$ bewijst $\Th{Q}$
+\[
+x < \num {n+1} \lif (\eq[x][\num 0] \lor \dots \lor \eq[x][\num n]).
+\]
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+We bewijzen 1 en een deel van 2, en wel informeel (dat wil zeggen: we geven alleen aanwijzingen voor
+de constructie van de formele !!{derivation}).
+
+Voor deel 1 moeten we volgens de definitie van $<$ in $\Th{Q}$ bewijzen dat $\lnot
+\lexists[y][\eq[(y'+x)][0]]$, en dat is (met de axioma's en regels van de
+eerste-ordelogica) equivalent met $\lforall[y][\eq/[(y' +
+    x)][0]]$. Het idee is als volgt. Stel dat $\eq[(y'+x)][0]$. Als $x$ gelijk is aan 0,
+geldt $\eq[(y' + 0)][0]$. Maar volgens axioma 4 van $\Th{Q}$ geldt
+$\eq[(y' + 0)][y']$, en volgens axioma 2 geldt $\eq/[y'][0]$, een
+tegenspraak. Dus $\lforall[y][\eq/[(y' +x)][0]]$. Als $x$ niet $0$ is,
+is er volgens axioma 3 een $z$ waarvoor $\eq[x][z']$. Maar dan geldt
+$\eq[(y' + z')][0]$. Volgens axioma~5 geldt $\eq[(y' + z)'][0]$, opnieuw
+in tegenspraak met axioma~2.
+
+Voor deel 2 gebruiken we inductie naar $n$. Beschouw het basisgeval, waarin
+$n =0$. We moeten dan laten zien dat $x < \num 1 \lif \eq[x][\num
+  0]$. Stel dat $x < \num 1$. Volgens het definiërende axioma voor $<$ geldt
+dan $\lexists[y][\eq[(y'+x)][0']]$. Stel dat $y$ deze eigenschap heeft, dus
+dat $\eq[y'+x][0']$.
+
+We moeten laten zien dat $\eq[x][0]$. Volgens axioma 3 is $x$, als het niet 0 is, gelijk
+aan $z'$ voor een zekere $z$. Dan geldt $\eq[(y' + z')][0']$. Volgens axioma~5 van
+  $\Th{Q}$ geldt $\eq[(y'+z)'][0']$. Volgens axioma 1 geldt $\eq[(y' +
+    z)][0]$. Maar dat betekent per definitie dat $z < 0$, in tegenspraak met
+  deel~1.
+\end{proof}
+
+\begin{explain}
+We hebben laten zien dat de verzameling berekenbare functies kan worden gekarakteriseerd als
+de verzameling functies die in $\Th{Q}$ representeerbaar zijn. Het bewijs is in feite algemener. Uit
+de definitie van representeerbaarheid is niet moeilijk in te zien dat elke theorie die $\Th{Q}$
+uitbreidt (of waarin $\Th{Q}$ kan worden geïnterpreteerd), de berekenbare functies kan
+representeren. Omgekeerd is in elk !!{derivation}ssysteem waarin het begrip bewijs berekenbaar is, elke
+representeerbare functie berekenbaar. Zo kan de verzameling berekenbare functies ook worden
+gekarakteriseerd als de verzameling functies die in de Peano-rekenkunde worden gerepresenteerd, of zelfs
+in de Zermelo--Fraenkel-verzamelingenleer. Zoals G\"odel opmerkte, is dat enigszins verrassend. We zullen
+zien dat vragen over bewijsbaarheid zeer gevoelig zijn voor de theorie die men beschouwt: ruwweg geldt dat
+men met sterkere axioma's meer kan bewijzen. Maar in een breed scala van axiomatische theorieën zijn de
+representeerbare functies precies de berekenbare.
+\end{explain}
+
+\end{document}

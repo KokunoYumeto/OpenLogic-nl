@@ -1,0 +1,50 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: decidability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{int}{sc}{dec}
+
+\olsection{Beslisbaarheid}
+Merk op dat het bewijs van de volledigheidsstelling ons voor elke
+$\Gamma \Proves/ !A$ een model met oneindig veel werelden geeft waaruit
+blijkt dat $\Gamma \Entails/ !A$. De volgende propositie laat zien dat het
+voor een bewijs van $\Entails !A$ genoeg is te bewijzen dat $\mSat{M}{!A}$
+voor alle eindige modellen (dat wil zeggen modellen met een eindige
+verzameling werelden).
+
+\begin{thm}\ollabel{thm:decidability}
+  Als $\Entails/ !A$, dan is er een eindig model waarvoor $\mSat/{M'}{!A}$.
+\end{thm}
+
+\begin{proof}
+  Neem aan dat voor $\mModel{M}=\tuple{W, R, V}$ geldt dat $\mSat/{M}{!A}$, en laat $P$
+  de verzameling !!{propositional variable}s zijn die in~$!A$ voorkomen.
+  Definieer $\mModel{M'}=\tuple{W', R', V'}$ als volgt: $W' = \Setabs{[w]}{w
+  \in W}$, waarbij $[w] = \Setabs{p \in P}{w \in V(p)}$; $R'$ is de
+  deelverzamelingsrelatie; en $V'(p)=\Setabs{[w]}{p \in [w]}$. Het
+  is duidelijk dat $W'$ een eindige verzameling is en dat $\mModel{M'}$
+  !!a{relational model} is.
+
+  Met inductie naar~$!A$ kan worden aangetoond dat
+  \[
+    \mSat{M}{!A}[w] \text{ dan en slechts dan als } \mSat{M'}{!A}[{[w]}]
+  \]
+  voor alle !!{formula}s $!A$ met alleen !!{propositional variable}s
+  uit~$P$. Dit laten we als oefening aan de lezer over.
+\end{proof}
+
+\begin{prob}
+Maak het bewijs van \olref[int][sc][dec]{thm:decidability} af door aan te
+tonen dat $\mSat{M,w}{!A}$ dan en slechts dan als $\mSat{M',[w]}{!A}$ voor
+alle !!{formula}s~$!A$ met alleen propositievariabelen uit~$P$.
+\end{prob}
+
+Uit \olref{thm:decidability} volgt dat er een algoritme is om te beslissen
+of~$\Entails !A$.
+
+
+\end{document}

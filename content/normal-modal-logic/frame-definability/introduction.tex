@@ -1,0 +1,59 @@
+% Part: normal-modal-logic
+% Chapter: frame-definability
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{nml}{frd}{int}
+
+\olsection{Inleiding}
+
+Een van de vragen die modaal logici bezighouden, is hoe de
+toegankelijkheidsrelatie samenhangt met de waarheid van bepaalde
+!!{formula}s in modellen met die toegankelijkheidsrelatie. Stel
+bijvoorbeeld dat de toegankelijkheidsrelatie reflexief is, dus dat voor
+elke $w \in W$ geldt dat $Rww$. Elke wereld is dan, met andere woorden,
+toegankelijk vanuit zichzelf. Als $\Box !A$ waar is in een wereld~$w$,
+behoort $w$ dus zelf tot de toegankelijke werelden waarin~$!A$ dan waar
+moet zijn. Als de toegankelijkheidsrelatie~$R$ van~$\mModel{M}$ reflexief
+is, geldt daarom voor elke wereld $w$ en elke formule $!A$ dat $\Box !A
+\lif !A$ waar is in die wereld (met andere woorden, het schema $\Box p
+\lif p$ en al zijn substitutie-instanties zijn waar in~$\mModel{M}$).
+
+De omkering geldt echter niet. Het is bijvoorbeeld niet zo dat $R$
+reflexief is als $\Box p \lif p$ waar is in~$\mModel{M}$. We vinden immers
+gemakkelijk een niet-reflexief model~$\mModel{M}$ waarin $\Box p \lif p$
+waar is in alle werelden: neem het model met één enkele wereld~$w$, die
+niet toegankelijk is vanuit zichzelf, maar met $w \in V(p)$. Door de
+waarheidswaarde van $p$ geschikt te kiezen kunnen we $\Box !A \lif !A$ dus
+waar maken in een model dat niet reflexief is.
+
+De oplossing is de toekenning~$V$ buiten beschouwing te laten. Als we
+eisen dat $\Box p \lif p$ waar is in alle werelden van~$\mModel{M}$,
+ongeacht welke werelden in~$V(p)$ zitten, dan moet $R$ wel reflexief zijn.
+In elk niet-reflexief model is er namelijk ten minste één wereld~$w$
+waarvoor niet $Rww$. Als we $V(p) = W \setminus \{w\}$ stellen, is $p$ waar
+in alle werelden behalve~$w$, en dus in alle werelden die toegankelijk zijn
+vanuit~$w$ (want $w$ is zeker niet toegankelijk vanuit~$w$, en $w$ is de
+enige wereld waarin~$p$ onwaar is). Aan de andere kant is $p$ onwaar in
+$w$, dus $\Box p \lif p$ is onwaar in~$w$.
+
+Daarom ligt het voor de hand een notatie in te voeren voor
+modelstructuren zonder valuatie; we noemen die \emph{frames}. Een frame
+$\mModel{F}$ is eenvoudigweg een paar $\tuple{W, R}$ dat bestaat uit een
+verzameling werelden met een toegankelijkheidsrelatie. We zeggen dan dat elk model
+$\tuple{W, R, V}$ \emph{gebaseerd is op} het frame $\tuple{W,
+  R}$. Omgekeerd bepaalt een frame de klasse van de modellen die erop
+gebaseerd zijn, en bepaalt een klasse van frames de klasse van de modellen
+die op een frame uit die klasse gebaseerd zijn. En we kunnen $\mModel{F}
+\Entails !A$, het begrip dat !!a{formula} \emph{geldig} is op een frame,
+definiëren als: $\mSat{M}{!A}$ voor alle $\mModel{M}$ die gebaseerd zijn
+op~$\mModel{F}$.
+
+Met deze notatie kunnen we correspondenties vaststellen tussen !!{formula}s
+en klassen van frames. Er geldt bijvoorbeeld $\mModel{F} \Entails \Box p
+\lif p$ dan en slechts dan als $\mModel{F}$ reflexief is.
+
+\end{document}

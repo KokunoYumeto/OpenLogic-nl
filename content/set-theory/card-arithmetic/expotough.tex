@@ -1,0 +1,103 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sth}{card-arithmetic}{expotough}
+
+\olsection[Enkele vereenvoudigingen]{Enige vereenvoudiging bij de machtsverheffing van kardinaalgetallen}
+
+De definitie van $\canonord$ was wat ingewikkeld, maar leverde uiteindelijk
+een nuttig resultaat op over de optelling en vermenigvuldiging van
+kardinaalgetallen, \olref[simp]{cardplustimesmax}. Transfiniete
+machtsverheffing laat zich echter niet zo rechtstreeks vereenvoudigen. Om uit
+te leggen waarom, beginnen we met een resultaat dat een vertrouwd patroon uit
+het eindige geval uitbreidt (al is het bewijs behoorlijk abstract):
+
+\begin{prop}\ollabel{simplecardexpo}
+$\cardexpo{\cardfont{a}}{\cardfont{b} \cardplus \cardfont{c}} =
+\cardexpo{\cardfont{a}}{\cardfont{b}} \cardtimes
+\cardexpo{\cardfont{a}}{\cardfont{c}}$ en
+$\cardexpo{(\cardexpo{\cardfont{a}}{\cardfont{b}})}{\cardfont{c}} =
+\cardexpo{\cardfont{a}}{\cardfont{b} \cardtimes \cardfont{c}}$, voor alle
+kardinaalgetallen $\cardfont{a}, \cardfont{b}, \cardfont{c}$.
+\end{prop}
+
+\begin{proof}
+Beschouw voor de eerste bewering een functie $f \colon
+(\cardfont{b}\disjointsum\cardfont{c}) \to \cardfont{a}$. We ``splitsen''
+die nu door $f_\cardfont{b}(\beta) = f(\beta, 0)$ te definiëren voor elke
+$\beta \in \cardfont{b}$, en $f_\cardfont{c}(\gamma) = f(\gamma, 1)$ voor
+elke $\gamma \in \cardfont{c}$. De afbeelding $f \mapsto (f_{\cardfont{b}}
+\times f_\cardfont{c})$ is !!a{bijection} $\funfromto{\cardfont{b}
+\disjointsum \cardfont{c}}{\cardfont{a}} \to
+(\funfromto{\cardfont{b}}{\cardfont{a}} \times
+\funfromto{\cardfont{c}}{\cardfont{a}})$.
+
+Beschouw voor de tweede bewering een functie $f \colon \cardfont{c} \to
+(\funfromto{\cardfont{b}}{\cardfont{a}})$; voor elke $\gamma \in
+\cardfont{c}$ hebben we dus een functie $f(\gamma) \colon \cardfont{b} \to
+\cardfont{a}$. Definieer nu $f^*(\beta, \gamma) = (f(\gamma))(\beta)$ voor
+elke $\tuple{\beta, \gamma} \in \cardfont{b} \times \cardfont{c}$. De
+afbeelding $f \mapsto f^*$ is !!a{bijection}
+$\funfromto{\cardfont{c}}{(\funfromto{\cardfont{b}}{\cardfont{a}})}
+\to \funfromto{\cardfont{b} \cardtimes \cardfont{c}}{\cardfont{a}}$.
+\end{proof}
+
+Wat we nu eigenlijk \emph{zouden willen}, is een gemakkelijke manier om
+$\cardexpo{\cardfont{a}}{\cardfont{b}}$ te berekenen als we met oneindige
+kardinaalgetallen te maken hebben. Dit is een mooie stap in die richting:
+
+\begin{prop}\ollabel{cardexpo2reduct}
+Als $2 \leq \cardfont{a} \leq \cardfont{b}$ en $\cardfont{b}$ oneindig is,
+dan $\cardexpo{\cardfont{a}}{\cardfont{b}} = \cardexpo{2}{\cardfont{b}}$.
+\end{prop}
+
+\begin{proof}
+\begin{align*}
+	\cardexpo{2}{\cardfont{b}} &\leq 
+	\cardexpo{\cardfont{a}}{\cardfont{b}}\text{, omdat $2 \leq \cardfont{a}$}\\
+	&\leq \cardexpo{(2^\cardfont{a})}{\cardfont{b}}
+	\text{, volgens \olref[opps]{lem:SizePowerset2Exp}}\\
+	&= \cardexpo{2}{\cardfont{a} \cardtimes \cardfont{b}}
+	\text{, volgens \olref{simplecardexpo}} \\
+	&= \cardexpo{2}{\cardfont{b}}
+	\text{, volgens \olref[simp]{cardplustimesmax}}
+\end{align*}
+\end{proof}
+
+We mogen niet echt verwachten dat we dit nog verder kunnen vereenvoudigen,
+want $\cardfont{b} < \cardexpo{2}{\cardfont{b}}$ volgens
+\olref[card-arithmetic][opps]{cantorcor}. Dit zegt ons echter niet wat we
+over $\cardexpo{\cardfont{a}}{\cardfont{b}}$ moeten zeggen als $\cardfont{b}
+< \cardfont{a}$. Als $\cardfont{b}$ \emph{eindig} is, weten we natuurlijk wat
+ons te doen staat.
+
+\begin{prop}
+Als $\cardfont{a}$ oneindig is en $n \in \omega$, dan
+$\cardexpo{\cardfont{a}}{n} = \cardfont{a}$.
+\end{prop}
+
+\begin{proof}
+$\cardexpo{\cardfont{a}}{n} = \cardfont{a} \cardtimes \cardfont{a}
+\cardtimes \ldots \cardtimes \cardfont{a} = \cardfont{a}$, volgens \olref[simp]{cardplustimesmax}.
+\end{proof}
+\noindent 
+Ook in enkele andere gevallen kunnen we de grootte van
+$\cardexpo{\cardfont{a}}{\cardfont{b}}$ in de hand houden:
+
+\begin{prop}
+Als $2 \leq \cardfont{b} < \cardfont{a} \leq
+\cardexpo{2}{\cardfont{b}}$ en $\cardfont{b}$ oneindig is, dan
+$\cardexpo{\cardfont{a}}{\cardfont{b}} = \cardexpo{2}{\cardfont{b}}$.
+\end{prop}
+
+\begin{proof}
+$\cardexpo{2}{\cardfont{b}}\leq \cardexpo{\cardfont{a}}{\cardfont{b}}
+\leq \cardexpo{(\cardexpo{2}{\cardfont{b}})}{\cardfont{b}} =
+\cardexpo{2}{\cardfont{b}\cardtimes\cardfont{b}} =
+\cardexpo{2}{\cardfont{b}}$, met een redenering als in \olref{cardexpo2reduct}.
+\end{proof}
+\noindent 
+Maar voorbij dit punt wordt het allemaal een stuk subtieler.
+
+\end{document}

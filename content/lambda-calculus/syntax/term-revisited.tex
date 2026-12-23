@@ -42,47 +42,33 @@ niet.
 
 \begin{defn} \ollabel{def:fv}
   De \emph{vrije variabelen} van een $\alpha$-equivalentieklasse~$M$,
-  genoteerd als $\FV{M}$, zijn per definitie de variabelen in
-  $\FV{\rep{M}}$.
+  genoteerd als $FV(M)$, zijn per definitie de variabelen in $FV(\rep{M})$.
 \end{defn}
 
 Deze definitie is goed gedefinieerd, want
-$\FV{\rep{M}[0]} = \FV{\rep{M}[1]}$, zoals is aangetoond in
+$FV(\rep{M}[0]) = FV(\rep{M}[1])$, zoals is aangetoond in
 \olref[alp]{thm:fv}.
 
 Ook voor substitutie in klassen hergebruiken we de bestaande notatie:
 \begin{defn} \ollabel{def:sub}
   De \emph{substitutie} van $R$ voor $y$ in $M$, genoteerd als
-  $\Subst{M}{R}{y}$, is de equivalentieklasse die
-  $\Subst{\rep{M}}{\rep{R}}{y}$ bevat. Hierbij kiest men representanten
-  $\rep{M}$ en $\rep{R}$ waarvoor die substitutie op termen gedefinieerd
-  is.
+  $\Subst{M}{R}{y}$, is per definitie $\Subst{\rep{M}}{\rep{R}}{y}$, voor willekeurige $\rep{M}$ en $\rep{R}$ waarvoor die substitutie gedefinieerd is.
 \end{defn}
 
 Ook deze definitie is goed gedefinieerd; dit volgt uit
 \olref[alp]{cor:sub}.
 
-Deze definitie kan het redeneren aanmerkelijk verkorten. Een voorbeeld
-waarin de keuze van een andere representant werkelijk nodig is, luidt:
+Deze definitie vereenvoudigt onze redeneringen aanmerkelijk. Bijvoorbeeld:
 \begin{align}
-  \Subst{\lambd[x][y]}{x}{y} &\ollabel{eq:1}\\
-  &= \Subst{\lambd[z][y]}{x}{y} \ollabel{eq:2}\\
-  &= \lambd[z][\Subst{y}{x}{y}] \\
-  &= \lambd[z][x]
+  \Subst{\lambd[x][x]}{y}{x} & \ollabel{eq:1}\\&= \Subst{\lambd[z][z]}{y}{x} \ollabel{eq:2}\\&= \lambd[z][\Subst{z}{y}{x}] \\&= \lambd[z][z]
 \end{align}
 
-Als substitutie op afzonderlijke termen is de uitdrukking in
-\olref{eq:1} niet gedefinieerd: de binder zou de vrije variabele uit de
-ingevoegde term binden. Voor equivalentieklassen mogen we echter de
-representant $\lambd[x][y]$ vervangen door $\lambd[z][y]$, omdat beide
-tot dezelfde klasse behoren; hierbij is $z$ een verse bindervariabele.
-Dit rechtvaardigt de stap in
-\olref{eq:2}.
+Als we \olref{eq:1} nog steeds als een substitutie op termen opvatten, is zij niet gedefinieerd. Zoals gezegd beschouwen we haar nu echter als een substitutie op klassen, en daarom is \olref{eq:2} mogelijk: we kunnen $\lambd[x][x]$ vervangen door $\lambd[z][z]$, omdat beide tot dezelfde klasse behoren.
 
 Om dezelfde reden nemen we voortaan aan dat de gekozen representanten aan
 de voorwaarden voor substitutie voldoen. Bij
 $\Subst{\lambd[x][N]}{R}{y}$ kiezen we dus een representant
-$\lambd[x][N]$ waarvoor $x \neq y$ en $x \notin \FV{R}$ gelden.
+$\lambd[x][N]$ waarvoor $x \neq y$ en $x \notin FV(R)$ gelden.
 
 Omdat het enigszins vreemd klinkt om een object zoals
 $\lambd[x][x]$ telkens een ‘klasse’ te noemen, noemen we zulke klassen
@@ -94,12 +80,6 @@ afzonderlijke syntactische uitdrukkingen zijn.
   We kunnen nog niet volledig van afzonderlijke termen afzien: de
   definitie van $\Lambda$-termen berust op $\lambda$-termen, en we
   hebben geen algemene methode gegeven om functies rechtstreeks op
-  $\Lambda$-termen te definiëren. Binnen de hier gebruikte methode
-  definieert men een bewerking eerst op $\lambda$-termen en bewijst men
-  vervolgens dat de uitkomstklasse onafhankelijk is van de gekozen
-  representant. Dan induceert die bewerking een bewerking op
-  $\Lambda$-termen, zoals bij substitutie. In het vervolg gebruiken we
-  dit representantenargument wanneer we functies op $\Lambda$-termen
-  definiëren.
+  $\Lambda$-termen te definiëren. Al zulke functies moeten dus eerst op $\lambda$-termen worden gedefinieerd en daarna op $\Lambda$-termen worden `geprojecteerd', zoals we bij substitutie hebben gedaan. We nemen echter aan dat de lezer intuïtief begrijpt hoe we functies op $\Lambda$-termen kunnen definiëren.
 \end{editorial}
 \end{document}

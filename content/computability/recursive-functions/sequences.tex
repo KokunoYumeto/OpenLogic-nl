@@ -142,8 +142,7 @@ primitief recursief.
 We schrijven $s \concat t$ in plaats van $\fn{concat}(s,t)$.
 
 Het is nuttig de getalcode van een rij te kunnen begrenzen aan de hand
-van haar lengte en haar grootste element. Stel dat $s$ een rij met
-positieve lengte~$k$ is waarvan elk element kleiner dan of gelijk aan
+van haar lengte en haar grootste element. Stel dat $s$ een rij met lengte~$k$ is waarvan elk element kleiner dan of gelijk aan
 een getal~$x$ is. Dan heeft $s$ hoogstens $k$ priemfactoren, elk
 hoogstens~$p_{k-1}$ en elk verheven tot ten hoogste $x+1$ in de
 priemfactorisatie van~$s$. Als we dus definiëren
@@ -151,27 +150,20 @@ priemfactorisatie van~$s$. Als we dus definiëren
 \fn{sequenceBound}(x,k) = p_{k-1}^{k \cdot (x+1)},
 \]
 dan is de getalcode van de hierboven beschreven rij~$s$ hoogstens
-$\fn{sequenceBound}(x,k)$. Bij lengte nul stellen we deze grens
-afzonderlijk gelijk aan één.
+$\fn{sequenceBound}(x,k)$.
 
 Met zo'n grens voor rijen kunnen we nieuwe functies door begrensd zoeken
 definiëren. Zo kunnen we $\fn{concat}$ met begrensd zoeken definiëren.
-We hoeven slechts een primitief recursieve \emph{specificatie} te geven
+We hoeven alleen een primitief recursieve \emph{specificatie} te geven
 van het gezochte object (de getalcode van de aaneengeschakelde rij) en
-een grens voor het zoekbereik. De volgende formule drukt de bedoelde
-voorwaarden uit:
+een grens voor het zoekbereik. De volgende formule voldoet:
 \begin{align*}
   \fn{concat}(s,t) = {} & \bmin{v < \fn{sequenceBound}(s+t,\len{s} +
     \len{t})}{} \\
   & \quad(\len{v} = \len{s} + \len{t} \land {}\\
-    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i)} \land {} \\
-& \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})
+    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i) \land {} \\
+& \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})}
 \end{align*}
-De twee begrensde voorwaarden zijn daarbij als afzonderlijke conjuncten
-bedoeld: de ene kopieert de eerste rij en de andere, onafhankelijk
-daarvan, de tweede. In de weergegeven formule staat de tweede voorwaarde
-syntactisch binnen de eerste; voor een lege eerste rij moet zij juist
-zelfstandig blijven gelden.
 
 \begin{prob}
 Toon aan dat er een primitief recursieve functie~$\fn{sconcat}(s)$

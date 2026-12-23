@@ -1,0 +1,156 @@
+% Part: normal-modal-logic
+% Chapter: frame-definability
+% Section: second-order-definability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{nml}{frd}{st}
+
+\olsection{Definieerbaarheid in de tweede-ordelogica}
+
+Niet elke frame-eigenschap die door modale formules definieerbaar is, is
+eerste-orde definieerbaar. Als we echter kwantificatie over éénplaatsige
+predicaten toestaan (dus monadische tweede-ordekwantificatie), kunnen we alle
+modaal definieerbare frame-eigenschappen definiëren. De truc is gebruik te
+maken van een systematisch verband tussen de voorwaarden waaronder een modale
+!!{formula} waar is in een wereld en eerste-orde!!{formula}s. Dit is de
+zogenoemde standaardvertaling van modale formules in eerste-ordeformules, in
+een taal die niet alleen een tweeplaatsig !!{predicate}~$Q$ voor de
+toegankelijkheidsrelatie bevat, maar ook een éénplaatsig
+!!{predicate}~$P_i$ voor de !!{propositional variable}s~$\Obj p_i$ die
+in~$!A$ voorkomen.
+
+\begin{defn}
+  De \emph{standaardvertaling}~$\ST_x(!A)$ wordt als volgt inductief
+  gedefinieerd:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \lfalse$.}}{}
+  \tagitem{prvTrue}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \ltrue$.}}{}
+  \item \indcase{!A}{\Obj p_i}{$\ST_x(\indfrm) = \Atom{P_i}{x}$.}
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\ST_x(\indfrm) = \lnot \ST_x(!B)$.}}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \land \ST_x(!C))$.}}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \lor \ST_x(!C))$.}}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \lif \ST_x(!C))$.}}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \liff \ST_x(!C))$.}}{}
+  \tagitem{prvBox}{\indcase{!A}{\Box !B}{$\ST_x(\indfrm) =
+      \lforall[y][(\Atom{Q}{x,y} \lif \ST_y(!B))]$.}}{}
+  \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{$\ST_x(\indfrm) =
+      \lexists[y][(\Atom{Q}{x,y} \land \ST_y(!B))]$.}}{}
+  \end{enumerate}
+\end{defn}
+
+Zo is $\ST_x(\Box p \lif p)$ gelijk aan $\lforall[y][(\Atom{Q}{x,y}
+  \lif \Atom{P}{y})] \lif \Atom{P}{x}$. Voor een !!{structure} voor de taal
+van~$\ST_x(!A)$ zijn een domein nodig, een tweeplaatsige relatie die aan~$Q$
+wordt toegekend, en deelverzamelingen van het domein die aan de éénplaatsige
+!!{predicate}s~$P_i$ worden toegekend. Met andere woorden, de onderdelen van
+zo'n !!{structure} zijn precies die van een model voor~$!A$: het domein is de
+verzameling werelden, de tweeplaatsige relatie die aan~$Q$ wordt toegekend,
+is de toegankelijkheidsrelatie, en de deelverzamelingen die aan~$P_i$ worden
+toegekend, zijn niets anders dan de toekenningen~$V(\Obj p_i)$. Het zal u
+niet verbazen dat $!A$ in een modaal model vervuld is dan en slechts dan als
+$\ST_x(!A)$ dat is in de bijbehorende !!{structure}:
+
+\begin{prop}\ollabel{prop:st}
+  Laat $\mModel{M} = \tuple{W, R, V}$, laat $\Struct{M'}$ de
+  eerste-orde!!{structure} zijn met $\Domain{M'} = W$, $\Assign{Q}{M'} = R$ en
+  $\Assign{P_i}{M'} = V(\Obj p_i)$, en laat $s(x) = w$. Dan geldt
+  \[
+  \mSat{M}{!A}[w] \text{ dan en slechts dan als } \Sat{M'}{\ST_x(!A)}[s]
+  \]
+\end{prop}
+
+\begin{proof}
+  Met inductie naar~$!A$.
+\end{proof}
+
+\begin{prop}
+  Stel dat $!A$ een modale !!{formula} is en $\mModel{F} = \tuple{W, R}$ een
+  frame. Laat $\Struct{F'}$ de eerste-orde!!{structure} zijn met
+  $\Domain{F'} = W$ en $\Assign{Q}{F'} = R$, en laat $!A'$ de
+  tweede-ordeformule
+  \[
+  \lforall[X_1][\dots\lforall[X_n][\lforall[x][
+        \SSubst{\ST_x(!A)}{\subst{X_1}{P_1}, \dots,
+          \subst{X_n}{P_n}}]]],
+  \]
+  zijn, waarbij $P_1$, \dots, $P_n$ alle éénplaatsige !!{predicate}s
+  in~$\ST_x(!A)$ zijn. Dan geldt
+  \[
+  \mModel{F} \Entails !A \text{ dan en slechts dan als } \Sat{F'}{!A'}
+  \]
+\end{prop}
+
+\begin{proof}
+  $\Sat{F'}{!A'}$ dan en slechts dan als voor elke
+  !!{structure}~$\mModel{M'}$ met $\Assign{P_i}{M'} \subseteq W$ voor $i =
+  1$, \dots,~$n$, en voor elke $s$ met $s(x) \in W$, geldt dat
+  $\Sat{M'}{\ST_x(!A)}[s]$. Volgens \olref{prop:st} is dat het geval dan en
+  slechts dan als voor alle modellen~$\mModel{M}$ die gebaseerd zijn
+  op~$\mModel{F}$ en elke wereld~$w \in W$ geldt dat $\mSat{M}{!A}[w]$, dus
+  dan en slechts dan als $\mModel{F} \Entails !A$.
+\end{proof}
+
+\begin{defn}
+  Een klasse~$\mClass{F}$ van frames is \emph{tweede-orde definieerbaar} als er
+  een !!{sentence}~$!A$ is in de tweede-ordetaal met één enkel tweeplaatsig
+  !!{predicate}~$P$ en met alleen kwantoren over monadische
+  verzamelingsvariabelen, waarvoor geldt: $\mModel{F} = \tuple{W, R} \in
+  \mClass{F}$ dan en slechts dan als $\Sat{M}{!A}$ in de
+  !!{structure}~$\Struct{M}$ met $\Domain{M} = W$ en $\Assign{P}{M} = R$.
+\end{defn}
+
+\begin{cor}
+  Als een klasse van frames definieerbaar is door !!a{formula}~$!A$, dan is de
+  bijbehorende klasse van toegankelijkheidsrelaties definieerbaar door een
+  monadische tweede-ordezin.
+\end{cor}
+
+\begin{proof}
+  De monadische tweede-ordezin~$!A'$ uit het voorafgaande bewijs heeft de
+  vereiste eigenschap.
+\end{proof}
+
+Beschouw als voorbeeld nogmaals de !!{formula}~$\Box p \lif p$. Zij definieert
+reflexiviteit. Reflexiviteit is natuurlijk eerste-orde definieerbaar door de
+!!{sentence}~$\lforall[x][\Atom{Q}{x,x}]$. Maar zij is ook definieerbaar door
+de monadische tweede-orde!!{sentence}
+\[
+\lforall[X][\lforall[x][(\lforall[y][(\Atom{Q}{x,y} \lif \Atom{X}{y})]
+    \lif \Atom{X}{x})]].
+\]
+Dat betekent natuurlijk dat de twee zinnen equivalent zijn. Daarvan kan men
+zich als volgt rechtstreeks overtuigen. Stel eerst dat de tweede-ordezin waar
+is in !!a{structure}~$\Struct{M}$. Omdat $x$ en $X$ universeel gekwantificeerd
+zijn, moet de rest gelden voor elke $x \in W$ en elke verzameling~$X \subseteq
+W$, dus bijvoorbeeld voor de verzameling $\Setabs{z}{Rxz}$, waarbij $R =
+\Assign{Q}{M}$. Voor elke~$s$ met $s(x) \in W$ en $s(X) = \Setabs{z}{Rxz}$
+geldt dus $\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif \Atom{X}{y})] \lif
+\Atom{X}{x}}$. Maar door onze keuze van $s(X)$ betekent dat
+$\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif \Atom{Q}{x,y})] \lif
+\Atom{Q}{x,x}}[s]$, en dat is equivalent met $\Atom{Q}{x,x}$, omdat het
+antecedent geldig is. Omdat $s(x)$ willekeurig is, geldt
+$\Sat{M}{\lforall[x][\Atom{Q}{x,x}]}$.
+
+Stel nu dat $\Sat{M}{\lforall[x][\Atom{Q}{x,x}]}$; we laten zien dat
+$\Sat{M}{\lforall[X][\lforall[x][(\lforall[y][(\Atom{Q}{x,y} \lif
+        \Atom{X}{y})] \lif \Atom{X}{x})]]}$. Kies een willekeurige
+bedeling~$s$, en neem aan dat $\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
+    \Atom{X}{y})]}[s]$. Laat $s'$ de $y$-variant van~$s$ zijn met $s'(y)
+= s(x)$. Dan geldt $\Sat{M}{\Atom{Q}{x,y} \lif \Atom{X}{y}}[s']$, dus
+$\Sat{M}{\Atom{Q}{x,x} \lif \Atom{X}{x}}[s]$. Omdat
+$\Sat{M}{\lforall[x][\Atom{Q}{x,x}]}$, is het antecedent waar, en dus geldt
+$\Sat{M}{\Atom{X}{x}}[s]$, en dat moesten we laten zien.
+
+Omdat sommige definieerbare klassen van frames niet eerste-orde definieerbaar
+zijn, is niet elke monadische tweede-orde!!{sentence} van de vorm~$!A'$
+equivalent met een eerste-orde!!{sentence}. Er is geen effectieve methode om te
+beslissen welke dat wel zijn.
+
+\end{document}

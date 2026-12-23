@@ -1,0 +1,107 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: language-modal-logic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{nml}{syn}{lan}
+
+\olsection{De taal van de modale basislogica}
+
+\begin{defn}
+De basistaal van de modale logica bevat
+\begin{enumerate}
+  \tagitem{prvFalse}{De propositionele constante voor !!{falsity}~$\lfalse$.}{}
+  \tagitem{prvTrue}{De propositionele constante voor !!{truth}~$\ltrue$.}{}
+  \item Een !!{denumerable}s verzameling !!{propositional variable}s: $\Obj
+    p_0$, $\Obj p_1$, $\Obj p_2$, \dots
+  \item De propositionele connectieven: \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (negatie)}{}
+  \iftag{prvAnd}{\ycomma $\land$ (conjunctie)}{}
+  \iftag{prvOr}{\ycomma $\lor$ (disjunctie)}{}
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}.
+  \tagitem{prvBox}{De modale operator $\Box$.}{}
+  \tagitem{prvDiamond}{De modale operator $\Diamond$.}{}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+De \emph{!!{formula}s} van de modale basistaal worden als volgt inductief
+gedefinieerd:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$ is een atomaire !!{formula}.}{}
+
+\tagitem{prvTrue}{$\ltrue$ is een atomaire !!{formula}.}{}
+
+\item Elke !!{propositional variable} $\Obj p_i$ is een (atomaire) !!{formula}.
+
+\tagitem{prvNot}{Als $!A$ !!a{formula} is, dan is $\lnot !A$
+  !!a{formula}.}{}
+
+\tagitem{prvAnd}{Als $!A$ en $!B$ !!{formula}s zijn, dan is $(!A \land
+  !B)$ !!a{formula}.}{}
+
+\tagitem{prvOr}{Als $!A$ en $!B$ !!{formula}s zijn, dan is $(!A \lor !B)$
+  !!a{formula}.}{}
+
+\tagitem{prvIf}{Als $!A$ en $!B$ !!{formula}s zijn, dan is $(!A \lif !B)$
+  !!a{formula}.}{}
+
+\tagitem{prvIff}{Als $!A$ en $!B$ !!{formula}s zijn, dan is $(!A \liff !B)$
+  !!a{formula}.}{}
+
+\tagitem{prvBox}{Als $!A$ !!a{formula} is, dan is $\Box !A$
+  !!a{formula}.}{}
+
+\tagitem{prvDiamond}{Als $!A$ !!a{formula} is, dan is $\Diamond !A$
+  !!a{formula}.}{}
+
+\tagitem{limitClause}{Niets anders is !!a{formula}.}{}
+\end{enumerate}
+\end{defn}
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defBox,defDiamond}
+\begin{defn}
+Formules die met de gedefinieerde operatoren zijn geconstrueerd, worden
+als volgt opgevat:
+
+\begin{tagenumerate}{defTrue,defFalse,defNot,defOr,defAnd,defIf,defIff,defBox,defDiamond}
+
+\tagitem{defTrue}{$\ltrue$ is een afkorting voor
+  \iftag{prvFalse}{$\lnot\lfalse$}{$(!A \lor \lnot !A)$ voor een vaste
+    atomaire !!{formula}~$!A$}.}{}
+
+\tagitem{defFalse}{$\lfalse$ is een afkorting voor
+  \iftag{prvTrue}{$\lnot\ltrue$}{$(!A \land \lnot !A)$ voor een vaste
+    atomaire !!{formula}~$!A$}.}{}
+
+\tagitem{defNot}{$\lnot !A$ is een afkorting voor $!A \lif \lfalse$.}{}
+
+\tagitem{defOr}{$!A \lor !B$ is een afkorting voor
+  \iftag{prvAnd}{$\lnot(\lnot !A \land \lnot !B)$}{$\lnot !A \lif
+    !B$}.}{}
+
+\tagitem{defAnd}{$!A \land !B$ is een afkorting voor
+  \iftag{prvOr}{$\lnot(\lnot !A \lor \lnot !B)$}{$\lnot (!A \lif
+    \lnot !B)$}.}{}
+
+\tagitem{defIf}{$!A \lif !B$ is een afkorting voor
+  \iftag{prvOr}{$(\lnot !A \lor !B)$}{$\lnot (!A \land \lnot !B)$}.}{}
+
+\tagitem{defIff}{$!A \liff !B$ is een afkorting voor $(!A \lif !B) \land (!B
+  \lif !A)$.}{}
+
+\tagitem{defBox}{$\Box !A$ is een afkorting voor $\lnot\Diamond\lnot !A$. }{}
+
+\tagitem{defDiamond}{$\Diamond !A$ is een afkorting voor $\lnot\Box\lnot !A$.}{}
+\end{tagenumerate}
+\end{defn}
+\end{tagblock}
+
+Een !!{formula}~$!A$ waarin $\Box$ en $\Diamond$ niet voorkomen, noemen we
+\emph{modaalvrij}.
+
+\end{document}

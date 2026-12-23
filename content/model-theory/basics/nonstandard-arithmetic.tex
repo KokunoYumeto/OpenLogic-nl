@@ -1,0 +1,228 @@
+% Part: model-theory
+% Chapter: basics
+% Section: nonstandard-arithmetic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{mod}{bas}{nsa}
+\section{Niet-standaard modellen van de rekenkunde}
+
+\begin{defn}
+Laat $\Lang{L_N}$ de !!{language} van de rekenkunde zijn, bestaande uit een
+!!{constant} $\Obj{0}$, een tweeplaatsig !!{predicate} $<$, een eenplaatsig
+!!{function} $\prime$, en tweeplaatsige !!{function}s $+$ en $\times$.
+\begin{enumerate}
+\item Het \emph{standaardmodel} van de rekenkunde is de !!{structure}
+  $\Struct{N}$ voor $\Lang{L_N}$ met domein $\Nat = \{ 0, 1, 2, \dots\}$
+  die $\Obj{0}$ interpreteert als $0$, $<$ als de kleiner-danrelatie
+  op~$\Nat$, en $\prime$, $+$ en $\times$ als respectievelijk opvolger, optelling
+  en vermenigvuldiging op $\Nat$.
+\item De \emph{ware rekenkunde} is de theorie $\Theory{N}$.
+\end{enumerate}
+\end{defn}
+
+Als we in $\Lang{L_N}$ werken, korten we elke term van de vorm
+$\Obj{0}^{\prime\dots\prime}$, met $n$ toepassingen van de
+opvolgerfunctie op $\Obj{0}$, af tot~$\num{n}$.
+
+\begin{defn}
+Een !!{structure}~$\Struct{M}$ voor $\Lang{L_N}$ heet \emph{standaard} dan
+en slechts dan als $\Struct{N} \iso \Struct{M}$.
+\end{defn}
+
+\begin{thm}\ollabel{thm:non-std}
+Er zijn niet-standaard !!{enumerable}s modellen van de ware rekenkunde.
+\end{thm}
+
+\begin{proof}
+Breid $\Lang{L_N}$ uit met een nieuw !!{constant}~$c$, en
+beschouw de theorie
+\[
+\Theory{N} \cup \Setabs{\num{n} < c}{n \in \Nat}.
+\]
+Deze theorie is eindig vervulbaar, dus volgens de compactheidsstelling heeft zij een
+model $\Struct{M}$, dat volgens de neerwaartse stelling van L\"owenheim--Skolem
+!!{enumerable} kan worden gekozen. Laat $\Domain{M}$ het domein van
+$\Struct{M}$ zijn, en laat $\Struct{M}$ de niet-logische constanten van
+$\Lang{L}$ interpreteren als $\mathbf{z} = \Assign{\Obj{0}}{M} \in \Domain{M}$, ${\prec} =
+\Assign{<}{M} \subseteq M^2$, $* = \Assign{\prime}{M} \colon
+\Domain{M} \to \Domain{M}$, en $\oplus = \Assign{+}{M}, \otimes =
+\Assign{\times}{M} \colon \Domain{M}^2 \to \Domain{M}$. Voor elke $x
+\in \Domain{M}$ schrijven we $x^*$ voor het element van $\Domain{M}$
+dat door toepassing van~$*$ uit $x$ ontstaat.
+
+Als $h$ een isomorfisme van $\Struct{N}$ en $\Struct{M}$ was, zou er
+een $n \in \Nat$ zijn waarvoor $h(n) = \Assign{c}{M}$. Laat dan
+$s$ een willekeurige bedeling in $\Struct{N}$ zijn waarvoor $s(x) = n$. Dan
+$\Sat{N}{\eq[\num{n}][x]}[s]$; volgens het bewijs van \olref[iso]{thm:isom}
+geldt ook $\Sat{M}{\eq[\num{n}][x]}[h \circ s]$, zodat $\Assign{c}{M} =
+\mathbf{z}^{*\cdots *}$ (waarbij $*$ $n$ keer wordt toegepast). Maar dat is onmogelijk,
+want volgens de aanname geldt $\Sat{M}{\num{n} < c}$, en $\prec$ is
+irreflexief. Dus is $\Struct{M}$ niet-standaard.
+\end{proof}
+
+\begin{prob}
+Een relatie $R$ op een verzameling $X$ is \emph{welgefundeerd} dan en slechts dan als
+er geen oneindige dalende ketens in~$R$ zijn, dat wil zeggen als er geen
+$x_0$, $x_1$, $x_2$,~\dots in $X$ zijn waarvoor $\dots x_2Rx_1Rx_0$. Neem aan dat
+de Zermelo--Fraenkel-verzamelingenleer~$ZF$ consistent is, en laat zien dat er
+niet-welgefundeerde modellen van $ZF$ zijn, dat wil zeggen modellen $\mathfrak{M}$ waarvoor
+$\dots x_2 \in x_1 \in x_0$.
+\end{prob}
+
+Omdat het niet-standaard model $\Struct{M}$ uit \olref{thm:non-std}
+elementair equivalent is met het standaardmodel, kan een aantal eigenschappen van
+$\Struct{M}$ worden afgeleid. Daaraan is de rest van deze paragraaf gewijd. Zo
+verkrijgen we een precieze karakterisering van de
+!!{enumerable}s niet-standaard modellen van $\Theory{N}$.
+
+\begin{enumerate}
+\item Geen enkel element van $\Domain{M}$ is $\prec$-kleiner dan zichzelf: de zin
+  $\lforall[x][\lnot x < x]$ is waar in $\Struct{N}$ en dus ook in
+  $\Struct{M}$.
+\item Met een soortgelijke redenering vinden we dat $\prec$ een \emph{lineaire
+    ordening} van $\Domain{M}$ is, dat wil zeggen een totale, irreflexieve, transitieve
+  relatie op $\Domain{M}$.
+\item Het element $\mathbf{z}$ is het $\prec$-kleinste element van $\Domain{M}$.
+\item Elk element van $\Domain{M}$ is $\prec$-kleiner dan zijn $*$-opvolger, en
+  $x^*$ is het $\prec$-kleinste element van $\Domain{M}$ dat groter is dan $x$.
+\item $\Struct{M}$ bevat een beginstuk (van $\prec$) dat isomorf is
+  met $\Nat$: $\mathbf{z}, \mathbf{z}^*, \mathbf{z}^{**}, \dots$. Dat
+  noemen we het \emph{standaarddeel} van $\Domain{M}$. Elk ander element
+  van $\Domain{M}$ is \emph{niet-standaard}. Er moeten niet-standaard
+  elementen van $\Domain{M}$ zijn, want anders is de functie $h$ uit het bewijs van
+  \olref{thm:non-std} een isomorfisme. We gebruiken $n, m, \dots$ als
+  !!{variable}s die over dit standaarddeel van $\Struct{M}$ lopen.
+\item Elk niet-standaard element is groter dan elk standaardelement,
+  want voor elke $n \in \Nat$ geldt
+  \[
+  \Sat{N}{\lforall[z][(\lnot(\eq[z][\Obj{0}] \lor
+  \dots \lor \eq[z][\num{n}]) \lif \num{n} < z)]},
+  \]
+  dus als $z \in \Domain{M}$ van alle standaardelementen verschilt,
+  moet het \emph{groter} zijn dan al die elementen.
+\item Elk element van $\Domain{M}$ behalve $\mathbf{z}$ is de
+  $*$-opvolger van een uniek element van $\Domain{M}$, aangeduid met
+  $^*x$. Als $x = y^*$, dan zijn $x$ en $y$ allebei standaard als een van
+  beide dat is (en allebei niet-standaard als een van beide dat is).
+\item Definieer een equivalentierelatie $\approx$ op $\Domain{M}$ door
+  te stellen dat $x \approx y$ dan en slechts dan als voor een zekere \emph{standaard}
+  $n$ geldt dat $x \oplus n = y$ of $y \oplus n =x$. Met andere woorden: $x
+  \approx y$ dan en slechts dan als $x$ en $y$ op eindige afstand van elkaar
+  liggen. Als $n$ en $m$ standaard zijn, dan $n \approx m$. Definieer het
+  \emph{blok} van $x$ als de equivalentieklasse $[x] = \Setabs{y}{x
+  \approx y}$.
+\item Stel dat $x \prec y$, waarbij $x \not\approx y$. Omdat
+  $\Sat{N}{\lforall[x][\lforall[y][(x < y \lif (x' < y \lor x' =
+      y))]]}$, geldt ofwel $x^* \prec y$, ofwel $x^* = y$. Het laatste is
+  onmogelijk, omdat daaruit $x \approx y$ volgt, dus $x \prec
+  y$. Op dezelfde manier geldt: als $x \prec y$ en $x \not\approx y$, dan $x \prec
+  {^*y}$. Als $x \prec y$ en $x \not\approx y$, is dus elke
+  $w \approx x$ $\prec$-kleiner dan elke $v \approx y$. Bijgevolg
+  vormt elk blok $[x]$ een naar beide kanten oneindige keten
+  \[
+  \cdots \prec  {^{**}x} \prec {^*}x \prec x \prec x^* \prec x^{**}
+  \prec \cdots
+  \]
+  die een $Z$-keten wordt genoemd, omdat zij het ordetype van
+  de gehele getallen heeft.
+\item De ordening $\prec$ kan tot de blokken worden opgetild: als $x \prec y$,
+  dan is het blok van $x$ kleiner dan het blok van $y$. Een blok is
+  \emph{niet-standaard} als het een niet-standaard element bevat. Het
+  standaardblok is het kleinste blok.
+\item Er is geen kleinste niet-standaard blok: als $y$ niet-standaard is,
+  dan is er een $x \prec y$ waarbij $x$ ook niet-standaard is en $x
+  \not\approx y$. Bewijs: in het standaardmodel $\Struct{N}$ is elk
+  getal deelbaar door twee, eventueel met rest één, dat wil zeggen
+  $\Sat{N}{\lforall[y][\lforall[x][(y = x + x \lor y = x + x +
+        \Obj{0}')]]}$. Vanwege de elementaire equivalentie is er voor elke $y \in
+  \Domain{M}$ een $x \in \Domain{M}$ waarvoor $x \oplus x
+  = y$ of $x \oplus x \oplus \mathbf{z}^*= y$. Als $x$ standaard was,
+  zou $y$ dat ook zijn; dus is $x$ niet-standaard. Bovendien behoren $x$ en
+  $y$ tot verschillende blokken, dat wil zeggen $x \not\approx y$. Om dat in te
+  zien, nemen we aan dat zij wel tot hetzelfde blok behoorden, dus dat $x \oplus n =
+  y$ voor een zekere standaard $n$. Als $y = x \oplus x$, dan $x \oplus n = x
+  \oplus x$, en dus $x = n$ volgens de schrapwet voor optelling
+  (die in $\Struct{N}$ en dus ook in $\Struct{M}$ geldt),
+  zodat $x$ toch standaard zou zijn. Het geval $y = x \oplus x
+  \oplus \mathbf{z}^*$ verloopt analoog.
+\item Met een soortgelijk argument volgt dat er geen grootste blok is.
+\item De ordening van de blokken is dicht: als $[x]$ kleiner is dan $[y]$
+  (waarbij $x \not\approx y$), dan is er tussen beide een blok $[z]$ dat van
+  beide verschilt. Stel dat $x \prec y$. Evenals hiervoor is $x \oplus
+  y$ deelbaar door twee (eventueel met rest), dus er is een $u
+  \in \Domain{M}$ waarvoor $x \oplus y = u \oplus u$ of $x
+  \oplus y = u \oplus u \oplus \mathbf{z}^*$. Het element $u$ is het
+  gemiddelde van $x$ en $y$, en ligt dus tussen beide. Neem aan dat $x \oplus y =
+  u \oplus u$ (het andere geval verloopt analoog). Als $u \approx x$, dan geldt
+  voor een zekere standaard $n$:
+  \[
+  x \oplus y = x \oplus n \oplus x \oplus n,
+  \]
+  dus $y = x \oplus n \oplus n$, en dan zou $x \approx y$ gelden,
+  in tegenspraak met de aanname. We concluderen dat $u \not\approx x$. Een
+  soortgelijk argument geeft $u \not\approx y$.
+\end{enumerate}
+De niet-standaard blokken zijn dus geordend als de rationale getallen: zij
+vormen !!a{enumerable}s lineaire ordening zonder eindpunten. Hieruit volgt
+dat voor elke twee !!{enumerable}s niet-standaard modellen $\Struct{M}_1$ en
+$\Struct{M_2}$ van de ware rekenkunde hun reducten tot de taal die alleen
+$<$ en $=$ bevat, isomorf zijn. Een isomorfisme $h$ kan namelijk
+als volgt worden gedefinieerd: de standaarddelen van $\Struct{M_1}$ en
+$\Struct{M_2}$ zijn isomorf met het standaardmodel $\Struct{N}$ en
+dus met elkaar. De blokken waaruit het niet-standaard deel bestaat, zijn
+zelf geordend als de rationale getallen en daarom volgens
+\olref[dlo]{thm:cantorQ} isomorf; een isomorfisme van de blokken
+kan tot een isomorfisme \emph{binnen} de blokken worden uitgebreid door
+in elk blok willekeurige elementen met elkaar te verbinden, en vervolgens de
+opvolger van $x$ in $\Struct{M_1}$ af te beelden op de opvolger van het beeld van
+$x$ in $\Struct{M_2}$. Merk op dat hieruit \emph{niet} volgt dat
+$\mathfrak{M}_1$ en $\mathfrak{M}_2$ isomorf zijn in de volledige
+taal van de rekenkunde (isomorfie is immers altijd relatief aan een
+signatuur), aangezien optelling en vermenigvuldiging op niet-isomorfe wijzen over
+$\Domain{M_1}$ en $\Domain{M_2}$ kunnen worden gedefinieerd. (Dit volgt
+ook uit een beroemde stelling van Vaught: het aantal
+aftelbare modellen van een volledige theorie kan niet~2 zijn.)
+
+\begin{prob}
+Laat zien dat er in een niet-standaard model van de rekenkunde geen grootste
+blok kan zijn.
+\end{prob}
+
+\begin{prob}
+Laat $\Lang{L}$ de !!{language} van de eerste orde zijn met $<$ als
+enige !!{predicate} (naast $\eq$), en laat $\Struct{N} = (\Nat,
+<)$. Alle eindige en alle co-eindige deelverzamelingen van $\Struct{N}$ zijn
+definieerbaar. Laat zien dat dit de \emph{enige} definieerbare deelverzamelingen van
+$\Struct{N}$ zijn.
+ 
+(Aanwijzing: laat eerst $\Obj{prc}(x,y)$ de
+$\Lang{L}$-formule zijn die een afkorting is voor ``$x$ is de directe voorganger
+van $y$'':
+\[
+x<y \land \lnot \lexists[z][(x<z \land z < y)].
+\]
+Bij elke definieerbare deelverzameling van $\Struct{N}$ hoort nu een
+formule $!A(x)$ in $\Lang{L}$. Beschouw voor zo'n $!A$
+de zin $!D$:
+\[
+\lexists[x][\lforall[y][\lforall[z][((x<y \land x<z \land \Obj{prc}(y,z)
+  \land !A(y)) \lif !A(z))]]].
+\]
+Laat zien dat $\Sat{N}{!D}$ dan en slechts dan als de deelverzameling van
+$\Struct{N}$ die door $!A$ wordt gedefinieerd, eindig of co-eindig is.
+
+Laat nu $\Struct{M}$ een niet-standaard model zijn dat elementair
+equivalent is met $\Struct{N}$. Als $a \in \Domain{M}$
+niet-standaard is, laat $b, c \in \Domain{M}$ dan groter zijn dan $a$, en
+laat $b$ de directe voorganger van~$c$ zijn. Dan is er een
+automorfisme $h$ van $\Domain{M}$ waarvoor $h(b)=c$
+(waarom?). Als $b$ aan $!A$ voldoet, voldoet $c$ er dus ook aan (waarom?). Daaruit
+volgt dat $!D$ waar is in $\Struct{M}$, en dus ook in
+$\Struct{N}$. Maar dit houdt in dat de deelverzameling van $\Struct{N}$
+die door $!A$ wordt gedefinieerd, eindig of co-eindig is.)
+\end{prob}
+
+\end{document}

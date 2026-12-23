@@ -1,0 +1,137 @@
+% Part: sets-functions-relations
+% Chapter: induction
+% Section: induction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sfr}{ind}{int}
+
+\olsection{Inleiding}
+
+\begin{explain}
+Inductie is een veelgebruikte bewijstechniek in de wiskunde en de logica.
+Misschien kent u haar uit de wiskunde, waar men inductie naar de
+natuurlijke getallen gebruikt. Er blijken veel verschillende soorten
+wiskundige en logische verzamelingen van objecten te zijn waarop inductie kan
+worden toegepast.
+
+In het algemeen kan men met inductie een universele bewering bewijzen, dat wil
+zeggen laten zien dat elk object van een bepaalde soort een zekere eigenschap heeft. Inductie
+is vooral vaak nuttig waar een bewijsmethode met ``universele introductie''
+te ingewikkeld is. Inductie werkt alleen bij wiskundige objecten die op een
+bijzondere manier zijn geconstrueerd: als elk element van de verzameling ofwel een
+basiselement is, ofwel uit basiselementen is opgebouwd, kunnen we er inductie op toepassen.
+Preciezer gezegd:
+\end{explain}
+
+\begin{defn}
+Een verzameling $S$ is \emph{gesloten} onder een functie $f$ dan en slechts dan als geldt: als $x \in
+S$, dan $f(x) \in S$.
+\end{defn}
+
+\begin{explain}
+De natuurlijke getallen ($\mathbb{N}$) zijn bijvoorbeeld gesloten onder de
+opvolgerfunctie $f(x) = x+1$. Als $x$ een natuurlijk getal is, is
+$x+1$ dat ook. De natuurlijke getallen zijn echter niet gesloten onder de
+voorgangerfunctie $f(x) = x-1$, want $0$ is een natuurlijk getal, maar
+$-1$ niet.
+\end{explain}
+
+\begin{defn}
+Een eigenschap $P$ \emph{blijft behouden onder} een functie $f(x)$
+als voor elk object $a$ in het domein van $f$ uit $P(a)$ volgt dat
+$P(f(a))$ (als $a$ eigenschap $P$ heeft, heeft $f(a)$ die ook).
+\end{defn}
+
+\begin{explain}
+De eigenschap ``een even getal zijn'' blijft behouden onder de
+functie $f(x) = x+2$, want als $x$ even is, is $x+2$ dat ook. De eigenschap
+een even getal te zijn blijft niet behouden onder de opvolgerfunctie,
+want als $x$ even is, is $x+1$ oneven.
+
+Inductie werkt bij de natuurlijke getallen omdat elk natuurlijk getal vanuit 0
+kan worden bereikt door de opvolgerfunctie een eindig aantal keren toe te
+passen. Dat is kenmerkend voor elke verzameling waarop we inductie kunnen
+toepassen.
+\end{explain}
+
+\begin{defn}[Inductie naar $\Nat$]
+Als 0 een eigenschap $P$ heeft, en als $P$ onder de
+opvolgerfunctie behouden blijft, dan heeft elk natuurlijk getal eigenschap $P$.
+\end{defn}
+
+\begin{ex} De som van de eerste $n$ natuurlijke getallen is $\frac{n(n+1)}{2}$. \\
+
+\textbf{Inductiebasis.} De som van de eerste 0 natuurlijke getallen is $0=
+\frac{0\cdot 1}{2}$.\\
+
+\textbf{Inductiestap.} Stel dat de eigenschap geldt voor $k$. We
+laten zien dat zij geldt voor $k+1$. Met andere woorden: stel dat $P(k)$
+geldt, dat wil zeggen dat
+\[ 0 + 1 + \ldots + k = \frac{k(k+1)}{2} \]
+We laten zien dat $P(k+1)$ geldt, dat wil zeggen dat
+\[ 0 + 1 + \ldots + k + (k+1) = \frac{(k+1)(k+2)}{2} \]
+met behulp van de aanname dat $P(k)$.
+
+\begin{align*}
+0 + 1 + \ldots + k &= \frac{k(k+1)}{2} \tag{aanname} \\
+0 + 1 + \ldots + k + (k+1) &= \frac{k(k+1)}{2} + (k+1)
+\tag{tel aan beide kanten $k+1$ op} \\
+&= \frac{k(k+1) + 2(k+1)}{2} \\
+&= \frac{2k + k + 2k +2}{2} \\
+&=\frac{(k+1)(k+2)}{2}
+\end{align*}
+De inductiestap gaat dus door, en we hebben de bewering bewezen.
+\end{ex}
+
+\begin{explain}
+Bij !!{formula}s zijn de basiselementen de atomaire !!{formula}s. Complexere
+!!{formula}s ontstaan door minder ingewikkelde !!{formula}s met operatoren
+samen te voegen. Elke operator kan worden gezien als
+een functie van !!{formula}s die een nieuwe !!{formula}
+teruggeeft, waarin die twee met de betrokken operator zijn
+samengevoegd. Zo kan de functie die twee !!{formula}s $!!^a$
+en $!B$ tot een conjunctie samenvoegt, worden geschreven als $\mathcal E _\land (!!^a,
+!B) = !!^a \land !B$. We kunnen dit \emph{formuleopbouwende
+  functies} noemen. De verzameling !!{formula}s is gesloten onder deze functies:
+als $!!^a$ en $!B$ !!{formula}s zijn, dan zijn $\lnot !!^a$, $!!^a \land
+!B$, enzovoort, dat ook.
+\end{explain}
+
+\begin{defn}[Inductie naar !!{formula}s]
+Als elke atomaire !!{formula} eigenschap $P$ heeft en $P$ onder de
+!!{formula}opbouwende functies behouden blijft, dan heeft elke !!{formula}
+eigenschap $P$.
+\end{defn}
+
+\begin{explain}
+Deze definitie geeft een ``recept'' voor inductieve bewijzen over
+!!{formula}s. Als we moeten laten zien dat elke !!{formula}
+eigenschap $P$ heeft, zetten we de volgende stappen:\\
+
+\textbf{Inductiebasis.} Laat $!A$ een atomaire !!{formula} zijn. [\ldots]
+Dus heeft $!A$ eigenschap $P$.
+
+\textbf{Inductiestap.} Laat $!A$ en $!B$ !!{formula}s zijn die allebei
+eigenschap $P$ hebben.
+
+Geval $\lnot$: [\ldots] Dus heeft $\lnot !A$ eigenschap $P$.
+
+Geval $\land$: [\ldots] Dus heeft $!A \land !B$ eigenschap $P$.
+
+Geval $\lor$: [\ldots] Dus heeft $!A \lor !B$ eigenschap $P$.
+
+Geval $\lif$: [\ldots] Dus heeft $!A \lif !B$ eigenschap $P$.
+
+Geval $\liff$: [\ldots] Dus heeft $!A \liff !B$ eigenschap $P$.
+
+Geval $\lforall[]$: [\ldots] Dus heeft $\lforall[x] !A$ eigenschap $P$.
+
+Geval $\lexists[]$: [\ldots] Dus heeft $\lexists[x] !A$ eigenschap $P$. \\
+
+Dus heeft elke !!{formula} eigenschap $P$.
+\end{explain}
+
+\end{document}

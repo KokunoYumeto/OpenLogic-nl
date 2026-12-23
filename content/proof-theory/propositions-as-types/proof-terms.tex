@@ -1,0 +1,130 @@
+% part: proof-theory
+% chapter: propositions-as-types
+% section: proof-terms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{int}{pty}{ter}
+
+\olsection{Bewijstermen}
+
+In \Log{N1i} geven we aannamen variabelen als opheffingslabel
+(bijvoorbeeld $!A^x$). In \Log{N2i} heeft elke sequent $\Gamma \Sequent !A$
+links, in de context~$\Gamma$, een lijst van paren van een variabele en een
+!!{formula}. In \Log{N2i} bevat elke sequent in !!a{proof} dus niet alleen de
+informatie wat het !!{proof} tot dan toe heeft bewezen (namelijk $!A$), maar
+ook welke aannamen er op elk punt openstaan (namelijk $\Gamma$). Wat als we in
+elke sequent ook de informatie opnamen \emph{hoe} $!A$ is bewezen? Daartoe
+kunnen we een systeem \Log{tN2i} \emph{met termlabels} definiëren, waarin
+sequenten de vorm $\Gamma \Sequent N : !A$ hebben. $\Gamma$~en $!A$ zijn als
+voorheen: een verzameling paren van de vorm $x: !B$, en de !!{formula} waarvan
+het deel!!{proof} dat in de sequent eindigt, heeft laten zien dat zij uit de
+aannamen in~$\Gamma$ volgt. $N$~is een bepaalde term die het !!{proof} codeert
+dat in de sequent eindigt.
+
+De termen die we aan de sequenten toekennen, worden opgebouwd uit variabelen
+$x$, $y$, \dots, met functiesymbolen die de tot dan toe uitgevoerde
+afleidingsstappen coderen. We hebben voor elke afleidingsregel een apart
+functiesymbool nodig. De functiesymbolen die bij !!{introduction}{}regels
+horen, heten ``constructors'', en die bij !!{elimination}{}regels horen,
+``destructors''. Elk functiesymbool neemt evenveel argumenten als de regel
+premissen heeft. Zo zouden de functiesymbolen voor \Intro{\land} en
+\Elim{\land}[1] $c^\land$ (tweeplaatsig) en $d^\land_1$ (éénplaatsig) kunnen
+zijn. In \Log{tN2i} worden deze regels dan
+\[
+\Axiom$\Gamma_1 \fCenter N: !A$
+\Axiom$\Gamma_2 \fCenter M: !B$
+\RightLabel{\Intro{\land}}
+\BinaryInf$\Gamma_1, \Gamma_2 \fCenter c^\land(N, m) : !A \land !B $
+\DisplayProof
+\quad
+\Axiom$\Gamma \fCenter N: !A \land !B$
+\RightLabel{\Elim{\land}[1]}
+\UnaryInf$\Gamma \fCenter d^\land_1(N) : !A$
+\DisplayProof
+\]
+Als een afleidingsregel een aanname opheft, dus als de regel een premisse
+heeft met een gelabelde !!{formula}~$x:!A$ die niet in de context van de
+conclusie staat, dan moeten we dat ook in de bewijsterm aangeven. De
+functiesymbolen die bij zulke regels horen, \emph{binden} de overeenkomstige
+variabelen. Zo gaat de regel \Intro{\lif} van de premisse
+$x:!A, \Gamma \Sequent !B$ naar $\Gamma \Sequent !A \lif !B$. De constructor
+$c^{\lif}$ neemt één argument, maar moet ook aangeven dat de variabele $x$
+gebonden wordt. Zo drukt de bewijsterm uit dat de aanname met label~$x$ is
+opgeheven. Als de bewijsterm voor de premisse bijvoorbeeld~$N$ is, zouden we
+de bewijsterm voor de conclusie kunnen schrijven als $c^{\lif}([x]N)$, en de
+regel als
+\[
+\Axiom$x:!A, \Gamma \fCenter N: !B$
+\RightLabel{\Intro{\lif}}
+\UnaryInf$\Gamma \fCenter c^{\lif}([x]N) : !A \lif !B$
+\DisplayProof
+\]
+
+Om !!a{proof} volledig te kunnen reconstrueren, hebben we nog wat extra
+informatie nodig. Als de !!{formula}s in de premissen van een regel niet
+volledig bepalen wat de !!{formula} in de conclusie is, moeten we die
+informatie aan de term toevoegen. Dat is zo bij \Intro{\lif}, en daarom
+schrijven we $c^{\lif}([x:!A]N)$. Het is ook zo bij \Intro{\lor}
+en~\FalseInt, en daarom gebruiken we functiesymbolen die deze informatie
+bevatten, bijvoorbeeld:
+\[
+\Axiom$\Gamma \fCenter N:!A$
+\RightLabel{\Intro{\lor}[1]}
+\UnaryInf$\Gamma \fCenter c^{\lor{!B}}_1:!A \lor !B$
+\DisplayProof
+\quad
+\Axiom$\Gamma \fCenter N:\lfalse$
+\RightLabel{\FalseInt}
+\UnaryInf$\Gamma \fCenter d^\lfalse_{!A}(N):!A$
+\DisplayProof
+\]
+
+Met deze ideeën is het mogelijk een systeem van natuurlijke deductie in
+sequentenstijl te construeren waarin elke sequent van de vorm $\Gamma
+\Sequent N : !A$ is, waarbij $N$~een \emph{bewijsterm} is.
+
+Er blijkt een nauw verband te bestaan tussen zulke bewijstermen en termen in
+de zogenoemde \emph{getypeerde lambda-calculus}. Om dit verband recht te doen,
+gebruiken we de symbolen uit de literatuur over de lambda-calculus in plaats
+van de algemene constructor- en destructorsymbolen hierboven. In plaats van
+$c^{\lif}([x:!A]N)$ schrijven we bijvoorbeeld $\lambd[\typeof{x}{!A}][N]$, in
+plaats van $d^{\lif}(N,M)$ schrijven we $(NM)$, $\pair{N}{M}$ in plaats van
+$c^\land(N,M)$, en $\proj{i}{N}$ in plaats van~$d^\land_i(N)$.
+
+\begin{defn}
+  Bewijstermen worden inductief voortgebracht door de volgende regels:
+  \begin{enumerate}
+  \item Elke variabele $x$ is een bewijsterm (axioma's).
+  \item Als $x$ een variabele is, $!A$ !!a{formula} en $N$ een bewijsterm,
+    dan is ook $\lambd[\typeof{x}{!A}][N]$ een bewijsterm~(\Intro\lif).
+  \item Als $N$ en $M$ bewijstermen zijn, dan is ook $(NM)$ een
+    bewijsterm~(\Elim\lif).
+  \item Als $N$ en $M$ bewijstermen zijn, dan is $\pair{N}{M}$ een
+    bewijsterm~(\Intro\land).
+  \item Als $N$ een bewijsterm is, dan is ook $\proj{i}{N}$ een bewijsterm,
+    waarbij $i$ gelijk is aan $1$ of~$2$~(\Elim\land[i]).
+  \item Als $N$ een bewijsterm is en $!A$ een formule, dan is
+    $\inj[!A]{i}{!M}$ een bewijsterm, waarbij $i$ gelijk is aan $1$ of~$2$~(\Intro\lor[i]).
+  \item Als $M$, $N_1$, $N_2$ bewijstermen zijn en $x_1$, $x_2$
+    variabelen, dan is $\dcase{M}{x_1}{N_1}{x_2}{N_2}$ een
+    bewijsterm~(\Elim\lor).
+  \item Als $N$ een bewijsterm is en $!A$ !!a{formula}, dan is
+    $\abort{!A}{N}$ een bewijsterm~(\FalseInt).
+  \end{enumerate}
+\end{defn}
+
+Niet elke bewijsterm is de bewijsterm van !!a{proof}. Een term
+$\pair{N}{M}$ codeert bijvoorbeeld een bewijs dat eindigt met een
+afleidingsstap~\Intro{\land}, zodat de eind!!{formula} een
+conjunctie~$!A \land !B$ is. Die kan niet de hoofdpremisse van een
+regel~\Elim{\lif} zijn, dus kan $(\pair{N}{M}P)$ niet de bewijsterm van een
+correct bewijs zijn. Alleen de bewijstermen die de regels van \Log{tN2ip}
+volgen, zijn \emph{correcte} bewijstermen. Deze regels staan in
+\olref{tab:tN2ip}.
+
+\subfile{rules-tN2}
+
+\end{document}

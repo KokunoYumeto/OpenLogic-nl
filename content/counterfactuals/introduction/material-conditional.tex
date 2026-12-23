@@ -1,0 +1,67 @@
+% Part: counterfactuals
+% Chapter: introduction
+% Section: material-conditional
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{cnt}{int}{mat}
+
+\olsection{De materiële implicatie}
+
+In de eenvoudigste vorm is een conditionele zin een zin van de vorm
+``Als \dots{} dan \dots'', waarbij op de puntjes zelf weer zinnen staan,
+bijvoorbeeld ``Als de butler het heeft gedaan, dan is de tuinman
+onschuldig.'' In een inleidende cursus logica leert men conditionele
+zinnen te formaliseren met het connectief~$\lif$: de delen op de puntjes
+worden weergegeven door !!{formula}s, bijvoorbeeld $!A$ en~$!B$, en de
+hele conditionele zin door $!A \lif !B$.
+
+Het connectief $\lif$ is \emph{waarheidsfunctioneel}. Dat wil zeggen dat
+de waarheidswaarde ($\True$ of $\False$) van $!A \lif !B$ wordt bepaald
+door de waarheidswaarden van $!A$ en~$!B$: $!A \lif !B$ is waar dan en
+slechts dan als $!A$~onwaar of $!B$~waar is, en anders onwaar. Ten
+opzichte van een toekenning van waarheidswaarden~$\pAssign v$ definiëren
+we: $\pSat{v}{!A \lif !B}$ dan en slechts dan als $\pSat/{v}{!A}$ of
+$\pSat{v}{!B}$. Het connectief $\lif$ met deze semantiek heet de
+\emph{materiële implicatie}.
+
+Uit deze definitie volgt een aantal elementaire logische feiten.
+Allereerst geldt voor de materiële implicatie de deductiestelling:
+\begin{align}
+  \text{Als } \Gamma, !A \Entails !B \text{ dan } \Gamma \Entails !A \lif !B
+\end{align}
+De materiële implicatie is waarheidsfunctioneel: $!A \lif !B$ en
+$\lnot !A \lor !B$ zijn equivalent.
+\begin{align}
+  !A \lif !B & \Entails \lnot !A \lor !B\\
+  \lnot !A \lor !B & \Entails !A \lif !B
+  \intertext{Een materiële implicatie volgt uit haar consequent en uit de negatie van haar antecedent:}
+  !B & \Entails !A \lif !B\\
+  \lnot !A & \Entails !A \lif !B
+  \intertext{Een onware materiële implicatie is equivalent met de conjunctie van haar antecedent en de negatie van haar consequent: als $!A \lif !B$ onwaar is, is $!A \land \lnot !B$ waar, en omgekeerd:}
+  \lnot(!A \lif !B) & \Entails !A \land \lnot !B\\
+  !A \land \lnot !B & \Entails \lnot(!A \lif !B)
+  \intertext{Voor de materiële implicatie geldt modus ponens:}
+  !A, !A \lif !B & \Entails !B
+  \intertext{Materiële implicaties met hetzelfde antecedent kunnen worden samengevoegd (agglomeratie):}
+  !A \lif !B,  !A \lif !C & \Entails !A \lif (!B \land !C)
+  \intertext{Het antecedent mag altijd worden versterkt; de materiële implicatie is, anders gezegd, \emph{monotoon}:}
+  !A \lif !B & \Entails (!A \land !C) \lif !B
+  \intertext{De materiële implicatie is transitief; de kettingregel is dus geldig:}
+  !A \lif !B, !B \lif !C & \Entails !A \lif !C
+  \intertext{De materiële implicatie is equivalent met haar contrapositie:}
+  !A \lif !B & \Entails \lnot !B \lif \lnot !A\\
+  \lnot !B \lif \lnot !A & \Entails !A \lif !B
+\end{align}
+
+Dit zijn allemaal nuttige gevolgtrekkingen, die in wiskundige redeneringen
+geen problemen geven. In de filosofische en taalkundige literatuur wemelt
+het echter van de voorbeelden van buiten de wiskunde waarin de
+overeenkomstige gevolgtrekkingen niet lijken op te gaan. Die voorbeelden
+wekken de indruk dat de materiële implicatie~$\lif$ niet, of in elk geval
+niet altijd, het geschikte connectief is om zinnen van de vorm ``als
+\dots{} dan \dots'' uit de gewone taal te formaliseren.
+
+\end{document}

@@ -1,0 +1,106 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{nml}{fil}{int}
+
+\olsection{Inleiding}
+
+Een belangrijke vraag over een logica is altijd of zij beslisbaar is, dus of er een effectieve
+procedure is die de vraag ``is deze !!{formula} geldig?'' beantwoordt. De propositielogica is
+beslisbaar: we kunnen effectief nagaan of !!a{formula} een tautologie is door een waarheidstafel te
+maken, en voor een gegeven !!{formula} is die waarheidstafel eindig. Maar het is niet duidelijk hoe
+we kunnen nagaan of een modale formule waar is in alle modellen, want daarvan zijn er oneindig veel.
+Wel kunnen we alle eindige modellen opsommen die voor een gegeven formule van belang zijn, want
+alleen de toekenning van deelverzamelingen van werelden aan de !!{propositional variable}s die in de
+!!{formula} voorkomen, doet ertoe. Als de toegankelijkheidsrelatie vastligt, zijn de verschillende
+mogelijke toekenningen $V(p)$ niets anders dan alle deelverzamelingen van~$W$, en als $\card{W} = n$,
+zijn dat er $2^n$. Als onze !!{formula}~$!A$ $m$ !!{propositional variable}s bevat, zijn er dus
+$2^{nm}$ verschillende modellen met~$n$ werelden. Voor elk daarvan kunnen we nagaan of~$!A$ waar is
+in alle werelden, eenvoudigweg door in elke wereld de waarheidswaarde van~$!A$ te berekenen.
+Natuurlijk moeten we ook alle mogelijke toegankelijkheidsrelaties nagaan, maar ook van relaties
+op~$n$ werelden zijn er maar eindig veel (namelijk het aantal deelverzamelingen van $W \times W$, dus
+$2^{n^2}$).
+
+Als we niet geïnteresseerd zijn in de logica~\Log{K}, maar in een logica die door een zekere klasse
+van modellen is gedefinieerd (bijvoorbeeld de reflexieve transitieve modellen), moeten we ook kunnen
+nagaan of de toegankelijkheidsrelatie van de juiste soort is. Dat kunnen we telkens wanneer de frames
+waarin we geïnteresseerd zijn door modale !!{formula}s definieerbaar zijn (bijvoorbeeld door na te
+gaan of \Ax{T} en \Ax{4} geldig zijn op het frame). Het idee zou dus zijn alle eindige frames langs te
+gaan, van elk na te gaan of het tot de klasse behoort waarin we geïnteresseerd zijn, dan alle
+mogelijke modellen op dat frame op te sommen en na te gaan of $!A$ in elk daarvan waar is. Zo niet,
+dan stoppen we: $!A$ is niet geldig in de klasse van modellen waar het om gaat.
+
+Dit idee heeft een probleem: we weten niet wanneer we met zoeken kunnen stoppen, als dat al ooit kan.
+Als de !!{formula} een eindig tegenmodel heeft, zal onze procedure dat vinden. Maar als zij geen
+eindig tegenmodel heeft, krijgen we geen antwoord. De !!{formula} kan geldig zijn (dan zijn er
+helemaal geen tegenmodellen), maar het kan ook dat zij alleen een oneindig tegenmodel heeft, waar we
+nooit naar zullen kijken. Dit probleem is te verhelpen als we kunnen laten zien dat elke !!{formula}
+met een tegenmodel ook een eindig tegenmodel heeft. Als dat zo is, zeggen we dat de logica de
+\emph{eindigemodeleigenschap} heeft.
+
+Maar hoe zouden we kunnen laten zien dat een logica de eindigemodeleigenschap heeft? Eén manier is een
+methode te vinden om een oneindig (tegen)model van~$!A$ in een eindig model om te zetten. Als dat kan,
+dan geldt telkens wanneer er een model is waarin $!A$ niet waar is, dat $!A$ ook in het resulterende
+eindige model niet waar is. Dat eindige model duikt op in onze lijst van alle eindige modellen, en zo
+zullen we van elke formule die niet geldig is, uiteindelijk vaststellen dat zij dat niet is. Als de
+formule geldig is, stopt onze procedure niet. Stel dat we bovendien kunnen laten zien dat het eindige
+model dat onze procedure oplevert een maximale grootte heeft, en dat dit maximum alleen afhangt van de
+!!{formula}~$!A$. Dan hebben we een grootte tot waar we eindige modellen moeten nagaan bij het zoeken
+naar tegenmodellen. Als we dan nog geen tegenmodel hebben gevonden, is er geen. Onze procedure zal de
+vraag ``is $!A$ geldig?'' dan inderdaad voor elke !!{formula}~$!A$ beslissen.
+
+Een strategie die vaak werkt om oneindige structuren in eindige structuren om te zetten, is
+!!{element}s van de structuur die zich in de relevante opzichten hetzelfde gedragen, te
+``identificeren''. Als er in~$\mModel{M}$ oneindig veel werelden zijn die zich in de relevante
+opzichten hetzelfde gedragen, dan kunnen we \emph{alle} werelden misschien onderbrengen in eindig veel
+(mogelijk oneindige) ``klassen'' van zulke werelden. Met andere woorden, we kunnen proberen de
+verzameling werelden op de juiste manier te verdelen, namelijk zo dat elke klasse oneindig veel
+werelden bevat, maar er maar eindig veel klassen zijn. Dan definiëren we een nieuw
+model~$\mModel{M^*}$ met de klassen als werelden. Eindig veel klassen in het oude model geven ons
+eindig veel werelden in het nieuwe model, dus een eindig model. De klasse waarin een wereld~$w$ zit,
+noemen we~$[w]$. We zullen willen dat $\mSat{M}{!A}[w]$ dan en slechts dan als
+$\mSat{M^*}{!A}[{[w]}]$, want we willen dat het nieuwe model een tegenmodel voor~$!A$ is als het oude
+dat was. Daarvoor moeten we zowel de verdeling in klassen als de toegankelijkheidsrelatie
+van~$\mModel{M^*}$ op de juiste manier definiëren.
+
+Om te zien hoe dit in zijn werk gaat, stellen we ons eerst voor dat er geen toegankelijkheidsrelatie
+is. $\mSat{M}{\Box !B}[w]$ dan en slechts dan als voor een zekere $v \in W$ geldt dat $\mSat{M}{\Box
+  !B}[v]$, en hetzelfde geldt voor $\mModel{M^*}$, maar dan met $[w]$ en $[v]$. Laten we als eerste
+poging zeggen dat twee werelden $u$ en $v$ equivalent zijn (tot dezelfde klasse behoren) als ze voor
+alle !!{propositional variable}s in~$\mModel{M}$ overeenstemmen, dus als $\mSat{M}{p}[u]$ dan en
+slechts dan als $\mSat{M}{p}[v]$. Laat $V^*(p) = \Setabs{[w]}{\mSat{M}{p}[w]}$. We willen laten zien
+dat $\mSat{M}{!A}[w]$ dan en slechts dan als $\mSat{M^*}{!A}[{[w]}]$. Dat zouden we uiteraard met
+inductie bewijzen. Het basisgeval zou $!A \equiv p$ zijn. Stel eerst dat $\mSat{M}{p}[w]$. Dan geldt
+per definitie $[w] \in V^*$, dus $\mSat{M^*}{p}[{[w]}]$. Stel nu dat $\mSat{M^*}{p}[{[w]}]$. Dat
+betekent dat $[w] \in V^*(p)$, dus dat voor een zekere $v$ die equivalent is met~$w$ geldt dat
+$\mSat{M}{p}[v]$. Maar ``$w$ is equivalent met $v$'' betekent ``$w$ en $v$ maken precies dezelfde
+!!{propositional variable}s waar'', dus $\mSat{M}{p}[w]$. Nu de inductiestap, bijvoorbeeld voor $!A
+\ident \lnot !B$. Dan $\mSat{M}{\lnot !B}[w]$ dan en slechts dan als $\mSat/{M}{!B}[w]$, dan en
+slechts dan als $\mSat/{M^*}{!B}[{[w]}]$ (volgens de inductiehypothese), dan en slechts dan als
+$\mSat{M^*}{\lnot !B}[{[w]}]$. Voor de andere niet-modale operatoren gaat het analoog. Het werkt ook
+voor $\Box$. Stel dat $\mSat{M^*}{\Box !B}[{[w]}]$. Dat betekent dat voor elke $[u]$ geldt dat
+$\mSat{M^*}{!B}[{[u]}]$. Volgens de inductiehypothese geldt voor elke $u$ dat $\mSat{M}{!B}[u]$.
+Bijgevolg $\mSat{M}{\Box !B}[w]$.
+
+In het algemene geval, waarin we ook de toegankelijkheidsrelatie van $\mModel{M^*}$ moeten definiëren,
+liggen de zaken ingewikkelder. We zullen een model~$\mModel{M^*}$ een \emph{filtratie} noemen als de
+toegankelijkheidsrelatie~$R^*$ ervan voldoet aan de voorwaarden die nodig zijn om het bovenstaande
+inductiebewijs te laten slagen. Dan zal elke filtratie~$\mModel{M^*}$ $!A$ waar maken in $[w]$ dan en
+slechts dan als $\mModel{M}$ $!A$ waar maakt in~$w$. Nu moeten we echter ook laten zien dat er
+filtraties \emph{zijn}, dus dat we~$R^*$ zo kunnen definiëren dat aan de vereiste voorwaarden is
+voldaan. Om dit te laten werken moeten we echter eisen dat werelden $u$, $v$ pas als equivalent gelden
+als ze niet alleen voor alle !!{propositional variable}s overeenstemmen, maar voor alle
+sub!!{formula}s van~$!A$. Omdat $!A$ maar eindig veel sub!!{formula}s heeft, garandeert dit nog steeds
+dat de filtratie eindig is. Er is niet maar één manier om een filtratie te definiëren, en om te
+bereiken dat de toegankelijkheidsrelatie van de filtratie de vereiste eigenschappen heeft (reflexief,
+transitief, enzovoort), moeten we vindingrijk zijn bij de definitie van~$R^*$.
+
+
+\end{document}
+
+

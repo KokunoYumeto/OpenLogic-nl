@@ -1,0 +1,140 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: truth-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{nml}{com}{tru}
+
+\olsection{Het waarheidslemma}
+
+Het canonieke model~$\mModel{M^\Sigma}$ is zo gedefinieerd dat
+$\mSat{M^\Sigma}{!A}[\Delta]$ dan en slechts dan als $!A \in \Delta$. Voor
+!!{propositional variable}s volgt dit rechtstreeks uit de definitie van $V^\Sigma$. We
+moeten echter nagaan dat de equivalentie voor alle !!{formula}s geldt. Dat doen we met
+inductie. In de inductiestap bewijzen we de equivalentie voor !!{formula}s met
+propositionele operatoren (waarbij we \olref[ccs]{prop:ccs-properties} moeten
+gebruiken) en met de modale operatoren (waarbij we ons beroepen op de resultaten van
+\olref[mod]{sec}).
+
+\begin{prop}[Waarheidslemma]
+  \ollabel{prop:truthlemma}
+  Voor elke !!{formula}~$!A$ geldt: $\mSat{M^\Sigma}{!A}[\Delta]$ dan en slechts dan als
+  $!A \in \Delta$.
+\end{prop}
+
+\begin{proof}
+  Met inductie naar~$!A$.
+  \begin{enumerate}
+    \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\mSat/{M^\Sigma}{\lfalse}[\Delta]$
+        volgens \olref[syn][trw]{defn:mmodels}, en $\lfalse \notin \Delta$
+        volgens
+        \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lfalse}.}}{}
+
+    \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\mSat{M^\Sigma}{\ltrue}[\Delta]$
+        volgens \olref[syn][trw]{defn:mmodels}, en $\ltrue \in \Delta$ volgens
+        \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-ltrue}.}}{}
+
+    \item \indcase{!A}{p}{$\mSat{M^\Sigma}{p}[\Delta]$ dan en slechts dan als $\Delta
+      \in V^\Sigma(p)$, volgens \olref[syn][trw]{defn:mmodels}. Bovendien geldt $\Delta
+      \in V^\Sigma(p)$ dan en slechts dan als $p \in \Delta$, volgens de definitie
+      van~$V^\Sigma$.}
+
+    \tagitem{prvNot}{\indcase{!A}{\lnot !B}{
+        \iftag{probNot}{Opgave.}{$\mSat{M^\Sigma}{\lnot !B}[\Delta]$
+          dan en slechts dan als $\mSat/{M^\Sigma}{!B}[\Delta]$
+          (\olref[syn][trw]{defn:mmodels}), dan en slechts dan als $!B \notin \Delta$
+          (volgens de inductiehypothese), dan en slechts dan als $\lnot !B \in \Delta$
+          (volgens
+          \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lnot}).}}}{}
+
+    \tagitem{prvAnd}{\indcase{!A}{!B \land !C}{
+        \iftag{probAnd}{Opgave.}{$\mSat{M^\Sigma}{!B \land
+            !C}[\Delta]$ dan en slechts dan als $\mSat{M^\Sigma}{!B}[\Delta]$ en
+          $\mSat{M^\Sigma}{!C}[\Delta]$ (volgens
+          \olref[syn][trw]{defn:mmodels}), dan en slechts dan als $!B \in \Delta$ en $!C
+          \in \Delta$ (volgens de inductiehypothese), dan en slechts dan als $!B \land
+          !C \in \Delta$ (volgens
+          \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-land}).}}}{}
+
+    \tagitem{prvOr}{\indcase{!A}{!B \lor !C}{
+        \iftag{probOr}{Opgave.}{$\mSat{M^\Sigma}{!B \lor
+            !C}[\Delta]$ dan en slechts dan als $\mSat{M^\Sigma}{!B}[\Delta]$ of
+          $\mSat{M^\Sigma}{!C}[\Delta]$ (volgens
+          \olref[syn][trw]{defn:mmodels}), dan en slechts dan als $!B \in \Delta$ of $!C
+          \in \Delta$ (volgens de inductiehypothese), dan en slechts dan als $!B \lor !C
+          \in \Delta$ (volgens
+          \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lor}).}}}{}
+
+    \tagitem{prvIf}{\indcase{!A}{!B \lif !C}{
+        \iftag{probIf}{Opgave.}{$\mSat{M^\Sigma}{!B \lif
+            !C}[\Delta]$ dan en slechts dan als $\mSat/{M^\Sigma}{!B}[\Delta]$ of
+          $\mSat{M^\Sigma}{!C}[\Delta]$ (volgens
+          \olref[syn][trw]{defn:mmodels}), dan en slechts dan als $!B \notin \Delta$ of
+          $!C \in \Delta$ (volgens de inductiehypothese), dan en slechts dan als $!B \lif
+          !C \in \Delta$ (volgens
+          \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lif}).}}}{}
+
+    \tagitem{prvIff}{\indcase{!A}{!B \liff !C}{
+        \iftag{probIff}{Opgave.}{$\mSat{M^\Sigma}{!B \liff
+            !C}[\Delta]$ dan en slechts dan als ofwel $\mSat{M^\Sigma}{!B}[\Delta]$ en
+          $\mSat{M^\Sigma}{!C}[\Delta]$, ofwel
+          $\mSat/{M^\Sigma}{!B}[\Delta]$ en
+          $\mSat/{M^\Sigma}{!C}[\Delta]$ (volgens
+          \olref[syn][trw]{defn:mmodels}), dan en slechts dan als ofwel $!B \in \Delta$
+          en $!C \in \Delta$, ofwel $!B \notin \Delta$ en $!C \notin
+          \Delta$ (volgens de inductiehypothese), dan en slechts dan als $!B \liff !C \in
+          \Delta$ (volgens
+          \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-liff}).}}}{}
+
+    \tagitem{prvBox}{\indcase{!A}{\Box !B}{
+        \iftag{probBox}{Opgave.}{Stel eerst dat
+          $\mSat{M^\Sigma}{\Box !B}[\Delta]$. Volgens
+          \olref[syn][trw]{defn:mmodels} geldt dan voor elke $\Delta'$ met $R^\Sigma
+          \Delta\Delta'$ dat $\mSat{M^\Sigma}{!B}[\Delta']$. Volgens de inductiehypothese
+          geldt voor elke $\Delta'$ met $R^\Sigma \Delta\Delta'$ dat $!B \in
+          \Delta'$. Volgens de definitie van $R^\Sigma$ geldt dus voor elke $\Delta'$ met
+          $\Box^{-1} \Delta \subseteq \Delta'$ dat $!B \in \Delta'$. Volgens
+          \olref[mod]{prop:box} geldt dan $\Box !B \in \Delta$.
+
+          Neem nu aan dat $\Box !B \in \Delta$. Laat $\Delta' \in W^\Sigma$ zo zijn dat
+          $R^\Sigma \Delta\Delta'$, dus $\Box^{-1}\Delta \subseteq \Delta'$. Omdat $\Box !B
+          \in \Delta$, geldt $!B \in \Box^{-1} \Delta$. Bijgevolg $!B \in \Delta'$. Volgens
+          de inductiehypothese geldt $\mSat{M^\Sigma}{!B}[\Delta']$. Omdat $\Delta'$ een
+          willekeurige verzameling met $R^\Sigma \Delta\Delta'$ is, geldt voor alle $\Delta'
+          \in W^\Sigma$ met $R^\Sigma \Delta\Delta'$ dat
+          $\mSat{M^\Sigma}{!B}[\Delta']$. Volgens \olref[syn][trw]{defn:mmodels} geldt dan
+          $\mSat{M^\Sigma}{\Box !B}[\Delta]$.}}}{}
+
+    \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{
+        \iftag{probDiamond}{Opgave.}{Stel eerst dat
+          $\mSat{M^\Sigma}{\Diamond !B}[\Delta]$. Volgens
+          \olref[syn][trw]{defn:mmodels} geldt dan voor een zekere $\Delta'$ met $R^\Sigma
+          \Delta\Delta'$ dat $\mSat{M^\Sigma}{!B}[\Delta']$. Volgens de inductiehypothese
+          geldt voor een zekere $\Delta'$ met $R^\Sigma \Delta\Delta'$ dat $!B \in
+          \Delta'$. Volgens de definitie van $R^\Sigma$ geldt\iftag{prvBox}{ voor een zekere
+            $\Delta'$ met $\Box^{-1} \Delta \subseteq \Delta'$ dat $!B \in \Delta'$. Volgens
+            \olref[mod]{lem:box-iff-diamond} geldt dan}{} voor een zekere $\Delta'$ met
+          $\Diamond \Delta' \subseteq \Delta$ dat $!B \in \Delta'$. Omdat $!B \in
+          \Delta'$, geldt $\Diamond !B \in \Diamond \Delta'$, dus $\Diamond !B \in
+          \Delta$.
+
+          Neem nu aan dat $\Diamond !B \in \Delta$. Volgens \olref[mod]{prop:diamond} is er
+          een volledige $\Sigma$-consistente $\Delta' \in W^\Sigma$ waarvoor $\Diamond
+          \Delta' \subseteq \Delta$ en $!B \in \Delta'$.\iftag{prvBox}{ Volgens
+            \olref[mod]{lem:box-iff-diamond} is er een $\Delta' \in W^\Sigma$ waarvoor
+            $\Box^{-1} \Delta \subseteq \Delta'$ en $!B \in \Delta'$.}{} Volgens de
+          definitie van $R^\Sigma$ geldt $R^\Sigma \Delta\Delta'$, en dus is er een $\Delta'
+          \in W^\Sigma$ waarvoor $R^\Sigma \Delta\Delta'$ en $!B \in \Delta'$. Volgens
+          \olref[syn][trw]{defn:mmodels} geldt dan $\mSat{M^\Sigma}{\Diamond
+            !B}[\Delta]$.}}}{}
+  \end{enumerate}
+\end{proof}
+
+\begin{probtag}{probFalse,probTrue,probNot,probAnd,probOr,probIf,probIff,probBox,probDiamond}
+  Voltooi het bewijs van \olref[nml][com][tru]{prop:truthlemma}.
+\end{probtag}
+
+\end{document}

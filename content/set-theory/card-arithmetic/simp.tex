@@ -1,0 +1,145 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{sth}{card-arithmetic}{simp}
+
+\olsection{Optelling en vermenigvuldiging vereenvoudigen}
+
+De optelling en vermenigvuldiging van transfiniete kardinaalgetallen blijken
+\emph{buitengewoon} gemakkelijk te zijn. Dat komt doordat kardinaalgetallen
+(bepaalde) ordinaalgetallen zijn, en dus welgeordend zijn, en dus op een
+bepaalde manier te manipuleren zijn. Dat laten zien is echter \emph{niet} zo
+gemakkelijk. Om te beginnen hebben we een slinkse definitie nodig:
+
+\begin{defn}
+We definiëren een \emph{canonieke ordening}, $\canonord$, op paren
+ordinaalgetallen door af te spreken dat $\tuple{\alpha_1, \alpha_2} \canonord
+\tuple{\beta_1, \beta_2}$ dan en slechts dan als een van de volgende gevallen
+zich voordoet:
+\begin{enumerate}
+	\item $\max(\alpha_1, \alpha_2) < \max(\beta_1, \beta_2)$; of
+	\item $\max(\alpha_1, \alpha_2) = \max(\beta_1, \beta_2)$ en
+	$\alpha_1 < \beta_1$; of
+	\item $\max(\alpha_1, \alpha_2) = \max(\beta_1, \beta_2)$ en
+	$\alpha_1 = \beta_1$ en $\alpha_2 < \beta_2$.
+\end{enumerate}
+\end{defn}
+
+\begin{lem}
+$\tuple{\alpha \times \alpha, \canonord}$ is een welordening, voor elk
+ordinaalgetal $\alpha$.
+\end{lem}
+
+\begin{proof}
+Het is duidelijk dat $\canonord$ samenhangend is op $\alpha \times \alpha$.
+Stel namelijk dat noch $\tuple{\alpha_1, \alpha_2}$, noch $\tuple{\beta_1,
+\beta_2}$ $\canonord$-kleiner is dan het andere. Dan $\max(\alpha_1, \alpha_2)
+= \max(\beta_1, \beta_2)$ en $\alpha_1 = \beta_1$ en $\alpha_2 = \beta_2$,
+zodat $\tuple{\alpha_1, \alpha_2} = \tuple{\beta_1,  \beta_2}$.
+
+Neem, om te laten zien dat het een welordening is, een niet-lege $X \subseteq
+\alpha\times\alpha$. Omdat $\alpha$ een ordinaalgetal is, is er een
+$\delta$ die het kleinste element is van $\Setabs{\max(\gamma_1,
+\gamma_2)}{\tuple{\gamma_1, \gamma_2} \in X}$. Verwijder nu alle paren uit
+$\Setabs{\tuple{\gamma_1,\gamma_2} \in X}{\max(\gamma_1, \gamma_2) =
+\delta}$, behalve die met de kleinste eerste coördinaat; van de paren die
+overblijven, is het paar met de kleinste tweede coördinaat het
+$\canonord$-kleinste element van $X$.
+\end{proof}
+\noindent
+Nu een piepkleine, eenvoudige opmerking:
+
+\begin{prop}\ollabel{simplecardproduct}
+Als $\cardeq{\alpha}{\beta}$, dan $\cardeq{\alpha \times \alpha}{\beta
+\times \beta}$.
+\end{prop}
+
+\begin{proof}
+Laat gewoon $f \colon \alpha \to \beta$ de afbeelding $\tuple{\gamma_1,
+\gamma_2} \mapsto \tuple{f(\gamma_1), f(\gamma_2)}$ induceren.
+\end{proof}
+\noindent
+En nu zetten we dit alles aan het werk om een cruciaal lemma te bewijzen:
+\begin{lem}\ollabel{alphatimesalpha}
+$\cardeq{\alpha}{\alpha \times \alpha}$, voor elk oneindig ordinaalgetal
+$\alpha$.
+\end{lem}
+
+\begin{proof}
+Laat voor een bewijs uit het ongerijmde $\alpha$ het kleinste oneindige
+ordinaalgetal zijn waarvoor dit onwaar is.
+\olref[sfr][siz][zigzag]{natsquaredenumerable} laat zien dat
+$\cardeq{\omega}{\omega\times\omega}$, dus $\omega \in \alpha$. Bovendien is
+$\alpha$ een kardinaalgetal. Stel namelijk, weer voor een bewijs uit het
+ongerijmde, van niet; dan $\card{\alpha} \in \alpha$, zodat volgens de
+aanname $\cardeq{\card{\alpha}}{\card{\alpha} \times \card{\alpha}}$; en per
+definitie $\cardeq{\card{\alpha}}{\alpha}$; zodat
+$\cardeq{\alpha}{\alpha\times\alpha}$ volgens \olref{simplecardproduct}.
+
+Beschouw nu voor elke $\tuple{\gamma_1, \gamma_2} \in \alpha \times \alpha$
+het beginstuk:
+\begin{align*}
+	\text{Seg}(\gamma_1, \gamma_2) &= \Setabs{\tuple{\delta_1, \delta_2} \in \alpha \times \alpha}{\tuple{\delta_1, \delta_2} \canonord \tuple{\gamma_1, \gamma_2}}
+\end{align*}
+Stel $\gamma = \max(\gamma_1, \gamma_2)$ en merk op dat $\tuple{\gamma_1, \gamma_2} \canonord \tuple{\gamma+1, \gamma + 1}$. Als $\gamma$ oneindig is, geldt dus:
+\begin{align*}
+	\text{Seg}(\gamma_1, \gamma_2) & 
+	\precsim ((\gamma \ordplus 1)\ordtimes (\gamma \ordplus 1))\\
+	&\approx (\gamma \ordtimes \gamma)
+	\text{, volgens \olref[ord-arithmetic][using-addition]{ordinfinitycharacter} en \olref{simplecardproduct}}\\
+	&\approx \gamma \text{, volgens de inductiehypothese}\\
+	& \prec \alpha\text{, omdat $\alpha$ een kardinaalgetal is}
+\end{align*}
+Dus $\ordtype{\alpha\times \alpha, \canonord} \leq \alpha$, en daarom
+$\cardle{\alpha \times \alpha}{\alpha}$. Omdat natuurlijk
+$\cardle{\alpha}{\alpha \times \alpha}$, volgt het resultaat met
+Schr\"oder-Bernstein.
+\end{proof}
+
+Eindelijk komen we toe aan ons vereenvoudigende resultaat:
+
+\begin{thm}\ollabel{cardplustimesmax}
+Als $\cardfont{a}, \cardfont{b}$ kardinaalgetallen ongelijk aan~$0$ zijn, en
+ten minste een van beide oneindig is, dan:
+\[
+	\cardfont{a}
+\cardtimes \cardfont{b} = \cardfont{a} \cardplus \cardfont{b} =
+\text{max}(\cardfont{a}, \cardfont{b}).
+\]
+\end{thm}
+
+\begin{proof}
+Stel zonder verlies van algemeenheid dat $\cardfont{a} = \max(\cardfont{a},
+\cardfont{b})$. Dan is $\cardfont{a}$ oneindig en $1 \leq \cardfont{b} \leq
+\cardfont{a}$. Met \olref[opps]{cardopsmonotone} en \olref{alphatimesalpha}
+geldt dus:
+\begin{align*}
+	\cardfont{a} &\leq \cardfont{a} \cardplus \cardfont{b} \leq
+	\cardfont{a} \cardplus \cardfont{a} \leq \cardfont{a} \cardtimes
+	\cardfont{a} = \cardfont{a}\\
+	\cardfont{a} &= \cardfont{a} \cardtimes 1 \leq \cardfont{a} \cardtimes \cardfont{b} \leq
+	\cardfont{a} \cardtimes \cardfont{a} = \cardfont{a}
+\end{align*}
+\end{proof}\noindent Evenzo geldt: als $\cardfont{a}$ oneindig is, heeft een
+vereniging van $\cardfont{a}$ verzamelingen van grootte $\leq\cardfont{a}$
+zelf grootte $\leq\cardfont{a}$:
+
+\begin{prop}\ollabel{kappaunionkappasize}
+Zij $\cardfont{a}$ een oneindig kardinaalgetal. Laat voor elk ordinaalgetal
+$\beta \in \cardfont{a}$ de verzameling $X_\beta$ voldoen aan
+$\card{X_\beta} \leq \cardfont{a}$. Dan $\card{\bigcup_{\beta \in
+\cardfont{a}} X_\beta} \leq \cardfont{a}$.
+\end{prop}
+
+\begin{proof}
+Neem voor elke $\beta \in \cardfont{a}$ een vaste !!{injection} $f_\beta
+\colon X_\beta \to \cardfont{a}$.\footnote{Hoe worden deze ``vast'' genomen? Zie \olref[sth][choice][countablechoice]{sec}.} Definieer
+!!a{injection} $g \colon \bigcup_{\beta \in \cardfont{a}} X_\beta \to
+\cardfont{a} \times \cardfont{a}$ door $g(v) = \tuple{\beta, f_\beta(v)}$,
+waarbij $v \in X_\beta$ en $v \notin X_\gamma$ voor elke $\gamma \in \beta$.
+Nu geldt $\bigcup_{\beta \in \cardfont{a}} X_\beta \preceq \cardfont{a} \times
+\cardfont{a} \approx \cardfont{a}$ volgens \olref{cardplustimesmax}.
+\end{proof}
+
+\end{document}

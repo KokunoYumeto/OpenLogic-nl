@@ -1,0 +1,70 @@
+% Part: methods
+% Chapter: induction
+% Section: structural-induction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{mth}{ind}{sti}
+
+\olsection{Structurele inductie}
+
+Tot nu toe hebben we met inductie resultaten over alle natuurlijke getallen vastgesteld. Maar een overeenkomstig principe kan rechtstreeks worden gebruikt om resultaten te bewijzen over alle !!{element}s van een inductief
+gedefinieerde verzameling. Dit heet vaak \emph{structurele} inductie, omdat het afhangt van de structuur van de inductief gedefinieerde objecten.
+
+In het algemeen wordt een inductieve definitie gegeven door (a)~een lijst van ``oorspronkelijke'' !!{element}s van de verzameling en (b)~een lijst van bewerkingen die uit oude !!{element}s van de verzameling nieuwe voortbrengen. Bij
+de nette termen zijn de beginobjecten bijvoorbeeld de letters. We hebben maar één bewerking:
+\begin{align*}
+  o(s_1, s_2) = & [s_1 \circ s_2]
+\end{align*}
+U kunt zelfs de natuurlijke getallen~$\Nat$ zelf opvatten als gegeven door een inductieve definitie: het beginobject is~$0$, en de bewerking is de opvolgerfunctie~$x + 1$.
+
+Om iets te bewijzen over alle elementen van een inductief gedefinieerde verzameling, dat wil zeggen dat elk !!{element} van de verzameling een eigenschap~$P$ heeft, moeten we:
+\begin{enumerate}
+\item bewijzen dat de beginobjecten~$P$ hebben;
+\item bewijzen dat voor elke bewerking~$o$ geldt: als de argumenten~$P$ hebben, dan heeft het resultaat dat ook.
+\end{enumerate}
+Om bijvoorbeeld iets over alle nette termen te bewijzen, zouden we bewijzen dat het voor alle letters waar is, en dat het voor $[s_1 \circ s_2]$ waar is mits het voor $s_1$ en $s_2$ afzonderlijk waar is.
+
+\begin{prop}
+  In elke nette term~$t$ is het aantal $[$ gelijk aan het aantal $]$.
+\end{prop}
+
+\begin{proof}
+We gebruiken structurele inductie. Nette termen zijn inductief gedefinieerd, met de letters als beginobjecten en de bewerking $o$ om uit oude nette termen nieuwe te construeren.
+\begin{enumerate}
+\item De bewering is waar voor elke letter, want het aantal $[$ in een letter op zichzelf is~$0$, en het aantal $]$ daarin is ook~$0$.
+\item Stel dat het aantal $[$ in $s_1$ gelijk is aan het aantal $]$, en dat hetzelfde geldt voor $s_2$. Het aantal $[$ in $o(s_1, s_2)$, dus in $[s_1 \circ s_2]$, is de som van de aantallen $[$ in $s_1$ en $s_2$, plus
+  één. Het aantal $]$ in $o(s_1, s_2)$ is de som van de aantallen $]$ in $s_1$ en $s_2$, plus één. Dus is het aantal $[$ in $o(s_1, s_2)$ gelijk aan het aantal $]$ in $o(s_1,s_2)$.
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Bewijs met structurele inductie dat geen enkele nette term met~$]$ begint.
+\end{prob}
+
+We geven nog een bewijs met structurele inductie. Een echt beginstuk van een symboolrij~$t$ is een symboolrij~$s$ die, van links af gelezen, symbool voor symbool met $t$ overeenstemt, terwijl $t$ langer is. Zo is $[a \circ
+{}$ een echt beginstuk van $[a \circ b]$, maar $[b \circ {}$ is dat niet (ze verschillen bij het tweede symbool), en $[a \circ b]$ ook niet (ze zijn even lang).
+
+\begin{prop}\ollabel{prop:initial}
+  Elk echt beginstuk van een nette term~$t$ bevat meer $[$'s dan $]$'s.
+\end{prop}
+
+\begin{proof}
+  Met inductie naar~$t$:
+  \begin{enumerate}
+  \item $t$ is een letter op zichzelf: dan heeft $t$ geen echte beginstukken.
+  \item $t = [s_1 \circ s_2]$ voor zekere nette termen $s_1$ en~$s_2$. Als $r$ een echt beginstuk van $t$ is, zijn er een aantal mogelijkheden:
+    \begin{enumerate}
+    \item $r$ is alleen $[$: dan bevat $r$ één $[$ meer dan~$]$.
+    \item $r$ is $[r_1$, waarbij $r_1$ een echt beginstuk van~$s_1$ is: omdat $s_1$ een nette term is, bevat $r_1$ volgens de inductiehypothese meer $[$ dan $]$, en hetzelfde geldt voor $[r_1$.
+    \item $r$ is $[s_1$ of $[s_1 \circ {}$: volgens het vorige resultaat is het aantal $[$ in~$s_1$ gelijk aan het aantal $]$; dus is het aantal $[$ in $[s_1$ of $[s_1 \circ {}$ één groter dan het aantal~$]$.
+    \item $r$ is $[s_1 \circ r_2$, waarbij $r_2$ een echt beginstuk van~$s_2$ is: volgens de inductiehypothese bevat $r_2$ meer $[$ dan $]$. Volgens het vorige resultaat is het aantal $[$ in~$s_1$ gelijk aan het aantal
+      $]$. Dus is het aantal $[$ in $[s_1 \circ r_2$ groter dan het aantal~$]$.
+    \item $r$ is $[s_1 \circ s_2$: volgens het vorige resultaat is het aantal $[$ in $s_1$ gelijk aan het aantal $]$, en hetzelfde geldt voor~$s_2$. Dus bevat $[s_1 \circ s_2$ één $[$ meer dan~$]$.
+    \end{enumerate}
+  \end{enumerate}
+\end{proof}
+
+\end{document}

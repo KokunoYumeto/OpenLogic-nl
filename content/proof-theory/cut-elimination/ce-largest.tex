@@ -1,0 +1,342 @@
+% Part: proof-theory
+% Chapter: cut-elimination
+% Section: ce-largest
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{pt}{cut}{inv}
+
+\olsection{Maximale sneden verwijderen}
+
+Het bewijs van \olref[seq][inv]{lem:G3c-invert} liet zien dat als \Log{G3c}
+de conclusie van een logische regel (anders dan \RightR{\lexists} en
+\LeftR{\lforall}) bewijst, het ook elk van de premissen van de regel
+bewijst, zonder dat de !!{height} van het bewijs toeneemt. We kunnen dit
+verscherpen en laten zien dat het ook geldt voor $\Log{G3c} +
+\CutCS$.
+
+Net als eerder is de \emph{snederang} van een afleidingsstap \CutCS{} de
+diepte van de snede!!{formula} ervan.
+
+\begin{lem}\ollabel{lem:inv-G3c-cut}
+Als $\Log{G3c} + \CutCS$ de conclusie van een logische regel~$R$ anders dan
+\RightR{\lexists} of \LeftR{\lforall} bewijst met !!a{proof}~$\pi$, dan
+bewijst het ook elke premisse, met !!a{proof}~$\pi'$ (of met
+!!{proof}s~$\pi'$, $\pi''$, naargelang de regel een of twee premissen
+heeft). Bovendien geldt (a)~$\pheight{\pi'}\le\pheight{\pi}$ (en
+$\pheight{\pi''}\le\pheight{\pi}$), en (b)~het aantal afleidingsstappen
+\CutCS{} en de rang ervan zijn in~$\pi'$ (en $\pi''$) hetzelfde als
+in~$\pi$.
+\end{lem}
+
+\begin{proof}
+We gaan de bewijzen van \zcref{pt:seq:inv:lem:G3c-invert,pt:seq:inv:lem:invert-quant} na. Daar
+gebruikten we inductie naar~$\pheight{\pi}$. In de inductiebasis vervingen
+we een axioma door een ander axioma. Aan de voorwaarden (a) en~(b) is dan
+triviaal voldaan. Als de laatste regel van~$\pi$ de regel~$R$ was, dan zijn
+de directe deel!!{proof}s ervan de gezochte !!{proof}s~$\pi_i$, en is zowel
+aan (a) als aan~(b) voldaan. In alle andere gevallen pasten we de
+inductiehypothese toe op de directe deel!!{proof}s van~$\pi$, dus die welke
+leiden tot de premisse of premissen van de laatste afleidingsstap~$R$, en
+pasten we vervolgens diezelfde regel $R$ toe op de resultaten. De
+voorwaarden (a) en~(b) gelden voor de directe deel!!{proof}s van het nieuwe
+bewijs, en dus gelden (a) en~(b) voor het hele bewijs. We moeten nog het
+geval nagaan waarin de laatste afleidingsstap~\CutCS{} is. Dat doen we weer
+voor maar één voorbeeld: stel dat $\pi$ !!a{proof} is van de conclusie
+$!B \land !C, \Gamma \Sequent \Delta$ van \LeftR{\land}, en eindigt
+met~\CutCS:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!B \land !C, \Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, !B \land !C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B \land !C, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+De inductiehypothese is van toepassing op $\pi_1$ en~$\pi_2$ (dat ook
+!!{proof}s zijn van instanties van de conclusie van $\LeftR{\land}$) en
+levert !!{proof}s $\pi_1'$ en~$\pi_2'$ van respectievelijk
+$!B, !C, \Gamma \fCenter \Delta, !A$ en $!A, !B, !C, \Gamma \fCenter
+\Delta$. Die combineren we met \CutCS{} tot~$\pi'$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, !C, \Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!A, !B, !C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B, !C, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Het is duidelijk dat aan (a) en~(b) is voldaan.
+\end{proof}
+
+Merk op dat dit niet zou werken met \Cut{} in plaats van \CutCS, want dan
+zou de conclusie van het laatste !!{proof} twee exemplaren van
+$!B, !C, \Gamma$ in het antecedent en twee exemplaren van $\Delta$ in het
+succedent hebben. We zouden ons moeten beroepen op de toelaatbaarheid van
+contractie, maar het bewijs van \olref[seq][inv]{prop:G3c-cont-adm} gebruikt
+het inversielemma. We zouden dus in een cirkel redeneren.
+
+Met \zcref{pt:cut:inv:lem:inv-G3c-cut} kunnen we een alternatief bewijs van
+snede-eliminatie geven. In dit bewijs verwijderen we niet steeds de bovenste
+voorkomens van afleidingsstappen \CutCS{}, maar voorkomens van
+afleidingsstappen \CutCS{} van maximale rang. Dat wil zeggen dat we beginnen
+met !!a{proof}~$\pi$ in $\Log{G3c} + \CutCS$ en ergens daarin een snede
+verwijderen (en die eventueel vervangen door sneden van lagere rang), en dat
+herhalen tot er geen sneden meer over zijn. De enige voorwaarde is dat boven
+de snede die we behandelen, geen sneden van dezelfde of hogere rang
+voorkomen.
+
+\begin{lem}\ollabel{lem:max-cut-red-G3c} Als $\pi$ !!a{proof} in
+$\Log{G3c}+\CutCS$ is dat eindigt met een afleidingsstap~\CutCS{} van
+rang~$n$ en verder alleen regels van~$\Log{G3c}$ en afleidingsstappen
+\CutCS{} van rang $<n$ gebruikt, dan is er een bewijs~$\pi'$ van dezelfde
+eindsequent in~$\Log{G3c} + \CutCS$ waarin elke afleidingsstap \CutCS{}
+rang~$<n$ heeft.
+\end{lem}
+
+\begin{proof}
+Het !!{proof}~$\pi$ eindigt in:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+We onderscheiden gevallen naar de vorm van~$!A$.
+
+Stel dat $!A$ atomair is. Volgens de voorwaarde moeten alle
+afleidingsstappen \CutCS{} in~$\pi_1$ en $\pi_2$ rang
+$< \depth{!A} = 0$ hebben, en dus kunnen er in~$\pi_1$ en~$\pi_2$ geen
+afleidingsstappen \CutCS{} zijn. We laten met inductie naar
+$\pheight{\pi_2}$ zien dat $\Gamma \Sequent \Delta$ een snedevrij bewijs
+heeft. Als $\pheight{\pi_2} = 0$, dan is $!A,
+\Gamma \Sequent \Delta$ een axioma. Als $!A$ geen hoofdformule is, dan is
+een zekere atomaire $!C$ !!a{element} van zowel~$\Gamma$ als $\Delta$, en is
+$\Gamma \Sequent \Delta$ zelf een axioma. Als $!A$ hoofdformule is, dan
+$\Delta = \Delta, !A$. In dat geval eindigt $\pi_1$ in $\Gamma \Sequent
+\Delta', !A, !A$. We verkrijgen een snedevrij bewijs van $\Gamma \Sequent
+\Delta', !A$ door \olref[seq][inv]{prop:G3c-cont-adm} (toelaatbaarheid van
+contractie) toe te passen. Als $\pheight{\pi_2} > 0$, dan eindigt $\pi_2$ met
+een regel~$R$. Neem een premisse van die regel: die heeft de vorm $!A,
+\Gamma', \Pi \Sequent \Delta', \Lambda$, waarbij $\Pi$ en $\Lambda$ de
+actieve !!{formula}s van~$R$ zijn. \olref[seq][adm]{prop:weak-G3c-adm},
+toegepast op~$\pi_1$ en $\pi_2$, levert !!{proof}s van $\Gamma, \Gamma',
+\Pi \Sequent \Delta, \Delta', \Lambda, !A$ en $!A, \Gamma, \Gamma',
+\Pi \Sequent \Delta, \Delta', \Lambda$, waarop de inductiehypothese van
+toepassing is. Dat geeft voor elke premisse van~$R$ !!a{proof} van
+$\Gamma, \Gamma', \Pi \Sequent \Delta, \Delta', \Lambda$. Door $R$ toe te
+passen krijgen we $\Gamma, \Gamma \Sequent \Delta, \Delta$, en
+\olref[seq][inv]{prop:G3c-cont-adm} geeft het snedevrije bewijs van
+$\Gamma \Sequent \Delta$.
+
+Als $!A$ niet atomair is, onderscheiden we gevallen naar de !!{main
+operator} van~$!A$. In elk geval passen we \olref{lem:inv-G3c-cut} toe om
+!!{proof}s te krijgen van de premissen van de linker- en rechterregel met
+$!A$ als hoofdformule. Daarna gaan we te werk als in geval~E van het bewijs
+van \olref[top]{lem:cut-adm-G3c}.
+\begin{enumerate}
+  \item $!A \ident \lnot !B$. De !!{proof}s $\pi_1$ en $\pi_2$ eindigen
+  in $\Gamma \Sequent \Delta, \lnot !B$ en $\lnot !B, \Gamma \Sequent
+  \Delta$. Volgens \olref{lem:inv-G3c-cut} zijn er !!{proof}s $\pi_1'$
+  en $\pi_2'$ van $!B, \Gamma \Sequent
+  \Delta$ en $\Gamma \Sequent \Delta, !B$. Het !!{proof}~$\pi'$ is:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$\Gamma \fCenter \Delta, !B$
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$!B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  \item $!A \ident (!B \lor !C)$. De !!{proof}s $\pi_1$ en $\pi_2$
+  eindigen in $\Gamma \Sequent \Delta, !B \lor !C$ en $!B \lor !C, \Gamma
+  \Sequent \Delta$. Volgens \olref{lem:inv-G3c-cut} (inversie voor
+  \RightR{\lor}, toegepast op~$\pi_1$) is er !!a{proof} $\pi_1'$ van
+  $\Gamma \Sequent \Delta, !B, !C$. Volgens \olref{lem:inv-G3c-cut}
+  (inversie voor \LeftR{\lor}, toegepast op~$\pi_2$) is er !!a{proof}
+  $\pi_2'$ van $!B, \Gamma \Sequent \Delta$ en !!a{proof} $\pi_2''$ van
+  $!C, \Gamma \Sequent \Delta$. Door
+  \olref[seq][adm]{prop:weak-G3c-adm} toe te passen op $\pi_2''$ krijgen we
+  ook !!a{proof}~$\pi_2'''$ van $!C, \Gamma \Sequent \Delta, !B$. Het
+  !!{proof}~$\pi'$ is:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$\Gamma \fCenter \Delta, !B, !C$
+  \AxiomC{}
+  \RightLabel{$\pi_2'''$}
+  \Deduce$!C, \Gamma \fCenter \Delta, !B$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta, !B$
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$!B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  \item $!A \ident (!B \land !C)$. Oefening.
+  \item $!A \ident (!B \lif !C)$. De !!{proof}s $\pi_1$ en $\pi_2$
+  eindigen in $\Gamma \Sequent \Delta, !B \lif !C$ en $!B \lif !C, \Gamma
+  \Sequent \Delta$. Volgens \olref{lem:inv-G3c-cut} (inversie voor
+  \RightR{\lif}, toegepast op~$\pi_1$) is er !!a{proof} $\pi_1'$ van
+  $!B, \Gamma \Sequent \Delta, !C$. Volgens \olref{lem:inv-G3c-cut}
+  (inversie voor \LeftR{\lif}, toegepast op~$\pi_2$) is er
+  !!a{proof} $\pi_2'$ van $\Gamma \Sequent \Delta, !B$ en !!a{proof}
+  $\pi_2''$ van $!C, \Gamma \Sequent \Delta$. Door
+  \olref[seq][adm]{prop:weak-G3c-adm} toe te passen op $\pi_2''$ krijgen we
+  ook !!a{proof}~$\pi_2'''$ van $!C, !B, \Gamma \Sequent \Delta$. Het
+  !!{proof}~$\pi'$ is:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$\Gamma \fCenter \Delta, !B$
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$!B, \Gamma \fCenter \Delta, !C$
+  \AxiomC{}
+  \RightLabel{$\pi_2'''$}
+  \Deduce$!C, !B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$!B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  \item $!A \ident \lforall[x][!B(x)]$. De !!{proof}s $\pi_1$ en
+  $\pi_2$ eindigen in $\Gamma \Sequent \Delta, \lforall[x][!B(x)]$ en
+  $\lforall[x][!B(x)], \Gamma \Sequent \Delta$. Volgens
+  \olref{lem:inv-G3c-cut} is er !!a{proof}~$\pi_1'$ van $\Gamma
+  \Sequent \Delta, !B(c)$.
+
+  Beschouw nu het !!{proof}~$\pi_2$. Het eindigt in $\lforall[x][!B(x)],
+  \Gamma \Sequent \Delta$. Ga vanuit de eindsequent van~$\pi_2$ naar boven, en markeer daarbij
+  elk voorkomen van $\lforall[x][!B(x)]$ links in een sequent dat
+  ``leidt tot'' het voorkomen van $\lforall[x][!B(x)]$ in de eindsequent
+  van~$\pi_2$. Dat wil zeggen: (a)~Markeer $\lforall[x][!B(x)]$ in de
+  eindsequent van~$\pi_2$. (b)~Als $\lforall[x][!B(x)]$ voorkomt in de
+  context van de conclusie van een regel en gemarkeerd is, markeer dan een
+  overeenkomstig voorkomen in de premisse of premissen van de regel. (c)~Als
+  $\lforall[x][!B(x)]$ hoofdformule is in de conclusie van een regel
+  \LeftR{\lforall} en gemarkeerd is, markeer dan de overeenkomstige actieve
+  voorkomens van $\lforall[x][!B(x)]$ en $!B(t)$ in de premisse.
+
+  Beschouw nu al deze gemarkeerde voorkomens van $\lforall[x][!B(x)]$. Geen
+  daarvan is actief in een andere regel dan \LeftR{\lforall} (alleen actieve
+  !!{formula}s van \LeftR{\lforall} worden gemarkeerd). Schrap alle
+  gemarkeerde voorkomens van $\lforall[x][!B(x)]$ in $\pi_2$. Als dit een
+  correct !!{proof} is, dan waren de gemarkeerde voorkomens van
+  $\lforall[x][!B(x)]$ nooit actief; ze waren allemaal rechtstreeks afkomstig
+  uit axioma's. Het !!{proof} eindigt in~$\Gamma \Sequent \Delta$, en we
+  kunnen $\pi$ erdoor vervangen. We hebben dan een snede van maximale rang
+  verwijderd.
+
+  Anders is het resultaat geen correct bewijs, omdat we !!{formula}s
+  $\lforall[x][!B(x)]$ hebben geschrapt die actief waren in bepaalde
+  afleidingsstappen \LeftR{\lforall}. Die zijn daardoor veranderd in
+  ``afleidingsstappen'' van de vorm
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_t$}
+  \Deduce$!B(t), \Pi \fCenter \Lambda$
+  \RightLabel{\LeftR{\lforall}}
+  \UnaryInf$\Pi \fCenter \Lambda$
+  \DisplayProof
+  \]
+  Vervang elke bovenste ``afleidingsstap'' van deze soort door
+  \[
+  \AxiomC{}
+  \RightLabel{$\Subst{\pi_1'}{t}{c}[\Pi \Sequent \Lambda]$}
+  \Deduce$\Gamma, \Pi \fCenter \Delta, \Lambda, !B(t)$
+  \AxiomC{}
+  \RightLabel{$\pi_t[\Gamma \Sequent \Delta]$}
+  \Deduce$!B(t), \Gamma, \Pi \fCenter \Delta, \Lambda$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+  \DisplayProof
+  \]
+  en voeg in elke sequent daaronder links $\Gamma$ en rechts $\Delta$ toe.
+  Herhaal dit tot alle ``afleidingsstappen'' \LeftR{\lforall} met een
+  gemarkeerde $!B(t)$ in de premisse zijn vervangen door een afleidingsstap
+  \CutCS{} op een zekere~$!B(t)$. De eindsequent van het !!{proof} dat zo
+  ontstaat (en dat nu wel een correct !!{proof} is), is van de vorm
+  $\Gamma, \dots, \Gamma \Sequent \Delta, \dots, \Delta$. Maak er met de
+  toelaatbaarheid van contractie !!a{proof} van~$\Gamma
+  \Sequent \Delta$ van, en vervang $\pi$ daardoor. We hebben één snede op
+  $\lforall[x][!B(x)]$ vervangen door (mogelijk veel) sneden op $!B(t)$,
+  maar die hebben allemaal een lagere rang. Sneden die al in $\pi_1$ of
+  $\pi_2$ voorkwamen, blijven aanwezig, maar ook die hebben allemaal een
+  lagere rang.
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+Ga het geval na waarin $!A \ident (!B \land !C)$ in het bewijs van
+\olref{lem:max-cut-red-G3c}. Laat dus het volgende zien: als er
+!!a{proof}~$\pi$ is dat eindigt in
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !B \land !C$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!B \land !C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+waarbij $\pi_1$ en $\pi_2$ alleen sneden van rang $<\depth{!B
+\land !C}$ bevatten, dan is er !!a{proof}~$\pi'$ van $\Gamma \Sequent \Delta$
+dat alleen sneden van rang $<\depth{!B \land !C}$ bevat.
+\end{prob}
+
+
+
+\olref{lem:max-cut-red-G3c} laat zien dat we een afleidingsstap \CutCS{} van
+de hoogste rang in !!a{proof} kunnen vervangen door afleidingsstappen
+\CutCS{} van lagere rang. Door dit lemma steeds opnieuw toe te passen op de
+bovenste deel!!{proof}s die eindigen met een maximale~\CutCS, kunnen we ook
+nu laten zien dat elk aantal afleidingsstappen \CutCS{} uit !!a{proof} kan
+worden geëlimineerd.
+
+\begin{thm}\ollabel{thm:cut-elim-G3c-largest}
+Elk !!{proof} $\pi$ in $\Log{G3c} + \CutCS$ kan worden omgezet in een bewijs in~\Log{G3c}.
+\end{thm}
+
+\begin{proof}
+  Eerst bewijzen we dat alle sneden van maximale rang in~$\pi$ kunnen worden
+  verwijderd. Laat $d$ de maximale rang zijn van de sneden die in~$\pi$
+  voorkomen, en $n$ het aantal sneden van rang~$d$. Het bewijs gaat met
+  inductie naar~$n$. Als $n=0$, valt er niets te bewijzen. Als $n>0$, kies
+  dan een bovenste snede van rang~$d$, en laat $\pi_1$ het deel!!{proof} zijn
+  dat daarin eindigt. Volgens \olref{lem:max-cut-red-G3c} is er
+  !!a{proof}~$\pi_1'$ van dezelfde eindsequent waarin alle sneden rang $<d$
+  hebben. Vervang $\pi_1$ in~$\pi$ door $\pi_1'$. Dat geeft !!a{proof} met
+  $n-1$ sneden van rang~$d$, en de inductiehypothese is van toepassing.
+
+  Nu volgt het resultaat met inductie naar~$d$. Als $d=0$, zijn alle sneden
+  atomair, en kunnen ze volgens het vorige resultaat allemaal worden
+  verwijderd. Als $d>0$, levert het vorige resultaat een bewijs waarin alle
+  sneden van rang $d$ zijn vervangen door sneden van rang~$<d$. Omdat $d$ de
+  maximale rang van de sneden in~$\pi$ was, hebben we nu een bewijs waarin de
+  maximale rang van de sneden $<d$ is, en is de inductiehypothese van
+  toepassing.
+\end{proof}
+
+\end{document}

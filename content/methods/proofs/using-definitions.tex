@@ -1,0 +1,78 @@
+% Part: methods
+% Chapter: proofs
+% Section: using-definitions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[nl]{mth}{prf}{def}
+
+\olsection{Definities gebruiken}
+
+We zeiden al dat u vertrouwd moet zijn met alle definities die in het bewijs kunnen worden gebruikt, en dat u ze
+juist moet kunnen toepassen. Dat is echt een belangrijk punt, en het is de moeite waard er wat nauwkeuriger naar
+te kijken. Definities dienen om eigenschappen en relaties af te korten, zodat we er bondiger over kunnen spreken.
+De afkorting die wordt ingevoerd, heet het \emph{definiendum}, en wat zij afkort, is het \emph{definiens}. In
+bewijzen moeten we vaak teruggaan naar hoe het definiendum is ingevoerd, omdat we de logische structuur van het
+definiens (de lange versie waarvan de gedefinieerde term de afkorting is) nodig hebben om het bewijs rond te
+krijgen. Door definities uit te pakken, zorgt u dat u bij de kern komt: de plek waar het logisch gezien allemaal gebeurt.
+
+We beginnen met een voorbeeld. Stel dat u het volgende wilt bewijzen:
+
+\begin{prop}
+Voor alle verzamelingen $A$ en $B$ geldt $A \cup B = B \cup A$.
+\end{prop}
+
+Om het bewijs zelfs maar te kunnen beginnen, moeten we weten wat het betekent dat twee verzamelingen identiek zijn;
+dat wil zeggen, we moeten weten wat de ``$=$'' in die gelijkheid voor verzamelingen betekent. Verzamelingen zijn
+per definitie identiek wanneer ze dezelfde !!{element}s hebben. De definitie die we moeten uitpakken, luidt dus:
+
+\begin{defn}
+Verzamelingen $A$ en $B$ zijn \emph{identiek}, $A = B$, dan en slechts dan als elk !!{element} van~$A$ !!a{element}
+van~$B$ is, en omgekeerd.
+\end{defn}
+
+In deze definitie staan $A$ en~$B$ voor willekeurige verzamelingen. Wat er wordt gedefinieerd, het
+\emph{definiendum}, is de uitdrukking ``$A = B$'', en wel door de voorwaarde te geven waaronder $A = B$ waar is. Die
+voorwaarde, ``elk !!{element} van~$A$ is !!a{element} van~$B$, en omgekeerd'', is het \emph{definiens}.\footnote{In dit bijzondere geval---en heel verwarrend!---zijn de verzamelingen $A$ en $B$, als $A = B$, gewoon een en dezelfde verzameling, ook al gebruiken we er links en rechts verschillende letters voor. Maar de manieren waarop die verzameling wordt
+aangewezen, kunnen verschillen, en dat maakt de definitie niet-triviaal.} De definitie bepaalt dat $A = B$ waar is dan
+en slechts dan als (in het Nederlands wel afgekort tot ``desda'') de voorwaarde geldt.
+
+Wanneer u de definitie toepast, moet u de $A$ en $B$ uit de definitie laten overeenkomen met het geval waarmee u te
+maken hebt. In ons geval betekent het dat, wil $A \cup B = B \cup A$ waar zijn, elke $z \in A \cup B$ ook in $B \cup A$
+moet zitten, en omgekeerd. De uitdrukking $A \cup B$ in de propositie speelt de rol van~$A$ in de definitie, en $B \cup
+A$ die van~$B$. Omdat $A$ en $B$ zowel in de definitie voorkomen als in de formulering van de propositie die we bewijzen,
+maar verschillend worden gebruikt, moet u erop letten dat u de twee niet door elkaar haalt. Het zou bijvoorbeeld een
+vergissing zijn te denken dat u de propositie kunt bewijzen door te laten zien dat elk !!{element} van~$A$ !!a{element}
+van~$B$ is, en omgekeerd; daarmee zou u aantonen dat $A = B$, en niet dat $A \cup B = B \cup A$. (Bovendien kunnen $A$
+en $B$ twee willekeurige verzamelingen zijn, dus erg ver zou u niet komen: als er niets over $A$ en~$B$ wordt
+aangenomen, kunnen het heel goed verschillende verzamelingen zijn.)
+
+In het bewijs hebben we te maken met begrippen uit de verzamelingenleer, zoals vereniging. We moeten dus ook weten wat
+het symbool $\cup$ betekent om te begrijpen hoe het bewijs moet verlopen. En soms levert het uitpakken van een
+definitie nieuwe definities op die moeten worden uitgepakt. Zo is $A \cup B$ gedefinieerd als $\Setabs{z}{z \in A
+\text{ of } z \in B}$. Als u wilt bewijzen dat $x \in A \cup B$, vertelt het uitpakken van de definitie van $\cup$ u dus
+dat u moet bewijzen dat $x \in \Setabs{z}{z \in A \text{ of } z \in B}$. Nu moet u ook nog bedenken dat $x \in
+\Setabs{z}{\dots z\dots}$ dan en slechts dan als $\dots x\dots$. Als we de definitie van de notatie $\Setabs{z}{\dots z
+\dots}$ verder uitpakken, moet u dus laten zien: $x \in A$ of $x \in B$. ``Elk !!{element} van $A \cup B$ is ook
+!!a{element} van $B \cup A$'' betekent dus eigenlijk: ``voor elke $x$ geldt: als $x \in A$ of $x \in B$, dan $x \in B$ of
+$x \in A$.'' Als we de definities in de propositie helemaal uitpakken, zien we dat we het volgende moeten aantonen:
+
+\begin{prop}
+Voor alle verzamelingen $A$ en $B$ geldt: (a) voor elke $x$, als $x \in A$ of $x \in B$, dan $x \in B$ of $x \in A$, en
+(b) voor elke $x$, als $x \in B$ of $x \in A$, dan $x \in A$ of $x \in B$.
+\end{prop}
+
+Waar het om gaat, is dat het uitpakken van definities een noodzakelijk onderdeel is van het opstellen van een bewijs. Het
+is soms lastig om dat goed te doen: u moet de variabelen in de definitie en de termen in de bewering die u bewijst
+zorgvuldig uit elkaar houden en met elkaar laten overeenkomen. Het lukt alleen als u weet wat er wordt gevraagd en wat
+alle termen in de vraag betekenen; vaak zult u meer dan één definitie moeten uitpakken. In eenvoudige bewijzen zoals die
+hieronder volgt de oplossing bijna onmiddellijk uit de definities zelf. Natuurlijk zal het niet altijd zo eenvoudig zijn.
+
+\begin{prob}
+Stel dat u moet bewijzen dat $A \cap B \neq \emptyset$. Pak alle definities uit die hier voorkomen, dat wil zeggen:
+formuleer dit zo dat ``$\cap$'', ``='' en ``$\emptyset$'' er niet in voorkomen.
+\end{prob}
+
+\end{document}
