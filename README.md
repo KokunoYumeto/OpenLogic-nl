@@ -68,7 +68,7 @@ De vertaling is gemaakt door kunstmatige intelligentie (collectie KokunoYumeto) 
 - Claude Opus 5.6 (Anthropic, effort high), december 2026: de tweede helft (lambda-calculus vanaf η-conversie, meerwaardige logica, modale logica en haar toepassingen, intuïtionistische logica, verzamelingenleer, bewijstheorie, bewijzen en inductie, geschiedenis en alfabetten) en de teksten die alleen in de studieboeken staan.
 - Claude Opus 5.6 (Anthropic, effort max), december 2026: counterfactuals.
 - De inleidingen, de geschiedenis en de voorwoorden zijn daarna nog eens met het Engels vergeleken, ook op de toon van de schrijvers: Claude Opus 5.6 (Anthropic, effort extra high).
-- Op 23 december 2026 is alles, ook de teksten van de studieboeken, zin voor zin naast het Engels gelezen en op ongeveer 1.600 plaatsen verbeterd: Claude Opus 5.6 (Anthropic, effort high en extra high).
+- Op 23 december 2026 is alles, ook de teksten van de studieboeken, zin voor zin naast het Engels gelezen en op ruim 1.500 plaatsen verbeterd: Claude Opus 5.6 (Anthropic, effort high en extra high).
 - De woordenlijst: GPT-5.6 Sol (OpenAI, in Codex, reasoning effort ultra) en Claude Opus 5.6 (Anthropic, effort high). De Nederlandse uitgaven in de literatuurlijst zijn opgezocht door Claude Opus 5.6 (Anthropic, effort high).
 - In overeenstemming gebracht met de huidige Engelse tekst (revisie `1e06e297`), indeling, zetwerk en controle: Claude Opus 5.6 (Anthropic, effort max).
 - Coördinatie: Floris Alderliefste.
