@@ -20,8 +20,8 @@ men een logica door in de matrix bijvoorbeeld te bepalen dat $V^+ =
 \begin{defn}
 De \emph{logica van de paradox}~$\LogLP$ wordt gedefinieerd met de matrix:
 \begin{enumerate}
-  \item De propositionele standaardtaal $\Lang L_0$ met
-  $\lnot$, $\land$, $\lor$, $\lif$.
+  \item De deeltaal van $\Lang L_0$ die alleen
+  $\lnot$, $\land$, $\lor$ en $\lif$ bevat.
   \item De verzameling waarheidswaarden $V = \{\True, \Undef, \False\}$.
   \item $\True$ en $\Undef$ zijn aangewezen, dus $V^+ = \{\True, \Undef\}$.
   \item De waarheidsfuncties zijn dezelfde als in de sterke Kleene-logica.
@@ -31,8 +31,8 @@ De \emph{logica van de paradox}~$\LogLP$ wordt gedefinieerd met de matrix:
 \begin{defn}
 Halld\'ens \emph{logica van de onzin}~$\LogHal$ wordt gedefinieerd met de matrix:
 \begin{enumerate}
-  \item De propositionele standaardtaal $\Lang L_0$ met
-  $\lnot$, $\land$, $\lor$, $\lif$ en een $1$-plaatsig connectief~$+$.
+  \item De deeltaal van $\Lang L_0$ die alleen
+  $\lnot$, $\land$, $\lor$ en $\lif$ bevat, uitgebreid met een $1$-plaatsig connectief~$+$.
   \item De verzameling waarheidswaarden $V = \{\True, \Undef, \False\}$.
   \item $\True$ en $\Undef$ zijn aangewezen, dus $V^+ = \{\True, \Undef\}$.
   \item De waarheidsfuncties zijn dezelfde als in de zwakke Kleene-logica,
@@ -85,8 +85,10 @@ deze logica's \emph{wel} tautologieën.
   \True$.
   \begin{enumerate}
     \item Inductiebasis: $!A \ident p$. Volgens
-    \olref[syn][val]{defn:pValue} geldt $\pValue v(!A)[\LogKs]
-    = \pAssign v(p) = \pValue {v'}(!A)[\LogCL]$, en daaruit volgen zowel (a)
+    \olref[syn][val]{defn:pValue} geldt $\pValue v(!A)[\LogKs] = \pAssign v(p)$ en
+    $\pValue {v'}(!A)[\LogCL] = \pAssign {v'}(p)$, en ook
+    $\pAssign {v'}(p) = \pAssign v(p)$ als
+    $\pAssign v(p) \in \{\True, \False\}$. Daaruit volgen zowel (a)
     als~(b).
 
     Beschouw voor de inductiestap de volgende gevallen:
@@ -106,13 +108,13 @@ deze logica's \emph{wel} tautologieën.
     \begin{enumerate}
       \item Stel dat $\pValue v(!B \land !C)[\LogKs] = \False$. Volgens de
       definitie van $\tf{\land}[\LogKs]$ geldt $\pValue v(!B)[\LogKs]  =
-      \False$ of $\pValue v(!B)[\LogKs]  = \False$. Volgens de
+      \False$ of $\pValue v(!C)[\LogKs]  = \False$. Volgens de
       inductiehypothese, geval~(a), krijgen we $\pValue {v'}(!B)[\LogCL]  = \False$
       of $\pValue {v'}(!C)[\LogCL]  = \False$, dus $\pValue {v'}(!B \land
       !C)[\LogCL] = \False$.
       \item Stel dat $\pValue v(!B \land !C)[\LogKs] = \True$. Volgens de
       definitie van $\tf{\land}[\LogKs]$ geldt $\pValue v(!B)[\LogKs]  =
-      \True$ en $\pValue v(!B)[\LogKs]  = \True$. Volgens de
+      \True$ en $\pValue v(!C)[\LogKs]  = \True$. Volgens de
       inductiehypothese, geval~(b), krijgen we $\pValue {v'}(!B)[\LogCL]  = \True$
       en $\pValue {v'}(!C)[\LogCL]  = \True$, dus $\pValue {v'}(!B \land
       !C)[\LogCL] = \True$.
@@ -158,7 +160,7 @@ bijvoorbeeld als $!B$~een tautologie is.)
   \end{enumerate}
 \end{prob}
 
-Wat gebeurt er als we $\Undef$ in $\LogLuk[3]$ aanwijzen?
+Er zijn nog andere interessante logica's waarin $\Undef$ is aangewezen, zoals~$\LogRM[3]$.
 
 \begin{defn}
   De logica \emph{$3$-waardige R-mingle}~$\LogRM[3]$ wordt gedefinieerd met de matrix:
@@ -167,7 +169,17 @@ Wat gebeurt er als we $\Undef$ in $\LogLuk[3]$ aanwijzen?
     $\lfalse$, $\lnot$, $\land$, $\lor$, $\lif$.
     \item De verzameling waarheidswaarden $V = \{\True, \Undef, \False\}$.
     \item $\True$ en $\Undef$ zijn aangewezen, dus $V^+ = \{\True, \Undef\}$.
-    \item De waarheidsfuncties zijn dezelfde als in de \L ukasiewicz-logica~$\LogLuk[3]$.
+    \item De waarheidsfunctie voor~$\lif$ wordt gegeven door
+    \[
+    \begin{array}{c|ccc}
+    \tf{\lif} & \True & \Undef & \False\\
+    \hline
+    \True & \True & \False & \False\\
+    \Undef & \True & \Undef & \False\\
+    \False & \True & \True & \True
+    \end{array}
+    \]
+    en de overige waarheidsfuncties zijn dezelfde als in de \L ukasiewicz-logica~$\LogLuk[3]$ (met $\tf{\lfalse} = \False$).
   \end{enumerate}
 \end{defn}
 

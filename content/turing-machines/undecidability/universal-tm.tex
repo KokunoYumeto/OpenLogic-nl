@@ -89,6 +89,9 @@ Een opmerkelijk resultaat luidt als volgt:
   het nummer van~$\TMblank$. Aan het linkeruiteinde van deze rij
   blokken, die door $\TMblank$-symbolen op de band van~$U$ zijn
   gescheiden, schrijft zij één~$\TMstroke$: de code van~$\TMendtape$.
+  Ook voegt zij aan het einde een blok van twee $\TMstroke$'s toe voor een
+  aanvankelijk leeg vakje; telkens wanneer de gesimuleerde kop voorbij de
+  weergegeven band komt, voegt zij nog zo'n blok toe.
 
   De band van~$U$ bevat nu de index~$e$, het getal~$n$, het codenummer
   van de begintoestand (de ``huidige toestand''), het nummer van de
@@ -129,14 +132,16 @@ Een opmerkelijk resultaat luidt als volgt:
   Als in stap~\olref{find-inst} blijkt dat de beschrijving van~$M_e$
   geen instructie voor het huidige paar ``toestand''/``symbool'' bevat,
   zou $M_e$ stoppen. In dat geval wist $U$ het deel van haar band links
-  van de ``band''. Voor ieder blok van drie~$\TMstroke$'s, dat een
+  van de ``band'', en ook de code van~$\TMendtape$ aan het begin van de ``band''. Voor ieder blok van drie~$\TMstroke$'s, dat een
   $\TMstroke$ op de band van~$M_e$ voorstelt, schrijft zij een
   $\TMstroke$ aan het linkeruiteinde van haar eigen band en wist zij de
-  ``band'' geleidelijk. Daarna bevat de band van~$U$ één blok van
+  ``band'' geleidelijk. Zijn er alleen nog blokken van twee~$\TMstroke$'s
+  over, die~$\TMblank$ voorstellen, dan wist zij die ook. Daarna bevat de band van~$U$ één blok van
   $\TMstroke$'s met lengte~$m$.
   
-  Als $U$ op de ``band'' iets anders aantreft dan een blok van drie
-  $\TMstroke$'s, stopt zij onmiddellijk. De band van~$U$ bevat dan niet
+  Als $U$ op de ``band'' iets anders aantreft, wist zij de rest van de
+  ``band'', schrijft zij $\TMblank\TMstroke$ rechts van de $\TMstroke$'s die
+  zij al heeft geschreven, en stopt zij. De band van~$U$ bevat dan niet
   precies één blok van~$\TMstroke$'s, zodat haar uitvoer geen natuurlijk
   getal is. In dit geval is $f(e,n)$ dus ongedefinieerd.
 \end{proof}

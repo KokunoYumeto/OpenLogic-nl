@@ -60,12 +60,14 @@
 
 \begin{prop}
   Als $\Gamma$ zowel $\sFmla{\True}{!A}[\sigma]$ als $\sFmla{\False}{!A}[\sigma]$ bevat, voor een zekere
-  !!{formula}~$!A$ en een zeker prefix~$\sigma$, dan is $\Gamma$ onvervulbaar.
+  !!{formula}~$!A$ en een zeker prefix~$\sigma$\iftag{prvFalse}{, of als zij $\sFmla{\True}{\lfalse}[\sigma]$ bevat}{}\iftag{prvTrue}{, of als zij $\sFmla{\False}{\ltrue}[\sigma]$ bevat}{}, dan is $\Gamma$ onvervulbaar.
 \end{prop}
 
 \begin{proof}
   Er kunnen geen model~$\mModel{M}$ en interpretatie~$f$ van $P(\Gamma)$ zijn waarvoor zowel
-  $\mSat{M}{!A}[f(\sigma)]$ als $\mSat/{M}{!A}[f(\sigma)]$.
+  $\mSat{M}{!A}[f(\sigma)]$ als $\mSat/{M}{!A}[f(\sigma)]$.\iftag{prvFalse}{ Er geldt altijd
+  $\mSat/{M}{\lfalse}[f(\sigma)]$, dus kan $\mModel{M}$ ook $\sFmla{\True}{\lfalse}[\sigma]$ niet vervullen.}{}\iftag{prvTrue}{ Er geldt altijd
+  $\mSat{M}{\ltrue}[f(\sigma)]$, dus kan $\mModel{M}$ ook $\sFmla{\False}{\ltrue}[\sigma]$ niet vervullen.}{}
 \end{proof}
 
 \begin{thm}[Correctheid]
@@ -94,8 +96,7 @@ Laat $\Gamma$ de verzameling !!{signed formula}s op die tak zijn, en laat $\sFml
 !!{signed formula} zijn waarop de regel wordt toegepast. Als de regel de tak niet splitst, moeten we laten zien
 dat de uitgebreide tak, dus $\Gamma$ samen met de conclusies van de regel, nog steeds vervulbaar is. Als de
 regel de tak wel splitst, moeten we laten zien dat ten minste een van de twee takken die ontstaan vervulbaar is.
-\tagfalse{prvDiamond}
-Eerst bekijken we de mogelijke afleidingsstappen met maar één premisse.
+Eerst bekijken we de regels die de tak niet splitsen.
 \begin{enumerate}
 \item De tak wordt uitgebreid door $\TRule{\True}{\lnot}$ toe te passen op $\sFmla{\True}{\lnot !B}[\sigma] \in
   \Gamma$. Dan bevat de uitgebreide tak de !!{signed formula}s $\Gamma \cup \{\sFmla{\False}{!B}[\sigma]\}$.
@@ -108,8 +109,7 @@ Eerst bekijken we de mogelijke afleidingsstappen met maar één premisse.
   $\sFmla{\True}{!C}[\sigma]$. Stel dat $\mSat{M}{\Gamma}[f]$, en in het bijzonder $\mSat{M}{!B \land
     !C}[f(\sigma)]$. Dan $\mSat{M}{!B}[f(\sigma)]$ en $\mSat{M}{!C}[f(\sigma)]$. Dat betekent dat $\mModel{M}$
   zowel $\sFmla{\True}{!B}[\sigma]$ als $\sFmla{\True}{!C}[\sigma]$ vervult met betrekking tot~$f$.
-\item De tak wordt uitgebreid door $\TRule{\False}{\lor}$ toe te passen op $\sFmla{\False}{!B \lor !C} \in
-  \Gamma$: opgave.
+\item De tak wordt uitgebreid door $\TRule{\False}{\lor}$ toe te passen op $\sFmla{\False}{!B \lor !C}[\sigma] \in \Gamma$: opgave.
 \item De tak wordt uitgebreid door $\TRule{\False}{\lif}$ toe te passen op $\sFmla{\False}{!B \lif !C}[\sigma]
   \in \Gamma$. Dat levert twee nieuwe !!{signed formula}s op de tak op: $\sFmla{\True}{!B}[\sigma]$ en
   $\sFmla{\False}{!C}[\sigma]$. Stel dat $\mSat{M}{\Gamma}[f]$, en in het bijzonder
@@ -127,7 +127,7 @@ Eerst bekijken we de mogelijke afleidingsstappen met maar één premisse.
 
 \item De tak wordt uitgebreid door $\TRule{\False}{\Box}$ toe te passen op $\sFmla{\False}{\Box !B}[\sigma] \in
   \Gamma$:
-  \iftag{probBox}{opgave.}{dit levert een nieuwe !!{signed formula}~$\sFmla{\False}{!A}[\sigma.n]$ op, waarbij
+  \iftag{probBox}{opgave.}{dit levert een nieuwe !!{signed formula}~$\sFmla{\False}{!B}[\sigma.n]$ op, waarbij
     $\sigma.n$ een nieuw prefix op de tak is, dus $\sigma.n \notin P(\Gamma)$. Omdat $\Gamma$ vervulbaar is, zijn
     er een $\mModel{M}$ en een interpretatie~$f$ van $P(\Gamma)$ waarvoor $\mSat{M}{\Gamma}[f]$, en in het
     bijzonder $\mSat/{M}{\Box !B}[f(\sigma)]$. We moeten laten zien dat $\Gamma \cup
@@ -145,7 +145,7 @@ Eerst bekijken we de mogelijke afleidingsstappen met maar één premisse.
 \iftag{prvDiamond}{
 \item De tak wordt uitgebreid door $\TRule{\True}{\Diamond}$ toe te passen op $\sFmla{\True}{\Diamond !B}[\sigma]
   \in \Gamma$:
-  \iftag{probDiamond}{opgave.}{dit levert een nieuwe !!{signed formula}~$\sFmla{\True}{!A}[\sigma.n]$ op, waarbij
+  \iftag{probDiamond}{opgave.}{dit levert een nieuwe !!{signed formula}~$\sFmla{\True}{!B}[\sigma.n]$ op, waarbij
     $\sigma.n$ een nieuw prefix op de tak is, dus $\sigma.n \notin P(\Gamma)$. Omdat $\Gamma$ vervulbaar is, zijn
     er een $\mModel{M}$ en een interpretatie~$f$ van $P(\Gamma)$ waarvoor $\mSat{M}{\Gamma}[f]$, en in het
     bijzonder $\mSat{M}{\Diamond !B}[f(\sigma)]$. We moeten laten zien dat $\Gamma \cup
@@ -167,7 +167,7 @@ Eerst bekijken we de mogelijke afleidingsstappen met maar één premisse.
     dat wil zeggen: $\mModel{M}, f$ vervult $\sFmla{\False}{!B}[\sigma.n]$.}
   }{}%
 \end{enumerate}
-Nu bekijken we de mogelijke afleidingsstappen met twee premissen.
+Nu bekijken we de regels die de tak wel splitsen.
 \begin{enumerate}
 \item De tak wordt uitgebreid door $\TRule{\False}{\land}$ toe te passen op $\sFmla{\False}{!B \land !C}[\sigma]
   \in \Gamma$, en dat levert twee takken op: een linkertak die verdergaat met $\sFmla{\False}{!B}[\sigma]$ en een
@@ -196,7 +196,7 @@ Als $\Gamma \Proves !A$, dan $\Gamma \Entails !A$.
   $\mSat{M}{!B_i}[w]$ voor $i=1$, \dots,~$n$, maar $\mSat/{M}{!A}[w]$. Laat $f(1) = w$. Dan is $f$ een
   interpretatie van~$P(\Delta)$ in~$\mModel{M}$, en $\mModel{M}$ vervult~$\Delta$ met betrekking tot~$f$. Maar
   volgens \olref{thm:tableau-soundness} is $\Delta$ onvervulbaar, omdat $\Delta$ een gesloten !!{tableau} heeft. Dat
-  is een tegenspraak. Dus moet toch gelden dat $\Gamma \Proves !A$.
+  is een tegenspraak. Dus moet toch gelden dat $\Gamma \Entails !A$.
 \end{proof}
 
 \begin{cor}

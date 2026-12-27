@@ -48,7 +48,7 @@ is. We beschrijven daarom !!a{structure}~$\Struct{M}$ waarin $!T(M, w)$
 waar is. Haar domein is $\Nat$, en de interpretatie van alle
 $\Obj Q_q$ en~$\Obj S_\sigma$ wordt gegeven door de configuraties van~$M$
 tijdens haar berekening bij invoer~$w$. Zo geldt bijvoorbeeld
-$\Sat{M}{\Obj Q_q(\num{m}, \num{n})}$ dan en slechts dan als $T$, met invoer~$w$, na $n$ stappen in toestand~$q$ verkeert en vakje~$m$ leest.
+$\Sat{M}{\Obj Q_q(\num{m}, \num{n})}$ dan en slechts dan als $M$, met invoer~$w$, na $n$ stappen in toestand~$q$ verkeert en vakje~$m$ leest.
 Omdat volgens de aanname $!T(M, w) \Entails !E(M, w)$ en volgens de
 constructie $\Sat{M}{!T(M, w)}$, geldt $\Sat{M}{!E(M, w)}$. De uitspraak
 $\Sat{M}{!E(M, w)}$ geldt dan en slechts dan als er een
@@ -65,10 +65,10 @@ Laat $!C(M, w, n)$ de volgende !!{sentence} zijn:
 \] 
 Hierin is $q$ de toestand van $M$ op tijdstip~$n$, leest $M$ vakje~$m$
 op tijdstip~$n$ en bevat vakje~$i$ het symbool~$\sigma_i$ op
-tijdstip~$n$ voor $0 \le i \le k$. Verder is $k$ de grootste
-van twee posities: het meest rechtse bandvakje dat op tijdstip~$0$ geen
-blancosymbool bevat, en het meest rechtse vakje dat de kop gedurende de
-eerste $n$ stappen heeft bezocht.
+tijdstip~$n$ voor $0 \le i \le k$. Verder is $k$ het grootste
+van twee getallen: de lengte van de volledige invoer~$w$, en het nummer van
+het meest rechtse vakje dat de kop tot en met tijdstip~$n$ heeft bezocht
+(de beginpositie~$1$ meegerekend).
 \end{defn}
 
 \begin{lem}\ollabel{lem:halt-config-implies-halt}
@@ -79,7 +79,7 @@ dan geldt $!C(M, w, n) \Entails !E(M, w)$.
 \begin{proof}
 Stel dat $M$ bij invoer~$w$ na $n$ stappen stopt. Dan zijn er een
 toestand~$q$, een vakje~$m$ en een symbool~$\sigma$ waarvoor geldt:
-\begin{enumerate} 
+\begin{enumerate}
 \item Na $n$ stappen verkeert $M$ in toestand~$q$ en leest zij
   vakje~$m$, waarop~$\sigma$ staat.
 \item De transitiefunctie $\delta(q, \sigma)$ is ongedefinieerd.
@@ -91,8 +91,9 @@ $\Obj Q_{q}(\num{m}, \num{n})$ en~$\Obj S_{\sigma}(\num{m},
 \lexists[x][\lexists[y][(\bigvee_{\tuple{q, \sigma} \in
       X}(\Obj Q_q(x, y) \land \Obj S_\sigma(x, y)))]]
 \]
-want $\Obj Q_{q'}(\num{m}, \num{n}) \land S_{\sigma'}(\num{m}, \num{n}) \Entails \bigvee_{\tuple{q, \sigma} \in X} (\Obj Q_q(\num{m},
-\num{n}) \land \Obj S_{\sigma}(\num{m}, \num{n}))$, omdat $\tuple{q',\sigma'} \in X$.
+want $\Obj Q_q(\num{m}, \num{n}) \land \Obj S_\sigma(\num{m},
+\num{n}) \Entails \bigvee_{\tuple{q', \sigma'} \in X} (\Obj Q_{q'}(\num{m},
+\num{n}) \land \Obj S_{\sigma'}(\num{m}, \num{n}))$, omdat $\tuple{q,\sigma} \in X$.
 \end{proof}
 
 \begin{explain}
@@ -102,20 +103,26 @@ w, n) \Entails !E(M,w)$. We tonen nu aan dat voor ieder tijdstip~$n$ geldt: $!T(
 
 \begin{lem}
 \ollabel{lem:config}
-Voor iedere $n$ geldt: als $M$ na $n$ stappen niet is gestopt, dan
+Voor iedere $n$ geldt: als $M$ niet vóór de $n$-de stap is gestopt, dan
 $!T(M, w) \Entails !C(M, w, n)$.
 \end{lem}
 
 \begin{proof}
-Inductiebasis: als $n = 0$, zijn de conjuncten van $!C(M, w, 0)$ ook
-conjuncten van $!T(M, w)$ en volgen zij daar dus uit.
+Inductiebasis: als $n = 0$ en $w$ niet leeg is, zijn de conjuncten van $!C(M, w, 0)$ ook
+conjuncten van $!T(M, w)$ en volgen zij daar dus uit. Als $w$ leeg is, dan
+bevat $!C(M, w, 0)$ de conjuncten $\Obj S_\TMblank(\num{1}, \num{0})$ en
+$\lforall[x][(\num{1} < x \lif \Obj S_\TMblank(x, \num{0}))]$, terwijl
+$!T(M, w)$ de conjunct
+$\lforall[x][(\num{0} < x \lif \Obj S_\TMblank(x, \num{0}))]$ bevat. Uit deze
+laatste volgen de eerste twee, omdat volgens de axioma's voor~$<$ geldt dat
+$\num{0} < \num{1}$, en dat $\num{0} < x$ telkens als $\num{1} < x$.
 
 Inductiehypothese: als $M$ niet vóór de $n$-de stap is gestopt, dan
 $!T(M,w) \Entails !C(M, w, n)$. We moeten aantonen dat, tenzij $!C(M,
 w, n)$ een stopconfiguratie beschrijft, $!T(M, w) \Entails !C(M, w,
 n+1)$.
 
-Neem $n > 0$ en beschouw de situatie na $n$ stappen. Stel dat $M$,
+Beschouw de situatie na $n$ stappen. Stel dat $M$,
 gestart met~$w$, in toestand~$q$ verkeert en vakje~$m$ leest. Omdat $M$
 na~$n$ stappen niet stopt, moet het programma van~$M$ een instructie
 van een van de volgende drie vormen bevatten:
@@ -196,11 +203,14 @@ als oefening.)
 
 \item Stel dat er een instructie van de vorm~\olref{left} is. Volgens
   \olref[rep]{defn:tm-descr}\olref[rep]{rep-left} is dan
-\begin{align*} 
+\begin{align*}
 & \lforall[x][\lforall[y][((\Obj Q_{q}(x', y) \land \Obj
     S_{\sigma}(x', y)) \lif {}]]\\
 & \qquad (\Obj Q_{q'}(x, y') \land \Obj
-  S_{\sigma'}(x', y') \land !A(x, y))) \land {}\\& \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0}, y)) \lif {}]\\& \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
+  S_{\sigma'}(x', y') \land !A(x', y))) \land {}\\
+& \lforall[y][((\Obj Q_q(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
+    y)) \lif {}]\\
+& \qquad (\Obj Q_{q'}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
   \land !A(\num{0}, y)))
 \intertext{een conjunct van $!T(M,w)$. Als $m>0$, stel dan $l = m - 1$
   (dus $m = l+1$). Uit de eerste conjunct van de bovenstaande !!{sentence}
@@ -208,11 +218,12 @@ als oefening.)
 & (\Obj Q_{q}(\num{l}', \num{n}) \land \Obj S_{\sigma}(\num{l}', \num{n}))
 \lif {} \\
 & \qquad (\Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{l}',
-\num{n}') \land !A(\num{l}, \num{n}))
+\num{n}') \land !A(\num{l}', \num{n}))
 \intertext{Laat anders $l = m = 0$ zijn en beschouw de volgende !!{sentence},
   die uit de tweede conjunct volgt:}
-& ((\Obj Q_{q_i}(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\& \qquad (\Obj Q_{q_j}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
-!A(\num{0}, \num{n}))) 
+& ((\Obj Q_q(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\
+& \qquad   (\Obj Q_{q'}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
+!A(\num{0}, \num{n})))
 \intertext{Uit elk van beide zinnen volgt}
 &  \Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{m},
   \num{n}') \land {}\\
@@ -237,7 +248,8 @@ Werk geval~\olref[tur][und][ver]{stay} van het bewijs van
 
 \begin{prob}
 Geef !!a{derivation} van $\Obj S_{\sigma_i}(\num{i}, \num{n}')$ uit
-$\Obj S_{\sigma_i}(\num{i}, \num{n})$ en $!A(m, n)$
+$\Obj S_{\sigma_i}(\num{i}, \num{n})$ en $!A(\num{m}, \num{n})$, samen met
+de axioma's voor~$<$ in~$!T(M, w)$
 (onder de aanname $i \neq m$, dus $i < m$ of $m < i$).
 \end{prob}
 

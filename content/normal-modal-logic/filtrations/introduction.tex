@@ -49,7 +49,7 @@ dan geldt telkens wanneer er een model is waarin $!A$ niet waar is, dat $!A$ ook
 eindige model niet waar is. Dat eindige model duikt op in onze lijst van alle eindige modellen, en zo
 zullen we van elke formule die niet geldig is, uiteindelijk vaststellen dat zij dat niet is. Als de
 formule geldig is, stopt onze procedure niet. Stel dat we bovendien kunnen laten zien dat het eindige
-model dat onze procedure oplevert een maximale grootte heeft, en dat dit maximum alleen afhangt van de
+model dat onze procedure oplevert een maximale grootte heeft, en dat dit maximum kan worden berekend uit de
 !!{formula}~$!A$. Dan hebben we een grootte tot waar we eindige modellen moeten nagaan bij het zoeken
 naar tegenmodellen. Als we dan nog geen tegenmodel hebben gevonden, is er geen. Onze procedure zal de
 vraag ``is $!A$ geldig?'' dan inderdaad voor elke !!{formula}~$!A$ beslissen.
@@ -59,8 +59,8 @@ Een strategie die vaak werkt om oneindige structuren in eindige structuren om te
 ``identificeren''. Als er in~$\mModel{M}$ oneindig veel werelden zijn die zich in de relevante
 opzichten hetzelfde gedragen, dan kunnen we \emph{alle} werelden misschien onderbrengen in eindig veel
 (mogelijk oneindige) ``klassen'' van zulke werelden. Met andere woorden, we kunnen proberen de
-verzameling werelden op de juiste manier te verdelen, namelijk zo dat elke klasse oneindig veel
-werelden bevat, maar er maar eindig veel klassen zijn. Dan definiëren we een nieuw
+verzameling werelden op de juiste manier te verdelen, namelijk zo dat er maar eindig veel klassen zijn, die elk oneindig veel
+werelden kunnen bevatten. Dan definiëren we een nieuw
 model~$\mModel{M^*}$ met de klassen als werelden. Eindig veel klassen in het oude model geven ons
 eindig veel werelden in het nieuwe model, dus een eindig model. De klasse waarin een wereld~$w$ zit,
 noemen we~$[w]$. We zullen willen dat $\mSat{M}{!A}[w]$ dan en slechts dan als
@@ -69,17 +69,16 @@ dat was. Daarvoor moeten we zowel de verdeling in klassen als de toegankelijkhei
 van~$\mModel{M^*}$ op de juiste manier definiëren.
 
 Om te zien hoe dit in zijn werk gaat, stellen we ons eerst voor dat er geen toegankelijkheidsrelatie
-is. $\mSat{M}{\Box !B}[w]$ dan en slechts dan als voor een zekere $v \in W$ geldt dat $\mSat{M}{\Box
-  !B}[v]$, en hetzelfde geldt voor $\mModel{M^*}$, maar dan met $[w]$ en $[v]$. Laten we als eerste
-poging zeggen dat twee werelden $u$ en $v$ equivalent zijn (tot dezelfde klasse behoren) als ze voor
-alle !!{propositional variable}s in~$\mModel{M}$ overeenstemmen, dus als $\mSat{M}{p}[u]$ dan en
+is. Dan geldt $\mSat{M}{\Box !B}[w]$ dan en slechts dan als voor elke $v \in W$ geldt dat $\mSat{M}{!B}[v]$, en hetzelfde geldt voor $\mModel{M^*}$, maar dan met $[w]$ en $[v]$. Laten we als eerste
+poging zeggen dat twee werelden $u$ en $v$ equivalent zijn (tot dezelfde klasse behoren) als ze overeenstemmen voor
+alle !!{propositional variable}s die in~$!A$ voorkomen, dus als voor elk van die variabelen~$p$ geldt dat $\mSat{M}{p}[u]$ dan en
 slechts dan als $\mSat{M}{p}[v]$. Laat $V^*(p) = \Setabs{[w]}{\mSat{M}{p}[w]}$. We willen laten zien
 dat $\mSat{M}{!A}[w]$ dan en slechts dan als $\mSat{M^*}{!A}[{[w]}]$. Dat zouden we uiteraard met
 inductie bewijzen. Het basisgeval zou $!A \equiv p$ zijn. Stel eerst dat $\mSat{M}{p}[w]$. Dan geldt
-per definitie $[w] \in V^*$, dus $\mSat{M^*}{p}[{[w]}]$. Stel nu dat $\mSat{M^*}{p}[{[w]}]$. Dat
+per definitie $[w] \in V^*(p)$, dus $\mSat{M^*}{p}[{[w]}]$. Stel nu dat $\mSat{M^*}{p}[{[w]}]$. Dat
 betekent dat $[w] \in V^*(p)$, dus dat voor een zekere $v$ die equivalent is met~$w$ geldt dat
-$\mSat{M}{p}[v]$. Maar ``$w$ is equivalent met $v$'' betekent ``$w$ en $v$ maken precies dezelfde
-!!{propositional variable}s waar'', dus $\mSat{M}{p}[w]$. Nu de inductiestap, bijvoorbeeld voor $!A
+$\mSat{M}{p}[v]$. Maar ``$w$ is equivalent met $v$'' betekent ``$w$ en $v$ maken van de in~$!A$ voorkomende
+!!{propositional variable}s precies dezelfde waar'', dus $\mSat{M}{p}[w]$. Nu de inductiestap, bijvoorbeeld voor $!A
 \ident \lnot !B$. Dan $\mSat{M}{\lnot !B}[w]$ dan en slechts dan als $\mSat/{M}{!B}[w]$, dan en
 slechts dan als $\mSat/{M^*}{!B}[{[w]}]$ (volgens de inductiehypothese), dan en slechts dan als
 $\mSat{M^*}{\lnot !B}[{[w]}]$. Voor de andere niet-modale operatoren gaat het analoog. Het werkt ook
@@ -93,7 +92,7 @@ toegankelijkheidsrelatie~$R^*$ ervan voldoet aan de voorwaarden die nodig zijn o
 inductiebewijs te laten slagen. Dan zal elke filtratie~$\mModel{M^*}$ de !!{formula}~$!A$ waar maken in $[w]$ dan en slechts dan als $\mModel{M}$ de !!{formula}~$!A$ waar maakt in~$w$. Nu moeten we echter ook laten zien dat er
 filtraties \emph{zijn}, dus dat we~$R^*$ zo kunnen definiëren dat aan de vereiste voorwaarden is
 voldaan. Om dit te laten werken moeten we echter eisen dat werelden $u$, $v$ pas als equivalent gelden
-als ze niet alleen voor alle !!{propositional variable}s overeenstemmen, maar voor alle
+als ze niet alleen voor alle !!{propositional variable}s in~$!A$ overeenstemmen, maar voor alle
 sub!!{formula}s van~$!A$. Omdat $!A$ maar eindig veel sub!!{formula}s heeft, garandeert dit nog steeds
 dat de filtratie eindig is. Er is niet maar één manier om een filtratie te definiëren, en om te
 bereiken dat de toegankelijkheidsrelatie van de filtratie de vereiste eigenschappen heeft (reflexief,

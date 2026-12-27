@@ -70,7 +70,8 @@ De vertaling is gemaakt door kunstmatige intelligentie (collectie KokunoYumeto) 
 - De inleidingen, de geschiedenis en de voorwoorden zijn daarna nog eens met het Engels vergeleken, ook op de toon van de schrijvers: Claude Opus 5.6 (Anthropic, effort extra high).
 - Op 23 december 2026 is alles, ook de teksten van de studieboeken, zin voor zin naast het Engels gelezen en op ruim 1.500 plaatsen verbeterd: Claude Opus 5.6 (Anthropic, effort high en extra high).
 - De woordenlijst: GPT-5.6 Sol (OpenAI, in Codex, reasoning effort ultra) en Claude Opus 5.6 (Anthropic, effort high). De Nederlandse uitgaven in de literatuurlijst zijn opgezocht door Claude Opus 5.6 (Anthropic, effort high).
-- In overeenstemming gebracht met de huidige Engelse tekst (revisie `1e06e297`), indeling, zetwerk en controle: Claude Opus 5.6 (Anthropic, effort max).
+- In overeenstemming gebracht met de huidige Engelse tekst (revisie `b7816c38`), indeling, zetwerk en controle: Claude Opus 5.6 (Anthropic, effort max).
+- De verbeteringen die Richard Zach op 25 december 2026 in het Engels aanbracht, vertaald: Claude Opus 5.6 (Anthropic, effort high); naast het Engels nagelezen: Claude Opus 5.6 (Anthropic, effort medium).
 - Coördinatie: Floris Alderliefste.
 
 De eerdere uitgaven staan onder [Releases](https://github.com/KokunoYumeto/OpenLogic-nl/releases); de bestanden van november 2026 staan in de tak [archive/edition-2026-11](https://github.com/KokunoYumeto/OpenLogic-nl/tree/archive/edition-2026-11).

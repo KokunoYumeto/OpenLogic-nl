@@ -35,7 +35,7 @@
   bij invoer~$w$ werkelijk stopt, kunnen we op dezelfde manier echter
   een eindig model~$\Struct M'$ construeren. Stel dat $M$, gestart met
   invoer~$w$, na~$k$ stappen stopt. Neem voor het domein~$\Domain{M'}$
-  de verzameling $\{0, \dots, n\}$, waarbij $n$ het grootste is van $k$ en de lengte van~$w$, en stel
+  de verzameling $\{0, \dots, n\}$, waarbij $n$ gelijk is aan het grootste van $k$ en de lengte van~$w$, plus~$1$, en stel
   \[
     \Assign{\prime}{M'}(x) = 
     \begin{cases}
@@ -70,8 +70,9 @@
 
   \begin{prob}
     Laat $M$ een turingmachine zijn met als enige toestand $q_0$ en als
-    enige instructie $\delta(q_0,\TMblank) = \tuple{q,\TMblank,\TMstay}$. Laat $\Domain{M''} = \{0, 1, 2\}$,
-    $\Assign{\prime}{M''}(0) = \Assign{\prime}{M'}(1) = 1$ en
+    enige instructie $\delta(q_0,\TMblank) = \tuple{q_0,\TMblank,\TMstay}$. Laat $\Domain{M''} = \{0, 1, 2\}$,
+    $\Assign{\prime}{M''}(0) =
+    \Assign{\prime}{M''}(1) = 1$ en
     $\Assign{\prime}{M''}(2) = 2$, en
     $\Assign{<}{M''} = \{\tuple{0,1}, \tuple{1,1}, \tuple{2,2}\}$.
     Definieer $\Assign{\Obj Q_{q_0}}{M''}$, $\Assign{\Obj
@@ -81,7 +82,7 @@
     $\delta(q_0, \TMendtape)$ ongedefinieerd is. Zorg ervoor dat
     \begin{align*}
     & \Obj Q_{q_0}(\num{1}, \num{n}) \land \Obj S_{\TMendtape}(\num{0}, \num{n})
-      \land 
+      \land
       \lforall[x][(\num{0} < x \lif \Obj S_\TMblank(x, \num{n}))] \text{\quad voor alle $n \in \Nat$}\\
     & \lexists[y][(\Obj Q_{q_0}(\num{0}, y) \land \Obj S_{\TMendtape}(\num{0}, y))]
     \end{align*}
@@ -176,21 +177,21 @@ voor turingmachine~$M$ en invoer~$w$.
   \olref[ver]{lem:halt-if-valid}, behalve dat
   \begin{align*}
     \Domain{M'} & = \{0, \dots, n\},\\
-    \Assign{\prime}{M'}(x) & = 
+    \Assign{\prime}{M'}(x) & =
     \begin{cases}
       x + 1 &\text{als $x < n$}\\
       n &\text{anders,}
     \end{cases} \\
     \tuple{x,y} \in \Assign{<}{M'} &\text{dan en slechts dan als $x < y$ of $x = y = n$,}
   \end{align*}
-  waarbij $n = \max(k,\len{w})$ en $k$~het kleinste getal is waarvoor
+  waarbij $n = \max(k,\len{w}) + 1$ en $k$~het kleinste getal is waarvoor
   $M$, gestart met invoer~$w$, na~$k$ stappen is gestopt. De verificatie
   dat $\Sat{M'}{!T'(M,w) \land !E(M,w)}$ laten we als oefening.
 \end{proof}
 
 \begin{prob}
   Voltooi het bewijs van \olref[tur][und][tra]{lem:halts-sat} door te
-  bewijzen dat $\Sat{M'}{!T(M,w) \land E(M,w)}$.
+  bewijzen dat $\Sat{M'}{!T'(M,w) \land !E(M,w)}$.
 \end{prob}
 
 \begin{lem}\ollabel{lem:sat-halts}
@@ -201,13 +202,14 @@ voor turingmachine~$M$ en invoer~$w$.
 \begin{proof}
   We bewijzen de contrapositie. Stel dat $M$, gestart met~$w$, niet
   stopt. Als $!T'(M,w) \land !E(M,w)$ in het geheel geen model heeft,
-  zijn we klaar. Neem dus aan dat $\Struct{M}$ een model is van $!T(M,w) \land !E(M, w)$. We moeten aantonen dat dit model niet
+  zijn we klaar. Neem dus aan dat $\Struct{M}$ een model is van $!T'(M,w) \land !E(M, w)$. We moeten aantonen dat dit model niet
   eindig kan zijn.
   
   Net als in \olref[ver]{lem:config} kunnen we bewijzen dat, als~$M$ bij invoer~$w$ na~$n$ stappen niet is gestopt, dan
-  $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$. Omdat $M$ bij
+  $!T'(M,w) \Entails !C(M, w, n)$, en ook
+  $!T'(M,w) \Entails !B(\num{n})$ als $n > 0$. Omdat $M$ bij
   invoer~$w$ niet stopt, geldt
-  $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$ voor alle $n \in \Nat$. Merk op dat volgens \olref[rep]{prop:mlessk}
+  $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$ voor alle $n > 0$. Merk op dat volgens \olref[rep]{prop:mlessk}
   $!T'(M,w) \Entails \num{k} < \num{n}$ geldt voor alle~$k < n$. Verder geldt
   $!B(\num{n}) \Entails \num{k} < \num{n} \lif
   \eq/[\num{k}][\num{n}]$. Bijgevolg geldt
@@ -219,7 +221,7 @@ voor turingmachine~$M$ en invoer~$w$.
 \end{proof}
 
 \begin{prob}
-  Voltooi het bewijs van \olref[tur][und][tra]{lem:sat-halts} door te bewijzen dat, als~$M$ bij invoer~$w$ na~$n$ stappen niet is gestopt,
+  Voltooi het bewijs van \olref[tur][und][tra]{lem:sat-halts} door te bewijzen dat, als~$M$ bij invoer~$w$ na~$n$ stappen niet is gestopt en $n > 0$,
   dan $!T'(M,w) \Entails !B(\num{n})$.
 \end{prob}
 

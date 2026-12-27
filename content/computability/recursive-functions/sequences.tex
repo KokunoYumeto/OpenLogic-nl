@@ -147,7 +147,10 @@ een getal~$x$ is. Dan heeft $s$ hoogstens $k$ priemfactoren, elk
 hoogstens~$p_{k-1}$ en elk verheven tot ten hoogste $x+1$ in de
 priemfactorisatie van~$s$. Als we dus definiëren
 \[
-\fn{sequenceBound}(x,k) = p_{k-1}^{k \cdot (x+1)},
+\fn{sequenceBound}(x,k) = \begin{cases}
+1 & \text{als $k=0$},\\
+p_{k-1}^{k \cdot (x+1)} & \text{als $k>0$},
+\end{cases}
 \]
 dan is de getalcode van de hierboven beschreven rij~$s$ hoogstens
 $\fn{sequenceBound}(x,k)$.
@@ -161,8 +164,9 @@ een grens voor het zoekbereik. De volgende formule voldoet:
   \fn{concat}(s,t) = {} & \bmin{v < \fn{sequenceBound}(s+t,\len{s} +
     \len{t})}{} \\
   & \quad(\len{v} = \len{s} + \len{t} \land {}\\
-    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i) \land {} \\
-& \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})}
+    & \qquad \bforall{i < \len{v}}{(p_i \mid v)} \land {} \\
+    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i)} \land {} \\
+      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})
 \end{align*}
 
 \begin{prob}
@@ -185,7 +189,8 @@ met de eigenschap dat
 \begin{prop}
   \ollabel{prop:subseq}
   De functie $\fn{subseq}(s, i, n)$, die de deelrij van $s$ met
-  lengte~$n$ vanaf het $i$-de element geeft, is primitief recursief.
+  lengte~$n$ vanaf het $i$-de element geeft, of $0$ als zo'n deelrij niet
+  bestaat, is primitief recursief.
 \end{prop}
 
 \begin{proof}
