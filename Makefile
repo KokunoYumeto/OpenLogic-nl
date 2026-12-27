@@ -38,8 +38,10 @@ clean-all:
 
 index.html: FORCE_MAKE
 	cp INDEX.md index-nl.md
-	echo "<h2>Delen, hoofdstukken, paragrafen</h2>" >> index-nl.md
-	../../misc/htmltoc content content | sed -e "1d" -e 's/\.pdf>/-nl.pdf>/g' >> index-nl.md
+# The list of every part, chapter and section is left out: its links need a PDF of every section (make everything).
+# To print it again, take the # off the next two lines.
+#	echo "<h2>Delen, hoofdstukken, paragrafen</h2>" >> index-nl.md
+#	../../misc/htmltoc content content | sed -e "1d" -e 's/\.pdf>/-nl.pdf>/g' >> index-nl.md
 	echo "<p>Git-revisie <code>" >> index-nl.md
 	grep shash .git/gitHeadInfo.gin |sed 's/[^{]*{\([^}]*\)},/\1/' >>index-nl.md
 	grep authsdate .git/gitHeadInfo.gin |sed 's/[^{]*{\([^}]*\)},/(\1)/' >> index-nl.md
