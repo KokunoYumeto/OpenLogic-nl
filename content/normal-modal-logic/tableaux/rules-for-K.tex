@@ -15,8 +15,8 @@ propositionele !!{tableau}s met tekens; alleen staan er nu prefixen bij. Pas je 
 regel toe op een !!{formula} met een teken $\sFmla{S}{!A}[\sigma]$, dan krijgen de
 nieuwe !!{formula}s ook het prefix~$\sigma$. Dat is ook logisch. Als bijvoorbeeld
 $!A \land !B$ waar is in (de wereld die wordt aangewezen door)~$\sigma$, dan zijn
-$!A$ en $!B$ waar in~$\sigma$ (en niet in een andere wereld). De propositionele
-regels staan bij elkaar in \olref{tab:prop-rules}.
+$!A$ en $!B$ waar in~$\sigma$ (over andere werelden zegt de regel niets). De propositionele
+regels staan bij elkaar in \olref{tab:prop-rules}.\iftag{prvIff}{ (We zien $!A \liff !B$ als afkorting van $(!A \lif !B) \land (!B \lif !A)$.)}{}
 
 \begin{table}
   \[\def\arraystretch{3}\begin{array}{|c|c|}
@@ -86,6 +86,7 @@ dus gesloten als er voor een of ander prefix $\sigma$ en een of andere
 \[
 \sFmla{\True}{!A}[\sigma] \quad\text{en}\quad \sFmla{\False}{!A}[\sigma]
 \]
+\iftag{prvFalse}{Een tak is ook gesloten als er voor een of ander prefix $\sigma$ de formule $\sFmla{\True}{\lfalse}[\sigma]$ op staat.}{}\iftag{prvTrue}{ Een tak is ook gesloten als er voor een of ander prefix $\sigma$ de formule $\sFmla{\False}{\ltrue}[\sigma]$ op staat.}{}
 
 Voor de aannamen gelden ook dezelfde regels als bij gewone !!{tableau}s, met één
 verschil: aannamen krijgen altijd het prefix~$1$. (Het maakt niet uit welk prefix
@@ -196,7 +197,7 @@ echt nodig. Anders zou dit als een gesloten !!{tableau} tellen:
             [\pFmla{\False}{\lnot\formula{A}}{1.1},
               just = {\TRule{\False}{\Diamond}[4]}
               [\pFmla{\True}{\formula{A}}{1.1},
-                  just ={\TRule{\True}{\lnot}[5]}, close]
+                  just ={\TRule{\False}{\lnot}[5]}, close]
             ]
           ]
         ]
@@ -224,7 +225,7 @@ dit een gesloten tableau zijn: \iftag{notprvBox,notprvDiamond}{
   \begin{oltableau}
     [\pFmla{\True}{\lnot\Box\lnot \formula{A}}{1}, just = \TAss
       [\pFmla{\False}{\Box \formula{A}}{1}, just = \TAss
-        [\pFmla{\False}{\formula{A}}{1.1}, just = {\TRule{\True}{\Box}[2]}
+        [\pFmla{\False}{\formula{A}}{1.1}, just = {\TRule{\False}{\Box}[2]}
           [\pFmla{\False}{\Box\lnot\formula{A}}{1},
             just ={\TRule{\True}{\lnot}[1]}
             [\pFmla{\False}{\lnot\formula{A}}{1.1},

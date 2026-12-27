@@ -115,7 +115,10 @@ Het komt straks goed van pas als we een grens hebben voor de getalcode van een r
 elk element kleiner dan of gelijk aan een getal~$x$ is. Dan heeft $s$ hoogstens $k$ priemfactoren, die elk hoogstens~$p_{k-1}$ zijn, en die in de priemfactorisatie van~$s$ elk een exponent van
 hoogstens $x+1$ hebben. Met andere woorden: als we definiëren
 \[
-\fn{sequenceBound}(x,k) = p_{k-1}^{k \cdot (x+1)},
+\fn{sequenceBound}(x,k) = \begin{cases}
+1 & \text{als $k=0$},\\
+p_{k-1}^{k \cdot (x+1)} & \text{als $k>0$},
+\end{cases}
 \]
 dan is de getalcode van zo'n rij~$s$ hoogstens~$\fn{sequenceBound}(x,k)$.
 
@@ -125,8 +128,9 @@ Met zo'n grens voor rijen kunnen we nieuwe functies definiëren met begrensd zoe
   \fn{concat}(s,t) = {} & \bmin{v < \fn{sequenceBound}(s+t,\len{s} +
     \len{t})}{} \\
   & \quad(\len{v} = \len{s} + \len{t} \land {}\\
-    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i) \land {} \\
-      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})}
+    & \qquad \bforall{i < \len{v}}{(p_i \mid v)} \land {} \\
+    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i)} \land {} \\
+      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})
 \end{align*}
 
 
@@ -147,7 +151,7 @@ Laat zien dat er een primitief recursieve functie~$\fn{tail}(s)$ is met de eigen
 
 \begin{prop}
   \ollabel{prop:subseq}
-  De functie $\fn{subseq}(s, i, n)$, die het stuk van de rij $s$ geeft dat bij het $i$-de element begint en lengte~$n$ heeft, is primitief recursief.
+  De functie $\fn{subseq}(s, i, n)$, die het stuk van de rij $s$ geeft dat bij het $i$-de element begint en lengte~$n$ heeft, of $0$ als er niet zo'n stuk is, is primitief recursief.
 \end{prop}
 
 \begin{proof}

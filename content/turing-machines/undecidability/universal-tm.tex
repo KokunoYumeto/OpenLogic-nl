@@ -69,6 +69,9 @@ Het volgende resultaat is opmerkelijk:
   nog: het nummer van het symbool $\TMstroke$ is~$3$, terwijl $1$ het nummer van~$\TMendtape$ is,
   en $2$ dat van~$\TMblank$). Aan het linkereind van die rij blokken (die op de band van~$U$ door
   $\TMblank$'s zijn gescheiden) schrijft ze één~$\TMstroke$, de code voor~$\TMendtape$.
+  Achteraan zet ze ook nog een blok van twee streepjes, voor een eerste leeg vakje. En telkens
+  als de gesimuleerde kop voorbij het stuk band komt dat is weergegeven, zet ze er nog zo'n
+  blok achter.
 
   Op de band van~$U$ staat nu: de index~$e$, het getal~$n$, het codenummer van de begintoestand (de
   ``huidige toestand''), het nummer van de beginpositie van de kop, dus~$1$ (de ``huidige positie
@@ -97,13 +100,15 @@ Het volgende resultaat is opmerkelijk:
 
   Blijkt er in stap~\olref{find-inst} in de beschrijving van~$M_e$ geen instructie te staan voor
   het huidige paar ``toestand''/``symbool'', dan zou $M_e$ stoppen. In dat geval wist $U$ het deel
-  van haar band dat links van de ``band'' staat. Voor elk blok van drie~$\TMstroke$'s (dat op de
+  van haar band dat links van de ``band'' staat, en ook de code voor~$\TMendtape$ aan het begin
+  van de ``band''. Voor elk blok van drie~$\TMstroke$'s (dat op de
   band van $M_e$ één~$\TMstroke$ voorstelt) schrijft ze een $\TMstroke$ aan het linkereind van haar
-  eigen band, en stukje bij beetje wist ze de ``band''. Als ze klaar is, staat er op de band
+  eigen band, en stukje bij beetje wist ze de ``band''. Zijn er alleen nog blokken van
+  twee~$\TMstroke$'s over (die~$\TMblank$ voorstellen), dan wist ze die ook. Als ze klaar is, staat er op de band
   van~$U$ één blok~$\TMstroke$'s van lengte~$m$.
   
-  Komt $U$ op de ``band'' iets anders tegen dan een blok van drie~$\TMstroke$'s, dan stopt ze
-  meteen. Omdat er dan niet één enkel blok~$\TMstroke$'s op de band van~$U$ staat, is haar uitvoer
+  Komt $U$ op de ``band'' iets anders tegen, dan wist ze de rest van de ``band'', schrijft ze
+  $\TMblank\TMstroke$ rechts van de $\TMstroke$'s die ze al heeft geschreven, en stopt ze. Omdat er dan niet één enkel blok~$\TMstroke$'s op de band van~$U$ staat, is haar uitvoer
   geen natuurlijk getal. In dat geval is $f(e,n)$ dus niet gedefinieerd.
 \end{proof}
 

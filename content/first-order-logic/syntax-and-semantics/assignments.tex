@@ -71,7 +71,8 @@ gaat net zo.
     \in \Assign{R}{M}.
     \]
     Volgens \olref{prop:valindep} is $\Value{t_i}{M}[s_1] = \Value{t_i}{M}[s_2]$ voor $i = 1$, \dots,~$k$. Dus is ook
-    $\langle \Value{t_i}{M}[s_2], \ldots, \Value{t_k}{M}[s_2] \rangle \in \Assign{R}{M}$, en dus geldt
+    $\langle \Value{t_1}{M}[s_2], \ldots, \Value{t_k}{M}[s_2] \rangle
+    \in \Assign{R}{M}$, en dus geldt
     $\Sat{M}{\indfrm}[s_2]$.}
 \item
   \indcase{!A}{\eq[t_1][t_2]}{stel dat $\Sat{M}{\indfrm}[s_1]$. Dan is
@@ -79,7 +80,7 @@ gaat net zo.
     \begin{align*}
       \Value{t_1}{M}[s_2] & = \Value{t_1}{M}[s_1]
       & \text{(volgens \olref{prop:valindep})} \\
-      & = \Value{t_2}{M}[s_1] 
+      & = \Value{t_2}{M}[s_1]
       & \text{(omdat $\Sat{M}{\eq[t_1][t_2]}[s_1]$)}\\
       &= \Value{t_2}{M}[s_2]
       & \text{(volgens \olref{prop:valindep}).}
@@ -88,7 +89,7 @@ gaat net zo.
 \end{enumerate}
 
 Neem nu aan dat $\Sat{M}{!B}[s_1]$ geldt precies als $\Sat{M}{!B}[s_2]$ geldt, voor alle !!{formula}s $!B$ die eenvoudiger zijn
-dan~$!A$. In de inductiestap onderscheiden we gevallen naar het !!{main operator} van~$!A$. We laten van het precies-als telkens
+dan~$!A$ en alle toekenningen $s_1$ en $s_2$ die het eens zijn over de vrije variabelen van~$!B$. In de inductiestap onderscheiden we gevallen naar het !!{main operator} van~$!A$. We laten van het precies-als telkens
 alleen de richting van links naar rechts zien; het bewijs van de andere richting gaat net zo. In alle gevallen behalve die met de
 kwantoren passen we de inductiehypothese toe op sub-!!{formula}s~$!B$ van~$!A$. De vrije variabelen van~$!B$ zitten bij die
 van~$!A$. Zijn $s_1$ en $s_2$ het dus eens over de vrije variabelen van~$!A$, dan zijn ze het ook eens over die van~$!B$, en dan
@@ -141,7 +142,8 @@ geldt de inductiehypothese voor~$!B$.
     \indcase!{!A}{\lforall[x][!B]}{}}{%
     \indcase{!A}{\lforall[x][!B]}{als $\Sat{M}{\indfrm}[s_1]$, dan geldt $\Sat{M}{!B}[\Subst{s_1}{m}{x}]$ voor elke $m \in \Domain{M}$. We willen laten zien dat
       dan ook $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$ geldt voor elke $m \in \Domain{M}$. Neem dus een willekeurige $m \in \Domain{M}$, en
-      kijk naar $s_1' = \Subst{s}{m}{x}$ en $s_2' = \Subst{s}{m}{x}$. We weten dat $\Sat{M}{!B}[s_1']$. De vrije variabelen
+      kijk naar $s_1' = \Subst{s_1}{m}{x}$ en $s_2' =
+      \Subst{s_2}{m}{x}$. We weten dat $\Sat{M}{!B}[s_1']$. De vrije variabelen
       van~$!B$ zitten bij $x_1$, \dots, $x_n$ en~$x$. Er geldt $s_1'(x_i) = s_2'(x_i)$, want $s_1'$ en $s_2'$ zijn $x$-varianten van
       $s_1$ en~$s_2$, en het was gegeven dat $s_1(x_i) = s_2(x_i)$. En er geldt $s_1'(x) = s_2'(x) = m$, want zo hebben we $s_1'$
       en~$s_2'$ gedefinieerd. Dan geldt de inductiehypothese voor~$!B$ en~$s_1'$, $s_2'$, en dus geldt $\Sat{M}{!B}[s_2']$. Dat
@@ -223,7 +225,7 @@ Bewijs \olref[fol][syn][ass]{prop:sat-quant}.
 
 \begin{prob}
 \DeclareRobustCommand{\VDash}{\mathrel{||}\joinrel\Relbar}  
-Stel dat de taal~$\Lang L$ geen !!{function}s heeft. Bij een !!{structure}~$\Struct M$, !!a{constant}~$c$ en een $a \in \Domain M$ definiëren we $\Struct M[a/c]$ als de !!{structure} die
+Stel dat de taal~$\Lang L$ oneindig veel !!{constant}s heeft, maar geen !!{function}s. Bij een !!{structure}~$\Struct M$, !!a{constant}~$c$ en een $a \in \Domain M$ definiëren we $\Struct M[a/c]$ als de !!{structure} die
 precies zo is als~$\Struct M$, behalve dat $\Assign{c}{M[a/c]} = a$. We definiëren $\Struct M \VDash !A$ voor !!{sentence}s~$!A$ zo:
 \begin{enumerate}
 \tagitem{prvFalse}{%
@@ -269,7 +271,7 @@ precies zo is als~$\Struct M$, behalve dat $\Assign{c}{M[a/c]} = a$. We definië
   {\indfrm}$ precies als er een $a \in \Domain M$ is waarvoor $\Struct{M[a/c]} \VDash \Subst{!B}{c}{x}$, waarbij $c$ niet
       in~$!B$ voorkomt.}}{}
 \end{enumerate}
-Stel dat $x_1$, \dots, $x_n$ alle vrije !!{variable}s in~$!A$ zijn, dat $c_1$, \dots, $c_n$ constantsymbolen zijn die niet in~$!A$
+Stel dat $x_1$, \dots, $x_n$ alle vrije !!{variable}s in~$!A$ zijn, dat $c_1$, \dots, $c_n$ onderling verschillende constantsymbolen zijn die niet in~$!A$
 staan, dat $a_1$, \dots, $a_n \in \Domain M$, en dat $s(x_i) = a_i$.
 
 Laat zien dat $\Sat{M}{!A}[s]$ geldt precies als $\Struct M[a_1/c_1,\dots,a_n/c_n]

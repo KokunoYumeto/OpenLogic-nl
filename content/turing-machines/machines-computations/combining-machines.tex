@@ -32,7 +32,7 @@ turingmachine $M \frown M'$ die dat allemaal doet, maak je zo:
     \item De transitiefunctie is deze functie $\delta''$:
     \[\delta''(q,\sigma) =
     \begin{cases}
-      \delta(q,\sigma) & \text{als $q \in Q$}\\
+      \delta(q,\sigma) & \text{als $q \in Q$ en $\delta(q,\sigma)$ gedefinieerd is}\\
       \delta'(q,\sigma) & \text{als $q \in Q'$}\\
       \tuple{q_0', \sigma, \TMstay} & \text{als $q \in Q$ en
       $\delta(q,\sigma)$ niet gedefinieerd is}
@@ -143,15 +143,17 @@ we geen twee begintoestanden. Het diagram wordt dan zoals in \olref{fig:combined
 
 \begin{prop}
     Stel dat $M$ en $M'$ gedisciplineerd zijn, dat $M$ de functie $f\colon
-    \Nat^k \to \Nat$ berekent, en $M'$ de functie $f'\colon \Nat \to \Nat$. Dan is
-    $M \frown M'$ gedisciplineerd, en berekent ze~$\comp{f}{f'}$.
+    \Nat^k \to \Nat$ berekent, en $M'$ de functie $f'\colon \Nat \to \Nat$. Dan berekent
+    $M \frown M'$ de functie~$\comp{f}{f'}$. Hebben $M$ en $M'$ hetzelfde
+    bandalfabet, dan is $M \frown M'$ ook gedisciplineerd.
 \end{prop}
 
 \begin{proof}
     Omdat $M$ gedisciplineerd is, leest de kop vakje~$1$ als $M$ stopt met
     uitvoer~$f(n_1,\dots,n_k) = m$. Gaan we dan naar de begintoestand van~$M'$, dan
-    stopt de machine met uitvoer $f'(m)$, en leest de kop weer vakje~$1$. Ook aan de
-    andere voorwaarden van \olref[dis]{defn:disciplined} is voldaan.
+    stopt de machine met uitvoer $f'(m)$, en leest de kop weer vakje~$1$. Zijn de
+    bandalfabetten gelijk, dan is ook aan de andere voorwaarden van
+    \olref[dis]{defn:disciplined} voldaan.
 \end{proof}
 
 \begin{prob}

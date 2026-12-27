@@ -23,10 +23,12 @@ toegankelijkheidsrelatie, en daarnaast een eenplaatsig !!{predicate}~$P_i$
 voor elke !!{propositional variable}~$\Obj p_i$ die in~$!A$ voorkomt.
 
 \begin{defn}
-  De \emph{standaardvertaling}~$\ST_x(!A)$ definiëren we inductief:
+  De \emph{standaardvertaling}~$\ST_x(!A)$ definiëren we inductief. In de
+  modale gevallen kies je voor $y$ een nieuwe variabele, en geef je gebonden
+  variabelen zo nodig een andere naam:
   \begin{enumerate}
   \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \lfalse$.}}{}
-  \tagitem{prvTrue}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \ltrue$.}}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\ST_x(\indfrm) = \ltrue$.}}{}
   \item \indcase{!A}{\Obj p_i}{$\ST_x(\indfrm) = \Atom{P_i}{x}$.}
   \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\ST_x(\indfrm) = \lnot \ST_x(!B)$.}}{}
   \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
@@ -89,7 +91,8 @@ in een modaal model precies als $\ST_x(!A)$ waar is in de bijbehorende
 
 \begin{proof}
   $\Sat{F'}{!A'}$ geldt precies als $\Sat{M'}{\ST_x(!A)}[s]$ voor elke
-  !!{structure}~$\mModel{M'}$ met $\Assign{P_i}{M'} \subseteq W$ voor
+  expansie~$\Struct{M'}$ van $\Struct{F'}$, met $\Domain{M'}=W$ en
+  $\Assign{Q}{M'}=R$, waarbij $\Assign{P_i}{M'} \subseteq W$ voor
   $i = 1$, \dots,~$n$, en voor elke $s$ met $s(x) \in W$. Volgens
   \olref{prop:st} geldt dat precies als $\mSat{M}{!A}[w]$ voor alle
   modellen~$\mModel{M}$ die gebaseerd zijn op~$\mModel{F}$ en elke
@@ -102,7 +105,7 @@ in een modaal model precies als $\ST_x(!A)$ waar is in de bijbehorende
   \in \mClass{F}$ precies als $\Sat{M}{!A}$ in de
   !!{structure}~$\Struct{M}$ met $\Domain{M} = W$ en $\Assign{P}{M} =
   R$. Die zin moet staan in de tweede-ordetaal met één enkel tweeplaatsig
-  !!{predicate}~$P$, en de kwantoren mogen alleen over monadische
+  !!{predicate}~$P$, en de tweede-ordekwantoren mogen alleen over monadische
   verzamelingsvariabelen gaan.
 \end{defn}
 
@@ -131,8 +134,10 @@ waar is in !!a{structure}~$\Struct{M}$. De zin begint met ``voor alle $x$
 en $X$'', dus moet de rest gelden voor elke $x \in W$ en elke
 verzameling~$X \subseteq W$, bijvoorbeeld voor de verzameling
 $\Setabs{z}{Rxz}$, met $R = \Assign{Q}{M}$. Voor elke~$s$ met $s(x) \in W$
-en $s(X) = \Setabs{z}{Rxz}$ geldt dus
-$\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif \Atom{X}{y})] \lif \Atom{X}{x}}$.
+en $s(X) =
+\Setabs{z}{R s(x) z}$ geldt dus
+$\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
+    \Atom{X}{y})] \lif \Atom{X}{x}}[s]$.
 Maar door de manier waarop we $s(X)$ hebben gekozen, betekent dat
 $\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif \Atom{Q}{x,y})] \lif
 \Atom{Q}{x,x}}[s]$. En dat zegt hetzelfde als $\Atom{Q}{x,x}$, want het

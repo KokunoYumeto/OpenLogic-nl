@@ -27,7 +27,7 @@
   invoer~$w$ begint. Het domein van dat model was~$\Nat$, dus oneindig. Maar als $M$ bij invoer~$w$ echt
   stopt, kunnen we op dezelfde manier een eindig model~$\Struct M'$ bouwen. Stel dat $M$, begonnen met
   invoer~$w$, na~$k$ stappen stopt. Neem als domein~$\Domain{M'}$ de verzameling $\{0, \dots, n\}$,
-  waarbij $n$ de grootste is van~$k$ en de lengte van~$w$, en laat
+  waarbij $n$ de grootste van~$k$ en de lengte van~$w$ is, met daar nog~$1$ bij opgeteld, en laat
   \[
     \Assign{\prime}{M'}(x) = 
     \begin{cases}
@@ -54,8 +54,9 @@
 
   \begin{prob}
     Laat $M$ een turingmachine zijn met maar één toestand $q_0$ en maar één instructie
-    $\delta(q_0,\TMblank) = \tuple{q,\TMblank,\TMstay}$. Laat $\Domain{M''} = \{0, 1, 2\}$,
-    $\Assign{\prime}{M''}(0) = \Assign{\prime}{M'}(1) = 1$ en $\Assign{\prime}{M''}(2) = 2$, en
+    $\delta(q_0,\TMblank) = \tuple{q_0,\TMblank,\TMstay}$. Laat $\Domain{M''} = \{0, 1, 2\}$,
+    $\Assign{\prime}{M''}(0) =
+    \Assign{\prime}{M''}(1) = 1$ en $\Assign{\prime}{M''}(2) = 2$, en
     $\Assign{<}{M''} = \{\tuple{0,1}, \tuple{1,1}, \tuple{2,2}\}$. Definieer
     $\Assign{\Obj Q_{q_0}}{M''}$, $\Assign{\Obj
     S_{\TMblank}}{M''}$ en $\Assign{\Obj S_{\TMendtape}}{M''}$ zo dat
@@ -63,7 +64,7 @@
     $\delta(q_0, \TMendtape)$ niet gedefinieerd is. Zorg ervoor dat
     \begin{align*}
     & \Obj Q_{q_0}(\num{1}, \num{n}) \land \Obj S_{\TMendtape}(\num{0}, \num{n})
-      \land 
+      \land
       \lforall[x][(\num{0} < x \lif \Obj S_\TMblank(x, \num{n}))] \text{\quad voor alle $n \in \Nat$}\\
     & \lexists[y][(\Obj Q_{q_0}(\num{0}, y) \land \Obj S_{\TMendtape}(\num{0}, y))]
     \end{align*}
@@ -98,7 +99,7 @@ Hierbij is $!A(x, y)$ hetzelfde als eerst, en laten we
 & \lforall[x][\lforall[y][
     ((\Obj Q_{q_i}(x', y) \land \Obj S_{\sigma}(x', y)) \lif {}]]\\
 & \qquad   (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x', y') \land
-!A(x, y))) \land {}\\
+!A(x', y) \land !B(y'))) \land {}\\
 & \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
     y)) \lif {}]\\
 & \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0},
@@ -150,20 +151,20 @@ Laat $!T'(M, w)$ de conjunctie zijn van al deze !!{sentence}s voor turingmachine
   Laat $\Struct{M'}$ zijn zoals in het bewijs van \olref[ver]{lem:halt-if-valid}, behalve dat
   \begin{align*}
     \Domain{M'} & = \{0, \dots, n\},\\
-    \Assign{\prime}{M'}(x) & = 
+    \Assign{\prime}{M'}(x) & =
     \begin{cases}
       x + 1 &\text{als $x < n$}\\
       n &\text{anders,}
     \end{cases} \\
     \tuple{x,y} \in \Assign{<}{M'} &\text{precies als $x < y$ of $x = y = n$,}
   \end{align*}
-  waarbij $n = \max(k,\len{w})$ en $k$~het kleinste getal is waarvoor $M$, begonnen met invoer~$w$,
+  waarbij $n = \max(k,\len{w}) + 1$ en $k$~het kleinste getal is waarvoor $M$, begonnen met invoer~$w$,
   na~$k$ stappen is gestopt. Dat $\Sat{M'}{!T'(M,w) \land !E(M,w)}$, mag je als opgave zelf nagaan.
 \end{proof}
 
 \begin{prob}
   Maak het bewijs van \olref[tur][und][tra]{lem:halts-sat} af, door te bewijzen dat
-  $\Sat{M'}{!T(M,w) \land E(M,w)}$.
+  $\Sat{M'}{!T'(M,w) \land !E(M,w)}$.
 \end{prob}
 
 \begin{lem}\ollabel{lem:sat-halts}
@@ -173,11 +174,12 @@ Laat $!T'(M, w)$ de conjunctie zijn van al deze !!{sentence}s voor turingmachine
 \begin{proof}
   We bewijzen de contrapositie. Stel dus dat $M$, begonnen met~$w$, niet stopt. Heeft
   $!T'(M,w) \land !E(M,w)$ helemaal geen model, dan zijn we klaar. Neem dus aan dat $\Struct{M}$ een model
-  van~$!T(M,w) \land !E(M, w)$ is. We moeten laten zien dat het niet eindig kan zijn.
+  van~$!T'(M,w) \land !E(M, w)$ is. We moeten laten zien dat het niet eindig kan zijn.
   
   Net als in \olref[ver]{lem:config} kunnen we bewijzen: als~$M$, begonnen met invoer~$w$, na~$n$ stappen
-  nog niet is gestopt, dan geldt $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$. En omdat $M$ bij
-  invoer~$w$ niet stopt, geldt $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$ voor alle~$n \in \Nat$.
+  nog niet is gestopt, dan geldt $!T'(M,w) \Entails !C(M, w, n)$, en ook
+  $!T'(M,w) \Entails !B(\num{n})$ als $n > 0$. En omdat $M$ bij
+  invoer~$w$ niet stopt, geldt $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$ voor alle~$n > 0$.
   Bedenk nu dat volgens \olref[rep]{prop:mlessk} voor alle~$k < n$ geldt dat
   $!T'(M,w) \Entails \num{k} < \num{n}$. En ook $!B(\num{n}) \Entails \num{k} < \num{n} \lif
   \eq/[\num{k}][\num{n}]$. Dus geldt $\Sat{M}{\eq/[\num{k}][\num{n}]}$ voor alle~$k < n$: de oneindig
@@ -188,7 +190,7 @@ Laat $!T'(M, w)$ de conjunctie zijn van al deze !!{sentence}s voor turingmachine
 
 \begin{prob}
   Maak het bewijs van \olref[tur][und][tra]{lem:sat-halts} af, door te bewijzen: als~$M$, begonnen met
-  invoer~$w$, na~$n$ stappen nog niet is gestopt, dan geldt $!T'(M,w) \Entails !B(\num{n})$.
+  invoer~$w$, na~$n$ stappen nog niet is gestopt en $n > 0$, dan geldt $!T'(M,w) \Entails !B(\num{n})$.
 \end{prob}
 
 \begin{thm}[Stelling van Trakhtenbrot]

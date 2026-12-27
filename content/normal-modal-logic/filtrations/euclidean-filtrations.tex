@@ -12,13 +12,13 @@
 
 De aanpak van \olref[acc]{sec} werkt niet voor modellen die euclidisch zijn, of
 serieel en euclidisch. Kijk naar het model boven in \olref{fig:ser-eucl}. Dat is
-euclidisch én serieel. Neem $\Gamma = \{p, \Box p \}$. Maken we een filtratie
+euclidisch én serieel. Neem \iftag{prvBox}{$\Gamma = \{p, \Box p \}$}{$\Gamma = \{p, \lnot p, \Diamond\lnot p, \Box p\}$}. Maken we een filtratie
 door $\Gamma$, dan is $[w_1] = [w_3]$, want $w_1$ en $w_3$ zijn de enige werelden
 die het eens zijn over~$\Gamma$. In elke filtratie zitten ook de pijlen die uit
 $\mModel{M}$ komen, zoals in \olref{fig:ser-eucl2}. Dat model is niet
 euclidisch. En we kunnen het ook niet euclidisch maken door er pijlen bij te
 zetten. Dan zouden er pijlen heen en terug moeten komen tussen $[w_2]$ en
-$[w_4]$, en dan ook tussen $w_2$ en~$w_5$. Maar in~$w_2$ hoort $\Box p$ waar te
+$[w_4]$, en dan ook tussen $[w_2]$ en~$[w_5]$. Maar in~$w_2$ hoort $\Box p$ waar te
 zijn, en in~$w_5$ is $p$ onwaar.
 
 \begin{figure}[htpb]
@@ -61,25 +61,26 @@ zijn, en in~$w_5$ is $p$ onwaar.
     \node[world] (w1)
           [label={left: \mFalse{p}},
             label={right:$[w_1]=[w_3]$},
-            label={below: $\mSat{{}}{\Box p}$}] {$[w_1]$}; 
+            label={below: $\mSat{{}}{\Box p}$}] {$[w_1]$};
     \node[world] (w2)
          [label={right: \mTrue{p}},
            label = {below: $\mSat{{}}{\Box p}$},
-           right=of w1, yshift=1.5cm] {$[w_2]$}; 
+           right=of w1, yshift=1.5cm] {$[w_2]$};
+    \draw[reflexive above] (w2) to (w2);
     \draw[->] (w1) to (w2);
     \node[world] (w4)
          [label={right:\mTrue{p}},
            label={below: $\mSat/{{}}{\Box p}$},
            right=of w1,yshift=-1.5cm] {$[w_4]$};
     \draw[->] (w1) to (w4);
-    \draw[reflexive above] (w4) to (w4);     
+    \draw[reflexive above] (w4) to (w4);
     \node[world] (w5)
          [label={right: \mFalse{p}},
              label=below:$\mSat/{{}}{\Box p}$,
-             right=of w4] {$[w_5]$}; 
+             right=of w4] {$[w_5]$};
     \draw[->, bend left] (w4) to (w5);
     \draw[->, bend left] (w5) to (w4);
-    \draw[reflexive above] (w5) to (w5);     
+    \draw[reflexive above] (w5) to (w5);
   \end{tikzpicture}
   \caption{De filtratie van het model in \olref{fig:ser-eucl}.}
   \ollabel{fig:ser-eucl2}

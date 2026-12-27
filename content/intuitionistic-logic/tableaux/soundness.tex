@@ -27,7 +27,7 @@
   !!{tableau} voor een vervulbare verzameling !!{formula}s met prefix minstens
   één open tak hebben.
 
-  Om dit plan in het modale geval uit te voeren, moeten we onze definitie van
+  Om dit plan in het intuïtionistische geval uit te voeren, moeten we onze definitie van
   ``vervulbaar'' uitbreiden naar relationele modellen en prefixen. Als we dat
   hebben gedaan, wijst het bewijs zich vanzelf.
 \end{explain}
@@ -36,8 +36,9 @@
   Neem een verzameling prefixen $P$, dus $P \subseteq (\PosInt)^*
   \setminus \{\emptyseq\}$, en een model $\mModel{M}$. Een
   functie~$f\colon P \to W$ is een \emph{interpretatie van}~$P$
-  in~$\mModel{M}$ als voor alle $\sigma$ en $\sigma.n$ die allebei in~$P$
-  zitten, geldt dat $Rf(\sigma)f(\sigma.n)$.
+  in~$\mModel{M}$ als voor alle $\sigma$ en $\sigma'$ die allebei in~$P$
+  zitten en waarbij $\sigma'$ een verlenging van~$\sigma$ is, geldt dat
+  $Rf(\sigma)f(\sigma')$.
 
   Is er een interpretatie van de prefixen in~$P$ gegeven, dan kunnen we
   definiëren:
@@ -49,9 +50,9 @@
   \end{enumerate}
 \end{defn}
 
-De relatie $R$ is reflexief en transitief, en $\sigma.{*}$ staat voor $\sigma$,
-$\sigma.n_1$, $\sigma.n_1.n_2$, \dots{} Daarom geldt ook
-$Rf(\sigma)f(\sigma.{*})$.
+Als $\sigma$ en $\sigma.{*}$ in~$P$ zitten, geldt dus altijd
+$Rf(\sigma)f(\sigma.{*})$. Is de verlenging leeg, dan volgt dat ook uit de
+reflexiviteit van~$R$.
 
 \begin{defn}
   Neem een verzameling $\Gamma$ van !!{formula}s met prefix. Laat $P(\Gamma)$
@@ -73,12 +74,13 @@ $Rf(\sigma)f(\sigma.{*})$.
 
 \begin{proof}
   Er geldt altijd $\mSat/{M}{\lfalse}[f(\sigma)]$. Daarom is een $\Gamma$ die
-  $\sFmla{\True}{\lfalse}$ bevat, onvervulbaar.
+  $\sFmla{\True}{\lfalse}[\sigma]$ bevat, onvervulbaar.
 
   Er kunnen ook geen model~$\mModel{M}$ en interpretatie~$f$ van $P(\Gamma)$
-  zijn die de twee formules uit het eerste geval allebei waar maken. Want stel
-  dat $\mSat{M}{!A}[f(\sigma)]$. Omdat $Rf(\sigma)(\sigma.{*})$, geldt volgens
-  \olref[sem][rel]{prop:true-monotonic} dan $\mSat{M}{!A}[f(\sigma)]$. Dus kan
+  zijn waarvoor zowel $\mSat{M}{!A}[f(\sigma)]$ als
+  $\mSat/{M}{!A}[f(\sigma.{*})]$ geldt. Want stel
+  dat $\mSat{M}{!A}[f(\sigma)]$. Omdat $Rf(\sigma)f(\sigma.{*})$, geldt volgens
+  \olref[sem][rel]{prop:true-monotonic} dan $\mSat{M}{!A}[f(\sigma.{*})]$. Dus kan
   niet tegelijk $\mSat{M}{!A}[f(\sigma)]$ en $\mSat/{M}{!A}[f(\sigma.{*})]$
   gelden.
 \end{proof}
@@ -136,7 +138,7 @@ minstens één van de twee nieuwe takken vervulbaar is.
   $\mModel{M}$ zowel $\sFmla{\True}{!B}[\sigma]$ als
   $\sFmla{\True}{!C}[\sigma]$ waar maakt bij~$f$.
 \item De tak is uitgebreid door $\TRule{\False}{\lor}$ toe te passen op
-  $\sFmla{\False}{!B \lor !C} \in \Gamma$: opgave.
+  $\sFmla{\False}{!B \lor !C}[\sigma] \in \Gamma$: opgave.
 \item De tak is uitgebreid door $\TRule{\False}{\lif}$ toe te passen op
   $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$. Daardoor komen er twee
   nieuwe !!{formula}s met teken op de tak: $\sFmla{\True}{!B}[\sigma.n]$ en
@@ -146,20 +148,28 @@ minstens één van de twee nieuwe takken vervulbaar is.
   Omdat $\Gamma$ vervulbaar is, zijn er een model~$\mModel{M}$ en een
   interpretatie~$f$ van $P(\Gamma)$ met $\mSat{M}{\Gamma}[f]$, dus in het
   bijzonder $\mSat/{M}{!B \lif !C}[f(\sigma)]$. We moeten laten zien dat
-  $\Gamma \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$ vervulbaar is. Daarvoor
+  $\Gamma \cup \{\sFmla{\True}{!B}[\sigma.n],
+  \sFmla{\False}{!C}[\sigma.n]\}$ vervulbaar is. Daarvoor
   definiëren we als volgt een interpretatie van $P(\Gamma) \cup \{\sigma.n\}$.
 
   Omdat $\mSat/{M}{!B \lif !C}[f(\sigma)]$, is er een $w \in W$ met
   $Rf(\sigma)w$ waarvoor $\mSat{M}{!B}[w]$ en $\mSat/{M}{!C}[w]$. Neem voor
   $f'$ dezelfde functie als $f$, behalve dat $f'(\sigma.n) = w$. Omdat
   $f'(\sigma) = f(\sigma)$ en $Rf(\sigma)w$, geldt $Rf'(\sigma)f'(\sigma.n)$.
+  Is $\sigma$ een verlenging van een $\sigma' \in P(\Gamma)$, dan
+  $Rf(\sigma')f(\sigma)$, en dus ook $Rf'(\sigma')f'(\sigma.n)$, want $R$ is
+  transitief. Geen enkel prefix in~$P(\Gamma)$ is een verlenging
+  van~$\sigma.n$. Alle aannamen hebben namelijk hetzelfde prefix, en daarom kan
+  een prefix $\sigma.n.k$ alleen worden ingevoerd op een tak waar $\sigma.n$ al
+  op voorkomt, maar $\sigma.n$ is nieuw.
   Dus is $f'$ een interpretatie van $P(\Gamma) \cup \{\sigma.n\}$. Natuurlijk
   geldt $\mSat{M}{!B}[f'(\sigma.n)]$ en $\mSat/{M}{!C}[f'(\sigma.n)]$. En omdat
   $f(\sigma') = f'(\sigma')$ voor alle prefixen $\sigma' \in P(\Gamma)$, geldt
-  $\mSat{M}{\Gamma}[f']$. Dus maakt $\mModel{M}, f'$ de verzameling $\Gamma
-  \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$ waar.
+  $\mSat{M}{\Gamma}[f']$. Dus maakt $\mModel{M}, f'$ de verzameling
+  $\Gamma \cup \{\sFmla{\True}{!B}[\sigma.n], \sFmla{\False}{!C}[\sigma.n]\}$
+  waar.
 \end{enumerate}
-Nu bekijken we de mogelijke afleidingsstappen met twee premissen.
+Nu bekijken we de mogelijke afleidingsstappen die een tak in tweeën splitsen.
 \begin{enumerate}
 \item De tak is uitgebreid door $\TRule{\False}{\land}$ toe te passen op
   $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$. Daardoor ontstaan twee
@@ -197,7 +207,7 @@ Als $\Gamma \Proves !A$, dan $\Gamma \Entails !A$.
   van~$P(\Delta)$ in~$\mModel{M}$, en $\mModel{M}$ maakt~$\Delta$ waar
   bij~$f$. Maar volgens \olref{thm:tableau-soundness} is $\Delta$
   onvervulbaar, want er is een gesloten !!{tableau} voor. Dat is een
-  tegenspraak. Dus moet toch $\Gamma \Proves !A$ gelden.
+  tegenspraak. Dus moet toch $\Gamma \Entails !A$ gelden.
 \end{proof}
 
 \begin{cor}

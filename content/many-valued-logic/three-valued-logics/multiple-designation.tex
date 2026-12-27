@@ -19,7 +19,7 @@ af te spreken dat $V^+ = \{\True, \Undef\}$.
 \begin{defn}
 De \emph{logica van de paradox}~$\LogLP$ leggen we vast met deze matrix:
 \begin{enumerate}
-  \item De standaardtaal van de propositielogica $\Lang L_0$, met
+  \item De deeltaal van $\Lang L_0$ met alleen
   $\lnot$, $\land$, $\lor$, $\lif$.
   \item De verzameling waarheidswaarden $V = \{\True, \Undef, \False\}$.
   \item Aangewezen zijn $\True$ en $\Undef$, dus $V^+ = \{\True, \Undef\}$.
@@ -31,8 +31,9 @@ De \emph{logica van de paradox}~$\LogLP$ leggen we vast met deze matrix:
 De \emph{logica van de onzin}~$\LogHal$ van Halld\'en leggen we vast met deze
 matrix:
 \begin{enumerate}
-  \item De standaardtaal van de propositielogica $\Lang L_0$, met
-  $\lnot$, $\land$, $\lor$, $\lif$ en een $1$-plaatsig verbindingsteken~$+$.
+  \item De deeltaal van $\Lang L_0$ met alleen
+  $\lnot$, $\land$, $\lor$, $\lif$, uitgebreid met een $1$-plaatsig
+  verbindingsteken~$+$.
   \item De verzameling waarheidswaarden $V = \{\True, \Undef, \False\}$.
   \item Aangewezen zijn $\True$ en $\Undef$, dus $V^+ = \{\True, \Undef\}$.
   \item De waarheidsfuncties zijn dezelfde als in de zwakke Kleene-logica, met
@@ -85,8 +86,10 @@ anders dan die hebben ze \emph{wel} tautologieën.
   \True$
   \begin{enumerate}
     \item Het begin van de inductie: $!A \ident p$. Volgens
-    \olref[syn][val]{defn:pValue} geldt $\pValue v(!A)[\LogKs]
-    = \pAssign v(p) = \pValue {v'}(!A)[\LogCL]$, en daaruit volgen zowel (a)
+    \olref[syn][val]{defn:pValue} geldt $\pValue v(!A)[\LogKs] = \pAssign v(p)$ en
+    $\pValue {v'}(!A)[\LogCL] = \pAssign {v'}(p)$, en verder
+    $\pAssign {v'}(p) = \pAssign v(p)$ als
+    $\pAssign v(p) \in \{\True, \False\}$. Daaruit volgen zowel (a)
     als~(b).
 
     Voor de inductiestap bekijken we de gevallen één voor één:
@@ -106,13 +109,13 @@ anders dan die hebben ze \emph{wel} tautologieën.
     \begin{enumerate}
       \item Stel dat $\pValue v(!B \land !C)[\LogKs] = \False$. Volgens de
       definitie van $\tf{\land}[\LogKs]$ geldt dan $\pValue v(!B)[\LogKs]  =
-      \False$ of $\pValue v(!B)[\LogKs]  = \False$. Uit de
+      \False$ of $\pValue v(!C)[\LogKs]  = \False$. Uit de
       inductiehypothese, geval~(a), krijgen we $\pValue {v'}(!B)[\LogCL]  = \False$
       of $\pValue {v'}(!C)[\LogCL]  = \False$, dus $\pValue {v'}(!B \land
       !C)[\LogCL] = \False$.
       \item Stel dat $\pValue v(!B \land !C)[\LogKs] = \True$. Volgens de
       definitie van $\tf{\land}[\LogKs]$ geldt dan $\pValue v(!B)[\LogKs]  =
-      \True$ en $\pValue v(!B)[\LogKs]  = \True$. Uit de
+      \True$ en $\pValue v(!C)[\LogKs]  = \True$. Uit de
       inductiehypothese, geval~(b), krijgen we $\pValue {v'}(!B)[\LogCL]  = \True$
       en $\pValue {v'}(!C)[\LogCL]  = \True$, dus $\pValue {v'}(!B \land
       !C)[\LogCL] = \True$.
@@ -156,7 +159,7 @@ $!A$ en $!B$ klopt het wel, bijvoorbeeld als $!B$~een tautologie is.)
   \end{enumerate}
 \end{prob}
 
-Wat gebeurt er als je $\Undef$ aanwijst in $\LogLuk[3]$?
+Er zijn nog meer interessante logica's waarin $\Undef$ aangewezen is, zoals~$\LogRM[3]$.
 
 \begin{defn}
   De logica \emph{3-waardige R-Mingle}~$\LogRM[3]$ leggen we vast met deze matrix:
@@ -165,8 +168,18 @@ Wat gebeurt er als je $\Undef$ aanwijst in $\LogLuk[3]$?
     $\lfalse$, $\lnot$, $\land$, $\lor$, $\lif$.
     \item De verzameling waarheidswaarden $V = \{\True, \Undef, \False\}$.
     \item Aangewezen zijn $\True$ en $\Undef$, dus $V^+ = \{\True, \Undef\}$.
-    \item De waarheidsfuncties zijn dezelfde als in de logica van \L
-    ukasiewicz~$\LogLuk[3]$.
+    \item De waarheidsfunctie voor~$\lif$ staat in deze tabel:
+    \[
+    \begin{array}{c|ccc}
+      \tf{\lif} & \True & \Undef & \False\\
+      \hline
+      \True & \True & \False & \False\\
+      \Undef & \True & \Undef & \False\\
+      \False & \True & \True & \True
+    \end{array}
+    \]
+    De andere waarheidsfuncties zijn dezelfde als in de logica van \L
+    ukasiewicz~$\LogLuk[3]$ (met $\tf{\lfalse} = \False$).
   \end{enumerate}
 \end{defn}
 

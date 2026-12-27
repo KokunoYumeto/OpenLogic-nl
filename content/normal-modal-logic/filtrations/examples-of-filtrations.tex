@@ -11,9 +11,9 @@
 \olsection{Voorbeelden van filtraties}
 
 We hebben nog niet laten zien dat er filtraties bestaan. Maar die zijn er wel:
-voor elk model $\mModel{M}$ zijn er veel filtraties van $\mModel{M}$ door
-$\Gamma$. We bekijken er twee
-in het bijzonder: de fijnste en de grofste filtratie. Filtraties van hetzelfde
+voor elk model $\mModel{M}$ is er minstens één filtratie van $\mModel{M}$ door
+$\Gamma$. We geven de twee uiterste constructies: de fijnste en de grofste
+filtratie. Die kunnen ook samenvallen. Filtraties van hetzelfde
 model verschillen alleen in hun toegankelijkheidsrelatie, want
 \olref[fil]{defn:filtration} zegt rechtstreeks wat $W^*$ en~$V^*$ moeten
 zijn. In de fijnste filtratie zijn zo weinig mogelijk werelden met elkaar
@@ -99,8 +99,8 @@ verbonden, in de grofste zo veel mogelijk.
 \end{proof}
 
 \begin{ex}
-  Neem $W = \PosInt$, laat $Rnm$ gelden precies als $m = n + 1$, en neem $V(p) =
-  \Setabs{2n}{n \in \Nat}$. Het model $\mModel{M} = \tuple{W, R, V}$ zie je in
+  Neem $W = \PosInt$, laat $Rnm$ gelden precies als $m = n + 1$, en neem $V(p) = \Setabs{2n}{n \in
+    \PosInt}$. Het model $\mModel{M} = \tuple{W, R, V}$ zie je in
   \olref{fig:ex-filtration}. De werelden zijn $1$, $2$, enzovoort. Vanuit elke
   wereld is precies één andere wereld toegankelijk, namelijk het volgende
   getal. En $p$ is waar in alle even getallen, en nergens anders.
@@ -136,7 +136,7 @@ verbonden, in de grofste zo veel mogelijk.
   \end{figure}
 
   Neem nu voor $\Gamma$ de verzameling sub!!{formula}s van~$\Box p \lif p$, dus
-  $\{p, \Box p, \Box p \lif p\}$. $p$ is waar in alle even getallen en nergens
+  \iftag{prvBox}{$\{p, \Box p, \Box p \lif p\}$}{$\{p, \lnot p, \Diamond\lnot p, \Box p, \Box p \lif p\}$}. $p$ is waar in alle even getallen en nergens
   anders, en $\Box p$ is waar in alle oneven getallen en nergens anders. Dus
   is $\Box p \lif p$ waar in alle even getallen en nergens anders. Met andere
   woorden: in elk oneven getal is $\Box p$ waar, maar zijn $p$ en~$\Box p \lif
@@ -151,7 +151,7 @@ verbonden, in de grofste zo veel mogelijk.
   gelden. En $R23$ geldt, dus moet $R^*[2][3]$ gelden, en $[3]=[1]$. Maar
   $\tuple{[1],[1]}$ mag er niet in zitten. Dan zou namelijk $R^*[1][1]$ gelden,
   terwijl $\mSat{M}{\Box p}[1]$ maar $\mSat/{M}{p}[1]$, en dat botst met
-  \olref[fil]{defn:filtration-R2}. Of $R^*[2][2]$ geldt, ligt niet vast: het
+  \iftag{prvBox}{\olref[fil]{defn:filtration-R2}}{\olref[fil]{defn:filtration-R3}, toegepast op $\Diamond\lnot p$: $\lnot p$ is waar in $1$, maar $\Diamond\lnot p$ is daar onwaar}. Of $R^*[2][2]$ geldt, ligt niet vast: het
   hoeft niet, en het mag wel. Er zijn dus twee mogelijke filtraties
   van~$\mModel{M}$, met deze twee toegankelijkheidsrelaties:
   \[
@@ -168,9 +168,7 @@ verbonden, in de grofste zo veel mogelijk.
   Neem het volgende model $\mModel{M} = \tuple{W, R, V}$. Daarin is $W =
   \Setabs{0\sigma}{\sigma \in \Bin^*}$, de verzameling rijtjes van $0$'en
   en~$1$'en die met~$0$ beginnen. $R\sigma\sigma'$ geldt precies als $\sigma' =
-  \sigma 0$ of $\sigma' = \sigma 1$. En $V(p) = \Setabs{\sigma
-    0}{\sigma \in \Bin^*}$ en $V(q) = \Setabs{\sigma 1}{\sigma \in
-    \Bin^* \setminus \{1\}}$. Zo ziet dat eruit:
+  \sigma 0$ of $\sigma' = \sigma 1$. En $V(p) = \Setabs{\sigma 0}{\sigma 0 \in W}$ en $V(q) = \Setabs{\sigma 1}{\sigma 1 \in W}$. Zo ziet dat eruit:
   \begin{center}
     \begin{tikzpicture}[modal,
         node distance=2cm
