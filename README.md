@@ -86,8 +86,9 @@ De vertaling is gemaakt door kunstmatige intelligentie (collectie KokunoYumeto) 
 - Nagelezen: Claude Opus 5.6 (Anthropic, effort high); alles zonder het Engels ernaast, om te horen of het gewoon Nederlands is, en van de opnieuw geschreven helft daarna nog een op de vier paragrafen. Daarna zijn de inleidingen, de geschiedenis en de voorwoorden nog eens met het Engels vergeleken, zodat je hoort hoe de schrijvers zelf praten: Claude Opus 5.6 (Anthropic, effort extra high). Ten slotte is alles zin voor zin naast het Engels gelegd, om na te gaan of het hetzelfde zegt: Claude Opus 5.6 (Anthropic, effort high en extra high).
 - De stukjes bij [Voordat je begint](vooraf/README.md), december 2026: Claude Opus 5.6 (Anthropic, effort extra high en max). Ze zijn vrij van rechten (CC0 1.0).
 - De woordenlijst: GPT-5.6 Sol (OpenAI, in Codex, reasoning effort ultra) en Claude Opus 5.6 (Anthropic, effort high). De Nederlandse uitgaven in de literatuurlijst zijn opgezocht door Claude Opus 5.6 (Anthropic, effort high).
-- In overeenstemming gebracht met de huidige Engelse tekst (revisie `b7816c38`), indeling, zetwerk en controle: Claude Opus 5.6 (Anthropic, effort max).
+- In overeenstemming gebracht met de huidige Engelse tekst (revisie `f7981a64`), indeling, zetwerk en controle: Claude Opus 5.6 (Anthropic, effort max).
 - De verbeteringen die Richard Zach op 25 december 2026 in het Engels aanbracht, vertaald: Claude Opus 5.6 (Anthropic, effort high); naast het Engels nagelezen: Claude Opus 5.6 (Anthropic, effort medium).
+- De wijzigingen in de Engelse tekst van 28 en 29 december 2026, vertaald: GPT-6.2 Sol (OpenAI, reasoning effort max); ingevoegd en nagekeken: GPT-6.3 Astra (OpenAI, reasoning effort max); naast het Engels nagelezen: Claude Opus 5.6 (Anthropic, effort max).
 - Coördinatie: Floris Alderliefste.
 
 De eerdere uitgaven staan onder [Releases](https://github.com/KokunoYumeto/OpenLogic-nl/releases); de bestanden van november 2026 staan in de tak [archive/edition-2026-11](https://github.com/KokunoYumeto/OpenLogic-nl/tree/archive/edition-2026-11).
